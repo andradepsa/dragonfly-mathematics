@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
 """Regenerate showcase to international scholarly-publishing standard.
 
-Emits index.html + sources.html (theoretical base subpage) + policies.html + robots.txt + sitemap.xml + oai.xml
+Emits index.html + scoreboard.html + sources.html (theoretical base subpage) + policies.html + robots.txt + sitemap.xml + oai.xml
 (OAI-PMH Identify/ListRecords, Dublin Core) + feed.xml (Atom).
 Metadata: Dublin Core, Highwire citation_*, Open Graph, JSON-LD
 (schema.org Periodical). No invented registrations: ISSN stays marked pending until really registered.
 English only.
 """
-import json, html, datetime
+import json, html, datetime, re
 from common import R, CFG
 
 arts = []
@@ -20,11 +20,22 @@ issn = CFG.get("issn", "PENDING-ISSN-REGISTRATION")
 license_url = CFG.get("license_url", "https://creativecommons.org/licenses/by/4.0/")
 license_name = CFG.get("license", "CC BY 4.0")
 desc = (f"{name}: a science communication website with scientific articles of up to "
-        "10 pages across 14 disciplines, in English, with URN, "
+        "10 to 15 pages across 14 disciplines, in English, with URN, "
         "open PDF and LaTeX.")
+def _long_date(a):
+    v=str(a.get("published_long") or "")
+    if v: return v
+    iso=str(a.get("published_at") or "")
+    try:
+        dt=datetime.datetime.fromisoformat(iso.replace("Z","+00:00"))
+        return f"{dt.day} {dt.strftime('%B')} {dt.year}, {dt:%H:%M} UTC (GMT)"
+    except ValueError:
+        return ""
 cards = "".join(
     f'<li><a href="articles/{a.get("slug","")}/">{html.escape(a.get("title",""))}</a>'
-    f' — Dragonfly {html.escape(a.get("discipline",""))}</li>' for a in arts
+    f' — Dragonfly {html.escape(a.get("discipline",""))}'
+    + (f' · Published <time datetime="{html.escape(str(a.get("published_at","")))}">{html.escape(_long_date(a))}</time>' if a.get("published_at") else "")
+    + '</li>' for a in arts
 ) or "<li>No articles published yet. First batch in preparation.</li>"
 disc = "".join(f'<li><a href="{p["url"]}">Dragonfly {html.escape(p["discipline"])}</a></li>'
                for p in CFG.get("projects", [])) or \
@@ -113,7 +124,7 @@ else:
 footer = (f"<footer>{name} · Paulo Sérgio de Andrade · ORCID "
           f'<a href="{orcid_url}">{orcid}</a> · '
           f'<a href="https://www.matematico10.com.br/">matematico10.com.br</a></footer>')
-nav = ('<nav aria-label="Site"><a href="./">Home</a><a href="sources.html">Sources</a><a href="stats.html">Statistics</a><a href="policies.html">Policies</a><a href="organograma.html">Organization chart</a>'
+nav = ('<nav aria-label="Site"><a href="./">Home</a><a href="scoreboard.html" aria-label="Scoreboard" title="Scoreboard">🏆</a><a href="start-here.html">Start here</a><a href="sources.html">Sources</a><a href="stats.html">Statistics</a><a href="policies.html">Policies</a><a href="organograma.html">Organization chart</a>'
        '<a href="feed.xml">Atom feed</a><a href="oai.xml">OAI-PMH</a>'
        '<a href="sitemap.xml">Sitemap</a></nav>')
 
@@ -124,12 +135,12 @@ page = f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name
 <meta name="theme-color" content="#0b0e17">
 {head_extra}
 <style>{CSS}</style></head>
-<body><a class="skip" href="#main">Skip to main content</a><header><h1>🪰 {name}</h1><p><strong>A science communication website</strong> with scientific articles of up to 10 pages, across 14 disciplines, in English (ORCID <a href="{orcid_url}">{orcid}</a>). Every article carries one persistent identifier — <strong>URN</strong> — with open PDF and LaTeX files.</p></header>
+<body><a class="skip" href="#main">Skip to main content</a><header><h1>🪰 {name}</h1><p><strong>A science communication website</strong> with scientific articles of 10 to 15 pages, across 14 disciplines, in English (ORCID <a href="{orcid_url}">{orcid}</a>). Every article carries one persistent identifier — <strong>URN</strong> — with open PDF and LaTeX files.</p></header>
 {nav}<main id="main">
 <div id="dg-score" aria-live="polite"></div><script src="game.js"></script>
 <h2>🎮 Game</h2><p>Every article you read is a mission: <strong>+100 points</strong>, level up and earn badges — first article, 10 articles and all 14 disciplines.</p>
 <h2>Disciplines</h2><ul class="grid">{disc}</ul>
-<h2>Articles</h2><ul id="dg-articles">{cards}</ul><script>function dgEsc(s){{return String(s||"").replace(/[&<>"]/g,function(c){{return{{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}}[c]}})}}fetch("projects.json").then(r=>r.json()).then(ps=>Promise.all(ps.map(p=>fetch(p.articles_json).then(r=>r.ok?r.json():[]).catch(()=>[]).then(as=>as.map(a=>({{...a,base:p.url}})))))).then(all=>{{const l=all.flat();if(l.length)document.getElementById("dg-articles").innerHTML=l.map(a=>`<li><a href="${{a.base}}articles/${{encodeURIComponent(a.slug)}}/">${{dgEsc(a.title)}}</a> — Dragonfly ${{dgEsc(a.discipline)}}</li>`).join("")}}).catch(()=>{{}})</script>
+<h2>Articles</h2><ul id="dg-articles">{cards}</ul><script>function dgEsc(s){{return String(s||"").replace(/[&<>"]/g,function(c){{return{{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}}[c]}})}}fetch("projects.json").then(r=>r.json()).then(ps=>Promise.all(ps.map(p=>fetch(p.articles_json).then(r=>r.ok?r.json():[]).catch(()=>[]).then(as=>as.map(a=>({{...a,base:p.url}})))))).then(all=>{{const l=all.flat();if(l.length)document.getElementById("dg-articles").innerHTML=l.map(a=>`<li><a href="${{a.base}}articles/${{encodeURIComponent(a.slug)}}/">${{dgEsc(a.title)}}</a> — Dragonfly ${{dgEsc(a.discipline)}}${{a.published_long?` · Published ${{dgEsc(a.published_long)}}`:""}}</li>`).join("")}}).catch(()=>{{}})</script>
 <h2>How to cite</h2><p>Cite the URN printed at the top of each article. The identifier always leads to the same article, even if the address changes.</p>
 <h2>Open access</h2><p>All articles are free to read, with open PDF and LaTeX, under <a href="{license_url}">{license_name}</a>. ISSN: {issn}. See <a href="policies.html">editorial policies, ethics and licensing</a>.</p>
 </main>
@@ -145,7 +156,7 @@ policies = f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><meta 
 <style>{CSS}</style></head>
 <body><a class="skip" href="#main">Skip to main content</a><header><h1>🪰 {name} — Policies</h1><p><strong>A science communication website</strong> (ORCID <a href="{orcid_url}">{orcid}</a>).</p></header>
 {nav}<main id="main">
-<h2>About and scope</h2><p>{name} publishes scientific articles of up to 10 pages, in English, across 14 disciplines, each with URN persistent identifiers and open PDF and LaTeX files. ISSN: {issn} (registration pending; no ISSN is claimed until issued).</p>
+<h2>About and scope</h2><p>{name} publishes scientific articles of 10 to 15 pages, in English, across 14 disciplines, each with URN persistent identifiers and open PDF and LaTeX files. ISSN: {issn} (registration pending; no ISSN is claimed until issued).</p>
 <h2>Editorial policy and peer review</h2><p>Every article passes an automated pre-test (format, length, language, references with a theoretical base from recognized scientific sources beyond BNCC, identifiers, anti-duplication) and editorial review before publication. Review is editorial; no double-blind external peer review is claimed. Articles that fail the pre-test are not published.</p>
 <h2>Publication ethics</h2><p>Following COPE guidance: no plagiarism, no duplicate publication, no fabricated data or references, conflicts of interest must be declared, and authorship follows contribution. Suspected misconduct is investigated and, if confirmed, the article is corrected or retracted with a public notice.</p>
 <h2>Corrections and retractions</h2><p>Errors are corrected in place with a dated correction note; the persistent identifiers never change. Retracted articles keep their landing page, marked as retracted, so citations remain resolvable.</p>
@@ -244,21 +255,142 @@ load(); setInterval(load,60000);
 </script></body></html>"""
 (R / "stats.html").write_text(stats_page, encoding="utf-8")
 
+
+# Scoreboard: own subpage, discreet trophy icon in menu (like Central).
+_disc_all = ["Mathematics","Portuguese","English","Chemistry","Physics","History","Geography","Biology","Philosophy","Sociology","Literature","General Knowledge","Computer Science","Game"]
+scoreboard_page = f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{name} — Scoreboard</title>
+<meta name="description" content="Articles published today and in total, by discipline, with the 10 latest articles.">
+<link rel="canonical" href="{base}scoreboard.html">
+<meta name="theme-color" content="#0b0e17">
+{head_extra}
+<style>{CSS}table{{border-collapse:collapse;width:100%}}th,td{{border:1px solid var(--border);padding:8px 10px;text-align:right}}th:first-child,td:first-child{{text-align:left}}th{{color:var(--gold-hi)}}tfoot td{{font-weight:700;color:var(--gold)}}button{{background:var(--card);color:var(--text);border:1px solid var(--border);border-radius:8px;padding:8px 14px;cursor:pointer}}button:hover{{border-color:var(--gold)}}</style></head>
+<body><a class="skip" href="#main">Skip to main content</a><header><h1>🏆 {name} — Scoreboard</h1><p>Articles published today (UTC) and in total, by discipline. Updates automatically.</p></header>
+{nav}<main id="main">
+<p><button id="refresh" type="button">Refresh</button> <span id="updated" aria-live="polite"></span></p>
+<table><thead><tr><th>Discipline</th><th>Today (UTC)</th><th>Total</th></tr></thead>
+<tbody id="rows"></tbody><tfoot><tr><td>All disciplines</td><td id="today-total">0</td><td id="grand-total">0</td></tr></tfoot></table>
+<h2>Latest 10 articles</h2><ol id="latest"><li>No articles published yet.</li></ol>
+<p><a href="./">← Home</a></p>
+</main>
+{footer}
+<script>
+var DISCIPLINES={json.dumps(_disc_all)};
+function esc(s){{return String(s||"").replace(/[&<>"]/g,function(c){{return{{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}}[c]}})}}
+function bust(u){{return u+(u.includes("?")?"&":"?")+"t="+Date.now()}}
+async function getJSON(u){{try{{var r=await fetch(bust(u),{{cache:"no-store"}});return r.ok?await r.json():null}}catch(e){{return null}}}}
+async function load(){{
+  var projects=await getJSON("projects.json")||await getJSON("https://d-fly.pages.dev/projects.json")||[];
+  var lists=await Promise.all(projects.map(async function(p){{
+    var as=await getJSON(p.articles_json)||[];
+    return as.map(function(a){{return Object.assign({{}},a,{{discipline:a.discipline||p.discipline,base:p.url}})}});
+  }}));
+  var local=await getJSON("articles.json")||[];
+  var seen={{}},all=[];
+  lists.flat().concat(local.map(function(a){{return Object.assign({{}},a,{{base:""}})}})).forEach(function(a){{
+    var k=(a.discipline||"")+"/"+(a.slug||a.title||""); if(seen[k])return; seen[k]=1; all.push(a);
+  }});
+  var today=new Date().toISOString().slice(0,10),tt=0;
+  document.getElementById("rows").innerHTML=DISCIPLINES.map(function(d){{
+    var mine=all.filter(function(a){{return a.discipline===d}});
+    var t=mine.filter(function(a){{return String(a.published_at||"").slice(0,10)===today}}).length; tt+=t;
+    return "<tr><td>"+esc(d)+"</td><td>"+t+"</td><td>"+mine.length+"</td></tr>";
+  }}).join("");
+  document.getElementById("today-total").textContent=tt;
+  document.getElementById("grand-total").textContent=all.length;
+  var latest=all.slice().sort(function(a,b){{return String(b.published_at||"").localeCompare(String(a.published_at||""))}}).slice(0,10);
+  document.getElementById("latest").innerHTML=latest.length?latest.map(function(a){{
+    var when=a.published_long||a.published_at||"";
+    return '<li><a href="'+esc(a.base||"")+'articles/'+encodeURIComponent(a.slug||"")+'/">'+esc(a.title)+'</a> — '+esc(a.discipline)+(when?' · '+esc(when):"")+'</li>';
+  }}).join(""):"<li>No articles published yet.</li>";
+  document.getElementById("updated").textContent="Updated "+new Date().toUTCString();
+}}
+document.getElementById("refresh").onclick=load;
+load(); setInterval(load,60000);
+</script></body></html>"""
+(R / "scoreboard.html").write_text(scoreboard_page, encoding="utf-8")
+
+
+# Start Here: complete handover so any AI given only this site URL can take
+# over from zero. Rendered from START-HERE.md (single source, central folder).
+def _md_inline(t):
+    t = html.escape(t)
+    t = re.sub(r"\[([^\]]+)\]\((https?://[^)]+)\)", r'<a href="\2">\1</a>', t)
+    t = re.sub(r"`([^`]+)`", r"<code>\1</code>", t)
+    t = re.sub(r"\*\*([^*]+)\*\*", r"<strong>\1</strong>", t)
+    t = re.sub(r"(?<![\w/=])(https://[^\s<)]+)", r'<a href="\1">\1</a>', t)
+    return t
+def _md_to_html(md):
+    out, in_list, in_code, para = [], False, False, []
+    def flush():
+        if para: out.append("<p>" + _md_inline(" ".join(para)) + "</p>"); para.clear()
+    for line in md.splitlines():
+        if line.strip().startswith("```"):
+            flush()
+            if in_list: out.append("</ul>"); in_list = False
+            out.append("</code></pre>" if in_code else "<pre><code>"); in_code = not in_code; continue
+        if in_code: out.append(html.escape(line)); continue
+        m = re.match(r"(#{1,3})\s+(.*)", line)
+        if m:
+            flush()
+            if in_list: out.append("</ul>"); in_list = False
+            lvl = len(m.group(1)); out.append(f"<h{lvl}>{_md_inline(m.group(2))}</h{lvl}>"); continue
+        if line.strip() == "---":
+            flush()
+            if in_list: out.append("</ul>"); in_list = False
+            out.append("<hr>"); continue
+        m = re.match(r"\s*[-*]\s+(.*)", line) or re.match(r"\s*\d+\.\s+(.*)", line)
+        if m:
+            flush()
+            if not in_list: out.append("<ul>"); in_list = True
+            out.append(f"<li>{_md_inline(m.group(1))}</li>"); continue
+        if not line.strip():
+            flush()
+            if in_list: out.append("</ul>"); in_list = False
+            continue
+        para.append(line.strip())
+    flush()
+    if in_list: out.append("</ul>")
+    if in_code: out.append("</code></pre>")
+    return "\n".join(out)
+_sh = R / "START-HERE.md"
+if _sh.exists():
+    _body = _md_to_html(_sh.read_text(encoding="utf-8"))
+    (R / "start-here.html").write_text(f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Start Here — {name}: complete handover for any AI</title>
+<meta name="description" content="Complete Dragonfly handover: any AI given only this URL can take over the whole project from zero.">
+<link rel="canonical" href="{base}start-here.html">
+<meta name="theme-color" content="#0b0e17">
+<style>{CSS}code{{background:var(--card);padding:1px 5px;border-radius:5px}}pre{{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:16px;overflow-x:auto}}pre code{{background:none;padding:0}}hr{{border-color:var(--border)}}</style></head>
+<body><a class="skip" href="#main">Skip to main content</a><header><h1>🪰 {name} — Start Here</h1><p>Complete handover for any AI taking over from zero. Source: <a href="START-HERE.md">START-HERE.md</a></p></header>
+{nav}<main id="main">
+{_body}
+</main>{footer}</body></html>""", encoding="utf-8")
+
 (R / "robots.txt").write_text(
     f"User-agent: *\nAllow: /\nSitemap: {base}sitemap.xml\n", encoding="utf-8")
-urls = [base, base + "sources.html", base + "stats.html", base + "policies.html", base + "organograma.html"] + [f"{base}articles/{a.get('slug','')}/" for a in arts]
+urls = [base, base + "scoreboard.html", base + "start-here.html", base + "sources.html", base + "stats.html", base + "policies.html", base + "organograma.html"]
+_smap = "".join(f"<url><loc>{html.escape(u)}</loc></url>\n" for u in urls)
+_smap += "".join(
+    f"<url><loc>{base}articles/{html.escape(a.get('slug',''))}/</loc>"
+    + (f"<lastmod>{html.escape(str(a.get('published_at','')))}</lastmod>" if a.get("published_at") else "")
+    + "</url>\n" for a in arts)
 (R / "sitemap.xml").write_text(
     '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
-    + "".join(f"<url><loc>{html.escape(u)}</loc></url>\n" for u in urls) + "</urlset>\n",
-    encoding="utf-8")
+    + _smap + "</urlset>\n", encoding="utf-8")
 records = "".join(
     "<record><header><identifier>oai:dragonfly:" + html.escape(a.get("slug", "")) +
-    "</identifier></header><metadata><oai_dc:dc "
+    "</identifier>" + (f"<datestamp>{html.escape(str(a.get('published_at',''))[:10])}</datestamp>" if a.get("published_at") else "") +
+    "</header><metadata><oai_dc:dc "
     'xmlns:oai_dc="http://www.openarchives.org/OAI/2.0/oai_dc/" '
     'xmlns:dc="http://purl.org/dc/elements/1.1/">'
     f"<dc:title>{html.escape(a.get('title',''))}</dc:title>"
-    f"<dc:creator>{orcid_url}</dc:creator><dc:language>en</dc:language>"
-    f"<dc:type>Text</dc:type><dc:identifier>{base}articles/{a.get('slug','')}/</dc:identifier>"
+    f"<dc:creator>{html.escape(a.get('author',''))}</dc:creator>"
+    + "".join(f"<dc:subject>{html.escape(str(k))}</dc:subject>" for k in a.get("keywords",[]) or [])
+    + (f"<dc:description>{html.escape(str(a.get('abstract','')))}</dc:description>" if a.get("abstract") else "")
+    + f"<dc:publisher>{html.escape(name)}</dc:publisher><dc:language>en</dc:language>"
+    f"<dc:type>Text</dc:type><dc:identifier>{base}articles/{a.get('slug','')}/</dc:identifier>" +
+    (f"<dc:date>{html.escape(str(a.get('published_at','')))}</dc:date>" if a.get("published_at") else "") +
     f"<dc:rights>{license_name}</dc:rights></oai_dc:dc></metadata></record>"
     for a in arts)
 (R / "oai.xml").write_text(
@@ -274,10 +406,16 @@ records = "".join(
 entries = "".join(
     f"<entry><title>{html.escape(a.get('title',''))}</title>"
     f'<link href="{base}articles/{a.get("slug","")}/"/>'
-    f"<id>{base}articles/{a.get('slug','')}/</id></entry>" for a in arts)
+    f'<link rel="alternate" type="application/pdf" href="{base}articles/{a.get("slug","")}/article.pdf"/>'
+    f"<id>{base}articles/{a.get('slug','')}/</id>"
+    + (f"<author><name>{html.escape(str(a.get('author','')))}</name></author>" if a.get("author") else "")
+    + "".join(f'<category term="{html.escape(str(k))}"/>' for k in a.get("keywords",[]) or [])
+    + (f"<summary>{html.escape(str(a.get('abstract','')))}</summary>" if a.get("abstract") else "")
+    + (f"<published>{html.escape(str(a.get('published_at','')))}</published><updated>{html.escape(str(a.get('published_at','')))}</updated>" if a.get("published_at") else "")
+    + f"<rights>{license_name}</rights></entry>" for a in arts)
 (R / "feed.xml").write_text(
     '<?xml version="1.0" encoding="UTF-8"?>\n<feed xmlns="http://www.w3.org/2005/Atom">'
     f"<title>{name}</title><link href=\"{base}\"/><id>{base}</id>"
     f"<updated>{datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')}</updated>"
     f"<rights>{license_name}</rights>{entries}</feed>\n", encoding="utf-8")
-print("index.html", len(page), "sources/policies/robots/sitemap/oai/feed ok")
+print("index.html", len(page), "scoreboard/sources/policies/robots/sitemap/oai/feed ok")

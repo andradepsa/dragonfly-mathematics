@@ -5,19 +5,24 @@ same batch: duplicate slug, similar title, similar abstract - the same paper
 with a different name does not pass) -> mints URN (append-only
 registry, numbers are never reused) -> standard showcase page + professional
 LaTeX + PDF compiled from it -> publishing test -> index + sitemap + feed +
-OAI + statistics page + report. English only. Maximum 5 articles per batch;
-extras stay in the inbox for the next window (deferred, never lost).
+OAI + statistics page + report. English only. Maximum 500 articles per batch (Paulo, 2026-12-20);
+extras stay in the inbox for the next batch (deferred, never lost).
+GitHub safety: one batch = one commit/push per repository; pushes are
+spaced >=10 minutes (max 6/hour/repo, below the GitHub Pages soft limit)
+by glm_bridge/workflow concurrency, never 50 separate pushes.
 A rejected article leaves nothing behind: its generated folder is removed,
 so a failed paper is never half-published. A malformed JSON rejects only
 itself, never the whole batch.
 Usage: python3 program/publish_batch.py [--test]  (--test writes to test/, mints nothing real)"""
 import json,sys,shutil,pathlib,subprocess
 sys.path.insert(0,str(pathlib.Path(__file__).parent))
-from common import R,CFG,norm
+from common import R,CFG,norm,published_iso,published_long
 from pre_test_article import validate,fingerprint,sim
 from verify_publication import verify
 from generate_article import generate
-MAX_PER_BATCH=5
+_PUB=CFG.get('publishing',{})
+MAX_PER_BATCH=int(_PUB.get('max_per_batch',500))
+MAX_BATCH_BYTES=int(_PUB.get('max_batch_inbox_mb',100))*1024*1024
 def similarity_errors(a,known):
     """known: list of dicts with slug/title/abstract_fingerprint."""
     errors=[]; toks=set(norm(a.get("title",""))); fp=set(fingerprint(a))
@@ -36,8 +41,13 @@ def main():
     reg_path=R/"identifier-registry.json"
     reg=json.loads(reg_path.read_text(encoding="utf-8")) if reg_path.exists() else {"next":1,"articles":{}}
     inbox=sorted((R/"article-inbox").glob("*.json"))
-    deferred=[f.name for f in inbox[MAX_PER_BATCH:]]
-    inbox=inbox[:MAX_PER_BATCH]
+    selected=[]; deferred=[]; total_bytes=0
+    for f in inbox:  # 500/batch + size cap: extras deferred, never lost
+        size=f.stat().st_size
+        if len(selected)<MAX_PER_BATCH and total_bytes+size<=MAX_BATCH_BYTES:
+            selected.append(f); total_bytes+=size
+        else: deferred.append(f.name)
+    inbox=selected
     approved=[]; rejected=[]
     known=list(reg["articles"].values())
     for f in inbox:
@@ -75,6 +85,8 @@ def main():
             rejected.append({"file":f.name,"reasons":errors}); continue
         entry={"slug":a["slug"],"title":a["title"],"discipline":a["discipline"],"bncc":a.get("bncc",""),
                "article_type":a.get("article_type",""),"author":a["author"],"orcid":a["orcid"],
+               "published_at":published_iso(a),"published_long":published_long(a),
+               "abstract":a.get("abstract",""),"keywords":a.get("keywords",[]),
                "abstract_fingerprint":fingerprint(a),**ids}
         approved.append({k:v for k,v in entry.items() if k!="abstract_fingerprint"})
         known.append(entry)  # anti-repetition also inside this batch
@@ -90,7 +102,7 @@ def main():
         # Total automation: one approved JSON updates the whole site by
         # itself (home, articles list, sitemap, feed, OAI, statistics page).
         subprocess.run([sys.executable,"program/generate_showcase.py"],cwd=R,check=True,capture_output=True,text=True)
-    report={"approved":approved,"rejected":rejected,"deferred":deferred,"test":test}
+    report={"approved":approved,"rejected":rejected,"deferred":deferred,"test":test,"max_per_batch":MAX_PER_BATCH,"batch_inbox_bytes":total_bytes,"github_safety":"one commit/push per batch; >=10 min between pushes; max 6 pushes/hour/repository"}
     (base/"latest-report.json").parent.mkdir(parents=True,exist_ok=True)
     (base/"latest-report.json").write_text(json.dumps(report,ensure_ascii=False,indent=2),encoding="utf-8")
     print(json.dumps(report,ensure_ascii=False,indent=2))

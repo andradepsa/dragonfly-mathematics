@@ -14,6 +14,35 @@ import html,pathlib,json,os,re,shutil,subprocess,urllib.parse
 from verify_publication import ref_text
 from common import R,CFG,published_iso,published_long,published_citation_date
 def esc(s): return html.escape(str(s))
+def article_base(a):
+    """Canonical base of the discipline site that actually hosts the article.
+    Central config points at d-fly.pages.dev (showcase); an article lives on
+    its discipline repository site, so canonical/citation/OG URLs must use
+    that base even when generated from the central folder (SEO-max gate)."""
+    if CFG.get("discipline")==a.get("discipline") and CFG.get("site_base"):
+        return CFG["site_base"].rstrip("/")
+    for proj in CFG.get("projects",[]) or []:
+        if proj.get("discipline")==a.get("discipline") and proj.get("url"):
+            return proj["url"].rstrip("/")
+    return CFG["site_base"].rstrip("/")
+def meta_description(a, limit=160):
+    t=" ".join(str(a.get("abstract","")).split())
+    if len(t)<=limit: return t
+    cut=t[:limit-1].rsplit(" ",1)[0].rstrip(",;:.")
+    return cut+"\u2026"
+def _min_css(css):
+    css=re.sub(r"/\*.*?\*/","",css,flags=re.S)
+    css=re.sub(r"\s+"," ",css)
+    css=re.sub(r"\s*([{}:;,>])\s*",r"\1",css)
+    css=css.replace(";}", "}").strip()
+    return css
+def _ref_html(r):
+    t=esc(ref_text(r))
+    t=re.sub(r"(https://doi\.org/[^\s&lt;]+)",
+             r'<a href="\1" rel="noopener">\1</a>',t)
+    t=re.sub(r'(?<!href=")(https://(?!doi\.org/)[^\s&lt;]+)',
+             r'<a href="\1" rel="noopener">\1</a>',t)
+    return t
 def tex_esc(s):
     s=str(s)
     s=s.replace("\\","\x00").replace("&",r"\&").replace("%",r"\%").replace("$",r"\$")
@@ -236,7 +265,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offse
 .skip{position:absolute;left:-9999px;top:0;background:var(--gold);color:#14100a;padding:8px 14px;border-radius:0 0 10px 0;font-weight:700;z-index:50}
 .skip:focus{left:0}
 #progress{position:fixed;inset:0 auto auto 0;height:3px;width:0;background:linear-gradient(90deg,var(--gold-d),var(--gold-hi));z-index:60}
-.topbar{border-bottom:1px solid var(--border);background:rgba(11,14,23,.88);backdrop-filter:blur(8px);position:sticky;top:0;z-index:40}
+.topbar{border-bottom:1px solid var(--border);background:#0b0e17;position:sticky;top:0;z-index:40}
 .topbar-in{max-width:1180px;margin:auto;padding:12px 20px;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
 .brand{font-weight:800;letter-spacing:.04em;color:var(--text);font-size:1.02rem}
 .brand .fly{color:var(--gold)}
@@ -255,7 +284,7 @@ margin:0 0 18px;font-weight:700;letter-spacing:-.01em}
 .byline{display:flex;gap:10px 22px;flex-wrap:wrap;color:var(--muted);font-size:.98rem;margin-bottom:6px}
 .byline strong{color:var(--text)}
 .actions{display:flex;gap:10px;flex-wrap:wrap;margin:22px 0 30px}
-.btn{display:inline-flex;align-items:center;gap:8px;padding:11px 18px;border-radius:12px;border:1px solid var(--border);
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:11px 18px;border-radius:12px;border:1px solid var(--border);
 background:var(--card2);color:var(--text);font:inherit;font-weight:650;font-size:.95rem;cursor:pointer}
 .btn:hover{border-color:rgba(245,166,35,.55);color:var(--gold-hi);text-decoration:none}
 .btn.primary{background:linear-gradient(180deg,var(--gold-hi),var(--gold));color:#1a1206;border-color:transparent}
@@ -318,7 +347,13 @@ footer{border-top:1px solid var(--border);margin-top:44px}
 .foot-in{max-width:1180px;margin:auto;padding:26px 20px 40px;color:var(--muted);display:flex;gap:12px 26px;flex-wrap:wrap;font-size:.93rem}
 .foot-in nav{margin-left:auto;display:flex;gap:16px;flex-wrap:wrap}
 @media(max-width:640px){.wrap{padding:24px 16px 6px}.abstract{padding:20px}.sec p{font-size:1.04rem}.btn{padding:10px 14px}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}#progress{display:none}}
+.sec,.finish{content-visibility:auto;contain-intrinsic-size:auto 700px}
+.keywords ul{display:flex;gap:8px;flex-wrap:wrap;list-style:none;margin:0;padding:0}
+.sharelinks{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.sharelinks a{padding:8px 13px;border:1px solid var(--border);border-radius:999px;font-size:.88rem;color:var(--body);background:rgba(255,255,255,.04)}
+.sharelinks a:hover{color:var(--gold-hi);border-color:rgba(245,166,35,.55);text-decoration:none}
+@media(forced-colors:active){.btn,.badge,.chip,.panel,.abstract{border:1px solid CanvasText}a{color:LinkText}}
 @media print{.topbar,.actions,aside,.finish,#progress{display:none!important}body{background:#fff;color:#111}
 .sec p,.abstract p,ol.refs li{color:#222}.abstract,.panel{box-shadow:none}}
 """
@@ -354,7 +389,7 @@ def _floats_html(a):
     for f in a.get("figures", []) or []:
         if f.get("file"):
             fn += 1
-            out.append(f'<figure class="float"><img src="{esc(f["file"])}" alt="{esc(f.get("caption",""))}" loading="lazy">'
+            out.append(f'<figure class="float"><img src="{esc(f["file"])}" alt="{esc(f.get("caption",""))}" loading="lazy" decoding="async" fetchpriority="low">'
                        f'<figcaption><strong>Figure {fn}.</strong> {esc(f.get("caption",""))} '
                        f'<em>Source: {esc(f.get("source",""))}</em></figcaption></figure>')
     for t in a.get("tables", []) or []:
@@ -363,9 +398,8 @@ def _floats_html(a):
             tn += 1
             head = "".join(f"<th scope=\"col\">{esc(c)}</th>" for c in rows[0])
             body = "".join("<tr>" + "".join(f"<td>{esc(c)}</td>" for c in row) + "</tr>" for row in rows[1:])
-            out.append(f'<div class="tablewrap"><table><thead><tr>{head}</tr></thead><tbody>{body}</tbody></table>'
-                       f'<p class="tabcap"><strong>Table {tn}.</strong> {esc(t.get("caption",""))} '
-                       f'<em>Source: {esc(t.get("source",""))}</em></p></div>')
+            out.append(f'<div class="tablewrap"><table><caption class="tabcap"><strong>Table {tn}.</strong> {esc(t.get("caption",""))} '
+                       f'<em>Source: {esc(t.get("source",""))}</em></caption><thead><tr>{head}</tr></thead><tbody>{body}</tbody></table></div>')
     for eq in a.get("equations", []) or []:
         pretty = str(eq).replace(r"\geq", "≥").replace(r"\leq", "≤").replace(r"\times", "×")
         out.append(f'<div class="equation" role="math" aria-label="{esc(eq)}">{esc(pretty)}</div>')
@@ -387,7 +421,7 @@ def generate(a, ids, base=R):
             f'{_para_html(s["text"], link_cites_after=70)}</section>')
     toc_items.append('<li><a href="#declarations">Declarations</a></li>')
     toc_items.append('<li><a href="#references">References</a></li>')
-    refs = "".join(f'<li id="ref-{i}">{esc(ref_text(r))}</li>' for i, r in enumerate(a["references"], 1))
+    refs = "".join(f'<li id="ref-{i}">{_ref_html(r)}</li>' for i, r in enumerate(a["references"], 1))
     decl_order = ["ethics", "funding", "conflict_of_interest", "data_availability",
                   "author_contributions", "license"]
     decl = a.get("declarations", {})
@@ -395,63 +429,151 @@ def generate(a, ids, base=R):
     decl_html = ('<section class="sec" id="declarations"><h2>Declarations</h2><dl class="decl">'
                  + "".join(f'<div><dt>{esc(k.replace(chr(95), chr(32)).title())}</dt><dd>{esc(decl[k])}</dd></div>'
                            for k in decl_keys) + "</dl></section>")
-    keywords = "".join(f'<span class="chip">{esc(k)}</span>' for k in a["keywords"])
+    keywords = "<ul>" + "".join(f'<li class="chip">{esc(k)}</li>' for k in a["keywords"]) + "</ul>"
     badges = f'<span class="badge">{esc(journal)}</span>'
     if atype: badges += f'<span class="badge plain">{esc(atype)}</span>'
     if a.get("bncc"): badges += f'<span class="badge plain">BNCC {esc(a["bncc"])}</span>'
     for c in a.get("classification", []) or []:
         badges += f'<span class="badge plain">{esc(c)}</span>'
-    ld = json.dumps({"@context": "https://schema.org", "@type": "ScholarlyArticle",
-        "headline": a["title"],
-        "author": {"@type": "Person", "name": a["author"], "identifier": CFG["author_orcid_url"]},
-        "abstract": a["abstract"], "keywords": a["keywords"],
-        "license": CFG.get("license_url", "https://creativecommons.org/licenses/by/4.0/"),
-        "isAccessibleForFree": True, "datePublished": published_iso(a),
-        "identifier": [ids["urn"]]}).replace("</", "<\\/")
+    js = lambda v: html.escape(json.dumps(v, ensure_ascii=False), quote=True)
+    abase = article_base(a)
+    canonical = f"{abase}/articles/{a['slug']}/"
+    pdf_url = canonical + "article.pdf"; tex_url = canonical + "article.tex"
+    desc = meta_description(a)
+    license_url = CFG.get("license_url", "https://creativecommons.org/licenses/by/4.0/")
+    ld = json.dumps({"@context": "https://schema.org", "@graph": [
+        {"@type": "ScholarlyArticle", "@id": canonical + "#article",
+         "mainEntityOfPage": canonical, "url": canonical,
+         "headline": a["title"], "name": a["title"], "description": desc,
+         "abstract": a["abstract"], "keywords": a["keywords"],
+         "inLanguage": "en", "articleSection": a["discipline"], "wordCount": words,
+         "author": {"@type": "Person", "@id": CFG["author_orcid_url"],
+                    "name": a["author"], "identifier": CFG["author_orcid_url"],
+                    "sameAs": [CFG["author_orcid_url"]]},
+         "publisher": {"@type": "Organization", "name": "Dragonfly",
+                       "url": "https://d-fly.pages.dev/"},
+         "isPartOf": {"@type": "Periodical", "name": journal, "url": abase + "/"},
+         "license": license_url, "isAccessibleForFree": True,
+         "image": "https://d-fly.pages.dev/og-image.png",
+         "datePublished": published_iso(a), "dateModified": published_iso(a),
+         "identifier": [{"@type": "PropertyValue", "propertyID": "URN",
+                         "value": ids["urn"]}],
+         "encoding": [
+             {"@type": "MediaObject", "encodingFormat": "application/pdf",
+              "contentUrl": pdf_url},
+             {"@type": "MediaObject", "encodingFormat": "application/x-tex",
+              "contentUrl": tex_url}]},
+        {"@type": "BreadcrumbList", "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": "Dragonfly",
+             "item": "https://d-fly.pages.dev/"},
+            {"@type": "ListItem", "position": 2, "name": journal,
+             "item": abase + "/"},
+            {"@type": "ListItem", "position": 3, "name": a["title"],
+             "item": canonical}]}]},
+        ensure_ascii=False).replace("</", "<\\/")
+    _q = lambda v: urllib.parse.quote(str(v), safe="")
+    share_links = "".join(
+        f'<a href="{u}" target="_blank" rel="noopener" '
+        f'onclick="dgStatsEvent({js(a["slug"])},{js(a["discipline"])},\'share\')">{label}</a>'
+        for label, u in [
+            ("Share on X", f"https://twitter.com/intent/tweet?text={_q(a['title'])}&url={_q(canonical)}"),
+            ("LinkedIn", f"https://www.linkedin.com/sharing/share-offsite/?url={_q(canonical)}"),
+            ("WhatsApp", f"https://wa.me/?text={_q(a['title'] + ' ' + canonical)}"),
+            ("E-mail", f"mailto:?subject={_q(a['title'])}&body={_q(canonical)}")])
     stats_base = "https://d-fly.pages.dev"
     def dl(file):
         q = urllib.parse.urlencode({"slug": a["slug"], "discipline": a["discipline"], "file": file,
-            "to": f"{CFG['site_base']}/articles/{a['slug']}/article.{file}"})
+            "to": f"{canonical}article.{file}"})
         return f"{stats_base}/download?{q}"
     dl_pdf, dl_tex = dl("pdf"), dl("tex")
-    js = lambda v: html.escape(json.dumps(v, ensure_ascii=False), quote=True)
     cite_text = f"{a['title']}. {journal}. Published {published_long(a)}. {ids['urn']}"
     page = f"""<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{esc(a['title'])} | Dragonfly {esc(a['discipline'])}</title><meta name="description" content="{esc(a['abstract'][:170])}">
-<link rel="canonical" href="{CFG['site_base']}/articles/{a['slug']}/">
+<title>{esc(a['title'])} | {esc(journal)}</title>
+<meta name="description" content="{esc(desc)}">
+<meta name="author" content="{esc(a['author'])}">
+<meta name="keywords" content="{esc(', '.join(a['keywords']))}">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+<link rel="canonical" href="{canonical}">
+<link rel="alternate" hreflang="en" href="{canonical}">
+<link rel="alternate" hreflang="x-default" href="{canonical}">
+<link rel="alternate" type="application/pdf" title="PDF" href="{pdf_url}">
+<link rel="alternate" type="application/x-tex" title="LaTeX source" href="{tex_url}">
+<link rel="alternate" type="application/atom+xml" title="{esc(journal)} articles" href="{abase}/feed.xml">
+<link rel="sitemap" type="application/xml" href="{abase}/sitemap.xml">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='42' fill='%23f5a623'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://d-fly.pages.dev" crossorigin>
+<link rel="dns-prefetch" href="https://d-fly.pages.dev">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="{esc(journal)}">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="{esc(a['title'])}">
+<meta property="og:description" content="{esc(desc)}">
+<meta property="og:url" content="{canonical}">
+<meta property="article:author" content="{CFG['author_orcid_url']}">
+<meta property="article:section" content="{esc(a['discipline'])}">
+<meta property="article:published_time" content="{published_iso(a)}">
+<meta property="article:modified_time" content="{published_iso(a)}">
+{''.join(f'<meta property="article:tag" content="{esc(k)}">' for k in a['keywords'])}
+<meta property="og:image" content="https://d-fly.pages.dev/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Dragonfly — scientific articles">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://d-fly.pages.dev/og-image.png">
+<meta name="twitter:title" content="{esc(a['title'])}">
+<meta name="twitter:description" content="{esc(desc)}">
+<meta name="DC.title" content="{esc(a['title'])}">
+<meta name="DC.creator" content="{esc(a['author'])}">
+<meta name="DC.subject" content="{esc(', '.join(a['keywords']))}">
+<meta name="DC.description" content="{esc(desc)}">
+<meta name="DC.publisher" content="{esc(journal)}">
+<meta name="DC.language" content="en">
+<meta name="DC.type" content="Text">
+<meta name="DC.identifier" content="{esc(ids['urn'])}">
+<meta name="DC.rights" content="CC BY 4.0">
+<meta name="DC.date" content="{published_iso(a)}">
+<meta name="citation_journal_title" content="{esc(journal)}">
+<meta name="citation_language" content="en">
+<meta name="citation_title" content="{esc(a['title'])}">
+<meta name="citation_author" content="{esc(a['author'])}">
+<meta name="citation_author_orcid" content="{CFG['author_orcid_url']}">
+<meta name="citation_date" content="{published_citation_date(a)}">
+<meta name="citation_publication_date" content="{published_citation_date(a)}">
+<meta name="citation_online_date" content="{published_citation_date(a)}">
+<meta name="citation_abstract_html_url" content="{canonical}">
+<meta name="citation_fulltext_html_url" content="{canonical}">
+<meta name="citation_pdf_url" content="{pdf_url}">
+{''.join(f'<meta name="citation_keywords" content="{esc(k)}">' for k in a['keywords'])}
 <script type="application/ld+json">{ld}</script>
-<meta name="citation_journal_title" content="Dragonfly {esc(a['discipline'])}"><meta name="citation_language" content="en"><meta name="citation_pdf_url" content="{CFG['site_base']}/articles/{a['slug']}/article.pdf">
-<meta name="citation_title" content="{esc(a['title'])}"><meta name="citation_author" content="{esc(a['author'])}"><meta name="citation_author_orcid" content="{CFG['author_orcid_url']}">
-<meta name="citation_date" content="{published_citation_date(a)}"><meta name="citation_publication_date" content="{published_citation_date(a)}"><meta name="citation_online_date" content="{published_citation_date(a)}">
-<meta name="DC.date" content="{published_iso(a)}"><meta property="article:published_time" content="{published_iso(a)}">
 <meta name="theme-color" content="#0b0e17">
-<style>{ARTICLE_CSS}</style></head>
+<style>{_min_css(ARTICLE_CSS)}</style></head>
 <body>
 <a class="skip" href="#main">Skip to main content</a>
 <div id="progress" aria-hidden="true"></div>
 <header class="topbar"><div class="topbar-in">
-<a class="brand" href="../../"><span class="fly">🪰</span> Dragonfly</a>
+<a class="brand" href="../../" aria-label="Dragonfly home"><span class="fly" aria-hidden="true">🪰</span> Dragonfly</a>
 <span class="crumbs"><a href="../../">Dragonfly {esc(a['discipline'])}</a> › Article</span>
 <nav aria-label="Site"><a href="../../">All articles</a><a href="../../stats.html">Statistics</a><a href="../../scoreboard.html">Scoreboard</a><a href="../../policies.html">Policies</a></nav>
 </div></header>
 <div class="wrap">
 <div class="hero">
 <div class="kicker">{badges}</div>
-<h1>{esc(a['title'])}</h1>
+<h1 id="article-title">{esc(a['title'])}</h1>
 <p class="byline"><span><strong>{esc(a['author'])}</strong></span>
-<span>ORCID <a href="{CFG['author_orcid_url']}">{CFG['author_orcid']}</a></span>
+<span>ORCID <a rel="author noopener" href="{CFG['author_orcid_url']}">{CFG['author_orcid']}</a></span>
 <span>Published <time datetime="{published_iso(a)}">{published_long(a)}</time></span>
 <span>{words:,} words · about {minutes} min read</span></p>
 <div class="actions">
-<a class="btn primary" href="{dl_pdf}">⬇ Download PDF</a>
-<a class="btn" href="{dl_tex}">⬇ LaTeX source</a>
+<a class="btn primary" href="{dl_pdf}" aria-label="Download PDF (10 to 15 pages)"><span aria-hidden="true">⬇</span> Download PDF</a>
+<a class="btn" href="{dl_tex}" aria-label="Download LaTeX source"><span aria-hidden="true">⬇</span> LaTeX source</a>
 <button class="btn" type="button" onclick="dgCopyCitation({js(a['slug'])},{js(a['discipline'])},{js(cite_text)})">Copy citation</button>
 <button class="btn" type="button" onclick="dgShare({js(a['slug'])},{js(a['discipline'])},{js(a['title'])})">Share</button>
 </div>
+<nav class="sharelinks" aria-label="Share this article">{share_links}</nav>
 </div>
 <div class="layout">
-<main id="main"><article>
+<main id="main"><article aria-labelledby="article-title">
 <section class="abstract" aria-labelledby="abstract-h"><h2 id="abstract-h">Abstract</h2>
 <p>{esc(a['abstract'])}</p>
 <div class="keywords"><span class="lab">Keywords</span>{keywords}</div>
@@ -466,7 +588,7 @@ def generate(a, ids, base=R):
 <div id="dg-score" aria-live="polite"></div>
 </div>
 </article></main>
-<aside>
+<aside aria-label="Article tools and information">
 <nav class="panel" aria-label="Contents"><h2>Contents</h2><ol>{''.join(toc_items)}</ol></nav>
 <section class="panel" aria-label="Article information"><h2>Article information</h2><dl>
 <div><dt>Journal</dt><dd>{esc(journal)}</dd></div>
@@ -489,11 +611,12 @@ def generate(a, ids, base=R):
 <span>Dragonfly {esc(a['discipline'])} — scientific publishing by Paulo Sérgio de Andrade · ORCID <a href="{CFG['author_orcid_url']}">{CFG['author_orcid']}</a> · CC BY 4.0</span>
 <nav aria-label="Footer"><a href="../../">All articles</a><a href="../../stats.html">Statistics</a><a href="../../policies.html">Policies</a><a href="https://www.matematico10.com.br/">matematico10.com.br</a></nav>
 </div></footer>
-<script src="../../game.js"></script><script src="../../stats.js"></script>
+<script defer src="../../game.js"></script><script defer src="../../stats.js"></script>
 <script>
-addEventListener("scroll",function(){{var h=document.documentElement;
+var _t=false;addEventListener("scroll",function(){{if(_t)return;_t=true;
+requestAnimationFrame(function(){{_t=false;var h=document.documentElement;
 var p=h.scrollHeight>innerHeight?100*scrollY/(h.scrollHeight-innerHeight):0;
-document.getElementById("progress").style.width=Math.min(100,Math.max(0,p))+"%";}},{{passive:true}});
+document.getElementById("progress").style.width=Math.min(100,Math.max(0,p))+"%";}});}},{{passive:true}});
 </script>
 </body></html>"""
     (d / "index.html").write_text(page, encoding="utf-8")

@@ -142,3 +142,18 @@ ARIA labels), print stylesheet, reading-progress bar. Dark site colors
 (#0b0e17 / #121827 / gold #f5a623). Any layout change is made in the central
 generator, tested first on the test article, then synced to all 14 disciplines
 with `python3 program/generate_projects.py`.
+
+## SEO maximum + visibility beyond SEO (article page)
+Canonical, citation_pdf_url, OG/Twitter, DC.*, citation_* and JSON-LD
+(ScholarlyArticle + BreadcrumbList graph) always point at the discipline
+site that hosts the article (never the d-fly showcase), meta description
+50-160 chars, robots index/follow with max-snippet:-1, exactly one h1.
+Visibility: Atom feed autodiscovery + sitemap link + PDF/LaTeX alternates
+in the head, share links (X/LinkedIn/WhatsApp/e-mail, counted), sitemap
+with lastmod, Atom entries with summary/author/categories/PDF link, OAI
+records with dc:subject/dc:description. Speed: system fonts only (no
+webfont), minified inline CSS, deferred stats/game scripts, preconnect to
+the statistics origin, lazy/async figures, content-visibility sections.
+Accessibility: skip link, landmarks, labelled controls, 44px targets,
+focus-visible, reduced-motion and forced-colors support, justified text.
+The publication test fails closed on any of these.

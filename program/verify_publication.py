@@ -70,9 +70,22 @@ def verify(a,ids,base):
         for sec in a["sections"]:
             if sec["title"] not in flat: e.append(f"PDF missing section: {sec['title']}")
         if a["author"] in flat: e.append("author name must not appear in the paper (journal name + ORCID only)")
+    from generate_article import article_base
+    _canon=f"{article_base(a)}/articles/{a['slug']}/"
     for label,needle in [("title",html.escape(a["title"])),("author",a["author"]),("ORCID",CFG["author_orcid"]),
         ("abstract",html.escape(a["abstract"][:80])),("URN",ids["urn"]),
-        ("canonical",f"{CFG['site_base']}/articles/{a['slug']}/"),("citation meta","citation_title"),
+        ("canonical (discipline site, not showcase)",f'rel="canonical" href="{_canon}"'),
+        ("citation_pdf_url discipline",f'name="citation_pdf_url" content="{_canon}article.pdf"'),
+        ("citation meta","citation_title"),
+        ("robots max snippet",'name="robots" content="index,follow,max-image-preview:large,max-snippet:-1'),
+        ("OG article",'property="og:type" content="article"'),("OG url canonical",f'property="og:url" content="{_canon}"'),
+        ("Twitter card",'name="twitter:card" content="summary_large_image"'),("OG image",'property="og:image"'),("DC.title",'name="DC.title"'),
+        ("citation abstract url",f'name="citation_abstract_html_url" content="{_canon}"'),
+        ("BreadcrumbList JSON-LD","BreadcrumbList"),("ScholarlyArticle graph",'"@graph"'),
+        ("Atom autodiscovery",'type="application/atom+xml"'),("sitemap discovery",'rel="sitemap"'),
+        ("PDF alternate",'type="application/pdf"'),("LaTeX alternate",'type="application/x-tex"'),
+        ("share links visibility","Share on X"),("deferred stats script",'<script defer src="../../stats.js">'),
+        ("justified text","text-align:justify"),("single h1 marker",'<h1 id="article-title">'),
         ("JSON-LD ScholarlyArticle","ScholarlyArticle"),("license","CC BY 4.0"),("game","dgComplete"),
         ("declarations","Data Availability"),("references heading","References"),
         ("statistics box","dg-stats"),("statistics script","stats.js"),
@@ -91,7 +104,7 @@ def verify(a,ids,base):
         if s["title"] not in tex: e.append(f"LaTeX missing section: {s['title']}")
     for r in a["references"]:
         t=ref_text(r)
-        if html.escape(t[:60]) not in h: e.append(f"page missing reference: {t[:60]}")
+        if html.escape(t.split(" http")[0][:60]) not in h: e.append(f"page missing reference: {t[:60]}")
     for label,needle in [("title",a["title"][:60]),("journal name",journal),("ORCID",CFG["author_orcid"]),
         ("URN",ids["urn"]),
         ("abstract box","Abstract"),("keywords","Keywords:"),("declarations","Declarations"),
@@ -103,6 +116,12 @@ def verify(a,ids,base):
         if needle not in tex: e.append(f"LaTeX missing {label}")
     if a["author"] in tex: e.append("author name must not appear in the LaTeX paper (journal name + ORCID only)")
     if '<html lang="en">' not in h: e.append("page lang is not en")
+    if h.count("<h1")!=1: e.append(f"page must have exactly one h1: {h.count('<h1')}")
+    _dm=re.search(r'<meta name="description" content="([^"]*)"',h)
+    if not _dm or not (50<=len(html.unescape(_dm.group(1)))<=160):
+        e.append("meta description must be 50-160 chars (SEO)")
+    if "d-fly.pages.dev/articles/" in h and "d-fly.pages.dev" not in _canon:
+        e.append("canonical/citation URLs point at showcase, not discipline site (SEO)")
     for x in ("lorem","placeholder","TODO"):
         if x in h or x in tex: e.append(f"placeholder in output: {x}")
     return e
