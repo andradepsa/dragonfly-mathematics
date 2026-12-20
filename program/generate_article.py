@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Generate the article showcase page (HTML) + professional LaTeX + PDF
-compiled from that LaTeX, with ARK/Handle/URN. English only.
+compiled from that LaTeX, with URN. English only.
 
 The PDF is ALWAYS compiled from article.tex (Tectonic/XeLaTeX/LuaLaTeX/
 pdfLaTeX). There is no plain-text fallback: if no LaTeX compiler is found,
@@ -106,8 +106,6 @@ def build_tex(a,ids):
     cite=f"{a['title']}. {journal}."
     tex=r"""% Dragonfly article - professional LaTeX, compiled to article.pdf.
 % Journal: __JOURNAL__ (no author name in the paper; ORCID only).
-% ARK: __ARK__
-% Handle: __HANDLE__
 % URN: __URN__
 % ORCID: __ORCID_URL__
 \documentclass[11pt,a4paper]{article}
@@ -185,8 +183,6 @@ __ABSTRACT__
   left=10pt,right=10pt,top=7pt,bottom=7pt]
 \footnotesize\raggedright
 \textbf{Article identifiers}\\[2pt]
-ARK: \texttt{__ARK__}\\
-Handle: \texttt{__HANDLE__}\\
 URN: \texttt{__URN__}\\[3pt]
 \textbf{How to cite:} __CITE__ \texttt{__URN__}\\[3pt]
 \textbf{License:} CC BY 4.0 (\url{https://creativecommons.org/licenses/by/4.0/})
@@ -216,7 +212,7 @@ __REFERENCES__
       "__KEYWORDS__":tex_esc(", ".join(a["keywords"])),
       "__ABSTRACT__":tex_body(a["abstract"]),
       "__META_LINE__":(r"\vspace{3pt}{\small\color{dggray}%s\par}"%tex_esc(" · ".join(meta))) if meta else "",
-      "__ARK__":tex_esc(ids["ark"]),"__HANDLE__":tex_esc(ids["handle"]),"__URN__":tex_esc(ids["urn"]),
+      "__URN__":tex_esc(ids["urn"]),
       "__CITE__":tex_esc(cite),"__SECTIONS__":secs,"__FLOATS__":floats,
       "__DECLARATIONS__":decl_tex,"__REFERENCES__":"\n".join(refs)}
     for k,v in repl.items(): tex=tex.replace(k,v)
@@ -227,7 +223,7 @@ def generate(a,ids,base=R):
     refs="".join(f"<li>{esc(ref_text(r))}</li>" for r in a["references"])
     decl=a.get("declarations",{})
     decl_html="<h2>Declarations</h2><ul>"+"".join(f"<li><strong>{esc(k.replace(chr(95),chr(32)).title())}:</strong> {esc(v)}</li>" for k,v in decl.items())+"</ul>"
-    ld=json.dumps({"@context":"https://schema.org","@type":"ScholarlyArticle","headline":a["title"],"author":{"@type":"Person","name":a["author"],"identifier":CFG["author_orcid_url"]},"abstract":a["abstract"],"keywords":a["keywords"],"license":CFG.get("license_url","https://creativecommons.org/licenses/by/4.0/"),"isAccessibleForFree":True,"identifier":[ids["ark"],ids["handle"],ids["urn"]]}).replace("</","<\\/")
+    ld=json.dumps({"@context":"https://schema.org","@type":"ScholarlyArticle","headline":a["title"],"author":{"@type":"Person","name":a["author"],"identifier":CFG["author_orcid_url"]},"abstract":a["abstract"],"keywords":a["keywords"],"license":CFG.get("license_url","https://creativecommons.org/licenses/by/4.0/"),"isAccessibleForFree":True,"identifier":[ids["urn"]]}).replace("</","<\\/")
     stats_base="https://d-fly.pages.dev"
     def dl(file):
         q=urllib.parse.urlencode({"slug":a["slug"],"discipline":a["discipline"],"file":file,
@@ -246,7 +242,7 @@ def generate(a,ids,base=R):
 <style>:root{{--bg:#0b0e17;--card:#121827;--text:#eaeef5;--muted:#8b99b5;--gold:#f5a623;--gold-d:#c47b10;--gold-hi:#ffc857;--border:rgba(255,255,255,.07);--shadow:0 8px 24px rgba(0,0,0,.45)}}*{{box-sizing:border-box}}body{{font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;background:var(--bg);color:var(--text);max-width:820px;margin:auto;padding:24px;line-height:1.6}}h1{{color:var(--gold)}}h2{{color:var(--gold-hi)}}a{{color:var(--gold)}}a:hover{{color:var(--gold-hi)}}section,footer{{background:var(--card);border:1px solid var(--border);border-radius:16px;box-shadow:var(--shadow);padding:16px 20px;margin:16px 0}}footer{{color:var(--muted)}}.ids{{background:var(--card);border:1px solid var(--border);box-shadow:var(--shadow);padding:12px;border-radius:12px;font-family:monospace;font-size:.9em;word-break:break-all}}</style></head>
 <body><nav><a href="../../">Dragonfly</a> · Dragonfly {esc(a['discipline'])} · {esc(a.get("article_type",""))} · BNCC {esc(a.get("bncc",""))}</nav>
 <h1>{esc(a['title'])}</h1><p><strong>{esc(a['author'])}</strong> · ORCID <a href="{CFG['author_orcid_url']}">{CFG['author_orcid']}</a></p>
-<div class="ids">ARK: {esc(ids['ark'])}<br>Handle: {esc(ids['handle'])}<br>URN: {esc(ids['urn'])}<br>ORCID: <a href="{CFG['author_orcid_url']}">{CFG['author_orcid_url']}</a></div>
+<div class="ids">URN: {esc(ids['urn'])}<br>ORCID: <a href="{CFG['author_orcid_url']}">{CFG['author_orcid_url']}</a></div>
 <h2>Abstract</h2><p>{esc(a['abstract'])}</p><p><strong>Keywords:</strong> {esc(', '.join(a['keywords']))}</p>
 {sections}{decl_html}<h2>References</h2><ol>{refs}</ol>
 <div id="dg-stats" class="ids" data-slug="{a['slug']}" data-discipline="{esc(a['discipline'])}" aria-live="polite">📊 Paper statistics loading…</div>

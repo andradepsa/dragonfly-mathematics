@@ -39,7 +39,7 @@ def verify(a,ids,base):
             if sec["title"] not in flat: e.append(f"PDF missing section: {sec['title']}")
         if a["author"] in flat: e.append("author name must not appear in the paper (journal name + ORCID only)")
     for label,needle in [("title",html.escape(a["title"])),("author",a["author"]),("ORCID",CFG["author_orcid"]),
-        ("abstract",html.escape(a["abstract"][:80])),("ARK",ids["ark"]),("Handle",ids["handle"]),("URN",ids["urn"]),
+        ("abstract",html.escape(a["abstract"][:80])),("URN",ids["urn"]),
         ("canonical",f"{CFG['site_base']}/articles/{a['slug']}/"),("citation meta","citation_title"),
         ("JSON-LD ScholarlyArticle","ScholarlyArticle"),("license","CC BY 4.0"),("game","dgComplete"),
         ("declarations","Data Availability"),("references heading","References"),
@@ -54,7 +54,7 @@ def verify(a,ids,base):
         t=ref_text(r)
         if html.escape(t[:60]) not in h: e.append(f"page missing reference: {t[:60]}")
     for label,needle in [("title",a["title"][:60]),("journal name",journal),("ORCID",CFG["author_orcid"]),
-        ("ARK",ids["ark"]),("Handle",ids["handle"]),("URN",ids["urn"]),
+        ("URN",ids["urn"]),
         ("abstract box","Abstract"),("keywords","Keywords:"),("declarations","Declarations"),
         ("references","References"),("bibliography","thebibliography"),("citations",r"\cite{"),
         ("geometry","geometry"),("hyperref metadata","pdftitle"),("masthead/header","fancyhead"),

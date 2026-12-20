@@ -2,7 +2,7 @@
 """Dragonfly automatic publishing (same inbox pattern as the question pages).
 Reads article-inbox/*.json -> pre-test -> anti-repetition (registry AND the
 same batch: duplicate slug, similar title, similar abstract - the same paper
-with a different name does not pass) -> mints ARK/Handle/URN (append-only
+with a different name does not pass) -> mints URN (append-only
 registry, numbers are never reused) -> standard showcase page + professional
 LaTeX + PDF compiled from it -> publishing test -> index + sitemap + feed +
 OAI + statistics page + report. English only. Maximum 5 articles per batch;
@@ -57,9 +57,7 @@ def main():
                     errors.append(f"figure file missing in article-inbox: {fig['file']}")
         if errors: rejected.append({"file":f.name,"reasons":errors}); continue
         n=reg["next"]+(len(approved) if test else 0); cd=CFG.get("discipline_code","a"); code=f"m10{cd}{n:06d}"
-        ids={"ark":f"ark:/{CFG['identifiers']['ark_naan']}/{code}",
-             "handle":f"{CFG['identifiers']['handle_prefix']}/{code}",
-             "urn":f"urn:{CFG['identifiers']['urn_namespace']}:article:{cd if cd!='a' else ''}{n:06d}"}
+        ids={             "urn":f"urn:{CFG['identifiers']['urn_namespace']}:article:{cd if cd!='a' else ''}{n:06d}"}
         out_dir=base/"articles"/a["slug"]
         pre_existing=out_dir.exists() and a["slug"] in reg["articles"]
         try:

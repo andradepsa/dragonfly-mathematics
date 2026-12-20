@@ -4,8 +4,7 @@
 Emits index.html + sources.html (theoretical base subpage) + policies.html + robots.txt + sitemap.xml + oai.xml
 (OAI-PMH Identify/ListRecords, Dublin Core) + feed.xml (Atom).
 Metadata: Dublin Core, Highwire citation_*, Open Graph, JSON-LD
-(schema.org Periodical). No invented registrations: ISSN/ARK NAAN/
-Handle prefix stay marked pending until really registered.
+(schema.org Periodical). No invented registrations: ISSN stays marked pending until really registered.
 English only.
 """
 import json, html, datetime
@@ -21,7 +20,7 @@ issn = CFG.get("issn", "PENDING-ISSN-REGISTRATION")
 license_url = CFG.get("license_url", "https://creativecommons.org/licenses/by/4.0/")
 license_name = CFG.get("license", "CC BY 4.0")
 desc = (f"{name}: a science communication website with scientific articles of up to "
-        "10 pages across 14 disciplines, in English, with ARK, Handle and URN, "
+        "10 pages across 14 disciplines, in English, with URN, "
         "open PDF and LaTeX.")
 cards = "".join(
     f'<li><a href="articles/{a.get("slug","")}/">{html.escape(a.get("title",""))}</a>'
@@ -125,13 +124,13 @@ page = f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name
 <meta name="theme-color" content="#0b0e17">
 {head_extra}
 <style>{CSS}</style></head>
-<body><a class="skip" href="#main">Skip to main content</a><header><h1>🪰 {name}</h1><p><strong>A science communication website</strong> with scientific articles of up to 10 pages, across 14 disciplines, in English (ORCID <a href="{orcid_url}">{orcid}</a>). Every article carries three persistent identifiers — <strong>ARK, Handle and URN</strong> — with open PDF and LaTeX files.</p></header>
+<body><a class="skip" href="#main">Skip to main content</a><header><h1>🪰 {name}</h1><p><strong>A science communication website</strong> with scientific articles of up to 10 pages, across 14 disciplines, in English (ORCID <a href="{orcid_url}">{orcid}</a>). Every article carries one persistent identifier — <strong>URN</strong> — with open PDF and LaTeX files.</p></header>
 {nav}<main id="main">
 <div id="dg-score" aria-live="polite"></div><script src="game.js"></script>
 <h2>🎮 Game</h2><p>Every article you read is a mission: <strong>+100 points</strong>, level up and earn badges — first article, 10 articles and all 14 disciplines.</p>
 <h2>Disciplines</h2><ul class="grid">{disc}</ul>
 <h2>Articles</h2><ul id="dg-articles">{cards}</ul><script>function dgEsc(s){{return String(s||"").replace(/[&<>"]/g,function(c){{return{{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}}[c]}})}}fetch("projects.json").then(r=>r.json()).then(ps=>Promise.all(ps.map(p=>fetch(p.articles_json).then(r=>r.ok?r.json():[]).catch(()=>[]).then(as=>as.map(a=>({{...a,base:p.url}})))))).then(all=>{{const l=all.flat();if(l.length)document.getElementById("dg-articles").innerHTML=l.map(a=>`<li><a href="${{a.base}}articles/${{encodeURIComponent(a.slug)}}/">${{dgEsc(a.title)}}</a> — Dragonfly ${{dgEsc(a.discipline)}}</li>`).join("")}}).catch(()=>{{}})</script>
-<h2>How to cite</h2><p>Cite the ARK, Handle or URN printed at the top of each article. The identifier always leads to the same article, even if the address changes.</p>
+<h2>How to cite</h2><p>Cite the URN printed at the top of each article. The identifier always leads to the same article, even if the address changes.</p>
 <h2>Open access</h2><p>All articles are free to read, with open PDF and LaTeX, under <a href="{license_url}">{license_name}</a>. ISSN: {issn}. See <a href="policies.html">editorial policies, ethics and licensing</a>.</p>
 </main>
 {footer}</body></html>"""
@@ -146,12 +145,12 @@ policies = f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><meta 
 <style>{CSS}</style></head>
 <body><a class="skip" href="#main">Skip to main content</a><header><h1>🪰 {name} — Policies</h1><p><strong>A science communication website</strong> (ORCID <a href="{orcid_url}">{orcid}</a>).</p></header>
 {nav}<main id="main">
-<h2>About and scope</h2><p>{name} publishes scientific articles of up to 10 pages, in English, across 14 disciplines, each with ARK, Handle and URN persistent identifiers and open PDF and LaTeX files. ISSN: {issn} (registration pending; no ISSN is claimed until issued).</p>
+<h2>About and scope</h2><p>{name} publishes scientific articles of up to 10 pages, in English, across 14 disciplines, each with URN persistent identifiers and open PDF and LaTeX files. ISSN: {issn} (registration pending; no ISSN is claimed until issued).</p>
 <h2>Editorial policy and peer review</h2><p>Every article passes an automated pre-test (format, length, language, references with a theoretical base from recognized scientific sources beyond BNCC, identifiers, anti-duplication) and editorial review before publication. Review is editorial; no double-blind external peer review is claimed. Articles that fail the pre-test are not published.</p>
 <h2>Publication ethics</h2><p>Following COPE guidance: no plagiarism, no duplicate publication, no fabricated data or references, conflicts of interest must be declared, and authorship follows contribution. Suspected misconduct is investigated and, if confirmed, the article is corrected or retracted with a public notice.</p>
 <h2>Corrections and retractions</h2><p>Errors are corrected in place with a dated correction note; the persistent identifiers never change. Retracted articles keep their landing page, marked as retracted, so citations remain resolvable.</p>
 <h2>Licensing and copyright</h2><p>Articles are open access under <a href="{license_url}">Creative Commons Attribution 4.0 ({license_name})</a>. Copyright stays with the author; reuse is allowed with attribution.</p>
-<h2>Archiving and preservation</h2><p>Each article is preserved as HTML, PDF and LaTeX in a public Git repository, listed in the sitemap, Atom feed and OAI-PMH endpoint, with an append-only identifier registry. Identifiers: ARK (NAAN registration pending), Handle (prefix registration pending), URN (own namespace, active).</p>
+<h2>Archiving and preservation</h2><p>Each article is preserved as HTML, PDF and LaTeX in a public Git repository, listed in the sitemap, Atom feed and OAI-PMH endpoint, with an append-only identifier registry. Identifier: URN (own namespace, active).</p>
 <h2>Indexing and metadata</h2><p>Pages carry Dublin Core, Highwire citation_* and schema.org JSON-LD metadata, plus sitemap.xml, robots.txt, feed.xml and oai.xml for harvesters. No indexing service listing is claimed until confirmed.</p>
 <h2>Accessibility</h2><p>This site aims at WCAG 2.2 AA: semantic landmarks, skip link, visible focus, sufficient contrast, reduced-motion support and full keyboard access.</p>
 <h2>Privacy and paper statistics</h2><p>No tracking cookies and no reader accounts. Each paper shows aggregate statistics (views, unique readers, PDF and LaTeX downloads, citation copies, shares, reading completions, average reading time and scroll depth, referrers, countries, devices, browsers, operating systems, languages and campaign sources) on its page and on the <a href="stats.html">statistics dashboard</a>. Unique readers use a daily-rotating hash of IP address and user agent; no raw IP address is stored and nobody is tracked across days. Game progress is stored only in the reader's own browser.</p>

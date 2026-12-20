@@ -94,7 +94,7 @@ the question pages (pre-test -> publish -> verify the whole page).
   journal name, sections, declarations, references, ORCID, no author name)
   and <=10 pages
 - Whole page checked: title, author, ORCID, abstract, keywords, all sections,
-  declarations, references, license, ARK + Handle + URN, canonical,
+  declarations, references, license, URN, canonical,
   citation_* meta, JSON-LD ScholarlyArticle, game button, no placeholder,
   no Portuguese markers, footer intact
 - LaTeX carries journal name/title/ORCID/identifiers/abstract/keywords/
@@ -102,5 +102,5 @@ the question pages (pre-test -> publish -> verify the whole page).
 - Failure = article rejected in latest-report.json, nothing minted as final
   in test mode; in production the batch report names the exact failure
 
-Identifiers: URN ready; ARK NAAN and Handle prefix still pending registration
+Identifier: URN only, ready
 (never invented). ISSN pending. Nothing here claims peer review we do not do.
