@@ -1,0 +1,67 @@
+name: Publish Dragonfly articles
+# Integrated GitHub API system, no key exposed: GitHub injects the automatic
+# short-lived secrets.GITHUB_TOKEN into this job. Nobody creates, copies or
+# sees a personal token. Least privilege: contents:write on this repo only.
+on:
+  push:
+    branches: [main]
+    paths: ['article-inbox/*.json']
+  workflow_dispatch:
+  repository_dispatch:
+    types: [dragonfly-article]
+permissions:
+  contents: write
+concurrency:
+  group: dragonfly-publish
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    env:
+      GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+          persist-credentials: true
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - name: Install LaTeX (TinyTeX) - the PDF is compiled from article.tex
+        run: |
+          curl -fsSL https://yihui.org/tinytex/install-bin-unix.sh | sh
+          export PATH="$HOME/.TinyTeX/bin/x86_64-linux:$PATH"
+          tlmgr install collection-latexrecommended tcolorbox titlesec fancyhdr xurl tex-gyre microtype setspace parskip caption booktabs enumitem babel-english hyphen-english bookmark pgf etoolbox environ trimspaces
+          echo "$HOME/.TinyTeX/bin/x86_64-linux" >> "$GITHUB_PATH"
+      - name: Install pdftotext (publishing test verifies the PDF end to end)
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils
+      - name: Publish inbox (pre-test, quality, publishing test, page/LaTeX/PDF)
+        run: python3 program/publish_batch.py && python3 program/generate_showcase.py
+      - name: Report summary
+        if: always()
+        run: |
+          python3 - <<'PY' >> "$GITHUB_STEP_SUMMARY"
+          import json, pathlib
+          p = pathlib.Path("latest-report.json")
+          r = json.loads(p.read_text()) if p.exists() else {}
+          print("## Dragonfly automatic publishing")
+          print(f"- approved: {len(r.get('approved', []))}")
+          print(f"- rejected: {len(r.get('rejected', []))}")
+          print(f"- deferred to next batch: {len(r.get('deferred', []))}")
+          for a in r.get("approved", []):
+              print(f"- published: {a.get('slug')} ({a.get('urn')})")
+          for x in r.get("rejected", []):
+              print(f"- rejected: {x.get('file')}: {'; '.join(x.get('reasons', []))[:300]}")
+          PY
+      - name: Commit published articles (automatic GITHUB_TOKEN, one commit per batch)
+        run: |
+          git config user.name "dragonfly-bot"
+          git config user.email "actions@github.com"
+          git add -A
+          if git diff --cached --quiet; then echo "nothing to publish"; exit 0; fi
+          git commit -m "Dragonfly automatic publishing"
+          for i in 1 2 3; do
+            git pull --rebase origin main && git push && exit 0
+            sleep 20
+          done
+          exit 1
