@@ -38,8 +38,11 @@
       "Views: <strong>" + fmt(t.views) + "</strong> · Unique readers: <strong>" + fmt(t.unique_readers) + "</strong><br>" +
       "PDF downloads: <strong>" + fmt(t.pdf_downloads) + "</strong> · LaTeX downloads: <strong>" + fmt(t.tex_downloads) + "</strong><br>" +
       "Citation copies: <strong>" + fmt(t.citation_copies) + "</strong> · Shares: <strong>" + fmt(t.shares) + "</strong> · " +
-      "Reading completions: <strong>" + fmt(t.reading_completions) + "</strong>" +
-      (t.avg_reading_seconds ? "<br>Average reading time: <strong>" + fmt(t.avg_reading_seconds) + "s</strong> · Average scroll: <strong>" + fmt(t.avg_scroll_percent) + "%</strong>" : "");
+      "Reading completions: <strong>" + fmt(t.reading_completions) + "</strong><br>" +
+      "Average reading time: <strong>" + fmt(t.avg_reading_seconds) + "s</strong> · Average scroll: <strong>" + fmt(t.avg_scroll_percent) + "%</strong><br>" +
+      "Total events: <strong>" + fmt(t.total_events) + "</strong> · Bot events (excluded): <strong>" + fmt(t.bot_events) + "</strong>" +
+      (t.last_event_at ? "<br>Last event: <strong>" + new Date(t.last_event_at).toISOString().replace("T", " ").slice(0, 16) + " UTC</strong>" : "") +
+      "<br><a href=\"https://d-fly.pages.dev/stats.html\">Full statistics: daily, referrers, countries, regions, cities, devices, browsers, systems, languages and UTM</a>";
   }
   window.dgStatsEvent = send;
   window.dgCopyCitation = function (slug, discipline, text) {

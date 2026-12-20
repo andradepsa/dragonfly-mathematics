@@ -9,7 +9,7 @@ the question pages (pre-test -> publish -> verify the whole page).
 `research` · `review` · `theoretical` · `case-study` · `educational` ·
 `science-communication` · `game-design`
 
-## Universal skeleton (international paper format, English only, <=10 pages)
+## Universal skeleton (international paper format, English only, 10-15 pages)
 1. Title (30-160 chars, informative, no clickbait)
 2. Journal name in the paper: **Dragonfly Journal of <Discipline>** in English
    (e.g. Dragonfly Journal of Mathematics). **No author name anywhere in the
@@ -17,6 +17,15 @@ the question pages (pre-test -> publish -> verify the whole page).
    and PDF metadata carry the journal name; only the ORCID
    0009-0007-6299-2008 identifies the author in the paper. (The showcase page
    and the article JSON keep the author name for indexing.)
+2b. Publication date and Greenwich time (mandatory): `published_at` in the
+   article JSON, full day/month/year + UTC/GMT time, e.g.
+   `"2026-12-20T22:05:00Z"`. Printed visibly in the paper and on the article
+   page as **20 December 2026, 22:05 UTC (GMT)**, and carried in
+   `citation_date`/`citation_publication_date`, `DC.date`,
+   `article:published_time`, JSON-LD `datePublished`, Atom feed
+   `<published>` and OAI-PMH `dc:date`/datestamp. The pre-test rejects a
+   missing, invalid, non-UTC or future timestamp; the publishing test checks
+   the visible date+time in page, LaTeX and PDF and every metadata form.
 3. Abstract: 150-250 words, one paragraph, stating objective, method/approach,
    main result/finding and conclusion
 4. Keywords: 3-6, lowercase, not repeating the whole title
@@ -63,13 +72,24 @@ the question pages (pre-test -> publish -> verify the whole page).
    classification codes (BNCC and/or international, e.g. MSC/JEL/UNESCO)
 
 ## Size and quality gates (pre-test, all must pass)
-- Total 1,000-4,500 words (about 2.2-10 pages); each section >=120 words
+- Total 4,900-8,600 words, typeset PDF of 10-15 pages (not fewer, not more); each section >=120 words
 - English only (Portuguese markers rejected); no placeholder/TODO/lorem
 - No repeated sentences, no duplicate paragraphs, no near-duplicate sections
   (shingle similarity), abstract not copied from the body
 - Every section except Conclusion carries at least one citation [n]
 - Sentences readable: average <=35 words, none over 60 words
 - Slug, discipline (one of the 14, English), author and ORCID exact
+- `published_at` valid day/month/year + Greenwich (UTC/GMT) time, not future
+
+
+## Content-quality checker (separate program, mandatory)
+`program/quality_check.py article.json [--json]` scores content 0-100 with a
+per-criterion report: structure 15, depth 20, references 20 (grounded,
+structured, DOI/link, recognized base), coherence abstract-conclusion 15,
+repetition 10, readability 10, originality 10. **Below 85/100, or any criterion under 80% of its maximum, the article is
+barred** — the pre-test enforces it before posting and the publishing test
+enforces it again after generation. Run it before submitting and fix the
+weak criteria named in the report.
 
 ## Anti-repetition across articles (publishing test)
 - Duplicate slug rejected; title containment/Jaccard >=0.5 against the
@@ -92,8 +112,10 @@ the question pages (pre-test -> publish -> verify the whole page).
 ## Publishing test (after generation, before it counts as published)
 - Page + LaTeX + PDF exist; PDF is a real typeset PDF (size, extracted text,
   journal name, sections, declarations, references, ORCID, no author name)
-  and <=10 pages
-- Whole page checked: title, author, ORCID, abstract, keywords, all sections,
+  and 10-15 pages
+- Whole page checked: title, author, ORCID, publication day/month/year +
+  Greenwich (UTC/GMT) time visible and in citation_date/DC.date/JSON-LD,
+  abstract, keywords, all sections,
   declarations, references, license, URN, canonical,
   citation_* meta, JSON-LD ScholarlyArticle, game button, no placeholder,
   no Portuguese markers, footer intact
@@ -104,3 +126,19 @@ the question pages (pre-test -> publish -> verify the whole page).
 
 Identifier: URN only, ready
 (never invented). ISSN pending. Nothing here claims peer review we do not do.
+
+## Article page on the site (professional journal layout)
+The generated article page (`articles/<slug>/index.html`, built only by
+`program/generate_article.py` in the central folder) is a professional journal
+page, never a wall of text: masthead + breadcrumbs, journal/type/BNCC badges,
+serif title, byline with ORCID, publication date/time (UTC) and reading time,
+Download PDF / LaTeX / Copy citation / Share actions, highlighted abstract
+card with keyword chips, numbered sections with real paragraphs and
+superscript citation links to the reference list, justified body text (abstract, sections, declarations, references; hyphenated), styled tables/figures/
+equations, declarations grid, hanging-indent references, and a sticky sidebar
+(Contents, Article information with URN, How to cite, Paper statistics).
+Responsive (sidebar stacks on mobile), accessible (skip link, focus rings,
+ARIA labels), print stylesheet, reading-progress bar. Dark site colors
+(#0b0e17 / #121827 / gold #f5a623). Any layout change is made in the central
+generator, tested first on the test article, then synced to all 14 disciplines
+with `python3 program/generate_projects.py`.
