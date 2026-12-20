@@ -1,11 +1,13 @@
 #!/usr/bin/env python3
 """Dragonfly pre-test: universal article standard (article-standard.md).
-Any article type, international paper format, English only, <=10 pages.
+Any article type, international paper format, English only, 10-15 pages.
 Many tests at once: structure, size, citations, declarations, references,
 readability, internal repetition and language. All must pass.
 Usage: python3 program/pre_test_article.py article.json"""
 import json,sys,re,unicodedata,pathlib
-from common import CFG,word_count,norm
+from common import CFG,word_count,norm,parse_published_at
+from quality_check import quality_report,MIN_SCORE as QUALITY_MIN
+import datetime
 _ROOT=pathlib.Path(__file__).resolve().parent.parent
 try:
     THEORETICAL_SOURCES=json.loads((_ROOT/"theoretical-base-sources.json").read_text(encoding="utf-8"))["sources"]
@@ -49,6 +51,9 @@ def validate(a):
     if a.get("author")!="Paulo Sérgio de Andrade": e.append("author must be Paulo Sérgio de Andrade")
     if a.get("orcid")!=CFG.get("author_orcid"): e.append(f"orcid must be {CFG.get('author_orcid')}")
     if a.get("bncc") and not re.fullmatch(r"EM13[A-Z]{2,3}\d{3}",a["bncc"]): e.append("invalid BNCC code (e.g. EM13MAT507)")
+    _pub=parse_published_at(a)
+    if _pub is None: e.append('published_at required, valid day/month/year + Greenwich time in UTC, e.g. "2026-12-20T22:05:00Z"')
+    elif _pub>datetime.datetime.now(datetime.timezone.utc)+datetime.timedelta(minutes=5): e.append("published_at must not be in the future (UTC)")
     ab=a.get("abstract",""); abw=len(ab.split())
     if not (150<=abw<=250): e.append(f"abstract must be 150-250 words (has {abw})")
     low=ab.lower()
@@ -129,8 +134,8 @@ def validate(a):
     if "Paulo" in (a.get("title","")+" "+ab+" "+" ".join(kw)+" "+body) or "Andrade" in (a.get("title","")+" "+ab+" "+" ".join(kw)+" "+body):
         e.append("author name must not appear in the paper text (journal name + ORCID only)")
     words=word_count(a); pages=words/CFG["words_per_page"]
-    if words<1000: e.append(f"article too short: {words} words (min 1000)")
-    if pages>CFG["max_pages"]: e.append(f"over 10 pages: {pages:.1f} ({words} words)")
+    if words<CFG.get("min_words",4900): e.append(f"article too short for 10 pages: {words} words (min {CFG.get('min_words',4900)} words, PDF must be 10-15 pages)")
+    if words>CFG.get("max_words",8600): e.append(f"article too long for 15 pages: {words} words (max {CFG.get('max_words',8600)} words, PDF must be 10-15 pages)")
     sents=[" ".join(norm(s)) for s in sentences(ab+" "+body)]
     dup=[s for s in set(sents) if sents.count(s)>1 and len(s.split())>=8]
     if dup: e.append(f"repeated sentence(s) inside the article: {len(dup)}")
@@ -148,6 +153,10 @@ def validate(a):
     plain="".join(c for c in unicodedata.normalize("NFKD",full) if not unicodedata.combining(c))
     found=sorted(PT_MARKERS & set(re.findall(r"[a-z-]+",plain)))
     if found: e.append("Portuguese text found, articles are English only: "+", ".join(found))
+    _q=quality_report(a)
+    if not _q["approved"]:
+        _weak=", ".join(f"{k} {v['score']}/{v['max']}" for k,v in _q["criteria"].items() if v["score"]<v["max"]*0.7)
+        e.append(f"content quality {_q['score']}/100 below minimum {QUALITY_MIN} (weak: {_weak}); run program/quality_check.py for the full report")
     txt=json.dumps(a,ensure_ascii=False).lower()
     for x in ["lorem","placeholder","todo","xxx","example text"]:
         if re.search(r"\b"+re.escape(x)+r"\b",txt): e.append(f"placeholder not allowed: {x}")
