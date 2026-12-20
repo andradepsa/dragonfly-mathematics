@@ -132,7 +132,7 @@ The generated article page (`articles/<slug>/index.html`, built only by
 `program/generate_article.py` in the central folder) is a professional journal
 page, never a wall of text: masthead + breadcrumbs, journal/type/BNCC badges,
 serif title, byline with ORCID, publication date/time (UTC) and reading time,
-Download PDF / LaTeX / Copy citation / Share actions, highlighted abstract
+Download PDF / LaTeX / Copy citation / Share actions (no X/LinkedIn/WhatsApp/e-mail share buttons — owner decision, enforced by the publication test), highlighted abstract
 card with keyword chips, numbered sections with real paragraphs and
 superscript citation links to the reference list, justified body text (abstract, sections, declarations, references; hyphenated), styled tables/figures/
 equations, declarations grid, hanging-indent references, and a sticky sidebar
@@ -149,7 +149,7 @@ Canonical, citation_pdf_url, OG/Twitter, DC.*, citation_* and JSON-LD
 site that hosts the article (never the d-fly showcase), meta description
 50-160 chars, robots index/follow with max-snippet:-1, exactly one h1.
 Visibility: Atom feed autodiscovery + sitemap link + PDF/LaTeX alternates
-in the head, share links (X/LinkedIn/WhatsApp/e-mail, counted), sitemap
+in the head, sitemap
 with lastmod, Atom entries with summary/author/categories/PDF link, OAI
 records with dc:subject/dc:description. Speed: system fonts only (no
 webfont), minified inline CSS, deferred stats/game scripts, preconnect to

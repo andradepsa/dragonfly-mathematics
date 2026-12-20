@@ -84,7 +84,7 @@ def verify(a,ids,base):
         ("BreadcrumbList JSON-LD","BreadcrumbList"),("ScholarlyArticle graph",'"@graph"'),
         ("Atom autodiscovery",'type="application/atom+xml"'),("sitemap discovery",'rel="sitemap"'),
         ("PDF alternate",'type="application/pdf"'),("LaTeX alternate",'type="application/x-tex"'),
-        ("share links visibility","Share on X"),("deferred stats script",'<script defer src="../../stats.js">'),
+("deferred stats script",'<script defer src="../../stats.js">'),
         ("justified text","text-align:justify"),("single h1 marker",'<h1 id="article-title">'),
         ("JSON-LD ScholarlyArticle","ScholarlyArticle"),("license","CC BY 4.0"),("game","dgComplete"),
         ("declarations","Data Availability"),("references heading","References"),
@@ -122,6 +122,8 @@ def verify(a,ids,base):
         e.append("meta description must be 50-160 chars (SEO)")
     if "d-fly.pages.dev/articles/" in h and "d-fly.pages.dev" not in _canon:
         e.append("canonical/citation URLs point at showcase, not discipline site (SEO)")
+    for x in ("sharelinks","Share on X","linkedin.com/sharing","wa.me/?text=","twitter.com/intent"):
+        if x in h: e.append(f"share button must not be on article page (owner decision): {x}")
     for x in ("lorem","placeholder","TODO"):
         if x in h or x in tex: e.append(f"placeholder in output: {x}")
     return e

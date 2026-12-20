@@ -350,9 +350,6 @@ footer{border-top:1px solid var(--border);margin-top:44px}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}#progress{display:none}}
 .sec,.finish{content-visibility:auto;contain-intrinsic-size:auto 700px}
 .keywords ul{display:flex;gap:8px;flex-wrap:wrap;list-style:none;margin:0;padding:0}
-.sharelinks{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
-.sharelinks a{padding:8px 13px;border:1px solid var(--border);border-radius:999px;font-size:.88rem;color:var(--body);background:rgba(255,255,255,.04)}
-.sharelinks a:hover{color:var(--gold-hi);border-color:rgba(245,166,35,.55);text-decoration:none}
 @media(forced-colors:active){.btn,.badge,.chip,.panel,.abstract{border:1px solid CanvasText}a{color:LinkText}}
 @media print{.topbar,.actions,aside,.finish,#progress{display:none!important}body{background:#fff;color:#111}
 .sec p,.abstract p,ol.refs li{color:#222}.abstract,.panel{box-shadow:none}}
@@ -471,15 +468,6 @@ def generate(a, ids, base=R):
             {"@type": "ListItem", "position": 3, "name": a["title"],
              "item": canonical}]}]},
         ensure_ascii=False).replace("</", "<\\/")
-    _q = lambda v: urllib.parse.quote(str(v), safe="")
-    share_links = "".join(
-        f'<a href="{u}" target="_blank" rel="noopener" '
-        f'onclick="dgStatsEvent({js(a["slug"])},{js(a["discipline"])},\'share\')">{label}</a>'
-        for label, u in [
-            ("Share on X", f"https://twitter.com/intent/tweet?text={_q(a['title'])}&url={_q(canonical)}"),
-            ("LinkedIn", f"https://www.linkedin.com/sharing/share-offsite/?url={_q(canonical)}"),
-            ("WhatsApp", f"https://wa.me/?text={_q(a['title'] + ' ' + canonical)}"),
-            ("E-mail", f"mailto:?subject={_q(a['title'])}&body={_q(canonical)}")])
     stats_base = "https://d-fly.pages.dev"
     def dl(file):
         q = urllib.parse.urlencode({"slug": a["slug"], "discipline": a["discipline"], "file": file,
@@ -570,7 +558,6 @@ def generate(a, ids, base=R):
 <button class="btn" type="button" onclick="dgCopyCitation({js(a['slug'])},{js(a['discipline'])},{js(cite_text)})">Copy citation</button>
 <button class="btn" type="button" onclick="dgShare({js(a['slug'])},{js(a['discipline'])},{js(a['title'])})">Share</button>
 </div>
-<nav class="sharelinks" aria-label="Share this article">{share_links}</nav>
 </div>
 <div class="layout">
 <main id="main"><article aria-labelledby="article-title">
