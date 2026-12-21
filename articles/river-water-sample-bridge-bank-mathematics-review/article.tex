@@ -1,0 +1,220 @@
+% Dragonfly article - professional LaTeX, compiled to article.pdf.
+% Journal: Dragonfly Journal of Mathematics (no author name in the paper; ORCID only).
+% Dragonfly code: Dragonfly-raWY1WMWPFfq
+% Published: 21 December 2026, 13:10 UTC (GMT) (2026-12-21T13:10:00Z)
+% ORCID: https://orcid.org/0009-0007-6299-2008
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[english]{babel}
+\usepackage{amsmath}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage{mathptmx}\usepackage[scaled=0.92]{helvet}\usepackage{courier}
+\else
+  \usepackage{fontspec}
+  \setmainfont{texgyretermes}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic]
+  \setsansfont{texgyreheros}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic]
+  \setmonofont{texgyrecursor}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic,Scale=0.88]
+\fi
+\usepackage[a4paper,top=22mm,bottom=24mm,left=24mm,right=24mm,headheight=14pt]{geometry}
+\usepackage{microtype}
+\usepackage{setspace}\setstretch{1.08}
+\usepackage{parskip}\setlength{\parskip}{0.45em}\setlength{\parindent}{0pt}
+\usepackage[table]{xcolor}
+\definecolor{dgnavy}{HTML}{14213D}
+\definecolor{dggold}{HTML}{B7791F}
+\definecolor{dggray}{HTML}{5A6472}
+\definecolor{dglight}{HTML}{F2F0E9}
+\usepackage{titlesec}
+\titleformat{\section}{\normalfont\large\bfseries\color{dgnavy}}{\thesection}{0.7em}{}
+\titlespacing*{\section}{0pt}{1.5em}{0.55em}
+\titleformat{\paragraph}[runin]{\normalfont\normalsize\bfseries\color{dgnavy}}{}{0pt}{}
+\titlespacing*{\paragraph}{0pt}{0.7em}{0.6em}
+\usepackage{fancyhdr}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{dggray}DRAGONFLY JOURNAL OF MATHEMATICS}
+\fancyhead[R]{\small\sffamily\color{dggray}Review}
+\fancyfoot[L]{\footnotesize\color{dggray}Dragonfly Journal of Mathematics \textperiodcentered{} ORCID 0009-0007-6299-2008}
+\fancyfoot[R]{\footnotesize\color{dggray}\thepage}
+\renewcommand{\headrulewidth}{0.6pt}\renewcommand{\footrulewidth}{0pt}
+\fancypagestyle{firstpage}{\fancyhf{}
+  \fancyfoot[L]{\footnotesize\color{dggray}Dragonfly Journal of Mathematics \textperiodcentered{} ORCID 0009-0007-6299-2008 \textperiodcentered{} CC BY 4.0}
+  \fancyfoot[R]{\footnotesize\color{dggray}\thepage}
+  \renewcommand{\headrulewidth}{0pt}}
+\usepackage{graphicx}\usepackage{booktabs}\usepackage{caption}
+\captionsetup{font=small,labelfont={bf,color=dgnavy},margin=6pt}
+\usepackage{tcolorbox}
+\usepackage{enumitem}
+\usepackage{url}\usepackage{xurl}
+\usepackage[colorlinks=true,linkcolor=dgnavy,citecolor=dgnavy,urlcolor=dggold,
+  pdftitle={A river water sample taken only at the bridge bank: representativeness, weighting and bias},pdfauthor={Dragonfly Journal of Mathematics},
+  pdfsubject={Dragonfly Journal of Mathematics},pdfkeywords={river sampling, representativeness, sampling bias, flow-weighted mean, turbidity, stratified sample}]{hyperref}
+\usepackage{bookmark}
+\widowpenalty=10000\clubpenalty=10000
+\begin{document}
+\thispagestyle{firstpage}
+\begin{center}
+{\sffamily\bfseries\color{dgnavy}\fontsize{13}{16}\selectfont DRAGONFLY JOURNAL OF MATHEMATICS\par}
+\vspace{2pt}
+{\small\sffamily\color{dggray}A science communication journal \textperiodcentered{} Review\par}
+\vspace{6pt}
+{\color{dggold}\rule{\linewidth}{1.6pt}\par}
+\vspace{14pt}
+{\LARGE\bfseries\color{dgnavy}A river water sample taken only at the bridge bank: representativeness, weighting and bias\par}
+\vspace{12pt}
+{\small ORCID: \href{https://orcid.org/0009-0007-6299-2008}{https://orcid.org/0009-0007-6299-2008}\par}
+\vspace{3pt}
+{\small\sffamily\color{dggray}Published: 21 December 2026, 13:10 UTC (GMT)\par}
+\vspace{3pt}{\small\color{dggray}BNCC EM13MAT102 · BNCC EM13MAT102, UNESCO SDG 4.7, OECD PISA Mathematics, ISCED 3, tables graphs and statistical samples\par}
+\end{center}
+\vspace{8pt}
+\begin{tcolorbox}[colback=dglight,colframe=dggold,boxrule=0.9pt,
+  arc=1.5mm,left=10pt,right=10pt,top=8pt,bottom=8pt]
+{\sffamily\bfseries\color{dgnavy}Abstract\par}\vspace{4pt}
+The objective of this review is to examine how one river-water sample collected at an accessible bridge bank can misrepresent a whole river. The method compares an illustrative bridge turbidity value with five stratified sites representing headwater, bridge, town outfall, farmland and confluence reaches. Simple mean, median, range and flow-weighted mean are computed, and a storm scenario tests sensitivity. The result is severe understatement: the bridge value of 18 units lies about 59 percent below the five-site mean of 44.2 and about 64 percent below the flow-weighted mean near 49.8. Evidence from sampling-bias and monitoring-network studies supports the interpretation. The conclusion is that stratified sampling by reach, repeated across weather, with every site reported, is an affordable repair. This framework contributes a reusable lesson in representativeness, weighting and honest environmental reporting for mathematics education. Site profiles, storm sensitivity, replication trade-offs, reporting formats and cautious causal language are developed so students can design affordable stratified monitoring and communicate results without false reassurance or unsupported blame.
+\par\vspace{7pt}
+{\small\textbf{Keywords:} river sampling, representativeness, sampling bias, flow-weighted mean, turbidity, stratified sample}
+\end{tcolorbox}
+\vspace{6pt}
+\begin{tcolorbox}[colback=white,colframe=dgnavy!45,boxrule=0.5pt,arc=1.5mm,
+  left=10pt,right=10pt,top=7pt,bottom=7pt]
+\footnotesize\raggedright
+\textbf{Article identifiers}\\[2pt]
+Dragonfly code: \texttt{Dragonfly-raWY1WMWPFfq} (\url{https://d-fly.pages.dev/r/Dragonfly-raWY1WMWPFfq})\\[3pt]
+\textbf{Published:} 21 December 2026, 13:10 UTC (GMT)\\[3pt]
+\textbf{How to cite:} A river water sample taken only at the bridge bank: representativeness, weighting and bias. Dragonfly Journal of Mathematics. Published 21 December 2026, 13:10 UTC (GMT). \texttt{Dragonfly-raWY1WMWPFfq}\\[3pt]
+\textbf{License:} CC BY 4.0 (\url{https://creativecommons.org/licenses/by/4.0/})
+\end{tcolorbox}
+
+\section{Introduction}
+A student team collects river water beside a road bridge. The spot is easy to reach and safe to stand on. The sample looks only slightly cloudy. A turbidity reading of 18 units seems reassuring. The team is tempted to declare the river clean. That declaration would outrun the evidence by a wide margin. One bank, at one hour, on one day cannot speak for a whole river. Rivers vary along their length, across their width and through time. Tributaries, outfalls, farms and towns change water quality between bridges. Rain washes soil and waste in pulses. Low flow concentrates what high flow dilutes. The problem is therefore statistical before it is chemical. Which locations, times and depths must be sampled before a summary is fair? This review examines that question with transparent illustrative data.
+
+The objective is to show how sampling design shapes the answer. Five illustrative sites lie along a small river. Their turbidity values differ sharply. The bridge-bank value is the second lowest of the five. Averaging all sites gives a far higher figure. Weighting by flow changes the figure again. Reporting only the bridge value understates typical turbidity by more than half. That understatement is not a laboratory error. It is a selection error made before analysis begins. No amount of precise measurement at the wrong place repairs it. The contribution of this review is a clear separation of precision from representativeness. Students often polish the first and neglect the second. Environmental decisions need both.
+
+Sampling bias in water monitoring is well documented. Biased site selection delayed recognition of lead contamination in Flint \cite{ref1}. River monitoring research treats station placement as a design problem \cite{ref2}. Those studies operate at professional scale. Their logic applies equally to a school project. Convenience sampling favours accessible banks and dry days. It under-samples outfalls, private land and storm conditions. The resulting data describe the sampling routine more than the river. Naming that limitation is not self-criticism for its own sake. It determines what conclusions the data can carry. A bridge sample can support a statement about that bridge bank. It cannot support a statement about the catchment.
+
+The illustrative river flows past five contrasting reaches. Site A lies below forested headwaters. Site B is the accessible bridge bank near a road. Site C lies below a town outfall. Site D lies below farmland with eroding banks. Site E lies near a downstream confluence. Turbidity readings are 12, 18, 86, 64 and 41 units. The mean is 44.2 units. The median is 41 units. The range runs from 12 to 86. Those summaries already tell a different story from the bridge value. They also hide flow differences between sites. A small clean tributary and a large polluted main stem should not count equally. Flow-weighted averaging addresses that issue. So does reporting each site separately instead of only a mean.
+
+Time adds a second dimension of variation. A morning sample after a dry week differs from an afternoon storm sample. Algae grow through the day and alter oxygen and pH. Weekend recreation stirs sediment near bathing spots. Industrial discharge may follow working hours. A single visit freezes one frame of a moving system. Repeated visits at varied times reveal the motion. Even a modest schedule beats a single convenient hour. Sampling on different weekdays and after rain is feasible for students. Safety rules may rightly exclude flood conditions. Those exclusions must be recorded as part of the design. Unsampled conditions remain unknown, not clean.
+
+The research question can be stated plainly. How badly does one bridge-bank sample misrepresent a five-site river, and what design repairs the problem affordably? The answer below quantifies the misrepresentation. It then proposes stratified sampling by reach type. It also proposes flow weighting, replication and honest reporting. The mathematics is elementary: means, medians, weights and ranges. The judgement lies in choosing what to average and what to show separately. That judgement is the heart of statistical literacy in environmental contexts.
+
+Public communication raises the stakes. A headline declaring a river clean affects swimming, fishing and investment. A headline declaring it polluted affects reputation and livelihoods. Both headlines demand representative evidence. Students publishing results on a school website hold real responsibility. Their methods section should state sites, times, weather and exclusions. Their conclusions should match the sampled domain. Caveats belong in the headline's neighbourhood, not buried below. This review models that discipline. It treats a small dataset with the seriousness its audience deserves.
+
+Bridges themselves distort the local environment they make accessible. Road runoff drains toward bridge approaches. Riprap and concrete replace natural banks. Shade from the deck cools a narrow strip. Anglers and passers-by concentrate litter and trampling. A bridge sample therefore measures a modified microhabitat. It may be dirtier than nearby reaches for road-related reasons. It may be cleaner because fast flow under the arch scours sediment. Either way, it is atypical by construction. Accessibility and atypicality travel together in field sampling. Recognising that pairing is the first step toward design. The convenient point is rarely the representative point.
+
+Depth and position across the channel add further variation. Surface water near the bank moves slowly and warms quickly. Mid-channel flow mixes faster and carries more suspended load. Near-bed water may hold resuspended sediment. A bottle dipped at the edge samples the margin, not the channel. Professional protocols specify depth and cross-section position. Student protocols should at least record them. Consistency across sites then supports comparison. If one site is sampled mid-channel and another at the margin, differences may reflect position. Standardising position removes that confound cheaply. Where safety prevents mid-channel sampling, the limitation is stated. Honest metadata turn a weakness into known scope.
+
+\section{Theoretical Background}
+Representativeness is the central theoretical concept. A sample represents a population when its selection mirrors relevant variation. Rivers are heterogeneous populations stretched in space and time. Relevant variation includes land use, flow, depth and season. Stratified sampling divides the river into meaningful reaches. Sampling within each stratum ensures coverage of contrasting conditions. Monitoring-network research formalises this placement problem \cite{ref2}. Flint's experience shows the cost of ignoring it \cite{ref1}. Convenience is not a stratum. Accessibility correlates with roads, towns and modified banks. Those features themselves affect water quality. Convenience samples therefore bias results systematically, not randomly. Random error shrinks with more samples. Selection bias does not. Ten bridge samples still describe one bridge.
+
+Averages require equal care. The arithmetic mean treats each site equally. That suits questions about typical site conditions. The flow-weighted mean treats each litre equally. That suits questions about total load moving downstream. The median resists extreme values. That suits skewed distributions with occasional spikes. None of these summaries is universally correct. Each answers a different question. Choosing after seeing results invites cherry-picking. Choosing in advance, with reasons, is scientific practice. Reporting several summaries together is often best. Their disagreement itself is information. A mean far above the median signals high outliers. A flow-weighted mean below the simple mean signals cleaner large flows. Interpretation should explain those gaps, not hide them.
+
+Mathematical modelling frames the design process. Modellers simplify, mathematise, solve, interpret and validate \cite{ref3}. Simplification here means choosing reaches and indicators. Mathematisation means defining weights and summaries. Interpretation means translating numbers into river statements. Validation means checking whether new samples match predictions. International assessment frameworks reward that contextual cycle \cite{ref4}. Digital tools help map sites and compute weighted means \cite{ref5}. They cannot decide which reaches matter. That decision needs local knowledge of outfalls, farms and tributaries. A map walk with residents may reveal inputs no dataset shows. Theory and local knowledge are complements, not rivals.
+
+Variability concepts support honest reporting. Range, quartiles and standard deviation describe spread. With five sites, elaborate dispersion statistics overreach. Range and a dot plot communicate more honestly. Teachers' handling of variability is a known challenge \cite{ref6}. Histogram choice affects perceived distribution shape \cite{ref7}. Students also misread centre and spread in displays \cite{ref8}. For small samples, showing every point beats binning. A strip plot with labelled sites preserves identity. Readers see which reach is dirty, not only how spread values are. That identity matters for action. A town council needs to know the outfall site is worst. An anonymous mean gives it nothing to fix.
+
+Measurement error forms a separate layer. Turbidity tubes and meters have resolution limits. Bottle handling can contaminate samples. Delays before analysis change some indicators. Duplicate samples estimate that noise. Field blanks detect contamination. Calibration checks detect drift. Those quality steps protect precision. They do not create representativeness. A perfectly measured bridge sample remains a bridge sample. Budgets force trade-offs between sites and precision. For screening purposes, more sites with modest precision usually win. For regulatory decisions, accredited methods and chain of custody matter. The purpose determines the design. Stating purpose first prevents both waste and overclaiming.
+
+Causation needs restraint as well. High turbidity below farmland suggests erosion or runoff. It does not prove which field or practice caused it. High values below an outfall suggest discharge influence. Dilution, tributaries and timing confound attribution. Paired upstream-downstream sampling strengthens inference. Repeated sampling before and after rain strengthens it further. Even then, legal responsibility needs professional investigation. Student data can raise questions and target attention. That is a valuable civic role. It differs from assigning blame. Statistical theory supports the distinction. Association in a designed comparison is stronger than association in convenience data. Neither automatically equals proof of cause.
+
+Weighting theory clarifies when unequal representation is legitimate. Stratified estimates weight each stratum by its size. Flow weighting weights each site by discharge. Area weighting weights by reach length. Each scheme defines a different target population. Trouble begins when weights are applied without naming the target. A weighted mean without a stated population is a number in search of meaning. Students should complete the sentence: this average describes what? If the answer is the average litre passing downstream, flow weights fit. If the answer is the average reach, equal weights fit. If the answer is the average kilometre, length weights fit. The arithmetic follows the definition. Reversing that order produces confusion.
+
+Uncertainty intervals deserve a place in the theory. With few sites, intervals around means are wide. That width is honest information. It warns against ranking rivers by small differences. It also guides sample-size decisions. If intervals overlap heavily, more sites or repeats are needed. Bootstrap resampling can illustrate interval width for students. Resampling five values shows how unstable the mean is. That instability is not a defect of the method. It reflects genuine heterogeneity. Reporting a mean without spread hides it. Reporting spread invites better design.
+
+\section{Approach}
+The method is a structured illustrative comparison of summaries. Five sites represent forested headwater, bridge bank, town outfall, farmland and confluence reaches. Turbidity values are 12, 18, 86, 64 and 41 units. Illustrative flows are 0.4, 0.6, 0.9, 1.1 and 1.6 cubic metres per second. Those flows increase downstream as tributaries join. The bridge-only estimate is compared with the simple mean. It is also compared with the median and flow-weighted mean. Percentage understatement is computed against each benchmark. That comparison quantifies selection bias in familiar terms. No real river is described. All values are assumptions stated for calculation.
+
+Inclusion criteria for a fair student design are then proposed. Sites should cover each major land-use reach. At least one site should lie above the town. At least one should lie below each major input. Sampling should repeat across weeks and weather conditions. Time of day should vary or be standardised with reasons. Depth and distance from bank should be recorded. Duplicate samples should be taken at a rotating site. Weather in the previous 48 hours should be logged. Excluded conditions, such as floods, should be named. Those criteria are affordable for a school team. They transform convenience sampling into stratified sampling.
+
+The analysis proceeds in steps. Step one lists site values with reach labels. Step two computes mean, median and range. Step three computes the flow-weighted mean. Step four compares the bridge value with each summary. Step five examines sensitivity to storm conditions. A storm scenario multiplies farmland and outfall values. Step six proposes a reporting format. That format shows every site, not only summaries. Each step uses elementary arithmetic. The difficulty lies in justification, not computation. That balance suits secondary mathematics teaching \cite{ref3}\cite{ref4}.
+
+Literature supports the design principles. Flint research demonstrates selection bias consequences \cite{ref1}. Monitoring-network research supports deliberate station placement \cite{ref2}. Modelling research structures the inquiry cycle \cite{ref3}. Assessment frameworks support contextual interpretation \cite{ref4}. Digital modelling research supports mapping and computation \cite{ref5}. Variability research supports cautious spread summaries \cite{ref6}. Histogram and misconception research supports point displays \cite{ref7}\cite{ref8}. The illustrative numbers themselves come from the author. That separation is explicit throughout. Readers may substitute their own river data. The comparisons and design criteria transfer directly.
+
+Quality checks guard the arithmetic. Site values must sum to 221 units. Dividing by five must give 44.2. Flow weights must sum to 4.6. Weighted products must sum to the stated total. Percentage understatement must use the benchmark as base. Those identities catch common errors. They also model audit habits for students. A result that cannot be recomputed cannot be trusted. Transparency is therefore part of the method. It matters more, not less, when data are illustrative.
+
+A worked sampling calendar makes the design concrete. Week one establishes all five sites on a dry day. Week two repeats after moderate rain, if safe. Week three repeats on a weekend. Week four repeats at a different time of day. Duplicates rotate through sites across weeks. That calendar yields twenty site-visits plus duplicates. It fits a school term without heroic effort. It captures weather, weekday and time variation partially. It still misses floods and seasonal extremes. Those exclusions are recorded in the report. Partial coverage with known limits beats single-visit certainty.
+
+Data management is part of the approach. Each sample receives a code linking site, date and duplicate status. Field notes record weather, flow impression and visible inputs. Photographs document bank condition and water colour. A spreadsheet stores values with units in column headers. Corrections preserve original entries with notes. That audit trail supports credibility. It also teaches data stewardship. Environmental data collected carelessly cannot be repaired later. Care at collection is cheaper than apology at publication.
+
+\section{Development and Discussion}
+The bridge-bank value is 18 turbidity units. The five-site mean is 44.2 units. The bridge value understates that mean by 26.2 units. Relative to the mean, the understatement is about 59 percent. The median is 41 units. Against the median, understatement is about 56 percent. Either benchmark exposes the same problem. The accessible site is among the cleanest reaches. Declaring the river clean from that site would be false reassurance. The error is large enough to change decisions. Swimming advice, fishing expectations and cleanup priorities would all shift. Selection bias is therefore not a technical footnote. It is the main finding.
+
+Flow weighting moderates but does not remove the gap. Weighted products are 4.8, 10.8, 77.4, 70.4 and 65.6. Their sum is 229.0. Dividing by total flow 4.6 gives about 49.8 units. Wait: that weighted mean exceeds the simple mean. Larger flows occur at dirtier downstream sites. Flow weighting therefore raises the estimate here. Against 49.8, the bridge value understates by about 64 percent. That result teaches an important lesson. Weighting does not automatically pull estimates toward cleanliness. It pulls toward wherever the water actually is. If pollution enters upstream of large flows, load estimates rise. The correct summary depends on the question. Typical site condition uses the simple mean or median. Downstream load uses flow weighting. Both should be reported with labels.
+
+Site identity matters more than any single summary. The outfall site records 86 units, the highest value. The farmland site records 64 units. The confluence records 41 units, suggesting partial dilution or settling. The headwater records 12 units, the lowest. That spatial pattern points to where investigation should start. A mean of 44.2 alone points nowhere. Managers need the map, not only the average. Students should therefore plot values along river distance. A longitudinal profile reveals jumps below inputs. It also reveals recovery downstream. That profile is the most informative single display. It preserves order, identity and magnitude together. Bar charts by site achieve a similar effect. Pie charts would destroy the spatial story entirely.
+
+Storm conditions widen the representativeness gap. Suppose rain triples farmland turbidity to 192 units. Suppose it raises outfall turbidity to 129 units. Headwater and bridge values rise modestly to 20 and 30. Confluence rises to 85 units. The new mean becomes 91.2 units. The bridge value of 30 then understates the mean by about 67 percent. A dry-day bridge sample would understate the storm mean even more. Against 91.2, the original 18 is about 80 percent low. Timing bias compounds location bias. Sampling only on dry school days systematically misses runoff events. Those events may carry most of the annual sediment load. Annual load estimates from dry-day samples are therefore badly biased. Event sampling, safely from bridges, deserves priority.
+
+Replication addresses a different uncertainty. Duplicate bottles at the same site may differ by a few units. That spread estimates handling and instrument noise. It is small compared with the 74-unit range across sites. Spending the whole budget on precise duplicates at one site is wasteful. Spatial coverage buys more information per sample. A sensible allocation samples five sites once before duplicating any. Rotating duplicates then monitor quality without sacrificing coverage. That principle generalises across environmental monitoring. Design first for the largest source of variation. Here, place and weather dominate instrument noise. Professional networks face the same trade-off \cite{ref2}. Flint showed what happens when placement serves convenience or worse \cite{ref1}.
+
+Stratified design repairs the problem affordably. Define strata by land use and major inputs. Choose one accessible site per stratum. Sample all sites on the same day where possible. Repeat on several days with varied weather. Record flow roughly, even by float timing. That protocol fits student resources. It yields site profiles, means and flow-weighted estimates. It also yields a defensible statement of scope. Conclusions can then address the sampled reaches and conditions. Unsampled tributaries and floods remain named exclusions. Honest scope strengthens rather than weakens the report. Readers trust authors who state limits clearly.
+
+Reporting format should match the design. A table lists site, reach, turbidity, flow and weather notes. A profile plot shows turbidity against distance downstream. Summaries appear below the table with definitions. The bridge-only value may be shown for comparison. It must not headline the report. Headlines should name the worst reach and the overall pattern. For example: turbidity peaks below the town outfall. That headline is accurate, actionable and interesting. It invites investigation rather than complacency. Graph literacy research supports such labelled displays \cite{ref8}. Histogram binning would hide site identity \cite{ref7}. Variability should be shown, not averaged away \cite{ref6}.
+
+Causal language needs discipline in the report. Below-outfall elevation is consistent with discharge influence. It does not identify the discharge composition. Farmland elevation is consistent with erosion. It does not identify a responsible farm. Further sampling above and below each input narrows possibilities. Chemical indicators can fingerprint sources. Professional agencies hold enforcement powers students lack. Student reports should recommend investigation, not accuse neighbours. That restraint protects both accuracy and community relationships. It also models scientific citizenship. Raising a well-documented question is a genuine contribution.
+
+Limitations remain. Turbidity is one indicator among many. Clear water can carry pathogens or dissolved chemicals. Cloudy water can be natural after rain. Five sites cannot capture every tributary. Illustrative flows are assumed, not gauged. Seasonal variation is discussed, not measured. Those limits bound the conclusions. They do not undermine the central lesson. Selection bias of this magnitude dwarfs measurement refinement. Any real project should fix design before buying equipment. That ordering saves money and prevents false confidence.
+
+The broader lesson extends beyond rivers. Air sensors beside parks miss traffic corridors. Noise readings at midday miss night disturbance. Litter counts after cleanup miss weekend accumulation. In each case, convenience flatters the environment. Stratification by place and time counters that flattery. The mathematics required is modest. The intellectual honesty required is substantial. Students who learn to ask where and when data were collected gain lasting protection. They become harder to mislead with precise but unrepresentative numbers. That protection is a central aim of statistical education \cite{ref3}\cite{ref4}. Digital tools can help them map and compute \cite{ref5}. Judgement about representativeness remains theirs to exercise.
+
+Consider how conclusions change with each summary. Bridge-only reporting suggests mild cloudiness. Five-site mean reporting suggests moderate turbidity with hotspots. Flow-weighted reporting suggests a larger downstream load. Site-profile reporting identifies the outfall reach for action. Storm reporting suggests event-driven sediment pulses. Each statement is defensible within its scope. Only the bridge-only statement misleads about the river. The difference lies in scope honesty. A narrow statement about the bridge bank would be fine. Generalising it to the river is the error. Students should practise rewriting overbroad claims narrowly. That editing exercise teaches statistical scope better than definitions alone.
+
+Cost-effectiveness favours coverage in this setting. Turbidity tubes are cheap and reusable. Travel between sites costs time more than money. Laboratory analysis is the expensive component for other indicators. For turbidity, field measurement removes that bottleneck. More sites and repeats are therefore affordable. For bacterial indicators, lab costs limit sample numbers. Stratification then matters even more. Each expensive sample must earn its place. Choosing sites by land-use contrast maximises information per sample. Professional network design formalises that optimisation \cite{ref2}. Student design can apply its logic qualitatively.
+
+Community knowledge can improve strata definition. Residents know where drains discharge after rain. Farmers know which tracks erode. Anglers know where fish gather and where they vanished. That knowledge identifies candidate inputs. Sampling then tests whether water quality changes below them. Ignoring local knowledge wastes free information. Treating it as proof wastes scientific discipline. The balanced approach uses it to place sites, then lets measurements speak. Flint's history shows the danger of dismissing resident experience \cite{ref1}. It also shows why independent measurement matters. Both lessons belong in student training.
+
+Seasonal extension would strengthen inference further. Dry-season low flow concentrates dissolved pollutants. Wet-season flow mobilises sediment and nutrients. Plant growth alters oxygen dynamics. A design repeated across seasons captures those regimes. Annual summaries should weight seasons by duration or flow. Simple averaging of seasonal means may misrepresent annual load. Flow-weighted annual estimates are preferable for load questions. That refinement follows the same weighting logic. Purpose defines weights at every timescale.
+
+Equity appears in monitoring placement too. Wealthier districts often secure more environmental attention. Poorer riverside communities may live beside the worst reaches. Convenience sampling near a school may miss those reaches entirely. Stratification by land use should include inhabited banks. Results should be shared with affected residents first. Their exposure gives them a claim on the information. Student projects can practise that reciprocity. Data extraction without feedback erodes trust. Feedback meetings also surface local explanations. Science and citizenship reinforce each other here.
+
+Finally, consider what would falsify the hotspot interpretation. If repeated sampling showed outfall values near headwater values, the hotspot claim would fall. If storm sampling showed uniform rises everywhere, event dominance would replace point-source emphasis. If duplicates varied wildly, measurement quality would need attention. Naming falsifiers in advance disciplines interpretation. It prevents defending a first impression against later data. That discipline is the essence of empirical reasoning. The illustrative dataset cannot undergo those tests. A real student dataset can and should.
+
+A numerical sensitivity check shows how one added site changes summaries. Suppose a sixth site below a second tributary records 25 units. The mean falls from 44.2 to about 41.0 units. The median falls from 41 to 33 units. The bridge value still understates both summaries substantially. Adding one cleaner site does not rescue convenience sampling. Conversely, adding a site below a quarry at 110 units raises the mean to about 55.2. Summaries remain sensitive while site count is small. That sensitivity argues for reporting the full profile. It also argues against ranking rivers from handfuls of samples. Stability arrives with coverage and repetition, not with decimal places.
+
+The same sensitivity logic applies to time. Adding one storm day to three dry days shifts means upward. That shift is not distortion; it is inclusion of a real regime. Excluding storms because they are inconvenient distorts annual pictures. Safety may require sampling storms from bridges only. That constraint can be met while still capturing event water. Design creativity often dissolves false choices between safety and representativeness. Fixed bridge sampling during events, paired with stratified dry-day sampling, covers both. Methods sections should describe that pairing explicitly.
+
+Indicator choice interacts with sampling design. Turbidity responds quickly to runoff and resuspension. Dissolved oxygen follows daily photosynthesis cycles. Nutrients may peak with fertiliser timing. Bacteria spike after sewage overflows. A design optimal for one indicator may miss another's peak. Multi-indicator projects must compromise across schedules. Recording time, weather and flow helps interpret each indicator. Without those metadata, differences between visits remain mysterious. With them, patterns become explainable. Metadata are therefore data, not administrative decoration. Their collection costs little and rescues interpretation repeatedly.
+
+\section{Conclusion}
+The objective of this review was to test one bridge-bank sample against a five-site river. The method compared that value with mean, median and flow-weighted summaries. The main result is severe understatement. The bridge value of 18 units sits about 59 percent below the site mean. It sits about 64 percent below the flow-weighted mean. Storm conditions widen the gap further. Site identity, especially the outfall peak, matters more than any average. Evidence from water-monitoring research supports the design lesson.
+
+The conclusion for practice is to stratify. Sample contrasting reaches, repeat across weather, record flow and show every site. Report summaries with definitions and scope. Name excluded conditions. Use cautious causal language. Those steps are affordable and transformative. They turn a reassuring anecdote into usable evidence.
+
+The conclusion for teaching is equally clear. Means and weights gain meaning when selection is questioned. Students learn that precision cannot rescue bias. They learn to ask where, when and what was excluded. This original framework extends sampling theory into civic environmental action. It offers a novel classroom route from one cloudy bottle to representative design. The river here is illustrative. The bias it reveals is real wherever convenience chooses the sample.
+
+Teachers can assess this work through design quality, not only arithmetic. A strong report justifies sites, times and weights. It shows every observation and names exclusions. It matches conclusions to sampled scope. It proposes next samples that would reduce uncertainty. Those criteria reward judgement alongside computation. They also prepare students for public data claims. Every dashboard, headline and ranking rests on sampling choices. Asking where, when and what was excluded is a transferable defence. The bridge-bank case makes that defence concrete. One convenient bottle, honestly labelled, is a beginning. Five stratified sites, repeated and reported fully, become evidence. The distance between those two is the distance statistics education should travel.
+
+The practical message fits on one field card. Sample contrasting reaches, not only convenient banks. Repeat across weather and time. Record flow, position and exclusions. Show every site before averaging. Weight only for a named purpose. Match every claim to the sampled domain. A team following that card will produce modest data with strong meaning. That combination serves rivers, residents and mathematics alike. Future student monitoring should archive site photographs, field notes, calibration records and raw values together, allowing later classes to repeat the design, detect change and audit every conclusion drawn from the river.
+
+One bottle beside a bridge can start curiosity. It cannot finish an investigation. The honest report says exactly where the bottle was filled, when, under what weather, and what reaches remained unsampled. It then shows the stratified profile, the weighted and unweighted summaries, and the storm sensitivity side by side. Readers can judge whether the evidence matches the claim. That transparency protects swimmers from false reassurance, residents from unsupported blame, and students from mistaking precision for representativeness. Rivers deserve that care, and mathematics provides the language to deliver it. Schools, councils and community groups can repeat this stratified protocol each term, compare profiles openly, and direct cleanup, planting and inspection toward the reaches where measured turbidity repeatedly peaks. That repeated, transparent profile is the difference between a reassuring snapshot and evidence strong enough to guide protection of the whole river. Representative sampling is therefore both a statistical requirement and a civic responsibility.
+
+\begin{table}[htbp]\centering\caption{Illustrative turbidity and flow at five river reaches, with summaries compared with the bridge-bank value. Source: Author calculations from the illustrative values stated in the article.}\begin{tabular}{llll}\toprule Site & Reach & Turbidity & Flow (m3/s) \\ A & Forested headwater & 12 & 0.4 \\ B & Bridge bank & 18 & 0.6 \\ C & Below town outfall & 86 & 0.9 \\ D & Below farmland & 64 & 1.1 \\ E & Downstream confluence & 41 & 1.6 \\ Mean & Five sites & 44.2 & 0.92 \\ Flow-weighted mean & Five sites & 49.8 & - \\ \bottomrule\end{tabular}\end{table}
+\begin{equation}\bar{x}=\frac{12+18+86+64+41}{5}=44.2\end{equation}
+\begin{equation}\bar{x}_w=\frac{229.0}{4.6}\approx 49.8\end{equation}
+\begin{equation}\text{understatement}\approx\frac{44.2-18}{44.2}\approx 59\%\end{equation}
+
+\section*{Declarations}
+\addcontentsline{toc}{section}{Declarations}
+\paragraph{Ethics} No human participants or personal data were involved. The river, sites and readings are explicitly illustrative.
+\paragraph{Funding} No external funding was received for this article.
+\paragraph{Conflict of Interest} The author declares no conflict of interest.
+\paragraph{Data Availability} All illustrative site values and flows are stated in the article and table, so every summary can be reproduced.
+\paragraph{Author Contributions} The author conceived the review, checked the sources, built the illustrative calculations, wrote the text and verified the table.
+\paragraph{License} CC BY 4.0
+
+\small\raggedright
+\renewcommand{\refname}{References}
+\begin{thebibliography}{99}
+\setlength{\itemsep}{3pt}\setlength{\parskip}{0pt}
+\bibitem{ref1} Goovaerts, P. (2017). Monitoring the aftermath of Flint drinking water contamination crisis: Another case of sampling bias?. \textit{Science of the Total Environment}. \href{https://doi.org/10.1016/j.scitotenv.2017.02.183}{https://doi.org/10.1016/j.scitotenv.2017.02.183}
+\bibitem{ref2} Alilou, H.; Moghaddam Nia, A.; Saravi, M. M.; Salajegheh, A.; Han, D.; Bakhtiarienayat, B. (2019). A novel approach for selecting sampling points locations to river water quality monitoring in data-scarce regions. \textit{Journal of Hydrology}. \href{https://doi.org/10.1016/j.jhydrol.2019.03.068}{https://doi.org/10.1016/j.jhydrol.2019.03.068}
+\bibitem{ref3} Blum, W.; Niss, M. (1991). Applied mathematical problem solving, modelling, applications, and links to other subjects: state, trends and issues in mathematics instruction. \textit{Educational Studies in Mathematics}. \href{https://doi.org/10.1007/BF00302716}{https://doi.org/10.1007/BF00302716}
+\bibitem{ref4} OECD (2022). PISA 2022 Mathematics Framework. \textit{OECD}. \url{https://pisa2022-maths.oecd.org/ca/index.html}
+\bibitem{ref5} Cevikbas, M.; Greefrath, G.; Siller, H.-S. (2023). Advantages and challenges of using digital technologies in mathematical modelling education - a descriptive systematic literature review. \textit{Frontiers in Education}. \href{https://doi.org/10.3389/feduc.2023.1142556}{https://doi.org/10.3389/feduc.2023.1142556}
+\bibitem{ref6} Gonzalez, O. (2021). Teachers conceptions and professional knowledge of variability from their interpretation of histograms. \textit{Statistics Education Research Journal}. \href{https://doi.org/10.52041/serj.v20i2.412}{https://doi.org/10.52041/serj.v20i2.412}
+\bibitem{ref7} Scott, D. W. (1979). On optimal and data-based histograms. \textit{Biometrika}. \href{https://doi.org/10.1093/biomet/66.3.605}{https://doi.org/10.1093/biomet/66.3.605}
+\bibitem{ref8} Cooper, L. L.; Shore, F. S. (2008). Students misconceptions in interpreting center and variability of data represented via histograms and stem-and-leaf plots. \textit{Journal of Statistics Education}. \href{https://doi.org/10.1080/10691898.2008.11889559}{https://doi.org/10.1080/10691898.2008.11889559}
+\end{thebibliography}
+\end{document}
