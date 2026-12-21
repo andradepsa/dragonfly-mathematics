@@ -7,7 +7,7 @@ Metadata: Dublin Core, Highwire citation_*, Open Graph, JSON-LD
 (schema.org Periodical). No invented registrations: ISSN stays marked pending until really registered.
 English only.
 """
-import json, html, datetime, re
+import json, html, datetime, re, math, shutil
 from common import R, CFG
 
 arts = []
@@ -46,11 +46,25 @@ if _is_central:
             except (ValueError, OSError):
                 pass
 _all_arts.sort(key=lambda a: str(a.get("published_at", "")), reverse=True)
+# All-articles listing (Central de Estudos layered-index pattern): light entry
+# with counts + paginated per-discipline listing, born ready for 10k/1M papers.
+# Static pages of 100 (SEO/no-JS), lightweight index shards of 1000 (no
+# abstracts) so home/scoreboard fetch only a manifest + latest, never all.
+LIST_PAGE_SIZE = 100
+INDEX_SHARD_SIZE = 1000
+_listing = _all_arts  # central: every discipline; discipline repo: only its own
+_listing_total = len(_listing)
+_listing_pages = max(1, math.ceil(_listing_total / LIST_PAGE_SIZE))
+_disc_name = CFG.get("discipline") or ""
+_listing_title = f"All {_disc_name} articles" if _disc_name else "All articles"
+def _light(a):
+    return {k: a.get(k, "") for k in
+            ("slug","title","discipline","published_at","published_long","urn","article_type")}
 cards = "".join(
     f'<li><a href="{a.get("_base","")}articles/{a.get("slug","")}/">{html.escape(a.get("title",""))}</a>'
     f' — Dragonfly {html.escape(a.get("discipline",""))}'
     + (f' · Published <time datetime="{html.escape(str(a.get("published_at","")))}">{html.escape(_long_date(a))}</time>' if a.get("published_at") else "")
-    + '</li>' for a in _all_arts
+    + '</li>' for a in _all_arts[:10]
 ) or ("<li>Loading articles…</li>" if _is_central else
       "<li>No articles published yet. First batch in preparation.</li>")
 disc = "".join(f'<li><a href="{p["url"]}">Dragonfly {html.escape(p["discipline"])}</a></li>'
@@ -140,7 +154,7 @@ else:
 footer = (f"<footer>{name} · Paulo Sérgio de Andrade · ORCID "
           f'<a href="{orcid_url}">{orcid}</a> · '
           f'<a href="https://www.matematico10.com.br/">matematico10.com.br</a></footer>')
-nav = ('<nav aria-label="Site"><a href="./">Home</a><a href="scoreboard.html" aria-label="Scoreboard" title="Scoreboard">🏆</a><a href="start-here.html">Start here</a><a href="sources.html">Sources</a><a href="stats.html">Statistics</a><a href="policies.html">Policies</a><a href="organograma.html">Organization chart</a>'
+nav = ('<nav aria-label="Site"><a href="./">Home</a><a href="articles/">All articles</a><a href="scoreboard.html" aria-label="Scoreboard" title="Scoreboard">🏆</a><a href="start-here.html">Start here</a><a href="sources.html">Sources</a><a href="stats.html">Statistics</a><a href="policies.html">Policies</a><a href="organograma.html">Organization chart</a>'
        '<a href="feed.xml">Atom feed</a><a href="oai.xml">OAI-PMH</a>'
        '<a href="sitemap.xml">Sitemap</a></nav>')
 
@@ -156,7 +170,7 @@ page = f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name
 <div id="dg-score" aria-live="polite"></div><script src="game.js"></script>
 <h2>🎮 Game</h2><p>Every article you read is a mission: <strong>+100 points</strong>, level up and earn badges — first article, 10 articles and all 14 disciplines.</p>
 <h2>Disciplines</h2><ul class="grid">{disc}</ul>
-<h2>Articles</h2><ul id="dg-articles">{cards}</ul><script>function dgEsc(s){{return String(s||"").replace(/[&<>"]/g,function(c){{return{{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}}[c]}})}}fetch("projects.json").then(r=>r.json()).then(ps=>Promise.all(ps.map(p=>fetch(p.articles_json).then(r=>r.ok?r.json():[]).catch(()=>[]).then(as=>as.map(a=>({{...a,base:p.url}})))))).then(all=>{{const l=all.flat();if(l.length)document.getElementById("dg-articles").innerHTML=l.map(a=>`<li><a href="${{a.base}}articles/${{encodeURIComponent(a.slug)}}/">${{dgEsc(a.title)}}</a> — Dragonfly ${{dgEsc(a.discipline)}}${{a.published_long?` · Published ${{dgEsc(a.published_long)}}`:""}}</li>`).join("")}}).catch(()=>{{}})</script>
+<h2>Latest articles</h2><ul id="dg-articles">{cards}</ul><p><a href="articles/">All articles ({_listing_total}) →</a></p><script>function dgEsc(s){{return String(s||"").replace(/[&<>"]/g,function(c){{return{{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}}[c]}})}}fetch("projects.json").then(r=>r.json()).then(ps=>Promise.all(ps.map(p=>fetch(p.articles_index||(p.url+"articles-index.json")).then(r=>r.ok?r.json():null).catch(()=>null).then(m=>m&&m.latest?m.latest.map(a=>({{...a,base:p.url}})):fetch(p.articles_json).then(r=>r.ok?r.json():[]).catch(()=>[]).then(as=>as.slice(0,10).map(a=>({{...a,base:p.url}}))))))).then(all=>{{const l=all.flat().sort((a,b)=>String(b.published_at||"").localeCompare(String(a.published_at||""))).slice(0,10);if(l.length)document.getElementById("dg-articles").innerHTML=l.map(a=>`<li><a href="${{a.base}}articles/${{encodeURIComponent(a.slug)}}/">${{dgEsc(a.title)}}</a> — Dragonfly ${{dgEsc(a.discipline)}}${{a.published_long?` · Published ${{dgEsc(a.published_long)}}`:""}}</li>`).join("")}}).catch(()=>{{}})</script>
 <h2>How to cite</h2><p>Cite the URN printed at the top of each article. The identifier always leads to the same article, even if the address changes.</p>
 <h2>Open access</h2><p>All articles are free to read, with open PDF and LaTeX, under <a href="{license_url}">{license_name}</a>. ISSN: {issn}. See <a href="policies.html">editorial policies, ethics and licensing</a>.</p>
 </main>
@@ -308,7 +322,7 @@ scoreboard_page = f"""<!doctype html><html lang="en"><head><meta charset="utf-8"
 <p><button id="refresh" type="button">Refresh</button> <span id="updated" aria-live="polite"></span></p>
 <table><thead><tr><th>Discipline</th><th>Today (UTC)</th><th>Total</th></tr></thead>
 <tbody id="rows">{_sb_rows}</tbody><tfoot><tr><td>All disciplines</td><td id="today-total">{_sb_today}</td><td id="grand-total">{_sb_total}</td></tr></tfoot></table>
-<h2>Latest 10 articles</h2><ol id="latest">{_sb_latest}</ol>
+<h2>Latest 10 articles</h2><ol id="latest">{_sb_latest}</ol><p><a href="articles/">All articles →</a></p>
 <p><a href="./">← Home</a></p>
 </main>
 {footer}
@@ -319,24 +333,31 @@ function bust(u){{return u+(u.includes("?")?"&":"?")+"t="+Date.now()}}
 async function getJSON(u){{try{{var r=await fetch(bust(u),{{cache:"no-store"}});return r.ok?await r.json():null}}catch(e){{return null}}}}
 async function load(){{
   var projects=await getJSON("projects.json")||await getJSON("https://d-fly.pages.dev/projects.json")||[];
-  var lists=await Promise.all(projects.map(async function(p){{
+  var today=new Date().toISOString().slice(0,10),tt=0,grand=0,latestAll=[];
+  var perDisc={{}}; DISCIPLINES.forEach(function(d){{perDisc[d]={{today:0,total:0}}}});
+  await Promise.all(projects.map(async function(p){{
+    var m=await getJSON(p.articles_index||(p.url+"articles-index.json"));
+    if(m&&typeof m.total==="number"){{
+      var d=p.discipline; if(perDisc[d]){{perDisc[d].total+=m.total;perDisc[d].today+=(m.by_day||{{}})[today]||0}}
+      (m.latest||[]).forEach(function(a){{latestAll.push(Object.assign({{}},a,{{discipline:a.discipline||d,base:p.url}}))}});
+      return;
+    }}
     var as=await getJSON(p.articles_json)||[];
-    return as.map(function(a){{return Object.assign({{}},a,{{discipline:a.discipline||p.discipline,base:p.url}})}});
+    as.forEach(function(a){{var d=a.discipline||p.discipline;
+      if(perDisc[d]){{perDisc[d].total++;if(String(a.published_at||"").slice(0,10)===today)perDisc[d].today++}}
+      latestAll.push(Object.assign({{}},a,{{discipline:d,base:p.url}}));}});
   }}));
-  var local=await getJSON("articles.json")||[];
-  var seen={{}},all=[];
-  lists.flat().concat(local.map(function(a){{return Object.assign({{}},a,{{base:""}})}})).forEach(function(a){{
-    var k=(a.discipline||"")+"/"+(a.slug||a.title||""); if(seen[k])return; seen[k]=1; all.push(a);
-  }});
-  var today=new Date().toISOString().slice(0,10),tt=0;
+  if(!projects.length){{var local=await getJSON("articles.json")||[];
+    local.forEach(function(a){{if(perDisc[a.discipline]){{perDisc[a.discipline].total++;
+      if(String(a.published_at||"").slice(0,10)===today)perDisc[a.discipline].today++}}
+      latestAll.push(Object.assign({{}},a,{{base:""}}));}});}}
   document.getElementById("rows").innerHTML=DISCIPLINES.map(function(d){{
-    var mine=all.filter(function(a){{return a.discipline===d}});
-    var t=mine.filter(function(a){{return String(a.published_at||"").slice(0,10)===today}}).length; tt+=t;
-    return "<tr><td>"+esc(d)+"</td><td>"+t+"</td><td>"+mine.length+"</td></tr>";
+    tt+=perDisc[d].today; grand+=perDisc[d].total;
+    return "<tr><td>"+esc(d)+"</td><td>"+perDisc[d].today+"</td><td>"+perDisc[d].total+"</td></tr>";
   }}).join("");
   document.getElementById("today-total").textContent=tt;
-  document.getElementById("grand-total").textContent=all.length;
-  var latest=all.slice().sort(function(a,b){{return String(b.published_at||"").localeCompare(String(a.published_at||""))}}).slice(0,10);
+  document.getElementById("grand-total").textContent=grand;
+  var latest=latestAll.sort(function(a,b){{return String(b.published_at||"").localeCompare(String(a.published_at||""))}}).slice(0,10);
   document.getElementById("latest").innerHTML=latest.length?latest.map(function(a){{
     var when=a.published_long||a.published_at||"";
     return '<li><a href="'+esc(a.base||"")+'articles/'+encodeURIComponent(a.slug||"")+'/">'+esc(a.title)+'</a> — '+esc(a.discipline)+(when?' · '+esc(when):"")+'</li>';
@@ -405,17 +426,156 @@ if _sh.exists():
 {_body}
 </main>{footer}</body></html>""", encoding="utf-8")
 
+
+# --- All-articles listing pages + lightweight index (scalable by design) ---
+# Formula (Central de Estudos): total = links across listing pages =
+# manifest total = entries across index shards; orphans = 0. Audit/tests check.
+_by_day = {}
+for _a in _listing:
+    _d = str(_a.get("published_at", ""))[:10]
+    if _d: _by_day[_d] = _by_day.get(_d, 0) + 1
+_shards = []
+_idx_dir = R / "articles-index"; _idx_dir.mkdir(exist_ok=True)
+for _i in range(0, max(1, _listing_total), INDEX_SHARD_SIZE):
+    _chunk = [_light(a) for a in _listing[_i:_i + INDEX_SHARD_SIZE]]
+    _fn = f"{_i // INDEX_SHARD_SIZE + 1:04d}.json"
+    (_idx_dir / _fn).write_text(json.dumps(_chunk, ensure_ascii=False), encoding="utf-8")
+    _shards.append(f"articles-index/{_fn}")
+for _old in _idx_dir.glob("*.json"):
+    if f"articles-index/{_old.name}" not in _shards: _old.unlink()
+(R / "articles-index.json").write_text(json.dumps({
+    "total": _listing_total, "page_size": LIST_PAGE_SIZE,
+    "shard_size": INDEX_SHARD_SIZE, "pages": _listing_pages,
+    "shards": _shards, "by_day": _by_day,
+    "latest": [_light(a) for a in _listing[:10]],
+}, ensure_ascii=False), encoding="utf-8")
+
+def _page_url(n):  # clean address, no .html (Central pattern)
+    return base + "articles/" if n == 1 else f"{base}articles/page/{n}/"
+def _page_href(n, cur):
+    if n == cur: return None
+    if cur == 1: return "./" if n == 1 else f"page/{n}/"
+    return "../../" if n == 1 else f"../{n}/"
+def _pagination(cur):
+    if _listing_pages <= 1: return ""
+    win = sorted({1, 2, cur - 2, cur - 1, cur, cur + 1, cur + 2,
+                  _listing_pages - 1, _listing_pages} & set(range(1, _listing_pages + 1)))
+    out, prev = [], 0
+    def link(n, label):
+        h = _page_href(n, cur)
+        return (f'<strong aria-current="page">{label}</strong>' if h is None
+                else f'<a href="{h}">{label}</a>')
+    if cur > 1: out.append(link(1, "« First")); out.append(link(cur - 1, "‹ Previous"))
+    for n in win:
+        if prev and n > prev + 1: out.append("<span>…</span>")
+        out.append(link(n, str(n))); prev = n
+    if cur < _listing_pages:
+        out.append(link(cur + 1, "Next ›")); out.append(link(_listing_pages, "Last »"))
+    return ('<nav aria-label="Article list pages" class="pages">'
+            + " ".join(out) + "</nav>")
+_search = ""
+if _listing_total:
+    _search = ('<p><label>Search all articles <input id="q" type="search" '
+               'placeholder="title, discipline or URN"></label> '
+               '<button id="go" type="button">Search</button> '
+               '<span id="qstat" aria-live="polite"></span></p><ul id="results"></ul>'
+               '<script>var SHARDS=' + json.dumps(_shards) + ';'
+               'function esc2(s){return String(s||"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;")}'
+               'async function dgSearch(){var q=document.getElementById("q").value.trim().toLowerCase();'
+               'var st=document.getElementById("qstat"),ul=document.getElementById("results");'
+               'if(!q){ul.innerHTML="";st.textContent="";return}'
+               'var prefix=location.pathname.includes("/articles/page/")?"../../../":"../";'
+               'var found=[],loaded=0;st.textContent="Searching…";'
+               'for(var i=0;i<SHARDS.length&&found.length<100;i++){'
+               'try{var r=await fetch(prefix+SHARDS[i]);var as=r.ok?await r.json():[];loaded++;'
+               'as.forEach(function(a){if(found.length<100&&(a.title+" "+a.discipline+" "+(a.urn||"")).toLowerCase().includes(q))found.push(a)});'
+               'st.textContent="Searching… "+loaded+"/"+SHARDS.length+" index parts, "+found.length+" found";}catch(e){}}'
+               'ul.innerHTML=found.map(function(a){return "<li><a href=\""+prefix+"articles/"+encodeURIComponent(a.slug)+"/\">"+esc2(a.title)+"</a> — Dragonfly "+esc2(a.discipline)+(a.published_long?" · Published "+esc2(a.published_long):"")+"</li>"}).join("");'
+               'st.textContent=found.length+(found.length>=100?" (first 100)":"")+" result(s)";}'
+               'document.getElementById("go").onclick=dgSearch;'
+               'document.getElementById("q").addEventListener("keydown",function(e){if(e.key==="Enter")dgSearch()});</script>')
+# NOTE: search links assume discipline site (own articles). Central listing
+# entries live on discipline sites; central search is replaced below.
+if _is_central:
+    _search = ('<p>Browse by discipline from the <a href="../">home page</a>, '
+               'or open a discipline to search all of its articles.</p>')
+for _n in range(1, _listing_pages + 1):
+    _chunk = _listing[(_n - 1) * LIST_PAGE_SIZE:_n * LIST_PAGE_SIZE]
+    _prefix = "../" if _n == 1 else "../../../"
+    _items = "".join(
+        f'<li><a href="{a.get("_base","") + "articles/" + a.get("slug","") + "/" if a.get("_base") else _prefix + "articles/" + a.get("slug","") + "/"}">'
+        f'{html.escape(a.get("title",""))}</a> — Dragonfly {html.escape(a.get("discipline",""))}'
+        + (f' · Published <time datetime="{html.escape(str(a.get("published_at","")))}">{html.escape(_long_date(a))}</time>' if a.get("published_at") else "")
+        + (f' · {html.escape(a["urn"])}' if a.get("urn") else "") + "</li>"
+        for a in _chunk) or "<li>No articles published yet. First batch in preparation.</li>"
+    _ld = {"@context": "https://schema.org", "@type": "ItemList",
+           "name": _listing_title, "numberOfItems": _listing_total,
+           "itemListElement": [{"@type": "ListItem",
+               "position": (_n - 1) * LIST_PAGE_SIZE + i + 1,
+               "url": (a.get("_base") or base) + "articles/" + a.get("slug", "") + "/",
+               "name": a.get("title", "")} for i, a in enumerate(_chunk)]}
+    _rel = (f'<link rel="prev" href="{_page_url(_n-1)}">' if _n > 1 else "") + \
+           (f'<link rel="next" href="{_page_url(_n+1)}">' if _n < _listing_pages else "")
+    _nav = nav.replace('href="', f'href="{_prefix}').replace(f'href="{_prefix}./"', f'href="{_prefix}"')
+    _foot = footer.replace('href="https://orcid.org', 'href="https://orcid.org')
+    _pg = f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{_listing_title} — {name} (page {_n} of {_listing_pages})</title>
+<meta name="description" content="Every published article in {name}: {_listing_total} article(s), newest first, page {_n} of {_listing_pages}.">
+<link rel="canonical" href="{_page_url(_n)}">
+<meta name="theme-color" content="#0b0e17">
+<meta name="robots" content="index,follow">
+<meta property="og:type" content="website"><meta property="og:site_name" content="{name}">
+<meta property="og:title" content="{_listing_title} — {name}">
+<meta property="og:description" content="Every published article: {_listing_total} article(s), newest first.">
+<meta property="og:url" content="{_page_url(_n)}">
+{_rel}
+<script type="application/ld+json">{json.dumps(_ld, ensure_ascii=False)}</script>
+<style>{CSS}.pages a,.pages strong{{margin-right:10px}}input,button{{background:var(--card);color:var(--text);border:1px solid var(--border);border-radius:8px;padding:8px}}</style></head>
+<body><a class="skip" href="#main">Skip to main content</a><header><h1>🪰 {_listing_title}</h1><p>{_listing_total} article(s) published, newest first. Page {_n} of {_listing_pages} ({LIST_PAGE_SIZE} per page).</p></header>
+{_nav}<main id="main">
+{_search if _n == 1 else ""}
+<ol start="{(_n - 1) * LIST_PAGE_SIZE + 1}">{_items}</ol>
+{_pagination(_n)}
+<p><a href="{_prefix}">← Home</a></p>
+</main>
+{_foot}</body></html>"""
+    _dir = R / "articles" if _n == 1 else R / "articles" / "page" / str(_n)
+    _dir.mkdir(parents=True, exist_ok=True)
+    (_dir / "index.html").write_text(_pg, encoding="utf-8")
+_page_root = R / "articles" / "page"
+if _page_root.exists():
+    for _old in _page_root.iterdir():
+        if _old.is_dir() and _old.name.isdigit() and int(_old.name) > _listing_pages:
+            shutil.rmtree(_old)
+
 (R / "robots.txt").write_text(
     f"User-agent: *\nAllow: /\nSitemap: {base}sitemap.xml\n", encoding="utf-8")
-urls = [base, base + "scoreboard.html", base + "start-here.html", base + "sources.html", base + "stats.html", base + "policies.html", base + "organograma.html"]
-_smap = "".join(f"<url><loc>{html.escape(u)}</loc></url>\n" for u in urls)
-_smap += "".join(
-    f"<url><loc>{base}articles/{html.escape(a.get('slug',''))}/</loc>"
-    + (f"<lastmod>{html.escape(str(a.get('published_at','')))}</lastmod>" if a.get("published_at") else "")
-    + "</url>\n" for a in arts)
+urls = [base, base + "articles/", base + "scoreboard.html", base + "start-here.html", base + "sources.html", base + "stats.html", base + "policies.html", base + "organograma.html"]
+urls += [_page_url(n) for n in range(2, _listing_pages + 1)]
+_art_urls = [(base + "articles/" + a.get("slug", "") + "/", str(a.get("published_at", "")))
+             for a in arts]
+_SITEMAP_MAX = 40000
+_sm_files = []
+def _write_sitemap(fn, pairs):
+    body = "".join(f"<url><loc>{html.escape(u)}</loc>"
+                   + (f"<lastmod>{html.escape(d)}</lastmod>" if d else "")
+                   + "</url>\n" for u, d in pairs)
+    (R / fn).write_text('<?xml version="1.0" encoding="UTF-8"?>\n'
+        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+        + body + "</urlset>\n", encoding="utf-8")
+    _sm_files.append(fn)
+_write_sitemap("sitemap-pages.xml", [(u, "") for u in urls])
+for _i in range(0, max(1, len(_art_urls)), _SITEMAP_MAX):
+    _write_sitemap(f"sitemap-articles-{_i // _SITEMAP_MAX + 1:04d}.xml",
+                   _art_urls[_i:_i + _SITEMAP_MAX])
+for _old in R.glob("sitemap-articles-*.xml"):
+    if _old.name not in _sm_files: _old.unlink()
 (R / "sitemap.xml").write_text(
-    '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
-    + _smap + "</urlset>\n", encoding="utf-8")
+    '<?xml version="1.0" encoding="UTF-8"?>\n'
+    '<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+    + "".join(f"<sitemap><loc>{base}{f}</loc></sitemap>\n" for f in _sm_files)
+    + "</sitemapindex>\n", encoding="utf-8")
+_arts_desc = sorted(arts, key=lambda a: str(a.get("published_at","")), reverse=True)
 records = "".join(
     "<record><header><identifier>oai:dragonfly:" + html.escape(a.get("slug", "")) +
     "</identifier>" + (f"<datestamp>{html.escape(str(a.get('published_at',''))[:10])}</datestamp>" if a.get("published_at") else "") +
@@ -430,7 +590,7 @@ records = "".join(
     f"<dc:type>Text</dc:type><dc:identifier>{base}articles/{a.get('slug','')}/</dc:identifier>" +
     (f"<dc:date>{html.escape(str(a.get('published_at','')))}</dc:date>" if a.get("published_at") else "") +
     f"<dc:rights>{license_name}</dc:rights></oai_dc:dc></metadata></record>"
-    for a in arts)
+    for a in _arts_desc[:1000])
 (R / "oai.xml").write_text(
     '<?xml version="1.0" encoding="UTF-8"?>\n'
     '<OAI-PMH xmlns="http://www.openarchives.org/OAI/2.0/">'
@@ -450,10 +610,10 @@ entries = "".join(
     + "".join(f'<category term="{html.escape(str(k))}"/>' for k in a.get("keywords",[]) or [])
     + (f"<summary>{html.escape(str(a.get('abstract','')))}</summary>" if a.get("abstract") else "")
     + (f"<published>{html.escape(str(a.get('published_at','')))}</published><updated>{html.escape(str(a.get('published_at','')))}</updated>" if a.get("published_at") else "")
-    + f"<rights>{license_name}</rights></entry>" for a in arts)
+    + f"<rights>{license_name}</rights></entry>" for a in _arts_desc[:100])
 (R / "feed.xml").write_text(
     '<?xml version="1.0" encoding="UTF-8"?>\n<feed xmlns="http://www.w3.org/2005/Atom">'
     f"<title>{name}</title><link href=\"{base}\"/><id>{base}</id>"
     f"<updated>{datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')}</updated>"
     f"<rights>{license_name}</rights>{entries}</feed>\n", encoding="utf-8")
-print("index.html", len(page), "scoreboard/sources/policies/robots/sitemap/oai/feed ok")
+print("index.html", len(page), f"all-articles listing {_listing_total} in {_listing_pages} page(s), index shards {len(_shards)}, scoreboard/sources/policies/robots/sitemap-index/oai/feed ok")

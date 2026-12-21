@@ -65,7 +65,14 @@ explain the project.**
   are append-only; never reuse a URN.
 - Scoreboard: https://d-fly.pages.dev/scoreboard (discreet trophy icon in
   the menu, auto-refresh; live for the central site and the published
-  disciplines). Statistics dashboard with clickable reader map:
+  disciplines). All articles: https://d-fly.pages.dev/articles/ and, per
+  discipline, https://andradepsa.github.io/dragonfly-<discipline>/articles/
+  (Central de Estudos layered index: light entry with counts, static
+  paginated listing of 100/page, search over lightweight index shards;
+  home/scoreboard show only the latest 10 and link to the full listing).
+  Formula checked by tests/audit: total = listing links = manifest total
+  = shard entries, orphans 0 — born ready for 10,000/1,000,000 articles,
+  never rebuilt by hand. Statistics dashboard with clickable reader map:
   https://d-fly.pages.dev/stats
 
 
@@ -123,7 +130,9 @@ game layer: +100 points per article read, levels, badges — `game.js`).
   `dragonfly-game` — all under `https://github.com/andradepsa/<name>`,
   sites at `https://andradepsa.github.io/<name>/`.
 - The central site calls all 14 through `projects.json` (article lists are
-  fetched from each discipline's `articles.json`).
+  fetched from each discipline's lightweight `articles-index.json` manifest:
+  total, by-day counts, latest 10 and index shards of 1,000 — never the
+  whole catalogue, so it stays light at 10,000 or 1,000,000 articles).
 - **Expansion is infinite:** when a discipline approaches 1 GB, set
   `"projects_per_discipline": 2` (all) or `{"Mathematics": 3}` (one) in
   central `config.json` and run `python3 program/generate_projects.py`.
@@ -149,7 +158,13 @@ theoretical-base-sources.json   85 recognized sources registry
 config.json                 single source: disciplines, ORCID, site_base…
 projects.json               the 14 discipline projects the center calls
 identifier-registry.json    append-only URN registry (per discipline; never reuse)
-articles.json / articles/   published articles of the central repo
+articles.json / articles/   published articles; articles/ is also the
+                            all-articles listing (static pages of 100,
+                            articles/page/<n>/, clean address, newest first)
+articles-index.json         lightweight manifest (total, by-day, latest 10)
+articles-index/<nnnn>.json  index shards of 1,000 (no abstracts; search)
+sitemap.xml                 sitemap index -> sitemap-pages.xml +
+                            sitemap-articles-<nnnn>.xml (40,000 URLs each)
 article-inbox/              queue: reservations.md, schedule.md, processed/
 examples/example-article.json   model article JSON (copy structure, never topic)
 program/                    pre_test_article.py, publish_batch.py, github_api.py,

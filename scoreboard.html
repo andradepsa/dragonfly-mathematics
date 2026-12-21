@@ -32,11 +32,11 @@
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Periodical", "name": "Dragonfly Mathematics", "url": "https://andradepsa.github.io/dragonfly-mathematics/", "description": "Dragonfly Mathematics: a science communication website with scientific articles of 10 to 15 pages across 14 disciplines, in English, with URN, open PDF and LaTeX.", "inLanguage": "en", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/", "publisher": {"@type": "Person", "@id": "https://orcid.org/0009-0007-6299-2008", "sameAs": "https://orcid.org/0009-0007-6299-2008", "url": "https://www.matematico10.com.br/"}, "hasPart": []}</script>
 <style>:root{--bg:#0b0e17;--card:#121827;--text:#eaeef5;--muted:#a8b6cc;--gold:#f5a623;--gold-d:#c47b10;--gold-hi:#ffc857;--border:rgba(255,255,255,.07);--shadow:0 8px 24px rgba(0,0,0,.45)}*{box-sizing:border-box}body{font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;background:var(--bg);color:var(--text);max-width:860px;margin:auto;padding:24px;line-height:1.6}header,footer{background:var(--card);border:1px solid var(--border);border-radius:16px;box-shadow:var(--shadow);padding:20px 24px}h1{color:var(--gold);margin-top:0}h2{color:var(--gold-hi)}a{color:var(--gold)}a:hover{color:var(--gold-hi)}a:focus-visible{outline:3px solid var(--gold-hi);outline-offset:2px}footer{color:var(--muted);margin-top:32px}.grid{columns:2;padding-left:20px}.grid li{margin:6px 0}nav{margin:16px 0}nav a{margin-right:16px}.skip{position:absolute;left:-9999px}.skip:focus{position:static}@media(max-width:560px){.grid{columns:1}}@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}table{border-collapse:collapse;width:100%}th,td{border:1px solid var(--border);padding:8px 10px;text-align:right}th:first-child,td:first-child{text-align:left}th{color:var(--gold-hi)}tfoot td{font-weight:700;color:var(--gold)}button{background:var(--card);color:var(--text);border:1px solid var(--border);border-radius:8px;padding:8px 14px;cursor:pointer}button:hover{border-color:var(--gold)}</style></head>
 <body><a class="skip" href="#main">Skip to main content</a><header><h1>🏆 Dragonfly Mathematics — Scoreboard</h1><p>Articles published today (UTC) and in total, by discipline. Updates automatically.</p></header>
-<nav aria-label="Site"><a href="./">Home</a><a href="scoreboard.html" aria-label="Scoreboard" title="Scoreboard">🏆</a><a href="start-here.html">Start here</a><a href="sources.html">Sources</a><a href="stats.html">Statistics</a><a href="policies.html">Policies</a><a href="organograma.html">Organization chart</a><a href="feed.xml">Atom feed</a><a href="oai.xml">OAI-PMH</a><a href="sitemap.xml">Sitemap</a></nav><main id="main">
+<nav aria-label="Site"><a href="./">Home</a><a href="articles/">All articles</a><a href="scoreboard.html" aria-label="Scoreboard" title="Scoreboard">🏆</a><a href="start-here.html">Start here</a><a href="sources.html">Sources</a><a href="stats.html">Statistics</a><a href="policies.html">Policies</a><a href="organograma.html">Organization chart</a><a href="feed.xml">Atom feed</a><a href="oai.xml">OAI-PMH</a><a href="sitemap.xml">Sitemap</a></nav><main id="main">
 <p><button id="refresh" type="button">Refresh</button> <span id="updated" aria-live="polite"></span></p>
 <table><thead><tr><th>Discipline</th><th>Today (UTC)</th><th>Total</th></tr></thead>
 <tbody id="rows"><tr><td>Mathematics</td><td>—</td><td>—</td></tr><tr><td>Portuguese</td><td>—</td><td>—</td></tr><tr><td>English</td><td>—</td><td>—</td></tr><tr><td>Chemistry</td><td>—</td><td>—</td></tr><tr><td>Physics</td><td>—</td><td>—</td></tr><tr><td>History</td><td>—</td><td>—</td></tr><tr><td>Geography</td><td>—</td><td>—</td></tr><tr><td>Biology</td><td>—</td><td>—</td></tr><tr><td>Philosophy</td><td>—</td><td>—</td></tr><tr><td>Sociology</td><td>—</td><td>—</td></tr><tr><td>Literature</td><td>—</td><td>—</td></tr><tr><td>General Knowledge</td><td>—</td><td>—</td></tr><tr><td>Computer Science</td><td>—</td><td>—</td></tr><tr><td>Game</td><td>—</td><td>—</td></tr></tbody><tfoot><tr><td>All disciplines</td><td id="today-total">—</td><td id="grand-total">—</td></tr></tfoot></table>
-<h2>Latest 10 articles</h2><ol id="latest"><li>Loading articles…</li></ol>
+<h2>Latest 10 articles</h2><ol id="latest"><li>Loading articles…</li></ol><p><a href="articles/">All articles →</a></p>
 <p><a href="./">← Home</a></p>
 </main>
 <footer>Dragonfly Mathematics · Paulo Sérgio de Andrade · ORCID <a href="https://orcid.org/0009-0007-6299-2008">0009-0007-6299-2008</a> · <a href="https://www.matematico10.com.br/">matematico10.com.br</a></footer>
@@ -47,24 +47,31 @@ function bust(u){return u+(u.includes("?")?"&":"?")+"t="+Date.now()}
 async function getJSON(u){try{var r=await fetch(bust(u),{cache:"no-store"});return r.ok?await r.json():null}catch(e){return null}}
 async function load(){
   var projects=await getJSON("projects.json")||await getJSON("https://d-fly.pages.dev/projects.json")||[];
-  var lists=await Promise.all(projects.map(async function(p){
+  var today=new Date().toISOString().slice(0,10),tt=0,grand=0,latestAll=[];
+  var perDisc={}; DISCIPLINES.forEach(function(d){perDisc[d]={today:0,total:0}});
+  await Promise.all(projects.map(async function(p){
+    var m=await getJSON(p.articles_index||(p.url+"articles-index.json"));
+    if(m&&typeof m.total==="number"){
+      var d=p.discipline; if(perDisc[d]){perDisc[d].total+=m.total;perDisc[d].today+=(m.by_day||{})[today]||0}
+      (m.latest||[]).forEach(function(a){latestAll.push(Object.assign({},a,{discipline:a.discipline||d,base:p.url}))});
+      return;
+    }
     var as=await getJSON(p.articles_json)||[];
-    return as.map(function(a){return Object.assign({},a,{discipline:a.discipline||p.discipline,base:p.url})});
+    as.forEach(function(a){var d=a.discipline||p.discipline;
+      if(perDisc[d]){perDisc[d].total++;if(String(a.published_at||"").slice(0,10)===today)perDisc[d].today++}
+      latestAll.push(Object.assign({},a,{discipline:d,base:p.url}));});
   }));
-  var local=await getJSON("articles.json")||[];
-  var seen={},all=[];
-  lists.flat().concat(local.map(function(a){return Object.assign({},a,{base:""})})).forEach(function(a){
-    var k=(a.discipline||"")+"/"+(a.slug||a.title||""); if(seen[k])return; seen[k]=1; all.push(a);
-  });
-  var today=new Date().toISOString().slice(0,10),tt=0;
+  if(!projects.length){var local=await getJSON("articles.json")||[];
+    local.forEach(function(a){if(perDisc[a.discipline]){perDisc[a.discipline].total++;
+      if(String(a.published_at||"").slice(0,10)===today)perDisc[a.discipline].today++}
+      latestAll.push(Object.assign({},a,{base:""}));});}
   document.getElementById("rows").innerHTML=DISCIPLINES.map(function(d){
-    var mine=all.filter(function(a){return a.discipline===d});
-    var t=mine.filter(function(a){return String(a.published_at||"").slice(0,10)===today}).length; tt+=t;
-    return "<tr><td>"+esc(d)+"</td><td>"+t+"</td><td>"+mine.length+"</td></tr>";
+    tt+=perDisc[d].today; grand+=perDisc[d].total;
+    return "<tr><td>"+esc(d)+"</td><td>"+perDisc[d].today+"</td><td>"+perDisc[d].total+"</td></tr>";
   }).join("");
   document.getElementById("today-total").textContent=tt;
-  document.getElementById("grand-total").textContent=all.length;
-  var latest=all.slice().sort(function(a,b){return String(b.published_at||"").localeCompare(String(a.published_at||""))}).slice(0,10);
+  document.getElementById("grand-total").textContent=grand;
+  var latest=latestAll.sort(function(a,b){return String(b.published_at||"").localeCompare(String(a.published_at||""))}).slice(0,10);
   document.getElementById("latest").innerHTML=latest.length?latest.map(function(a){
     var when=a.published_long||a.published_at||"";
     return '<li><a href="'+esc(a.base||"")+'articles/'+encodeURIComponent(a.slug||"")+'/">'+esc(a.title)+'</a> — '+esc(a.discipline)+(when?' · '+esc(when):"")+'</li>';
