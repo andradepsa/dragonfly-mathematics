@@ -1,5 +1,5 @@
 # Dragonfly Mathematics 🪰
-Standalone project for the **Mathematics** discipline (1 of the 14 Dragonfly projects, about 1 GB for this discipline alone). Scientific articles of 10 to 15 pages, in English only, by Paulo Sérgio de Andrade (ORCID https://orcid.org/0009-0007-6299-2008), with URN (code `mat`), showcase page + LaTeX + PDF.
+Standalone project for the **Mathematics** discipline (1 of the 14 Dragonfly projects, about 1 GB for this discipline alone). Scientific articles of 10 to 15 pages, in English only, by Paulo Sérgio de Andrade (ORCID https://orcid.org/0009-0007-6299-2008), with its Dragonfly code, showcase page + LaTeX + PDF.
 
 To publish: reserve the topic in `article-inbox/reservations.md`, drop the article JSON into `article-inbox/` in your time window, pre-test with the central pattern (`DRAGONFLY_ROOT=. python3 <central>/program/pre_test_article.py article.json`); GitHub Actions publishes automatically in batches of up to 500 articles (1 batch = 1 commit/push, pushes spaced at least 10 minutes apart, max 6/hour — safely below GitHub limits; extras deferred, never lost). The central site calls this project: https://andradepsa.github.io/dragonfly/
 
