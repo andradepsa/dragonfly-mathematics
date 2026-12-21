@@ -31,14 +31,14 @@ explain the project.**
   which triggers Actions) using only an already-authorized route
   (connector/app, browser logged in as andradepsa, or a token injected by
   CI/secure vault into the environment — never an argument, never printed,
-  never stored, never pasted in chat/site/repo). One honest remainder:
-  installing `.github/workflows/publish-articles.yml` itself into the 15
-  repositories is a one-time authorized step (the app lacked `workflows`
-  permission, 403, so paste it logged in as andradepsa or grant that
-  permission); a workflow cannot install itself. Until installed+tested in
-  a repo, dropping JSON in its `article-inbox/` alone does not publish
-  there — run the local line (`glm_bridge.py --once --publish` /
-  `publish_batch.py`) and push through the authorized route. Cloudflare
+  never stored, never pasted in chat/site/repo). Installing
+  `.github/workflows/publish-articles.yml` itself was a one-time
+  authorized step (a workflow cannot install itself); it is DONE
+  (2026-12-20): the workflow is installed in the central repository and
+  all 14 discipline repositories. Still pending is the end-to-end proof
+  with a real approved JSON in a discipline inbox (Actions green ->
+  automatic commit -> live page/PDF/LaTeX 200); until that proof exists,
+  do not claim the line is fully automatic in practice. Cloudflare
   `d-fly` updates from the central GitHub repo by itself; discipline sites
   are GitHub Pages.
 - **Public GLM only, never paid GLM/API.** `chat.z.ai` public, no login.
@@ -54,14 +54,19 @@ explain the project.**
   extra fields (`references_start`, `references_note`, `section_number`,
   `[n]` prefixes), fix merged references, then the three gates decide.
   Nothing below quality reaches the site.
-- Current published state (2026-12-20 evening): Mathematics
-  `open-identifiers-for-science-communication` live, URN
-  `urn:m10:article:mat000002`, 10 pages, professional justified page, SEO/
-  visibility optimized; Chemistry `che000001` and Physics `phy000001`
-  published locally (11 pages each, quality 93 and 91.5) pending live upload
-  confirmation. Registries are append-only; never reuse a URN.
+- Current published state (2026-12-20 evening): **12 articles live**, one
+  per discipline except Portuguese and English (first article still
+  pending there): Mathematics `mat000002`, Chemistry `che000001`,
+  Physics `phy000001`, History `his000001`, Geography `geo000001`,
+  Biology `bio000001`, Philosophy `phi000001`, Sociology `soc000001`,
+  Literature `lit000001`, General Knowledge `gen000001`, Computer
+  Science `com000001`, Game `gam000001` — professional justified pages,
+  SEO/visibility optimized, PDF 10-15 pages, quality >=85. Registries
+  are append-only; never reuse a URN.
 - Scoreboard: https://d-fly.pages.dev/scoreboard (discreet trophy icon in
-  the menu, auto-refresh). Statistics dashboard: https://d-fly.pages.dev/stats
+  the menu, auto-refresh; live for the central site and the published
+  disciplines). Statistics dashboard with clickable reader map:
+  https://d-fly.pages.dev/stats
 
 
 Last updated: 2026-12-20. Language of the project: **English only** (articles,
@@ -258,9 +263,13 @@ case-study, educational, science-communication, game-design) and all
   generated directly by the site/program, resolves on the article page,
   costs nothing, needs no registration and cannot be blocked. Append-only
   registry (`identifier-registry.json`): a minted number is **never reused**,
-  even if the article is removed. Minted so far: Mathematics `mat000002`
-  (live), Chemistry `che000001`, Physics `phy000001` (local, upload pending
-  live confirmation at audit time).
+  even if the article is removed. Minted and live so far (2026-12-20):
+  Mathematics `mat000002`, Chemistry `che000001`, Physics `phy000001`,
+  History `his000001`, Geography `geo000001`, Biology `bio000001`,
+  Philosophy `phi000001`, Sociology `soc000001`, Literature
+  `lit000001`, General Knowledge `gen000001`, Computer Science
+  `com000001`, Game `gam000001` (12 articles; Portuguese and English
+  have minted nothing yet).
 - **Handle: EXCLUDED by Paulo's decision (2026-12-20).** It costs about
   US$ 50/year. Do not add Handle anywhere.
 - **ARK: requested, awaiting approval — do not use until released.**
@@ -283,7 +292,8 @@ case-study, educational, science-communication, game-design) and all
   config/policies; kept out of citation_issn metadata). In Brazil ISSN is
   assigned free by CBISSN/Ibict, but only **after the first articles are
   published** (a complete issue, about five articles, journal already live).
-  Apply then; until then never print a made-up ISSN.
+  That point is reached: 12 articles are live, so **the ISSN request is
+  due now**; until it is issued, never print a made-up ISSN.
 - ORCID 0009-0007-6299-2008 is in `config.json`, required by the pre-test in
   every article JSON, printed on showcase, article page, LaTeX and PDF.
 
@@ -336,22 +346,20 @@ Games and Culture.
   ORCID, abstract, sections, declarations, references, license, URN,
   canonical, citation_*, JSON-LD, statistics wiring, real PDF 10-15 pages).
   Failed = rejected with reason.
-- **Tests/audit:** `python3 program/tests.py` (44 checks, mints nothing
-  real) and `python3 program/audit.py` (55 checks: central + 14 in sync by
-  hash, registry/archive consistency, statistics, expansion). Run both
-  after any central change, before uploading. Double checking (pre-test +
+- **Tests/audit:** `python3 program/tests.py` (central 70/70, mints
+  nothing real; standalone 11/11 inside each discipline repository) and
+  `python3 program/audit.py` (57/57: central + 14 in sync by hash,
+  registry/archive consistency, statistics, expansion). Run both after
+  any central change, before uploading. Double checking (pre-test +
   publishing test) is the rule, like the question pages.
-- **PENDING: the GitHub Actions workflow is not installed yet in the
-  15 repositories.** `.github/workflows/publish-articles.yml` exists in the
-  central folder and in each discipline project folder, but uploading it
-  failed with 403 because the GitHub app lacks `workflows` permission
-  (same as MATEMATICO10). Content of all 15 repos is uploaded and live
-  (200, verified 2026-12-20); only the automatic trigger file is missing.
-  Fix: paste the file manually in GitHub logged in as andradepsa, one repo
-  at a time (15×), or grant the app workflows permission if Paulo approves.
-  Until then, publishing runs by running `program/publish_batch.py` locally
-  in the discipline project and pushing the result. Test the trigger with a
-  real first article; do not mint test numbers in the real registry.
+- **Workflow installed (2026-12-20):** `.github/workflows/publish-articles.yml`
+  is live in the central repository and all 14 discipline repositories
+  (installed logged in as andradepsa; the app alone got 403 on workflow
+  files). Content of all 15 repos is uploaded and live (200, verified
+  2026-12-20). **Still pending: the end-to-end proof** — one real
+  approved JSON in a discipline `article-inbox/` publishing by itself
+  (Actions green -> automatic commit -> live page/PDF/LaTeX 200). Do not
+  mint test numbers in the real registry for that proof.
 - Site metadata is international standard: Dublin Core, Highwire
   citation_*, Open Graph/Twitter, JSON-LD Periodical, robots.txt,
   sitemap.xml, feed.xml (Atom), oai.xml (OAI-PMH Dublin Core), policies
@@ -372,9 +380,10 @@ Games and Culture.
   publishes the batch (max 500, one commit) and writes an approved/rejected
   summary, committing back with the automatic `secrets.GITHUB_TOKEN` only.
 - `article-inbox/README.md` in every repo documents the inbox contract.
-- Installing the workflow file in the 15 repos remains the one-time
-  authorized step above; after that, inbox JSON -> published paper is
-  fully automatic with no login and no key handled by any AI.
+- The workflow file is installed in the 15 repos (one-time authorized
+  step, done 2026-12-20); inbox JSON -> published paper is designed to
+  run fully automatic with no login and no key handled by any AI, with
+  the end-to-end proof above still pending.
 
 ## 9. Paper statistics — everything, automatic, on the site
 
@@ -423,7 +432,8 @@ counting yet and nothing breaks.
   `/stats`, `/start-here`, `/api/stats` all 200, home without source list.
 - GitHub: account `andradepsa`. The Meta Muse AI app is installed with
   "Only select repositories": MATEMATICO10 + the 15 Dragonfly repos.
-  Pushes work; workflow files get 403 (see §8). Never ask for, store or
+  Pushes work; workflow files got 403 through the app and were installed
+  logged in as andradepsa (see §8). Never ask for, store or
   share passwords/keys/tokens. A token pasted in chat once is exposed —
   never use it.
 
@@ -456,28 +466,34 @@ counting yet and nothing breaks.
 ## 12. Current state and next steps (2026-12-20)
 
 Done and verified live: central site https://d-fly.pages.dev with subpages
-Sources, Organization chart, Statistics (D1 bound, redeployed with
-regions/cities) and this Start Here page; automation complete and audited
-(tests 63/63, audit 56/56, deep simulation 15/15, stats worker 9/9);
-15 GitHub repositories created, released to the app, content uploaded and
-verified 200; paper standard fixed (LaTeX→PDF, journal name, no author name,
-URN only); 85-source theoretical base in central folder, site subpage and
-all 14 projects; ARK NAAN requested 2026-12-20 (reply within two working days to
-andradepsa@gmail.com, may be refused); w3id PR open:
-https://github.com/perma-id/w3id.org/pull/7623 (both awaiting; check
-every time Paulo enters; neither goes in the paper until released). First articles exist (see §0); scoreboard and SEO/visibility
-optimization are live for Mathematics.
+Sources, Organization chart, Statistics with clickable reader map (D1
+bound, regions/cities, no raw IP stored) and this Start Here page;
+automation complete and audited (central tests 70/70, discipline tests
+11/11 in each of the 14, audit 57/57); 15 GitHub repositories created,
+released to the app, content and workflow uploaded and verified 200;
+paper standard fixed (LaTeX→PDF, journal name, no author name, URN only,
+10-15 pages, quality >=85, batch of 500); 85-source theoretical base in
+central folder, site subpage and all 14 projects; ARK NAAN requested
+2026-12-20 (reply within two working days to andradepsa@gmail.com, may
+be refused); w3id PR open: https://github.com/perma-id/w3id.org/pull/7623
+(both awaiting; check every time Paulo enters; neither goes in the paper
+until released). **12 articles live** (see §0; only Portuguese and
+English await their first); scoreboard and SEO/visibility optimization
+are live for the central site and the published disciplines.
 
 Next, in order:
-1. Install `.github/workflows/publish-articles.yml` in the 15 repos (§8).
+1. End-to-end proof of the automatic line (§8): one real approved JSON
+   in a discipline inbox publishing by itself, verified live 200.
+   Then the ISSN request, due now with 12 articles live (§6).
 2. Check the ARK reply (andradepsa@gmail.com) and the w3id PR
    https://github.com/perma-id/w3id.org/pull/7623 whenever Paulo enters;
    only add them to the paper if really released, centrally, then sync +
    redeploy + verify. Handle stays excluded (paid); URN only until then.
 3. Continue producing sequentially with public GLM (Low), all 14
    disciplines, three gates, verify whole live page/PDF/LaTeX, report paper
-   links to Paulo. A complete first issue (~5 articles) unlocks the ISSN
-   request (CBISSN/Ibict, free).
+   links to Paulo. First articles for Portuguese and English are the
+   immediate gap. The first complete issue (~5 articles) is past: 12
+   articles live unlock the ISSN request (CBISSN/Ibict, free) — due now.
 4. After ISSN + published articles: indexation (DOAJ, Google Scholar).
 5. Keep producing in windows, checking statistics, expanding discipline
    projects at 1 GB, reporting briefly to Paulo with live links only.

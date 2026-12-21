@@ -19,7 +19,7 @@ orcid = CFG["author_orcid"]; orcid_url = CFG["author_orcid_url"]
 issn = CFG.get("issn", "PENDING-ISSN-REGISTRATION")
 license_url = CFG.get("license_url", "https://creativecommons.org/licenses/by/4.0/")
 license_name = CFG.get("license", "CC BY 4.0")
-desc = (f"{name}: a science communication website with scientific articles of up to "
+desc = (f"{name}: a science communication website with scientific articles of "
         "10 to 15 pages across 14 disciplines, in English, with URN, "
         "open PDF and LaTeX.")
 def _long_date(a):
@@ -31,12 +31,28 @@ def _long_date(a):
         return f"{dt.day} {dt.strftime('%B')} {dt.year}, {dt:%H:%M} UTC (GMT)"
     except ValueError:
         return ""
+# Central showcase aggregates every discipline project present locally, so the
+# static HTML (search robots / no-JavaScript readers) lists the real articles;
+# the script below still refreshes it live. A discipline showcase lists only
+# its own articles, where "none yet" can be the truth (Portuguese/English).
+_is_central = bool(CFG.get("projects"))
+_all_arts = [dict(a, _base="") for a in arts]
+if _is_central:
+    for _p in CFG["projects"]:
+        _f = R / "projects" / _p["repository"] / "articles.json"
+        if _f.exists():
+            try:
+                _all_arts += [dict(a, _base=_p["url"]) for a in json.loads(_f.read_text(encoding="utf-8"))]
+            except (ValueError, OSError):
+                pass
+_all_arts.sort(key=lambda a: str(a.get("published_at", "")), reverse=True)
 cards = "".join(
-    f'<li><a href="articles/{a.get("slug","")}/">{html.escape(a.get("title",""))}</a>'
+    f'<li><a href="{a.get("_base","")}articles/{a.get("slug","")}/">{html.escape(a.get("title",""))}</a>'
     f' — Dragonfly {html.escape(a.get("discipline",""))}'
     + (f' · Published <time datetime="{html.escape(str(a.get("published_at","")))}">{html.escape(_long_date(a))}</time>' if a.get("published_at") else "")
-    + '</li>' for a in arts
-) or "<li>No articles published yet. First batch in preparation.</li>"
+    + '</li>' for a in _all_arts
+) or ("<li>Loading articles…</li>" if _is_central else
+      "<li>No articles published yet. First batch in preparation.</li>")
 disc = "".join(f'<li><a href="{p["url"]}">Dragonfly {html.escape(p["discipline"])}</a></li>'
                for p in CFG.get("projects", [])) or \
        "".join(f"<li>Dragonfly {html.escape(d)}</li>" for d in CFG["disciplines"])
@@ -164,7 +180,7 @@ policies = f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><meta 
 <h2>Archiving and preservation</h2><p>Each article is preserved as HTML, PDF and LaTeX in a public Git repository, listed in the sitemap, Atom feed and OAI-PMH endpoint, with an append-only identifier registry. Identifier: URN (own namespace, active).</p>
 <h2>Indexing and metadata</h2><p>Pages carry Dublin Core, Highwire citation_* and schema.org JSON-LD metadata, plus sitemap.xml, robots.txt, feed.xml and oai.xml for harvesters. No indexing service listing is claimed until confirmed.</p>
 <h2>Accessibility</h2><p>This site aims at WCAG 2.2 AA: semantic landmarks, skip link, visible focus, sufficient contrast, reduced-motion support and full keyboard access.</p>
-<h2>Privacy and paper statistics</h2><p>No tracking cookies and no reader accounts. Each paper shows aggregate statistics (views, unique readers, PDF and LaTeX downloads, citation copies, shares, reading completions, average reading time and scroll depth, referrers, countries, devices, browsers, operating systems, languages and campaign sources) on its page and on the <a href="stats.html">statistics dashboard</a>. Unique readers use a daily-rotating hash of IP address and user agent; no raw IP address is stored and nobody is tracked across days. Game progress is stored only in the reader's own browser.</p>
+<h2>Privacy and paper statistics</h2><p>No tracking cookies and no reader accounts. Each paper shows aggregate statistics (views, unique readers, PDF and LaTeX downloads, citation copies, shares, reading completions, average reading time and scroll depth, referrers, countries, approximate city-level reader locations for the map above (coordinates rounded to about 11 km), devices, browsers, operating systems, languages and campaign sources) on its page and on the <a href="stats.html">statistics dashboard</a>. Unique readers use a daily-rotating hash of IP address and user agent; no raw IP address is stored and nobody is tracked across days. Game progress is stored only in the reader's own browser.</p>
 <h2>Contact</h2><p>Editorial contact via <a href="https://www.matematico10.com.br/">matematico10.com.br</a> · ORCID <a href="{orcid_url}">{orcid}</a>.</p>
 </main>
 {footer}</body></html>"""
@@ -195,7 +211,7 @@ stats_page = f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><met
 <link rel="canonical" href="{base}stats.html">
 <meta name="theme-color" content="#0b0e17">
 {head_extra}
-<style>{CSS}table{{border-collapse:collapse;width:100%;font-size:.92em}}th,td{{border:1px solid var(--border);padding:6px 8px;text-align:right}}th:first-child,td:first-child{{text-align:left}}th{{color:var(--gold-hi);cursor:pointer}}.cards{{display:flex;flex-wrap:wrap;gap:12px}}.card{{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:14px 18px;min-width:140px}}.card b{{font-size:1.5em;color:var(--gold);display:block}}input,select,button{{background:var(--card);color:var(--text);border:1px solid var(--border);border-radius:8px;padding:8px}}.bar{{background:var(--gold);height:14px;border-radius:4px;min-width:2px}}</style></head>
+<style>{CSS}table{{border-collapse:collapse;width:100%;font-size:.92em}}th,td{{border:1px solid var(--border);padding:6px 8px;text-align:right}}th:first-child,td:first-child{{text-align:left}}th{{color:var(--gold-hi);cursor:pointer}}.cards{{display:flex;flex-wrap:wrap;gap:12px}}.card{{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:14px 18px;min-width:140px}}.card b{{font-size:1.5em;color:var(--gold);display:block}}input,select,button{{background:var(--card);color:var(--text);border:1px solid var(--border);border-radius:8px;padding:8px}}.bar{{background:var(--gold);height:14px;border-radius:4px;min-width:2px}}.mapwrap{{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:12px}}.mapwrap svg{{width:100%;height:auto;display:block}}.land{{fill:#1d2a44;stroke:#35507c;stroke-width:1}}.grat{{stroke:rgba(255,255,255,.07);stroke-width:1}}.pin{{cursor:pointer}}.pin circle{{fill:var(--gold);fill-opacity:.75;stroke:var(--gold-hi);stroke-width:1.5}}.pin:hover circle,.pin:focus circle{{fill-opacity:1;stroke-width:3}}.maplist{{columns:2;padding-left:20px}}</style></head>
 <body><a class="skip" href="#main">Skip to main content</a><header><h1>🪰 {name} — Paper Statistics</h1><p>Views, unique readers, downloads and everything measurable, per paper, updated automatically.</p></header>
 {nav}<main id="main">
 <p><label>Period <select id="days"><option value="0">All time</option><option value="7">Last 7 days</option><option value="30">Last 30 days</option><option value="365">Last year</option></select></label>
@@ -211,12 +227,13 @@ stats_page = f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><met
 <th data-k="bot_events">Bot events</th><th data-k="last_event_at">Last event</th>
 </tr></thead><tbody></tbody></table></div>
 <h2>Daily views and downloads</h2><div id="daily"></div>
+<h2>Reader map — views by location</h2><div class="mapwrap"><div id="map" role="img" aria-label="World map with one point per reader location; larger points mean more views"></div><p>Each point is a reader location (city level, approximate); larger points mean more views. Click a point for that region: views, share and unique readers.</p><p id="mapdetail" aria-live="polite"></p><ul id="maplist" class="maplist"></ul></div>
 <h2>Where readers come from</h2><div id="dims"></div>
 <p>Counting is automatic for every published paper: page views, unique readers (daily-rotating hash, no cookies, no raw IP stored), PDF and LaTeX downloads through the counted download endpoint, citation copies, shares, reading completions, reading time, scroll depth, referrers, countries, devices, browsers, operating systems, languages and campaign (UTM) sources. Bot events are separated and excluded from these numbers. Unique readers are counted per day (daily-rotating hash), so a multi-day total is the sum of daily unique readers.</p>
 <p><a href="./">← Home</a></p>
 </main>
 {footer}
-<script>
+<script src="reader-map.js"></script><script>
 var ENDPOINT=location.hostname==="d-fly.pages.dev"?"/api/stats":"https://d-fly.pages.dev/api/stats";
 var DATA=null,sortK="views",sortDir=-1;
 function fmt(n){{return Number(n||0).toLocaleString("en-US")}}
@@ -235,6 +252,7 @@ function render(){{
   var daily=DATA.daily||[],max=Math.max(1,...daily.map(function(d){{return d.views||0}}));
   document.getElementById("daily").innerHTML=daily.slice(-30).map(function(d){{return '<p>'+esc(d.day)+' — '+fmt(d.views)+' views, '+fmt(d.unique_readers)+' unique readers, '+fmt(d.pdf_downloads)+' PDF, '+fmt(d.tex_downloads)+' LaTeX</p><div class="bar" style="width:'+Math.round(100*(d.views||0)/max)+'%"></div>'}}).join("")||"<p>No daily data yet.</p>";
   var labels={{referrers:"Referrers",countries:"Countries",regions:"Regions",cities:"Cities",devices:"Devices",browsers:"Browsers",operating_systems:"Operating systems",languages:"Languages",utm_sources:"Campaign sources",utm_mediums:"Campaign mediums",utm_campaigns:"Campaigns",disciplines:"Disciplines"}};
+  if(window.renderReaderMap)renderReaderMap(DATA,fmt,esc);
   document.getElementById("dims").innerHTML=Object.keys(labels).map(function(k){{
     var v=(DATA[k]||[]).map(function(x){{return esc(x.name)+": "+fmt(x.views)+" views"}}).join(" · ");
     return "<p><strong>"+labels[k]+":</strong> "+(v||"—")+"</p>"}}).join("");
@@ -258,6 +276,26 @@ load(); setInterval(load,60000);
 
 # Scoreboard: own subpage, discreet trophy icon in menu (like Central).
 _disc_all = ["Mathematics","Portuguese","English","Chemistry","Physics","History","Geography","Biology","Philosophy","Sociology","Literature","General Knowledge","Computer Science","Game"]
+# Static scoreboard mirrors the JS result at generation time (central: all
+# disciplines aggregated above); JS refreshes today/total/latest live, so the
+# static HTML never claims 0 / "no articles" when articles exist. In a
+# discipline repo the other disciplines are not local: neutral loading text.
+_today_utc = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%d")
+if _is_central and _all_arts:
+    _sb_rows = "".join(
+        f"<tr><td>{d}</td><td>{sum(1 for a in _all_arts if a.get('discipline')==d and str(a.get('published_at',''))[:10]==_today_utc)}</td>"
+        f"<td>{sum(1 for a in _all_arts if a.get('discipline')==d)}</td></tr>" for d in _disc_all)
+    _sb_today = str(sum(1 for a in _all_arts if str(a.get("published_at", ""))[:10] == _today_utc))
+    _sb_total = str(len(_all_arts))
+    _sb_latest = "".join(
+        f'<li><a href="{a.get("_base","")}articles/{a.get("slug","")}/">{html.escape(a.get("title",""))}</a>'
+        f' — {html.escape(a.get("discipline",""))}'
+        + (f' · {html.escape(_long_date(a))}' if _long_date(a) else "") + "</li>"
+        for a in _all_arts[:10])
+else:
+    _sb_rows = "".join(f"<tr><td>{d}</td><td>—</td><td>—</td></tr>" for d in _disc_all)
+    _sb_today = _sb_total = "—"
+    _sb_latest = "<li>Loading articles…</li>"
 scoreboard_page = f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{name} — Scoreboard</title>
 <meta name="description" content="Articles published today and in total, by discipline, with the 10 latest articles.">
@@ -269,8 +307,8 @@ scoreboard_page = f"""<!doctype html><html lang="en"><head><meta charset="utf-8"
 {nav}<main id="main">
 <p><button id="refresh" type="button">Refresh</button> <span id="updated" aria-live="polite"></span></p>
 <table><thead><tr><th>Discipline</th><th>Today (UTC)</th><th>Total</th></tr></thead>
-<tbody id="rows"></tbody><tfoot><tr><td>All disciplines</td><td id="today-total">0</td><td id="grand-total">0</td></tr></tfoot></table>
-<h2>Latest 10 articles</h2><ol id="latest"><li>No articles published yet.</li></ol>
+<tbody id="rows">{_sb_rows}</tbody><tfoot><tr><td>All disciplines</td><td id="today-total">{_sb_today}</td><td id="grand-total">{_sb_total}</td></tr></tfoot></table>
+<h2>Latest 10 articles</h2><ol id="latest">{_sb_latest}</ol>
 <p><a href="./">← Home</a></p>
 </main>
 {footer}
