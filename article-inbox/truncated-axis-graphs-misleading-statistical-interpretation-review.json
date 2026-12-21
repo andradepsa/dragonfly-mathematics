@@ -1,0 +1,236 @@
+{
+  "slug": "truncated-axis-graphs-misleading-statistical-interpretation-review",
+  "title": "Truncated vertical axes in statistical graphs: how scale choices mislead interpretation",
+  "language": "en",
+  "article_type": "review",
+  "discipline": "Mathematics",
+  "author": "Paulo Sérgio de Andrade",
+  "orcid": "0009-0007-6299-2008",
+  "published_at": "2026-12-21T12:21:00Z",
+  "bncc": "EM13MAT102",
+  "classification": [
+    "Statistics education",
+    "Data visualization",
+    "Graph literacy"
+  ],
+  "abstract": "The objective of this review is to explain how a truncated vertical axis in statistical graphs can mislead interpretation even when every plotted number is accurate. The approach combines a structured review of graphical perception, graph literacy and deceptive visualization research with simple arithmetic illustrations. It compares bar charts, line charts and dot plots across polling, health, education, climate and economic reporting. The findings show that truncation inflates perceived differences, especially when bar length carries the value. Evidence also shows that warnings, broken-axis symbols and prior instruction reduce the effect only partly. Context, task and chart type matter, so a universal ban would hide legitimate uses in line and dot displays. The conclusion is that scale choices should match the judgment readers must make. Bars normally require a zero baseline, while non-zero ranges need explicit labels, visible values and a stated reason. This article contributes a classroom-ready checklist for checking tables, graphs and samples in statistical reports. It therefore supports critical reading rather than mechanical suspicion of every non-zero axis.",
+  "keywords": [
+    "truncated axis",
+    "statistical graphs",
+    "graph literacy",
+    "misleading visualization",
+    "scale interpretation",
+    "statistical education"
+  ],
+  "sections": [
+    {
+      "title": "Introduction",
+      "text": "A statistical graph can mislead without printing a single false number. Suppose two survey results are 50 percent and 52 percent. Drawn from zero, the second bar is only slightly taller than the first. Drawn from 49 percent, the visible lengths become one unit and three units. The picture then suggests a threefold gap, although the values differ by two percentage points. Nothing in the tick labels needs to be wrong. The distortion lives in the proportion that the eye receives before careful reading begins.\n\nThis problem matters because graphs travel faster than tables. A cropped image moves through news feeds, slides, messaging applications and classroom screens. Readers often keep the visual impression and discard the axis. Headlines then convert that impression into words such as surge, collapse, triumph or disaster. A modest movement in approval, inflation, rainfall, vaccination or examination performance can acquire a dramatic story. The underlying sample may also be small, biased or uncertain. Axis truncation can therefore amplify a difference that sampling variation already makes fragile.\n\nThe central question is not simply whether an axis starts at zero. That rule is useful, but it is incomplete. A better question asks what judgment the display invites. Is the reader comparing amounts, estimating a ratio, following a trend or judging practical importance? Does bar length encode the value, or does position along a scale encode it? What reference point would a reasonable audience assume? How large is the change beside measurement error, seasonal movement and ordinary fluctuation? These questions turn a slogan into statistical reasoning.\n\nExperimental evidence shows why the issue deserves more than a footnote. In five studies, truncated bar graphs persistently led viewers to perceive differences as larger [1]. The effect remained after participants were taught about truncation. Across those studies, 83.5 percent of participants showed a truncation effect [1]. Other experiments found that increasing truncation raised judged severity across several chart designs [2]. Distortion techniques, including truncated axes, also changed ratings in controlled comparisons of deceptive visualizations [3]. The problem is thus perceptual and educational, not merely aesthetic.\n\nYet an absolute prohibition would create new errors. A line chart of body temperature, atmospheric pressure or exchange rates may need a narrow range. Starting every line at zero can flatten meaningful variation into an unreadable band. It can also suggest that zero is a natural reference when it is not. The challenge is to distinguish clarification from exaggeration. Designers must reveal relevant variation without converting small absolute changes into apparently enormous relative ones. Readers must know which comparison the geometry supports and which comparison it does not.\n\nThis review addresses that gap for secondary and undergraduate statistical education. It is aligned with the skill of analyzing tables, graphs and samples in media reports. That alignment is curricular only; the theoretical base comes from visualization and literacy research. The contribution is a task-sensitive account of truncation. It links the arithmetic of visible ratios to evidence about perception. It then converts that account into checks for students, teachers, journalists and analysts. The aim is neither to excuse manipulation nor to condemn every cropped scale.\n\nThree distinctions organize the argument. First, accuracy of labels differs from honesty of visual proportion. Second, bar charts differ from line charts and dot plots because their encodings differ. Third, detecting a difference differs from judging its importance. A display may help a reader notice change while still exaggerating its magnitude. Good design should support both tasks honestly. It should show values, uncertainty, sample information and context beside the geometry.\n\nThe stakes extend beyond examinations. Citizens meet truncated axes in election polling, public budgets, hospital waiting times and climate summaries. Consumers meet them in advertisements for savings, battery life, weight loss and investment returns. Students meet them in textbooks and in charts generated automatically by spreadsheet defaults. Learning to inspect a baseline is therefore a civic skill. It protects against persuasion, but it also protects legitimate evidence from lazy dismissal. A critical reader asks for the scale, the sample and the size of the effect.\n\nEveryday examples show how easily scale and story become entangled. A mayor may present a fall in reported burglaries from 1,020 to 990 incidents. Bars beginning at 950 make the second column look dramatically shorter. A transport agency may show bus punctuality rising from 81 to 83 percent. A baseline of 78 turns a two-point improvement into a towering final bar. A retailer may advertise satisfaction climbing from 4.6 to 4.7 stars. Cropping below 4.5 makes a tiny rating difference resemble a transformation. In each case, the arithmetic change may still matter. The visual claim, however, exceeds the numerical evidence.\n\nThe opposite distortion also deserves attention. Stretching an axis far beyond the data can bury an important change. A hospital infection rate moving from 2.0 to 3.0 per thousand may look flat on a 0-to-100 scale. A literacy rate falling from 96 to 92 percent may disappear on a full percentage axis. Honesty is therefore not synonymous with maximum range. It requires proportionality between visual salience and substantive significance. Readers need enough resolution to see relevant variation. They also need protection against manufactured drama.\n\nStatistical reports combine at least four layers of representation. The first layer is the population and the sample drawn from it. The second is the question, instrument or administrative record producing observations. The third is the summary, such as a mean, proportion, index or rate. The fourth is the visual encoding of that summary. Truncation belongs to the fourth layer, but it interacts with all previous layers. A biased sample summarized precisely and drawn dramatically is especially persuasive. Critical reading must move backward from picture to evidence.\n\nA useful analogy is a map with a cropped legend. The roads may be drawn correctly, yet distance becomes impossible to judge. Similarly, a graph may place points correctly while removing the origin needed for ratio judgment. The missing region is not empty decoration. It is part of the measurement system. When designers crop it away, they must supply another way to judge magnitude. Labels, references and alternative marks can perform that work. Silence about the crop leaves readers with geometry that implies more than the data contain."
+    },
+    {
+      "title": "Theoretical Background",
+      "text": "Graphical perception begins with elementary visual tasks. Cleveland and McGill ranked judgments such as position, length, angle and area by accuracy [4]. Position along a common scale is generally judged well. Length is also useful when objects share a baseline. Truncation attacks precisely that shared baseline in a bar chart. The remaining visible segment no longer represents the full quantity. Instead, it represents the excess above an arbitrary starting value. Readers who compare segment lengths therefore compare excesses, not totals.\n\nWainer treated misleading display as a family of techniques rather than one isolated trick [5]. His catalogue included hiding data in scales, graphing out of context and jiggling baselines. That broader view remains valuable. A truncated axis often works together with a selective time window. It may accompany missing denominators, cherry-picked categories or an unrepresentative sample. Correcting only the baseline can leave the larger deception intact. Conversely, a narrow axis in an otherwise transparent report may be defensible. Evaluation should examine the whole communicative package.\n\nThe arithmetic is straightforward. Let two positive values be x1 and x2, with x2 larger than x1. If the axis begins at a, below x1, visible bar lengths are proportional to x1 minus a and x2 minus a. Their ratio is (x2 - a) divided by (x1 - a). The ratio of the quantities themselves is x2 divided by x1. As a approaches x1, the visible ratio grows without bound. This mathematical fact explains the perceptual danger. The designer can manufacture almost any visual ratio by moving the baseline close enough.\n\nConsider approval values of 50 and 52 with a baseline of 49. The true ratio is 52 divided by 50, or 1.04. The visible ratio is 3 divided by 1, or 3.00. The exaggeration factor is about 2.88. Consider scores of 78 and 82 with a baseline of 70. The true ratio is about 1.05, while visible lengths of 8 and 12 give 1.50. These are illustrative calculations, not empirical observations. They show how little numerical change is needed for a large visual claim.\n\nGraph literacy research explains why labels do not automatically repair the geometry. Galesic and Garcia-Retamero developed a scale for understanding graphically presented information [6]. Their samples in Germany and the United States averaged about nine of thirteen items correct. Roughly one third combined low graph literacy with low numeracy [6]. Such readers may rely on spatial impressions such as higher means much larger. Axis labels require a learned convention and deliberate attention. A chart that depends on resisting its own visual message is poorly designed for a broad audience.\n\nEye-tracking evidence strengthens that interpretation. Okan, Galesic and Garcia-Retamero found that readers with low graph literacy relied more on misleading spatial mappings [7]. They also spent less time on conventional features such as labels and scales. Higher literacy readers attended more to information needed for accurate interpretation [7]. This does not mean that experts are immune. It means that design can either support or burden the reading process. Clear baselines, direct labels and redundant numbers reduce that burden.\n\nAxis range also affects judgments of effect size in scientific graphs. Witt compared minimum ranges, full ranges and ranges near 1.5 standard deviations [8]. A minimal range biased readers toward seeing effects as large. A full range biased them toward seeing effects as small. Intermediate ranges improved sensitivity and reduced bias in her experiments [8]. The lesson is congruence. Visual magnitude should correspond to a meaningful scale of variation, not merely to the plotting software default.\n\nDeceptive tactics can influence readers even when topics are not controversial. Lauer and O'Brien found misinterpretation across graph types using truncated axes and other tactics [9]. Their work also warns against surrendering design choices to software defaults. A spreadsheet may crop an axis automatically to fit the data. The resulting chart can look polished while quietly changing the comparison. Professional responsibility therefore includes inspecting defaults. It also includes asking whether a title exaggerates what the geometry already exaggerates.\n\nVisual communication research adds attention, memory and prior belief to the account. Franconeri and colleagues synthesized evidence on what makes displays understandable or misleading [10]. Direct labels, clear annotations and aligned comparisons help readers extract intended relations. Uncertainty should be visible when estimates are uncertain. A truncated axis that hides uncertainty is doubly problematic. It magnifies a point estimate while concealing how easily sampling or measurement could move it.\n\nContext can nevertheless change the size and meaning of the effect. Driessen and colleagues studied a truncated line chart in two contexts [11]. Context influenced opinion formation more clearly than the misleading graph itself. Their result cautions against claiming that every viewer is fooled equally. It does not show that truncation is harmless. Rather, interpretation depends on prior knowledge, accompanying text and the decision being made. A responsible review must report both persistent bias and boundary conditions.\n\nRecent work further separates tasks that truncation harms from tasks it may leave intact. Long and Kay distinguished monotonic from non-monotonic truncation in grouped bar charts [12]. Comparing or estimating differences between bar lengths was little affected in their tasks. Estimating relative growth suffered mainly under non-monotonic truncation [12]. This refinement matters for education. Students should not memorize that every cropped axis destroys every judgment. They should identify the relation being read and test whether the display preserves it.\n\nPerceptual theory also distinguishes detection from estimation. A steep line may make a change easy to detect. That does not guarantee accurate estimation of its size. Likewise, a tall bar may attract attention before its label is processed. Attention is valuable in a crowded report, but it should be allocated fairly. If every minor fluctuation receives maximum visual emphasis, priorities become distorted. Editors then face a boy-who-cried-wolf problem. Readers may ignore a genuinely large change because earlier graphics cried surge too often.\n\nReference dependence adds another mechanism. Viewers judge a mark against nearby marks, frame edges and remembered values. The bottom of the plotting area acts as an implicit origin. Even when the axis label says 49, the frame edge feels like nothing. This is why a broken-axis symbol may fail. The symbol addresses explicit knowledge, while the frame continues to supply a perceptual anchor. Direct labels help, but they compete with a simpler spatial story. Removing filled length, as in a dot plot, weakens the false origin.\n\nUncertainty interacts with these mechanisms in surveys and experiments. A point estimate has a standard error, confidence interval or margin of error. Truncation magnifies separation between point estimates. It rarely magnifies the interval with equal clarity. Readers may therefore see a decisive gap where intervals overlap substantially. The same issue arises with small administrative counts and volatile monthly series. A responsible display shows variability beside level. It may use interval whiskers, shaded bands, rolling averages or a table of counts. Without those safeguards, geometry can convert noise into apparent signal.\n\nSemiotic clarity is therefore part of statistical validity. Each visual channel should map to one quantitative relation. Length should map to amount, position to value and slope to rate of change. Trouble begins when one channel silently borrows the meaning of another. A truncated bar uses length to show excess while readers interpret it as total. A focused line uses slope to show change while readers may infer importance. Naming the intended mapping helps expose the mismatch. It also suggests the repair, whether relabeling, rescaling or changing the mark."
+    },
+    {
+      "title": "Approach",
+      "text": "This article is an educational review, not a new experiment. No participants were recruited and no unpublished dataset was analyzed. The approach was to synthesize peer-reviewed studies and classic methodological sources. Sources were selected for direct relevance to axis truncation, graphical perception or graph literacy. Preference went to work with identifiable authors, journals or proceedings and resolving digital object identifiers. Classic sources were retained when later experiments still depend on their concepts. Recent studies were included to test whether older advice survives empirical scrutiny.\n\nThe review followed five explicit steps. First, the problem was defined as misleading interpretation caused by a truncated vertical axis. Second, candidate sources were screened for relevance to bars, lines, dot plots or axis range. Third, each source was classified by chart type, reader task and reported outcome. Fourth, claims were compared across studies instead of being accepted from one design alone. Fifth, recommendations were restricted to actions supported by converging evidence or by elementary ratio arithmetic. This protocol is transparent enough for another teacher or researcher to repeat and challenge.\n\nSelection criteria favored empirical tests over opinion. Inclusion required a clear connection to scale, baseline, range or graph comprehension. Exclusion removed general advice about color, typography and dashboard layout. Those topics matter, but they would dilute the specific question. Studies of health graphs were included when they illuminated general reading mechanisms. Work on deceptive tactics was included when truncation was one tested manipulation. A source could inform theory without estimating the truncation effect directly. The text distinguishes those roles rather than treating every citation as identical evidence.\n\nThe analysis compared four reader tasks. The first task is reading an individual value from labels or position. The second is comparing two amounts or estimating their ratio. The third is judging change over time or between groups. The fourth is deciding whether a difference is important enough to act upon. Truncation may affect these tasks differently. A reader can read 52 correctly and still feel that support has tripled. Likewise, a clinician can notice a temperature change without believing that fever has doubled. Separating tasks prevents overgeneralized conclusions.\n\nIllustrative calculations were constructed only to expose the geometry. Values such as 50 and 52 are hypothetical teaching examples. They are not survey results, classroom measurements or clinical observations. Their purpose is algebraic transparency. By changing only the baseline, the examples isolate the visual ratio from sampling and subject matter. Tables report the true ratio, visible ratio and exaggeration factor. This makes the mechanism checkable with pencil arithmetic. Students can substitute polling, rainfall, prices or test scores and repeat the comparison.\n\nThe review also examined chart families separately. Bar charts encode value through length from a baseline. Line charts encode value through position and slope across an ordered axis. Dot plots encode value through position without filled length. Area charts combine position with filled area and can inherit bar-like expectations. Pictograms add countable icons and another possible ratio. These distinctions guide the recommendations. A rule that is essential for bars may be optional, or even harmful, for a line showing variation around a high level.\n\nEvidence quality was judged by convergence and by limitations. Crowdsourced experiments can isolate perception but may use artificial stimuli. Eye-tracking reveals attention but not always final decisions. Classroom and media contexts add motivation, prior belief and time pressure. Small samples and narrow tasks limit generalization. The review therefore avoids a single numerical estimate of harm. It reports specific findings with their settings. It treats disagreement, such as context effects, as information rather than inconvenience.\n\nFinally, the synthesis was translated into a checklist. Each item asks for an observable feature of a published graph. Readers can inspect the baseline, labels, units, sample, uncertainty and title. They can reconstruct the true difference and ratio from the table. They can redraw bars from zero or convert them to dots. They can ask what decision would change under the honest scale. This practical endpoint fits statistical education. The goal is a repeatable habit, not a collection of warnings to memorize.\n\nThe synthesis also used negative cases to discipline the recommendations. A study finding little harm under one task was not treated as a failure. It was used to specify where a general warning becomes too broad [12]. A contextual trial with weak opinion effects similarly bounded the claim [11]. This search for disconfirming evidence is essential in educational writing. Students should see science correcting its slogans. They should learn that a rule can be useful generally and still require exceptions. The review therefore reports convergence, disagreement and unresolved questions together.\n\nTerminology was standardized before recommendations were drafted. Truncation means that the displayed axis begins above the natural or expected origin. Compression means that the range is much wider than the variation of interest. A focused range means that limits are chosen around relevant values for a stated purpose. Exaggeration factor means the visible ratio divided by the true ratio. These definitions prevent moral language from replacing measurement. Calling a chart deceptive requires evidence about encoding, task and likely interpretation. Intent is a separate question and usually cannot be inferred from geometry alone [3][9].\n\nThe final synthesis asked three questions of every recommendation. Does it preserve the relation that readers are invited to judge? Can an ordinary reader verify it from labels, tables or sample information? Does it remain usable under time pressure and on a small screen? Recommendations failing these tests were weakened or discarded. For example, a footnote alone was judged insufficient. A broken-axis mark alone was also insufficient, consistent with experimental evidence [2]. Direct labels, appropriate marks and explicit baselines passed more convincingly.\n\nWorked examples were checked in both directions. Starting from values, the visible ratio was calculated for several baselines. Starting from a desired visual ratio, the baseline needed to manufacture it was identified. This reverse check shows how easily persuasion can be engineered. It also gives students a forensic tool for suspicious graphics. If a bar looks three times taller, they can ask what baseline would produce that appearance. They can then compare that implied baseline with the printed axis. The exercise connects algebra, perception and media criticism in one routine."
+    },
+    {
+      "title": "Development and Discussion",
+      "text": "The first finding is that truncation reliably inflates perceived differences in bar charts. Pandey and colleagues tested common distortion techniques with controlled comparisons [3]. Differences were rated larger when the axis did not start at zero. Yang and colleagues then showed persistence across five studies [1]. Teaching viewers about truncation did not remove the effect. Even doctoral students in quantitative fields remained susceptible, though slightly more resistant without warning [1]. These results demonstrate that knowledge alone is a weak antidote.\n\nThe mechanism is visible in simple numbers. Values of 50 and 52 differ by 4 percent relative to the smaller value. With a baseline of 49, visible lengths differ by 200 percent relative to the shorter segment. The eye receives a ratio of 3.00 instead of 1.04. With values of 78 and 82 and a baseline of 70, the visible ratio is 1.50 instead of about 1.05. Such examples show why a chart can be numerically labeled and visually false. They also give students a calculation that exposes the trick.\n\nLine charts are not automatically safe. Correll, Bertini and Franconeri varied truncation across visualization types [2]. Subjective effect size increased with truncation in line charts as well as bars. Explicit cues, including broken-axis indications, did not eliminate the impact [2]. Slope and vertical position still invite a judgment of dramatic change. A steep segment filling the frame feels important before the scale is read. Designers should therefore not treat the line-chart exception as a license. They should justify the range and annotate the actual change.\n\nAt the same time, forcing every line to zero can mislead by compression. Witt showed that a full range can make effects look uniformly small [8]. A temperature chart from 0 to 45 degrees may hide a clinically relevant movement. A chart of atmospheric carbon dioxide from zero may hide annual variation. The honest question concerns meaningful variation. If the task is detecting change around a high level, a focused range can help. If the task is comparing total amounts, the same range can deceive. Purpose must be declared.\n\nDot plots offer a useful middle path. A dot encodes position rather than filled length, so a non-zero scale is less deceptive. Direct numeric labels can sit beside each dot. A reference line can mark a policy target, previous value or zero where relevant. This design preserves variation without pretending that segment length is quantity. It is especially suitable for rates, indices, temperatures and percentages near a ceiling. Bars remain preferable when totals, counts and shares of a whole are compared. Choosing the mark is part of choosing the claim.\n\nContext moderates interpretation, and that moderation should shape teaching. Driessen and colleagues found that context drove opinion formation in their line-chart trial [11]. The truncated graph did not show the expected simple effect on opinions. This finding warns against theatrical claims about mass deception. Readers bring beliefs, party loyalties, professional knowledge and distrust of sources. A graph enters that environment; it does not write on a blank mind. Still, a design that adds bias in controlled settings deserves scrutiny. Absence of an opinion shift is not proof of honest encoding.\n\nTask type also moderates harm. Long and Kay found little effect on comparing or estimating bar-length differences [12]. Relative growth judgments were impaired mainly by non-monotonic truncation. Their evidence refines the classroom rule. Students should ask whether they need a difference, a ratio or a percentage change. A display may preserve ordering and approximate differences while destroying ratios. Since headlines often use ratio language, that distinction is crucial. Words such as double, triple and half require a baseline that supports ratio reading.\n\nGraph literacy remains necessary, but it should not shift all blame to readers. Low-literacy readers rely more on spatial mappings and less on scales [7]. Yet highly trained readers also show truncation effects [1]. Good design therefore uses redundancy. It prints values on or near marks, states the baseline in the subtitle and shows the table. It avoids a title that repeats the exaggeration. It gives sample size, population, dates and uncertainty for survey estimates. These features help every reader, including experts working quickly.\n\nSampling deserves equal attention in statistical reports. A truncated axis can magnify a two-point polling gap that lies within the margin of error. It can hide the fact that respondents were self-selected or that categories were omitted. It can make a tiny subgroup look decisive. The axis is only one layer of representation. Students should inspect who was sampled, how questions were worded and which responses disappeared. A zero baseline cannot rescue an unrepresentative sample. Likewise, a sound sample does not excuse a distorted scale.\n\nA practical checklist follows from the evidence. First, name the quantity, unit, population and time period. Second, read the baseline and tick interval before judging height or slope. Third, recover the actual values and compute the difference and ratio. Fourth, compare the visual ratio with the numerical ratio. Fifth, check uncertainty, sample size and missing categories. Sixth, redraw the data as zero-based bars or as labeled dots. Seventh, rewrite the headline using absolute and relative change accurately. If the story collapses after redrawing, the original geometry was carrying an unjustified claim.\n\nTeachers can make this checklist active rather than declarative. Learners can receive the same table in three displays and rank the apparent importance. They can predict which display a campaign, company or newspaper might prefer. They can calculate exaggeration factors for baselines of 0, 40, 49 and 49.5. They can debate when a focused line chart is legitimate. They can then design two versions for different audiences and defend each scale. Assessment should reward justification, not automatic rejection of non-zero axes. That approach builds judgment transferable to unfamiliar media.\n\nEditors and analysts need parallel safeguards. Bar charts should start at zero unless the encoded quantity is itself a deviation. If bars show change from a reference, the zero line represents no change and must be explicit. Line charts with focused ranges should label endpoints and state the absolute change. Dot plots should include a meaningful reference where one exists. Broken-axis symbols may alert readers, but evidence shows they are insufficient alone [2]. Direct labels and a visible table are stronger safeguards. Software defaults should be overridden deliberately, not accepted silently [9].\n\nSeveral limits bound this review. It is a narrative educational synthesis, not a preregistered systematic review. It did not estimate a pooled effect size across heterogeneous tasks. Much evidence comes from online or laboratory settings in particular countries. Real decisions involve trust, identity, cost and repeated exposure. Future work should test checklist training in classrooms and newsrooms. It should compare bars, dots and lines using authentic reports. It should also measure whether better design changes decisions, not only ratings. Until then, recommendations should remain proportionate and task-sensitive.\n\nThe overall evidence nevertheless supports a clear hierarchy. Zero-based bars are the default for amounts and ratios. Focused lines and dots are acceptable when change around a level is the subject. Any non-zero range must be conspicuous, justified and accompanied by values. Titles must not claim more than the numbers support. Samples and uncertainty must not be hidden behind dramatic geometry. These rules preserve the legitimate power of graphs. They let variation be seen without letting scale manufacture importance.\n\nDigital publication intensifies both the risk and the remedy. Interactive charts can let readers toggle between zero-based and focused scales. Hover labels can reveal exact values, denominators and confidence intervals. Downloadable tables can expose the numbers behind a persuasive image. Yet screenshots strip away those interactions. A chart designed for exploration may become a static claim in a feed. Designers should therefore make the default view honest without interaction. The first frame, thumbnail and social preview carry the strongest impression. Accessibility also matters, because screen readers need the values and scale in text.\n\nClassroom assessment can reveal whether students have learned judgment rather than slogans. One task can present a legitimate focused line chart and ask for its defense. Another can present zero-based bars built from a biased sample. A third can hide uncertainty behind dramatic separation. Students must identify different failures instead of repeating one rule. They can propose a redesign and state which reader task it serves. Marking criteria can reward accurate differences, ratios, sampling comments and scale justification. Such assessment mirrors the complexity of real statistical communication.\n\nPolicy communication offers a further test. Suppose a vaccination rate rises from 91 to 93 percent after a campaign. The two-point gain may represent many people and deserve attention. Bars from 90 would nevertheless suggest a tripling of visible length. A dot plot from 85 to 100, with counts and target line, could show progress proportionately. Suppose instead that a rare adverse event rises from 2 to 3 per hundred thousand. A focused display may be needed to see the change at all. Absolute risk, relative risk and denominator must then appear together. Scale choice follows the decision, not the desired headline."
+    },
+    {
+      "title": "Conclusion",
+      "text": "This review set out to explain how a truncated vertical axis in statistical graphs can mislead interpretation. The objective was not to ban every non-zero scale. It was to match scale choices to the judgment readers must make. The approach combined graphical perception, graph literacy and deceptive visualization research. Simple arithmetic illustrations showed how visible ratios depart from numerical ratios. Evidence from bar charts, line charts and dot plots supported a task-sensitive conclusion.\n\nThe main finding is that truncation inflates perceived differences, especially when bar length carries value. Warnings, broken-axis symbols and prior instruction reduce the effect only partly. Context and task matter, so legitimate focused ranges remain possible. Bars normally require a zero baseline for amounts and ratios. Line charts and dot plots may use non-zero ranges when change around a level is the subject. Such displays need explicit labels, visible values, uncertainty and a stated reason.\n\nThe contribution is a classroom-ready checklist for checking tables, graphs and samples in statistical reports. Readers should inspect the baseline, recover values, compute differences and ratios, and examine sampling. They should redraw bars from zero or convert them to labeled dots. They should rewrite headlines so absolute and relative change are both accurate. This habit supports critical reading rather than mechanical suspicion. It also protects legitimate evidence from dismissal merely because an axis is focused.\n\nFuture teaching and research should test the checklist with authentic media reports. Studies should measure decisions as well as perceived magnitude. Designers should compare zero-based bars, focused lines and dot plots for the same estimates. Editors should audit software defaults before publication. Therefore, the conclusion is practical as well as theoretical. Honest scale choices let readers see variation at its true size. They turn a graph from a persuasive picture back into statistical evidence.\n\nThe checklist also gives teachers a language for feedback. Instead of saying that a graph is simply wrong, they can locate the failure. The baseline may distort a ratio, the sample may exclude a group, or uncertainty may be missing. The title may convert a small absolute change into a dramatic relative claim. Each diagnosis suggests a different repair. Students can redraw, relabel, add intervals or rewrite the headline. This precision makes statistical criticism constructive. It shows that honest communication is a design practice, not a hunt for villains.\n\nFor journalists and analysts, the same discipline protects credibility. A dramatic chart may win attention for one news cycle. It can also teach audiences to distrust later, better-supported findings. Transparent scales invite verification and make genuine change more believable. When a focused range is necessary, explaining it strengthens rather than weakens the report. Readers can then distinguish resolution from exaggeration. They can see why variation around a level matters. They can still recover the absolute values and judge importance for themselves.\n\nUltimately, a statistical graph is an argument made with geometry. Its bars, lines and dots claim that some differences deserve attention. A truncated axis changes the strength of that claim without changing the data. The ethical and mathematical response is to make visual strength answer to numerical strength. Zero-based bars, justified focused ranges, labeled dots, visible uncertainty and representative samples all serve that principle. Readers who check scale, sample and effect size are harder to mislead. They are also better prepared to recognize real change when it occurs.\n\nThe central habit can be stated briefly. Read the axis before the story, recover the numbers before the ratio and inspect the sample before the conclusion. Ask what mark encodes the value and what origin the frame implies. Demand uncertainty when estimates could move. Accept a focused range only when its purpose is explicit and its labels are clear. These steps preserve both skepticism and trust. They allow small but meaningful changes to be seen without being inflated. They also allow large claims to earn the visual force they display."
+    }
+  ],
+  "declarations": {
+    "ethics": "No human participants, animals or personal data were involved in this review. All numerical examples are explicitly illustrative calculations, not observations from a new study.",
+    "funding": "No external funding was received for this article.",
+    "conflict_of_interest": "The author declares no conflict of interest.",
+    "data_availability": "All sources used are cited in the reference list and are publicly identifiable through their digital object identifiers. The illustrative calculations can be reproduced from the values and formulas stated in the article.",
+    "author_contributions": "The author conceived the review, selected and synthesized the cited sources, performed the illustrative calculations and wrote the article.",
+    "license": "CC BY 4.0"
+  },
+  "references": [
+    {
+      "authors": "Yang, B. W., Vargas Restrepo, C., Stanley, M. L., & Marsh, E. J.",
+      "year": 2021,
+      "title": "Truncating bar graphs persistently misleads viewers",
+      "source": "Journal of Applied Research in Memory and Cognition",
+      "doi": "10.1016/j.jarmac.2020.10.002",
+      "database": "Elsevier / ScienceDirect",
+      "source_site": "https://www.sciencedirect.com/"
+    },
+    {
+      "authors": "Correll, M., Bertini, E., & Franconeri, S.",
+      "year": 2020,
+      "title": "Truncating the y-axis: Threat or menace?",
+      "source": "Proceedings of the 2020 CHI Conference on Human Factors in Computing Systems",
+      "doi": "10.1145/3313831.3376222",
+      "database": "ACM Digital Library",
+      "source_site": "https://dl.acm.org/"
+    },
+    {
+      "authors": "Pandey, A. V., Rall, K., Satterthwaite, M. L., Nov, O., & Bertini, E.",
+      "year": 2015,
+      "title": "How deceptive are deceptive visualizations? An empirical analysis of common distortion techniques",
+      "source": "Proceedings of the 33rd Annual ACM Conference on Human Factors in Computing Systems",
+      "doi": "10.1145/2702123.2702608",
+      "database": "ACM Digital Library",
+      "source_site": "https://dl.acm.org/"
+    },
+    {
+      "authors": "Cleveland, W. S., & McGill, R.",
+      "year": 1984,
+      "title": "Graphical perception: Theory, experimentation, and application to the development of graphical methods",
+      "source": "Journal of the American Statistical Association",
+      "doi": "10.1080/01621459.1984.10478080",
+      "database": "Taylor & Francis Online",
+      "source_site": "https://www.tandfonline.com/"
+    },
+    {
+      "authors": "Wainer, H.",
+      "year": 1984,
+      "title": "How to display data badly",
+      "source": "The American Statistician",
+      "doi": "10.1080/00031305.1984.10483186",
+      "database": "Taylor & Francis Online",
+      "source_site": "https://www.tandfonline.com/"
+    },
+    {
+      "authors": "Galesic, M., & Garcia-Retamero, R.",
+      "year": 2011,
+      "title": "Graph literacy: A cross-cultural comparison",
+      "source": "Medical Decision Making",
+      "doi": "10.1177/0272989X10373805",
+      "database": "SAGE Journals",
+      "source_site": "https://journals.sagepub.com/"
+    },
+    {
+      "authors": "Okan, Y., Galesic, M., & Garcia-Retamero, R.",
+      "year": 2016,
+      "title": "How people with low and high graph literacy process health graphs: Evidence from eye-tracking",
+      "source": "Journal of Behavioral Decision Making",
+      "doi": "10.1002/bdm.1891",
+      "database": "Wiley Online Library",
+      "source_site": "https://onlinelibrary.wiley.com/"
+    },
+    {
+      "authors": "Witt, J. K.",
+      "year": 2019,
+      "title": "Graph construction: An empirical investigation on setting the range of the y-axis",
+      "source": "Meta-Psychology",
+      "doi": "10.15626/MP.2018.895",
+      "database": "Crossref",
+      "source_site": "https://www.crossref.org/"
+    },
+    {
+      "authors": "Lauer, C., & O'Brien, S.",
+      "year": 2020,
+      "title": "How people are influenced by deceptive tactics in everyday charts and graphs",
+      "source": "IEEE Transactions on Professional Communication",
+      "doi": "10.1109/TPC.2020.3032053",
+      "database": "IEEE Xplore",
+      "source_site": "https://ieeexplore.ieee.org/"
+    },
+    {
+      "authors": "Franconeri, S. L., Padilla, L. M., Shah, P., Zacks, J. M., & Hullman, J.",
+      "year": 2021,
+      "title": "The science of visual data communication: What works",
+      "source": "Psychological Science in the Public Interest",
+      "doi": "10.1177/15291006211051956",
+      "database": "SAGE Journals",
+      "source_site": "https://journals.sagepub.com/"
+    },
+    {
+      "authors": "Driessen, J. E. P., Vos, D. A. C., Smeets, I., & Albers, C. J.",
+      "year": 2022,
+      "title": "Misleading graphs in context: Less misleading than expected",
+      "source": "PLOS ONE",
+      "doi": "10.1371/journal.pone.0265823",
+      "database": "PLOS",
+      "source_site": "https://journals.plos.org/"
+    },
+    {
+      "authors": "Long, S., & Kay, M.",
+      "year": 2024,
+      "title": "To cut or not to cut? A systematic exploration of y-axis truncation",
+      "source": "Proceedings of the CHI Conference on Human Factors in Computing Systems",
+      "doi": "10.1145/3613904.3642102",
+      "database": "ACM Digital Library",
+      "source_site": "https://dl.acm.org/"
+    }
+  ],
+  "tables": [
+    {
+      "caption": "Illustrative effect of the baseline on visible bar ratios for hypothetical values of 50 and 52.",
+      "source": "Author calculations from the stated hypothetical values; not empirical data.",
+      "rows": [
+        [
+          "Baseline",
+          "Visible lengths",
+          "Visible ratio",
+          "True ratio",
+          "Exaggeration factor"
+        ],
+        [
+          "0",
+          "50 and 52",
+          "1.04",
+          "1.04",
+          "1.00"
+        ],
+        [
+          "40",
+          "10 and 12",
+          "1.20",
+          "1.04",
+          "1.15"
+        ],
+        [
+          "49",
+          "1 and 3",
+          "3.00",
+          "1.04",
+          "2.88"
+        ]
+      ]
+    },
+    {
+      "caption": "Task-sensitive guidance for choosing a vertical scale by chart type.",
+      "source": "Synthesis of the cited visualization and graph literacy literature.",
+      "rows": [
+        [
+          "Chart and task",
+          "Recommended scale",
+          "Required safeguard"
+        ],
+        [
+          "Bars comparing amounts or ratios",
+          "Zero baseline",
+          "Direct value labels"
+        ],
+        [
+          "Bars showing deviation from a reference",
+          "Zero means no deviation",
+          "Explicit reference line"
+        ],
+        [
+          "Lines showing change around a level",
+          "Focused range may be justified",
+          "Endpoint labels and absolute change"
+        ],
+        [
+          "Dots showing rates or indices",
+          "Non-zero range may be justified",
+          "Meaningful reference and value labels"
+        ]
+      ]
+    }
+  ],
+  "equations": [
+    "R_{vis} = \\frac{x_2 - a}{x_1 - a}, \\qquad R_{true} = \\frac{x_2}{x_1}",
+    "E = \\frac{R_{vis}}{R_{true}} = \\frac{x_1(x_2-a)}{x_2(x_1-a)}"
+  ]
+}

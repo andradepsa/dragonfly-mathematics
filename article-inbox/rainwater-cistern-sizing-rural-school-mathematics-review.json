@@ -1,0 +1,353 @@
+{
+  "slug": "rainwater-cistern-sizing-rural-school-mathematics-review",
+  "title": "Sizing a rainwater cistern for a rural school roof: storage, demand and reliability",
+  "language": "en",
+  "article_type": "review",
+  "discipline": "Mathematics",
+  "author": "Paulo Sérgio de Andrade",
+  "orcid": "0009-0007-6299-2008",
+  "published_at": "2026-12-21T12:25:00Z",
+  "bncc": "EM13MAT201",
+  "classification": [
+    "Mathematical modelling",
+    "Rainwater harvesting",
+    "Water storage sizing"
+  ],
+  "abstract": "The objective of this review is to show how a rural school can size a rainwater cistern from its own roof with transparent mathematics rather than a rule of thumb. The approach combines the rainwater harvesting literature with a fully worked monthly water balance. It defines harvestable yield from rainfall, roof area, runoff coefficient and filter efficiency. It then defines non-potable demand from users, unit demand and school days. Storage is tracked month by month, and three capacities are compared by volumetric reliability, spillage and unmet demand. In the illustrative case, a 400 square metre roof under 1,100 millimetres of annual rainfall yields 336,600 litres per year. A school with 180 users, using 9 litres per person per school day over 200 days, demands 324,000 litres per year. A 30 cubic metre cistern meets 87.8 percent of that demand in the monthly model. A 50 cubic metre cistern meets 93.9 percent, while about 70 cubic metres is the full seasonal storage indicated by the Rippl range. The conclusion is that annual totals only test feasibility, whereas the seasonal balance determines size. The contribution is a reproducible classroom and planning method that separates roof supply, school demand, storage capacity and reliability.",
+  "keywords": [
+    "rainwater cistern",
+    "rural school",
+    "storage sizing",
+    "water balance",
+    "volumetric reliability"
+  ],
+  "sections": [
+    {
+      "title": "Introduction",
+      "text": "A rural school roof is both a shelter and a catchment. Every millimetre of rain falling on one square metre of horizontal roof projection represents one litre of water before losses. That simple unit identity turns an everyday building into a measurable water system. It also turns cistern sizing into a mathematical problem with clear variables, units and checks. The problem addressed in this review is practical. How large should a school cistern be when rain arrives mainly in a wet season, while demand follows the school calendar? A tank that is too small spills water in wet months and empties in dry months. A tank that is too large ties up scarce resources, occupies space and may store water for long periods. The right size therefore depends on timing, not only on annual rainfall.\n\nThe relevance of the question extends beyond engineering. Safe water, sanitation and hygiene remain uneven in schools worldwide, and recent global monitoring still reports large gaps in basic services [1]. Rainwater cannot replace a safe drinking water supply without suitable treatment and control. It can, however, support flushing, cleaning, gardening and other non-potable uses when the system is designed and maintained responsibly. A study at a remote public school in rural India found that rooftop harvesting reduced pressure on groundwater for washing and flushing [2]. The same study also warned that stored rainwater quality changed over time and that treatment mattered. School systems in Taiwan likewise showed that design, retention time and intended use shaped performance and quality [3]. These findings set an important boundary for the mathematics in this article. Sizing calculations estimate quantity and reliability, but they do not certify that water is safe to drink.\n\nMany sizing discussions begin with annual rainfall and stop too early. Annual yield can exceed annual demand while the school still runs dry for months. The reason is a phase mismatch between supply and use. Rain may be abundant during holidays, when few users are present. Demand may peak in dry teaching months, when the roof produces little. Storage exists precisely to move water across that time gap. The mathematical task is to measure the gap. A monthly balance is coarse enough for a classroom and transparent enough for a school committee. It is also detailed enough to reveal spillage, unmet demand and the diminishing return from extra capacity.\n\nThis article is a review and an educational worked example. It does not report field measurements from a named school. All school values are explicitly illustrative, although they are chosen to be plausible and internally consistent. The roof has a horizontal projection of 400 square metres. Annual rainfall is 1,100 millimetres, distributed unevenly across twelve months. The runoff coefficient is 0.85 and the filter efficiency is 0.90. The school has 180 users and 200 school days in the year. Non-potable demand is 9 litres per user per school day. These assumptions produce an annual yield of 336,600 litres and an annual demand of 324,000 litres. The near balance of those totals makes the seasonal problem visible. If annual yield were far below demand, no tank could create the missing water. If yield were far above demand, a modest tank might suffice.\n\nThe objective is to derive and test a sizing method that a mathematics class can reproduce. The method has four questions. First, how much water can the roof harvest in each month? Second, how much non-potable water does the school need in each month? Third, how does stored volume evolve for a proposed capacity? Fourth, what reliability, spillage and shortage follow from that capacity? The contribution of this article is the explicit connection of those questions in one auditable example. It distinguishes three ideas that are often confused. Harvestable yield is a flow generated by rain and roof. Demand is a flow generated by people and calendar. Capacity is a stock that buffers the difference between flows. Confusing a stock with a flow is the central sizing error.\n\nThe example also connects school mathematics with a real decision. Percentages describe reliability and coverage. Proportional reasoning links rainfall depth, roof area and litres. Functions describe storage as a state that depends on the previous month. Inequalities express the physical limits that storage cannot fall below zero or rise above capacity. Geometry converts a required volume into the radius and height of a cylindrical cistern. Sensitivity analysis shows which assumptions deserve local measurement. This range of ideas fits mathematical modelling because the model must be interpreted, criticized and revised, not merely calculated.\n\nThree capacities are compared in the development section. A 30 cubic metre cistern is a moderate option with about nineteen school days of nominal autonomy. A 50 cubic metre cistern raises reliability but still leaves a dry-season shortage in the monthly model. A capacity near 70 cubic metres matches the full seasonal Rippl range for the stated monthly series. The comparison shows diminishing returns and a clear decision trade-off. It also shows why a single recommended volume would be misleading without a reliability target. A school may accept shortages for garden use but not for flushing. It may have a well or municipal backup for dry weeks. It may prefer to spend limited funds on gutters, filters, taps and maintenance rather than maximum storage.\n\nThe article proceeds from theory to method and then to calculation. The theoretical background reviews yield, demand, storage balance, reliability and optimization. The approach states the data, assumptions, equations and checks in replicable form. The development section computes the monthly series, simulates the three capacities and tests sensitivity to rainfall, roof performance and demand. The conclusion returns to the sizing question and states the limits of a monthly educational model. Throughout, litres and cubic metres are both used, with 1,000 litres equal to one cubic metre. Every numerical claim in the worked example can be checked from the tables and equations."
+    },
+    {
+      "title": "Theoretical Background",
+      "text": "Rainwater harvesting research consistently treats roof area, rainfall, demand and storage as interacting variables. Early building-scale analysis in Sweden showed that collected rainwater could supply a substantial share of uses that do not require drinking quality [4]. That result depended on the chosen end uses and on the storage provided. Brazilian research also found large potential savings, while emphasizing that building type and local rainfall changed the outcome. The general lesson is not a universal percentage. It is that supply potential must be matched to a defined demand profile. A school differs from a house because occupancy is concentrated on teaching days. Weekends, holidays and examination periods reshape demand in ways that a constant daily average can hide.\n\nThe yield equation is the starting point. Rainfall depth multiplied by catchment area gives a volume, because one millimetre over one square metre equals one litre. Real roofs do not deliver all of that volume to storage. Some water wets the surface, splashes out, leaks from gutters or is diverted with the first flush. A runoff coefficient represents the fraction of rainfall that becomes runoff from the roof surface. A filter efficiency represents the fraction of that runoff admitted to the tank. Multiplying the two factors gives an overall collection efficiency. In this article the combined factor is 0.85 times 0.90, which equals 0.765. The roof therefore delivers 306 litres for each millimetre of rain, because 400 times 0.765 equals 306. This coefficient is the bridge between weather data and school demand.\n\nDemand requires equal care. A per-person allowance is meaningful only when the included uses are named. Flushing, floor cleaning, handwashing support, garden irrigation and kitchen uses have different quality requirements and schedules. This review restricts the cistern to non-potable demand and uses 9 litres per user per school day as an illustrative allowance. The number is not presented as a standard. A real school should meter existing use, count fixtures and separate essential from postponable demand. Garden demand may rise exactly when rain is scarce. Cleaning demand may continue during holidays. Flushing demand follows attendance. Combining those patterns into one monthly series is a modelling choice that should be recorded.\n\nStorage sizing methods range from simple percentages to daily simulation and optimization. Santos and Taveira-Pinto compared simplified and detailed criteria and showed that the chosen criterion strongly affected tank volume [5]. Their analysis is a warning against treating any formula as neutral. A method that seeks maximum rainwater use tends to recommend a larger tank than a method that targets a stated efficiency. A systematic review of optimal sizing likewise found that storage was the central design variable and that cost and reliability were common objectives [6]. The review also distinguished simulation-based optimization from approaches that search for a satisfactory design. For a rural school, satisfactory reliability with maintainable cost may be more relevant than a mathematical optimum based on uncertain prices.\n\nThe Rippl method is a classical seasonal storage idea. It accumulates the difference between inflow and demand through time. The required storage for a repeating cycle is related to the range between the highest and lowest cumulative values. The method is intuitive because the cumulative curve rises when the roof produces a surplus and falls when demand draws on storage. Brazilian work using a modified Rippl approach developed empirical equations for tank volume and efficiency across rainfall regimes in Rio Grande do Norte [7]. That study confirms that roof area, demand, annual precipitation and rainfall concentration all matter. It also shows why a volume transferred from another climate can fail. Two places with the same annual rainfall can need different storage if one has rain spread evenly and the other has a long dry season.\n\nDaily water balance modelling adds timing detail that monthly totals cannot provide. Imteaz and Shadeed argued that water balance modelling can avoid the very large sizes sometimes produced by the Rippl method [8]. Their comparison matters for interpretation. The Rippl range in this article is a full seasonal benchmark under monthly aggregation, not a command to build that exact volume. A daily model with local rainfall, attendance and fixture use could recommend a smaller tank for the same reliability. Conversely, intense storms can spill from gutters and filters in ways that a monthly model misses. Finer time steps do not remove uncertainty, but they represent sequence and spillage more faithfully.\n\nReliability must be defined before it is calculated. Volumetric reliability is the share of total demand met by rainwater over the study period. Time reliability is the share of days or months with no shortage. The two measures can tell different stories. A system may meet 94 percent of annual demand while failing during the most difficult dry month. For school operations, the timing and duration of shortages may matter as much as the annual percentage. Spillage is the complementary diagnostic on the supply side. Large spillage with later shortages signals a storage or timing problem. Large spillage with no shortages may signal excess roof supply relative to demand. Unmet demand, spillage and final storage must satisfy a conservation check with total yield.\n\nCost and governance also shape the feasible size. A financial assessment for a school in Indonesia showed that rainwater options interacted with treatment, pumping, energy and the existing supply [9]. The cheapest tank per litre is not always the best system. Gutters, downpipes, first-flush devices, filters, pumps, taps, signage and cleaning access all affect whether stored water is actually used. Linear programming approaches can optimize tank size under explicit constraints and costs [10]. Such optimization is valuable when prices and constraints are credible. In a classroom model, however, an unexplained optimum can hide the very trade-offs students should inspect. Comparing a few capacities by reliability is more transparent.\n\nMathematical modelling theory supports this transparency. Blum and Niss placed applied problem solving, modelling and links to other subjects at the centre of mathematics education [11]. Kaiser and Sriraman mapped several perspectives on modelling, including realistic, contextual, educational and socio-critical approaches [12]. A cistern problem can move across those perspectives. It is realistic when it uses local rainfall and attendance. It is educational when it teaches proportional reasoning, functions and percentages. It is socio-critical when students ask who carries water during shortages and which uses should have priority. Recent perspectives on modelling in mathematics education continue to stress that context, assumptions and interpretation are part of the mathematics [13]. The calculation is therefore not finished when a volume appears. Students must ask whether the volume is buildable, maintainable and fair.\n\nWater quality forms a parallel constraint. Roof material, dust, bird droppings, overhanging trees and storage time affect contamination. First-flush diversion, screening, covered storage and periodic cleaning reduce risk but do not make every use safe. The rural school study in India found acceptable initial quality in some respects, followed by microbial growth during long storage without treatment [2]. The Taiwan school study also linked long retention time with quality problems [3]. A larger tank can increase retention time if demand is low. Oversizing is therefore not harmless. The mathematical optimum must be constrained by intended use, treatment and maintenance capacity.\n\nThe theoretical background leads to five design principles. First, calculate yield from horizontal roof projection and state every loss factor. Second, build demand from users, uses and school days rather than copying a household allowance. Third, track storage through time with explicit lower and upper bounds. Fourth, report reliability together with spillage, unmet demand and shortage timing. Fifth, test sensitivity before recommending a capacity. These principles convert a familiar percentage exercise into a defensible sizing review."
+    },
+    {
+      "title": "Approach",
+      "text": "The approach is a structured review combined with a reproducible illustrative calculation. The literature was selected for four kinds of evidence. Global and school studies establish relevance and quality limits [1][2][3]. Building and tank-sizing studies establish yield, demand, Rippl, water balance and optimization concepts [4][5][6][7][8]. A school financial study and a linear programming study show why cost and constraints belong in the decision [9][10]. Mathematics education sources frame the modelling interpretation [11][12][13]. No new field data were collected. The numerical school is a transparent scenario designed so that every result can be recomputed by hand or in a spreadsheet.\n\nThe scenario begins with the roof. Its horizontal projection is 400 square metres, equivalent to a rectangle 25 metres by 16 metres. Horizontal projection is used because rainfall depth is measured over a horizontal area. Using the sloped roof surface would overstate catchment unless the rainfall data and geometry were adjusted. The runoff coefficient is set to 0.85 for a hard roof with ordinary losses. The filter efficiency is set to 0.90. Their product is 0.765, so each millimetre of rain yields 306 litres. A first-flush loss is not subtracted again, because the combined efficiency already represents collection losses in this simplified model. A local design should replace these factors with roof material, gutter capacity, filter type and maintenance evidence.\n\nMonthly rainfall totals are 150, 140, 130, 90, 60, 40, 35, 45, 70, 110, 130 and 100 millimetres from January to December. Their sum is 1,100 millimetres. The pattern has a wet season at the start and end of the calendar year and a dry season in the middle. It is illustrative rather than a claim about a named municipality. Monthly yield is rainfall multiplied by 306 litres per millimetre. January yield is therefore 45,900 litres. July yield is 10,710 litres. Annual yield is 336,600 litres. These values are harvestable inflow to storage before spillage, not water necessarily used by the school.\n\nDemand is built from people and calendar. The school has 180 users, including students and staff. The non-potable allowance is 9 litres per user per school day. Daily demand on a school day is therefore 1,620 litres. School days by month are 8, 17, 21, 19, 21, 18, 8, 21, 20, 21, 18 and 8. Their sum is 200 days. Monthly demand is 1,620 multiplied by the school days in that month. Annual demand is 324,000 litres. The allowance is assumed to cover flushing, cleaning and a modest garden or outdoor use. Drinking and food preparation are excluded. If handwashing is supplied from the cistern, local health guidance and treatment requirements must be checked separately.\n\nThe monthly balance tracks storage as a state variable. Let storage at the start of a month be the volume carried from the previous month. Add monthly yield and subtract monthly demand. If the result exceeds capacity, the excess is spillage and storage ends at capacity. If the result falls below zero, the absolute value is unmet demand and storage ends at zero. Otherwise storage ends at the calculated result and demand is fully met. This is a monthly accounting convention. It assumes that rain and demand within the month can offset each other. A daily model would be stricter because demand early in a month cannot use rain that falls later. The monthly result should therefore be read as an educational estimate, not a construction guarantee.\n\nThree capacities are simulated: 30,000 litres, 50,000 litres and 70,000 litres. The first two start empty in January for a clear first-year comparison. The 70,000 litre case is interpreted as a cyclic seasonal benchmark close to the Rippl range. Its steady cycle spills the annual surplus of 12,600 litres and meets all monthly demand. The distinction is stated because initial storage changes first-year results. A newly built tank that starts empty before the wet season behaves differently from a tank already carrying water into January. Reporting the initial condition is part of reproducible modelling.\n\nVolumetric reliability is calculated as demand met divided by total demand. Demand met equals total demand minus unmet demand. Spillage is accumulated whenever the balance exceeds capacity. The conservation check requires total yield to equal demand met plus spillage plus the change in storage. This check catches arithmetic errors and prevents double counting. Nominal autonomy is capacity divided by daily school demand. It answers a simpler question: how many school days could a full tank supply if no rain fell? Autonomy is useful for communication, but it is not reliability. A tank with thirty days of autonomy can still fail after a dry season longer than thirty school days.\n\nThe Rippl benchmark is calculated from cumulative monthly net flow. Net flow is yield minus demand. The cumulative series rises to a maximum of 54,000 litres in March. It falls to a minimum of negative 15,660 litres in October. The range is 69,660 litres, or about 70 cubic metres. That range is the storage swing needed to carry wet-season surplus into the dry season in the monthly cycle. It does not mean that 69,660 litres of rain fall at once. It means that the difference between the fullest and emptiest points of the seasonal cycle is that large.\n\nSensitivity analysis varies one assumption at a time. Rainfall is reduced by 20 percent to test a dry year. The runoff coefficient is reduced from 0.85 to 0.75 to test a poorer roof or gutter system. Demand is increased by 10 percent to test enrolment growth or higher use. Break-even values are also calculated. These include the rainfall needed for annual yield to equal annual demand, the roof area needed at the stated rainfall, and the per-user demand that annual yield could support. Sensitivity results are interpreted as feasibility screens. They do not replace a new monthly simulation when a local school changes the calendar or rainfall pattern.\n\nGeometry is checked after volume is chosen. For a cylindrical cistern, volume equals pi times radius squared times height. A 50 cubic metre tank with radius 2.5 metres has a base area of about 19.63 square metres. The required water depth is about 2.55 metres. Freeboard, inlet and outlet levels, dead storage below the outlet and structural requirements would add to the built dimensions. A rectangular tank 5 metres by 4 metres by 2.5 metres also holds 50 cubic metres before allowances. Geometry therefore affects land, excavation, materials and cleaning access. The mathematical volume is necessary but not sufficient for construction.\n\nThe analysis criteria are explicit. A capacity is better in this review when it raises volumetric reliability without hiding spillage or shortage timing. It is not automatically better merely because it is larger. Cost is discussed qualitatively because no local prices are assumed. Water quality is treated as a constraint on use rather than a variable in the balance. The final recommendation is conditional: choose the smallest capacity that meets a stated reliability target for priority uses, after local rainfall, demand, quality and maintenance checks."
+    },
+    {
+      "title": "Development and Discussion",
+      "text": "The annual totals suggest that the project is feasible but not generous. Annual yield is 336,600 litres and annual demand is 324,000 litres. The surplus is 12,600 litres, which is only 3.9 percent of demand. A small error in rainfall, runoff or attendance can erase that margin. The break-even rainfall is 324,000 divided by 306, which equals about 1,059 millimetres. The assumed rainfall of 1,100 millimetres is only 41 millimetres above break-even. The break-even roof area is 324,000 divided by the product of 1,100 and 0.765. That area is about 385 square metres, close to the assumed 400 square metres. The break-even unit demand is 336,600 divided by 36,000 user-days, or 9.35 litres per user per school day. The assumed demand is 9 litres. Annual feasibility therefore rests on narrow margins.\n\nThe monthly pattern explains why storage must be much larger than a daily tank. January yield is 45,900 litres while demand is only 12,960 litres, because the month has eight school days in the scenario. The January surplus is 32,940 litres. February adds a surplus of 15,300 litres and March adds 5,760 litres. By the end of March the cumulative surplus reaches 54,000 litres. From April onward the balance turns negative for seven consecutive months. April loses 3,240 litres, May loses 15,660 litres and June loses 16,920 litres. July has low demand because of holidays, but yield is also low, so the net is still negative 2,250 litres. August is the hardest month, with yield of 13,770 litres against demand of 34,020 litres. The August deficit is 20,250 litres. September and October continue the drawdown. Recovery begins in November, and December produces a surplus of 17,640 litres.\n\nThis sequence is the heart of the sizing problem. The school does not need storage because rain is absent all year. It needs storage because surplus and deficit are separated by months. A small tank can smooth a storm or a week. It cannot transfer the January to March surplus into August unless its capacity is comparable to the seasonal swing. The cumulative curve makes that visible. It rises by 54,000 litres to March and then falls by 69,660 litres to October. The fall is larger than the rise because the cycle begins with stored water carried from the previous December in a steady year. Students who plot cumulative net flow can see storage as the vertical distance between high and low points. That graph is more informative than a bar chart of annual totals.\n\nThe 30 cubic metre cistern captures part of the wet-season surplus but spills early. Starting empty, it fills in January and spills 2,940 litres. It remains full through February and March, spilling another 21,060 litres in those two months. Total spillage is 24,000 litres. Storage then falls to 26,760 litres after April and 11,100 litres after May. In June the deficit exceeds stored water, leaving 5,820 litres unmet. July, August, September and October add further shortages. Total unmet demand is 39,660 litres. Demand met is 284,340 litres, giving volumetric reliability of 87.8 percent. The tank ends December with 28,260 litres because November and December surpluses refill it. The conservation check is exact: 284,340 litres used plus 24,000 litres spilled plus 28,260 litres stored equals 336,600 litres of yield.\n\nThe pattern of failure matters. The 30 cubic metre option does not fail randomly. It fails from June to October, exactly when the seasonal deficit accumulates. If the unmet uses are garden irrigation and outdoor cleaning, the school may accept that pattern. If the unmet uses are flushing and essential cleaning, the school needs backup water or a larger tank. Reliability of 87.8 percent sounds high as an annual average. It still means that more than one litre in nine of planned non-potable demand is not supplied by rain. During August alone, the monthly model leaves the full monthly deficit exposed once storage is empty. A committee should therefore ask which fixtures have priority and what source covers the dry months.\n\nThe 50 cubic metre cistern improves reliability substantially. Starting empty, it stores the January and February surpluses and reaches 48,240 litres. In March it spills 4,000 litres and ends full. It then draws down through April, May, June and July, ending July with 11,930 litres. August demand exceeds yield and storage by 8,320 litres. September leaves 10,980 litres unmet and October leaves 360 litres unmet. Total unmet demand is 19,660 litres. Demand met is 304,340 litres and volumetric reliability is 93.9 percent. Spillage falls to 4,000 litres. The tank again ends December with 28,260 litres. The conservation check is 304,340 plus 4,000 plus 28,260, which equals 336,600 litres.\n\nIncreasing capacity from 30 to 50 cubic metres adds 20,000 litres of storage. It increases demand met by exactly 20,000 litres in this monthly scenario, because spillage falls by 20,000 litres and final storage is unchanged. Reliability rises by about 6.2 percentage points. That is a strong return in the model. It occurs because the extra capacity captures wet-season water that would otherwise spill and releases it during the dry season. The result should not be generalized carelessly. In another rainfall pattern, extra capacity might remain unused. Here the seasonal swing is large enough that the additional volume is fully exercised.\n\nThe step from 50 to about 70 cubic metres has a different character. In a steady monthly cycle, a 69,660 litre capacity can carry the full seasonal swing and meet all demand. Annual spillage is then the annual surplus of 12,600 litres, assuming the cycle repeats. Reliability reaches 100 percent in the monthly model. The extra 19,660 litres beyond the 50 cubic metre option removes the remaining 19,660 litres of unmet demand. That equality is an artefact of the monthly accounting and the chosen series. It should not be read as a law that each litre of capacity always supplies one extra litre each year. Daily storms, gutter limits, leaks, cleaning closures and demand spikes would reduce real performance. The 70 cubic metre value is best understood as an upper seasonal benchmark for the stated monthly scenario.\n\nNominal autonomy gives a simpler comparison. At 1,620 litres per school day, a full 30,000 litre tank supplies about 18.5 school days with no inflow. A full 50,000 litre tank supplies about 30.9 school days. A full 70,000 litre tank supplies about 43.2 school days. These numbers help a school imagine a dry spell. They can also mislead if quoted alone. The dry-season cumulative deficit from April to October is far larger than one month of demand, although rain continues to contribute during those months. Autonomy ignores that partial inflow. Reliability from the balance is the better decision measure, with autonomy as a communication aid.\n\nA single storm illustrates the scale of inflow. A 20 millimetre rain event yields 6,120 litres from the roof after losses. That equals about 3.8 school days of demand. A 50 millimetre event yields 15,300 litres, or about 9.4 school days. Such events can refill a partly empty tank quickly. They can also spill if the tank is already full or if gutters cannot convey the peak flow. Monthly totals hide intensity. A design based only on monthly volume may undersize gutters, downpipes and filters even when tank volume is adequate. Hydraulic conveyance is a separate check from storage volume.\n\nSensitivity analysis shows that annual feasibility is fragile. If rainfall falls by 20 percent, annual yield becomes 269,280 litres. Even with infinite storage, rain could meet at most 83.1 percent of the 324,000 litre demand. A larger tank cannot solve an annual supply deficit. The school would need a larger catchment, lower non-potable demand, another source or a lower reliability target. If the runoff coefficient falls from 0.85 to 0.75 while filter efficiency stays at 0.90, the combined factor becomes 0.675. Annual yield becomes 297,000 litres, which is 91.7 percent of demand before spillage. Roof condition and gutter maintenance therefore have quantitative value. Cleaning gutters and repairing leaks can be equivalent to adding catchment area.\n\nDemand growth has the same effect from the other side. A 10 percent increase raises annual demand to 356,400 litres. That exceeds annual yield by 19,800 litres. Maximum possible coverage falls to 94.4 percent before timing losses. Enrolment growth, a new toilet block or expanded garden irrigation can therefore invalidate a previously adequate tank. Conversely, efficient flush valves and disciplined cleaning can protect reliability without new construction. Demand management is part of sizing, not an afterthought. The cheapest litre of storage may be the litre of demand avoided during the dry season.\n\nThe results support a conditional recommendation. If the school has a reliable backup source and rainwater is mainly for postponable uses, 30 cubic metres may be a reasonable educational and practical compromise. It meets 87.8 percent of demand in the model and has lower material and space requirements. If flushing and essential cleaning depend on the cistern, 50 cubic metres is the stronger option. It meets 93.9 percent of demand and reduces spillage sharply. If the goal is near-complete monthly self-sufficiency for the stated non-potable demand, the design must approach 70 cubic metres and still requires daily checks. That larger option should be justified by the cost of shortages, not by a desire for a round number.\n\nGeometry and maintenance can change the ranking. A 50 cubic metre cylinder of radius 2.5 metres needs about 2.55 metres of water depth. With freeboard and dead storage, the built height will be greater. A wider, shallower tank may ease excavation but increase footprint and cover cost. A narrower, deeper tank may save land but complicate cleaning and pumping. Underground storage can protect water from light and heat, while above-ground storage can simplify inspection. Each choice affects safety, especially where children are present. Covers must be secure, vents screened and access controlled. Overflow must drain away from foundations and play areas without creating erosion or mosquito habitat.\n\nThe educational value lies in making these trade-offs explicit. Students can change one variable and observe the effect on reliability. They can test whether adding roof area helps more than adding tank volume. They can compare a reliability target of 90 percent with a target of 95 percent. They can identify the month when storage empties and propose priority rules. They can also confront the limits of the model. Monthly rainfall is not a forecast. Averages hide drought sequences. A single year cannot represent climate variability. The literature on detailed sizing and water balance modelling points toward longer daily series for real design [5][8]. The classroom model is a first screen and a teaching instrument.\n\nSeveral limitations must be stated plainly. The scenario uses invented monthly rainfall and school days. It assumes constant unit demand and constant collection efficiency. It ignores evaporation, leakage, dead storage, pump failure and cleaning downtime. It assumes monthly rain can meet monthly demand regardless of order within the month. It does not model water quality, treatment, cost, structural design or local regulation. It treats all non-potable demand as equally important. Those simplifications are acceptable for a review and classroom example because they are declared. They would not be acceptable as the sole basis for construction. A real project needs local daily rainfall, measured demand, site survey, water quality planning and professional design where required.\n\nThe development therefore answers the sizing question with a range and a reason. Annual yield barely exceeds annual demand. Seasonal timing creates a storage swing of about 70 cubic metres. A 30 cubic metre tank is useful but leaves dry-season shortages. A 50 cubic metre tank captures most of the benefit and reaches 93.9 percent volumetric reliability. Full monthly reliability requires about 70 cubic metres in the stated cycle. The mathematics does not choose the school values. It makes the consequences of each choice visible."
+    },
+    {
+      "title": "Conclusion",
+      "text": "The conclusion follows directly from the monthly balance. A rural school cistern should not be sized from annual rainfall alone. Annual totals test whether the roof can supply enough water over a year. The seasonal balance determines how much of that water must be stored to be useful. In the illustrative case, a 400 square metre roof yields 336,600 litres per year and the school demands 324,000 litres per year. That small annual surplus hides a large seasonal swing. Wet-season surplus accumulates to 54,000 litres by March, while cumulative net flow falls to negative 15,660 litres by October. The Rippl range is therefore 69,660 litres.\n\nThe capacity comparison gives the practical answer. A 30 cubic metre cistern meets 87.8 percent of non-potable demand and spills 24,000 litres. A 50 cubic metre cistern meets 93.9 percent and spills only 4,000 litres. A capacity near 70 cubic metres meets all demand in the repeating monthly model, with spillage equal to the annual surplus. The best choice depends on the reliability target, backup supply, priority uses, cost, space and maintenance. For essential flushing and cleaning, the 50 cubic metre option is the balanced recommendation in this scenario. For postponable uses with backup water, 30 cubic metres may suffice. Near-complete monthly autonomy requires about 70 cubic metres and stronger local verification.\n\nThe contribution of this article is a reproducible method rather than a universal tank size. It separates yield, demand, storage, spillage, unmet demand and reliability. It shows every assumption and checks conservation of water. It also connects percentages, proportional reasoning, functions, inequalities, geometry and sensitivity analysis in one meaningful problem. That makes the cistern a strong mathematics modelling context. Students do not merely compute a volume. They defend a decision under uncertainty.\n\nThe next step for a real school is local measurement. Rainfall should come from a long daily series for the site. Demand should be metered by use and school calendar. Roof projection, material, gutters and filters should be surveyed. Water quality and permitted uses should be settled before construction. Costs should include maintenance and replacement, not only the tank. With those data, the same balance can be run daily and the capacity chosen against an explicit reliability target. The mathematics remains simple enough to audit, while the decision becomes local enough to trust."
+    }
+  ],
+  "declarations": {
+    "ethics": "No human participants, animals or personal data were involved in this review. The school scenario is explicitly illustrative and does not describe an identifiable institution.",
+    "funding": "No external funding was received for this article.",
+    "conflict_of_interest": "The author declares no conflict of interest.",
+    "data_availability": "All literature sources are cited in the reference list. The illustrative rainfall, school calendar, demand and storage calculations are fully stated in the article and tables, so they can be reproduced without additional data.",
+    "author_contributions": "The author conceived the review, selected and synthesized the cited sources, performed and checked the illustrative calculations, and wrote the article.",
+    "license": "CC BY 4.0"
+  },
+  "references": [
+    {
+      "authors": "World Health Organization and United Nations Children's Fund",
+      "year": 2024,
+      "title": "Progress on drinking water, sanitation and hygiene in schools 2015-2023: special focus on menstrual health",
+      "source": "WHO/UNICEF Joint Monitoring Programme",
+      "url": "https://washdata.org/report/jmp-2024-wash-schools",
+      "database": "World Health Organization",
+      "source_site": "https://www.who.int/"
+    },
+    {
+      "authors": "Richards, S., Rao, L., Connelly, S., Raj, A., Raveendran, L., Shirin, S., Jamwal, P., & Helliwell, R.",
+      "year": 2021,
+      "title": "Sustainable water resources through harvesting rainwater and the effectiveness of a low-cost water treatment",
+      "source": "Journal of Environmental Management",
+      "doi": "10.1016/j.jenvman.2021.112223",
+      "database": "Elsevier / ScienceDirect",
+      "source_site": "https://www.sciencedirect.com/"
+    },
+    {
+      "authors": "Sung, M., Kan, C. C., Wan, M. W., Yang, C. R., Wang, J. C., Yu, K. C., & Lee, S. Z.",
+      "year": 2010,
+      "title": "Rainwater harvesting in schools in Taiwan: system characteristics and water quality",
+      "source": "Water Science and Technology",
+      "doi": "10.2166/wst.2010.107",
+      "database": "PubMed",
+      "source_site": "https://pubmed.ncbi.nlm.nih.gov/"
+    },
+    {
+      "authors": "Villarreal, E. L., & Dixon, A.",
+      "year": 2005,
+      "title": "Analysis of a rainwater collection system for domestic water supply in Ringdansen, Norrkoping, Sweden",
+      "source": "Building and Environment",
+      "doi": "10.1016/j.buildenv.2004.10.018",
+      "database": "Elsevier / ScienceDirect",
+      "source_site": "https://www.sciencedirect.com/"
+    },
+    {
+      "authors": "Santos, C., & Taveira-Pinto, F.",
+      "year": 2013,
+      "title": "Analysis of different criteria to size rainwater storage tanks using detailed methods",
+      "source": "Resources, Conservation and Recycling",
+      "doi": "10.1016/j.resconrec.2012.11.004",
+      "database": "Elsevier / ScienceDirect",
+      "source_site": "https://www.sciencedirect.com/"
+    },
+    {
+      "authors": "Semaan, M., Day, S. D., Garvin, M., Ramakrishnan, N., & Pearce, A.",
+      "year": 2020,
+      "title": "Optimal sizing of rainwater harvesting systems for domestic water usages: a systematic literature review",
+      "source": "Resources, Conservation and Recycling: X",
+      "doi": "10.1016/j.rcrx.2020.100033",
+      "database": "Elsevier / ScienceDirect",
+      "source_site": "https://www.sciencedirect.com/"
+    },
+    {
+      "authors": "Silva, M. M. M. A., & Maia, A. G.",
+      "year": 2021,
+      "title": "Equation for rainwater tank efficiency: considering demand, roof area, tank size and pluvial regime",
+      "source": "Environmental Challenges",
+      "doi": "10.1016/j.envc.2021.100044",
+      "database": "Elsevier / ScienceDirect",
+      "source_site": "https://www.sciencedirect.com/"
+    },
+    {
+      "authors": "Imteaz, M. A., & Shadeed, S.",
+      "year": 2022,
+      "title": "Superiority of water balance modelling for rainwater harvesting analysis and its application in deriving generalised equation for optimum tank size",
+      "source": "Journal of Cleaner Production",
+      "doi": "10.1016/j.jclepro.2022.130991",
+      "database": "Elsevier / ScienceDirect",
+      "source_site": "https://www.sciencedirect.com/"
+    },
+    {
+      "authors": "Pandyaswargo, A. H., Azmi, N., Darwinsyah, & Onoda, H.",
+      "year": 2024,
+      "title": "Financial assessment of groundwater and rainwater treatments for school clean water supply",
+      "source": "Sustainable Water Resources Management",
+      "doi": "10.1007/s40899-023-01005-y",
+      "database": "Springer Nature",
+      "source_site": "https://link.springer.com/"
+    },
+    {
+      "authors": "Okoye, C. O., Solyali, O., & Akintug, B.",
+      "year": 2015,
+      "title": "Optimal sizing of storage tanks in domestic rainwater harvesting systems: a linear programming approach",
+      "source": "Resources, Conservation and Recycling",
+      "doi": "10.1016/j.resconrec.2015.08.015",
+      "database": "Elsevier / ScienceDirect",
+      "source_site": "https://www.sciencedirect.com/"
+    },
+    {
+      "authors": "Blum, W., & Niss, M.",
+      "year": 1991,
+      "title": "Applied mathematical problem solving, modelling, applications, and links to other subjects: state, trends and issues in mathematics instruction",
+      "source": "Educational Studies in Mathematics",
+      "doi": "10.1007/BF00302716",
+      "database": "Springer Nature",
+      "source_site": "https://link.springer.com/"
+    },
+    {
+      "authors": "Kaiser, G., & Sriraman, B.",
+      "year": 2006,
+      "title": "A global survey of international perspectives on modelling in mathematics education",
+      "source": "ZDM - The International Journal on Mathematics Education",
+      "doi": "10.1007/bf02652813",
+      "database": "Springer Nature",
+      "source_site": "https://link.springer.com/"
+    },
+    {
+      "authors": "Abassian, A., Safi, F., Bush, S., & Bostic, J.",
+      "year": 2020,
+      "title": "Five different perspectives on mathematical modeling in mathematics education",
+      "source": "Investigations in Mathematics Learning",
+      "doi": "10.1080/19477503.2019.1595360",
+      "database": "Taylor & Francis Online",
+      "source_site": "https://www.tandfonline.com/"
+    }
+  ],
+  "tables": [
+    {
+      "caption": "Monthly rainfall, harvestable yield, school demand and cumulative net flow for the illustrative rural school.",
+      "source": "Author calculations from the stated assumptions: 400 square metre roof, runoff coefficient 0.85, filter efficiency 0.90, 180 users and 9 litres per user per school day.",
+      "rows": [
+        [
+          "Month",
+          "Rainfall (mm)",
+          "Yield (L)",
+          "School days",
+          "Demand (L)",
+          "Net flow (L)",
+          "Cumulative net (L)"
+        ],
+        [
+          "January",
+          "150",
+          "45,900",
+          "8",
+          "12,960",
+          "32,940",
+          "32,940"
+        ],
+        [
+          "February",
+          "140",
+          "42,840",
+          "17",
+          "27,540",
+          "15,300",
+          "48,240"
+        ],
+        [
+          "March",
+          "130",
+          "39,780",
+          "21",
+          "34,020",
+          "5,760",
+          "54,000"
+        ],
+        [
+          "April",
+          "90",
+          "27,540",
+          "19",
+          "30,780",
+          "-3,240",
+          "50,760"
+        ],
+        [
+          "May",
+          "60",
+          "18,360",
+          "21",
+          "34,020",
+          "-15,660",
+          "35,100"
+        ],
+        [
+          "June",
+          "40",
+          "12,240",
+          "18",
+          "29,160",
+          "-16,920",
+          "18,180"
+        ],
+        [
+          "July",
+          "35",
+          "10,710",
+          "8",
+          "12,960",
+          "-2,250",
+          "15,930"
+        ],
+        [
+          "August",
+          "45",
+          "13,770",
+          "21",
+          "34,020",
+          "-20,250",
+          "-4,320"
+        ],
+        [
+          "September",
+          "70",
+          "21,420",
+          "20",
+          "32,400",
+          "-10,980",
+          "-15,300"
+        ],
+        [
+          "October",
+          "110",
+          "33,660",
+          "21",
+          "34,020",
+          "-360",
+          "-15,660"
+        ],
+        [
+          "November",
+          "130",
+          "39,780",
+          "18",
+          "29,160",
+          "10,620",
+          "-5,040"
+        ],
+        [
+          "December",
+          "100",
+          "30,600",
+          "8",
+          "12,960",
+          "17,640",
+          "12,600"
+        ],
+        [
+          "Year",
+          "1,100",
+          "336,600",
+          "200",
+          "324,000",
+          "12,600",
+          "12,600"
+        ]
+      ]
+    },
+    {
+      "caption": "Comparison of cistern capacities by reliability, spillage, unmet demand and nominal autonomy in the monthly model.",
+      "source": "Author monthly water balance calculations from Table 1; the 70 cubic metre case is the repeating seasonal cycle near the Rippl range.",
+      "rows": [
+        [
+          "Capacity",
+          "Demand met (L)",
+          "Volumetric reliability",
+          "Spillage (L)",
+          "Unmet demand (L)",
+          "Nominal autonomy (school days)"
+        ],
+        [
+          "30 cubic metres",
+          "284,340",
+          "87.8%",
+          "24,000",
+          "39,660",
+          "18.5"
+        ],
+        [
+          "50 cubic metres",
+          "304,340",
+          "93.9%",
+          "4,000",
+          "19,660",
+          "30.9"
+        ],
+        [
+          "70 cubic metres",
+          "324,000",
+          "100%",
+          "12,600",
+          "0",
+          "43.2"
+        ]
+      ]
+    }
+  ],
+  "equations": [
+    "Y_t = P_t A C \\eta, \\qquad Y_t \\text{ in litres when } P_t \\text{ is in mm and } A \\text{ is in m}^2",
+    "D_t = N q d_t, \\qquad D = \\sum_t D_t",
+    "S_{t+1} = \\min\\{V_{\\max}, \\max(0, S_t + Y_t - D_t)\\}",
+    "U_t = \\max(0, D_t - S_t - Y_t), \\qquad R = \\frac{D - \\sum_t U_t}{D}",
+    "V_{Rippl} = \\max_t \\sum_{i=1}^{t}(Y_i-D_i) - \\min_t \\sum_{i=1}^{t}(Y_i-D_i)",
+    "V = \\pi r^2 h"
+  ]
+}

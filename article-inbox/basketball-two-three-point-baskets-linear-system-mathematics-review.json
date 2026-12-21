@@ -1,0 +1,206 @@
+{
+ "slug": "basketball-two-three-point-baskets-linear-system-mathematics-review",
+ "title": "Two-point and three-point baskets in a neighbourhood tournament: equations, expected value and variance",
+ "language": "en",
+ "article_type": "review",
+ "discipline": "Mathematics",
+ "author": "Paulo Sérgio de Andrade",
+ "orcid": "0009-0007-6299-2008",
+ "published_at": "2026-12-21T14:00:00Z",
+ "bncc": "EM13MAT301",
+ "classification": [
+  "Linear systems",
+  "Expected value",
+  "Sports analytics"
+ ],
+ "abstract": "The objective of this review is to show what a neighbourhood basketball score sheet can teach about simultaneous linear equations, expected value and variance. The method combines shot-selection research with an illustrative tournament game in which a team scores 78 points from 34 made field goals, excluding free throws. Solving the system gives 24 two-point baskets and 10 three-point baskets. The result is that those makes came from 43 two-point attempts and 29 three-point attempts, so expected value per attempt was about 1.12 points inside the arc and 1.03 beyond it. The break-even three-point percentage against that two-point efficiency is 37.2 percent, above the observed 34.5 percent. Uncertainty intervals are wide, however, and variance favours the three when a team trails late. The conclusion is that the equations recover the past exactly while shot strategy must reason about probabilities, locations and game state. This contribution extends linear systems into decision-making under uncertainty on the court.",
+ "keywords": [
+  "basketball scoring",
+  "linear equations",
+  "expected value",
+  "break-even percentage",
+  "variance"
+ ],
+ "sections": [
+  {
+   "title": "Introduction",
+   "text": "The score sheet at a neighbourhood basketball tournament is a modest document. It records made baskets, fouls and a final score that somebody circles twice. Hidden inside those totals is a neat system of equations. If a team made 34 field goals and scored 78 points from them, how many were worth two and how many were worth three? The problem studied in this review starts with that recovery question and then asks the harder one. What should the team shoot next time, given how efficiently each kind of shot actually scored?\n\nThe illustrative game is a tournament match on a public court. One team finishes with 78 points from field goals, setting free throws aside for clarity. The scorer records 34 made field goals. Attempts are also tallied: 43 shots inside the three-point arc and 29 beyond it. Those numbers are teaching values, stated openly so that any team can replace them with its own sheet. The method travels from a street tournament to a school league without change. Only the quality of the record-keeping differs.\n\nThree questions organise the analysis. First, how do simultaneous equations recover the split between two-point and three-point makes? Second, what was the expected value of each shot type per attempt, and where is the break-even point? Third, how do uncertainty, variance and game state qualify any strategy drawn from one game? The third question prevents a tidy equation from becoming a reckless coaching rule. One evening of shooting is evidence, but it is noisy evidence.\n\nShot allocation has been studied as a behavioural equilibrium. Vollmer and Bourret applied the matching law to college basketball and found that players allocated two-point and three-point shots in relation to their reinforcement rates [1]. That finding suggests athletes already respond, imperfectly, to scoring returns. A coach with a score sheet can make that response explicit. Expected value per attempt is the language in which the matching intuition becomes a decision rule that can be debated and improved.\n\nLocation matters as much as distance. Pelechrinis and Goldsberry analysed corner three-point shots in the professional game and found them especially efficient, partly because they are usually assisted and open [2]. A neighbourhood team cannot import professional percentages. It can import the lesson that not all threes are equal and not all twos are equal. A layup, a mid-range jumper and a corner three are three different decisions wearing two labels. Recording shot location turns a blunt comparison into useful coaching information.\n\nRecent shot-selection research adds further caution. Ehrlich, Sanders and colleagues estimated true shot value continuously across the court, including fouls drawn, and found that average three-point value had fallen relative to two-point value in recent professional seasons [3]. Defences adapt, shooters vary and the marginal shot differs from the average shot. A team that simply shoots more threes because threes once looked efficient may drive its own percentage down. Strategy must consider the next shot, not only the average of past shots.\n\nThis review makes an original contribution by joining exact recovery to probabilistic strategy. The linear system answers what happened with certainty, given the totals. Expected value, break-even percentages, confidence intervals and variance answer what to do next under uncertainty. Keeping those two modes separate is the central lesson. Students often expect mathematics to give one kind of answer. Basketball shows it giving two: an exact reconstruction and a disciplined judgement.\n\nThe argument proceeds in four steps. The theoretical background reviews shot allocation, location efficiency, mathematisation and modelling. The approach defines the score-sheet variables, equations, attempt counts and uncertainty measures. The development solves the system, computes expected values and intervals, and examines late-game variance and defensive adjustment. The conclusion summarises a recording and coaching routine for the next tournament.\nThe public court setting matters for data quality. Wind moves long shots, rims vary, and the scorer may be a volunteer with three jobs. Those imperfections do not make analysis pointless. They make humility and simple recording systems essential. A method that needs tracking cameras will never be used at a neighbourhood tournament. A method that needs tally marks, a court diagram and a spreadsheet might survive the season. Usefulness at the available scale is a design criterion, not a compromise.\n\nFree throws complicate the story in a way the model deliberately brackets. Real final scores include them, and a scorer who mixes them into field-goal totals breaks the equation system. The first analytical act is therefore separation: field-goal points in one account, free-throw points in another. That bookkeeping choice mirrors a general modelling habit. Totals that mix categories cannot identify the parts. Students who learn to ask what a total includes have learned something transferable far beyond basketball.\n\nThe tournament format adds pressure that a friendly game lacks. Knockout rounds shorten rotations, raise defensive intensity and make each possession feel heavier. Percentages from earlier rounds may not predict the final. Coaches must decide how much to trust accumulated data against the specific opponent and occasion. That judgement is Bayesian in spirit even when nobody uses the word. Prior evidence meets new context, and the weight given to each is the real decision."
+  },
+  {
+   "title": "Theoretical Background",
+   "text": "The matching law offers a behavioural theory of shot allocation. Vollmer and Bourret compared the proportion of three-point shots taken with the proportion of points they produced, adjusting for the greater value of a three [1]. College players allocated shots in a way that tracked reinforcement over a season. That result reframes coaching. Players are not simply stubborn or fashionable; they respond to returns they experience. Changing practice design and feedback can therefore change allocation more reliably than exhortation.\n\nCorner three research refines the geography of efficiency. Pelechrinis and Goldsberry used tracking data to show that corner threes are among the most efficient shots, generating more points per attempt than above-the-break threes [2]. The mechanism matters: corner shots are frequently created by drive-and-kick actions and taken by open shooters. Efficiency belongs to the situation, not only to the spot on the floor. A neighbourhood team that creates open corner looks through penetration may earn a better percentage than one that launches contested threes early in the clock.\n\nContinuous shot-value modelling pushes that refinement further. Ehrlich, Sanders and colleagues estimated scoring yield across the court, including free throws after shooting fouls [3]. Their finding that average three-point value had slipped below two-point value in a recent professional season warns against frozen strategy. As offences shoot more threes, defences guard them harder and weaker shooters attempt them. The marginal three is worse than the historical average three. Any team copying a league trend without its own percentages is importing somebody else's equilibrium.\n\nExpected value is the basic decision currency. A shot worth v points made with probability p returns v times p points per attempt on average. Comparing two shot types reduces to comparing those products. The break-even condition follows immediately: a three-point shot matches a two-point shot when its percentage is two thirds of the two-point percentage. That simple ratio explains much of modern shot selection. It also exposes the error of comparing percentages directly, as if a made basket were worth the same from everywhere.\n\nVariance is the second currency, and it matters when the score and clock constrain choices. A three-point attempt has higher variance than a two-point attempt at comparable expected value, because outcomes spread between zero and three. A trailing team late in a game may rationally prefer variance, needing a swing rather than a steady trickle. A leading team prefers the opposite. Expected value alone cannot capture that preference. Game state converts risk from a statistical property into a strategic resource.\n\nWord-problem research explains why the recovery equations need careful translation. Jupri and Drijvers document difficulties students face in mathematising word problems into algebra [4]. The score sheet offers two relations: makes sum to 34 and points sum to 78. Writing those relations with named variables is the modelling step. Solving them is routine. Teaching that rewards translation produces students who can build systems for new situations, from ticket sales to mixtures, rather than recognising only rehearsed templates.\n\nSemantic cues can distort that translation. Martin and Bassok showed that solvers use semantic structure to build models, sometimes conflicting with intended mathematics [5]. In basketball, the word points appears in both the shot value and the final score, inviting confusion between counts and values. A made three is one basket and three points. Units discipline resolves the ambiguity: one equation counts baskets, the other counts points. Checking that the solution respects both totals is the validation step students should never skip.\n\nModelling education frames the whole exercise. Blum and Niss argue that applied problem solving connects mathematics to decisions in other domains [6]. A score sheet is an unusually honest dataset: small, complete and consequential for the next game. Abassian and colleagues emphasise multiple perspectives on modelling, including validation against the situation [7]. Here validation means comparing predicted efficiency with the next tournament and updating beliefs. A strategy that never meets new data is only a slogan.\n\nDigital tools lower the cost of that updating. Cevikbas and colleagues review how technology supports exploration in modelling education [8]. A phone spreadsheet can record attempts by location, recompute expected values and plot percentages with intervals. Video from a phone on a fence can classify shots that memory would blur. The technology is ordinary, and that is its virtue. A neighbourhood team can practise the same reasoning as a professional analytics department, at the scale its data deserve.\nBase rates discipline basketball intuition. A player who makes three threes in a row feels hot, and teammates feed the streak. Whether hot hands exist beyond chance is a long research debate. For allocation decisions, the safer anchor is the player's longer-run percentage by location. Streaks should update belief modestly, not overturn it. Score sheets that accumulate across games protect teams from chasing noise dressed as momentum. The same protection applies to slumps, which invite benching players whose true skill has not changed.\n\nRegression to the mean governs interpretation of extreme games. A team that shoots far above its usual percentage will probably cool; a team far below will probably recover. Neither movement requires a story about character. Coaches who understand regression avoid redesigning the offence after every outlier. They also avoid dismissing genuine improvement as luck when practice has changed skill. Distinguishing signal from regression is the statistical core of player development. Score sheets accumulated over time make that distinction possible.\n\nShot quality metrics in professional analytics estimate the probability of a make from location, defender distance, movement and shooter identity. Neighbourhood teams cannot compute those models, but they can borrow the concept. An open corner three and a contested step-back three should not share a percentage expectation. Classifying attempts as open, contested or forced gives a crude quality adjustment. That single distinction may explain more variance than shot type alone. Simple categories, consistently recorded, beat sophisticated categories recorded badly."
+  },
+  {
+   "title": "Approach",
+   "text": "The approach combines a literature review with a deterministic equation system and probabilistic shot analysis. Sources were selected for shot allocation, location efficiency, mathematisation and modelling [1] [2] [4] [6]. The numerical model was specified so that a team could rebuild it from its own score sheet. Every input is named and every measure is defined before results appear. No player data were collected for this review. The game is illustrative, and its role is to expose the reasoning structure.\n\nThe first step defines the recovery system. Let x be made two-point baskets and y be made three-point baskets. Made field goals give x plus y equals 34. Points from field goals give 2x plus 3y equals 78. Free throws are excluded from both totals, which must be stated because real score sheets include them. Solving by substitution or elimination yields the split. The determinant of the system is one, so small counting errors move the solution in a predictable way that the development examines.\n\nThe second step defines attempts and efficiency. The team attempted 43 two-point shots and 29 three-point shots. Shooting percentages are makes divided by attempts within each type. Expected value per attempt is points scored from that type divided by attempts. The break-even three-point percentage is two thirds of the observed two-point percentage. Those definitions keep counts, percentages and values distinct. Confusing them is the most common error in casual shot discussion.\n\nThe third step quantifies uncertainty. Wilson score intervals are computed for each shooting percentage, because they behave better than normal approximations for modest counts. Intervals for expected value follow by multiplying by shot value. The analysis also computes variance per attempt for each shot type. Those measures answer different questions: how precisely the percentage is known, and how swingy the next shot is. A coach needs both before changing a game plan on one evening's evidence.\n\nThe fourth step considers game state and adjustment. Late-game scenarios compare a team trailing by six with two minutes left against a team protecting a lead. Defensive response is treated qualitatively: more threes invite closer guarding and may open driving lanes. Shot location is discussed through the corner-three evidence [2]. Free throws and offensive rebounds are acknowledged as omitted value channels. Naming omissions prevents expected value per attempt from claiming to be total possession value.\n\nInclusion criteria for scenarios were practical. A scenario had to correspond to a coaching decision: shoot more threes, create corner looks, attack the rim or protect a lead. Exotic end-game fouling sequences were excluded because they belong to a different analysis. Each scenario reports expected value and at least one risk consideration. That reporting choice follows the shot-selection literature: averages without variance and context mislead [2] [3].\n\nChecks were applied to every calculation. Makes sum to the recorded total and points sum to the final field-goal score. Attempts exceed makes within each type. Expected value multiplied by attempts returns points scored. Break-even percentage multiplied by three equals two-point expected value. Those identities catch score-sheet and spreadsheet errors. A scorer can verify them at the table before the next game begins.\n\nThe model has limits. One game is a small sample, and percentages will swing. Shot quality, defender distance and shooter identity are collapsed into two categories. Free throws, rebounds, turnovers and transition effects are omitted. Opponent strength affects every percentage. Those limits define the recording agenda for the season. The model structures the conversation; it does not replace watching the game.\nA practical score sheet for the approach fits on one page. Columns record shooter, location zone, attempt, make, foul drawn and offensive rebound. Zones can be as simple as paint, mid-range, corner three and other three. That granularity captures the main efficiency differences without overwhelming the scorer. After the game, totals feed the spreadsheet in minutes. Data systems that respect the scorer's attention are the ones still in use by the final round.\n\nBayesian updating offers a principled way to combine practice and game data. A prior percentage from practice or previous seasons is updated by new makes and attempts. The posterior estimate moves less when prior evidence is strong. Teams need not implement formal Bayes to benefit from the idea. Weighting new games by their attempt counts against accumulated totals achieves a similar stabilisation. The spreadsheet can maintain running percentages that automatically shrink the influence of one wild evening.\n\nVideo review, even from a single phone, validates the score sheet. A short clip can confirm whether a shot was a two or a three when feet straddle the line. It can also classify openness more reliably than memory. Reviewing every attempt is unnecessary. Reviewing disputed and instructive possessions teaches players what the categories mean. Technology serves the recording system rather than replacing judgement, consistent with modelling education research [8]."
+  },
+  {
+   "title": "Development and Discussion",
+   "text": "Solving the recovery system is straightforward once translated. From x plus y equals 34, the two-point makes are 34 minus y. Substituting into the points equation gives 68 plus y equals 78, so y equals 10. Three-point makes are therefore ten, and two-point makes are twenty-four. The check is immediate: 24 plus 10 baskets, and 48 plus 30 points. Exactness here depends entirely on the totals being right. If the scorer miscounted total makes by one, the recovered split shifts by one basket in a predictable direction. Score-sheet discipline is mathematical discipline.\n\nEfficiency tells a less triumphant story for the three. Twenty-four makes from 43 attempts is 55.8 percent inside the arc. Ten makes from 29 attempts is 34.5 percent beyond it. Expected value per attempt is about 1.12 points for twos and 1.03 points for threes. On this evening, the average two outscored the average three by roughly nine hundredths of a point per attempt. Across 29 three-point attempts, that gap is about two and a half points. In a close tournament game, that margin can decide who advances.\n\nThe break-even percentage makes the target concrete. Against two-point efficiency of 55.8 percent, a three must fall at 37.2 percent to match expected value. The team shot 34.5 percent, about one extra make short over 29 attempts. One more made three would have lifted the percentage to 37.9 and reversed the comparison. That sensitivity is a warning against strong conclusions. The difference between a good and bad three-point night, at this volume, is a single bounce on the rim.\n\nUncertainty intervals formalise that warning. The Wilson interval for two-point percentage runs roughly from 41 to 70 percent. For three-point percentage it runs roughly from 20 to 53 percent. Those intervals overlap widely. The data are consistent with threes being much worse, similar or somewhat better in true skill. A coach who bans threes after this game is overfitting to noise. A coach who ignores the game entirely wastes information. The rational response is a modest update and more recording.\n\nLocation breakdown would sharpen the lesson. Suppose most made threes came from the corners after penetration, while missed threes were contested above the break. The coaching instruction is then not shoot fewer threes. It is create corner looks and decline early contested ones. Pelechrinis and Goldsberry's corner analysis supports exactly that distinction [2]. Without location data, the team cannot tell whether its problem is shot type or shot quality. Adding a simple court diagram to the score sheet costs the scorer a few pencil marks per attempt.\n\nShooter identity matters for the same reason. A team percentage blends a reliable shooter with teammates who should rarely attempt threes. Allocating attempts towards the reliable shooter raises expected value without changing shot type. Matching-law research suggests players already drift towards reinforced options [1]. Explicit allocation can accelerate that drift. The ethical coaching task is to expand who can shoot through practice, not merely to restrict who may. Efficiency today and development tomorrow must share the game plan.\n\nVariance changes the recommendation when trailing late. Down six points with two minutes left, steady twos may not close the gap before the clock ends. Threes offer the swing the situation requires, even at slightly lower expected value. Protecting a lead reverses the logic: the team wants predictable possessions, clock use and free throws. Variance is therefore neither good nor bad in itself. Its value depends on the score, the clock and the opponent. Expected value is the default currency; game state sets the exchange rate for risk.\n\nDefensive adjustment limits any simple shift towards threes. If the team shoots more from beyond the arc, defenders close out harder and percentages may fall. The same closeouts, however, open driving lanes and corner passes. Shot selection is a system, not a dial. Professional evidence that average three-point value has eroded as defences adapted carries that warning [3]. The neighbourhood version is humbler but real. The best offence keeps both threats credible so the defence cannot solve either one.\n\nFree throws and rebounds are omitted value channels that can reverse a close comparison. Driving inside draws fouls and creates offensive rebound chances near the basket. A missed three produces longer rebounds that may favour the offence or trigger transition the other way. Expected value per attempt ignores all of that. Possession value would include it. The present calculation is therefore a first screen, not a final verdict. Teams that record fouls drawn and second-chance points can build the fuller account over a season.\n\nPractice design is where the analysis becomes improvement. If break-even requires 37 percent and the team shoots 34, the gap is trainable: footwork, shot selection and corner repetitions. Practice should reproduce game shots, including passes from penetration and a closing defender. Uncontested shooting drills inflate percentages and mislead allocation. Recording practice percentages by location gives a larger sample for estimating skill. The score sheet and the practice log together beat either alone.\n\nCommunication with players needs care. Telling a team that threes were inefficient can sound like blame, especially to the player who missed the last one. Presenting break-even as a shared target reframes the conversation. The team needs one more make per game from beyond the arc, or better looks that produce it. That is a collective, achievable aim. Mathematics communicated as a target motivates; mathematics communicated as a verdict discourages. Coaches are translators as much as tacticians.\n\nFor teaching, the score sheet joins several curriculum threads. Simultaneous equations recover an exact split. Percentages become probabilities. Expected value becomes a weighted average with a decision attached. Intervals teach that estimates carry uncertainty. Variance explains why trailing teams gamble. Students who play or watch basketball already have intuitions about these ideas. The mathematics gives those intuitions names, numbers and limits, which is the modelling cycle in action [6] [7].\nTurnovers belong in any fuller possession account. A drive that ends in a charge or a lost ball produces zero points and may start an opponent fast break. Comparing shot types by attempts alone credits the drive with its makes and ignores its failures to produce a shot. Recording turnovers by action type corrects that bias. The neighbourhood team may discover that its best expected-value play is simply the one that reliably ends with a shot. Possession security is an efficiency statistic.\n\nOpponent scouting changes percentages before the ball is tipped. A tall, disciplined defence suppresses paint scoring and invites threes. A small, aggressive defence may concede corner looks while protecting the rim. The break-even calculation should therefore be run against expected percentages for this opponent, not season averages alone. Coaches already think this way intuitively. Writing the numbers down tests whether the intuition survives arithmetic. Sometimes the feared defence is exactly the one the team's shooting profile exploits.\n\nYouth development adds a time horizon that pure efficiency ignores. Young players need attempts to learn, even when their current percentage sits below break-even. Restricting them to protect one tournament game can stall the skill the team will need next year. The allocation problem therefore has two objectives: win now and grow shooters. Practice volume, lower-stakes games and defined roles reconcile those objectives. Mathematics can price the present cost of development attempts. Coaches and families decide whether the investment is worth it.\n\nRefereeing and physicality also move the numbers. A loosely called game rewards driving and contact. A tightly called game sends drivers to the line and changes defensive behaviour. Free-throw value then becomes central, which the present model omits. Teams should note how the game is being called and adjust aggression accordingly. Analytics that ignore officiating treat a variable environment as fixed. The score sheet cannot capture everything, but the bench can observe and adapt.\n\nCrowd and occasion effects are real at neighbourhood level. A final on the home court, friends watching and music playing can lift energy and distort shot selection towards heroics. Players attempt shots for the story rather than the score. A pre-agreed shot profile, reviewed at timeouts, steadies that impulse. The plan should still leave room for joy. Basketball that is only optimisation loses the players it needs. Balance between discipline and delight is a coaching art the numbers can inform but not perform.\n\nShot-clock and possession context refine the comparison further. A contested three late in the clock may be the best available option, while the same shot early wastes the chance to create better. Expected value should be judged against the alternative actually available, not against an ideal layup that the defence has removed. Coaches reviewing film should ask what else the possession offered. That counterfactual discipline prevents hindsight from condemning reasonable decisions that happened to miss.\n\nLineup combinations change spacing and therefore percentages. A lineup with several credible shooters stretches the defence and improves everyone's looks. A lineup without shooting lets defenders crowd the paint and suppresses two-point efficiency. Individual percentages are thus partly team properties. Allocating minutes is allocation of shot quality. The score sheet by lineup, even crudely, reveals combinations that make the offence breathe. Basketball analytics is ecology as much as arithmetic.\n\nFatigue moves percentages within a game. Legs tire, jump shots fall short and defensive closeouts slow. A team's three-point percentage in the fourth quarter may differ systematically from the first. Recording by quarter tests that pattern. If late threes deteriorate, the offence should attack earlier or rest shooters strategically. Conditioning is then an analytics intervention. The cheapest percentage improvement may be fitness rather than a new play.\n\nWeather and court surface matter outdoors. Wind penalises long shots more than layups. A slippery court discourages drives and raises injury risk. Bright sun at one basket creates a half of disadvantage that teams should plan around. Those conditions argue for flexible shot profiles rather than fixed quotas. The break-even calculation can be rerun with adjusted expectations for the conditions. Local knowledge enters the model as parameter judgement, openly stated.\n\nScoring disputes deserve a protocol. When totals disagree, the equation system can detect inconsistency but cannot decide which count is wrong. Video, a second scorer or the referees' record must arbitrate. Agreeing that protocol before a final prevents a mathematical disagreement from becoming a community argument. The determinant being one means errors propagate simply, which helps diagnosis. If points and makes imply a negative number of threes, something in the record is certainly wrong.\n\nThe analysis also speaks to how tournaments should be organised. Balanced schedules, competent scorers and published statistics raise the quality of every team's decisions. A league that records only final scores wastes most of the information its games generate. Sharing anonymised shot data across teams could lift coaching standards for all. Competition on the court and cooperation over data are compatible. Neighbourhood sport grows stronger when its knowledge is held in common."
+  },
+  {
+   "title": "Conclusion",
+   "text": "The objective of this review was to show what a neighbourhood basketball score sheet can teach about equations, expected value and variance. The method combined shot-selection research with an illustrative game of 78 field-goal points from 34 made baskets. That structure separated exact recovery of the past from probabilistic guidance for the future. It also kept counts, percentages and values distinct, which casual discussion often confuses.\n\nThe results give a clear reconstruction and a cautious strategy. The team made 24 two-point baskets and 10 three-point baskets. Expected value per attempt favoured twos, about 1.12 points against 1.03 for threes. Break-even required 37.2 percent from beyond the arc, roughly one more make than the team achieved. Wide uncertainty intervals warn against banning threes on one game's evidence. Variance still favours threes when trailing late and twos when protecting a lead.\n\nThe conclusion is a recording routine rather than a shot quota. Record attempts by location and shooter, include free throws and fouls drawn, and update percentages across the season. Create corner looks through penetration instead of launching contested threes. Allocate attempts towards reliable shooters while training others to join them. Review expected value and variance together before changing the game plan.\n\nLimitations should travel with the recommendation. One game is noisy, shot quality is collapsed into two categories and possession value is only partly captured. Opponent strength and defensive adjustment can move every percentage. A real team should replace the illustrative totals with its own season record. The method transfers; the numbers must be local. That honesty protects both the strategy and the players asked to execute it.\n\nThis contribution extends simultaneous linear equations into decision-making under uncertainty. It shows that mathematics can reconstruct a game exactly and still counsel humility about the next one. It also shows where calculation stops: confidence, development, opponent response and the feel of the moment remain coaching judgements. A team that makes those judgements explicitly, with the score sheet on paper, will shoot its next tournament game with clearer eyes.\nA final note concerns record-keeping as respect. Writing down attempts, locations and outcomes honours the players' effort with attention. It also gives quieter contributors evidence of their value beyond points. Rebounds, screens and defensive stops deserve columns of their own in a fuller sheet. What a team records is what it learns to value. Choosing those columns is therefore a cultural decision disguised as administration.\n\nFuture work for a real team is clear. Accumulate attempts by shooter, zone, openness and quarter across a season. Add free throws, fouls drawn, turnovers and offensive rebounds to move from shot value to possession value. Compare predicted and actual efficiency after each tournament and revise the shot profile. That loop, repeated, is the difference between analytics as decoration and analytics as improvement. It is also the modelling cycle students are meant to internalise."
+  }
+ ],
+ "declarations": {
+  "ethics": "No human participants or personal data were involved in this review. The team, score sheet, attempts and percentages are explicitly illustrative and do not describe identifiable players.",
+  "funding": "No external funding was received for this article.",
+  "conflict_of_interest": "The author declares no conflict of interest.",
+  "data_availability": "All literature sources are cited in the reference list. The illustrative totals, attempt counts, equation solution, expected values, intervals and variance calculations are fully stated in the article and tables, so they can be reproduced without additional data.",
+  "author_contributions": "The author conceived the review, selected and synthesized the cited sources, performed and checked the illustrative calculations, and wrote the article.",
+  "license": "CC BY 4.0"
+ },
+ "references": [
+  {
+   "authors": "Vollmer, T. R., & Bourret, J.",
+   "year": 2000,
+   "title": "An application of the matching law to evaluate the allocation of two- and three-point shots by college basketball players",
+   "source": "Journal of Applied Behavior Analysis",
+   "doi": "10.1901/jaba.2000.33-137",
+   "database": "wiley",
+   "source_site": "https://onlinelibrary.wiley.com/"
+  },
+  {
+   "authors": "Pelechrinis, K., & Goldsberry, K.",
+   "year": 2021,
+   "title": "The anatomy of corner 3s in the NBA: What makes them efficient, how are they generated and how can defenses respond?",
+   "source": "arXiv",
+   "url": "https://ar5iv.labs.arxiv.org/html/2105.12785",
+   "database": "arxiv",
+   "source_site": "https://arxiv.org/"
+  },
+  {
+   "authors": "Ehrlich, J., Sanders, S., et al.",
+   "year": 2024,
+   "title": "Estimating NBA team shot selection efficiency from aggregations of true, continuous shot charts: A generalized additive model approach",
+   "source": "SSRN Electronic Journal",
+   "doi": "10.2139/ssrn.4697111",
+   "database": "crossref",
+   "source_site": "https://crossref.org/"
+  },
+  {
+   "authors": "Jupri, A., & Drijvers, P.",
+   "year": 2016,
+   "title": "Student difficulties in mathematizing word problems in algebra",
+   "source": "EURASIA Journal of Mathematics, Science and Technology Education",
+   "doi": "10.12973/eurasia.2016.1299a",
+   "database": "doaj",
+   "source_site": "https://doaj.org/"
+  },
+  {
+   "authors": "Martin, S. A., & Bassok, M.",
+   "year": 2005,
+   "title": "Effects of semantic cues on mathematical modeling: Evidence from word-problem solving",
+   "source": "Memory and Cognition",
+   "doi": "10.3758/BF03193064",
+   "database": "springer",
+   "source_site": "https://link.springer.com/"
+  },
+  {
+   "authors": "Blum, W., & Niss, M.",
+   "year": 1991,
+   "title": "Applied mathematical problem solving, modelling, applications, and links to other subjects: State, trends and issues in mathematics instruction",
+   "source": "Educational Studies in Mathematics",
+   "doi": "10.1007/BF00302716",
+   "database": "springer",
+   "source_site": "https://link.springer.com/"
+  },
+  {
+   "authors": "Abassian, A., Safi, F., Bush, S., & Bostic, J.",
+   "year": 2020,
+   "title": "Five different perspectives on mathematical modeling in mathematics education",
+   "source": "Investigations in Mathematics Learning",
+   "doi": "10.1080/19477503.2019.1595360",
+   "database": "taylor francis",
+   "source_site": "https://www.tandfonline.com/"
+  },
+  {
+   "authors": "Cevikbas, M., Greefrath, G., & Siller, H.-S.",
+   "year": 2023,
+   "title": "Advantages and challenges of using digital technologies in mathematical modelling education: A descriptive systematic literature review",
+   "source": "Frontiers in Education",
+   "doi": "10.3389/feduc.2023.1142556",
+   "database": "frontiers",
+   "source_site": "https://www.frontiersin.org/"
+  }
+ ],
+ "tables": [
+  {
+   "caption": "Made baskets recovered from totals and efficiency by shot type in the illustrative tournament game.",
+   "source": "Author calculations: 34 made field goals, 78 field-goal points, 43 two-point attempts and 29 three-point attempts.",
+   "rows": [
+    [
+     "Shot type",
+     "Attempts",
+     "Makes",
+     "Percentage",
+     "Points",
+     "Expected value per attempt"
+    ],
+    [
+     "Two-point",
+     "43",
+     "24",
+     "55.8%",
+     "48",
+     "1.12"
+    ],
+    [
+     "Three-point",
+     "29",
+     "10",
+     "34.5%",
+     "30",
+     "1.03"
+    ],
+    [
+     "All field goals",
+     "72",
+     "34",
+     "47.2%",
+     "78",
+     "1.08"
+    ]
+   ]
+  },
+  {
+   "caption": "Break-even three-point percentage against different two-point efficiencies.",
+   "source": "Author calculations: break-even three-point percentage equals two thirds of the two-point percentage.",
+   "rows": [
+    [
+     "Two-point percentage",
+     "Two-point expected value",
+     "Break-even three-point percentage"
+    ],
+    [
+     "45%",
+     "0.90",
+     "30.0%"
+    ],
+    [
+     "50%",
+     "1.00",
+     "33.3%"
+    ],
+    [
+     "55.8% (observed)",
+     "1.12",
+     "37.2%"
+    ],
+    [
+     "60%",
+     "1.20",
+     "40.0%"
+    ]
+   ]
+  }
+ ],
+ "equations": [
+  "x+y=34, \\qquad 2x+3y=78",
+  "y=78-2\\times 34=10, \\qquad x=24",
+  "EV_2=2\\times \\frac{24}{43}\\approx 1.12, \\qquad EV_3=3\\times \\frac{10}{29}\\approx 1.03",
+  "p_3^{*}=\\frac{2}{3}p_2=\\frac{2}{3}\\times 0.558\\approx 0.372",
+  "\\mathrm{Var}_3=9p_3(1-p_3)\\approx 2.03>\\mathrm{Var}_2\\approx 0.99"
+ ]
+}

@@ -1,0 +1,233 @@
+{
+ "slug": "library-reading-survey-users-only-sampling-bias-mathematics-review",
+ "title": "A reading survey answered only by library users: coverage, weighting and the missing town",
+ "language": "en",
+ "article_type": "review",
+ "discipline": "Mathematics",
+ "author": "Paulo Sérgio de Andrade",
+ "orcid": "0009-0007-6299-2008",
+ "published_at": "2026-12-21T14:00:00Z",
+ "bncc": "EM13MAT102",
+ "classification": [
+  "Survey methodology",
+  "Selection bias",
+  "Weighted estimation"
+ ],
+ "abstract": "The objective of this review is to show what a reading survey answered only by municipal library users can and cannot say about reading in the whole town. The method combines the survey-error and selection-bias literature with a fully stated illustrative calculation for 20,000 adults, of whom 18 percent are active library users. A sample of 240 users reports 67.9 percent reading a book every week, yet correcting for the over-representation of frequent visitors lowers the user estimate to 60.5 percent. The result is that the town-wide weekly reading rate depends mainly on the unobserved non-users: it is 20.7, 31.4 or 43.7 percent when non-users read weekly at 12, 25 or 40 percent. Sampling error inside the library moves that answer by only about one percentage point. The conclusion is that the honest product of such a survey is a labelled user estimate plus explicit non-user scenarios, not a single town percentage. This contribution extends routine percentage work into coverage, weighting, bounds and sensitivity, which are the decisions that determine whether the number deserves trust.",
+ "keywords": [
+  "library users",
+  "reading survey",
+  "coverage bias",
+  "post-stratification",
+  "sensitivity analysis"
+ ],
+ "sections": [
+  {
+   "title": "Introduction",
+   "text": "A questionnaire left on the counter of a municipal library feels like a window on the town. People pick it up, tick how often they read, and return it before choosing their next book. A week later the spreadsheet contains a clean percentage. The temptation is to announce that two residents in three read every week. That announcement, however, quietly changes the population. The people who answered had already crossed the library door, while most residents never appeared in the room at all. The central problem of this review is therefore not arithmetic. It is the distance between the group that was measured and the group named in the headline.\n\nThe question can be stated sharply. What does a survey of library users estimate, how large is the gap when it is read as a town estimate, and which corrections are defensible without inventing data about non-users? Those three parts matter because each one leads to a different action. A library manager may legitimately want to know the habits of current users. A mayor funding a reading campaign needs the habits of residents who stay away. A teacher using the episode in class needs students to see why a correct division can still support a wrong claim. Confusing these audiences turns a useful local survey into misleading public evidence.\n\nSelection is not a minor technical footnote in such a setting. Library use is itself associated with reading, schooling, free time, transport and confidence in public institutions. Conditioning on use therefore selects on variables close to the outcome being studied. Survey methodology has long separated errors of representation from errors of measurement, and a precise questionnaire cannot repair a frame that excludes most of the target population [1]. The same warning appears in the literature on self-selected web surveys, where willingness to participate is rarely independent of the topic [2]. A paper form on a counter is slower than a web link, but the selection logic is identical.\n\nThere is also selection inside the library. A person who visits every day has many more chances to meet the questionnaire than a member who borrows once a month. Even the user population is therefore not represented in proportion to its membership. Frequent visitors plausibly read more, borrow more and know the staff better. Any unweighted average mixes the reading gradient with the visit-frequency gradient. Correcting that inner layer is possible when visit frequency is recorded and membership records supply population shares. Correcting the outer layer, the absence of non-users, is a different and harder task.\n\nThe illustrative town used throughout this review has 20,000 adults. Active library users, defined as adults who used the library at least once in the previous year, form 18 percent of that population, or 3,600 people. The remaining 16,400 adults are non-users for that year, although some may read intensely at home, at work or on a phone. During two weeks, 240 users complete the questionnaire. Of these, 163 say that they read a book every week, giving 67.9 percent. Every number in the scenario is stated so that readers can reproduce, challenge or replace it.\n\nThis review makes an original contribution by separating three quantities that are often collapsed into one. The first is the raw respondent percentage. The second is a frequency-weighted estimate for active users. The third is a family of town-wide values indexed by an explicit assumption about non-users. Keeping those quantities apart shows where data end and where judgement begins. It also gives a practical reporting format for small public surveys that cannot afford a full population sample. The aim is not to discourage local questionnaires. The aim is to stop them from claiming a territory they never visited.\n\nA further complication is that non-users are not a homogeneous remainder. Some adults read daily on devices and never borrow print. Others left school early and avoid text-heavy settings. Parents may read picture books aloud while reporting no reading of their own. Shift workers may want the library but find its hours impossible. Treating this mixture as a single unknown rate is a modelling simplification, not a sociological claim. The scenarios in this review therefore answer a narrow question about the town average. They do not explain why people stay away, and they should not be used to stereotype non-users as non-readers. That distinction protects both statistical honesty and public dignity.\n\nThe stakes are practical because percentages travel. A figure released by a library can be copied into a council report, a funding bid, a school worksheet and a local news story. Each copy tends to drop a qualifier. Respondents become users, users become residents, and a scenario becomes a finding. By the third retelling, nobody remembers the counter where the forms were collected. Writing the population into the first sentence of every release is therefore not pedantry. It is the only part of the method that survives quotation. A number without its denominator is an invitation to misuse.\n\nThe argument proceeds from theory to calculation. The theoretical background reviews coverage error, selection bias, weighting and the limits of adjustment when a whole stratum is missing. The approach then defines the strata, weights, scenarios and bounds used in the numerical example. The development works through the library sample, the frequency correction, the non-user scenarios and the contrast between sampling error and coverage bias. The conclusion returns to reporting practice and to the design of a small follow-up study that could actually measure the missing group."
+  },
+  {
+   "title": "Theoretical Background",
+   "text": "Total survey error is a useful starting point because it refuses to treat a survey as a single act of counting. Groves and Lyberg describe a chain of possible failures, from defining the target population and building a frame to sampling, response, measurement and processing [1]. In the library case, the earliest link is already broken for a town-wide claim. The frame contains people present in the building during the field period. Residents who never enter have an inclusion probability of zero. No increase in the number of returned forms changes that zero into a small positive probability.\n\nSelection bias arises when inclusion is related to the variable under study. Bethlehem's analysis of web surveys formalises the point through the covariance between participation propensity and the outcome [2]. The library version needs no internet connection. People with a strong reading habit are more likely to be users, more likely to visit often and perhaps more likely to enjoy a questionnaire about reading. Each step pushes the respondent pool towards higher values of the outcome. The bias is therefore expected to be positive for weekly reading, even before any respondent exaggerates an answer.\n\nMeng's work on big data paradoxes adds a warning about size. A very large unrepresentative sample can estimate the wrong quantity with impressive precision, because the selection mechanism does not average away [3]. Ten thousand library forms would narrow the confidence interval around the user rate. They would say almost nothing extra about the 82 percent of adults outside the frame. This distinction is counterintuitive for readers who equate more responses with more truth. In a biased design, extra responses mainly purchase confidence in a narrower statement.\n\nEmpirical evidence supports that caution. Bradley and colleagues showed that large unrepresentative surveys substantially overestimated vaccine uptake in the United States, and that demographic adjustment did not fully remove the error [4]. The subject matter differs from reading, but the statistical structure is familiar. People who enter a voluntary survey differ from those who do not, including on attitudes and behaviours that standard demographic variables only partly capture. A library questionnaire is an extreme version, because entry into the frame is itself a reading-related behaviour.\n\nNonresponse inside a frame is related but not identical to non-coverage. Groves and Peytcheva found that the relationship between response rates and nonresponse bias is weaker and more variable than folk wisdom suggests [5]. A high response rate among people handed a form does not prove that respondents resemble the town. Conversely, a modest response rate need not be fatal if response is weakly related to reading after conditioning on known variables. The relevant question is always how the missing people differ, not merely how many of them there are.\n\nWeighting is the standard tool when inclusion probabilities or population shares are known for groups inside the sample. Inverse probability weighting gives more influence to respondents who represent many similar population members and less to those who are over-represented [6]. In the library, monthly visitors can receive larger weights than daily visitors if membership records show their true shares. The method depends on a strong condition: within each weighting cell, respondents should resemble non-respondents on the outcome. Weighting redistributes observed voices. It does not create voices for a stratum with no observations.\n\nThe older literature on weighting adjustments already stressed this conditional nature. Dey examined whether adjustments could rescue surveys with low response rates and found that their value depended on the relationship between the adjustment variables and the outcomes [7]. A weight built from age and sex may improve demographic resemblance while leaving reading bias almost untouched. A weight built from visit frequency is more promising here because frequency is mechanically related to the chance of receiving the form. Even then, enthusiastic monthly visitors who answer may read more than monthly visitors who walk past the counter.\n\nPropensity methods extend the same idea by modelling the probability of appearing in the sample. Jager discusses the promise and fragility of online samples for studying specialised populations, where the target group itself may be hard to enumerate [8]. Pollard's demonstration of propensity-score weighting for a social media sample shows how auxiliary population information can improve a nonprobability sample under explicit assumptions [9]. For the library, a propensity model fitted only to users cannot estimate the reading of non-users. Their propensity of appearing is zero by construction, which violates the positivity condition that weighting requires.\n\nCalibration to known population totals is sometimes proposed as a stronger remedy. If census data give the town distribution by age, sex and schooling, respondent weights can be adjusted until the weighted sample matches those margins. The procedure can reduce bias when reading is explained by the calibration variables. It can also create a false sense of representativeness, because matching observed margins does not guarantee matching on reading itself. Two samples with identical age profiles may differ sharply in motivation. Calibration is therefore best viewed as a variance and bias trade-off, not as a certificate. Its assumptions should be reported beside the estimate, in language a non-specialist can audit.\n\nMeasurement theory adds another caution that is easy to overlook. Reading is not a naturally binary behaviour with a universally shared threshold. A resident who reads news on a phone for an hour each morning may answer no to a question about books. A parent who reads aloud nightly may answer yes. Audiobooks, comics, religious texts, manuals and long-form articles sit at different points in ordinary usage. If users and non-users interpret the question differently, even a perfect population sample would compare unlike quantities. Cognitive testing of the wording, with a few users and non-users thinking aloud, is a cheap safeguard. It belongs in the budget before any sophisticated weighting.\n\nBounds and sensitivity analysis offer a more honest language for the missing stratum. If nothing is assumed about non-users, their weekly reading rate lies between zero and one hundred percent, and the town estimate inherits a very wide interval. Adding a plausible range narrows the interval, but the narrowing comes from judgement rather than from the questionnaire. Reporting several scenarios makes that judgement visible and contestable. It also prevents a single assumed value from hiding inside a seemingly empirical percentage. For public communication, a small table of scenarios is often more informative than a false point estimate."
+  },
+  {
+   "title": "Approach",
+   "text": "The approach is a structured review combined with a transparent numerical model. The literature selection favoured sources on total survey error, selection bias, weighting and nonprobability samples, because those topics govern the interpretation of a user-only questionnaire. Each source was used for a specific claim rather than as decorative background. The numerical model was then built so that every input could be inspected. No respondent-level data were collected, and the town is explicitly illustrative. That design is appropriate for the question, which concerns what a common survey design can support.\n\nThe first step defines three populations. The target population for a town claim contains 20,000 adults. The frame population contains 3,600 active users, which is 18 percent of the target. The respondent set contains 240 users who completed the form. Keeping the three labels separate prevents a common slide in reporting, where respondents become users and users become residents within a single paragraph. The outcome is binary: reading a book at least once a week. A secondary outcome, books read per month, shows that the same selection problem affects means as well as proportions.\n\nThe second step models selection inside the library. Respondents are divided into daily, weekly and monthly visitors. Their sample shares are 30, 45 and 25 percent, while membership records place the corresponding shares among active users at 10, 35 and 55 percent. Weekly reading rates within the three groups are 85, 70 and 50 percent. Post-stratification weights are the ratio of population share to sample share within each group. This procedure assumes that respondents resemble other users in the same frequency group. The effective sample size is computed to show the precision cost of unequal weights.\n\nThe third step extends the estimate to the town through a mixture formula. The town rate equals the user share multiplied by the user rate, plus the non-user share multiplied by an assumed non-user rate. Three scenarios set that unknown rate at 12, 25 and 40 percent. Those values are not presented as findings. They span a sceptical, a middle and a generous view of reading outside the library. A bounds calculation also allows the non-user rate to range from zero to one hundred percent, showing what the data alone imply.\n\nThe fourth step compares sources of uncertainty. Sampling error for the respondent proportion is computed with the usual binomial standard error. The frequency-weighted estimate is accompanied by its effective sample size, which converts unequal weighting into an equivalent number of equally weighted observations. These precision measures are then placed beside the coverage gap between the user rate and each town scenario. The comparison answers a practical question: should the next unit of effort buy more forms inside the library or a small sample outside it?\n\nInclusion and exclusion criteria for the scenarios were deliberately simple. A scenario had to respect the fact that non-users can read without borrowing, so zero was treated as a bound rather than as a plausible value. It also had to remain below the corrected user rate in the main table, reflecting the expectation that active users read more often on average. That monotonicity assumption is plausible but not certain, because some non-users are heavy readers who buy books or use digital services. The bounds analysis therefore relaxes it and shows the consequence.\n\nSeveral checks guard the arithmetic. Stratum shares sum to one hundred percent in both the sample and the user population. Weighted counts return to the original sample size of 240. Mixture estimates lie between the user and non-user rates in every scenario. Books-per-month calculations use the same population shares as the binary outcome. These elementary checks matter because scenario tables can otherwise hide inconsistent inputs. A reader who prefers different shares or rates can substitute them into the same formulas and obtain a coherent alternative.\n\nThe literature search followed the same discipline as the numerical model. Sources were selected because they addressed a named failure mode: frame coverage, self-selection, nonresponse, weighting, propensity adjustment or unrepresentative large samples [1] [2] [4]. Studies of reading promotion were excluded unless they also discussed measurement, because enthusiasm for reading cannot repair a denominator. That exclusion criterion kept the review focused on inference rather than advocacy. It also mirrors the advice given to the library itself. A worthy purpose does not widen the population that a design has measured.\n\nA reporting template was built into the approach from the start. Every estimate had to carry four labels: the population, the denominator, the adjustment and the assumption. The raw figure is labelled respondents, unadjusted, with no assumption about non-users. The weighted figure is labelled active users, frequency-adjusted, assuming respondents resemble their frequency group. Town figures are labelled residents under a named non-user scenario. This template is deliberately repetitive. Repetition of labels is what prevents the quiet population slide described in the introduction. Editors may find it cumbersome, but cumbersomeness is cheaper than correction.\n\nUncertainty was separated into three kinds rather than merged into one interval. Sampling uncertainty comes from observing 240 users rather than all 3,600. Weighting uncertainty reflects the effective sample size and the possibility that respondents differ within strata. Coverage uncertainty comes from the unobserved non-user rate and is represented by scenarios and bounds. Merging those kinds into a single confidence interval would pretend that judgement about non-users has the same status as random sampling. Keeping them apart lets readers decide which risk they are willing to accept. It also shows funders exactly which purchase would reduce which uncertainty.\n\nThe analysis does not estimate a causal effect of library use on reading. Users may read more because the library helps them, because keen readers join libraries, or because education and income influence both. The survey design cannot separate those pathways. Nor does the model measure reading quality, comprehension or the value of other library services. Its contribution is narrower and, for reporting purposes, more urgent. It quantifies how far a user percentage can travel before it stops describing the people who supplied it."
+  },
+  {
+   "title": "Development and Discussion",
+   "text": "The raw result is easy to compute and easy to misread. Among 240 respondents, 163 report reading a book every week. The proportion is 67.9 percent, with a binomial standard error of about 3.0 percentage points. A conventional 95 percent interval for the respondent-generating process runs roughly from 62 to 74 percent. That interval describes uncertainty from sampling people like the respondents. It does not describe uncertainty about residents who never entered the library. Reporting the interval without naming the population would give the number a scientific appearance while preserving the central error.\n\nFrequency weighting changes the user estimate materially. Daily visitors form 30 percent of respondents but only 10 percent of active users, so each daily respondent receives a weight of one third. Weekly visitors receive a weight of 0.78, while monthly visitors, who are 25 percent of respondents and 55 percent of users, receive a weight of 2.20. Applying those weights to group reading rates of 85, 70 and 50 percent gives 60.5 percent for active users. The correction removes 7.4 percentage points. That is larger than the sampling standard error, which shows that design structure can matter more than random noise.\n\nThe weights also reduce effective information. The effective sample size is about 158, compared with 240 completed forms. In other words, the unequal representation costs roughly one third of the nominal sample for precision purposes. This is not an argument against weighting. An unweighted estimate is more precise about the wrong mix of users. It is an argument for designing the fieldwork better, for example by sampling across days and times or by inviting a random subset of members. Prevention is usually cheaper than statistical repair, and it produces weights closer to one.\n\nEven after correction, 60.5 percent remains an estimate for active users only. The town mixture formula multiplies that rate by the user share of 0.18, contributing 10.9 percentage points to the town rate. The other 82 percent of adults dominate the final answer. If 12 percent of non-users read weekly, they add 9.8 points and the town rate is 20.7 percent. If the non-user rate is 25 percent, the town rate becomes 31.4 percent. If it is 40 percent, the town rate reaches 43.7 percent. The questionnaire alone cannot choose among those values.\n\nThe contrast with the naive headline is stark. Announcing 67.9 percent as the town rate overstates the middle scenario by 36.5 percentage points, or by more than a factor of two. Even the generous scenario, in which two non-users in five read weekly, sits 24.2 points below the headline. This gap is coverage bias, not a rounding issue. It arises because the group with the highest expected reading rate supplies all the data while representing less than one fifth of the population. Larger samples inside the same frame would estimate that biased headline more confidently [3].\n\nBounds make the identification problem explicit. With no assumption about non-users, the town rate could be as low as 10.9 percent if none of them read weekly. It could be as high as 92.9 percent if all of them did, using the corrected user rate. That interval is honest and almost useless for policy. Adding the plausible restriction that non-users read no more often than users caps the town rate at 60.5 percent. The interval remains wide. The lesson is not that bounds fail. The lesson is that a user-only design leaves the town quantity weakly identified, however elegant the analysis becomes.\n\nBooks per month tell the same story in a mean rather than a proportion. Suppose active users average 3.4 books per month. If non-users average 0.4, the town mean is 0.94 books. If they average 0.9, the town mean is 1.35. If they average 1.6, it reaches 1.92. Presenting 3.4 as the town average would overstate the middle scenario by about two and a half times. Means are especially vulnerable because a minority of heavy readers can pull the user average upwards. The selection problem is therefore not an artefact of dichotomising reading into weekly or not.\n\nSampling error looks small beside these gaps. The standard error of the raw proportion is about 3.0 percentage points among respondents. When that uncertainty is carried into the town mixture, it is multiplied by the user share of 0.18, contributing only about 0.5 points of standard error. Even doubling the sample would barely move the town estimate. By contrast, changing the assumed non-user rate from 12 to 25 percent moves the town answer by 10.7 points. Research effort should follow the dominant uncertainty. Here that means measuring non-users, not collecting more forms from users.\n\nA small external sample would be far more valuable than its size suggests. Interviewing 200 randomly selected non-users would estimate their weekly reading rate with a standard error near 3 percentage points under simple random sampling. Multiplied by their population share of 0.82, that contributes about 2.5 points of standard error to the town rate. The resulting town estimate would still carry design and response concerns, but it would rest on observations from both strata. Two hundred interviews outside the library thus buy more knowledge about the town than thousands of additional forms inside it.\n\nDesign choices inside the library still matter for the user estimate. Forms should be offered across opening hours, weekdays and weekends, because the mix of visitors changes with the clock. Staff should record how many people were invited, not only how many replied. A short visit-frequency question enables the weighting used here. Membership records can supply stratum shares, provided privacy rules allow aggregate counts. These steps convert a convenience pile of forms into a defensible user survey. They also document the boundary of the claim instead of letting readers guess it.\n\nQuestion wording adds a second layer of caution. Reading a book every week may mean finishing a book, opening a book, reading to a child or listening to an audiobook. Users may also give socially approved answers in a building devoted to reading. Measurement error could therefore push the user rate upwards or blur group differences. The total survey error perspective insists that coverage and measurement be considered together [1]. Fixing the frame while leaving a vague question would still produce a fragile number, albeit one attached to the right population.\n\nThe results also clarify what the survey can legitimately support. It can describe respondents, and with frequency weights it can estimate active users under stated assumptions. It can compare user groups, identify services that frequent visitors value and generate hypotheses about barriers. It cannot rank the town against other towns, evaluate a population reading campaign or estimate demand among non-users. Those uses require a population frame. Recognising the boundary protects the library as well as the public, because a corrected headline later damages trust more than a modest claim made at the start.\n\nAge composition illustrates how a second bias can hide inside the first. Suppose younger adults are both more likely to use digital services and less likely to visit the building. A counter survey would then under-represent them even among people who read a great deal. Weighting by visit frequency would not correct that age pattern unless frequency and age align. Adding age to the weighting cells could help, but each extra dimension splits 240 respondents into smaller cells. Some cells may contain only a handful of people with large weights. The analyst must then choose between coarse adjustment with residual bias and fine adjustment with unstable weights. That trade-off is standard in survey practice [6] [7], and it should be disclosed rather than solved silently by software defaults.\n\nThe same caution applies to propensity scores estimated from respondent data alone. A model can predict which users answer the form, given their age, frequency and borrowing history. It cannot learn how non-users would have answered, because none of them were observed. Extrapolating the model beyond the frame assumes that the relationship between covariates and reading is identical inside and outside the library. That assumption may be reasonable for some variables and heroic for others. Recent demonstrations of propensity weighting succeed only when population information anchors the model [8] [9]. Without an external anchor, the method rearranges the observed minority and leaves the missing majority untouched.\n\nCost comparisons sharpen the design recommendation. Printing another thousand forms is cheap, and staff time to hand them out is modest. Yet the marginal information about the town is close to zero once the user rate is known within a few points. A doorstep or telephone sample of non-users costs more per interview and raises its own response problems. Still, it measures the stratum carrying 82 percent of the weight in the town formula. Value of information, not cost per response, is the right criterion. Judged that way, the expensive interview outside the library is the economical one.\n\nThere is an ethical dimension to the denominator as well. Calling non-users non-readers can stigmatise residents whose reading happens in workplaces, faith settings, family routines or digital spaces. It can also misdirect services towards converting people who already read, while missing residents who face literacy, language, disability or transport barriers. A scenario table avoids that insult by admitting ignorance. Better still, a follow-up study can ask non-users directly about barriers and formats. The statistical correction and the respectful question point in the same direction: go and ask the missing people.\n\nFor teaching, the episode separates three ideas that students often merge. A percentage is a ratio with a denominator, and the denominator here changes from respondents to users to residents. Weighting adjusts the composition of observed groups, but it cannot substitute for a missing group. Sensitivity analysis shows how conclusions depend on assumptions, turning a hidden guess into a visible parameter. Those ideas extend far beyond libraries, to gyms, clinics, shops and online polls. The mathematics is elementary, which is precisely why the reasoning deserves attention."
+  },
+  {
+   "title": "Conclusion",
+   "text": "The objective of this review was to determine what a reading survey answered only by municipal library users can say about reading in the whole town. The method combined survey-error theory with an illustrative model of 20,000 adults, 18 percent of them active users, and a sample of 240 respondents. That structure kept three quantities separate: the raw respondent percentage, the frequency-weighted user estimate and the town rate under explicit non-user scenarios. The separation is the core of the contribution, because most misreporting happens when those quantities are silently exchanged.\n\nThe results show why the distinction matters. The raw weekly reading rate was 67.9 percent, while weighting for visit frequency lowered the active-user estimate to 60.5 percent. The town rate then depended mainly on the unobserved 82 percent of adults. Depending on the assumed behaviour of non-users, the town figure fell between roughly one fifth and a little under forty-four percent. Sampling error inside the library moved the town answer by only about one percentage point. Coverage, not random noise, was the dominant source of uncertainty. That ordering of uncertainties is the practical heart of the review. It tells a manager where the next hour of effort belongs, and it tells a reader how much trust a headline deserves.\n\nSeveral limitations should accompany that message. The town is illustrative, so its shares and rates are teaching values rather than measurements. The binary weekly-reading outcome compresses a rich behaviour into one threshold. Visit-frequency weighting assumes that respondents resemble other users in their group. The non-user scenarios are judgements, not estimates, and the true rate could fall outside the chosen range. None of those limitations weakens the central point. Each one reinforces the need to label populations, assumptions and denominators before a percentage is released.\n\nThe conclusion is therefore a reporting rule rather than a single percentage. A user-only survey should publish a labelled user estimate, state the weighting assumptions and present town values only as scenarios tied to named non-user rates. If a town estimate is genuinely needed, the next investment should sample non-users directly, even on a modest scale. That design would measure the stratum that dominates the answer instead of refining the stratum already observed.\n\nFuture work could turn the scenario table into an empirical design. A short population survey, stratified by neighbourhood and age, would estimate reading among users and non-users with the same wording. Linking aggregate membership counts to that survey would test whether the assumed user share of 18 percent is accurate. Repeating the exercise across seasons would show whether reading and library use move together or merely share a calendar. Qualitative interviews could then explain the barriers behind the rates, from opening hours to caring duties. Each step would replace an assumption in the present model with an observation. That is the natural sequel to a review whose main finding is the location of ignorance.\n\nThis contribution extends elementary percentage work into coverage, weighting, bounds and sensitivity. It shows that a correct calculation can still support an incorrect claim when the denominator changes without notice. It also offers a constructive path for small public institutions with limited budgets. Honest labels, recorded invitation counts, visit-frequency weights and a small external sample can turn a counter questionnaire into credible evidence. The library door is a good place to learn about readers who enter. It is not, by itself, a window on the whole town."
+  }
+ ],
+ "declarations": {
+  "ethics": "No human participants or personal data were involved in this review. The town, library and questionnaire counts are explicitly illustrative and do not describe an identifiable institution or person.",
+  "funding": "No external funding was received for this article.",
+  "conflict_of_interest": "The author declares no conflict of interest.",
+  "data_availability": "All literature sources are cited in the reference list. The illustrative population shares, stratum rates, weights, scenarios and bounds are fully stated in the article and tables, so they can be reproduced without additional data.",
+  "author_contributions": "The author conceived the review, selected and synthesized the cited sources, performed and checked the illustrative calculations, and wrote the article.",
+  "license": "CC BY 4.0"
+ },
+ "references": [
+  {
+   "authors": "Groves, R. M., & Lyberg, L.",
+   "year": 2010,
+   "title": "Total survey error: Past, present, and future",
+   "source": "Public Opinion Quarterly",
+   "doi": "10.1093/poq/nfq065",
+   "database": "oxford academic",
+   "source_site": "https://academic.oup.com/"
+  },
+  {
+   "authors": "Bethlehem, J.",
+   "year": 2010,
+   "title": "Selection bias in web surveys",
+   "source": "International Statistical Review",
+   "doi": "10.1111/j.1751-5823.2010.00112.x",
+   "database": "wiley",
+   "source_site": "https://onlinelibrary.wiley.com/"
+  },
+  {
+   "authors": "Meng, X.-L.",
+   "year": 2018,
+   "title": "Statistical paradises and paradoxes in big data (I): Law of large populations, big data paradox, and the 2016 US presidential election",
+   "source": "Annals of Applied Statistics",
+   "doi": "10.1214/18-AOAS1161SF",
+   "database": "project euclid",
+   "source_site": "https://projecteuclid.org/"
+  },
+  {
+   "authors": "Bradley, V. C., Kuriwaki, S., Isakov, M., Sejdinovic, D., Meng, X.-L., & Flaxman, S.",
+   "year": 2021,
+   "title": "Unrepresentative big surveys significantly overestimated US vaccine uptake",
+   "source": "Nature",
+   "doi": "10.1038/s41586-021-04198-4",
+   "database": "nature",
+   "source_site": "https://www.nature.com/"
+  },
+  {
+   "authors": "Groves, R. M., & Peytcheva, E.",
+   "year": 2008,
+   "title": "The impact of nonresponse rates on nonresponse bias: A meta-analysis",
+   "source": "Public Opinion Quarterly",
+   "doi": "10.1093/poq/nfn011",
+   "database": "oxford academic",
+   "source_site": "https://academic.oup.com/"
+  },
+  {
+   "authors": "Skinner, C. J., & D'Arrigo, J.",
+   "year": 2011,
+   "title": "Inverse probability weighting for clustered nonresponse",
+   "source": "Biometrika",
+   "doi": "10.1093/biomet/asr058",
+   "database": "oxford academic",
+   "source_site": "https://academic.oup.com/"
+  },
+  {
+   "authors": "Dey, E. L.",
+   "year": 1997,
+   "title": "Working with low survey response rates: The efficacy of weighting adjustments",
+   "source": "Research in Higher Education",
+   "doi": "10.1023/A:1024985704202",
+   "database": "springer",
+   "source_site": "https://link.springer.com/"
+  },
+  {
+   "authors": "Jager, K.",
+   "year": 2017,
+   "title": "The potential of online sampling for studying political activists around the world and across time",
+   "source": "Political Analysis",
+   "doi": "10.1017/pan.2017.13",
+   "database": "cambridge university press",
+   "source_site": "https://www.cambridge.org/"
+  },
+  {
+   "authors": "Pollard, M. S.",
+   "year": 2026,
+   "title": "A demonstration of propensity-score weighting to adjust a social media nonprobability sample",
+   "source": "Public Opinion Quarterly",
+   "doi": "10.1093/poq/nfaf071",
+   "database": "oxford academic",
+   "source_site": "https://academic.oup.com/"
+  }
+ ],
+ "tables": [
+  {
+   "caption": "Visit-frequency strata among respondents and active library users, with post-stratification weights and weekly reading rates.",
+   "source": "Author calculations from the stated illustrative assumptions: 240 respondents and membership shares of 10, 35 and 55 percent.",
+   "rows": [
+    [
+     "Visitor group",
+     "Sample share",
+     "User share",
+     "Weight",
+     "Weekly reading",
+     "Contribution"
+    ],
+    [
+     "Daily",
+     "30%",
+     "10%",
+     "0.33",
+     "85%",
+     "8.5 points"
+    ],
+    [
+     "Weekly",
+     "45%",
+     "35%",
+     "0.78",
+     "70%",
+     "24.5 points"
+    ],
+    [
+     "Monthly",
+     "25%",
+     "55%",
+     "2.20",
+     "50%",
+     "27.5 points"
+    ],
+    [
+     "All users",
+     "100%",
+     "100%",
+     "-",
+     "60.5% weighted",
+     "60.5 points"
+    ]
+   ]
+  },
+  {
+   "caption": "Town-wide weekly reading rate and books per month under three explicit assumptions about non-users.",
+   "source": "Author mixture calculations: users are 18 percent of adults with 60.5 percent weekly reading and 3.4 books per month.",
+   "rows": [
+    [
+     "Non-user scenario",
+     "Weekly reading",
+     "Town weekly rate",
+     "Books per month",
+     "Town mean books"
+    ],
+    [
+     "Sceptical",
+     "12%",
+     "20.7%",
+     "0.4",
+     "0.94"
+    ],
+    [
+     "Middle",
+     "25%",
+     "31.4%",
+     "0.9",
+     "1.35"
+    ],
+    [
+     "Generous",
+     "40%",
+     "43.7%",
+     "1.6",
+     "1.92"
+    ],
+    [
+     "Naive headline",
+     "not measured",
+     "67.9% claimed",
+     "not measured",
+     "3.40 claimed"
+    ]
+   ]
+  }
+ ],
+ "equations": [
+  "\\hat{p}_{user}=\\sum_h W_h \\hat{p}_h, \\qquad w_h=\\frac{W_h}{n_h/n}",
+  "p_{town}=0.18\\,p_{user}+0.82\\,q, \\qquad q=\\text{non-user weekly reading rate}",
+  "n_{eff}=\\frac{(\\sum_i w_i)^2}{\\sum_i w_i^2}",
+  "SE(\\hat{p})=\\sqrt{\\frac{\\hat{p}(1-\\hat{p})}{n}}",
+  "\\bar{y}_{town}=0.18\\,\\bar{y}_{user}+0.82\\,\\bar{y}_{nonuser}"
+ ]
+}
