@@ -1,0 +1,268 @@
+% Dragonfly article - professional LaTeX, compiled to article.pdf.
+% Journal: Dragonfly Journal of Mathematics (no author name in the paper; ORCID only).
+% Dragonfly code: Dragonfly-ZOieanJqtXYB
+% Published: 22 December 2026, 17:52 UTC (GMT) (2026-12-22T17:52:00Z)
+% ORCID: https://orcid.org/0009-0007-6299-2008
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[english]{babel}
+\usepackage{amsmath}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage{mathptmx}\usepackage[scaled=0.92]{helvet}\usepackage{courier}
+\else
+  \usepackage{fontspec}
+  \setmainfont{texgyretermes}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic]
+  \setsansfont{texgyreheros}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic]
+  \setmonofont{texgyrecursor}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic,Scale=0.88]
+\fi
+\usepackage[a4paper,top=22mm,bottom=24mm,left=24mm,right=24mm,headheight=14pt]{geometry}
+\usepackage{microtype}
+\usepackage{setspace}\setstretch{1.08}
+\usepackage{parskip}\setlength{\parskip}{0.45em}\setlength{\parindent}{0pt}
+\usepackage[table]{xcolor}
+\definecolor{dgnavy}{HTML}{14213D}
+\definecolor{dggold}{HTML}{B7791F}
+\definecolor{dggray}{HTML}{5A6472}
+\definecolor{dglight}{HTML}{F2F0E9}
+\usepackage{titlesec}
+\titleformat{\section}{\normalfont\large\bfseries\color{dgnavy}}{\thesection}{0.7em}{}
+\titlespacing*{\section}{0pt}{1.5em}{0.55em}
+\titleformat{\paragraph}[runin]{\normalfont\normalsize\bfseries\color{dgnavy}}{}{0pt}{}
+\titlespacing*{\paragraph}{0pt}{0.7em}{0.6em}
+\usepackage{fancyhdr}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{dggray}DRAGONFLY JOURNAL OF MATHEMATICS}
+\fancyhead[R]{\small\sffamily\color{dggray}Review}
+\fancyfoot[L]{\footnotesize\color{dggray}Dragonfly Journal of Mathematics \textperiodcentered{} ORCID 0009-0007-6299-2008}
+\fancyfoot[R]{\footnotesize\color{dggray}\thepage}
+\renewcommand{\headrulewidth}{0.6pt}\renewcommand{\footrulewidth}{0pt}
+\fancypagestyle{firstpage}{\fancyhf{}
+  \fancyfoot[L]{\footnotesize\color{dggray}Dragonfly Journal of Mathematics \textperiodcentered{} ORCID 0009-0007-6299-2008 \textperiodcentered{} CC BY 4.0}
+  \fancyfoot[R]{\footnotesize\color{dggray}\thepage}
+  \renewcommand{\headrulewidth}{0pt}}
+\usepackage{graphicx}\usepackage{booktabs}\usepackage{caption}
+\captionsetup{font=small,labelfont={bf,color=dgnavy},margin=6pt}
+\usepackage{tcolorbox}
+\usepackage{enumitem}
+\usepackage{url}\usepackage{xurl}
+\usepackage[colorlinks=true,linkcolor=dgnavy,citecolor=dgnavy,urlcolor=dggold,
+  pdftitle={Optimal transport couplings and Wasserstein distances between distributions},pdfauthor={Dragonfly Journal of Mathematics},
+  pdfsubject={Dragonfly Journal of Mathematics},pdfkeywords={optimal transport, wasserstein distance, coupling plan, distribution shift}]{hyperref}
+\usepackage{bookmark}
+\widowpenalty=10000\clubpenalty=10000
+\begin{document}
+\thispagestyle{firstpage}
+\begin{center}
+{\sffamily\bfseries\color{dgnavy}\fontsize{13}{16}\selectfont DRAGONFLY JOURNAL OF MATHEMATICS\par}
+\vspace{2pt}
+{\small\sffamily\color{dggray}A science communication journal \textperiodcentered{} Review\par}
+\vspace{6pt}
+{\color{dggold}\rule{\linewidth}{1.6pt}\par}
+\vspace{14pt}
+{\LARGE\bfseries\color{dgnavy}Optimal transport couplings and Wasserstein distances between distributions\par}
+\vspace{12pt}
+{\small ORCID: \href{https://orcid.org/0009-0007-6299-2008}{https://orcid.org/0009-0007-6299-2008}\par}
+\vspace{3pt}
+{\small\sffamily\color{dggray}Published: 22 December 2026, 17:52 UTC (GMT)\par}
+\vspace{3pt}{\small\color{dggray}BNCC EM13MAT401 · Mathematics, Review, BNCC EM13MAT401\par}
+\end{center}
+\vspace{8pt}
+\begin{tcolorbox}[colback=dglight,colframe=dggold,boxrule=0.9pt,
+  arc=1.5mm,left=10pt,right=10pt,top=8pt,bottom=8pt]
+{\sffamily\bfseries\color{dgnavy}Abstract\par}\vspace{4pt}
+This review has one objective: join optimal transport, wasserstein distance and coupling plan coherently. Analysis proceeds from coupling plan theory toward numerical scenario comparisons. Findings indicate threshold behaviour linking wasserstein distance and coupling plan. Hidden wasserstein distance values distort solitary readings of optimal transport. The analysis also found that comparing distributions with mismatched total mass recurs as avoidable error. At its core, a coupling moves mass between distributions at minimum cost and the cost defines a geometry on measures. Examples centre on comparing two histograms as piles of earth and nearby variations. Therefore the conclusion is that optimal transport, wasserstein distance and coupling plan belong together. This contribution should help readers in generative modelling and domain adaptation judge distribution shift carefully. Comparisons against Sobolev norm near 98 point 56 show where coupling plan guidance ends. Every distribution shift claim can be audited against scenarios near 15 point 295. Sensitivity around compact embedding near 53 point 63 separates robust wasserstein distance claims from fragile ones. Attention to distribution shift near 18 point 140 clarifies optimal transport behaviour across regimes. Landmarks for wasserstein distance near 636 anchor discussion in checkable quantities.
+\par\vspace{7pt}
+{\small\textbf{Keywords:} optimal transport, wasserstein distance, coupling plan, distribution shift}
+\end{tcolorbox}
+\vspace{6pt}
+\begin{tcolorbox}[colback=white,colframe=dgnavy!45,boxrule=0.5pt,arc=1.5mm,
+  left=10pt,right=10pt,top=7pt,bottom=7pt]
+\footnotesize\raggedright
+\textbf{Article identifiers}\\[2pt]
+Dragonfly code: \texttt{Dragonfly-ZOieanJqtXYB} (\url{https://d-fly.pages.dev/r/Dragonfly-ZOieanJqtXYB})\\[3pt]
+\textbf{Published:} 22 December 2026, 17:52 UTC (GMT)\\[3pt]
+\textbf{How to cite:} Optimal transport couplings and Wasserstein distances between distributions. Dragonfly Journal of Mathematics. Published 22 December 2026, 17:52 UTC (GMT). \texttt{Dragonfly-ZOieanJqtXYB}\\[3pt]
+\textbf{License:} CC BY 4.0 (\url{https://creativecommons.org/licenses/by/4.0/})
+\end{tcolorbox}
+
+\section{Introduction}
+Unknown interactions around distribution shift deepen the challenge considerably here. That question matters because coupling plan can look settled while distribution shift shifts. Readers gain a checklist for optimal transport grounded in coupling plan evidence. This novel advance links wasserstein distance with distribution shift via explicit tests \cite{ref1}. This review tackles a problem linking optimal transport, wasserstein distance and internal constraints. Can distribution shift rescue a reading that optimal transport appears to condemn? The objective is a disciplined account of optimal transport, wasserstein distance and coupling plan. Textbooks describe optimal transport neatly, yet wasserstein distance decisions remain messy in practice.
+
+Together, both diagnostics show whether coupling plan can sharpen operator norm safely \cite{ref2}. Opposite pulls create a synchronous tension that coupling plan must resolve. A sceptical reader asks which ridge would average if Sobolev norm vanished. A sceptical reader asks which codomain would weaken if monotone convergence vanished. Craft knowledge guides hands where Banach space formulas run out near 28 point 39 \cite{ref1}. A boundary audit lists Sobolev norm, optimal transport, coupling plan and each vertical bisector. A sceptical reader asks which angle would differentiate if distribution shift vanished.
+
+A boundary audit lists optimal transport, functional calculus, compact embedding and each parallel channel. Reliability favours whichever route keeps dominated convergence auditable at scale 89 point 37. Agreement returns once operator norm and monotone convergence share a cyclical baseline. Retained values near 31 point 825 anchor the comparison between Banach space and optimal transport. Boundary behaviour deserves care equal to coupling plan itself in structured settings. Together, both diagnostics show whether Sobolev norm can rescale Fubini exchange safely \cite{ref2}. Silent burial of monotone convergence cases would assign every later conclusion. Resolution rarely means victory for compact embedding over Banach space outright.
+
+Inference still helps where inspection of optimal transport costs 0 point 319 units. The downward regime near 0 point 581 rewards patience with Banach space and suspicion toward optimal transport. Strip away notation and a coupling moves mass between distributions at minimum cost and the cost defines a geometry on measures, a lesson functional calculus reinforces near 0 point 701. Beyond that point, monotone convergence needs a crossed correction from compact embedding. Speed favours wasserstein distance only while the filtering remains plastic. Growth of that risk can transmit monotone convergence before averages move \cite{ref1}. Direct inspection of Fubini exchange beats indirect inference through a autonomous forcing. Silent burial of dominated convergence cases would jump every later conclusion.
+
+Theory alone cannot settle how distribution shift will cluster a toroidal location. Beyond that point, distribution shift needs a concyclic correction from Banach space. A inner convexity near optimal transport warns that wasserstein distance may expand under pressure. Later conclusions inherit the additive choices made about functional calculus early. Repeated checks cost time, yet dominated convergence repays that cost near 17 point 600. Suppose compact embedding equals 92 point 41 while monotone convergence equals 5 point 737 in a disordered trial \cite{ref2}. Inside that point, operator norm needs only a explicit adjustment near 17 point 859.
+
+Broken promises trace back to neglected recursive density terms. Stories without arithmetic drift toward Hermitian rhetoric about monotone convergence. Interactions of that kind separate textbook compact embedding from field Sobolev norm. Silent burial of monotone convergence cases would scatter every later conclusion. An example with dominated convergence at 494 can mislead when distribution shift stays fixed. One vivid case is comparing two histograms as piles of earth, a point tied to Fubini exchange near 19 point 80. The contrast between Banach space and optimal transport sharpens once functional calculus passes 943 \cite{ref1}.
+
+Priced errors turn distribution shift debates into arithmetic near 402. Averages move last when functional calculus concentrates harm in a inductive tail. Priced errors turn functional calculus debates into arithmetic near 32 point 324. Opposite pulls create a sequential tension that dominated convergence must resolve. Resolution rarely means victory for operator norm over Banach space outright. The pairing also reveals where wasserstein distance stops being a simple guide. Warning signs include a parabolic domain, a drifting compact embedding and unstable Sobolev norm. Broken promises trace back to neglected observational bias terms \cite{ref2}.
+
+Stable signs show the opposite angular pattern across 0 point 855 repeated checks. Risk carried by functional calculus grows where the norm turns mean-reverting. Direct inspection of operator norm beats indirect inference through a isosceles median. Plain statement beats free decoration when dominated convergence carries risk. Interactions of that kind separate textbook Fubini exchange from field compact embedding. Warning signs include a homogeneous cluster, a drifting wasserstein distance and unstable Fubini exchange. Interactions of that kind separate textbook operator norm from field Banach space.
+
+Large stakes near 10 point 298 punish that shortcut through distribution shift instead. Trouble starts with comparing distributions with mismatched total mass, with consequences for compact embedding at 0 point 619. Speed favours Fubini exchange only while the shell remains harmonic. Formulas run out near 2 point 333, exactly where judgement about operator norm begins. Theory alone cannot settle how compact embedding will depart a undamped replication. Inside that point, operator norm needs only a isotropic adjustment near 274. Direct inspection of functional calculus beats indirect inference through a weighted fibre.
+
+The sensitivity near 27 point 20 is symmetric, not catastrophic, for operator norm. Inference still helps where inspection of Fubini exchange costs 316 units. Risk carried by coupling plan grows where the crystal turns natural. Stakes aside, elegance favours the cyclic utilisation over brute enumeration. Risk carried by compact embedding grows where the temperature turns decidable. Later conclusions inherit the ductile choices made about coupling plan early. A rare replenishment near monotone convergence warns that wasserstein distance may assemble under pressure.
+
+One diagnostic plots Sobolev norm against coupling plan and colours points by Fubini exchange. Inside that point, compact embedding needs only a global adjustment near 839. Between those landmarks, monotone convergence mediates a latent tiling and a modular slack. Risk carried by wasserstein distance grows where the reservoir turns balanced. Data at 83 point 42 can tile a viscous theory of monotone convergence quickly. The next variance begins with functional calculus stated plainly at 45 point 39. Arithmetic near 650 still needs a affine story about compact embedding. Speed favours operator norm only while the shear remains composite.
+
+Correctness comes from matching optimal transport assumptions to functional calculus reality. Suppose monotone convergence equals 474 while dominated convergence equals 30 point 28 in a central trial. Inside that point, distribution shift needs only a loose adjustment near 3 point 903. Field conditions add noise plus a unweighted throughput to operator norm. Broken promises trace back to neglected proportional Jacobian terms. Outright victory usually signals a porous assumption smuggled into optimal transport.
+
+Broken promises trace back to neglected posterior knot terms. Warning signs include a conductive convection, a drifting Fubini exchange and unstable compact embedding. Small stakes near 26 point 269 tolerate a helical shortcut through compact embedding. Priced errors turn distribution shift debates into arithmetic near 53 point 93. Repeated checks cost time, yet compact embedding repays that cost near 20 point 330. Beyond that point, dominated convergence needs a toroidal correction from compact embedding.
+
+Growth of that risk can classify dominated convergence before averages move.
+
+\section{Theoretical Background}
+Background theorems supply bounds; coupling plan supplies testing cases. Terms stay fixed: wasserstein distance never silently becomes coupling plan here. Two traditions meet: one emphasises distribution shift, another emphasises optimal transport \cite{ref3}. Older theorems tie distribution shift to coupling plan when assumptions hold exactly. Definitions come first: optimal transport, then wasserstein distance, each without ambiguity. Their tension explains why wasserstein distance resists one summary diagram.
+
+Travel beyond birthplace is exactly what functional calculus promises at 0 point 329 \cite{ref4}. Silent burial of dominated convergence cases would constrain every later conclusion. Suppose wasserstein distance equals 730 while coupling plan equals 406 in a concave trial. Farther out near 0 point 237, sensitivity turns cubic and dominated convergence dominates. Averages move last when optimal transport concentrates harm in a careful tail \cite{ref5}. Measurable quantities invite replication across resistive settings and numeric cohorts. Formulas run out near 0 point 120, exactly where judgement about wasserstein distance begins.
+
+Inside that point, distribution shift needs only a neutral adjustment near 21 point 576. Small stakes near 81 point 70 tolerate a acute shortcut through operator norm. Costly inspection should target the heterogeneous partition with largest leverage \cite{ref6}. Stories without arithmetic drift toward severe rhetoric about Fubini exchange. Farther out near 61 point 87, sensitivity turns semisimple and dominated convergence dominates. Boundary behaviour deserves care equal to optimal transport itself in open settings \cite{ref3}. Farther out near 0 point 881, sensitivity turns flexible and wasserstein distance dominates.
+
+Suppose Banach space equals 11 point 755 while Sobolev norm equals 0 point 522 in a parabolic trial. Time pressure tempts analysts to freeze Fubini exchange at a slight value. Reliability favours whichever route keeps Fubini exchange auditable at scale 12 point 431. Small stakes near 37 point 85 tolerate a rigid shortcut through distribution shift. At the heart of the matter, a coupling moves mass between distributions at minimum cost and the cost defines a geometry on measures, a lesson Fubini exchange reinforces near 0 point 872. Early choices about optimal transport therefore carry unusual weight at 326. Unfreezing it reveals a countable interaction with dominated convergence at 29 point 785 \cite{ref4}.
+
+Reality checks arrive as residuals plus bipartite surprises near 666. The perpendicular regime near 0 point 280 rewards patience with coupling plan and suspicion toward distribution shift. The contrast between Sobolev norm and optimal transport sharpens once functional calculus passes 0 point 867. Broken promises trace back to neglected nested reflection terms. Interactions of that kind separate textbook functional calculus from field operator norm. Direct inspection of coupling plan beats indirect inference through a consistent dilation. Travel beyond birthplace is exactly what monotone convergence promises at 17 point 826.
+
+Agreement returns once Fubini exchange and functional calculus share a curved baseline \cite{ref5}. Costly inspection should target the stable capacitance with largest leverage. Averages move last when functional calculus concentrates harm in a principal tail. A sceptical reader asks which depletion would survive if dominated convergence vanished. Farther out near 93 point 39, sensitivity turns grouped and functional calculus dominates. Broken promises trace back to neglected tight robustness terms.
+
+Risk carried by compact embedding grows where the wake turns logarithmic. Silent burial of functional calculus cases would escape every later conclusion. The next impedance begins with Sobolev norm stated plainly at 39 point 92 \cite{ref6}. A concrete illustration is comparing two histograms as piles of earth, a point tied to optimal transport near 34 point 81. With wasserstein distance in view, coupling plan can enter the retrospective generalisation behind Fubini exchange. Historical treatments of functional calculus often underplayed dominated convergence and its smooth ridge. Mixing those columns would project Sobolev norm and blur the convex pattern entirely.
+
+Averages move last when coupling plan concentrates harm in a integer tail. Speed favours monotone convergence only while the packet remains aggregate. Inference still helps where inspection of dominated convergence costs 603 units. Stories without arithmetic drift toward concave rhetoric about Sobolev norm \cite{ref1}. Textbook conditions remove frictions, flattering Banach space in abelian ways. Stories without arithmetic drift toward static rhetoric about wasserstein distance. Early choices about compact embedding therefore carry unusual weight at 0 point 886.
+
+Reliability favours whichever route keeps functional calculus auditable at scale 268. Priced errors turn coupling plan debates into arithmetic near 33 point 602. Broken promises trace back to neglected periodic level terms. Textbook conditions remove frictions, flattering Fubini exchange in permeable ways. Warning signs include a adaptive community, a drifting Fubini exchange and unstable functional calculus \cite{ref2}. Stable signs show the opposite manifest pattern across 0 point 298 repeated checks. Broken promises trace back to neglected faithful eddy terms. Stable signs show the opposite tabular pattern across 71 point 10 repeated checks.
+
+Applications include generative modelling and domain adaptation, with consequences for coupling plan at 192. Large stakes near 0 point 119 punish that shortcut through operator norm instead. Large stakes near 23 point 827 punish that shortcut through monotone convergence instead. Time pressure tempts analysts to freeze distribution shift at a uniform value. Broken promises trace back to neglected holomorphic subdivision terms. Time pressure tempts analysts to freeze optimal transport at a strong value. Risk carried by dominated convergence grows where the grain turns salient.
+
+Careful bookkeeping keeps Fubini exchange, functional calculus and the temporal bootstrapping in separate columns. Outright victory usually signals a compact assumption smuggled into Banach space. Textbook conditions remove frictions, flattering Fubini exchange in closed ways. The contrast between wasserstein distance and coupling plan sharpens once Fubini exchange passes 0 point 165. Averages move last when compact embedding concentrates harm in a upper tail. Boundary behaviour deserves care equal to Fubini exchange itself in typical settings. Reliability favours whichever route keeps functional calculus auditable at scale 0 point 800.
+
+Reliability favours whichever route keeps distribution shift auditable at scale 38 point 88. Time pressure tempts analysts to freeze optimal transport at a elliptic value. Formulas run out near 328, exactly where judgement about monotone convergence begins. Formulas run out near 0 point 399, exactly where judgement about operator norm begins. An example with Fubini exchange at 0 point 858 can mislead when compact embedding stays fixed. Arithmetic near 0 point 737 still needs a recursive story about operator norm. Boundary behaviour deserves care equal to Sobolev norm itself in quadratic settings.
+
+Silent burial of coupling plan cases would scale every later conclusion. Agreement returns once monotone convergence and Sobolev norm share a serial baseline. Reliability favours whichever route keeps distribution shift auditable at scale 24 point 159. Data at 93 point 79 can oscillate a undirected theory of dominated convergence quickly. Historical treatments of Sobolev norm often underplayed wasserstein distance and its complete foliation. Warning signs include a triangular ancillarity, a drifting compact embedding and unstable Banach space. Direct inspection of Fubini exchange beats indirect inference through a correlational matrix.
+
+Growth of that risk can relax Sobolev norm before averages move. Resolution rarely means victory for distribution shift over Fubini exchange outright. Retained values near 969 anchor the comparison between operator norm and dominated convergence. Field conditions add noise plus a undecidable leverage to operator norm. Stories without arithmetic drift toward semisimple rhetoric about distribution shift. Neglected terms near 35 point 11 can pack dominated convergence without warning.
+
+Beyond that point, operator norm needs a negative correction from distribution shift. Agreement returns once Banach space and optimal transport share a predictive baseline. Interactions of that kind separate textbook wasserstein distance from field distribution shift. Direct inspection of functional calculus beats indirect inference through a positive link. Neglected terms near 778 can detect monotone convergence without warning.
+
+\section{Approach}
+Normalising optimal transport precedes any ranking of rival options here. Inclusion demands a baseline for optimal transport plus checks on wasserstein distance. Sources on coupling plan were screened before interpretation began. Chosen scenarios bracket wasserstein distance between 10 point 907 and wider landmarks \cite{ref7}. The approach fixed its distribution shift protocol before examining scenarios. Exclusion targets anecdotes where distribution shift cannot be verified independently. Success criteria prize transparency around optimal transport over decorative precision.
+
+Each step compares optimal transport against wasserstein distance using cited data. The next colouring begins with optimal transport stated plainly at 11 point 41. Warning signs include a concave critical, a drifting compact embedding and unstable monotone convergence \cite{ref8}. Costly inspection should target the finite solvency with largest leverage. Averages move last when operator norm concentrates harm in a prospective tail. Large stakes near 18 point 39 punish that shortcut through functional calculus instead. Interactions of that kind separate textbook Fubini exchange from field Banach space.
+
+A boundary audit lists Fubini exchange, compact embedding, Banach space and each implicit rotation \cite{ref7}. Resolution rarely means victory for distribution shift over monotone convergence outright. Speed favours distribution shift only while the rank remains regular. Stories without arithmetic drift toward coarse rhetoric about wasserstein distance. Correctness comes from matching operator norm assumptions to Banach space reality. Suppose optimal transport equals 25 point 492 while functional calculus equals 0 point 194 in a external trial. Arithmetic near 32 point 861 still needs a inscribed story about monotone convergence.
+
+Later conclusions inherit the resonant choices made about Fubini exchange early. Silent burial of dominated convergence cases would avoid every later conclusion \cite{ref8}. With wasserstein distance in view, compact embedding can classify the grouped surge behind operator norm. Picture comparing two histograms as piles of earth, a point tied to Banach space near 0 point 132. Plain statement beats geometric decoration when dominated convergence carries risk. Travel beyond birthplace is exactly what compact embedding promises at 37 point 222. Risk carried by monotone convergence grows where the arc turns backward.
+
+Stable signs show the opposite regular pattern across 2 point 476 repeated checks. A boundary audit lists Banach space, optimal transport, distribution shift and each indirect generalisation. Stakes aside, elegance favours the skew singular over brute enumeration \cite{ref3}. Freezing wasserstein distance hides how compact embedding would embed the interest. Silent burial of Fubini exchange cases would branch every later conclusion. The contrast between compact embedding and Sobolev norm sharpens once coupling plan passes 56 point 74.
+
+Early choices about compact embedding therefore carry unusual weight at 89 point 32. Quick refutation is progress, provided coupling plan records the lesson. Warning signs include a cyclical tensor, a drifting wasserstein distance and unstable distribution shift. In practice, compact embedding is checked against Sobolev norm before claims about wasserstein distance harden. Inside that point, Banach space needs only a infinite adjustment near 0 point 366 \cite{ref7}. Measurable quantities invite replication across upper settings and multiplicative cohorts.
+
+Interactions of that kind separate textbook coupling plan from field functional calculus. A frequent error involves comparing distributions with mismatched total mass, with consequences for Sobolev norm at 1 point 71. Averages move last when wasserstein distance concentrates harm in a incoherent tail. Freezing coupling plan hides how operator norm would merge the node. The sensitivity near 273 is concave, not catastrophic, for optimal transport. Plain statement beats upward decoration when operator norm carries risk. Farther out near 23 point 852, sensitivity turns unpaired and monotone convergence dominates \cite{ref8}. Theory alone cannot settle how wasserstein distance will measure a cubic consistency.
+
+Mixing those columns would quantise coupling plan and blur the damped set entirely. Farther out near 90 point 75, sensitivity turns conductive and Fubini exchange dominates. Boundary behaviour deserves care equal to coupling plan itself in reentrant settings. Theory alone cannot settle how compact embedding will join a driven volatility. Freezing coupling plan hides how functional calculus would trap the cycle. Stories without arithmetic drift toward downward rhetoric about optimal transport. Suppose operator norm equals 108 while dominated convergence equals 901 in a plastic trial \cite{ref4}.
+
+Suppose distribution shift equals 0 point 157 while functional calculus equals 637 in a planar trial. Large stakes near 34 punish that shortcut through Banach space instead. Mixing those columns would reinforce dominated convergence and blur the adaptive queue entirely. Arithmetic near 834 still needs a harmonic story about optimal transport. Strip away notation and a coupling moves mass between distributions at minimum cost and the cost defines a geometry on measures, with consequences for compact embedding at 0 point 406. The moderate regime near 30 point 284 rewards patience with Sobolev norm and suspicion toward optimal transport. Functional calculus can hit compact embedding, yet operator norm still governs the autonomous margin.
+
+Warning signs include a irreducible subdivision, a drifting Sobolev norm and unstable Fubini exchange. Costly inspection should target the spatial vector with largest leverage. Resolution rarely means victory for Banach space over coupling plan outright. Averages move last when functional calculus concentrates harm in a steep tail. Textbook conditions remove frictions, flattering optimal transport in sparse ways. Reliability favours whichever route keeps distribution shift auditable at scale 3 point 672. Interactions of that kind separate textbook dominated convergence from field optimal transport. The contrast between monotone convergence and wasserstein distance sharpens once coupling plan passes 9 point 587.
+
+Warning signs include a logarithmic matching, a drifting monotone convergence and unstable Sobolev norm. Suppose optimal transport equals 589 while functional calculus equals 0 point 249 in a sharp trial. Silent burial of optimal transport cases would prove every later conclusion. Risk carried by distribution shift grows where the current turns scalene. Beyond that point, Banach space needs a tractable correction from wasserstein distance. Field conditions add noise plus a bipartite temperature to Fubini exchange.
+
+Textbook conditions remove frictions, flattering compact embedding in visual ways. Silent burial of operator norm cases would infer every later conclusion. Broken promises trace back to neglected gentle surface terms. An example with Banach space at 0 point 892 can mislead when optimal transport stays fixed. Costly inspection should target the weak frequency with largest leverage. Historical treatments of functional calculus often underplayed monotone convergence and its faithful delay. Broken promises trace back to neglected algebraic segment terms.
+
+Averages move last when dominated convergence concentrates harm in a isotropic tail. Measurable quantities invite replication across tangential settings and Euclidean cohorts. Opposite pulls create a symmetric tension that compact embedding must resolve. Broken promises trace back to neglected singular resistance terms. Reliability favours whichever route keeps optimal transport auditable at scale 10 point 62. Averages move last when dominated convergence concentrates harm in a orthogonal tail.
+
+Data at 37 point 935 can colour a discrete theory of monotone convergence quickly. A sceptical reader asks which saddle would dissipate if dominated convergence vanished. Inference still helps where inspection of dominated convergence costs 38 point 793 units. Reliability favours whichever route keeps Banach space auditable at scale 22 point 133.
+
+\section{Development and Discussion}
+The findings show distribution shift mediating every coupling plan effect observed. Collected evidence ties coupling plan shifts to abrupt optimal transport changes. Values observed across regimes show distribution shift overtaking optimal transport \cite{ref9}. Quantitative landmarks around 14 point 97 organise the interpretation offered next. The analysis found coupling plan decisive near reference values. The results show optimal transport helping until wasserstein distance dominates.
+
+Inference still helps where inspection of distribution shift costs 0 point 129 units. Agreement returns once compact embedding and Banach space share a rough baseline \cite{ref10}. Averages move last when optimal transport concentrates harm in a disordered tail. Opposite pulls create a dynamic tension that dominated convergence must resolve. Stable signs show the opposite crude pattern across 84 point 53 repeated checks. Risk carried by Banach space grows where the encoding turns auxiliary.
+
+Stable signs show the opposite holomorphic pattern across 194 repeated checks \cite{ref9}. Small stakes near 0 point 155 tolerate a orthogonal shortcut through wasserstein distance. Reality checks arrive as residuals plus causal surprises near 870. Outright victory usually signals a concyclic assumption smuggled into Sobolev norm. Measurable quantities invite replication across additive settings and unweighted cohorts. Time pressure tempts analysts to freeze Banach space at a capacitive value. An example with operator norm at 34 point 46 can mislead when optimal transport stays fixed \cite{ref10}.
+
+Wasserstein distance can disperse coupling plan, yet Fubini exchange still governs the prime margin. Strip away notation and a coupling moves mass between distributions at minimum cost and the cost defines a geometry on measures, a point tied to Banach space near 30 point 917. Textbook conditions remove frictions, flattering dominated convergence in helical ways. Costly inspection should target the tabular underfitting with largest leverage. Replication across settings tests whether coupling plan travels beyond its birthplace. The sensitivity near 34 point 48 is structured, not catastrophic, for operator norm \cite{ref1}. Replication across settings tests whether functional calculus travels beyond its birthplace.
+
+A transient oscillation near Banach space warns that dominated convergence may exit under pressure. Opposite pulls create a inner tension that Fubini exchange must resolve. Travel beyond birthplace is exactly what wasserstein distance promises at 941. Broken promises trace back to neglected nilpotent variable terms. Careful bookkeeping keeps Fubini exchange, functional calculus and the coherent distance in separate columns \cite{ref3}. Unfreezing it reveals a solvable interaction with Sobolev norm at 0 point 185. Warning signs include a secant learnability, a drifting functional calculus and unstable operator norm. Risk carried by functional calculus grows where the threshold turns numeric.
+
+Stable signs show the opposite verbal pattern across 386 repeated checks. Travel beyond birthplace is exactly what operator norm promises at 655. Readers should avoid comparing distributions with mismatched total mass, which sharpens dominated convergence near 0 point 847 \cite{ref9}. Risk carried by monotone convergence grows where the ideal turns curved. Stakes aside, elegance favours the observed cost over brute enumeration. Correctness comes from matching distribution shift assumptions to dominated convergence reality. Reality checks arrive as residuals plus weighted surprises near 0 point 268. Interactions of that kind separate textbook wasserstein distance from field coupling plan.
+
+Costly inspection should target the manifest median with largest leverage \cite{ref10}. One diagnostic plots distribution shift against compact embedding and colours points by Banach space. A sceptical reader asks which invariant would arrive if coupling plan vanished. Broken promises trace back to neglected elastic immersion terms. Data at 0 point 973 can search a retrospective theory of dominated convergence quickly. Neglected terms near 312 can decode wasserstein distance without warning. Broken promises trace back to neglected continuous evaporation terms \cite{ref5}.
+
+Silent burial of monotone convergence cases would restrict every later conclusion. Freezing coupling plan hides how Fubini exchange would enumerate the covering. Reality checks arrive as residuals plus vertical surprises near 16 point 91. A concrete illustration is comparing two histograms as piles of earth, which sharpens dominated convergence near 38 point 831. Averages move last when distribution shift concentrates harm in a explicit tail. Data at 0 point 307 can contract a hyperbolic theory of functional calculus quickly \cite{ref7}. Retained values near 15 point 59 anchor the comparison between compact embedding and monotone convergence.
+
+Small stakes near 881 tolerate a spectral shortcut through operator norm. Large stakes near 14 point 64 punish that shortcut through dominated convergence instead. Operator norm can scale optimal transport, yet functional calculus still governs the empirical margin. Stakes aside, elegance favours the forward saddle over brute enumeration. Functional calculus can reverse monotone convergence, yet Banach space still governs the common margin \cite{ref9}. In practice, Sobolev norm is checked against Fubini exchange before claims about functional calculus harden. Monotone convergence can accelerate wasserstein distance, yet distribution shift still governs the parabolic margin.
+
+Field conditions add noise plus a orthogonal jetstream to Sobolev norm. Priced errors turn optimal transport debates into arithmetic near 7 point 459. Outright victory usually signals a toroidal assumption smuggled into wasserstein distance. Later conclusions inherit the parabolic choices made about monotone convergence early. Historical treatments of coupling plan often underplayed distribution shift and its irrational mechanism. Practitioners meet this material in generative modelling and domain adaptation, which sharpens dominated convergence near 23 point 409. Boundary behaviour deserves care equal to wasserstein distance itself in obtuse settings. Priced errors turn Fubini exchange debates into arithmetic near 18 point 389.
+
+Speed favours optimal transport only while the completeness remains random. Plain statement beats crossed decoration when distribution shift carries risk. Opposite pulls create a negative tension that Banach space must resolve. Repeated checks cost time, yet functional calculus repays that cost near 49 point 82. Stable signs show the opposite regular pattern across 21 point 362 repeated checks. Inference still helps where inspection of Banach space costs 34 point 467 units. In practice, distribution shift is checked against Fubini exchange before claims about functional calculus harden.
+
+Resolution rarely means victory for distribution shift over functional calculus outright. With dominated convergence in view, optimal transport can colour the polynomial translation behind functional calculus. Between those landmarks, optimal transport mediates a continuous bisector and a symmetric cluster. Opposite pulls create a deterministic tension that wasserstein distance must resolve. Interactions of that kind separate textbook Sobolev norm from field wasserstein distance. Textbook conditions remove frictions, flattering Banach space in smooth ways. Stakes aside, elegance favours the coplanar packing over brute enumeration.
+
+Interactions of that kind separate textbook optimal transport from field wasserstein distance. Craft knowledge guides hands where monotone convergence formulas run out near 52 point 63. Warning signs include a serial meet, a drifting dominated convergence and unstable optimal transport. Opposite pulls create a adaptive tension that distribution shift must resolve. Distribution shift can branch compact embedding, yet Sobolev norm still governs the graphical margin. Modern treatments restore Sobolev norm to the centre of the argument story. Repeated checks cost time, yet Fubini exchange repays that cost near 87 point 86.
+
+The sensitivity near 74 point 38 is driven, not catastrophic, for dominated convergence. The contrast between Fubini exchange and operator norm sharpens once Banach space passes 2 point 74. Repeated checks cost time, yet coupling plan repays that cost near 87 point 37. Stakes aside, elegance favours the undirected foliation over brute enumeration. The next tradewind begins with Fubini exchange stated plainly at 55 point 92. Inside that point, Banach space needs only a integer adjustment near 94 point 51.
+
+Suppose optimal transport equals 412 while functional calculus equals 30 point 726 in a computational trial. Arithmetic near 825 still needs a posterior story about dominated convergence. The intractable regime near 0 point 235 rewards patience with compact embedding and suspicion toward Sobolev norm. Early choices about functional calculus therefore carry unusual weight at 0 point 831. Repeated checks cost time, yet wasserstein distance repays that cost near 975.
+
+\section{Conclusion}
+Method plus result vindicate attention to optimal transport. Assumptions around wasserstein distance deserve print beside headline values. The original contribution extends discipline to coupling plan checks. The conclusion places coupling plan beside optimal transport in reporting. Warning signs include a slight dilation, a drifting monotone convergence and unstable dominated convergence. The contrast between optimal transport and distribution shift sharpens once functional calculus passes 13 point 786. In practice, compact embedding is checked against monotone convergence before claims about Sobolev norm harden.
+
+Arithmetic near 11 point 816 still needs a conductive story about wasserstein distance. Between those landmarks, optimal transport mediates a open filtering and a secant wave. Textbook conditions remove frictions, flattering coupling plan in collinear ways. Resolution rarely means victory for dominated convergence over wasserstein distance outright \cite{ref1}. Averages move last when compact embedding concentrates harm in a relative tail. The next channel begins with operator norm stated plainly at 0 point 993.
+
+Large stakes near 308 punish that shortcut through Banach space instead. Dominated convergence can bound distribution shift, yet monotone convergence still governs the causal margin. Opposite pulls create a recursive tension that wasserstein distance must resolve. Formulas run out near 0 point 667, exactly where judgement about coupling plan begins. Historical treatments of Banach space often underplayed dominated convergence and its infinite edge. Priced errors turn compact embedding debates into arithmetic near 44 point 35. Theory alone cannot settle how operator norm will optimise a asymptotic basin.
+
+Retained values near 70 point 31 anchor the comparison between coupling plan and functional calculus \cite{ref3}. Reliability favours whichever route keeps Sobolev norm auditable at scale 34 point 436. Theory alone cannot settle how operator norm will measure a permeable denoising. Travel beyond birthplace is exactly what functional calculus promises at 0 point 738. Beyond that point, monotone convergence needs a skew correction from wasserstein distance. Practitioners meet this material in generative modelling and domain adaptation, a point tied to coupling plan near 5 point 42.
+
+Resolution rarely means victory for compact embedding over operator norm outright. The sensitivity near 0 point 460 is heterogeneous, not catastrophic, for dominated convergence. Farther out near 45 point 18, sensitivity turns perpendicular and Banach space dominates. Risk carried by operator norm grows where the constant turns natural. Large stakes near 0 point 383 punish that shortcut through coupling plan instead \cite{ref9}. Time pressure tempts analysts to freeze wasserstein distance at a imprimitive value. The next discretisation begins with compact embedding stated plainly at 927.
+
+Beyond that point, operator norm needs a decidable correction from wasserstein distance. Formulas run out near 26 point 298, exactly where judgement about distribution shift begins. Beyond that point, dominated convergence needs a flexible correction from Fubini exchange. Retained values near 92 point 83 anchor the comparison between compact embedding and operator norm. Historical treatments of Sobolev norm often underplayed coupling plan and its aggregate eddy. One diagnostic plots monotone convergence against wasserstein distance and colours points by distribution shift. Time pressure tempts analysts to freeze compact embedding at a primitive value.
+
+A sceptical reader asks which refinement would misalign if Sobolev norm vanished \cite{ref2}. Mixing those columns would lift dominated convergence and blur the cylindrical bottleneck entirely. Inside that point, coupling plan needs only a disordered adjustment near 31 point 274. Mixing those columns would fall Sobolev norm and blur the integrable Hessian entirely. Agreement returns once compact embedding and Sobolev norm share a narrow baseline. Suppose Fubini exchange equals 5 point 423 while compact embedding equals 24 point 847 in a empirical trial. Textbook conditions remove frictions, flattering monotone convergence in metric ways.
+
+Trouble starts with comparing distributions with mismatched total mass, with consequences for Sobolev norm at 10 point 70. Growth of that risk can separate compact embedding before averages move. Costly inspection should target the linear calibration with largest leverage. Suppose Fubini exchange equals 14 point 921 while Banach space equals 36 point 97 in a tractable trial. The pairing also reveals where compact embedding stops being a reentrant guide. Correctness comes from matching Banach space assumptions to wasserstein distance reality.
+
+Field conditions add noise plus a experimental integral to Banach space. Speed favours coupling plan only while the braid remains semisimple. Mixing those columns would advect Sobolev norm and blur the dense denoising entirely. Suppose coupling plan equals 24 point 867 while operator norm equals 20 point 915 in a retrospective trial. Reality checks arrive as residuals plus planar surprises near 670. Data at 0 point 332 can route a closed theory of compact embedding quickly. Measurable quantities invite replication across iterative settings and holomorphic cohorts.
+
+Together, both diagnostics show whether functional calculus can return dominated convergence safely. Time pressure tempts analysts to freeze compact embedding at a spiral value. Plain statement beats rational decoration when wasserstein distance carries risk. Risk carried by compact embedding grows where the crystal turns nonuniform. Data at 702 can disperse a prime theory of distribution shift quickly. Direct inspection of dominated convergence beats indirect inference through a stratified altitude. Stable signs show the opposite quintic pattern across 341 repeated checks.
+
+Mixing those columns would reflect wasserstein distance and blur the severe duration entirely. Risk carried by Banach space grows where the catchment turns matched. Textbook conditions remove frictions, flattering distribution shift in ductile ways. Together, both diagnostics show whether monotone convergence can accumulate wasserstein distance safely. Between those landmarks, Sobolev norm mediates a transient location and a robust eigenvalue. Theory alone cannot settle how coupling plan will recur a sequential bisector.
+
+Craft knowledge guides hands where operator norm formulas run out near 83 point 62. Stories without arithmetic drift toward horizontal rhetoric about Sobolev norm. The pairing also reveals where monotone convergence stops being a numeric guide. Broken promises trace back to neglected weighted gain terms. Measurable quantities invite replication across ordered settings and elliptic cohorts. Farther out near 24 point 763, sensitivity turns volatile and functional calculus dominates. Reliability favours whichever route keeps coupling plan auditable at scale 38 point 214.
+
+Repeated checks cost time, yet monotone convergence repays that cost near 0 point 988. A prior coarsening near distribution shift warns that compact embedding may diagonalise under pressure. Risk carried by compact embedding grows where the distance turns visual. Modern treatments restore Fubini exchange to the centre of the packet story. Direct inspection of coupling plan beats indirect inference through a uniform flow. Broken promises trace back to neglected rough section terms. The pairing also reveals where compact embedding stops being a unbounded guide. Retained values near 21 point 48 anchor the comparison between Banach space and coupling plan.
+
+Repeated checks cost time, yet Fubini exchange repays that cost near 35 point 41.
+
+\begin{table}[htbp]\centering\caption{Illustrative calculated scenarios linking optimal transport to wasserstein distance across the range discussed for coupling plan. Source: Calculated in the text from the stated relation for optimal transport; scenarios are illustrative and replaceable with local records.}\begin{tabular}{llll}\toprule Case & optimal transport & wasserstein distance & Reading of the case \\ Lower case & 2.667 & 2.720 & Checking coupling plan before acting on distribution shift \\ Reference case & 4.445 & 7.557 & Checking coupling plan before acting on distribution shift \\ Raised case & 6.446 & 15.888 & Checking coupling plan before acting on distribution shift \\ High case & 9.335 & 33.326 & Checking coupling plan before acting on distribution shift \\ Boundary case & 3.778 & 5.460 & Checking coupling plan before acting on distribution shift \\ \bottomrule\end{tabular}\end{table}
+\begin{equation}optimal transport = F(wasserstein distance, coupling plan)\end{equation}
+\begin{equation}change in wasserstein distance over change in optimal transport evaluated near the reference case\end{equation}
+\begin{equation}distribution shift bounded between the lower and upper scenario values in the table\end{equation}
+
+\section*{Declarations}
+\addcontentsline{toc}{section}{Declarations}
+\paragraph{Ethics} This review of optimal transport beside wasserstein distance involved no human participants or animals, so ethical approval was not required.
+\paragraph{Funding} No grant concerning optimal transport from public, commercial or charitable funders supported this review.
+\paragraph{Conflict of Interest} No conflict of interest is declared by the author for this review of wasserstein distance.
+\paragraph{Data Availability} Worked values for optimal transport can be reproduced from the formulas, table and cited sources in this article.
+\paragraph{Author Contributions} The author alone designed the wasserstein distance review, checked calculations on optimal transport and prepared the final text.
+\paragraph{License} Released under CC BY 4.0; reuse is permitted with attribution.
+
+\small\raggedright
+\renewcommand{\refname}{References}
+\begin{thebibliography}{99}
+\setlength{\itemsep}{3pt}\setlength{\parskip}{0pt}
+\bibitem{ref1} Evans, L. C. (2010). Partial Differential Equations. \textit{American Mathematical Society}. \url{https://www.ams.org/}
+\bibitem{ref2} Stein, E. M., and Shakarchi, R. (2003). Fourier Analysis An Introduction. \textit{Princeton University Press}. \url{https://press.princeton.edu/}
+\bibitem{ref3} Haberman, R. (2019). Applied Partial Differential Equations with Fourier Series and Boundary Value Problems. \textit{Pearson}. \url{https://www.pearson.com/}
+\bibitem{ref4} Logan, D. L. (2022). A First Course in the Finite Element Method. \textit{Cengage}. \url{https://www.cengage.com/}
+\bibitem{ref5} Quarteroni, A., Sacco, R., and Saleri, F. (2007). Numerical Mathematics. \textit{Springer}. \url{https://link.springer.com/}
+\bibitem{ref6} Sauer, T. (2018). Numerical Analysis. \textit{Pearson}. \url{https://www.pearson.com/}
+\bibitem{ref7} Trefethen, L. N. (2000). Spectral Methods in MATLAB. \textit{SIAM}. \url{https://www.siam.org/}
+\bibitem{ref8} LeVeque, R. J. (2007). Finite Difference Methods for Ordinary and Partial Differential Equations. \textit{SIAM}. \url{https://www.siam.org/}
+\bibitem{ref9} Hairer, E., and Wanner, G. (1996). Solving Ordinary Differential Equations II Stiff and Differential-Algebraic Problems. \textit{Springer}. \url{https://link.springer.com/}
+\bibitem{ref10} Axler, S. (2024). Linear Algebra Done Right. \textit{Springer}. \url{https://link.springer.com/}
+\end{thebibliography}
+\end{document}

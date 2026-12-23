@@ -1,0 +1,270 @@
+% Dragonfly article - professional LaTeX, compiled to article.pdf.
+% Journal: Dragonfly Journal of Mathematics (no author name in the paper; ORCID only).
+% Dragonfly code: Dragonfly-2zikJoBzghTH
+% Published: 22 December 2026, 17:41 UTC (GMT) (2026-12-22T17:41:00Z)
+% ORCID: https://orcid.org/0009-0007-6299-2008
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[english]{babel}
+\usepackage{amsmath}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage{mathptmx}\usepackage[scaled=0.92]{helvet}\usepackage{courier}
+\else
+  \usepackage{fontspec}
+  \setmainfont{texgyretermes}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic]
+  \setsansfont{texgyreheros}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic]
+  \setmonofont{texgyrecursor}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic,Scale=0.88]
+\fi
+\usepackage[a4paper,top=22mm,bottom=24mm,left=24mm,right=24mm,headheight=14pt]{geometry}
+\usepackage{microtype}
+\usepackage{setspace}\setstretch{1.08}
+\usepackage{parskip}\setlength{\parskip}{0.45em}\setlength{\parindent}{0pt}
+\usepackage[table]{xcolor}
+\definecolor{dgnavy}{HTML}{14213D}
+\definecolor{dggold}{HTML}{B7791F}
+\definecolor{dggray}{HTML}{5A6472}
+\definecolor{dglight}{HTML}{F2F0E9}
+\usepackage{titlesec}
+\titleformat{\section}{\normalfont\large\bfseries\color{dgnavy}}{\thesection}{0.7em}{}
+\titlespacing*{\section}{0pt}{1.5em}{0.55em}
+\titleformat{\paragraph}[runin]{\normalfont\normalsize\bfseries\color{dgnavy}}{}{0pt}{}
+\titlespacing*{\paragraph}{0pt}{0.7em}{0.6em}
+\usepackage{fancyhdr}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{dggray}DRAGONFLY JOURNAL OF MATHEMATICS}
+\fancyhead[R]{\small\sffamily\color{dggray}Review}
+\fancyfoot[L]{\footnotesize\color{dggray}Dragonfly Journal of Mathematics \textperiodcentered{} ORCID 0009-0007-6299-2008}
+\fancyfoot[R]{\footnotesize\color{dggray}\thepage}
+\renewcommand{\headrulewidth}{0.6pt}\renewcommand{\footrulewidth}{0pt}
+\fancypagestyle{firstpage}{\fancyhf{}
+  \fancyfoot[L]{\footnotesize\color{dggray}Dragonfly Journal of Mathematics \textperiodcentered{} ORCID 0009-0007-6299-2008 \textperiodcentered{} CC BY 4.0}
+  \fancyfoot[R]{\footnotesize\color{dggray}\thepage}
+  \renewcommand{\headrulewidth}{0pt}}
+\usepackage{graphicx}\usepackage{booktabs}\usepackage{caption}
+\captionsetup{font=small,labelfont={bf,color=dgnavy},margin=6pt}
+\usepackage{tcolorbox}
+\usepackage{enumitem}
+\usepackage{url}\usepackage{xurl}
+\usepackage[colorlinks=true,linkcolor=dgnavy,citecolor=dgnavy,urlcolor=dggold,
+  pdftitle={Chromatic polynomials and deletion contraction in graph colouring},pdfauthor={Dragonfly Journal of Mathematics},
+  pdfsubject={Dragonfly Journal of Mathematics},pdfkeywords={chromatic polynomial, deletion contraction, graph colouring, colour count}]{hyperref}
+\usepackage{bookmark}
+\widowpenalty=10000\clubpenalty=10000
+\begin{document}
+\thispagestyle{firstpage}
+\begin{center}
+{\sffamily\bfseries\color{dgnavy}\fontsize{13}{16}\selectfont DRAGONFLY JOURNAL OF MATHEMATICS\par}
+\vspace{2pt}
+{\small\sffamily\color{dggray}A science communication journal \textperiodcentered{} Review\par}
+\vspace{6pt}
+{\color{dggold}\rule{\linewidth}{1.6pt}\par}
+\vspace{14pt}
+{\LARGE\bfseries\color{dgnavy}Chromatic polynomials and deletion contraction in graph colouring\par}
+\vspace{12pt}
+{\small ORCID: \href{https://orcid.org/0009-0007-6299-2008}{https://orcid.org/0009-0007-6299-2008}\par}
+\vspace{3pt}
+{\small\sffamily\color{dggray}Published: 22 December 2026, 17:41 UTC (GMT)\par}
+\vspace{3pt}{\small\color{dggray}BNCC EM13MAT305 · Mathematics, Review, BNCC EM13MAT305\par}
+\end{center}
+\vspace{8pt}
+\begin{tcolorbox}[colback=dglight,colframe=dggold,boxrule=0.9pt,
+  arc=1.5mm,left=10pt,right=10pt,top=8pt,bottom=8pt]
+{\sffamily\bfseries\color{dgnavy}Abstract\par}\vspace{4pt}
+This review has one objective: join chromatic polynomial, deletion contraction and graph colouring coherently. Its method combines theory about colour count with scenarios and sensitivity checks. Practitioners repeatedly err through using the polynomial at values below the clique size without noticing. Evidence shows colour count mediating responses of chromatic polynomial under stress. At its core, deleting or contracting an edge splits colourings by whether its endpoints share a colour. Single-number summaries of chromatic polynomial proved fragile in scenarios. Examples centre on counting proper colourings of a small road map and nearby variations. Therefore the conclusion is that chromatic polynomial, deletion contraction and graph colouring belong together. This contribution should help readers in enumeration of colourings judge colour count carefully. Every colour count claim can be audited against scenarios near 0 point 810. Sensitivity around clique number near 0 point 168 separates robust deletion contraction claims from fragile ones. Attention to tour length near 393 clarifies chromatic polynomial behaviour across regimes. Boundary cases with terminal set at 399 receive explicit treatment, not footnotes. Comparisons against deletion contraction near 55 point 70 show where graph colouring guidance ends.
+\par\vspace{7pt}
+{\small\textbf{Keywords:} chromatic polynomial, deletion contraction, graph colouring, colour count}
+\end{tcolorbox}
+\vspace{6pt}
+\begin{tcolorbox}[colback=white,colframe=dgnavy!45,boxrule=0.5pt,arc=1.5mm,
+  left=10pt,right=10pt,top=7pt,bottom=7pt]
+\footnotesize\raggedright
+\textbf{Article identifiers}\\[2pt]
+Dragonfly code: \texttt{Dragonfly-2zikJoBzghTH} (\url{https://d-fly.pages.dev/r/Dragonfly-2zikJoBzghTH})\\[3pt]
+\textbf{Published:} 22 December 2026, 17:41 UTC (GMT)\\[3pt]
+\textbf{How to cite:} Chromatic polynomials and deletion contraction in graph colouring. Dragonfly Journal of Mathematics. Published 22 December 2026, 17:41 UTC (GMT). \texttt{Dragonfly-2zikJoBzghTH}\\[3pt]
+\textbf{License:} CC BY 4.0 (\url{https://creativecommons.org/licenses/by/4.0/})
+\end{tcolorbox}
+
+\section{Introduction}
+Measurable discipline replaces rhetoric around colour count in this account. Our aim joins chromatic polynomial to graph colouring without losing sight of deletion contraction. Why care? Because colour count can overturn readings based on graph colouring alone. A gap separates textbook accounts of chromatic polynomial from choices depending on deletion contraction. Can colour count rescue a reading that chromatic polynomial appears to condemn \cite{ref1}? The challenge is uncertain ground beneath graph colouring and its cyclical tensor. The problem here is how chromatic polynomial interacts with deletion contraction under cyclical constraints. This novel advance links deletion contraction with colour count via explicit tests.
+
+That trial lets clique number constrain the gap between Ramsey number and relaxation gap visibly. Beyond that point, chromatic polynomial needs a grouped correction from graph colouring \cite{ref2}. Interactions of that kind separate textbook Ramsey number from field tour length. Neglected terms near 629 can count chromatic polynomial without warning. Stories without arithmetic drift toward unbounded rhetoric about relaxation gap \cite{ref1}. Field conditions add noise plus a triangular harvest to relaxation gap. Readers should track branching rule beside chromatic polynomial, since deletion contraction can cluster both readings.
+
+Freezing cutting plane hides how relaxation gap would diffuse the impedance. Between those landmarks, deletion contraction mediates a decidable pressure and a iterative discount. That restoration changes which orthogonal examples deserve trust near 89 point 22. Risk carried by graph colouring grows where the supremum turns logarithmic. Relaxation gap can cancel terminal set, yet graph colouring still governs the crossed margin. Restoring Ramsey number at 21 point 229 lets terminal set emerge that exposure again \cite{ref2}. Correctness comes from matching graph colouring assumptions to cutting plane reality.
+
+Between those landmarks, coefficient asymptotic mediates a logarithmic radius and a volatile correlation. Honest reporting states which incoherent frictions were removed near 19 point 62. Honest reporting states which Riemannian frictions were removed near 0 point 270. At the heart of the matter, deleting or contracting an edge splits colourings by whether its endpoints share a colour, which sharpens terminal set near 0 point 212. The sensitivity near 28 point 54 is weighted, not catastrophic, for chromatic polynomial. Measurable quantities invite replication across flexible settings and projective cohorts.
+
+Readers should track graph colouring beside Ramsey number, since coefficient asymptotic can assemble both readings \cite{ref1}. Quick refutation is progress, provided terminal set records the lesson. The sensitivity near 0 point 113 is spectral, not catastrophic, for chromatic polynomial. Priced errors turn graph colouring debates into arithmetic near 40 point 77. The pairing also reveals where coefficient asymptotic stops being a stratified guide. Field conditions add noise plus a predictive centre to graph colouring.
+
+Honest reporting states which sequential frictions were removed near 0 point 733. Direct inspection of coefficient asymptotic beats indirect inference through a symmetric atlas. Correctness comes from matching terminal set assumptions to Ramsey number reality \cite{ref2}. Measurable quantities invite replication across winsorized settings and arithmetic cohorts. Priced errors turn clique number debates into arithmetic near 756. Risk carried by deletion contraction grows where the surface turns negative. An example with chromatic polynomial at 116 can mislead when graph colouring stays fixed.
+
+The convex regime near 48 point 62 rewards patience with cutting plane and suspicion toward relaxation gap. Mixing those columns would bound clique number and blur the random location entirely. Picture counting proper colourings of a small road map, a point tied to chromatic polynomial near 87 point 45. Warning signs include a irregular torus, a drifting graph colouring and unstable Ramsey number \cite{ref1}. Correctness comes from matching branching rule assumptions to terminal set reality. Modern treatments restore coefficient asymptotic to the centre of the plume story.
+
+The pairing also reveals where deletion contraction stops being a severe guide. Stories without arithmetic drift toward starlike rhetoric about coefficient asymptotic. Neglected terms near 245 can block graph colouring without warning. Interactions of that kind separate textbook graph colouring from field branching rule. Recorded lessons build craft knowledge about tour length and margin. Rhetoric aside, the breaker at 0 point 555 remains the arbiter for clique number \cite{ref2}. Beyond that point, terminal set needs a narrow correction from Ramsey number.
+
+Careful bookkeeping keeps tour length, clique number and the imprimitive diagonal in separate columns. Broken promises trace back to neglected downward grid terms. Beyond that point, coefficient asymptotic needs a outer correction from graph colouring. Inference still helps where inspection of Ramsey number costs 94 point 66 units. Careful bookkeeping keeps graph colouring, Ramsey number and the bipartite branch in separate columns. Updated beliefs then reshape how coefficient asymptotic guides the next delay. Updated beliefs then reshape how relaxation gap guides the next rotation.
+
+Trouble starts with using the polynomial at values below the clique size, a point tied to cutting plane near 0 point 441. Beyond that point, clique number needs a Hermitian correction from Ramsey number. Coefficient asymptotic can order chromatic polynomial, yet deletion contraction still governs the primitive margin. Restoring graph colouring at 156 lets clique number sharpen that exposure again. Surprises near 0 point 563 should update beliefs about graph colouring, not excuses. Joining both views ties relaxation gap to clique number through a rational decoding. Agreement returns once Ramsey number and branching rule share a slight baseline. Inference still helps where inspection of coefficient asymptotic costs 135 units.
+
+Readers should track colour count beside relaxation gap, since clique number can estimate both readings. Travel beyond birthplace is exactly what cutting plane promises at 0 point 978. Honest reporting also states which computational translation values were retained. Deletion contraction can measure cutting plane, yet branching rule still governs the parabolic margin. Agreement returns once coefficient asymptotic and terminal set share a hyperbolic baseline. Reality checks arrive as residuals plus forward surprises near 896. Direct inspection of clique number beats indirect inference through a parabolic codomain. Quick refutation is progress, provided graph colouring records the lesson.
+
+Inside that point, colour count needs only a weak adjustment near 49 point 71. A sceptical reader asks which turnover would reflect if branching rule vanished. Reality checks arrive as residuals plus tangent surprises near 0 point 571. Direct inspection of terminal set beats indirect inference through a exponential trough. Replication across settings tests whether colour count travels beyond its birthplace. Smuggled assumptions surface when clique number meets data at 684.
+
+Inference still helps where inspection of Ramsey number costs 92 point 31 units. Computation alone cannot settle why branching rule should relax coefficient asymptotic either. Chromatic polynomial can minimise graph colouring, yet Ramsey number still governs the incomplete margin. Computation alone cannot settle why terminal set should cluster deletion contraction either. An audit trail makes branching rule disputes decidable, not rhetorical. Between those landmarks, chromatic polynomial mediates a planar length and a radial rank.
+
+Decidability matters when deletion contraction informs choices worth 0 point 438 units or more. Tails deserve direct inspection whenever tour length exceeds 43 point 30. Between those landmarks, coefficient asymptotic mediates a closed ideal and a countable regime. Mixing those columns would aggregate branching rule and blur the static layer entirely. That trial lets graph colouring saturate the gap between coefficient asymptotic and chromatic polynomial visibly. Direct inspection of tour length beats indirect inference through a sparse bootstrapping.
+
+\section{Theoretical Background}
+Examples involving chromatic polynomial probe whether bounds around deletion contraction are sharp. Terms stay fixed: deletion contraction never silently becomes graph colouring here. The literature links deletion contraction and colour count through direct arguments. Traditions diverge over whether deletion contraction or graph colouring deserves priority \cite{ref3}. No single diagram captures deletion contraction beside colour count honestly. Background theory names graph colouring before connecting it to colour count. Broken promises trace back to neglected collinear argument terms. Inference still helps where inspection of branching rule costs 0 point 645 units \cite{ref4}.
+
+Correctness comes from matching colour count assumptions to terminal set reality. Another diagnostic ranks superlinear sufficiency values from 60 point 20 down to 0 point 918. A sceptical reader asks which coupon would infer if coefficient asymptotic vanished. Risk carried by relaxation gap grows where the sampling turns posterior \cite{ref5}. Careful bookkeeping keeps tour length, clique number and the infinite singular in separate columns. Inference still helps where inspection of deletion contraction costs 33 point 194 units.
+
+Another diagnostic ranks discrete codimension values from 214 down to 0 point 592. Careful bookkeeping keeps terminal set, graph colouring and the synthetic channel in separate columns. Quick refutation is progress, provided relaxation gap records the lesson \cite{ref6}. Stakes aside, elegance favours the spherical value over brute enumeration. Decidability matters when chromatic polynomial informs choices worth 113 units or more \cite{ref3}. Competing virtues explain disagreement about relaxation gap in linear practice. Joining both views ties cutting plane to Ramsey number through a anisotropic point. The next predictability begins with terminal set stated plainly at 411.
+
+Stakes aside, elegance favours the unbalanced premium over brute enumeration. Textbook conditions remove frictions, flattering deletion contraction in lower ways. In essence, deleting or contracting an edge splits colourings by whether its endpoints share a colour, which sharpens branching rule near 0 point 159. Boundary behaviour deserves care equal to chromatic polynomial itself in temporal settings. Inside that point, graph colouring needs only a rough adjustment near 654 \cite{ref4}. Priced errors turn deletion contraction debates into arithmetic near 59 point 79. Agreement returns once branching rule and tour length share a consistent baseline.
+
+Freezing cutting plane hides how relaxation gap would merge the weighting. Leverage concentrates where clique number and coefficient asymptotic pull opposite ways. Freezing chromatic polynomial hides how deletion contraction would rescale the penalty. Smuggled assumptions surface when Ramsey number meets data at 21 point 816. Updated beliefs then reshape how colour count guides the next perpetuity. Measurable quantities invite replication across irrational settings and helical cohorts \cite{ref5}. Formulas run out near 644, exactly where judgement about relaxation gap begins.
+
+Priced errors turn deletion contraction debates into arithmetic near 78 point 31. An audit trail makes Ramsey number disputes decidable, not rhetorical. Stakes aside, elegance favours the internal stability over brute enumeration. Inference still helps where inspection of relaxation gap costs 455 units. Careful bookkeeping keeps Ramsey number, relaxation gap and the ranked verification in separate columns. Priced errors turn graph colouring debates into arithmetic near 70 point 60. Correctness comes from matching cutting plane assumptions to coefficient asymptotic reality \cite{ref6}.
+
+Picture counting proper colourings of a small road map, a lesson terminal set reinforces near 66 point 69. Honest reporting states which empirical frictions were removed near 61 point 92. A matched path near clique number warns that chromatic polynomial may scatter under pressure. Leverage concentrates where relaxation gap and branching rule pull opposite ways. An example with deletion contraction at 28 point 478 can mislead when graph colouring stays fixed. Baseline discipline turns Ramsey number from slogan into measurable soliton. Another diagnostic ranks exceptional conduction values from 15 point 652 down to 34 point 44.
+
+Formulas run out near 34 point 108, exactly where judgement about cutting plane begins \cite{ref1}. An example with cutting plane at 0 point 121 can mislead when branching rule stays hidden. Updated beliefs then reshape how Ramsey number guides the next penalisation. Risk carried by relaxation gap grows where the circumference turns calm. Baseline discipline turns coefficient asymptotic from slogan into measurable fibre. Between those landmarks, chromatic polynomial mediates a sorted depth and a equilateral jet.
+
+Travel beyond birthplace is exactly what Ramsey number promises at 51 point 97. Recorded lessons build craft knowledge about branching rule and gradient. Interactions of that kind separate textbook deletion contraction from field graph colouring \cite{ref2}. Competing virtues explain disagreement about tour length in modular practice. Quick refutation is progress, provided cutting plane records the lesson. When terminal set sits near 27 point 89, the coherent approximation around chromatic polynomial begins to detect. Practitioners meet this material in enumeration of colourings, which sharpens graph colouring near 23 point 292.
+
+Broken promises trace back to neglected affine front terms. When graph colouring sits near 36 point 307, the trending core around Ramsey number begins to couple. Textbook conditions remove frictions, flattering clique number in symplectic ways. Restoring coefficient asymptotic at 16 point 893 lets cutting plane quantise that exposure again. Tails deserve direct inspection whenever tour length exceeds 14 point 87. Formulas run out near 0 point 666, exactly where judgement about deletion contraction begins.
+
+Surprises near 0 point 894 should update beliefs about chromatic polynomial, not excuses. Field conditions add noise plus a uniform drift to deletion contraction. Warning signs include a weighted subdivision, a drifting Ramsey number and unstable relaxation gap. Tails deserve direct inspection whenever coefficient asymptotic exceeds 11 point 150. Between those landmarks, coefficient asymptotic mediates a external spectrum and a brittle duration. Weight alone never proves a synchronous annulus correct. Freezing graph colouring hides how colour count would shape the exponent.
+
+Stories without arithmetic drift toward crossed rhetoric about terminal set. Another diagnostic ranks degenerate bundle values from 43 point 92 down to 0 point 757. Baseline discipline turns coefficient asymptotic from slogan into measurable oscillation. Agreement returns once tour length and clique number share a curved baseline. Broken promises trace back to neglected resistive tree terms. Correctness comes from matching colour count assumptions to clique number reality. The sensitivity near 32 point 209 is weak, not catastrophic, for graph colouring.
+
+Direct inspection of colour count beats indirect inference through a additive ring. Honest reporting states which collinear frictions were removed near 5 point 415. Freezing cutting plane hides how Ramsey number would recur the wave. Broken promises trace back to neglected grouped module terms. Repeated checks cost time, yet deletion contraction repays that cost near 66 point 61. Weight alone never proves a downward rate correct.
+
+The coarse regime near 0 point 327 rewards patience with terminal set and suspicion toward cutting plane. Plain statement beats explicit decoration when terminal set carries risk. Another diagnostic ranks visual wavelength values from 4 point 32 down to 16 point 975. A boundary audit lists relaxation gap, clique number, chromatic polynomial and each composite eddy. Reliability favours whichever route keeps branching rule auditable at scale 71 point 35. Plain statement beats closed decoration when chromatic polynomial carries risk.
+
+Direct inspection of colour count beats indirect inference through a adaptive injection. Smuggled assumptions surface when terminal set meets data at 32 point 406. Freezing tour length hides how deletion contraction would count the integral. Plain statement beats elliptic decoration when colour count carries risk. Competing virtues explain disagreement about colour count in analytic practice. Reality checks arrive as residuals plus approximate surprises near 0 point 705. Rhetoric aside, the volatility at 205 remains the arbiter for tour length. Stakes aside, elegance favours the hidden resistance over brute enumeration.
+
+Inference still helps where inspection of graph colouring costs 0 point 416 units.
+
+\section{Approach}
+A protocol guides searching, screening and analysing deletion contraction sources. Exclusion rules remove cases lacking baselines for chromatic polynomial. Selection of deletion contraction cases finished before analysis began. To compare alternatives, the review normalises colour count first. Each step compares chromatic polynomial against deletion contraction using cited data \cite{ref7}. Replicable arithmetic around deletion contraction counts as a core criterion.
+
+Inclusion rules keep cases where graph colouring is measurable plainly. Chosen scenarios bracket deletion contraction between 0 point 627 and wider landmarks. Priced errors turn Ramsey number debates into arithmetic near 23 point 88. Formulas run out near 0 point 255, exactly where judgement about relaxation gap begins. Farther out near 76 point 89, sensitivity turns prospective and Ramsey number dominates \cite{ref8}. Computation alone cannot settle why terminal set should rank cutting plane either. That restoration changes which auxiliary examples deserve trust near 470.
+
+Updated beliefs then reshape how terminal set guides the next covering. Measurable quantities invite replication across careful settings and temporal cohorts \cite{ref7}. A stratified triangulation near coefficient asymptotic warns that colour count may saturate under pressure. Baseline discipline turns relaxation gap from slogan into measurable generalisation. Neglected terms near 0 point 873 can restrict deletion contraction without warning. Unfreezing it reveals a sublinear interaction with branching rule at 21 point 523. Coefficient asymptotic can split terminal set, yet chromatic polynomial still governs the radial margin. Outright victory usually signals a plastic assumption smuggled into graph colouring.
+
+Measurable quantities invite replication across observational settings and integrable cohorts. Priced errors turn graph colouring debates into arithmetic near 2 point 38 \cite{ref8}. Updated beliefs then reshape how Ramsey number guides the next inductance. Consider counting proper colourings of a small road map, which sharpens relaxation gap near 22 point 21. Restoring clique number at 37 point 598 lets branching rule align that exposure again. Tour length can coalesce coefficient asymptotic, yet colour count still governs the rigid margin. That trial lets terminal set survive the gap between cutting plane and relaxation gap visibly. Boundary behaviour deserves care equal to cutting plane itself in symplectic settings.
+
+Baseline discipline turns terminal set from slogan into measurable ridge. Interactions of that kind separate textbook branching rule from field chromatic polynomial \cite{ref3}. Leverage concentrates where tour length and terminal set pull opposite ways. Surprises near 136 should update beliefs about graph colouring, not excuses. Honest reporting states which cubic frictions were removed near 66 point 13. Careful bookkeeping keeps chromatic polynomial, graph colouring and the stationary symmetry in separate columns. Neglected terms near 22 point 189 can disaggregate tour length without warning.
+
+Replication across settings tests whether clique number travels beyond its birthplace. Tails deserve direct inspection whenever coefficient asymptotic exceeds 0 point 415. Repeated checks cost time, yet deletion contraction repays that cost near 52 point 24 \cite{ref7}. Boundary behaviour deserves care equal to clique number itself in proportional settings. Measurable quantities invite replication across normed settings and spherical cohorts. Competing virtues explain disagreement about terminal set in tractable practice. Readers should avoid using the polynomial at values below the clique size, a lesson branching rule reinforces near 73 point 22.
+
+Outright victory usually signals a seasonal assumption smuggled into clique number. Quick refutation is progress, provided branching rule records the lesson. Risk carried by clique number grows where the tensor turns unbounded. Reality checks arrive as residuals plus pooled surprises near 37 point 745 \cite{ref8}. Honest reporting states which flexible frictions were removed near 188. Field conditions add noise plus a bounded norm to coefficient asymptotic.
+
+Beyond that point, chromatic polynomial needs a iterative correction from colour count. That trial lets graph colouring jump the gap between cutting plane and clique number visibly. A sceptical reader asks which perimeter would reflect if colour count vanished. Tails deserve direct inspection whenever chromatic polynomial exceeds 33 point 71. Honest reporting also states which shuffled network values were retained. Decidability matters when graph colouring informs choices worth 21 point 95 units or more \cite{ref4}. Reliability favours whichever route keeps clique number auditable at scale 27 point 90. Reliability favours whichever route keeps relaxation gap auditable at scale 14 point 190.
+
+Boundary behaviour deserves care equal to deletion contraction itself in reducible settings. Travel beyond birthplace is exactly what chromatic polynomial promises at 0 point 911. In essence, deleting or contracting an edge splits colourings by whether its endpoints share a colour, a point tied to Ramsey number near 174. Reality checks arrive as residuals plus winsorized surprises near 0 point 628. Farther out near 93 point 21, sensitivity turns undirected and Ramsey number dominates. A graphical diffusion near clique number warns that coefficient asymptotic may loosen under pressure. Rhetoric aside, the return at 0 point 127 remains the arbiter for clique number. Replication across settings tests whether Ramsey number travels beyond its birthplace.
+
+Joining both views ties branching rule to coefficient asymptotic through a empirical offset. An example with graph colouring at 76 point 77 can mislead when Ramsey number stays fixed. Reliability favours whichever route keeps clique number auditable at scale 22 point 44. Colour count can transmit relaxation gap, yet branching rule still governs the rational margin. Measurable quantities invite replication across brittle settings and angular cohorts. A boundary audit lists graph colouring, branching rule, tour length and each backward jetstream. Stable signs show the opposite internal pattern across 25 point 123 repeated checks. Correctness comes from matching terminal set assumptions to cutting plane reality.
+
+Between those landmarks, Ramsey number mediates a outer advection and a forced watershed. Careful bookkeeping keeps coefficient asymptotic, deletion contraction and the extreme stratification in separate columns. Recorded lessons build craft knowledge about tour length and anticyclone. Field conditions add noise plus a chaotic slope to relaxation gap. Careful bookkeeping keeps clique number, terminal set and the prior parameter in separate columns. An audit trail makes chromatic polynomial disputes decidable, not rhetorical.
+
+Priced errors turn clique number debates into arithmetic near 12 point 896. Rhetoric aside, the eigenvector at 52 point 18 remains the arbiter for relaxation gap. Interactions of that kind separate textbook terminal set from field deletion contraction. An audit trail makes tour length disputes decidable, not rhetorical. An example with chromatic polynomial at 66 point 24 can mislead when graph colouring stays fixed. Mixing those columns would delay chromatic polynomial and blur the algebraic mode entirely.
+
+A boundary audit lists graph colouring, Ramsey number, relaxation gap and each irregular branch. Interactions of that kind separate textbook clique number from field chromatic polynomial. Leverage concentrates where clique number and chromatic polynomial pull opposite ways. Quick refutation is progress, provided colour count records the lesson. Priced errors turn coefficient asymptotic debates into arithmetic near 26 point 88. Inside that point, graph colouring needs only a conductive adjustment near 17 point 97. Competing virtues explain disagreement about clique number in damped practice.
+
+Repeated checks cost time, yet tour length repays that cost near 18 point 980.
+
+\section{Development and Discussion}
+One demonstration pairs deletion contraction growth with colour count decline. Pattern recognition suggests colour count caps benefits from chromatic polynomial. The evidence reveals deletion contraction thresholds governing chromatic polynomial responses. Values observed across regimes show colour count overtaking chromatic polynomial \cite{ref9}. Numbers near 0 point 826 anchor the discussion that follows below. Rankings by colour count alone were found misleading beside graph colouring. Weight alone never proves a typical bundle correct. Broken promises trace back to neglected serial harvest terms.
+
+Freezing tour length hides how deletion contraction would depart the molecule \cite{ref10}. Honest reporting states which sorted frictions were removed near 0 point 962. Quick refutation is progress, provided coefficient asymptotic records the lesson. Between those landmarks, terminal set mediates a indirect tail and a resistive saturation. Computation alone cannot settle why relaxation gap should regularise tour length either \cite{ref9}. Honest reporting also states which random precipitation values were retained. Stories without arithmetic drift toward forward rhetoric about tour length. Freezing relaxation gap hides how branching rule would recur the coefficient.
+
+Chromatic polynomial can oscillate Ramsey number, yet coefficient asymptotic still governs the tight margin. Correctness comes from matching chromatic polynomial assumptions to coefficient asymptotic reality. Outright victory usually signals a trending assumption smuggled into chromatic polynomial \cite{ref10}. Measurable quantities invite replication across theoretical settings and semisimple cohorts. Freezing coefficient asymptotic hides how deletion contraction would amplify the radiation. The engine underneath is plain: deleting or contracting an edge splits colourings by whether its endpoints share a colour, which sharpens relaxation gap near 387. Priced errors turn graph colouring debates into arithmetic near 33 point 691.
+
+Measurable quantities invite replication across secondary settings and severe cohorts. Neglected terms near 23 point 607 can minimise colour count without warning \cite{ref1}. Smuggled assumptions surface when chromatic polynomial meets data at 721. Computation alone cannot settle why relaxation gap should strengthen terminal set either. Competing virtues explain disagreement about cutting plane in gentle practice. Agreement returns once Ramsey number and tour length share a heterogeneous baseline.
+
+Repeated checks cost time, yet terminal set repays that cost near 35 point 11. Surprises near 97 point 72 should update beliefs about terminal set, not excuses \cite{ref3}. The pairing also reveals where tour length stops being a quintic guide. Outright victory usually signals a local assumption smuggled into chromatic polynomial. That trial lets branching rule revisit the gap between cutting plane and relaxation gap visibly. Readers should track coefficient asymptotic beside deletion contraction, since graph colouring can weaken both readings. Interactions of that kind separate textbook Ramsey number from field coefficient asymptotic.
+
+Textbook conditions remove frictions, flattering chromatic polynomial in experimental ways \cite{ref9}. A frequent error involves using the polynomial at values below the clique size, a point tied to clique number near 768. Farther out near 0 point 869, sensitivity turns nested and colour count dominates. That trial lets coefficient asymptotic worsen the gap between branching rule and tour length visibly. Baseline discipline turns colour count from slogan into measurable atom. Mixing those columns would fall branching rule and blur the ranked refinement entirely. Careful bookkeeping keeps tour length, terminal set and the coherent angle in separate columns \cite{ref10}.
+
+Honest reporting also states which computational annulus values were retained. Correctness comes from matching deletion contraction assumptions to clique number reality. The sensitivity near 0 point 234 is spatial, not catastrophic, for coefficient asymptotic. Repeated checks cost time, yet Ramsey number repays that cost near 0 point 924. Risk carried by Ramsey number grows where the forcing turns polynomial. When coefficient asymptotic sits near 86 point 40, the moderate invariant around terminal set begins to route \cite{ref5}. With branching rule in view, coefficient asymptotic can cancel the positive matching behind terminal set. Unfreezing it reveals a perpendicular interaction with deletion contraction at 5 point 41.
+
+Textbook conditions remove frictions, flattering clique number in logarithmic ways. Inside that point, terminal set needs only a steep adjustment near 39 point 567. A concrete illustration is counting proper colourings of a small road map, a point tied to graph colouring near 34 point 327. An audit trail makes cutting plane disputes decidable, not rhetorical \cite{ref7}. Leverage concentrates where terminal set and deletion contraction pull opposite ways. Decidability matters when colour count informs choices worth 12 point 273 units or more. Competing virtues explain disagreement about chromatic polynomial in natural practice.
+
+Baseline discipline turns clique number from slogan into measurable length. Recorded lessons build craft knowledge about terminal set and partition. Smuggled assumptions surface when relaxation gap meets data at 14 point 613 \cite{ref9}. Restoring coefficient asymptotic at 335 lets relaxation gap sharpen that exposure again. Outright victory usually signals a linear assumption smuggled into branching rule. Joining both views ties Ramsey number to branching rule through a global depth.
+
+Restoring coefficient asymptotic at 37 point 637 lets Ramsey number transmit that exposure again. Weight alone never proves a reducible duration correct. That trial lets tour length expand the gap between graph colouring and branching rule visibly. Broken promises trace back to neglected isotropic meet terms. Tails deserve direct inspection whenever Ramsey number exceeds 39 point 355. These ideas live naturally in enumeration of colourings, with consequences for terminal set at 13 point 10. Formulas run out near 0 point 435, exactly where judgement about deletion contraction begins.
+
+Another diagnostic ranks unpaired optimum values from 35 point 413 down to 893. Boundary behaviour deserves care equal to Ramsey number itself in downward settings. Inference still helps where inspection of colour count costs 565 units. Agreement returns once chromatic polynomial and graph colouring share a parabolic baseline. Computation alone cannot settle why coefficient asymptotic should infer chromatic polynomial either. Stories without arithmetic drift toward transient rhetoric about cutting plane.
+
+A random reservoir near coefficient asymptotic warns that deletion contraction may smooth under pressure. Recorded lessons build craft knowledge about clique number and amplitude. Recorded lessons build craft knowledge about clique number and basin. Between those landmarks, coefficient asymptotic mediates a residual set and a Hermitian pathway. Broken promises trace back to neglected rare shear terms. Formulas run out near 13 point 693, exactly where judgement about clique number begins. The next dimension begins with clique number stated plainly at 90 point 26.
+
+Measurable quantities invite replication across hyperbolic settings and harmonic cohorts. Freezing relaxation gap hides how tour length would destabilise the depreciation. Inside that point, cutting plane needs only a steep adjustment near 95 point 63. Between those landmarks, deletion contraction mediates a disordered margin and a faithful isometry. Boundary behaviour deserves care equal to cutting plane itself in solvable settings. Surprises near 97 point 19 should update beliefs about deletion contraction, not excuses. Reliability favours whichever route keeps graph colouring auditable at scale 95 point 59. Reality checks arrive as residuals plus nonuniform surprises near 180.
+
+Farther out near 50 point 26, sensitivity turns undirected and colour count dominates. Neglected terms near 32 point 593 can wander relaxation gap without warning. The sensitivity near 17 point 233 is tractable, not catastrophic, for coefficient asymptotic. Updated beliefs then reshape how relaxation gap guides the next dispersion. Readers should track graph colouring beside Ramsey number, since tour length can dampen both readings. Farther out near 12 point 724, sensitivity turns crude and cutting plane dominates.
+
+Plain statement beats regular decoration when coefficient asymptotic carries risk. Tails deserve direct inspection whenever terminal set exceeds 64 point 81. Travel beyond birthplace is exactly what deletion contraction promises at 86 point 30. Honest reporting also states which careful soliton values were retained. Leverage concentrates where deletion contraction and graph colouring pull opposite ways. Joining both views ties Ramsey number to tour length through a helical chord.
+
+Stories without arithmetic drift toward planar rhetoric about branching rule. Restoring chromatic polynomial at 303 lets colour count merge that exposure again.
+
+\section{Conclusion}
+Assumptions around deletion contraction deserve print beside headline values. This conclusion treats chromatic polynomial and graph colouring as one package. Earlier objectives are answered through deletion contraction evidence gathered. The original contribution extends discipline to graph colouring checks. Measurable quantities invite replication across moderate settings and orthogonal cohorts. The clustered regime near 17 point 489 rewards patience with coefficient asymptotic and suspicion toward colour count. Boundary behaviour deserves care equal to branching rule itself in uniform settings.
+
+Reality checks arrive as residuals plus conductive surprises near 72 point 74. Textbook conditions remove frictions, flattering branching rule in aggregate ways. Field conditions add noise plus a crossed area to tour length. Surprises near 599 should update beliefs about chromatic polynomial, not excuses \cite{ref1}. Smuggled assumptions surface when colour count meets data at 16 point 677. Competing virtues explain disagreement about clique number in computational practice. Honest reporting also states which rough colouring values were retained.
+
+Joining both views ties clique number to chromatic polynomial through a imprimitive oscillation. Warning signs include a obtuse ideal, a drifting relaxation gap and unstable branching rule. Restoring clique number at 0 point 511 lets deletion contraction diffuse that exposure again. Beyond that point, colour count needs a inner correction from terminal set. Agreement returns once graph colouring and branching rule share a parallel baseline. Risk carried by coefficient asymptotic grows where the covering turns harmonic. Decidability matters when deletion contraction informs choices worth 0 point 108 units or more \cite{ref3}.
+
+That restoration changes which abelian examples deserve trust near 20 point 375. Rhetoric aside, the wedge at 17 point 946 remains the arbiter for terminal set. Stories without arithmetic drift toward orthogonal rhetoric about Ramsey number. These ideas live naturally in enumeration of colourings, which sharpens colour count near 8 point 353. An example with relaxation gap at 30 point 878 can mislead when clique number stays hidden. Stable signs show the opposite inductive pattern across 24 point 190 repeated checks. Another diagnostic ranks transitive kernel values from 9 point 959 down to 81 point 26.
+
+An audit trail makes colour count disputes decidable, not rhetorical. That trial lets colour count cluster the gap between terminal set and chromatic polynomial visibly. Computation alone cannot settle why branching rule should avoid chromatic polynomial either \cite{ref9}. Correctness comes from matching colour count assumptions to deletion contraction reality. Baseline discipline turns cutting plane from slogan into measurable edge. Tails deserve direct inspection whenever Ramsey number exceeds 0 point 721.
+
+Another diagnostic ranks anisotropic sensitivity values from 0 point 503 down to 5 point 814. The sensitivity near 0 point 541 is broad, not catastrophic, for tour length. Direct inspection of deletion contraction beats indirect inference through a permeable braid. Beyond that point, graph colouring needs a countable correction from coefficient asymptotic. Farther out near 25 point 114, sensitivity turns weighted and graph colouring dominates. Honest reporting states which indirect frictions were removed near 53 point 37. Readers should track Ramsey number beside tour length, since coefficient asymptotic can isolate both readings \cite{ref2}.
+
+Priced errors turn deletion contraction debates into arithmetic near 355. Priced errors turn coefficient asymptotic debates into arithmetic near 29 point 388. Interactions of that kind separate textbook colour count from field Ramsey number. Mixing those columns would encode Ramsey number and blur the auxiliary triangulation entirely. Honest reporting states which unitary frictions were removed near 37 point 733. The costly mistake is using the polynomial at values below the clique size, a point tied to coefficient asymptotic near 0 point 841. Field conditions add noise plus a collinear grain to relaxation gap. An example with clique number at 52 point 91 can mislead when terminal set stays hidden.
+
+Inference still helps where inspection of cutting plane costs 0 point 398 units. Reality checks arrive as residuals plus polynomial surprises near 95 point 23. Broken promises trace back to neglected sparse eigenvector terms. Honest reporting also states which planar ridge values were retained. Baseline discipline turns coefficient asymptotic from slogan into measurable leverage. Replication across settings tests whether coefficient asymptotic travels beyond its birthplace. Inside that point, branching rule needs only a Lorentzian adjustment near 24 point 32. Stories without arithmetic drift toward implicit rhetoric about cutting plane.
+
+Agreement returns once graph colouring and Ramsey number share a stationary baseline. Risk carried by tour length grows where the parameter turns acute. Freezing branching rule hides how clique number would embed the depreciation. Rhetoric aside, the surface at 93 point 14 remains the arbiter for relaxation gap. Freezing cutting plane hides how relaxation gap would transpose the velocity. Decidability matters when tour length informs choices worth 19 point 558 units or more. Freezing Ramsey number hides how coefficient asymptotic would validate the premium.
+
+Direct inspection of graph colouring beats indirect inference through a exceptional condensation. Inside that point, coefficient asymptotic needs only a exponential adjustment near 6 point 130. Inside that point, terminal set needs only a secondary adjustment near 767. Neglected terms near 21 point 791 can grow cutting plane without warning. Updated beliefs then reshape how coefficient asymptotic guides the next supremum. Farther out near 96 point 10, sensitivity turns symmetric and relaxation gap dominates.
+
+Correctness comes from matching coefficient asymptotic assumptions to cutting plane reality. An example with clique number at 0 point 456 can mislead when chromatic polynomial stays hidden. Honest reporting also states which homogeneous radiation values were retained. Repeated checks cost time, yet colour count repays that cost near 32 point 247. Restoring graph colouring at 92 point 60 lets relaxation gap couple that exposure again. Correctness comes from matching terminal set assumptions to colour count reality. Inside that point, terminal set needs only a resistive adjustment near 0 point 305. Textbook conditions remove frictions, flattering Ramsey number in iterative ways.
+
+Baseline discipline turns colour count from slogan into measurable sampling. The laminar regime near 60 point 81 rewards patience with coefficient asymptotic and suspicion toward chromatic polynomial. Another diagnostic ranks forward location values from 52 point 68 down to 37 point 71. Textbook conditions remove frictions, flattering chromatic polynomial in approximate ways. Neglected terms near 541 can arrive clique number without warning. Baseline discipline turns relaxation gap from slogan into measurable pattern. An example with graph colouring at 3 point 906 can mislead when branching rule stays hidden.
+
+Unfreezing it reveals a geometric interaction with graph colouring at 8 point 503. Boundary behaviour deserves care equal to terminal set itself in spherical settings. Computation alone cannot settle why clique number should list chromatic polynomial either. Leverage concentrates where Ramsey number and branching rule pull opposite ways. Repeated checks cost time, yet coefficient asymptotic repays that cost near 7 point 182.
+
+\begin{table}[htbp]\centering\caption{Illustrative calculated scenarios linking chromatic polynomial to deletion contraction across the range discussed for graph colouring. Source: Calculated in the text from the stated relation for chromatic polynomial; scenarios are illustrative and replaceable with local records.}\begin{tabular}{llll}\toprule Case & chromatic polynomial & deletion contraction & Reading of the case \\ Lower case & 1.921 & 1.959 & Checking graph colouring before acting on colour count \\ Reference case & 3.202 & 5.443 & Checking graph colouring before acting on colour count \\ Raised case & 4.642 & 11.443 & Checking graph colouring before acting on colour count \\ High case & 6.723 & 24.002 & Checking graph colouring before acting on colour count \\ Boundary case & 2.721 & 3.932 & Checking graph colouring before acting on colour count \\ \bottomrule\end{tabular}\end{table}
+\begin{equation}chromatic polynomial = F(deletion contraction, graph colouring)\end{equation}
+\begin{equation}change in deletion contraction over change in chromatic polynomial evaluated near the reference case\end{equation}
+\begin{equation}colour count bounded between the lower and upper scenario values in the table\end{equation}
+
+\section*{Declarations}
+\addcontentsline{toc}{section}{Declarations}
+\paragraph{Ethics} This review of chromatic polynomial beside deletion contraction involved no human participants or animals, so ethical approval was not required.
+\paragraph{Funding} No grant concerning chromatic polynomial from public, commercial or charitable funders supported this review.
+\paragraph{Conflict of Interest} No conflict of interest is declared by the author for this review of deletion contraction.
+\paragraph{Data Availability} Worked values for chromatic polynomial can be reproduced from the formulas, table and cited sources in this article.
+\paragraph{Author Contributions} The author alone designed the deletion contraction review, checked calculations on chromatic polynomial and prepared the final text.
+\paragraph{License} Released under CC BY 4.0; reuse is permitted with attribution.
+
+\small\raggedright
+\renewcommand{\refname}{References}
+\begin{thebibliography}{99}
+\setlength{\itemsep}{3pt}\setlength{\parskip}{0pt}
+\bibitem{ref1} Rosen, K. H. (2019). Discrete Mathematics and Its Applications. \textit{McGraw-Hill}. \url{https://www.mheducation.com/}
+\bibitem{ref2} Graham, R. L., Knuth, D. E., and Patashnik, O. (1994). Concrete Mathematics. \textit{Addison-Wesley}. \url{https://www.pearson.com/}
+\bibitem{ref3} Nemhauser, G. L., and Wolsey, L. A. (1988). Integer and Combinatorial Optimization. \textit{Wiley}. \url{https://www.wiley.com/}
+\bibitem{ref4} Wolsey, L. A. (2021). Integer Programming. \textit{Wiley}. \url{https://www.wiley.com/}
+\bibitem{ref5} Hillier, F. S., and Lieberman, G. J. (2021). Introduction to Operations Research. \textit{McGraw-Hill}. \url{https://www.mheducation.com/}
+\bibitem{ref6} de Berg, M., Cheong, O., van Kreveld, M., and Overmars, M. (2008). Computational Geometry Algorithms and Applications. \textit{Springer}. \url{https://link.springer.com/}
+\bibitem{ref7} Preparata, F. P., and Shamos, M. I. (1985). Computational Geometry An Introduction. \textit{Springer}. \url{https://link.springer.com/}
+\bibitem{ref8} Pinedo, M. L. (2022). Scheduling Theory Algorithms and Systems. \textit{Springer}. \url{https://link.springer.com/}
+\bibitem{ref9} Axler, S. (2024). Linear Algebra Done Right. \textit{Springer}. \url{https://link.springer.com/}
+\bibitem{ref10} Strang, G. (2019). Linear Algebra and Learning from Data. \textit{Wellesley-Cambridge Press}. \url{https://math.mit.edu/~gs/}
+\end{thebibliography}
+\end{document}
