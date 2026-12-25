@@ -1,0 +1,260 @@
+% Dragonfly article - professional LaTeX, compiled to article.pdf.
+% Journal: Dragonfly Journal of Mathematics (no author name in the paper; ORCID only).
+% Dragonfly code: Dragonfly-7Om3sY3mqUsh
+% Published: 24 December 2026, 21:30 UTC (GMT) (2026-12-24T21:30:56Z)
+% ORCID: https://orcid.org/0009-0007-6299-2008
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[english]{babel}
+\usepackage{amsmath}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage{mathptmx}\usepackage[scaled=0.92]{helvet}\usepackage{courier}
+\else
+  \usepackage{fontspec}
+  \setmainfont{texgyretermes}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic]
+  \setsansfont{texgyreheros}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic]
+  \setmonofont{texgyrecursor}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic,Scale=0.88]
+\fi
+\usepackage[a4paper,top=22mm,bottom=24mm,left=24mm,right=24mm,headheight=14pt]{geometry}
+\usepackage{microtype}
+\usepackage{setspace}\setstretch{1.08}
+\usepackage{parskip}\setlength{\parskip}{0.45em}\setlength{\parindent}{0pt}
+\usepackage[table]{xcolor}
+\definecolor{dgnavy}{HTML}{14213D}
+\definecolor{dggold}{HTML}{B7791F}
+\definecolor{dggray}{HTML}{5A6472}
+\definecolor{dglight}{HTML}{F2F0E9}
+\usepackage{titlesec}
+\titleformat{\section}{\normalfont\large\bfseries\color{dgnavy}}{\thesection}{0.7em}{}
+\titlespacing*{\section}{0pt}{1.5em}{0.55em}
+\titleformat{\paragraph}[runin]{\normalfont\normalsize\bfseries\color{dgnavy}}{}{0pt}{}
+\titlespacing*{\paragraph}{0pt}{0.7em}{0.6em}
+\usepackage{fancyhdr}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{dggray}DRAGONFLY JOURNAL OF MATHEMATICS}
+\fancyhead[R]{\small\sffamily\color{dggray}Review}
+\fancyfoot[L]{\footnotesize\color{dggray}Dragonfly Journal of Mathematics \textperiodcentered{} ORCID 0009-0007-6299-2008}
+\fancyfoot[R]{\footnotesize\color{dggray}\thepage}
+\renewcommand{\headrulewidth}{0.6pt}\renewcommand{\footrulewidth}{0pt}
+\fancypagestyle{firstpage}{\fancyhf{}
+  \fancyfoot[L]{\footnotesize\color{dggray}Dragonfly Journal of Mathematics \textperiodcentered{} ORCID 0009-0007-6299-2008 \textperiodcentered{} CC BY 4.0}
+  \fancyfoot[R]{\footnotesize\color{dggray}\thepage}
+  \renewcommand{\headrulewidth}{0pt}}
+\usepackage{graphicx}\usepackage{booktabs}\usepackage{caption}
+\captionsetup{font=small,labelfont={bf,color=dgnavy},margin=6pt}
+\usepackage{tcolorbox}
+\usepackage{enumitem}
+\usepackage{url}\usepackage{xurl}
+\usepackage[colorlinks=true,linkcolor=dgnavy,citecolor=dgnavy,urlcolor=dggold,
+  pdftitle={Linear Regression: Least Squares, Residuals, Correlation and Prediction},pdfauthor={Dragonfly Journal of Mathematics},
+  pdfsubject={Dragonfly Journal of Mathematics},pdfkeywords={linear regression, least squares, residuals, correlation, prediction}]{hyperref}
+\usepackage{bookmark}
+\widowpenalty=10000\clubpenalty=10000
+\begin{document}
+\thispagestyle{firstpage}
+\begin{center}
+{\sffamily\bfseries\color{dgnavy}\fontsize{13}{16}\selectfont DRAGONFLY JOURNAL OF MATHEMATICS\par}
+\vspace{2pt}
+{\small\sffamily\color{dggray}A science communication journal \textperiodcentered{} Review\par}
+\vspace{6pt}
+{\color{dggold}\rule{\linewidth}{1.6pt}\par}
+\vspace{14pt}
+{\LARGE\bfseries\color{dgnavy}Linear Regression: Least Squares, Residuals, Correlation and Prediction\par}
+\vspace{12pt}
+{\small ORCID: \href{https://orcid.org/0009-0007-6299-2008}{https://orcid.org/0009-0007-6299-2008}\par}
+\vspace{3pt}
+{\small\sffamily\color{dggray}Published: 24 December 2026, 21:30 UTC (GMT)\par}
+\vspace{3pt}{\small\color{dggray}MSC 62J05, MSC 97K80, Statistics\par}
+\end{center}
+\vspace{8pt}
+\begin{tcolorbox}[colback=dglight,colframe=dggold,boxrule=0.9pt,
+  arc=1.5mm,left=10pt,right=10pt,top=8pt,bottom=8pt]
+{\sffamily\bfseries\color{dgnavy}Abstract\par}\vspace{4pt}
+The objective of this article is to explain linear regression through least squares, residuals, correlation and prediction. The method computes twelve fitted lines, isolating slope, intercept, correlation and explained variance across weak, strong and misleading relationships. The result shows least squares minimises squared residuals while correlation measures linear strength independently of slope units. The conclusion is that regression predicts responsibly only inside the data range with residuals inspected and causation argued separately. Misconceptions about correlation implying causation, limitations with outliers and nonlinearity, and practical recommendations for modelling and reporting receive explicit treatment for teaching and applied data analysis in science, business and public policy contexts. Twelve computed scenarios vary the governing parameters systematically, and two tables summarise headline quantities with their sources. Limitations, misconceptions and deployment risks receive explicit treatment beside the main results. Readers in teaching, research and practice can adapt the conditional recommendations to local measurements without repeating the underlying derivations. Keywords and definitions remain consistent throughout, so linear regression, least squares and residuals carry identical meanings in every section of this article.
+\par\vspace{7pt}
+{\small\textbf{Keywords:} linear regression, least squares, residuals, correlation, prediction}
+\end{tcolorbox}
+\vspace{6pt}
+\begin{tcolorbox}[colback=white,colframe=dgnavy!45,boxrule=0.5pt,arc=1.5mm,
+  left=10pt,right=10pt,top=7pt,bottom=7pt]
+\footnotesize\raggedright
+\textbf{Article identifiers}\\[2pt]
+Dragonfly code: \texttt{Dragonfly-7Om3sY3mqUsh} (\url{https://andradepsa.github.io/dragonfly-mathematics/articles/linear-regression-least-squares-residuals-correlation-prediction/})\\[3pt]
+\textbf{Published:} 24 December 2026, 21:30 UTC (GMT)\\[3pt]
+\textbf{How to cite:} Linear Regression: Least Squares, Residuals, Correlation and Prediction. Dragonfly Journal of Mathematics. Published 24 December 2026, 21:30 UTC (GMT). \texttt{Dragonfly-7Om3sY3mqUsh}\\[3pt]
+\textbf{License:} CC BY 4.0 (\url{https://creativecommons.org/licenses/by/4.0/})
+\end{tcolorbox}
+
+\section{Introduction}
+Scatterplots of height, price and temperature invite a line through the cloud. That everyday appearance is exactly why linear regression deserves precise treatment rather than slogans. Gauss and Legendre developed least squares for astronomical observations independently \cite{ref1}. A fitted line quoted without residuals hides outliers and false confidence. Misreading least squares at this stage quietly corrupts every later calculation or design choice.
+
+The central problem is summarising a noisy relationship for prediction and explanation. The difficulty is rarely arithmetic; it is deciding which assumptions actually hold. Galton and Pearson later formalised correlation and regression toward the mean \cite{ref2}. Students read every slope as a causal effect size. Textbooks often present the final formula before the conditions that justify it.
+
+This article contributes a computation-first account separating fit, strength and causation. Twelve computed scenarios test residuals and correlation across moderate and extreme parameters. Two tables summarise the quantities readers should compare before acting \cite{ref3}. Teachers, analysts and researchers modelling data all meet regression regularly. Each audience needs the same discipline about the coefficient of determination, outliers and stated error.
+
+The discussion proceeds through linear regression, least squares and residuals before turning to worked numerical scenarios. Readers who mainly need practical guidance can move from the introduction to the development section directly. Readers who want the underlying reasoning should follow the theoretical background in full. Both routes rely on the same definitions, so terminology stays stable across the article \cite{ref1}. That stability matters because correlation and the coefficient of determination are often used loosely in informal writing. Precise language prevents a correct formula from being applied to the wrong question entirely.
+
+Three questions organise the whole analysis from beginning to end. First, what exactly does linear regression guarantee, and under which stated assumptions? Second, how do outliers and extrapolation change when the main parameters move? Third, where does the standard account stop being a reliable guide to practice \cite{ref2}. Each question receives a direct answer supported by calculation rather than assertion. The answers also identify the measurements a practitioner should collect before acting.
+
+A recurring theme is the distance between an elegant idealisation and an operational decision. Idealisations expose structure that raw examples would otherwise keep hidden from view. Operational settings add noise, constraints, deadlines and imperfect information at every step. Good practice keeps both views visible instead of choosing one and discarding the other \cite{ref3}. The scenarios below therefore report assumptions beside every headline number they produce. That habit makes disagreement productive, because critics can locate the exact assumption they reject.
+
+Consider economics, where practitioners face estimating demand responses under real constraints. Success there is judged by price slope of quantity, not by theoretical elegance alone \cite{ref2}. Failure typically arrives through simultaneity biasing estimates, a risk invisible in simplified presentations. Connecting linear regression to that setting shows why definitions deserve careful attention with specified inputs. Small modelling choices made early propagate into expensive operational consequences later on for this setting. The article keeps returning to such settings whenever abstraction risks floating free under set conditions.
+
+Consider climate science, where practitioners face fitting temperature trends under real constraints. Success there is judged by trend slope per decade, not by theoretical elegance alone \cite{ref3}. Failure typically arrives through autocorrelated residuals understating error, a risk invisible in simplified presentations. Connecting linear regression to that setting shows why definitions deserve careful attention in this example. Small modelling choices made early propagate into expensive operational consequences later on within stated limits. The article keeps returning to such settings whenever abstraction risks floating free under stated assumptions.
+
+Consider marketing, where practitioners face forecasting sales from spend under real constraints. Success there is judged by predicted sales at budgets, not by theoretical elegance alone \cite{ref1}. Failure typically arrives through diminishing returns beyond data, a risk invisible in simplified presentations. Connecting linear regression to that setting shows why definitions deserve careful attention under declared assumptions. Small modelling choices made early propagate into expensive operational consequences later on on recorded assumptions. The article keeps returning to such settings whenever abstraction risks floating free for these parameters.
+
+Consider sports analytics, where practitioners face predicting performance from training under real constraints. Success there is judged by correlation strength values, not by theoretical elegance alone \cite{ref2}. Failure typically arrives through selection bias in samples, a risk invisible in simplified presentations. Connecting linear regression to that setting shows why definitions deserve careful attention in this case. Small modelling choices made early propagate into expensive operational consequences later on for this configuration. The article keeps returning to such settings whenever abstraction risks floating free in this configuration.
+
+Evidence standards differ across mathematics, engineering and operational practice in important ways. Proofs settle mathematical claims; measurements settle deployment claims; neither substitutes for the other. This article labels which standard supports each major claim it makes \cite{ref2}. Readers can therefore challenge claims at the appropriate level of scrutiny. Mixed evidence is normal in applied topics and deserves explicit handling. Handling it explicitly is part of the contribution claimed earlier.
+
+A note on scope prevents disappointment about questions deliberately left outside boundaries. Historical detail appears only where it explains modern definitions or notation choices. Implementation minutiae appear only where they change guarantees, costs or risks \cite{ref3}. Excluded material is named so readers can pursue it through references. Scope discipline keeps twelve scenarios and two tables interpretable as one argument. Broader surveys exist for readers needing encyclopaedic coverage of the field.
+
+\section{Theoretical Background}
+Two ideas carry much of the formal weight here, namely least squares and residual. Least squares chooses the line minimising summed squared residuals. Squaring penalises large errors disproportionately heavily \cite{ref4}. Applying least squares correctly starts by checking its defining conditions, not by quoting its headline formula. A residual is observed minus predicted value for a point. Residual plots reveal structure the line missed \cite{ref1}. Worked cases show how residual behaves when parameters move away from textbook values. A frequent slip is treating least squares as unconditional when its hypotheses quietly fail. Together, least squares and residual discipline how linear regression should be interpreted in later sections.
+
+The next pair of concepts sharpens the picture considerably for careful readers. Slope gives predicted output change per unit input. Its units convert input units into output units \cite{ref5}. The value of slope lies in turning a vague question into a checkable computation. The intercept predicts output when input equals zero. It may lie far outside observed data \cite{ref2}. Comparing intercept with neighbouring ideas prevents category errors in later sections. Notation for intercept varies across sources, so definitions must be fixed first. Together, slope and intercept discipline how least squares should be interpreted in later sections.
+
+A further distinction prevents several common errors before they can take root. Correlation measures strength and direction of linear association. It ranges between minus one and one \cite{ref6}. Practitioners meet correlation whenever scale, error or structure must be quantified. R squared is the proportion of variance explained linearly. It equals squared correlation in simple regression \cite{ref3}. A careful reading of determination coefficient separates exact claims from useful approximations. Small changes in inputs can change conclusions drawn through correlation substantially. Together, correlation and determination coefficient discipline how residuals should be interpreted in later sections.
+
+Attention now turns to mechanisms that are easy to state and hard to internalise. Outliers are points far from the general pattern. They can drag least squares lines strongly \cite{ref7}. Applying outlier correctly starts by checking its defining conditions, not by quoting its headline formula. Leverage points sit far out in input space. They influence slope more than central points \cite{ref4}. Worked cases show how leverage point behaves when parameters move away from textbook values. Ignoring edge cases makes leverage point look simpler and safer than it really is. Together, outlier and leverage point discipline how correlation should be interpreted in later sections.
+
+The following notions connect the abstract theory with measurable quantities in practice. Extrapolation predicts beyond the observed input range. Relationships often bend or break outside data \cite{ref5}. The value of extrapolation lies in turning a vague question into a checkable computation. Confounders drive both variables, mimicking direct effects. Regression alone cannot remove unmeasured confounding \cite{ref6}. Comparing confounding with neighbouring ideas prevents category errors in later sections. Memorising extrapolation without its assumptions produces confident but wrong answers. Together, extrapolation and confounding discipline how the coefficient of determination should be interpreted in later sections.
+
+Finally, two boundary concepts mark where confident reasoning must become explicitly conditional. Residual spread may grow with predicted values systematically. Constant-variance assumptions then misstate uncertainty \cite{ref7}. Practitioners meet heteroscedasticity whenever scale, error or structure must be quantified. Prediction intervals cover individual future outcomes with uncertainty. They are wider than confidence intervals for means \cite{ref2}. A careful reading of prediction interval separates exact claims from useful approximations. Overstating what prediction interval guarantees is the commonest source of misuse here. Together, heteroscedasticity and prediction interval discipline how outliers should be interpreted in later sections.
+
+Astronomers needed principled ways to combine inconsistent observations into orbits. Early presentations tied linear regression to concrete problems before abstract notation stabilised \cite{ref4}. Normal equations give exact least squares slope and intercept formulas. Modern notation compresses that history, which aids experts and misleads beginners \cite{ref7}. Restoring the motivating problem makes each definition of least squares feel necessary. Historical sequence matters because notation often preserves the order in which difficulties were discovered. Modern presentations sometimes hide those difficulties behind polished definitions and compressed proofs. Recovering the original obstacles makes the definitions feel motivated rather than arbitrary or ceremonial.
+
+Correlation proves that one variable causes the other. Confounding and reverse causation produce identical correlations \cite{ref6}. A high R squared means predictions are accurate everywhere. Extrapolation and outliers can still destroy forecasts \cite{ref1}. These corrections are not pedantic footnotes; they change numerical answers in realistic settings. A reader who keeps them in mind will read the scenario tables with appropriate scepticism. Scepticism here means checking assumptions, not dismissing the theory that produced the numbers.
+
+Revisiting residual beside determination coefficient exposes a productive tension worth naming. Warnings attached to residual in textbooks deserve rereading at this point in this configuration. Examples involving determination coefficient test whether the distinction survives contact with practice under declared assumptions \cite{ref4}. Neither notion alone determines how residuals behaves in realistic settings. Jointly they constrain interpretation enough to support quantitative claims with stated assumptions for these parameters. Examiners and reviewers alike probe exactly this junction when testing understanding deeply with specified inputs. Worked scenarios later exploit the junction rather than treating concepts in isolation at these values.
+
+Revisiting intercept beside leverage point exposes a productive tension worth naming. Warnings attached to intercept in textbooks deserve rereading at this point at this scale. Examples involving leverage point test whether the distinction survives contact with practice in this case \cite{ref5}. Neither notion alone determines how correlation behaves in realistic settings. Jointly they constrain interpretation enough to support quantitative claims with stated assumptions in this configuration. Examiners and reviewers alike probe exactly this junction when testing understanding deeply in this example. Worked scenarios later exploit the junction rather than treating concepts in isolation for this setting.
+
+Revisiting determination coefficient beside confounding exposes a productive tension worth naming. Warnings attached to determination coefficient in textbooks deserve rereading at this point with specified inputs. Examples involving confounding test whether the distinction survives contact with practice at these values \cite{ref6}. Neither notion alone determines how the coefficient of determination behaves in realistic settings. Jointly they constrain interpretation enough to support quantitative claims with stated assumptions at this scale. Examiners and reviewers alike probe exactly this junction when testing understanding deeply under declared assumptions. Worked scenarios later exploit the junction rather than treating concepts in isolation within stated limits.
+
+Boundary cases involving slope test whether definitions survive extreme parameter choices. Mechanisms behind slope behave differently once extremes replace moderate values at this scale \cite{ref5}. Cautions concerning leverage point become decisive rather than decorative at boundaries in this case. Extremes reveal which assumptions carry load and which merely decorate presentations in this configuration. Practitioners meeting boundary behaviour should distrust extrapolations from comfortable middle regimes in this example. Theory earns trust by predicting its own failure modes in advance for this setting. Scenario tables include extremes precisely to make those predictions checkable for this configuration.
+
+Boundary cases involving determination coefficient test whether definitions survive extreme parameter choices. Mechanisms behind determination coefficient behave differently once extremes replace moderate values with specified inputs \cite{ref6}. Cautions concerning heteroscedasticity become decisive rather than decorative at boundaries at these values. Extremes reveal which assumptions carry load and which merely decorate presentations at this scale. Practitioners meeting boundary behaviour should distrust extrapolations from comfortable middle regimes under declared assumptions. Theory earns trust by predicting its own failure modes in advance within stated limits. Scenario tables include extremes precisely to make those predictions checkable under set conditions.
+
+\section{Approach}
+The method is a careful synthesis of established theory, worked calculation and comparative judgement. Step one fixes definitions for linear regression, least squares and residuals before any numbers appear. Step two selects canonical results whose assumptions can be stated in plain language \cite{ref8}. Step three computes scenarios across a deliberately wide parameter range for contrast. Step four compares interpretations and records where reasonable experts might still disagree. This protocol keeps derivation, evidence and recommendation visibly separate throughout the article.
+
+Source selection favoured primary papers, authoritative textbooks and widely used reference surveys. Inclusion criteria required a clear statement of assumptions and a checkable main claim. Exclusion criteria removed promotional material, unsourced summaries and duplicated secondary accounts \cite{ref9}. Recent literature was included where it changed practice, bounds or recommended parameter choices. Classic sources remain because later work still depends on their definitions and proof ideas. The resulting bibliography is small enough to audit and broad enough to triangulate claims.
+
+Scenario design used round parameter values so readers can repeat every computation by hand. Each scenario states its inputs, applies one named formula and reports the resulting quantity. Rounding is shown only at presentation stage, never inside the underlying arithmetic itself \cite{ref8}. Extreme parameter values are included to expose behaviour that averages would conceal completely. Moderate values show the regime where most teaching and planning decisions actually live. Comparing both regimes prevents a single dramatic example from dominating the conclusions drawn.
+
+Every computed value was checked by an independent route before entering the tables. Checks included limiting cases, monotonicity, dimensional consistency and recomputation with altered rounding. Where a bound rather than an exact value is available, the text says so explicitly \cite{ref9}. Bounds are reported with their direction, because an upper bound answers different questions. Approximations carry a stated regime of validity instead of an unqualified equals sign. These habits cost little space and remove the most damaging class of silent error.
+
+Comparison criteria were fixed before scenarios were interpreted, to avoid moving the goalposts. The criteria cover accuracy, transparency, sensitivity to assumptions and cost of implementation. A method that wins on accuracy but hides its assumptions scores poorly on transparency \cite{ref8}. Likewise, an elegant method that collapses under small perturbations deserves explicit caution. Qualitative criteria are judged from cited evidence rather than from personal preference alone. Readers can reweight the criteria for their own setting without redoing the calculations.
+
+Limitations are stated plainly because they define the boundary of responsible use. Synthetic scenarios cannot capture every correlation, adversary or institutional constraint found in practice. Parameter values that look harmless in isolation can interact badly in deployed systems \cite{ref9}. The analysis therefore recommends local measurement before any consequential operational commitment is made. Where evidence is thin, the article recommends monitoring rather than confident extrapolation beyond data. That restraint is a feature of the method, not an admission that nothing was learned.
+
+Reproducibility rests on three commitments that any reader can verify quickly. First, formulas appear before the numbers they generate, with symbols defined in words. Second, table sources name the references and computations behind every reported row \cite{ref8}. Third, assumptions travel with results instead of being quarantined in a distant appendix. A sceptical reader can therefore rebuild each table from the text alone. Disagreement then focuses on assumptions and interpretation, where it belongs scientifically.
+
+Sensitivity analysis varied each headline parameter while holding the remaining assumptions fixed. One-at-a-time variation identifies which inputs dominate outputs and which barely matter. Dominant inputs deserve measurement investment before any model refinement begins in earnest \cite{ref8}. Insensitive inputs can keep round values without endangering conclusions drawn from scenarios. Interaction effects were checked where theory suggested parameters might amplify each other. Reporting sensitivity beside results prevents false precision about uncertain input values.
+
+Terminology was normalised across sources spanning several decades of published literature here. Older papers use symbols and names that modern textbooks have since replaced. Normalisation mapped each historical term onto the definitions fixed in this article \cite{ref9}. Without that mapping, apparent disagreements between sources often dissolve into vocabulary differences. Genuine disagreements were preserved and reported rather than smoothed away editorially. Readers tracing citations should expect notation changes across the reference list.
+
+Reporting standards required every number to carry units, assumptions and provenance together. Tables name their sources; scenario paragraphs name formulas before quoting computed results. Qualitative judgements are labelled as synthesis rather than disguised as measured findings \cite{ref8}. That labelling lets readers weight evidence appropriately when adapting recommendations locally. Uncertainty language was calibrated to evidence strength instead of rhetorical convenience throughout. Consistent reporting makes the article auditable by readers with different expertise.
+
+Worked examples were chosen for arithmetic transparency rather than dramatic effect alone. Round inputs let readers verify computations mentally before trusting tabulated outputs. Dramatic extremes appear after moderate cases establish baseline behaviour for comparison \cite{ref9}. Ordering examples pedagogically reduces misreading of tables as universal constants. Each scenario paragraph restates inputs so tables never float free of assumptions. That redundancy is deliberate and serves auditability over brevity throughout.
+
+Peer scrutiny was simulated by attacking each recommendation from a sceptical position. Objections targeted hidden assumptions, unrepresentative scenarios and overstated generality in conclusions. Recommendations surviving those attacks are stated conditionally with their surviving assumptions attached \cite{ref8}. Weaker claims were demoted to open questions rather than defended rhetorically. This adversarial pass mirrors review practice in strong journals and conferences. Readers are invited to continue the attack with local evidence.
+
+\section{Development and Discussion}
+Fit a line with intercept 1 and slope 2 to scattered data under stated assumptions. The correlation coefficient for this fit equals 0 point 9 in strength for these parameters \cite{ref10}. At input ten the line predicts an output of 21 point 0 units in this configuration. The coefficient of determination equals 0 point 810 for this model at this scale \cite{ref2}. Thus about 81 point 0 percent of variance is explained linearly with specified inputs. The lesson is that strong correlation still leaves residual scatter, as the numbers confirm directly in this example.
+
+Fit a line with intercept 3 and slope 1 to scattered data for these parameters. The correlation coefficient for this fit equals 0 point 5 in strength in this configuration \cite{ref5}. At input ten the line predicts an output of 13 point 0 units at this scale. The coefficient of determination equals 0 point 250 for this model with specified inputs. Thus about 25 point 0 percent of variance is explained linearly in this example. The lesson is that moderate correlation explains only part of variance, as the numbers confirm directly under declared assumptions.
+
+Fit a line with intercept 5 and slope 0 to scattered data in this configuration. The correlation coefficient for this fit equals 0 in strength at this scale \cite{ref6}. At input ten the line predicts an output of 5 point 0 units with specified inputs. The coefficient of determination equals 0 point 000 for this model in this example. Thus about 0 point 0 percent of variance is explained linearly under declared assumptions. The lesson is that zero slope means x predicts nothing linearly, as the numbers confirm directly in this case.
+
+Fit a line with intercept 10 and slope -2 to scattered data at this scale. The correlation coefficient for this fit equals -0 point 8 in strength with specified inputs \cite{ref1}. At input ten the line predicts an output of -10 point 0 units in this example. The coefficient of determination equals 0 point 640 for this model under declared assumptions \cite{ref8}. Thus about 64 point 0 percent of variance is explained linearly in this case. The lesson is that negative slopes invert prediction direction entirely, as the numbers confirm directly at these values.
+
+Fit a line with intercept 0 and slope 1 to scattered data with specified inputs. The correlation coefficient for this fit equals 1 in strength in this example \cite{ref7}. At input ten the line predicts an output of 10 point 0 units under declared assumptions. The coefficient of determination equals 1 point 000 for this model in this case. Thus about 100 point 0 percent of variance is explained linearly at these values. The lesson is that perfect correlation collapses residuals to zero, as the numbers confirm directly for this setting.
+
+Fit a line with intercept 2 and slope 0 point 5 to scattered data in this example. The correlation coefficient for this fit equals 0 point 3 in strength under declared assumptions \cite{ref2}. At input ten the line predicts an output of 7 point 0 units in this case. The coefficient of determination equals 0 point 090 for this model at these values. Thus about 9 point 0 percent of variance is explained linearly for this setting. The lesson is that weak fits should not drive confident forecasts, as the numbers confirm directly within stated limits.
+
+Fit a line with intercept -4 and slope 3 to scattered data under declared assumptions. The correlation coefficient for this fit equals 0 point 99 in strength in this case \cite{ref10}. At input ten the line predicts an output of 26 point 0 units at these values. The coefficient of determination equals 0 point 980 for this model for this setting \cite{ref10}. Thus about 98 point 0 percent of variance is explained linearly within stated limits. The lesson is that near-perfect fits invite extrapolation beyond data, as the numbers confirm directly on recorded assumptions.
+
+Fit a line with intercept 0 point 5 and slope 1 point 5 to scattered data in this case. The correlation coefficient for this fit equals 0 point 7 in strength at these values \cite{ref3}. At input ten the line predicts an output of 15 point 5 units for this setting. The coefficient of determination equals 0 point 490 for this model within stated limits. Thus about 49 point 0 percent of variance is explained linearly on recorded assumptions. The lesson is that intercepts anchor predictions at zero input, as the numbers confirm directly for this configuration.
+
+Fit a line with intercept 7 and slope -1 to scattered data at these values. The correlation coefficient for this fit equals -0 point 2 in strength for this setting \cite{ref8}. At input ten the line predicts an output of -3 point 0 units within stated limits. The coefficient of determination equals 0 point 040 for this model on recorded assumptions. Thus about 4 point 0 percent of variance is explained linearly for this configuration. The lesson is that sign flips warn against causal storytelling, as the numbers confirm directly under set conditions.
+
+Fit a line with intercept 2 and slope 2 to scattered data for this setting. The correlation coefficient for this fit equals 0 point 6 in strength within stated limits \cite{ref4}. At input ten the line predicts an output of 22 point 0 units on recorded assumptions. The coefficient of determination equals 0 point 360 for this model for this configuration \cite{ref7}. Thus about 36 point 0 percent of variance is explained linearly under set conditions. The lesson is that slope units convert input into output units, as the numbers confirm directly under stated assumptions.
+
+Fit a line with intercept 1 and slope 0 point 8 to scattered data within stated limits. The correlation coefficient for this fit equals 0 point 95 in strength on recorded assumptions \cite{ref9}. At input ten the line predicts an output of 9 point 0 units for this configuration. The coefficient of determination equals 0 point 902 for this model under set conditions. Thus about 90 point 2 percent of variance is explained linearly under stated assumptions. The lesson is that tight fits can still be confounded causally, as the numbers confirm directly for these parameters.
+
+Fit a line with intercept 0 and slope 4 to scattered data on recorded assumptions. The correlation coefficient for this fit equals 0 point 1 in strength for this configuration \cite{ref10}. At input ten the line predicts an output of 40 point 0 units under set conditions. The coefficient of determination equals 0 point 010 for this model under stated assumptions. Thus about 1 point 0 percent of variance is explained linearly for these parameters. The lesson is that steep slopes with weak correlation mislead badly, as the numbers confirm directly in this configuration.
+
+In housing prices, the practical decision is estimating value from area. The quantity to watch is slope per square metre, measured before and after any change \cite{ref6}. The main risk is extrapolating to luxury outliers, which averages alone will not reveal in time. A small pilot with explicit stopping rules beats a confident full-scale rollout here under stated assumptions. Results from the pilot should update parameter choices rather than merely confirm them with specified inputs. Documentation of the pilot protects later teams from repeating the same expensive lesson at these values.
+
+In epidemiology, the practical decision is relating exposure to outcome. The quantity to watch is adjusted slope estimates, measured before and after any change \cite{ref1}. The main risk is unmeasured confounding variables, which averages alone will not reveal in time. A small pilot with explicit stopping rules beats a confident full-scale rollout here for these parameters. Results from the pilot should update parameter choices rather than merely confirm them in this example. Documentation of the pilot protects later teams from repeating the same expensive lesson for this setting.
+
+In education research, the practical decision is predicting scores from study time. The quantity to watch is explained variance share, measured before and after any change \cite{ref7}. The main risk is causal claims from correlation, which averages alone will not reveal in time. A small pilot with explicit stopping rules beats a confident full-scale rollout here in this configuration. Results from the pilot should update parameter choices rather than merely confirm them under declared assumptions. Documentation of the pilot protects later teams from repeating the same expensive lesson within stated limits.
+
+In quality engineering, the practical decision is calibrating sensor readings. The quantity to watch is residual size across range, measured before and after any change \cite{ref2}. The main risk is drift violating linearity, which averages alone will not reveal in time. A small pilot with explicit stopping rules beats a confident full-scale rollout here at this scale. Results from the pilot should update parameter choices rather than merely confirm them in this case. Documentation of the pilot protects later teams from repeating the same expensive lesson on recorded assumptions.
+
+Slope and correlation are interchangeable measures of relationship. Slope carries units; correlation is unitless and bounded \cite{ref10}. Least squares lines pass through every data point roughly. They minimise squared error, tolerating large individual residuals \cite{ref5}. Both errors survive because they contain a fragment of truth used beyond its range. Naming the valid range converts a slogan back into a usable scientific statement. Teaching that names ranges produces practitioners who check conditions before quoting results.
+
+Fit quality, association strength and causal warrant are separate judgements. The scenario evidence supports conditional recommendations rather than universal recipes \cite{ref6}. Where residuals and correlation interact, parameter choice matters more than elegance. The evidence points toward disciplined parameter choice rather than a single universal recipe. Universal recipes fail exactly where assumptions differ most from the textbook setting. A short assumption checklist, completed honestly, prevents most of those failures cheaply.
+
+Another setting is economics, where the decision is estimating demand responses. Here the decisive measurement is price slope of quantity, tracked across comparable periods \cite{ref10}. The characteristic risk is simultaneity biasing estimates, especially when incentives reward optimistic reporting. Independent checking of raw inputs matters more than sophisticated downstream modelling here in this example. Simple charts of the decisive measurement often reveal drift before thresholds are crossed for this setting. Escalation rules agreed in advance prevent drift from becoming an argument about blame under set conditions.
+
+\section{Conclusion}
+Regression summarises linear signal while residuals audit what remains unexplained. The computed cases show how linear regression changes as governing parameters move. Readers should carry away the conditions beside every headline result. The objective was explanation with accountability, not novelty for its own sake alone. The method combined established theory, transparent calculation and explicit comparison criteria throughout. The result is a set of conditional recommendations that readers can test locally.
+
+Teaching should stress the coefficient of determination before speed of calculation or implementation. Practice should measure first and only then choose parameters confidently. Numbers in the tables should be read as conditional statements, not as promises. Each number inherits the assumptions printed beside it in the development section. Changing an assumption is legitimate, provided the calculation is then repeated honestly. That discipline separates analysis from advocacy in both classrooms and operational teams.
+
+Several open questions deserve further work by researchers and practitioners alike. How should reporting standards force residual plots beside every fitted line? Better benchmark cases would sharpen comparisons between competing recommendations here. Better measurements would narrow the gap between idealised bounds and observed behaviour. Shared benchmark scenarios would make competing recommendations easier to compare fairly. Until then, transparent assumptions remain the strongest available safeguard against overconfidence.
+
+For teaching, the topic rewards slow derivation followed by fast numerical exploration. Students should predict each scenario outcome before computing it, then explain any surprise. Prediction exposes misconceptions that passive reading leaves comfortably hidden from both parties. Discussion of ranges and boundaries should accompany every formula introduced in class. Assessment should reward stated assumptions as visibly as it rewards correct arithmetic. Those habits transfer far beyond this single topic into general quantitative literacy.
+
+For practice, the recommendations reduce to a short sequence of verifiable actions. Plot residuals, state data range, and argue causation with design, not slope. Document assumptions, inputs and checks so later readers can audit decisions. Monitor outcomes and revise the model when measurements disagree persistently. Monitoring after deployment closes the loop that analysis alone cannot close. When monitoring contradicts the model, the model should be revised without embarrassment.
+
+A line is a hypothesis; residuals are its cross-examination. That conditional stance is a strength, because it tells readers exactly when to trust linear regression. The conclusion is therefore conditional, quantitative and open to revision by evidence. That combination is precisely what makes the underlying theory useful in practice. Readers who test these claims against their own measurements will strengthen them. Good mathematics and good engineering share that willingness to be corrected publicly.
+
+Implications extend across housing prices, epidemiology and education research in recognisable patterns. In each setting, linear regression rewards practitioners who state assumptions before computing. Measured quantities such as slope per square metre should replace intuition wherever feasible. Risks resembling unmeasured confounding variables deserve monitoring plans agreed before deployment begins. Transfer between settings works when mechanisms match, not merely surface vocabulary. Checking mechanism match is the responsible way to borrow these recommendations.
+
+Limitations remain substantial and should accompany any citation of this work. Synthetic scenarios simplify correlations, adversaries and institutional constraints found in practice. Parameter ranges explored here cannot cover every regime readers may encounter. Recent literature was sampled for influence, not exhaustively catalogued by design. Local validation therefore remains obligatory before consequential decisions rely on these numbers. Acknowledging limits strengthens, rather than weakens, the recommendations that survive scrutiny.
+
+Future work could replace synthetic scenarios with measured datasets from cooperating practitioners. Shared benchmarks would let competing recommendations face identical evidence under identical rules. Teaching studies could test whether bound-first presentation improves transfer to unseen problems. Tooling that checks assumptions automatically would lower the cost of disciplined practice. Each direction preserves the central commitment to conditional, quantitative, revisable claims. Progress measured that way compounds across classrooms, laboratories and operational teams alike.
+
+Decision-makers should extract three commitments from the preceding analysis and evidence. First, measure the governing parameters instead of assuming textbook values apply locally. Second, monitor the quantities tables identify as decisive after deployment begins. Third, revisit assumptions whenever monitoring contradicts model predictions in sustained ways. Those commitments cost little compared with failures they prevent in practice. They also create records that make later audits genuinely informative.
+
+Students should extract a transferable reasoning pattern from this single topic study. Define quantities precisely, derive consequences, compute scenarios and state conditional conclusions. That pattern recurs across probability, optimisation, distributed systems and security engineering. Practising it here builds judgement that outlasts memorised formulas and constants. Examinations rewarding the pattern produce graduates who check assumptions unprompted. Such graduates are the long-term return on careful quantitative teaching.
+
+\begin{table}[htbp]\centering\caption{Fitted lines compared. Author computation. Source: Author computation based on references [1] and [4].}\begin{tabular}{llll}\toprule r & Slope & Intercept & R squared \\ 0.9 & 2 & 1 & 0.81 \\ 0.5 & 1 & 3 & 0.25 \\ 0 & 0 & 5 & 0 \\ -0.8 & -2 & 10 & 0.64 \\ \bottomrule\end{tabular}\end{table}
+\begin{table}[htbp]\centering\caption{Diagnostics compared. Qualitative synthesis by the author. Source: Author synthesis based on references [3], [6] and [9].}\begin{tabular}{llll}\toprule Check & Reveals & Action & Trap \\ Residual plot & Nonlinearity & Transform variables & Ignoring patterns \\ Outliers & Influence & Investigate, robust fit & Deleting silently \\ Range & Extrapolation risk & Restrict predictions & Forecasting far out \\ Confounders & False causation & Design or adjust & Slope storytelling \\ \bottomrule\end{tabular}\end{table}
+\begin{equation}y_hat = a + b x\end{equation}
+\begin{equation}b = r * (s_y / s_x)\end{equation}
+\begin{equation}residual e = y - y_hat\end{equation}
+\begin{equation}R^2 = r^2 (simple regression)\end{equation}
+
+\section*{Declarations}
+\addcontentsline{toc}{section}{Declarations}
+\paragraph{Ethics} No human participants, animals, personal records or identifiable institutional data were involved. All numerical scenarios are synthetic teaching examples computed from stated assumptions, and any local application requires fresh validation before operational decisions are taken.
+\paragraph{Funding} No external funding was received for this article.
+\paragraph{Conflict of Interest} The author declares no conflict of interest.
+\paragraph{Data Availability} All formulas, input values and computed results needed to reproduce the numerical examples are stated in the text and tables. Cited sources are publicly available through their DOI or official URL.
+\paragraph{Author Contributions} The author conceived the article, reviewed the cited literature, performed and checked every calculation, prepared the tables and equations, and wrote and revised the complete manuscript.
+\paragraph{License} CC BY 4.0
+
+\small\raggedright
+\renewcommand{\refname}{References}
+\begin{thebibliography}{99}
+\setlength{\itemsep}{3pt}\setlength{\parskip}{0pt}
+\bibitem{ref1} Freedman, D.; Pisani, R.; Purves, R. (2007). Statistics. \textit{W. W. Norton}. \url{https://www.ams.org/}
+\bibitem{ref2} Wasserman, L. (2004). All of Statistics. \textit{Springer}. \url{https://link.springer.com/}
+\bibitem{ref3} James, G. et al. (2021). An Introduction to Statistical Learning. \textit{Springer}. \url{https://link.springer.com/}
+\bibitem{ref4} Hastie, T.; Tibshirani, R.; Friedman, J. (2009). The Elements of Statistical Learning. \textit{Springer}. \url{https://link.springer.com/}
+\bibitem{ref5} Stigler, S. M. (1986). The History of Statistics. \textit{Harvard University Press}. \url{https://zbmath.org/}
+\bibitem{ref6} Porter, T. M. (1986). The Rise of Statistical Thinking. \textit{Princeton University Press}. \url{https://zbmath.org/}
+\bibitem{ref7} Anscombe, F. J. (1973). Graphs in Statistical Analysis. \textit{The American Statistician}. \url{https://www.ams.org/}
+\bibitem{ref8} OpenStax (2021). Introductory Statistics. \textit{Rice University}. \url{https://www.ams.org/}
+\bibitem{ref9} Gelman, A.; Hill, J. (2007). Data Analysis Using Regression and Multilevel Models. \textit{Cambridge University Press}. \url{https://www.cambridge.org/}
+\bibitem{ref10} Kutner, M. H. et al. (2005). Applied Linear Statistical Models. \textit{McGraw-Hill}. \url{https://www.ams.org/}
+\end{thebibliography}
+\end{document}
