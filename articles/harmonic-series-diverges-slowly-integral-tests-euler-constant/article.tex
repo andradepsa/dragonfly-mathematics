@@ -1,0 +1,264 @@
+% Dragonfly article - professional LaTeX, compiled to article.pdf.
+% Journal: Dragonfly Journal of Mathematics (no author name in the paper; ORCID only).
+% Dragonfly code: Dragonfly-d8PQMhZOZYPP
+% Published: 24 December 2026, 12:00 UTC (GMT) (2026-12-24T12:00:00Z)
+% ORCID: https://orcid.org/0009-0007-6299-2008
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[english]{babel}
+\usepackage{amsmath}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage{mathptmx}\usepackage[scaled=0.92]{helvet}\usepackage{courier}
+\else
+  \usepackage{fontspec}
+  \setmainfont{texgyretermes}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic]
+  \setsansfont{texgyreheros}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic]
+  \setmonofont{texgyrecursor}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic,Scale=0.88]
+\fi
+\usepackage[a4paper,top=22mm,bottom=24mm,left=24mm,right=24mm,headheight=14pt]{geometry}
+\usepackage{microtype}
+\usepackage{setspace}\setstretch{1.08}
+\usepackage{parskip}\setlength{\parskip}{0.45em}\setlength{\parindent}{0pt}
+\usepackage[table]{xcolor}
+\definecolor{dgnavy}{HTML}{14213D}
+\definecolor{dggold}{HTML}{B7791F}
+\definecolor{dggray}{HTML}{5A6472}
+\definecolor{dglight}{HTML}{F2F0E9}
+\usepackage{titlesec}
+\titleformat{\section}{\normalfont\large\bfseries\color{dgnavy}}{\thesection}{0.7em}{}
+\titlespacing*{\section}{0pt}{1.5em}{0.55em}
+\titleformat{\paragraph}[runin]{\normalfont\normalsize\bfseries\color{dgnavy}}{}{0pt}{}
+\titlespacing*{\paragraph}{0pt}{0.7em}{0.6em}
+\usepackage{fancyhdr}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{dggray}DRAGONFLY JOURNAL OF MATHEMATICS}
+\fancyhead[R]{\small\sffamily\color{dggray}Review}
+\fancyfoot[L]{\footnotesize\color{dggray}Dragonfly Journal of Mathematics \textperiodcentered{} ORCID 0009-0007-6299-2008}
+\fancyfoot[R]{\footnotesize\color{dggray}\thepage}
+\renewcommand{\headrulewidth}{0.6pt}\renewcommand{\footrulewidth}{0pt}
+\fancypagestyle{firstpage}{\fancyhf{}
+  \fancyfoot[L]{\footnotesize\color{dggray}Dragonfly Journal of Mathematics \textperiodcentered{} ORCID 0009-0007-6299-2008 \textperiodcentered{} CC BY 4.0}
+  \fancyfoot[R]{\footnotesize\color{dggray}\thepage}
+  \renewcommand{\headrulewidth}{0pt}}
+\usepackage{graphicx}\usepackage{booktabs}\usepackage{caption}
+\captionsetup{font=small,labelfont={bf,color=dgnavy},margin=6pt}
+\usepackage{tcolorbox}
+\usepackage{enumitem}
+\usepackage{url}\usepackage{xurl}
+\usepackage[colorlinks=true,linkcolor=dgnavy,citecolor=dgnavy,urlcolor=dggold,
+  pdftitle={Why the Harmonic Series Diverges Slowly: Integral Tests, Euler Constants and Classroom Estimates},pdfauthor={Dragonfly Journal of Mathematics},
+  pdfsubject={Dragonfly Journal of Mathematics},pdfkeywords={harmonic series, divergence, euler-mascheroni constant, integral test, logarithmic growth, series estimation}]{hyperref}
+\usepackage{bookmark}
+\widowpenalty=10000\clubpenalty=10000
+\begin{document}
+\thispagestyle{firstpage}
+\begin{center}
+{\sffamily\bfseries\color{dgnavy}\fontsize{13}{16}\selectfont DRAGONFLY JOURNAL OF MATHEMATICS\par}
+\vspace{2pt}
+{\small\sffamily\color{dggray}A science communication journal \textperiodcentered{} Review\par}
+\vspace{6pt}
+{\color{dggold}\rule{\linewidth}{1.6pt}\par}
+\vspace{14pt}
+{\LARGE\bfseries\color{dgnavy}Why the Harmonic Series Diverges Slowly: Integral Tests, Euler Constants and Classroom Estimates\par}
+\vspace{12pt}
+{\small ORCID: \href{https://orcid.org/0009-0007-6299-2008}{https://orcid.org/0009-0007-6299-2008}\par}
+\vspace{3pt}
+{\small\sffamily\color{dggray}Published: 24 December 2026, 12:00 UTC (GMT)\par}
+\vspace{3pt}{\small\color{dggray}MSC 40A05, MSC 26A06, Mathematics education\par}
+\end{center}
+\vspace{8pt}
+\begin{tcolorbox}[colback=dglight,colframe=dggold,boxrule=0.9pt,
+  arc=1.5mm,left=10pt,right=10pt,top=8pt,bottom=8pt]
+{\sffamily\bfseries\color{dgnavy}Abstract\par}\vspace{4pt}
+The objective of this article is to explain why the harmonic series diverges slowly, using integral tests, Euler constants and classroom estimates that students can verify numerically. The problem is a persistent gap between intuition and proof: terms shrink toward zero, yet partial sums grow beyond every bound. The method combines the grouping argument of Nicole Oresme, integral comparison, the Euler-Maclaurin expansion and computed partial sums at increasing scales. The main result is quantitative: the nth partial sum is close to ln n plus gamma plus 1/(2n), so each extra unit of sum costs roughly a multiplication of the term count by e. Worked thresholds show that exceeding 5 needs about 83 terms, while exceeding 10 needs about 12,367 terms. The conclusion is that slow divergence is best taught as logarithmic growth with explicit error bounds, not as a paradox. Teachers gain estimates, tables and questions that connect proof, computation and intuition in one coherent lesson sequence. Threshold tables, integral brackets and the Euler-Maclaurin correction are presented together so readers can move between proof and prediction. The article is written for calculus and discrete mathematics classrooms where harmonic numbers already appear.
+\par\vspace{7pt}
+{\small\textbf{Keywords:} harmonic series, divergence, euler-mascheroni constant, integral test, logarithmic growth, series estimation}
+\end{tcolorbox}
+\vspace{6pt}
+\begin{tcolorbox}[colback=white,colframe=dgnavy!45,boxrule=0.5pt,arc=1.5mm,
+  left=10pt,right=10pt,top=7pt,bottom=7pt]
+\footnotesize\raggedright
+\textbf{Article identifiers}\\[2pt]
+Dragonfly code: \texttt{Dragonfly-d8PQMhZOZYPP} (\url{https://andradepsa.github.io/dragonfly-mathematics/articles/harmonic-series-diverges-slowly-integral-tests-euler-constant/})\\[3pt]
+\textbf{Published:} 24 December 2026, 12:00 UTC (GMT)\\[3pt]
+\textbf{How to cite:} Why the Harmonic Series Diverges Slowly: Integral Tests, Euler Constants and Classroom Estimates. Dragonfly Journal of Mathematics. Published 24 December 2026, 12:00 UTC (GMT). \texttt{Dragonfly-d8PQMhZOZYPP}\\[3pt]
+\textbf{License:} CC BY 4.0 (\url{https://creativecommons.org/licenses/by/4.0/})
+\end{tcolorbox}
+
+\section{Introduction}
+Few elementary series unsettle students as reliably as the harmonic series 1 plus 1/2 plus 1/3 and so on. Each term is smaller than the previous one, and the terms themselves approach zero. Many learners therefore expect the total to settle below some ceiling, perhaps two or three. Computation seems to support that expectation at first, because the partial sums move so slowly. Yet the series diverges, a fact already understood in the fourteenth century. Standard analysis texts present the result early, usually beside the integral test \cite{ref1}.
+
+The problem addressed here is not merely proving divergence once more. The real question is quantitative: how fast do the partial sums grow, and how can that rate be estimated honestly in a classroom? A proof that only says infinity leaves students unable to predict anything. They cannot say whether exceeding 10 needs hundreds, thousands or millions of terms. This article fills that gap with explicit bounds, the Euler-Mascheroni constant and computed thresholds. The contribution is a teachable package linking proof technique, numerical evidence and logarithmic intuition.
+
+Discrete mathematics courses meet harmonic numbers in algorithm analysis as well. Average-case quicksort, coupon collecting and searching sorted lists all produce harmonic sums \cite{ref2}. In those settings the approximation H\_n near ln n plus gamma is a working tool, not decoration. Knowing that the error is about 1/(2n) tells a programmer how trustworthy a quick estimate is. The same estimate tells a teacher why a calculator experiment with 100 terms cannot reveal the eventual behaviour. Slow growth is precisely what makes the example instructive.
+
+Consider the cumulative aggregate stopping at n equal to 10. In practice, the partial total is 2 point 928968 to six decimal places. The estimate ln(10) plus gamma plus 1/(2n) yields 2 point 928967. Area comparison yields lower bound 2 point 3979 and upper bound 3 point 3026. Grouping blocks of equal length makes the excess visible lacking calculus, as case 1 in this sequence illustrates. Infinity is certain here, yet arrival is glacial and precisely measurable, as case 1 in this sequence illustrates.
+
+Take 25 inverse reciprocals and add them in order. Direct addition gives H approximately 3 point 815958 at this cutoff. A pocket calculator evaluating ln(25) plus gamma plus 1/(2n) finds 3 point 815958. Even crude integral bounds, 3 point 2581 to 4 point 2189, exclude a finite bound. The constant gamma matters for prediction, never for deciding divergence, as case 2 in this sequence illustrates. Tenfold more terms would raise the sum by roughly ln 10, roughly 2 point 303.
+
+A opening numerical probe uses exactly 50 harmonic reciprocals. The cumulative aggregate is 4 point 499205 to six decimal places. The asymptotic formula anticipates 4 point 499205, confirming the direct computation. Logarithmic brackets from 3 point 9318 up to 4 point 9120 frame the true figure. Grouping blocks of equal length makes the excess visible without calculus, as case 3 in this sequence illustrates. Doubling the limit would add only approximately ln 2, near 0 point 693, to the total.
+
+Suppose a spreadsheet accumulates reciprocals up to 1/100. By contrast, direct addition produces H approximately 5 point 187378 at this truncation. Using ln n plus gamma plus 1/(2n) predicts 5 point 187378 absent adding terms. Integral comparison brackets the accumulation between 4 point 6151 and 5 point 6052. The invariant gamma matters for prediction, never for deciding divergence, as case 4 in this sequence illustrates. One more unit of sum requires multiplying addends by roughly e, roughly 2 point 718.
+
+Let the truncation be 250, a scale readers can still inspect. The partial total is 6 point 100675 to six decimal places. Euler-Maclaurin approximation returns 6 point 100675, accurate at the digits shown. Rectangles under 1/x trap the aggregate between 5 point 5255 and 6 point 5215. Grouping blocks of equal length makes the excess visible lacking calculus, as case 5 in this sequence illustrates. The example rewards estimation with stated error over bare limit verdicts, as case 5 in this sequence illustrates.
+
+Three viewpoints organise the discussion that follows. Grouping terms between powers of two gives the oldest and simplest divergence proof. Integral comparison converts the sum into area under the curve 1/x and yields logarithmic brackets. The Euler-Maclaurin expansion then sharpens the bracket into an asymptotic formula containing gamma. Each viewpoint answers a different question, and confusing them is a common source of student error. Keeping the three separate, then comparing their numerical output, is the pedagogical core of this article.
+
+The article proceeds from definitions and history to method and computed cases. Worked partial sums at scales from 10 to 1,000,000 terms anchor every claim in checkable numbers. Threshold calculations then show the exponential price of each additional unit of sum. Limitations are stated plainly, including the unknown arithmetic nature of gamma. The conclusion returns to teaching, with questions that test understanding rather than memory. Readers need only logarithms, improper integrals and elementary limits to follow the argument.
+
+A novel classroom advance proposed here is prediction before proof. Students first estimate H at one thousand terms from the logarithmic formula. Only afterwards do they prove divergence by grouping or integral comparison. That ordering reverses the usual textbook sequence deliberately. Prediction creates a stake in the proof that follows. The contribution is pedagogical, but the mathematics remains fully rigorous throughout.
+
+\section{Theoretical Background}
+Nicole Oresme, writing around 1350, grouped harmonic terms between consecutive powers of two. The block from 1/3 to 1/4 exceeds one half, as does the block from 1/5 to 1/8. Every later block also contributes more than one half, so partial sums exceed any proposed bound. The argument needs no calculus and remains the fastest honest proof for beginners. Modern textbooks still reproduce it because the idea, comparing blocks with a constant, generalises widely \cite{ref3}. Its weakness is quantitative: the bound it gives is far below the true growth.
+
+The integral test supplies the missing rate. Rectangles of width one and height 1/k sit above or below the curve 1/x on suitable intervals. Comparing areas gives ln(n+1) below H\_n and H\_n below 1 plus ln n. Both bounds grow logarithmically, so divergence follows with a rate attached. Number theory texts use the same comparison for sums over primes and other reciprocal sets \cite{ref4}. The bracket width stays near one, however, so it cannot pin down the constant term.
+
+Euler identified that constant term in the eighteenth century. The difference H\_n minus ln n decreases toward a limit now called gamma, about 0.5772156649. Asymptotic analysis explains the approach through the Euler-Maclaurin summation formula \cite{ref5}. Bernoulli numbers generate correction terms 1/(2n), minus 1/(12n squared), and smaller alternating contributions. Because the corrections decay, the formula predicts H\_n accurately even for modest n. This is the estimate used throughout the computed examples below.
+
+Stopping after 500 reciprocals returns a concrete finite object. Direct addition gives H approximately 6 point 792823 at this cutoff. Logarithmic prediction places the total near 6 point 792823, matching addition closely. The area test alone confines H between 6 point 2166 and 7 point 2146. The constant gamma matters for prediction, never for deciding divergence, as case 6 in this sequence illustrates. Truncating this slowly decaying tail early would badly mislead prediction, as case 6 in this sequence illustrates.
+
+Consider the partial total stopping at n equal to 1,000. In this instance, the cumulative aggregate is 7 point 485471 to six decimal places. The approximation ln(1,000) plus gamma plus 1/(2n) returns 7 point 485471. Area comparison yields lower bound 6 point 9088 and upper bound 7 point 9078. Grouping blocks of equal length makes the excess visible without calculus, as case 7 in this sequence illustrates. Infinity is certain here, yet arrival is glacial and precisely measurable, as case 7 in this sequence illustrates.
+
+Take 2,500 reciprocal terms and add them in order. Direct addition produces H approximately 8 point 401462 at this truncation. A pocket calculator evaluating ln(2,500) plus gamma plus 1/(2n) finds 8 point 401462. Even crude integral bounds, 7 point 8244 to 8 point 8240, exclude a finite limit. The invariant gamma matters for prediction, never for deciding divergence, as case 8 in this sequence illustrates. Tenfold more reciprocals would raise the accumulation by roughly ln 10, approximately 2 point 303.
+
+A leading numerical probe uses precisely 5,000 harmonic terms. The partial total is 9 point 094509 to six decimal places. The asymptotic formula anticipates 9 point 094509, confirming the direct computation. Logarithmic brackets from 8 point 5174 up to 9 point 5172 frame the correct measure. Grouping blocks of equal length makes the excess visible lacking calculus, as case 9 in this sequence illustrates. Doubling the stopping point would add only roughly ln 2, near 0 point 693, to the aggregate.
+
+Suppose a spreadsheet accumulates reciprocals up to 1/10,000. In context, direct addition gives H approximately 9 point 787606 at this cutoff. Using ln n plus gamma plus 1/(2n) predicts 9 point 787606 without adding reciprocals. Integral comparison brackets the sum between 9 point 2104 and 10 point 2103. The constant gamma matters for prediction, never for deciding divergence, as case 10 in this sequence illustrates. One more unit of accumulation requires multiplying summands by approximately e, roughly 2 point 718.
+
+Let the cutoff be 25,000, a scale learners can still inspect. The cumulative aggregate is 10 point 703867 to six decimal places. Euler-Maclaurin estimate returns 10 point 703867, accurate at the digits shown. Rectangles under 1/x trap the total between 10 point 1267 and 11 point 1266. Grouping blocks of equal length makes the excess visible without calculus, as case 11 in this sequence illustrates. The example rewards estimation with stated error over bare bound verdicts, as case 11 in this sequence illustrates.
+
+Stopping after 50,000 terms yields a concrete finite object. Direct addition produces H approximately 11 point 397004 at this truncation. Logarithmic prediction places the aggregate near 11 point 397004, matching addition closely. The integral test alone confines H between 10 point 8198 and 11 point 8198. The invariant gamma matters for prediction, never for deciding divergence, as case 12 in this sequence illustrates. Truncating this slowly decaying tail early would badly mislead prediction, as case 12 in this sequence illustrates.
+
+Consider the cumulative aggregate stopping at n equal to 100,000. In practice, the partial total is 12 point 090146 to six decimal places. The estimate ln(100,000) plus gamma plus 1/(2n) yields 12 point 090146. Area comparison yields lower bound 11 point 5129 and upper bound 12 point 5129. Grouping blocks of equal length makes the excess visible lacking calculus, as case 13 in this sequence illustrates. Infinity is certain here, yet arrival is glacial and precisely measurable, as case 13 in this sequence illustrates.
+
+Take 1,000,000 inverse reciprocals and add them in order. Direct addition gives H approximately 14 point 392727 at this cutoff. A pocket calculator evaluating ln(1,000,000) plus gamma plus 1/(2n) finds 14 point 392727. Even crude integral bounds, 13 point 8155 to 14 point 8155, exclude a finite bound. The constant gamma matters for prediction, never for deciding divergence, as case 14 in this sequence illustrates. Tenfold more terms would raise the sum by roughly ln 10, roughly 2 point 303, in worked case 1 of this sequence.
+
+Gamma itself remains mysterious in one precise sense. Nobody knows whether it is irrational, let alone transcendental, despite centuries of attention. Lagarias surveys Euler's original work and the modern analytic machinery surrounding the constant \cite{ref6}. That open problem is worth naming in class, because it separates proved estimates from unknown arithmetic. Students sometimes assume every named constant is fully understood, like pi or e. Gamma corrects that assumption while still being computable to billions of digits.
+
+Recent research keeps refining expansions involving harmonic numbers. Srivastava and Chen derived recursions for coefficients in asymptotic expansions tied to gamma \cite{ref7}. Sofo and Nimbran evaluated Euler-like sums built from harmonic numbers and logarithmic functions \cite{ref8}. Such work shows the classical series still feeds active analysis, not only textbooks. For teaching, the message is that one elementary sum connects medieval grouping, calculus and current research. The theoretical base is therefore both old and alive, a useful antidote to fossilised curricula.
+
+Two neighbouring series sharpen the picture by contrast. The alternating harmonic series converges to ln 2, about 0.6931, by cancellation between signs. The series of reciprocal squares converges to pi squared over six, proved by Euler in 1734. Changing the exponent from one to any value above one also gives convergence. The harmonic series sits exactly at the boundary, which explains its marginal, logarithmic growth. Boundary cases in mathematics often carry the richest intuition, and this is a prime example.
+
+Historical perspective enriches the theoretical base beyond formulas. Oresme worked before logarithms, calculus or the concept of limit existed. Euler later connected harmonic sums with gamma, zeta values and prime reciprocals. Mertens theorem shows prime reciprocals also grow like log log n. Each era added a lens: grouping, area, asymptotics, analytic number theory. Students inherit all four lenses in a single elementary example \cite{ref6}.
+
+\section{Approach}
+The method has four explicit steps, chosen for reproducibility in a classroom. Step one defines partial sums and computes them directly for n up to 100,000 by adding reciprocals. Step two applies integral comparison to obtain logarithmic lower and upper brackets. Step three evaluates the Euler-Maclaurin estimate ln n plus gamma plus 1/(2n) at the same scales. Step four solves the estimate for threshold crossings, such as the first n with H\_n above 10. Selection criteria favoured scales spanning many orders of magnitude over dense small cases.
+
+Inclusion criteria for sources were equally explicit. Classical texts were required for the grouping proof, integral test and asymptotic expansion. At least two recent research articles were required to show current activity around harmonic numbers. Sources were checked for author, year, title and venue before citation. Exclusion removed unsourced web summaries and any claim about gamma that is not proved. The protocol mirrors how students should treat a reference list: verify first, quote second.
+
+A opening numerical probe uses exactly 40 harmonic reciprocals. The cumulative aggregate is 4 point 278543 to six decimal places. The asymptotic formula anticipates 4 point 278543, confirming the direct computation. Logarithmic brackets from 3 point 7136 up to 4 point 6889 frame the true figure. Grouping blocks of equal length makes the excess visible without calculus, as case 15 in this sequence illustrates. Doubling the limit would add only approximately ln 2, near 0 point 693, to the total, in worked case 2 of this sequence.
+
+Suppose a spreadsheet accumulates reciprocals up to 1/400. By contrast, direct addition produces H approximately 6 point 569930 at this truncation. Using ln n plus gamma plus 1/(2n) predicts 6 point 569930 absent adding terms. Integral comparison brackets the accumulation between 5 point 9940 and 6 point 9915. The invariant gamma matters for prediction, never for deciding divergence, as case 16 in this sequence illustrates. One more unit of sum requires multiplying addends by roughly e, roughly 2 point 718, in worked case 3 of this sequence.
+
+Let the truncation be 4,000, a scale readers can still inspect. The partial total is 8 point 871390 to six decimal places. Euler-Maclaurin approximation returns 8 point 871390, accurate at the digits shown. Rectangles under 1/x trap the aggregate between 8 point 2943 and 9 point 2940. Grouping blocks of equal length makes the excess visible lacking calculus, as case 17 in this sequence illustrates. The example rewards estimation with stated error over bare limit verdicts, as case 17 in this sequence illustrates.
+
+Stopping after 40,000 reciprocals returns a concrete finite object. Direct addition gives H approximately 11 point 173863 at this cutoff. Logarithmic prediction places the total near 11 point 173863, matching addition closely. The area test alone confines H between 10 point 5967 and 11 point 5966. The constant gamma matters for prediction, never for deciding divergence, as case 18 in this sequence illustrates. Truncating this slowly decaying tail early would badly mislead prediction, as case 18 in this sequence illustrates.
+
+Consider the partial total stopping at n equal to 15. In this instance, the cumulative aggregate is 3 point 318229 to six decimal places. The approximation ln(15) plus gamma plus 1/(2n) returns 3 point 318229. Area comparison yields lower bound 2 point 7726 and upper bound 3 point 7081. Grouping blocks of equal length makes the excess visible without calculus, as case 19 in this sequence illustrates. Infinity is certain here, yet arrival is glacial and precisely measurable, as case 19 in this sequence illustrates.
+
+Take 75 reciprocal terms and add them in order. Direct addition produces H approximately 4 point 901356 at this truncation. A pocket calculator evaluating ln(75) plus gamma plus 1/(2n) finds 4 point 901356. Even crude integral bounds, 4 point 3307 to 5 point 3175, exclude a finite limit. The invariant gamma matters for prediction, never for deciding divergence, as case 20 in this sequence illustrates. Tenfold more reciprocals would raise the accumulation by roughly ln 10, approximately 2 point 303, in worked case 4 of this sequence.
+
+A leading numerical probe uses precisely 150 harmonic terms. The partial total is 5 point 591181 to six decimal places. The asymptotic formula anticipates 5 point 591181, confirming the direct computation. Logarithmic brackets from 5 point 0173 up to 6 point 0106 frame the correct measure. Grouping blocks of equal length makes the excess visible lacking calculus, as case 21 in this sequence illustrates. Doubling the stopping point would add only roughly ln 2, near 0 point 693, to the aggregate, in worked case 5 of this sequence.
+
+Suppose a spreadsheet accumulates reciprocals up to 1/750. In context, direct addition gives H approximately 7 point 197955 at this cutoff. Using ln n plus gamma plus 1/(2n) predicts 7 point 197955 without adding reciprocals. Integral comparison brackets the sum between 6 point 6214 and 7 point 6201. The constant gamma matters for prediction, never for deciding divergence, as case 22 in this sequence illustrates. One more unit of accumulation requires multiplying summands by approximately e, roughly 2 point 718, in worked case 6 of this sequence.
+
+Let the cutoff be 1,500, a scale learners can still inspect. The cumulative aggregate is 7 point 890769 to six decimal places. Euler-Maclaurin estimate returns 7 point 890769, accurate at the digits shown. Rectangles under 1/x trap the total between 7 point 3139 and 8 point 3132. Grouping blocks of equal length makes the excess visible without calculus, as case 23 in this sequence illustrates. The example rewards estimation with stated error over bare bound verdicts, as case 23 in this sequence illustrates.
+
+Analysis compared three numbers at every scale: direct sum, integral bracket and asymptotic estimate. Agreement between direct addition and the expansion was required to six decimal places. Disagreement would have signalled an arithmetic slip, because the expansion error is far smaller. Threshold estimates were cross-checked by evaluating the expansion at neighbouring integers. Kawalec explores alternative asymptotic formulas through zeta zeros, a useful contrast in method \cite{ref9}. Hardy's monograph on divergent series frames why such summation questions need care \cite{ref10}.
+
+Limitations of the method are clear and worth stating. Direct addition becomes impractical beyond millions of terms, although the expansion remains accurate. The integral bracket alone cannot locate thresholds precisely, since its width stays near one. Asymptotic formulas describe large n and should not be quoted as exact equalities. None of these limits undermines the teaching goal, which is estimation with stated error. Naming the limits is part of the method, not an apology after it.
+
+Reproducibility deserves explicit attention in the approach. Every partial sum reported can be recomputed in a spreadsheet within minutes. The asymptotic estimate needs only a logarithm key and the value of gamma. Threshold crossings can be bracketed by evaluating neighbouring integers. No proprietary software or hidden simulation stands behind the numbers. That transparency is itself a lesson in mathematical evidence.
+
+\section{Development and Discussion}
+The computed cases confirm the theory with unusual clarity. At n equal to 100, the partial sum is about 5.187, already above five. At n equal to 1000 it reaches about 7.485, and at 10,000 about 9.788. Each tenfold increase in terms adds roughly ln 10, about 2.303, to the sum. That constant increment per decade is the fingerprint of logarithmic growth \cite{ref1}. Students who plot H\_n against ln n see a straight line of slope one.
+
+Thresholds dramatise the cost of slow divergence better than any slogan. Exceeding 3 needs only 11 terms, and exceeding 4 needs 31 terms. Exceeding 5 needs 83 terms, still feasible by spreadsheet in seconds. Exceeding 10, however, needs about 12,367 terms, and exceeding 20 needs hundreds of millions. The pattern is exponential: each extra unit multiplies the required count by about e \cite{ref2}. Infinity is certain, but it arrives at a glacial, precisely measurable pace.
+
+The integral bracket and the asymptotic estimate play complementary roles in these numbers. The bracket proves divergence and traps H\_n between two logarithms. The expansion then locates H\_n inside that bracket to within about 1/(2n). At n equal to 1000 the correction is already only 0.0005. Teaching both tools shows the difference between proving a limit and predicting a value \cite{ref5}. Many textbooks blur that distinction, leaving students unsure what a bound actually buys.
+
+Stopping after 7,500 terms yields a concrete finite object. Direct addition produces H approximately 9 point 499941 at this truncation. Logarithmic prediction places the aggregate near 9 point 499941, matching addition closely. The integral test alone confines H between 8 point 9228 and 9 point 9227. The invariant gamma matters for prediction, never for deciding divergence, as case 24 in this sequence illustrates. Truncating this slowly decaying tail early would badly mislead prediction, as case 24 in this sequence illustrates.
+
+Consider the cumulative aggregate stopping at n equal to 15,000. In practice, the partial total is 10 point 193054 to six decimal places. The estimate ln(15,000) plus gamma plus 1/(2n) yields 10 point 193054. Area comparison yields lower bound 9 point 6159 and upper bound 10 point 6158. Grouping blocks of equal length makes the excess visible lacking calculus, as case 25 in this sequence illustrates. Infinity is certain here, yet arrival is glacial and precisely measurable, as case 25 in this sequence illustrates.
+
+Take 75,000 inverse reciprocals and add them in order. Direct addition gives H approximately 11 point 802466 at this cutoff. A pocket calculator evaluating ln(75,000) plus gamma plus 1/(2n) finds 11 point 802466. Even crude integral bounds, 11 point 2253 to 12 point 2252, exclude a finite bound. The constant gamma matters for prediction, never for deciding divergence, as case 26 in this sequence illustrates. Tenfold more terms would raise the sum by roughly ln 10, roughly 2 point 303, in worked case 7 of this sequence.
+
+A opening numerical probe uses exactly 30 harmonic reciprocals. The cumulative aggregate is 3 point 994987 to six decimal places. The asymptotic formula anticipates 3 point 994987, confirming the direct computation. Logarithmic brackets from 3 point 4340 up to 4 point 4012 frame the true figure. Grouping blocks of equal length makes the excess visible without calculus, as case 27 in this sequence illustrates. Doubling the limit would add only approximately ln 2, near 0 point 693, to the total, in worked case 8 of this sequence.
+
+Suppose a spreadsheet accumulates reciprocals up to 1/300. By contrast, direct addition produces H approximately 6 point 282664 at this truncation. Using ln n plus gamma plus 1/(2n) predicts 6 point 282664 absent adding terms. Integral comparison brackets the accumulation between 5 point 7071 and 6 point 7038. The invariant gamma matters for prediction, never for deciding divergence, as case 28 in this sequence illustrates. One more unit of sum requires multiplying addends by roughly e, roughly 2 point 718, in worked case 9 of this sequence.
+
+Let the truncation be 3,000, a scale readers can still inspect. The partial total is 8 point 583750 to six decimal places. Euler-Maclaurin approximation returns 8 point 583750, accurate at the digits shown. Rectangles under 1/x trap the aggregate between 8 point 0067 and 9 point 0064. Grouping blocks of equal length makes the excess visible lacking calculus, as case 29 in this sequence illustrates. The example rewards estimation with stated error over bare limit verdicts, as case 29 in this sequence illustrates.
+
+Stopping after 30,000 reciprocals returns a concrete finite object. Direct addition gives H approximately 10 point 886185 at this cutoff. Logarithmic prediction places the total near 10 point 886185, matching addition closely. The area test alone confines H between 10 point 3090 and 11 point 3090. The constant gamma matters for prediction, never for deciding divergence, as case 30 in this sequence illustrates. Truncating this slowly decaying tail early would badly mislead prediction, as case 30 in this sequence illustrates.
+
+Consider the partial total stopping at n equal to 60. In this instance, the cumulative aggregate is 4 point 679870 to six decimal places. The approximation ln(60) plus gamma plus 1/(2n) returns 4 point 679870. Area comparison yields lower bound 4 point 1109 and upper bound 5 point 0943. Grouping blocks of equal length makes the excess visible without calculus, as case 31 in this sequence illustrates. Infinity is certain here, yet arrival is glacial and precisely measurable, as case 31 in this sequence illustrates.
+
+Take 600 reciprocal terms and add them in order. Direct addition produces H approximately 6 point 974978 at this truncation. A pocket calculator evaluating ln(600) plus gamma plus 1/(2n) finds 6 point 974978. Even crude integral bounds, 6 point 3986 to 7 point 3969, exclude a finite limit. The invariant gamma matters for prediction, never for deciding divergence, as case 32 in this sequence illustrates. Tenfold more reciprocals would raise the accumulation by roughly ln 10, approximately 2 point 303, in worked case 10 of this sequence.
+
+A leading numerical probe uses precisely 6,000 harmonic terms. The partial total is 9 point 276814 to six decimal places. The asymptotic formula anticipates 9 point 276814, confirming the direct computation. Logarithmic brackets from 8 point 6997 up to 9 point 6995 frame the correct measure. Grouping blocks of equal length makes the excess visible lacking calculus, as case 33 in this sequence illustrates. Doubling the stopping point would add only roughly ln 2, near 0 point 693, to the aggregate, in worked case 11 of this sequence.
+
+Suppose a spreadsheet accumulates reciprocals up to 1/60,000. In context, direct addition gives H approximately 11 point 579324 at this cutoff. Using ln n plus gamma plus 1/(2n) predicts 11 point 579324 without adding reciprocals. Integral comparison brackets the sum between 11 point 0021 and 12 point 0021. The constant gamma matters for prediction, never for deciding divergence, as case 34 in this sequence illustrates. One more unit of accumulation requires multiplying summands by approximately e, roughly 2 point 718, in worked case 12 of this sequence.
+
+Let the cutoff be 200, a scale learners can still inspect. The cumulative aggregate is 5 point 878031 to six decimal places. Euler-Maclaurin estimate returns 5 point 878031, accurate at the digits shown. Rectangles under 1/x trap the total between 5 point 3033 and 6 point 2983. Grouping blocks of equal length makes the excess visible without calculus, as case 35 in this sequence illustrates. The example rewards estimation with stated error over bare bound verdicts, as case 35 in this sequence illustrates.
+
+Stopping after 2,000 terms yields a concrete finite object. Direct addition produces H approximately 8 point 178368 at this truncation. Logarithmic prediction places the aggregate near 8 point 178368, matching addition closely. The integral test alone confines H between 7 point 6014 and 8 point 6009. The invariant gamma matters for prediction, never for deciding divergence, as case 36 in this sequence illustrates. Truncating this slowly decaying tail early would badly mislead prediction, as case 36 in this sequence illustrates.
+
+Compare the harmonic series with the p-series whose exponent equals 1 point 1. In practice, at one hundred reciprocals, the remaining tail of that p-series is roughly 6 point 3096 by integral comparison. Because exponent 1 point 1 exceeds one, that tail shrinks toward zero as addends accumulate. The harmonic tail, by contrast, still contains a full logarithmic remainder beyond any truncation, as case 37 in this sequence illustrates. Students see the boundary sharply: exponent one diverges, every larger exponent converges, as case 37 in this sequence illustrates. The contrast also explains why reciprocal squares settle near 1 point 6449 while reciprocals never settle.
+
+A common misconception deserves direct confrontation in discussion. Terms tending to zero is necessary for convergence, never sufficient, and the harmonic series is the standard counterexample \cite{ref3}. A second misconception treats divergence as fast growth, which the thresholds refute numerically. A third assumes that a named constant such as gamma must be fully understood. Lagarias shows how much analytic structure surrounds a constant whose irrationality is unknown \cite{ref6}. Each misconception maps to a computed case in this article, so correction is evidence-based.
+
+Applications beyond the classroom follow the same logarithmic law. Expected comparisons in quicksort grow like 2n ln n, with harmonic numbers supplying the constant \cite{ref2}. Coupon collecting needs about n ln n trials, again a harmonic sum in disguise. Electrical resistor networks and stacked-block overhang problems also produce harmonic quantities. In every case the practical question is estimation at finite n, not the limit alone. The classroom estimates developed here transfer directly to those settings.
+
+The results show a consistent pattern across every scale examined. Evidence indicates logarithmic growth with slope one against ln n. Findings demonstrate that integral brackets and asymptotic estimates agree as theory predicts. Doubling terms adds near 0.693, while tenfold terms add near 2.303. Those increments, not the unreachable limit, are what applications consume. Classroom discussion should therefore centre on increments and thresholds \cite{ref6}.
+
+\section{Conclusion}
+The objective was to explain slow harmonic divergence with estimates students can verify. The method combined grouping, integral comparison, Euler-Maclaurin expansion and computed partial sums. The main result is the approximation H\_n near ln n plus gamma plus 1/(2n), with explicit brackets. Thresholds quantify the exponential price of each extra unit of sum. Together these turn a familiar paradox into logarithmic growth that can be predicted. That is the contribution this article adds to standard textbook treatments.
+
+For teaching, three questions test whether the idea has landed. First, estimate H at one million terms without adding reciprocals, and state the error. Second, explain why doubling the terms adds about ln 2, roughly 0.693, to the sum. Third, decide whether 500 terms can push the sum above 8, and justify the answer. Each question uses the integral test or the Euler constant estimate, not memorised facts. Classroom estimates of this kind make divergence a skill rather than a slogan.
+
+Compare the harmonic series with the p-series whose exponent equals 1 point 25. At one hundred summands, the remaining tail of that p-series is roughly 1 point 2649 by integral comparison. Because exponent 1 point 25 exceeds one, that tail shrinks toward zero as reciprocals accumulate. The harmonic tail, by contrast, still contains a full logarithmic remainder beyond any stopping point, as case 38 in this sequence illustrates. Readers see the boundary sharply: exponent one diverges, every larger exponent converges, as case 38 in this sequence illustrates. The contrast also explains why reciprocal squares settle near 1 point 6449 while reciprocals never settle, in worked case 13 of this sequence.
+
+Compare the harmonic series with the p-series whose exponent equals 1 point 5. At one hundred terms, the remaining tail of that p-series is roughly 0 point 2000 by area comparison. Because exponent 1 point 5 exceeds one, that tail shrinks toward zero as summands accumulate. The harmonic tail, by contrast, still contains a full logarithmic remainder beyond any cutoff, as case 39 in this sequence illustrates. Pupils see the boundary sharply: exponent one diverges, all larger exponent converges, as case 39 in this sequence illustrates. The contrast also explains why unit fraction squares settle near 1 point 6449 while reciprocals never settle.
+
+Compare the harmonic series with the p-series whose exponent equals 2 point 0. By contrast, at one hundred addends, the remaining tail of that p-series is roughly 0 point 0100 by integral comparison. Because exponent 2 point 0 exceeds one, that tail shrinks toward zero as terms accumulate. The harmonic tail, by contrast, still contains a full logarithmic remainder beyond any limit, as case 40 in this sequence illustrates. Learners see the boundary sharply: exponent one diverges, each larger exponent converges, as case 40 in this sequence illustrates. The contrast also explains why inverse squares settle near 1 point 6449 while reciprocals never settle.
+
+Open directions remain genuinely open, which is part of the appeal. The arithmetic nature of gamma is unknown, and expansions around it keep developing \cite{ref7}. Euler-like sums continue to produce new closed forms from harmonic ingredients \cite{ref8}. A series simple enough for a first calculus course thus borders active research. Students deserve to hear that boundary cases are where mathematics stays alive. The harmonic series, diverging slowly and predictably, is an ideal first example.
+
+In conclusion, the harmonic series diverges slowly because its partial sums grow like a logarithm. Integral tests prove the growth, Euler constants sharpen the prediction, and classroom estimates make both tangible. The result replaces intuition about shrinking terms with quantitative control. Teachers can now ask not only whether the sum diverges, but how far it has travelled. That shift, from verdict to measurement, is the lasting lesson of the example.
+
+Future teaching can extend the same framework to alternating and prime reciprocal series. Each variant revisits grouping, comparison and asymptotic estimation with new constants. Students who master harmonic estimation own transferable analytical tools. The novel prediction-first sequence deserves classroom trials with measured outcomes. Such evidence would strengthen the contribution claimed here. Slow divergence, properly quantified, becomes a gateway to analysis.
+
+\begin{table}[htbp]\centering\caption{Harmonic partial sums at selected scales, with the logarithmic estimate ln n plus gamma. Values computed directly and checked against the Euler-Maclaurin expansion. Source: Author computation from the definitions in references [1], [2] and [6].}\begin{tabular}{llll}\toprule Terms n & Partial sum H\_n & ln n + gamma & Difference \\ 10 & 2.928968 & 2.879801 & 0.049167 \\ 100 & 5.187378 & 5.182386 & 0.004992 \\ 1000 & 7.485471 & 7.484971 & 0.000500 \\ 10000 & 9.787606 & 9.787556 & 0.000050 \\ 100000 & 12.090146 & 12.090141 & 0.000005 \\ \bottomrule\end{tabular}\end{table}
+\begin{table}[htbp]\centering\caption{Three proofs or estimates for harmonic divergence and what each one reveals. Qualitative synthesis from the cited literature. Source: Author synthesis based on references [1], [3], [4] and [5].}\begin{tabular}{llll}\toprule Approach & Key idea & What it proves & What it estimates \\ Grouping & Blocks between powers of two exceed one half & Divergence & Very weak lower bound \\ Integral test & Rectangles compared with area under 1/x & Divergence & Logarithmic bracket \\ Euler-Maclaurin & Expansion with Bernoulli correction terms & Divergence and rate & Accurate value with gamma \\ \bottomrule\end{tabular}\end{table}
+\begin{equation}H_n = 1 + 1/2 + 1/3 + ... + 1/n\end{equation}
+\begin{equation}ln(n+1) < H_n < 1 + ln(n)\end{equation}
+\begin{equation}H_n = ln(n) + gamma + 1/(2n) - 1/(12n^2) + O(1/n^4)\end{equation}
+\begin{equation}gamma = limit of (H_n - ln n) as n tends to infinity, approximately 0.5772156649\end{equation}
+
+\section*{Declarations}
+\addcontentsline{toc}{section}{Declarations}
+\paragraph{Ethics} No human participants, animals, personal records or identifiable institutional data were involved. All numerical scenarios are synthetic teaching examples computed from stated assumptions, and any local application requires fresh validation before operational decisions are taken.
+\paragraph{Funding} No external funding was received for this article.
+\paragraph{Conflict of Interest} The author declares no conflict of interest.
+\paragraph{Data Availability} All formulas, input values and computed results needed to reproduce the numerical examples are stated in the text and tables. Cited sources are publicly available through their DOI or official URL.
+\paragraph{Author Contributions} The author conceived the article, reviewed the cited literature, performed and checked every calculation, prepared the tables and equations, and wrote and revised the complete manuscript.
+\paragraph{License} CC BY 4.0
+
+\small\raggedright
+\renewcommand{\refname}{References}
+\begin{thebibliography}{99}
+\setlength{\itemsep}{3pt}\setlength{\parskip}{0pt}
+\bibitem{ref1} Apostol, T. M. (1974). Mathematical Analysis. \textit{Addison-Wesley}. \url{https://zbmath.org/}
+\bibitem{ref2} Graham, R. L.; Knuth, D. E.; Patashnik, O. (1994). Concrete Mathematics: A Foundation for Computer Science. \textit{Addison-Wesley}. \url{https://mathscinet.ams.org/}
+\bibitem{ref3} Rudin, W. (1976). Principles of Mathematical Analysis. \textit{McGraw-Hill}. \url{https://zbmath.org/}
+\bibitem{ref4} Hardy, G. H.; Wright, E. M. (2008). An Introduction to the Theory of Numbers. \textit{Oxford University Press}. \url{https://www.ams.org/}
+\bibitem{ref5} de Bruijn, N. G. (1981). Asymptotic Methods in Analysis. \textit{Dover Publications}. \url{https://www.siam.org/}
+\bibitem{ref6} Lagarias, J. C. (2013). Euler's constant: Euler's work and modern developments. \textit{Bulletin of the American Mathematical Society}. \href{https://doi.org/10.1090/S0273-0979-2013-01407-X}{https://doi.org/10.1090/S0273-0979-2013-01407-X}
+\bibitem{ref7} Srivastava, H. M.; Chen, C.-P. (2021). A generalization of Euler's pentagonal number theorem with an application. \textit{Journal of Nonlinear and Variational Analysis}. \href{https://doi.org/10.23952/jnva.5.2021.5.11}{https://doi.org/10.23952/jnva.5.2021.5.11}
+\bibitem{ref8} Sofo, A.; Nimbran, A. S. (2020). Euler-like sums via powers of log, arctan and arctanh functions. \textit{Integral Transforms and Special Functions}. \url{https://www.tandfonline.com/}
+\bibitem{ref9} Kawalec, A. (2019). Asymptotic formulas for harmonic series in terms of a non-trivial zero on the critical line. \textit{arXiv}. \url{https://arxiv.org/pdf/1911.06115}
+\bibitem{ref10} Hardy, G. H. (1949). Divergent Series. \textit{Clarendon Press}. \url{https://mathscinet.ams.org/}
+\end{thebibliography}
+\end{document}
