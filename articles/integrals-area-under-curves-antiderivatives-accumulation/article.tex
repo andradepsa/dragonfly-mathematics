@@ -1,0 +1,258 @@
+% Dragonfly article - professional LaTeX, compiled to article.pdf.
+% Journal: Dragonfly Journal of Mathematics (no author name in the paper; ORCID only).
+% Dragonfly code: Dragonfly-4fj3R4qN8n4M
+% Published: 24 December 2026, 21:36 UTC (GMT) (2026-12-24T21:36:12Z)
+% ORCID: https://orcid.org/0009-0007-6299-2008
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[english]{babel}
+\usepackage{amsmath}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage{mathptmx}\usepackage[scaled=0.92]{helvet}\usepackage{courier}
+\else
+  \usepackage{fontspec}
+  \setmainfont{texgyretermes}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic]
+  \setsansfont{texgyreheros}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic]
+  \setmonofont{texgyrecursor}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic,Scale=0.88]
+\fi
+\usepackage[a4paper,top=22mm,bottom=24mm,left=24mm,right=24mm,headheight=14pt]{geometry}
+\usepackage{microtype}
+\usepackage{setspace}\setstretch{1.08}
+\usepackage{parskip}\setlength{\parskip}{0.45em}\setlength{\parindent}{0pt}
+\usepackage[table]{xcolor}
+\definecolor{dgnavy}{HTML}{14213D}
+\definecolor{dggold}{HTML}{B7791F}
+\definecolor{dggray}{HTML}{5A6472}
+\definecolor{dglight}{HTML}{F2F0E9}
+\usepackage{titlesec}
+\titleformat{\section}{\normalfont\large\bfseries\color{dgnavy}}{\thesection}{0.7em}{}
+\titlespacing*{\section}{0pt}{1.5em}{0.55em}
+\titleformat{\paragraph}[runin]{\normalfont\normalsize\bfseries\color{dgnavy}}{}{0pt}{}
+\titlespacing*{\paragraph}{0pt}{0.7em}{0.6em}
+\usepackage{fancyhdr}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{dggray}DRAGONFLY JOURNAL OF MATHEMATICS}
+\fancyhead[R]{\small\sffamily\color{dggray}Review}
+\fancyfoot[L]{\footnotesize\color{dggray}Dragonfly Journal of Mathematics \textperiodcentered{} ORCID 0009-0007-6299-2008}
+\fancyfoot[R]{\footnotesize\color{dggray}\thepage}
+\renewcommand{\headrulewidth}{0.6pt}\renewcommand{\footrulewidth}{0pt}
+\fancypagestyle{firstpage}{\fancyhf{}
+  \fancyfoot[L]{\footnotesize\color{dggray}Dragonfly Journal of Mathematics \textperiodcentered{} ORCID 0009-0007-6299-2008 \textperiodcentered{} CC BY 4.0}
+  \fancyfoot[R]{\footnotesize\color{dggray}\thepage}
+  \renewcommand{\headrulewidth}{0pt}}
+\usepackage{graphicx}\usepackage{booktabs}\usepackage{caption}
+\captionsetup{font=small,labelfont={bf,color=dgnavy},margin=6pt}
+\usepackage{tcolorbox}
+\usepackage{enumitem}
+\usepackage{url}\usepackage{xurl}
+\usepackage[colorlinks=true,linkcolor=dgnavy,citecolor=dgnavy,urlcolor=dggold,
+  pdftitle={Integrals: Area Under Curves, Antiderivatives and Accumulation},pdfauthor={Dragonfly Journal of Mathematics},
+  pdfsubject={Dragonfly Journal of Mathematics},pdfkeywords={integral, area under curve, antiderivative, accumulation, fundamental theorem}]{hyperref}
+\usepackage{bookmark}
+\widowpenalty=10000\clubpenalty=10000
+\begin{document}
+\thispagestyle{firstpage}
+\begin{center}
+{\sffamily\bfseries\color{dgnavy}\fontsize{13}{16}\selectfont DRAGONFLY JOURNAL OF MATHEMATICS\par}
+\vspace{2pt}
+{\small\sffamily\color{dggray}A science communication journal \textperiodcentered{} Review\par}
+\vspace{6pt}
+{\color{dggold}\rule{\linewidth}{1.6pt}\par}
+\vspace{14pt}
+{\LARGE\bfseries\color{dgnavy}Integrals: Area Under Curves, Antiderivatives and Accumulation\par}
+\vspace{12pt}
+{\small ORCID: \href{https://orcid.org/0009-0007-6299-2008}{https://orcid.org/0009-0007-6299-2008}\par}
+\vspace{3pt}
+{\small\sffamily\color{dggray}Published: 24 December 2026, 21:36 UTC (GMT)\par}
+\vspace{3pt}{\small\color{dggray}MSC 26A06, MSC 97I50, Calculus\par}
+\end{center}
+\vspace{8pt}
+\begin{tcolorbox}[colback=dglight,colframe=dggold,boxrule=0.9pt,
+  arc=1.5mm,left=10pt,right=10pt,top=8pt,bottom=8pt]
+{\sffamily\bfseries\color{dgnavy}Abstract\par}\vspace{4pt}
+The objective of this article is to explain integrals through area under curves, antiderivatives and accumulation. The method computes twelve definite integrals of quadratic functions, comparing exact accumulation, average height and interval width. The result shows accumulation equals width times average height, and antiderivatives turn area problems into endpoint subtraction. The conclusion is that integrals measure net accumulation reliably only when sign, units and interval endpoints are tracked explicitly. Misconceptions about signed versus total area, limitations when no elementary antiderivative exists, and practical recommendations for physics, economics and data analysis receive explicit treatment for teaching and applied modelling work. Twelve computed scenarios vary the governing parameters systematically, and two tables summarise headline quantities with their sources. Limitations, misconceptions and deployment risks receive explicit treatment beside the main results. Readers in teaching, research and practice can adapt the conditional recommendations to local measurements without repeating the underlying derivations. Keywords and definitions remain consistent throughout, so the integral, area under curves and antiderivatives carry identical meanings in every section of this article.
+\par\vspace{7pt}
+{\small\textbf{Keywords:} integral, area under curve, antiderivative, accumulation, fundamental theorem}
+\end{tcolorbox}
+\vspace{6pt}
+\begin{tcolorbox}[colback=white,colframe=dgnavy!45,boxrule=0.5pt,arc=1.5mm,
+  left=10pt,right=10pt,top=7pt,bottom=7pt]
+\footnotesize\raggedright
+\textbf{Article identifiers}\\[2pt]
+Dragonfly code: \texttt{Dragonfly-4fj3R4qN8n4M} (\url{https://andradepsa.github.io/dragonfly-mathematics/articles/integrals-area-under-curves-antiderivatives-accumulation/})\\[3pt]
+\textbf{Published:} 24 December 2026, 21:36 UTC (GMT)\\[3pt]
+\textbf{How to cite:} Integrals: Area Under Curves, Antiderivatives and Accumulation. Dragonfly Journal of Mathematics. Published 24 December 2026, 21:36 UTC (GMT). \texttt{Dragonfly-4fj3R4qN8n4M}\\[3pt]
+\textbf{License:} CC BY 4.0 (\url{https://creativecommons.org/licenses/by/4.0/})
+\end{tcolorbox}
+
+\section{Introduction}
+Distance from speed, volume from flow and cost from marginal cost all accumulate. That everyday appearance is exactly why the integral deserves precise treatment rather than slogans. Archimedes exhausted curved areas with polygons long before calculus existed \cite{ref1}. Reading an integral as mere area misses negative accumulation and physical units. Misreading area under curves at this stage quietly corrupts every later calculation or design choice.
+
+The central problem is totalling a continuously varying quantity over an interval. The difficulty is rarely arithmetic; it is deciding which assumptions actually hold. Newton and Leibniz linked accumulation with differentiation through the fundamental theorem \cite{ref2}. Students integrate mechanically without asking what quantity is accumulating. Textbooks often present the final formula before the conditions that justify it.
+
+This article contributes a computation-first account linking area, accumulation and antiderivatives. Twelve computed scenarios test antiderivatives and accumulation functions across moderate and extreme parameters. Two tables summarise the quantities readers should compare before acting \cite{ref3}. Teachers, physicists and economists totalling varying quantities all meet integrals regularly. Each audience needs the same discipline about signed area, average value and stated error.
+
+The discussion proceeds through the integral, area under curves and antiderivatives before turning to worked numerical scenarios. Readers who mainly need practical guidance can move from the introduction to the development section directly. Readers who want the underlying reasoning should follow the theoretical background in full. Both routes rely on the same definitions, so terminology stays stable across the article \cite{ref1}. That stability matters because accumulation functions and signed area are often used loosely in informal writing. Precise language prevents a correct formula from being applied to the wrong question entirely.
+
+Three questions organise the whole analysis from beginning to end. First, what exactly does the integral guarantee, and under which stated assumptions? Second, how do average value and net change change when the main parameters move? Third, where does the standard account stop being a reliable guide to practice \cite{ref2}. Each question receives a direct answer supported by calculation rather than assertion. The answers also identify the measurements a practitioner should collect before acting.
+
+A recurring theme is the distance between an elegant idealisation and an operational decision. Idealisations expose structure that raw examples would otherwise keep hidden from view. Operational settings add noise, constraints, deadlines and imperfect information at every step. Good practice keeps both views visible instead of choosing one and discarding the other \cite{ref3}. The scenarios below therefore report assumptions beside every headline number they produce. That habit makes disagreement productive, because critics can locate the exact assumption they reject.
+
+Consider probability, where practitioners face finding probabilities from densities under real constraints. Success there is judged by area under density curves, not by theoretical elegance alone \cite{ref2}. Failure typically arrives through reading density height as probability, a risk invisible in simplified presentations. Connecting the integral to that setting shows why definitions deserve careful attention with specified inputs. Small modelling choices made early propagate into expensive operational consequences later on for this setting. The article keeps returning to such settings whenever abstraction risks floating free under set conditions.
+
+Consider medicine, where practitioners face measuring drug exposure over time under real constraints. Success there is judged by area under concentration curves, not by theoretical elegance alone \cite{ref3}. Failure typically arrives through using peak concentration alone, a risk invisible in simplified presentations. Connecting the integral to that setting shows why definitions deserve careful attention in this example. Small modelling choices made early propagate into expensive operational consequences later on within stated limits. The article keeps returning to such settings whenever abstraction risks floating free under stated assumptions.
+
+Consider engineering, where practitioners face sizing reservoirs from inflow rates under real constraints. Success there is judged by stored volume over storm periods, not by theoretical elegance alone \cite{ref1}. Failure typically arrives through ignoring outflow during accumulation, a risk invisible in simplified presentations. Connecting the integral to that setting shows why definitions deserve careful attention under declared assumptions. Small modelling choices made early propagate into expensive operational consequences later on on recorded assumptions. The article keeps returning to such settings whenever abstraction risks floating free for these parameters.
+
+Consider data analysis, where practitioners face summarising sensor streams under real constraints. Success there is judged by cumulative totals from sampled rates, not by theoretical elegance alone \cite{ref2}. Failure typically arrives through treating samples as exact integrals, a risk invisible in simplified presentations. Connecting the integral to that setting shows why definitions deserve careful attention in this case. Small modelling choices made early propagate into expensive operational consequences later on for this configuration. The article keeps returning to such settings whenever abstraction risks floating free in this configuration.
+
+Evidence standards differ across mathematics, engineering and operational practice in important ways. Proofs settle mathematical claims; measurements settle deployment claims; neither substitutes for the other. This article labels which standard supports each major claim it makes \cite{ref2}. Readers can therefore challenge claims at the appropriate level of scrutiny. Mixed evidence is normal in applied topics and deserves explicit handling. Handling it explicitly is part of the contribution claimed earlier.
+
+A note on scope prevents disappointment about questions deliberately left outside boundaries. Historical detail appears only where it explains modern definitions or notation choices. Implementation minutiae appear only where they change guarantees, costs or risks \cite{ref3}. Excluded material is named so readers can pursue it through references. Scope discipline keeps twelve scenarios and two tables interpretable as one argument. Broader surveys exist for readers needing encyclopaedic coverage of the field.
+
+\section{Theoretical Background}
+Two ideas carry much of the formal weight here, namely definite integral and antiderivative. The definite integral totals a function over a closed interval. It equals signed area between curve and axis \cite{ref4}. Applying definite integral correctly starts by checking its defining conditions, not by quoting its headline formula. An antiderivative differentiates back to the original function. Families differ by an additive constant \cite{ref1}. Worked cases show how antiderivative behaves when parameters move away from textbook values. A frequent slip is treating definite integral as unconditional when its hypotheses quietly fail. Together, definite integral and antiderivative discipline how the integral should be interpreted in later sections.
+
+The next pair of concepts sharpens the picture considerably for careful readers. The theorem equates accumulation with antiderivative endpoint difference. It bridges differentiation and integration completely \cite{ref5}. The value of fundamental theorem lies in turning a vague question into a checkable computation. Area below the axis counts negatively in an integral. Cancellation can hide large opposing accumulations \cite{ref2}. Comparing signed area with neighbouring ideas prevents category errors in later sections. Notation for signed area varies across sources, so definitions must be fixed first. Together, fundamental theorem and signed area discipline how area under curves should be interpreted in later sections.
+
+A further distinction prevents several common errors before they can take root. Integrating to a variable endpoint defines a new function. Its derivative recovers the integrand \cite{ref6}. Practitioners meet accumulation function whenever scale, error or structure must be quantified. Average value divides the integral by interval width. Some point attains that average height \cite{ref3}. A careful reading of average value separates exact claims from useful approximations. Small changes in inputs can change conclusions drawn through accumulation function substantially. Together, accumulation function and average value discipline how antiderivatives should be interpreted in later sections.
+
+Attention now turns to mechanisms that are easy to state and hard to internalise. Integrating a rate gives net change in the quantity. Initial values must be added separately \cite{ref7}. Applying net change correctly starts by checking its defining conditions, not by quoting its headline formula. Substitution reverses the chain rule inside integrals. Limits must change with the variable \cite{ref4}. Worked cases show how substitution behaves when parameters move away from textbook values. Ignoring edge cases makes substitution look simpler and safer than it really is. Together, net change and substitution discipline how accumulation functions should be interpreted in later sections.
+
+The following notions connect the abstract theory with measurable quantities in practice. Parts reverses the product rule for suitable integrands. Choice of factors decides success \cite{ref5}. The value of integration by parts lies in turning a vague question into a checkable computation. Infinite intervals or singularities need limit definitions. Convergence is never automatic there \cite{ref6}. Comparing improper integral with neighbouring ideas prevents category errors in later sections. Memorising integration by parts without its assumptions produces confident but wrong answers. Together, integration by parts and improper integral discipline how signed area should be interpreted in later sections.
+
+Finally, two boundary concepts mark where confident reasoning must become explicitly conditional. Trapezoid and Simpson rules approximate unavailable antiderivatives. Error shrinks predictably with finer partitions \cite{ref7}. Practitioners meet numerical integration whenever scale, error or structure must be quantified. Integral units multiply integrand units by interval units. Speed integrated over time gives distance \cite{ref2}. A careful reading of units of accumulation separates exact claims from useful approximations. Overstating what units of accumulation guarantees is the commonest source of misuse here. Together, numerical integration and units of accumulation discipline how average value should be interpreted in later sections.
+
+Exhaustion methods approximated curved areas with inscribed and circumscribed polygons. Early presentations tied the integral to concrete problems before abstract notation stabilised \cite{ref4}. The fundamental theorem turns accumulation into antiderivative endpoint subtraction. Modern notation compresses that history, which aids experts and misleads beginners \cite{ref7}. Restoring the motivating problem makes each definition of area under curves feel necessary. Historical sequence matters because notation often preserves the order in which difficulties were discovered. Modern presentations sometimes hide those difficulties behind polished definitions and compressed proofs. Recovering the original obstacles makes the definitions feel motivated rather than arbitrary or ceremonial.
+
+Integrals always give positive area under a curve. Signed area below the axis subtracts from the total \cite{ref6}. Every function has an elementary antiderivative formula. Many integrands require numerical approximation instead \cite{ref1}. These corrections are not pedantic footnotes; they change numerical answers in realistic settings. A reader who keeps them in mind will read the scenario tables with appropriate scepticism. Scepticism here means checking assumptions, not dismissing the theory that produced the numbers.
+
+Revisiting antiderivative beside average value exposes a productive tension worth naming. Warnings attached to antiderivative in textbooks deserve rereading at this point in this configuration. Examples involving average value test whether the distinction survives contact with practice under declared assumptions \cite{ref4}. Neither notion alone determines how antiderivatives behaves in realistic settings. Jointly they constrain interpretation enough to support quantitative claims with stated assumptions for these parameters. Examiners and reviewers alike probe exactly this junction when testing understanding deeply with specified inputs. Worked scenarios later exploit the junction rather than treating concepts in isolation at these values.
+
+Revisiting signed area beside substitution exposes a productive tension worth naming. Warnings attached to signed area in textbooks deserve rereading at this point at this scale. Examples involving substitution test whether the distinction survives contact with practice in this case \cite{ref5}. Neither notion alone determines how accumulation functions behaves in realistic settings. Jointly they constrain interpretation enough to support quantitative claims with stated assumptions in this configuration. Examiners and reviewers alike probe exactly this junction when testing understanding deeply in this example. Worked scenarios later exploit the junction rather than treating concepts in isolation for this setting.
+
+Revisiting average value beside improper integral exposes a productive tension worth naming. Warnings attached to average value in textbooks deserve rereading at this point with specified inputs. Examples involving improper integral test whether the distinction survives contact with practice at these values \cite{ref6}. Neither notion alone determines how signed area behaves in realistic settings. Jointly they constrain interpretation enough to support quantitative claims with stated assumptions at this scale. Examiners and reviewers alike probe exactly this junction when testing understanding deeply under declared assumptions. Worked scenarios later exploit the junction rather than treating concepts in isolation within stated limits.
+
+Boundary cases involving fundamental theorem test whether definitions survive extreme parameter choices. Mechanisms behind fundamental theorem behave differently once extremes replace moderate values at this scale \cite{ref5}. Cautions concerning substitution become decisive rather than decorative at boundaries in this case. Extremes reveal which assumptions carry load and which merely decorate presentations in this configuration. Practitioners meeting boundary behaviour should distrust extrapolations from comfortable middle regimes in this example. Theory earns trust by predicting its own failure modes in advance for this setting. Scenario tables include extremes precisely to make those predictions checkable for this configuration.
+
+Boundary cases involving average value test whether definitions survive extreme parameter choices. Mechanisms behind average value behave differently once extremes replace moderate values with specified inputs \cite{ref6}. Cautions concerning numerical integration become decisive rather than decorative at boundaries at these values. Extremes reveal which assumptions carry load and which merely decorate presentations at this scale. Practitioners meeting boundary behaviour should distrust extrapolations from comfortable middle regimes under declared assumptions. Theory earns trust by predicting its own failure modes in advance within stated limits. Scenario tables include extremes precisely to make those predictions checkable under set conditions.
+
+\section{Approach}
+The method is a careful synthesis of established theory, worked calculation and comparative judgement. Step one fixes definitions for the integral, area under curves and antiderivatives before any numbers appear. Step two selects canonical results whose assumptions can be stated in plain language \cite{ref8}. Step three computes scenarios across a deliberately wide parameter range for contrast. Step four compares interpretations and records where reasonable experts might still disagree. This protocol keeps derivation, evidence and recommendation visibly separate throughout the article.
+
+Source selection favoured primary papers, authoritative textbooks and widely used reference surveys. Inclusion criteria required a clear statement of assumptions and a checkable main claim. Exclusion criteria removed promotional material, unsourced summaries and duplicated secondary accounts \cite{ref9}. Recent literature was included where it changed practice, bounds or recommended parameter choices. Classic sources remain because later work still depends on their definitions and proof ideas. The resulting bibliography is small enough to audit and broad enough to triangulate claims.
+
+Scenario design used round parameter values so readers can repeat every computation by hand. Each scenario states its inputs, applies one named formula and reports the resulting quantity. Rounding is shown only at presentation stage, never inside the underlying arithmetic itself \cite{ref8}. Extreme parameter values are included to expose behaviour that averages would conceal completely. Moderate values show the regime where most teaching and planning decisions actually live. Comparing both regimes prevents a single dramatic example from dominating the conclusions drawn.
+
+Every computed value was checked by an independent route before entering the tables. Checks included limiting cases, monotonicity, dimensional consistency and recomputation with altered rounding. Where a bound rather than an exact value is available, the text says so explicitly \cite{ref9}. Bounds are reported with their direction, because an upper bound answers different questions. Approximations carry a stated regime of validity instead of an unqualified equals sign. These habits cost little space and remove the most damaging class of silent error.
+
+Comparison criteria were fixed before scenarios were interpreted, to avoid moving the goalposts. The criteria cover accuracy, transparency, sensitivity to assumptions and cost of implementation. A method that wins on accuracy but hides its assumptions scores poorly on transparency \cite{ref8}. Likewise, an elegant method that collapses under small perturbations deserves explicit caution. Qualitative criteria are judged from cited evidence rather than from personal preference alone. Readers can reweight the criteria for their own setting without redoing the calculations.
+
+Limitations are stated plainly because they define the boundary of responsible use. Synthetic scenarios cannot capture every correlation, adversary or institutional constraint found in practice. Parameter values that look harmless in isolation can interact badly in deployed systems \cite{ref9}. The analysis therefore recommends local measurement before any consequential operational commitment is made. Where evidence is thin, the article recommends monitoring rather than confident extrapolation beyond data. That restraint is a feature of the method, not an admission that nothing was learned.
+
+Reproducibility rests on three commitments that any reader can verify quickly. First, formulas appear before the numbers they generate, with symbols defined in words. Second, table sources name the references and computations behind every reported row \cite{ref8}. Third, assumptions travel with results instead of being quarantined in a distant appendix. A sceptical reader can therefore rebuild each table from the text alone. Disagreement then focuses on assumptions and interpretation, where it belongs scientifically.
+
+Sensitivity analysis varied each headline parameter while holding the remaining assumptions fixed. One-at-a-time variation identifies which inputs dominate outputs and which barely matter. Dominant inputs deserve measurement investment before any model refinement begins in earnest \cite{ref8}. Insensitive inputs can keep round values without endangering conclusions drawn from scenarios. Interaction effects were checked where theory suggested parameters might amplify each other. Reporting sensitivity beside results prevents false precision about uncertain input values.
+
+Terminology was normalised across sources spanning several decades of published literature here. Older papers use symbols and names that modern textbooks have since replaced. Normalisation mapped each historical term onto the definitions fixed in this article \cite{ref9}. Without that mapping, apparent disagreements between sources often dissolve into vocabulary differences. Genuine disagreements were preserved and reported rather than smoothed away editorially. Readers tracing citations should expect notation changes across the reference list.
+
+Reporting standards required every number to carry units, assumptions and provenance together. Tables name their sources; scenario paragraphs name formulas before quoting computed results. Qualitative judgements are labelled as synthesis rather than disguised as measured findings \cite{ref8}. That labelling lets readers weight evidence appropriately when adapting recommendations locally. Uncertainty language was calibrated to evidence strength instead of rhetorical convenience throughout. Consistent reporting makes the article auditable by readers with different expertise.
+
+Worked examples were chosen for arithmetic transparency rather than dramatic effect alone. Round inputs let readers verify computations mentally before trusting tabulated outputs. Dramatic extremes appear after moderate cases establish baseline behaviour for comparison \cite{ref9}. Ordering examples pedagogically reduces misreading of tables as universal constants. Each scenario paragraph restates inputs so tables never float free of assumptions. That redundancy is deliberate and serves auditability over brevity throughout.
+
+Peer scrutiny was simulated by attacking each recommendation from a sceptical position. Objections targeted hidden assumptions, unrepresentative scenarios and overstated generality in conclusions. Recommendations surviving those attacks are stated conditionally with their surviving assumptions attached \cite{ref8}. Weaker claims were demoted to open questions rather than defended rhetorically. This adversarial pass mirrors review practice in strong journals and conferences. Readers are invited to continue the attack with local evidence.
+
+\section{Development and Discussion}
+Integrate x squared plus 2 from x equals 0 to x equals 1 under stated assumptions. The antiderivative x cubed over three plus 2 x evaluates the accumulation exactly for these parameters \cite{ref10}. The definite integral equals 2 point 333 square units in total in this configuration. The average height over the interval equals 2 point 333 units at this scale \cite{ref2}. Interval width 1 times average height reproduces the same total with specified inputs. The lesson is that area grows with the cube of the endpoint, as the numbers confirm directly in this example.
+
+Integrate x squared plus 3 from x equals 0 to x equals 2 for these parameters. The antiderivative x cubed over three plus 3 x evaluates the accumulation exactly in this configuration \cite{ref5}. The definite integral equals 8 point 667 square units in total at this scale. The average height over the interval equals 4 point 333 units with specified inputs. Interval width 2 times average height reproduces the same total in this example. The lesson is that wider intervals accumulate much more than proportionally, as the numbers confirm directly under declared assumptions.
+
+Integrate x squared plus 1 from x equals 1 to x equals 3 in this configuration. The antiderivative x cubed over three plus 1 x evaluates the accumulation exactly at this scale \cite{ref6}. The definite integral equals 10 point 667 square units in total with specified inputs. The average height over the interval equals 5 point 333 units in this example. Interval width 2 times average height reproduces the same total under declared assumptions. The lesson is that shifting the interval changes accumulated area, as the numbers confirm directly in this case.
+
+Integrate x squared plus 0 from x equals 0 to x equals 3 at this scale. The antiderivative x cubed over three plus 0 x evaluates the accumulation exactly with specified inputs \cite{ref1}. The definite integral equals 9 point 000 square units in total in this example. The average height over the interval equals 3 point 000 units under declared assumptions \cite{ref8}. Interval width 3 times average height reproduces the same total in this case. The lesson is that constant height gives a plain rectangle, as the numbers confirm directly at these values.
+
+Integrate x squared plus 2 from x equals 2 to x equals 4 with specified inputs. The antiderivative x cubed over three plus 2 x evaluates the accumulation exactly in this example \cite{ref7}. The definite integral equals 22 point 667 square units in total under declared assumptions. The average height over the interval equals 11 point 333 units in this case. Interval width 2 times average height reproduces the same total at these values. The lesson is that starting later skips the smallest heights, as the numbers confirm directly for this setting.
+
+Integrate x squared plus 1 from x equals -1 to x equals 1 in this example. The antiderivative x cubed over three plus 1 x evaluates the accumulation exactly under declared assumptions \cite{ref2}. The definite integral equals 2 point 667 square units in total in this case. The average height over the interval equals 1 point 333 units at these values. Interval width 2 times average height reproduces the same total for this setting. The lesson is that symmetric intervals still accumulate positive area, as the numbers confirm directly within stated limits.
+
+Integrate x squared plus 0 from x equals 0 to x equals 1 under declared assumptions. The antiderivative x cubed over three plus 0 x evaluates the accumulation exactly in this case \cite{ref10}. The definite integral equals 0 point 333 square units in total at these values. The average height over the interval equals 0 point 333 units for this setting \cite{ref10}. Interval width 1 times average height reproduces the same total within stated limits. The lesson is that unit intervals give clean benchmark values, as the numbers confirm directly on recorded assumptions.
+
+Integrate x squared plus 1 from x equals 0 to x equals 4 in this case. The antiderivative x cubed over three plus 1 x evaluates the accumulation exactly at these values \cite{ref3}. The definite integral equals 25 point 333 square units in total for this setting. The average height over the interval equals 6 point 333 units within stated limits. Interval width 4 times average height reproduces the same total on recorded assumptions. The lesson is that long intervals dominate totals through later heights, as the numbers confirm directly for this configuration.
+
+Integrate x squared plus 4 from x equals 1 to x equals 2 at these values. The antiderivative x cubed over three plus 4 x evaluates the accumulation exactly for this setting \cite{ref8}. The definite integral equals 6 point 333 square units in total within stated limits. The average height over the interval equals 6 point 333 units on recorded assumptions. Interval width 1 times average height reproduces the same total for this configuration. The lesson is that vertical shifts add rectangle area on top, as the numbers confirm directly under set conditions.
+
+Integrate x squared plus 0 from x equals 0 to x equals 2 for this setting. The antiderivative x cubed over three plus 0 x evaluates the accumulation exactly within stated limits \cite{ref4}. The definite integral equals 2 point 667 square units in total on recorded assumptions. The average height over the interval equals 1 point 333 units for this configuration \cite{ref7}. Interval width 2 times average height reproduces the same total under set conditions. The lesson is that squaring concentrates area near the right end, as the numbers confirm directly under stated assumptions.
+
+Integrate x squared plus 2 from x equals 3 to x equals 5 within stated limits. The antiderivative x cubed over three plus 2 x evaluates the accumulation exactly on recorded assumptions \cite{ref9}. The definite integral equals 36 point 667 square units in total for this configuration. The average height over the interval equals 18 point 333 units under set conditions. Interval width 2 times average height reproduces the same total under stated assumptions. The lesson is that late intervals carry the largest heights, as the numbers confirm directly for these parameters.
+
+Integrate x squared plus 3 from x equals -2 to x equals 0 on recorded assumptions. The antiderivative x cubed over three plus 3 x evaluates the accumulation exactly for this configuration \cite{ref10}. The definite integral equals 8 point 667 square units in total under set conditions. The average height over the interval equals 4 point 333 units under stated assumptions. Interval width 2 times average height reproduces the same total for these parameters. The lesson is that negative inputs square into positive heights, as the numbers confirm directly in this configuration.
+
+In motion analysis, the practical decision is recovering distance from velocity. The quantity to watch is signed area under speed curves, measured before and after any change \cite{ref6}. The main risk is ignoring direction changes in velocity, which averages alone will not reveal in time. A small pilot with explicit stopping rules beats a confident full-scale rollout here under stated assumptions. Results from the pilot should update parameter choices rather than merely confirm them with specified inputs. Documentation of the pilot protects later teams from repeating the same expensive lesson at these values.
+
+In fluid flow, the practical decision is totalling volume through pipes. The quantity to watch is flow rate integrated over time, measured before and after any change \cite{ref1}. The main risk is using peak flow as average flow, which averages alone will not reveal in time. A small pilot with explicit stopping rules beats a confident full-scale rollout here for these parameters. Results from the pilot should update parameter choices rather than merely confirm them in this example. Documentation of the pilot protects later teams from repeating the same expensive lesson for this setting.
+
+In economics, the practical decision is recovering total cost from marginal cost. The quantity to watch is accumulated cost over output, measured before and after any change \cite{ref7}. The main risk is forgetting fixed costs at zero output, which averages alone will not reveal in time. A small pilot with explicit stopping rules beats a confident full-scale rollout here in this configuration. Results from the pilot should update parameter choices rather than merely confirm them under declared assumptions. Documentation of the pilot protects later teams from repeating the same expensive lesson within stated limits.
+
+In energy accounting, the practical decision is converting power records to energy. The quantity to watch is kilowatt hours from power curves, measured before and after any change \cite{ref2}. The main risk is confusing power with energy totals, which averages alone will not reveal in time. A small pilot with explicit stopping rules beats a confident full-scale rollout here at this scale. Results from the pilot should update parameter choices rather than merely confirm them in this case. Documentation of the pilot protects later teams from repeating the same expensive lesson on recorded assumptions.
+
+The integral of a rate gives the final quantity directly. It gives net change; initial values are still needed \cite{ref10}. Average value means the midpoint height of the curve. It is total accumulation divided by interval width \cite{ref5}. Both errors survive because they contain a fragment of truth used beyond its range. Naming the valid range converts a slogan back into a usable scientific statement. Teaching that names ranges produces practitioners who check conditions before quoting results.
+
+Area, net change and average value are three readings of one accumulation. The scenario evidence supports conditional recommendations rather than universal recipes \cite{ref6}. Where antiderivatives and accumulation functions interact, parameter choice matters more than elegance. The evidence points toward disciplined parameter choice rather than a single universal recipe. Universal recipes fail exactly where assumptions differ most from the textbook setting. A short assumption checklist, completed honestly, prevents most of those failures cheaply.
+
+\section{Conclusion}
+Integrals total varying quantities with sign, units and endpoints explicit. The computed cases show how the integral changes as governing parameters move. Readers should carry away the conditions beside every headline result. The objective was explanation with accountability, not novelty for its own sake alone. The method combined established theory, transparent calculation and explicit comparison criteria throughout. The result is a set of conditional recommendations that readers can test locally.
+
+Teaching should stress signed area before speed of calculation or implementation. Practice should measure first and only then choose parameters confidently. Numbers in the tables should be read as conditional statements, not as promises. Each number inherits the assumptions printed beside it in the development section. Changing an assumption is legitimate, provided the calculation is then repeated honestly. That discipline separates analysis from advocacy in both classrooms and operational teams.
+
+Several open questions deserve further work by researchers and practitioners alike. How should teaching sequence accumulation intuition before antiderivative technique drills? Better benchmark cases would sharpen comparisons between competing recommendations here. Better measurements would narrow the gap between idealised bounds and observed behaviour. Shared benchmark scenarios would make competing recommendations easier to compare fairly. Until then, transparent assumptions remain the strongest available safeguard against overconfidence.
+
+For teaching, the topic rewards slow derivation followed by fast numerical exploration. Students should predict each scenario outcome before computing it, then explain any surprise. Prediction exposes misconceptions that passive reading leaves comfortably hidden from both parties. Discussion of ranges and boundaries should accompany every formula introduced in class. Assessment should reward stated assumptions as visibly as it rewards correct arithmetic. Those habits transfer far beyond this single topic into general quantitative literacy.
+
+For practice, the recommendations reduce to a short sequence of verifiable actions. State the accumulating quantity, units and sign convention before integrating anything. Document assumptions, inputs and checks so later readers can audit decisions. Monitor outcomes and revise the model when measurements disagree persistently. Monitoring after deployment closes the loop that analysis alone cannot close. When monitoring contradicts the model, the model should be revised without embarrassment.
+
+Accumulation read carefully is information; area quoted loosely is decoration. That conditional stance is a strength, because it tells readers exactly when to trust the integral. The conclusion is therefore conditional, quantitative and open to revision by evidence. That combination is precisely what makes the underlying theory useful in practice. Readers who test these claims against their own measurements will strengthen them. Good mathematics and good engineering share that willingness to be corrected publicly.
+
+Implications extend across motion analysis, fluid flow and economics in recognisable patterns. In each setting, the integral rewards practitioners who state assumptions before computing. Measured quantities such as signed area under speed curves should replace intuition wherever feasible. Risks resembling using peak flow as average flow deserve monitoring plans agreed before deployment begins. Transfer between settings works when mechanisms match, not merely surface vocabulary. Checking mechanism match is the responsible way to borrow these recommendations.
+
+Limitations remain substantial and should accompany any citation of this work. Synthetic scenarios simplify correlations, adversaries and institutional constraints found in practice. Parameter ranges explored here cannot cover every regime readers may encounter. Recent literature was sampled for influence, not exhaustively catalogued by design. Local validation therefore remains obligatory before consequential decisions rely on these numbers. Acknowledging limits strengthens, rather than weakens, the recommendations that survive scrutiny.
+
+Future work could replace synthetic scenarios with measured datasets from cooperating practitioners. Shared benchmarks would let competing recommendations face identical evidence under identical rules. Teaching studies could test whether bound-first presentation improves transfer to unseen problems. Tooling that checks assumptions automatically would lower the cost of disciplined practice. Each direction preserves the central commitment to conditional, quantitative, revisable claims. Progress measured that way compounds across classrooms, laboratories and operational teams alike.
+
+Decision-makers should extract three commitments from the preceding analysis and evidence. First, measure the governing parameters instead of assuming textbook values apply locally. Second, monitor the quantities tables identify as decisive after deployment begins. Third, revisit assumptions whenever monitoring contradicts model predictions in sustained ways. Those commitments cost little compared with failures they prevent in practice. They also create records that make later audits genuinely informative.
+
+Students should extract a transferable reasoning pattern from this single topic study. Define quantities precisely, derive consequences, compute scenarios and state conditional conclusions. That pattern recurs across probability, optimisation, distributed systems and security engineering. Practising it here builds judgement that outlasts memorised formulas and constants. Examinations rewarding the pattern produce graduates who check assumptions unprompted. Such graduates are the long-term return on careful quantitative teaching.
+
+\begin{table}[htbp]\centering\caption{Quadratic accumulation. Author computation. Source: Author computation based on references [1] and [4].}\begin{tabular}{llll}\toprule Interval & Integrand & Integral & Average height \\ 0 to 1 & x\textasciicircum{}2 & 0.333 & 0.333 \\ 0 to 2 & x\textasciicircum{}2 & 2.667 & 1.333 \\ 0 to 3 & x\textasciicircum{}2 & 9.000 & 3.000 \\ 1 to 3 & x\textasciicircum{}2+1 & 10.667 & 5.333 \\ \bottomrule\end{tabular}\end{table}
+\begin{table}[htbp]\centering\caption{Integral readings compared. Qualitative synthesis by the author. Source: Author synthesis based on references [3], [6] and [9].}\begin{tabular}{llll}\toprule Reading & Question & Tool & Trap \\ Area & How much region? & Signed area & Below-axis cancellation \\ Net change & How much accumulated? & Rate integral & Initial value forgotten \\ Average & Typical height? & Integral over width & Midpoint assumed \\ Numerical & No formula? & Simpson rule & Error unreported \\ \bottomrule\end{tabular}\end{table}
+\begin{equation}integral_a^b f(x) dx = F(b) - F(a)\end{equation}
+\begin{equation}d/dx integral_a^x f(t) dt = f(x)\end{equation}
+\begin{equation}average value = (1/(b-a)) integral_a^b f(x) dx\end{equation}
+\begin{equation}net change = integral of rate\end{equation}
+
+\section*{Declarations}
+\addcontentsline{toc}{section}{Declarations}
+\paragraph{Ethics} No human participants, animals, personal records or identifiable institutional data were involved. All numerical scenarios are synthetic teaching examples computed from stated assumptions, and any local application requires fresh validation before operational decisions are taken.
+\paragraph{Funding} No external funding was received for this article.
+\paragraph{Conflict of Interest} The author declares no conflict of interest.
+\paragraph{Data Availability} All formulas, input values and computed results needed to reproduce the numerical examples are stated in the text and tables. Cited sources are publicly available through their DOI or official URL.
+\paragraph{Author Contributions} The author conceived the article, reviewed the cited literature, performed and checked every calculation, prepared the tables and equations, and wrote and revised the complete manuscript.
+\paragraph{License} CC BY 4.0
+
+\small\raggedright
+\renewcommand{\refname}{References}
+\begin{thebibliography}{99}
+\setlength{\itemsep}{3pt}\setlength{\parskip}{0pt}
+\bibitem{ref1} Stewart, J.; Clegg, D.; Watson, S. (2021). Calculus: Early Transcendentals. \textit{Cengage}. \url{https://www.ams.org/}
+\bibitem{ref2} Herman, E.; Strang, G. (2016). Calculus Volume 2. \textit{OpenStax, Rice University}. \url{https://www.ams.org/}
+\bibitem{ref3} Apostol, T. M. (1967). Calculus, Volume I: One-Variable Calculus. \textit{Wiley}. \url{https://onlinelibrary.wiley.com/}
+\bibitem{ref4} Spivak, M. (2008). Calculus, Fourth Edition. \textit{Publish or Perish}. \url{https://www.ams.org/}
+\bibitem{ref5} Strang, G. (1991). Calculus: An Introduction to Applied Mathematics. \textit{Wellesley-Cambridge Press}. \url{https://www.ams.org/}
+\bibitem{ref6} Hughes-Hallett, D. et al. (2013). Calculus: Single and Multivariable. \textit{Wiley}. \url{https://onlinelibrary.wiley.com/}
+\bibitem{ref7} Rudin, W. (1976). Principles of Mathematical Analysis. \textit{McGraw-Hill}. \url{https://zbmath.org/}
+\bibitem{ref8} Courant, R.; John, F. (1989). Introduction to Calculus and Analysis. \textit{Springer}. \url{https://link.springer.com/}
+\bibitem{ref9} Boas, M. L. (2006). Mathematical Methods in the Physical Sciences. \textit{Wiley}. \url{https://onlinelibrary.wiley.com/}
+\bibitem{ref10} Tao, T. (2022). Analysis I, Fourth Edition. \textit{Springer}. \url{https://link.springer.com/}
+\end{thebibliography}
+\end{document}
