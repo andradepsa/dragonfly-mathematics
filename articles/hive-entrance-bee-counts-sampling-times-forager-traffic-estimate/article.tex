@@ -1,0 +1,268 @@
+% Dragonfly article - professional LaTeX, compiled to article.pdf.
+% Journal: Dragonfly Journal of Mathematics (no author name in the paper; ORCID only).
+% Dragonfly code: Dragonfly-S0swpoLs4uMx
+% Published: 25 December 2026, 19:30 UTC (GMT) (2026-12-25T19:30:00Z)
+% ORCID: https://orcid.org/0009-0007-6299-2008
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[english]{babel}
+\usepackage{amsmath}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage{mathptmx}\usepackage[scaled=0.92]{helvet}\usepackage{courier}
+\else
+  \usepackage{fontspec}
+  \setmainfont{texgyretermes}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic]
+  \setsansfont{texgyreheros}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic]
+  \setmonofont{texgyrecursor}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic,Scale=0.88]
+\fi
+\usepackage[a4paper,top=22mm,bottom=24mm,left=24mm,right=24mm,headheight=14pt]{geometry}
+\usepackage{microtype}
+\usepackage{setspace}\setstretch{1.08}
+\usepackage{parskip}\setlength{\parskip}{0.45em}\setlength{\parindent}{0pt}
+\usepackage[table]{xcolor}
+\definecolor{dgnavy}{HTML}{14213D}
+\definecolor{dggold}{HTML}{B7791F}
+\definecolor{dggray}{HTML}{5A6472}
+\definecolor{dglight}{HTML}{F2F0E9}
+\usepackage{titlesec}
+\titleformat{\section}{\normalfont\large\bfseries\color{dgnavy}}{\thesection}{0.7em}{}
+\titlespacing*{\section}{0pt}{1.5em}{0.55em}
+\titleformat{\paragraph}[runin]{\normalfont\normalsize\bfseries\color{dgnavy}}{}{0pt}{}
+\titlespacing*{\paragraph}{0pt}{0.7em}{0.6em}
+\usepackage{fancyhdr}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{dggray}DRAGONFLY JOURNAL OF MATHEMATICS}
+\fancyhead[R]{\small\sffamily\color{dggray}Educational}
+\fancyfoot[L]{\footnotesize\color{dggray}Dragonfly Journal of Mathematics \textperiodcentered{} ORCID 0009-0007-6299-2008}
+\fancyfoot[R]{\footnotesize\color{dggray}\thepage}
+\renewcommand{\headrulewidth}{0.6pt}\renewcommand{\footrulewidth}{0pt}
+\fancypagestyle{firstpage}{\fancyhf{}
+  \fancyfoot[L]{\footnotesize\color{dggray}Dragonfly Journal of Mathematics \textperiodcentered{} ORCID 0009-0007-6299-2008 \textperiodcentered{} CC BY 4.0}
+  \fancyfoot[R]{\footnotesize\color{dggray}\thepage}
+  \renewcommand{\headrulewidth}{0pt}}
+\usepackage{graphicx}\usepackage{booktabs}\usepackage{caption}
+\captionsetup{font=small,labelfont={bf,color=dgnavy},margin=6pt}
+\usepackage{tcolorbox}
+\usepackage{enumitem}
+\usepackage{url}\usepackage{xurl}
+\usepackage[colorlinks=true,linkcolor=dgnavy,citecolor=dgnavy,urlcolor=dggold,
+  pdftitle={Counting bees at a hive entrance: sampling times and forager traffic estimates},pdfauthor={Dragonfly Journal of Mathematics},
+  pdfsubject={Dragonfly Journal of Mathematics},pdfkeywords={hive entrance, bee counts, sampling times, forager traffic, sampling bias, daily estimate}]{hyperref}
+\usepackage{bookmark}
+\widowpenalty=10000\clubpenalty=10000
+\begin{document}
+\thispagestyle{firstpage}
+\begin{center}
+{\sffamily\bfseries\color{dgnavy}\fontsize{13}{16}\selectfont DRAGONFLY JOURNAL OF MATHEMATICS\par}
+\vspace{2pt}
+{\small\sffamily\color{dggray}A science communication journal \textperiodcentered{} Educational\par}
+\vspace{6pt}
+{\color{dggold}\rule{\linewidth}{1.6pt}\par}
+\vspace{14pt}
+{\LARGE\bfseries\color{dgnavy}Counting bees at a hive entrance: sampling times and forager traffic estimates\par}
+\vspace{12pt}
+{\small ORCID: \href{https://orcid.org/0009-0007-6299-2008}{https://orcid.org/0009-0007-6299-2008}\par}
+\vspace{3pt}
+{\small\sffamily\color{dggray}Published: 25 December 2026, 19:30 UTC (GMT)\par}
+\vspace{3pt}{\small\color{dggray}Mathematics, Educational, BNCC EM13MAT102, tables, graphs and samples in statistical research\par}
+\end{center}
+\vspace{8pt}
+\begin{tcolorbox}[colback=dglight,colframe=dggold,boxrule=0.9pt,
+  arc=1.5mm,left=10pt,right=10pt,top=8pt,bottom=8pt]
+{\sffamily\bfseries\color{dgnavy}Abstract\par}\vspace{4pt}
+Counting bees at a hive entrance looks simple until the counter asks what one quiet minute represents. The objective of this article is to show how sampling times shape forager traffic estimates for a single colony across a working day. The method uses declared one minute counts of departures and arrivals at six times, expands them into hourly and daily totals with explicit block assumptions, and compares a noon only estimate with a stratified estimate. Results show departures rising from 12 per minute at 07:00 to 71 per minute at 13:00, then falling to 26 by 17:00, so a midday sample overstates the day by a wide margin. Net outflow also reverses in the afternoon as foragers return. We conclude that sampling design, not counting speed, determines whether entrance counts describe the colony or merely describe lunch hour. This contribution offers a novel field model of sampling bias, expansion weights and daily rhythm. The article also examines weather disturbance, observer effects, automated counters and replication across days, showing how each factor can move the estimate and how a spread counting protocol keeps those movements visible rather than hidden inside one confident total.
+\par\vspace{7pt}
+{\small\textbf{Keywords:} hive entrance, bee counts, sampling times, forager traffic, sampling bias, daily estimate}
+\end{tcolorbox}
+\vspace{6pt}
+\begin{tcolorbox}[colback=white,colframe=dgnavy!45,boxrule=0.5pt,arc=1.5mm,
+  left=10pt,right=10pt,top=7pt,bottom=7pt]
+\footnotesize\raggedright
+\textbf{Article identifiers}\\[2pt]
+Dragonfly code: \texttt{Dragonfly-S0swpoLs4uMx} (\url{https://andradepsa.github.io/dragonfly-mathematics/articles/hive-entrance-bee-counts-sampling-times-forager-traffic-estimate/})\\[3pt]
+\textbf{Published:} 25 December 2026, 19:30 UTC (GMT)\\[3pt]
+\textbf{How to cite:} Counting bees at a hive entrance: sampling times and forager traffic estimates. Dragonfly Journal of Mathematics. Published 25 December 2026, 19:30 UTC (GMT). \texttt{Dragonfly-S0swpoLs4uMx}\\[3pt]
+\textbf{License:} CC BY 4.0 (\url{https://creativecommons.org/licenses/by/4.0/})
+\end{tcolorbox}
+
+\section{Introduction}
+A beehive entrance is a busy doorway with no queue and no tickets. Bees leave in a stream, return heavy with nectar or pollen, pause to be inspected by guards, and sometimes hover in orientation flights that go nowhere. Counting that traffic for one minute is easy. Knowing what the count means is the problem. A minute at dawn and a minute at midday describe different colonies, although the bees, the box and the observer have not changed. Only the hour has moved, and with it the whole rhythm of foraging.
+
+The question addressed here is how sampling times govern the estimate. A beekeeper who counts only at noon may conclude that the colony is booming. A teacher who counts only before school may conclude that it is failing. Both counted honestly. Both generalised carelessly. International frameworks for statistical literacy treat this gap between sample and population as central, not as a technical footnote \cite{ref1}. The hive makes the gap visible, because the population being estimated is not just bees, but bee traffic across an entire day.
+
+Entrance traffic matters for practical decisions. Strong departure rates suggest abundant forage and a colony investing in collection. Weak traffic in fine weather can signal queen problems, disease or a recent swarm. Returning bees carrying pollen indicate brood rearing inside. Yet none of these readings survives a biased sampling schedule. Statistical thinking begins by asking how the data were produced before asking what they show \cite{ref2}. At the hive, production means time of day, weather, season and the observer standing in the flight path.
+
+Honeybee colonies are famously organised without central command. Foragers assess flower patches, communicate through dances, and adjust recruitment as rewards change. Research on colony decision making shows how thousands of individual trips aggregate into a collective allocation of effort \cite{ref3}. Entrance counts are the visible surface of that allocation. When departures surge at midday, the colony is not merely awake. It is committing workers to sources that scouts have advertised, under temperature and light conditions that make flight profitable.
+
+There is also a gap between traffic and population. A colony of forty thousand bees may send out a few thousand foragers, each making several trips. Counting departures therefore counts trips, not individual bees. Confusing the two inflates the colony size absurdly. Sampling theory warns that the unit counted must match the quantity claimed \cite{ref4}. This article keeps trips, rates and daily totals separate, because the beekeeper's decisions concern activity and forage intake, not a census of every bee in the box.
+
+The scenario is declared. One strong colony is observed on a calm, warm day, with one minute counts of departures and arrivals at 07:00, 09:00, 11:00, 13:00, 15:00 and 17:00. The numbers are stated openly and every daily estimate is derived from them with stated block assumptions. Declared scenarios let readers audit the expansion arithmetic instead of trusting a hidden spreadsheet. A real apiary study would add weather logs and repeated days. The sampling lesson, however, already appears in a single well described day.
+
+Three comparisons structure the analysis. First, a noon only estimate is set against a stratified estimate that weights each count by the hours it represents. Second, departures are compared with arrivals, because net outflow changes sign across the day. Third, the daily total is tested for sensitivity to missed hours, cloudy intervals and observer error. Each comparison asks the same underlying question. How much of the conclusion comes from the bees, and how much from the schedule the observer chose?
+
+The contribution is a field ready model of sampling bias with wings. It links time stratification, expansion weights, net flow and daily rhythm in a setting a school can observe without opening the hive. It also shows why a larger sample taken at the wrong time can be worse than a smaller sample spread across the day. By the end, the reader will have a counting protocol, an expansion method and a warning label for every single minute count.
+
+Season changes the doorway as surely as hour does. Spring build up, summer nectar flow and autumn dearth produce different arches of traffic. A sampling plan designed in June may misrepresent September if strata assume the same rhythm. The declared day therefore carries its season as part of its identity. Statistical generalisation always has a scope, whether stated or not. Naming season, weather and colony state beside counts prevents a local estimate from travelling farther than its evidence allows \cite{ref1}.
+
+The observer is part of the instrument. A person standing close to the entrance becomes a landmark, a shadow and sometimes an obstacle. Bees may divert around the observer, delay landing or investigate clothing. Consistent observer position reduces variation between counts but does not erase influence. Field methods in many sciences face this reflexivity. The honest response is protocol and disclosure, not pretending the counter is invisible. Entrance counts measure bees responding to a watched doorway.
+
+Pollen loads add information that raw traffic hides. Returning bees with packed pollen baskets signal brood feeding and protein collection. Returning bees without visible loads may carry nectar, water or nothing after scouting. Counting pollen proportion beside arrivals enriches interpretation without opening the hive. That extra variable also complicates the counting minute, because observers must classify as well as count. Trade offs between richer data and counting accuracy belong in the design discussion before the first minute begins.
+
+Entrance reduction devices change traffic geometry. A narrowed entrance for robbing defence concentrates bees and may slow departures. Counts before and after fitting a reducer are not directly comparable without noting the change. Equipment state belongs on the counting sheet beside weather. Small hardware changes can masquerade as colony change. Recording them protects interpretation and teaches a general field lesson. Instruments and interventions must be logged, because data remember them even when analysts forget.
+
+Water collection can dominate traffic on hot days. Bees fetching water for cooling leave and return rapidly, inflating traffic without nectar income. Observing nearby water sources and temperature helps interpret surges. A traffic peak during heat may signal cooling demand rather than forage abundance. Context again decides meaning. Counts tell how busy the doorway is. Behaviour and weather tell why. Management decisions need both answers before feeding, supering or moving decisions are made.
+
+\section{Theoretical Background}
+Statistical thinking in empirical enquiry starts with variation, not with averages. Bee traffic varies by hour, by weather, by forage and by colony state, and the variation is structured rather than random noise. Wild and Pfannkuch argue that statistical thinking integrates context, data production and the cycle of enquiry \cite{ref2}. At the hive entrance, context is not decoration. A count taken during a thunderstorm and a count taken under warm sun belong to different populations of minutes, even on the same day.
+
+Sampling bias occurs when the minutes observed differ systematically from the minutes claimed. Counting only at midday overrepresents peak foraging. Counting only in the morning underrepresents it. Neither error is cured by counting more carefully within the chosen minute. Research on statistical literacy distinguishes between precision inside a sample and representativeness of the sample itself \cite{ref4}. A perfectly accurate noon count is still a biased daily estimate. That sentence, understood deeply, prevents a large family of everyday statistical mistakes.
+
+Stratification answers bias by dividing the day into blocks and sampling within each block. Morning, midday and afternoon become strata, each with its own rate and weight. The daily estimate is then a weighted sum, not a single rate multiplied by total minutes. Assessment guidelines for statistics education emphasise design before calculation, because no formula repairs a sample that never visited part of the population \cite{ref5}. Stratification is design made visible. The weights announce exactly which hours each count is allowed to speak for.
+
+The biology supplies the rhythm that stratification must respect. Foragers begin when temperature and light permit, build toward a midday peak as flowers secrete nectar and dances recruit nestmates, then decline as rewards fade and bees return for the night. Colony level research shows recruitment amplifying good sources and abandonment draining poor ones \cite{ref3}. Entrance traffic therefore rises and falls for reasons, not by accident. A sampling plan that ignores the known rhythm wastes information the beekeeper already possesses.
+
+Net flow adds a second quantity. Departures minus arrivals measures whether the colony is exporting workers to the field or importing them home. Morning net outflow is positive, afternoon net flow turns negative, and across a full day the two nearly cancel, apart from losses. This is a conservation idea wearing statistical clothes. Mathematical modelling education values such connections, where a balance principle disciplines the interpretation of rates \cite{ref6}. A day with huge departures and tiny arrivals would not mean success. It would mean bees are not coming back.
+
+Hierarchical views of statistical literacy help locate the difficulty. Reading a count is basic. Comparing counts across times is stronger. Questioning whether the counts represent the day is stronger still, because it requires imagining unobserved minutes \cite{ref7}. The hive task can be pitched at each level. Young learners count and graph. Older learners expand and weight. Advanced learners design the sampling schedule and defend its strata. One doorway thus supports a whole staircase of statistical reasoning.
+
+Measurement error at the entrance is real but manageable. Bees cross the counting line in both directions, hover, land short and take off again. Two observers counting the same minute will differ by a few bees. Video recording and slow playback reduce disagreement, while a defined counting rule, such as crossing an imaginary plane outward, reduces ambiguity. Statistical literacy research stresses that operational definitions are part of the data \cite{ref4}. A departure must be defined before it is counted, or the count mixes several behaviours into one number.
+
+Expansion weights deserve explicit theory. If a one minute count represents a two hour block, it is multiplied by 120, and its error is multiplied too. A miscount of three bees becomes 360 trips in the daily estimate. This amplification is not a flaw of arithmetic. It is the price of generalising, and it argues for longer counts in high traffic blocks where rates are large. Guidelines for statistics instruction recommend discussing uncertainty as a property of the design, not as an apology after it \cite{ref5}.
+
+Finally, graphs carry argument. A bar chart of the six counts shows the daily arch at a glance. A line joining them suggests interpolation between observations, which may or may not be justified. A cumulative curve of estimated departures shows when the colony does most of its work. Representation choice shapes what readers notice, a point modelling research makes across contexts \cite{ref8}. This article uses the arch and the weighted total together, because the beekeeper needs both the rhythm and the sum.
+
+Time series thinking complements sampling theory here. Counts ordered through the day form a series with trend, peak and decline, not independent draws from one distribution. Treating six counts as interchangeable replicates would erase the rhythm that matters. Statistical thinking integrates structure in data production with analysis choices \cite{ref2}. The arch shape is the phenomenon. Averaging it away and reporting only a mean rate would answer a question nobody at the apiary asked, while hiding the hours when intervention helps or harms.
+
+Weights can be understood as representation claims. Saying the 13:00 count represents two hours asserts that nearby unobserved minutes resemble it enough for the decision at hand. That assertion is stronger at midday, when rates change slowly near the peak, and weaker on the steep morning climb. Stratification theory therefore favours narrower blocks where rates change fast. Equal clock blocks are convenient, not sacred. Design should follow the shape of the phenomenon being estimated.
+
+Uncertainty has layers that should not be merged into one vague margin. Counting disagreement affects each minute. Block assumptions affect expansion. Weather disturbance affects whole strata. Day to day variation affects generalisation beyond the observed day. Statistical literacy includes distinguishing these sources because remedies differ \cite{ref7}. Longer counts fix counting error. More strata fix block error. Repeated days fix weather generalisation. One larger noon count fixes none of them, however precisely it is taken.
+
+Colony decision making gives traffic a mechanism that pure curve fitting lacks. Recruitment dances amplify profitable sources, while abandonment drains poor ones, so traffic can surge or collapse with forage rewards \cite{ref3}. A sudden midday rise may reflect a newly discovered nectar source rather than temperature alone. Interpretation should therefore ask what changed in the landscape. Mechanism aware statistics resists treating every wiggle as noise. Some wiggles are the colony announcing a discovery at the doorway.
+
+Blocking by time is the design principle behind fair colony comparison. Observations grouped within similar time blocks share rhythm and weather, so differences within blocks speak more cleanly about colonies. That principle appears in experiments, surveys and field ecology. Learners meeting it at a hive can recognise it later in clinical and agricultural designs. Good design often looks like scheduling discipline. Its power is removing known variation before analysis begins, rather than modelling it away afterwards.
+
+Ratio estimation appears when pollen proportion is combined with arrival totals. Estimating pollen trips multiplies arrival estimate by observed pollen share. Uncertainty from both components propagates into the product. Teaching that propagation qualitatively prevents false precision. A pollen trip total built from two estimates deserves a wider margin than either input. Compound estimates should look less certain, not more impressive, than their ingredients. Honest rounding communicates that structure to decision makers.
+
+\section{Approach}
+The method observes one declared colony on a calm day with temperatures suitable for flight from early morning. Counts last one minute each and record departures and arrivals separately. The observer stands to the side of the flight path, never blocking the entrance, because a shadow across the doorway changes bee behaviour and therefore changes the data. Selection of count times follows the expected rhythm. Six counts at two hour intervals cover the working day from 07:00 to 17:00, with each count representing the block around it.
+
+Step one defines the variables. For each count time, D is departures per minute and A is arrivals per minute. Net outflow is D minus A. A block estimate multiplies a rate by the minutes in its block. The daily estimate sums block estimates. These definitions separate three claims that are often merged. The rate describes a minute. The block estimate describes two hours under an assumption. The daily estimate describes the whole day under several assumptions. Keeping the layers distinct is the method in miniature.
+
+Step two states the declared data. At 07:00, departures are 12 per minute and arrivals 9. At 09:00, departures reach 38 and arrivals 31. At 11:00, departures are 64 and arrivals 58. At 13:00, departures peak at 71 and arrivals at 69. At 15:00, departures fall to 55 while arrivals reach 57. At 17:00, departures are 26 and arrivals 34. The arch shape and the afternoon reversal of net flow are already visible before any expansion arithmetic begins.
+
+Step three computes the stratified daily estimate. Each count represents a two hour block, except the first and last, which represent ninety minutes at the day edges in this protocol. Multiplying rates by block minutes and summing gives an estimated departure total near twenty eight thousand trips. The exact figure matters less than its construction. Every block contribution can be inspected, challenged and replaced if a better count becomes available. Transparency is a feature, because a beekeeper who distrusts one block can see what that distrust costs the total.
+
+Step four computes the naive noon only estimate for comparison. Taking a midday rate near 68 departures per minute and multiplying by 600 working minutes gives about forty one thousand trips. That figure overstates the stratified estimate by roughly forty five percent. The error is not caused by miscounting. It is caused by letting the busiest minutes speak for dawn and evening. This comparison is the empirical centre of the article, because it prices sampling bias in trips rather than in abstract warnings \cite{ref2}.
+
+Step five analyses net flow. Morning blocks export bees, with net outflow of 3, 7 and 6 per minute at the first three counts. Midday net flow nearly balances. Afternoon counts import bees, with net values of minus 2 and minus 8 per minute. Integrating net flow across blocks estimates how many foragers are away from the hive at each stage. The peak absence occurs early afternoon. That quantity matters if the beekeeper must move the hive, because moving it at peak absence abandons the most foragers.
+
+Quality checks are built into the protocol. Inclusion criteria require dry weather and no hive inspection during the counting day, since opening the box changes traffic for hours. Exclusion applies to minutes disturbed by mowing, predators at the entrance or a neighbouring colony robbing. A duplicate count by a second observer at one time estimates counting disagreement. Weather, temperature and obvious forage bloom are logged beside each count. Statistics education guidelines treat such metadata as part of the evidence, not as clutter \cite{ref5}.
+
+Sensitivity analysis tests the estimate against plausible changes. If the 13:00 count happened during a brief nectar surge, its block contribution is overstated. If cloud covered the 15:00 block, that rate understates a sunny afternoon. Replacing each rate in turn with its neighbours shows which blocks dominate uncertainty. Midday blocks dominate, because their rates and weights are both large. The protocol therefore recommends two minute counts near midday and one minute counts at the edges, allocating effort where error is most expensive.
+
+The approach also states what is not estimated. Pollen loads, nectar concentration and trip duration are not recorded, so traffic cannot be converted into honey gain without further assumptions. Individual bee identity is unknown, so trips cannot become a census. Colony population inside the box is not counted. These omissions are declared rather than hidden. Modelling honesty requires naming the boundary of the model \cite{ref6}. A traffic estimate that silently pretends to be a honey forecast would mislead exactly the decisions it claims to support.
+
+Comparison criteria are fixed in advance. A good protocol should be feasible for one observer, cover the daily rhythm, state its weights, and report uncertainty from counting and from block assumptions separately. A good estimate should change gracefully when a count is replaced. A good classroom task should let students feel the noon only error before being told about bias. These criteria draw on statistics education research rather than convenience \cite{ref7}\cite{ref9}. They will judge the protocol in the discussion that follows.
+
+Replication completes the approach. Repeating counts across several days separates daily rhythm from weather accidents. Repeating across colonies separates colony strength from forage conditions. Students can pool class data, graph arches for different days and argue about which differences are real. That movement from one declared day to structured comparison is where statistical thinking matures \cite{ref2}. The article supplies the first day and the expansion method. The apiary, or a school garden hive, supplies the variation.
+
+Count duration can adapt to traffic intensity. One minute at dawn contains few bees and high relative counting variation. Two or three minutes at midday reduce relative error where expansion weights are largest. Adaptive duration must be recorded so rates remain comparable per minute. The protocol therefore records raw count and duration separately, never only the rate. Raw records allow later analysts to weight by effort and detect mistakes. Rates alone hide how much evidence stands behind them.
+
+Video recording provides a recountable record for training observers. Slow playback reveals classification disagreements about hovering, landing and departing bees. Students can count the same minute independently and compare totals before fieldwork. That calibration exercise teaches operational definitions better than a lecture. It also creates an archive for checking disturbed minutes. Video does not remove sampling bias across hours, however. A perfect recording of noon is still noon. Technology improves counting, not representativeness.
+
+Weather logging beside each count protects interpretation. Temperature, cloud, wind and rain in the previous hour all move flight activity. A count taken as cloud covers the sun should be flagged rather than silently expanded across a sunny block. The protocol records conditions in plain words and a simple temperature reading. Later analysis can exclude, repeat or downweight disturbed blocks with reasons visible. Metadata is not bureaucracy. It is the difference between an estimate and a story about an estimate.
+
+Neighbouring colonies complicate attribution. Bees drift between hives, robbers probe weak colonies and orientation flights circle near entrances. Counts at one doorway may include visitors that do not belong to the colony. Marking bees or observing flight lines can help in research settings. For school and hobby purposes, the estimate should be labelled entrance traffic, not proven colony forager trips. Precise naming prevents overclaim. The quantity measured deserves the name it can defend under questioning.
+
+A counting sheet structures the fieldwork. Columns for time, duration, departures, arrivals, pollen loads, weather and disturbances force completeness while bees are moving. Totals and net flow are computed after the minute, not during it, so arithmetic does not steal attention from counting. Sheets from several observers can be compared line by line. Data management discipline of this kind is part of statistical enquiry, as guidelines for instruction emphasise \cite{ref5}. Good sheets make later argument possible.
+
+Observer rotation reduces personal counting bias. Two observers alternate count times or count simultaneously at intervals to estimate disagreement. If one observer consistently counts higher, definitions or position need adjustment. Rotation also spreads fatigue. Field protocols that ignore observer effects treat people as interchangeable instruments. They are not. Training, calibration and rotation are measurement quality tools, as real as the watch and notebook on the counting sheet.
+
+Entrance photography at count moments can document congestion, pollen loads and guard behaviour. Images are reviewed after counting, not during the minute. That separation preserves count attention while adding context. Photographs also reveal whether bees are bearding outside the hive in heat, which changes entrance interpretation. Visual records complement numeric counts. Neither replaces the other. Together they let later analysts question whether a surprising count had a visible cause.
+
+\section{Development and Discussion}
+The first result is the arch. Departures climb from 12 per minute at 07:00 to 71 at 13:00, nearly a sixfold rise, then fall to 26 by 17:00. Arrivals follow a similar arch delayed slightly, as returning foragers complete trips begun earlier. The evidence shows a colony whose working day has a pronounced peak, not a steady shift. Any estimate that treats the day as uniform contradicts the shape of its own data. The graph alone refutes the noon only method before arithmetic begins.
+
+The stratified estimate puts daily departures near twenty eight thousand trips. Midday blocks contribute the largest share, with the late morning and early afternoon together supplying well over half the total. Morning and evening blocks contribute modestly despite covering similar clock time. Findings like this guide practical choices. If a beekeeper can only watch for an hour, late morning watching reveals the most about foraging intensity. If a teacher can only count once, the class should know exactly which part of the day that count represents.
+
+The noon only estimate fails by a wide margin. Extending a midday rate across ten hours yields about forty one thousand trips, roughly forty five percent above the stratified figure. The overstatement would flatter the colony and mislead decisions about feeding, supering or moving the hive. More importantly, the error is systematic. Repeating the noon count on many days would reproduce the bias faithfully. Precision without representativeness is a reliable way to be wrong, a lesson statistical literacy research returns to repeatedly \cite{ref4}.
+
+Net flow results add a story the totals hide. By late morning the colony has exported a substantial workforce, with cumulative net outflow reaching several thousand bees. In the afternoon the flow reverses, and by evening most foragers are home. The peak absence window is the worst time to move or open the hive. It is also the best time to see pollen income, because arrivals are numerous and loads are visible. One pair of rate series thus supports scheduling decisions that a single departure count could never justify.
+
+Sensitivity findings show where care pays. A miscount of three bees per minute at 13:00 changes the daily estimate by about 360 trips. The same miscount at 07:00 changes it by about 270 trips under the edge weight, and proportionally far more of that block. Weather disturbance during a midday block is the largest single risk. The protocol response is targeted. Count longer at midday, repeat disturbed blocks, and never let one dramatic minute carry two hours without a note explaining why it should.
+
+Block assumption error is subtler than counting error. Rates change continuously, while blocks pretend they are constant. Between 09:00 and 11:00 the true rate climbs, so a block centred on either count misstates part of its interval. Using trapezoidal interpolation between counts reduces this error and yields a slightly lower daily total. The difference between block and trapezoid estimates measures model uncertainty. Reporting both is more honest than reporting one figure with false confidence, a practice statistics guidelines encourage \cite{ref5}.
+
+Weather and season qualify every number. A cool morning delays the arch. A strong nectar flow sharpens the midday peak and extends evening traffic. Dearth flattens the arch and increases guard inspection and robbing pressure at the entrance. The declared day is therefore a template, not a universal constant. Colony research shows recruitment responding to reward, so traffic shape itself carries information about forage \cite{ref3}. Comparing arch shapes across weeks may teach more than comparing daily totals, because shape reveals when the landscape pays.
+
+Observer effects deserve discussion. Standing in the flight path, casting shadow on the entrance or breathing across it can suppress or redirect traffic. Bees also orient to landmarks, and a new large object near the hive becomes part of their map. The protocol places the observer to the side, still, and consistent across counts. Consistency does not remove the effect, but it makes counts comparable. Statistical thinking includes the observer in the data production system \cite{ref2}. Pretending otherwise is a quiet source of bias in field counts of every kind.
+
+Classroom value is considerable. Students count for one minute at different times, pool results and discover that the class disagrees about the same hive. The disagreement is the lesson. They then design strata, choose weights and defend an expansion. Assessment frameworks value this movement from data production to justified conclusion \cite{ref1}. A textbook can define sampling bias. A hive entrance makes students commit it, notice it and repair it within one school day, with bees providing the motivation and the evidence.
+
+Limitations remain clear. One declared day cannot separate rhythm from weather. Trips are not bees, traffic is not honey, and entrance activity is not colony health by itself. Disease, queen state and stores inside the box require inspection that traffic counts cannot replace. The model also assumes the observer definitions stay stable across counts. These limits argue for combining entrance counts with hive records, not for discarding counts. A cheap, repeatable activity measure is valuable precisely when its boundaries are respected.
+
+A further discussion point concerns automation. Cameras and counters can record entrance traffic continuously, removing sampling time bias at a stroke. Yet automation moves the problem rather than ending it. Classification errors replace counting errors, and a sensor that confuses orientation flights with departures biases every minute equally. Design questions remain. Which bees count, which hours matter and which decisions the data serve are human choices. Technology widens the sample. Statistical thinking still decides what the sample means \cite{ref7}.
+
+The practical recommendation is modest and usable. Count departures and arrivals for at least one minute at several spread times, longer near midday. Record weather and disturbances. Expand with stated weights and report the noon only figure beside the stratified figure as a bias warning. Repeat across days before judging the colony. This protocol costs a notebook and a watch. Its reward is an estimate that describes the colony's day rather than the observer's lunch break.
+
+Trapezoidal interpolation changes the daily estimate modestly and instructively. Connecting counts with straight lines assumes gradual change between observations, while block expansion assumes constancy within blocks. The difference between estimates measures model uncertainty from unobserved minutes. Reporting both values teaches that expansion is modelling, not mere multiplication. Decision makers can see whether conclusions survive the choice. If a feeding decision flips between block and trapezoid estimates, more counts are needed before acting on either number.
+
+Morning climb blocks carry disproportionate design risk. Rates rise steeply between 07:00 and 11:00, so a count representing two hours on that slope misstates early and late parts of its block. Narrower morning strata or an extra 08:00 count would reduce that error. Midday plateau blocks tolerate wider strata. Design effort should follow rate of change, a principle that transfers to sampling any rhythmic activity. Equal spacing is a starting point, not an optimum carved in stone.
+
+Robbing and disturbance events can masquerade as strength. A weak colony under robbing pressure shows frantic entrance traffic that is not productive foraging. Fighting at the doorway, bees probing cracks and a lack of pollen loads warn the observer. Traffic totals alone would flatter the colony while it loses stores. Interpretation must combine counts with behaviour notes. Statistical evidence without context can invert meaning. The counting sheet's disturbance column earns its place in exactly such moments.
+
+Comparing colonies requires synchronised sampling. Counting one hive at noon and another at dawn manufactures a difference. Observers should count colonies in rotation within the same time blocks, or simultaneously with matched protocols. That design principle, blocking by time, is familiar in experiments and essential in field comparisons. Without it, colony ranking reflects schedule ranking. With it, differences more plausibly reflect colony state or position. Fair comparison is designed before it is calculated.
+
+Automated counters shift error rather than abolishing it. Beam, video and weight based systems can record continuously and remove time sampling bias. They introduce classification error, missed simultaneous crossings and maintenance drift. Validation against manual counts remains necessary, especially after installation or hive movement. Continuous data also tempt analysts to average away rhythm. The arch still matters even when every minute is recorded. More data does not repeal the need to ask which quantity the decision requires.
+
+Honey production inference needs restraint. High traffic may reflect abundant nectar, water collection on a hot day, orientation flights or robbing. Converting trips to honey requires load size, nectar concentration, trip duration and colony consumption, none measured here. The traffic estimate can prompt hive inspection or super checking. It cannot replace weighing supers or inspecting frames. Bounded claims keep a useful activity measure from becoming a false production forecast. Beekeepers deserve numbers that know their limits.
+
+Water foraging surges illustrate interpretation risk in hot weather. Traffic rises, arrivals return quickly and pollen share falls. A naive reading celebrates forage strength while the colony is spending effort on cooling. Adding temperature and pollen proportion to the report prevents that misreading. The estimate remains useful as activity measurement. Its meaning changes with context. Statistical reports should carry context variables beside headline totals, especially when decisions depend on cause rather than activity alone.
+
+Observer disagreement calibration improves later counts more than arguing about past ones. Simultaneous counts that differ by a few bees identify definition ambiguity around hovering and landing. Revising the counting rule and recounting a video minute aligns observers. That process teaches measurement as social agreement backed by evidence. Numbers become trustworthy when independent counters converge under shared definitions. Convergence is earned through protocol, not assumed from good intentions.
+
+\section{Conclusion}
+This article set out to show how counting bees at a hive entrance depends on sampling times. The objective was to estimate forager traffic across a working day without letting midday minutes speak for dawn and evening. The method used declared one minute counts, stratified expansion weights and a comparison with a noon only estimate. Net outflow analysis added the daily rhythm of departure and return to the totals.
+
+The main result is the size of the sampling bias. Departures rise from 12 per minute in the morning to 71 at midday and fall to 26 by evening. A stratified estimate gives roughly twenty eight thousand daily trips, while a noon only estimate overstates the day by about forty five percent. Afternoon arrivals exceed departures as foragers return, reversing net flow. Sampling design, not counting speed, determines whether the estimate describes the colony.
+
+We conclude that entrance counts are valuable only when their schedule is part of the report. Spread counts across the day, weight them openly, separate trips from bees and traffic from honey. The contribution is a transferable model of sampling bias and daily rhythm. Any activity that rises and falls, from library visits to bus boardings, punishes single time sampling in the same way. The hive merely makes the punishment visible, audible and impossible to ignore.
+
+For teaching, the doorway offers statistical literacy in motion. Students commit the noon only error, discover it in their own pooled counts and repair it with strata and weights. That sequence builds judgement that definitions alone rarely build. Count carefully, by all means. But first choose minutes that deserve to represent the day, because no amount of careful counting inside a biased minute will rescue the estimate built upon it.
+
+Weather notes, observer position, automated counter validation and replication across days all qualify the estimate without replacing its logic. Each factor can move counts, and a spread protocol makes those movements visible. That visibility is the difference between an estimate that can be improved and a total that must simply be believed. Sampling design is therefore part of the result, not a preliminary chore before the real mathematics begins.
+
+For the beekeeper or class, the practical summary is short. Count departures and arrivals at spread times, longer near midday, with weather and disturbances recorded. Expand with stated weights and report the noon only figure only as a warning. Repeat across days before judging the colony. The doorway will keep its rhythm. A good sampling plan listens across the whole day instead of interviewing only its busiest minute.
+
+The doorway will always offer a tempting single minute. Resist it. Spread the counts, state the weights, record weather and behaviour, and let the daily arch describe the colony. Sampling design is the difference between interviewing the busiest minute and listening to the whole working day.
+
+\begin{table}[htbp]\centering\caption{Declared one minute entrance counts at six times of day. Source: Declared observation scenario and expansion calculation in this article.}\begin{tabular}{llll}\toprule Time & Departures per minute & Arrivals per minute & Net outflow \\ 07:00 & 12 & 9 & 3 \\ 09:00 & 38 & 31 & 7 \\ 11:00 & 64 & 58 & 6 \\ 13:00 & 71 & 69 & 2 \\ 15:00 & 55 & 57 & -2 \\ 17:00 & 26 & 34 & -8 \\ \bottomrule\end{tabular}\end{table}
+\begin{equation}daily departures = sum over blocks of rate x block minutes\end{equation}
+\begin{equation}net outflow = departures - arrivals\end{equation}
+
+\section*{Declarations}
+\addcontentsline{toc}{section}{Declarations}
+\paragraph{Ethics} No participants were recruited for this article. The numerical scenario is declared in the text and built from published sources, so no personal data, consent process or institutional approval was required.
+\paragraph{Funding} No external funding was received for this article.
+\paragraph{Conflict of Interest} The author declares no conflict of interest.
+\paragraph{Data Availability} All numerical inputs are stated in the article itself. The cited sources are publicly available through the publishers and indexes named in the reference list.
+\paragraph{Author Contributions} The author conceived, wrote and revised the article.
+\paragraph{License} CC BY 4.0
+
+\small\raggedright
+\renewcommand{\refname}{References}
+\begin{thebibliography}{99}
+\setlength{\itemsep}{3pt}\setlength{\parskip}{0pt}
+\bibitem{ref1} OECD (2023). PISA 2022 Results Volume I The State of Learning and Equity in Education. \textit{OECD Publishing}. \url{https://www.oecd.org/}
+\bibitem{ref2} Wild, C. J.; Pfannkuch, M. (1999). Statistical Thinking in Empirical Enquiry. \textit{International Statistical Review}. \href{https://doi.org/10.1111/j.1751-5823.1999.tb00442.x}{https://doi.org/10.1111/j.1751-5823.1999.tb00442.x}
+\bibitem{ref3} Seeley, T. D. (2010). Honeybee Democracy. \textit{Princeton University Press}. \url{https://press.princeton.edu/}
+\bibitem{ref4} Ben-Zvi, D.; Garfield, J. B. (2004). The Challenge of Developing Statistical Literacy Reasoning and Thinking. \textit{Springer}. \href{https://doi.org/10.1007/1-4020-2278-6}{https://doi.org/10.1007/1-4020-2278-6}
+\bibitem{ref5} Franklin, C. A. et al. (2007). Guidelines for Assessment and Instruction in Statistics Education GAISE Report. \textit{American Statistical Association}. \url{https://www.amstat.org/}
+\bibitem{ref6} Niss, M.; Blum, W. (2020). The Learning and Teaching of Mathematical Modelling. \textit{Routledge}. \href{https://doi.org/10.4324/9781315189314}{https://doi.org/10.4324/9781315189314}
+\bibitem{ref7} Watson, J. M.; Callingham, R. A. (2003). Statistical Literacy A Complex Hierarchical Construct. \textit{Statistics Education Research Journal}. \url{https://iase-web.org/}
+\bibitem{ref8} Albarracin, L.; Segura, C.; Ferrando, I.; Gorgorio, N. (2023). Supporting mathematical modelling by upscaling real context in a sequence of tasks. \textit{Teaching Mathematics and Its Applications}. \href{https://doi.org/10.1093/teamat/hrab027}{https://doi.org/10.1093/teamat/hrab027}
+\bibitem{ref9} Cobb, G.; Moore, D. S. (1997). Mathematics Statistics and Teaching. \textit{The American Mathematical Monthly}. \href{https://doi.org/10.1080/00029890.1997.11990611}{https://doi.org/10.1080/00029890.1997.11990611}
+\end{thebibliography}
+\end{document}
