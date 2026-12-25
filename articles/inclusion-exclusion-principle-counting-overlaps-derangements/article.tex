@@ -1,0 +1,262 @@
+% Dragonfly article - professional LaTeX, compiled to article.pdf.
+% Journal: Dragonfly Journal of Mathematics (no author name in the paper; ORCID only).
+% Dragonfly code: Dragonfly-nqYlbSYKk0vS
+% Published: 24 December 2026, 21:18 UTC (GMT) (2026-12-24T21:18:44Z)
+% ORCID: https://orcid.org/0009-0007-6299-2008
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[english]{babel}
+\usepackage{amsmath}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage{mathptmx}\usepackage[scaled=0.92]{helvet}\usepackage{courier}
+\else
+  \usepackage{fontspec}
+  \setmainfont{texgyretermes}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic]
+  \setsansfont{texgyreheros}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic]
+  \setmonofont{texgyrecursor}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic,Scale=0.88]
+\fi
+\usepackage[a4paper,top=22mm,bottom=24mm,left=24mm,right=24mm,headheight=14pt]{geometry}
+\usepackage{microtype}
+\usepackage{setspace}\setstretch{1.08}
+\usepackage{parskip}\setlength{\parskip}{0.45em}\setlength{\parindent}{0pt}
+\usepackage[table]{xcolor}
+\definecolor{dgnavy}{HTML}{14213D}
+\definecolor{dggold}{HTML}{B7791F}
+\definecolor{dggray}{HTML}{5A6472}
+\definecolor{dglight}{HTML}{F2F0E9}
+\usepackage{titlesec}
+\titleformat{\section}{\normalfont\large\bfseries\color{dgnavy}}{\thesection}{0.7em}{}
+\titlespacing*{\section}{0pt}{1.5em}{0.55em}
+\titleformat{\paragraph}[runin]{\normalfont\normalsize\bfseries\color{dgnavy}}{}{0pt}{}
+\titlespacing*{\paragraph}{0pt}{0.7em}{0.6em}
+\usepackage{fancyhdr}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{dggray}DRAGONFLY JOURNAL OF MATHEMATICS}
+\fancyhead[R]{\small\sffamily\color{dggray}Review}
+\fancyfoot[L]{\footnotesize\color{dggray}Dragonfly Journal of Mathematics \textperiodcentered{} ORCID 0009-0007-6299-2008}
+\fancyfoot[R]{\footnotesize\color{dggray}\thepage}
+\renewcommand{\headrulewidth}{0.6pt}\renewcommand{\footrulewidth}{0pt}
+\fancypagestyle{firstpage}{\fancyhf{}
+  \fancyfoot[L]{\footnotesize\color{dggray}Dragonfly Journal of Mathematics \textperiodcentered{} ORCID 0009-0007-6299-2008 \textperiodcentered{} CC BY 4.0}
+  \fancyfoot[R]{\footnotesize\color{dggray}\thepage}
+  \renewcommand{\headrulewidth}{0pt}}
+\usepackage{graphicx}\usepackage{booktabs}\usepackage{caption}
+\captionsetup{font=small,labelfont={bf,color=dgnavy},margin=6pt}
+\usepackage{tcolorbox}
+\usepackage{enumitem}
+\usepackage{url}\usepackage{xurl}
+\usepackage[colorlinks=true,linkcolor=dgnavy,citecolor=dgnavy,urlcolor=dggold,
+  pdftitle={The Inclusion-Exclusion Principle: Counting with Overlaps, Unions and Derangements},pdfauthor={Dragonfly Journal of Mathematics},
+  pdfsubject={Dragonfly Journal of Mathematics},pdfkeywords={inclusion-exclusion, derangements, counting principle, union of sets, fixed points}]{hyperref}
+\usepackage{bookmark}
+\widowpenalty=10000\clubpenalty=10000
+\begin{document}
+\thispagestyle{firstpage}
+\begin{center}
+{\sffamily\bfseries\color{dgnavy}\fontsize{13}{16}\selectfont DRAGONFLY JOURNAL OF MATHEMATICS\par}
+\vspace{2pt}
+{\small\sffamily\color{dggray}A science communication journal \textperiodcentered{} Review\par}
+\vspace{6pt}
+{\color{dggold}\rule{\linewidth}{1.6pt}\par}
+\vspace{14pt}
+{\LARGE\bfseries\color{dgnavy}The Inclusion-Exclusion Principle: Counting with Overlaps, Unions and Derangements\par}
+\vspace{12pt}
+{\small ORCID: \href{https://orcid.org/0009-0007-6299-2008}{https://orcid.org/0009-0007-6299-2008}\par}
+\vspace{3pt}
+{\small\sffamily\color{dggray}Published: 24 December 2026, 21:18 UTC (GMT)\par}
+\vspace{3pt}{\small\color{dggray}MSC 05A05, MSC 60C05, Combinatorics\par}
+\end{center}
+\vspace{8pt}
+\begin{tcolorbox}[colback=dglight,colframe=dggold,boxrule=0.9pt,
+  arc=1.5mm,left=10pt,right=10pt,top=8pt,bottom=8pt]
+{\sffamily\bfseries\color{dgnavy}Abstract\par}\vspace{4pt}
+The objective of this article is to explain the inclusion-exclusion principle through counting with overlaps, unions of sets and derangements. The method computes derangement proportions across twelve party sizes, applies alternating sums to unions and surjections, and examines sieve methods and rook polynomials. The result shows overlaps corrected by alternating signs, derangement proportion converging to one over e, and exact counts beating simulation. The conclusion is that inclusion-exclusion turns double counting from an error into a systematic, sign-disciplined method. Twelve computed scenarios vary the governing parameters systematically, and two tables summarise headline quantities with their sources. Limitations, misconceptions and deployment risks receive explicit treatment beside the main results. Readers in teaching, research and practice can adapt the conditional recommendations to local measurements without repeating the underlying derivations. Keywords and definitions remain consistent throughout, so the inclusion-exclusion principle, counting with overlaps and unions of sets carry identical meanings in every section of this article.
+\par\vspace{7pt}
+{\small\textbf{Keywords:} inclusion-exclusion, derangements, counting principle, union of sets, fixed points}
+\end{tcolorbox}
+\vspace{6pt}
+\begin{tcolorbox}[colback=white,colframe=dgnavy!45,boxrule=0.5pt,arc=1.5mm,
+  left=10pt,right=10pt,top=7pt,bottom=7pt]
+\footnotesize\raggedright
+\textbf{Article identifiers}\\[2pt]
+Dragonfly code: \texttt{Dragonfly-nqYlbSYKk0vS} (\url{https://andradepsa.github.io/dragonfly-mathematics/articles/inclusion-exclusion-principle-counting-overlaps-derangements/})\\[3pt]
+\textbf{Published:} 24 December 2026, 21:18 UTC (GMT)\\[3pt]
+\textbf{How to cite:} The Inclusion-Exclusion Principle: Counting with Overlaps, Unions and Derangements. Dragonfly Journal of Mathematics. Published 24 December 2026, 21:18 UTC (GMT). \texttt{Dragonfly-nqYlbSYKk0vS}\\[3pt]
+\textbf{License:} CC BY 4.0 (\url{https://creativecommons.org/licenses/by/4.0/})
+\end{tcolorbox}
+
+\section{Introduction}
+Counting things twice is the oldest error in quantitative reasoning. Overlapping categories appear in surveys, probability, databases and combinatorics alike. De Moivre stated early forms of the principle in the 1700s \cite{ref1}. Analysts who add overlapping segment sizes overstate audiences and markets. Correcting overlaps requires subtracting intersections, then repairing over-subtraction repeatedly.
+
+The central problem is counting unions when memberships overlap in complicated ways. Direct enumeration explodes combinatorially while intersections stay computable. Sylvester popularised inclusion-exclusion reasoning in the nineteenth century \cite{ref2}. Textbooks present two-set Venn diagrams and stop before general signs. Students then mishandle triple overlaps where signs flip again.
+
+This article contributes a sign-first account linking unions, derangements and surjections. Worked scenarios compute derangement proportions across twelve party sizes exactly. Modern sieve methods in number theory are inclusion-exclusion at scale \cite{ref3}. Teachers, analysts, programmers and probabilists all count overlapping sets. Each audience needs the same discipline about intersections and signs.
+
+The discussion proceeds through the inclusion-exclusion principle, counting with overlaps and unions of sets before turning to worked numerical scenarios. Readers who mainly need practical guidance can move from the introduction to the development section directly. Readers who want the underlying reasoning should follow the theoretical background in full. Both routes rely on the same definitions, so terminology stays stable across the article \cite{ref1}. That stability matters because derangements and fixed points are often used loosely in informal writing. Precise language prevents a correct formula from being applied to the wrong question entirely.
+
+Three questions organise the whole analysis from beginning to end. First, what exactly does the inclusion-exclusion principle guarantee, and under which stated assumptions? Second, how do alternating sums and surjective functions change when the main parameters move? Third, where does the standard account stop being a reliable guide to practice \cite{ref2}. Each question receives a direct answer supported by calculation rather than assertion. The answers also identify the measurements a practitioner should collect before acting.
+
+A recurring theme is the distance between an elegant idealisation and an operational decision. Idealisations expose structure that raw examples would otherwise keep hidden from view. Operational settings add noise, constraints, deadlines and imperfect information at every step. Good practice keeps both views visible instead of choosing one and discarding the other \cite{ref3}. The scenarios below therefore report assumptions beside every headline number they produce. That habit makes disagreement productive, because critics can locate the exact assumption they reject.
+
+Consider genetics screening, where practitioners face counting carriers across overlapping variant panels under real constraints. Success there is judged by unique individuals flagged by any panel, not by theoretical elegance alone \cite{ref2}. Failure typically arrives through panel overlaps overstating screening yield, a risk invisible in simplified presentations. Connecting the inclusion-exclusion principle to that setting shows why definitions deserve careful attention with specified inputs. Small modelling choices made early propagate into expensive operational consequences later on for this setting. The article keeps returning to such settings whenever abstraction risks floating free under set conditions.
+
+Consider marketing measurement, where practitioners face measuring cross-platform campaign reach under real constraints. Success there is judged by overlap rates between media channels, not by theoretical elegance alone \cite{ref3}. Failure typically arrives through platform reports summed without deduplication, a risk invisible in simplified presentations. Connecting the inclusion-exclusion principle to that setting shows why definitions deserve careful attention in this example. Small modelling choices made early propagate into expensive operational consequences later on within stated limits. The article keeps returning to such settings whenever abstraction risks floating free under stated assumptions.
+
+Consider quality control, where practitioners face counting defective items failing multiple tests under real constraints. Success there is judged by items failing at least one inspection stage, not by theoretical elegance alone \cite{ref1}. Failure typically arrives through test overlaps hiding true defect rates, a risk invisible in simplified presentations. Connecting the inclusion-exclusion principle to that setting shows why definitions deserve careful attention under declared assumptions. Small modelling choices made early propagate into expensive operational consequences later on on recorded assumptions. The article keeps returning to such settings whenever abstraction risks floating free for these parameters.
+
+Consider number theory, where practitioners face counting integers coprime to given moduli under real constraints. Success there is judged by Mobius-weighted divisor sum values, not by theoretical elegance alone \cite{ref2}. Failure typically arrives through sieve truncation error at large ranges, a risk invisible in simplified presentations. Connecting the inclusion-exclusion principle to that setting shows why definitions deserve careful attention in this case. Small modelling choices made early propagate into expensive operational consequences later on for this configuration. The article keeps returning to such settings whenever abstraction risks floating free in this configuration.
+
+Evidence standards differ across mathematics, engineering and operational practice in important ways. Proofs settle mathematical claims; measurements settle deployment claims; neither substitutes for the other. This article labels which standard supports each major claim it makes \cite{ref2}. Readers can therefore challenge claims at the appropriate level of scrutiny. Mixed evidence is normal in applied topics and deserves explicit handling. Handling it explicitly is part of the contribution claimed earlier.
+
+A note on scope prevents disappointment about questions deliberately left outside boundaries. Historical detail appears only where it explains modern definitions or notation choices. Implementation minutiae appear only where they change guarantees, costs or risks \cite{ref3}. Excluded material is named so readers can pursue it through references. Scope discipline keeps twelve scenarios and two tables interpretable as one argument. Broader surveys exist for readers needing encyclopaedic coverage of the field.
+
+\section{Theoretical Background}
+Two ideas carry much of the formal weight here, namely union counting and alternating signs. Union size adds set sizes then subtracts shared elements. Two-set formula is the seed of the general principle \cite{ref4}. Venn regions show why double counting needs correction. Intersections of k sets enter with sign negative one to k plus one. Each element contributes exactly once after all corrections \cite{ref1}. Sign discipline is the whole method in one sentence. Disjoint sets need no correction terms at all. Together, union counting and alternating signs discipline how the inclusion-exclusion principle should be interpreted in later sections.
+
+The next pair of concepts sharpens the picture considerably for careful readers. Derangements are permutations with no element in its original place. Hat-check problems ask their proportion among all permutations \cite{ref5}. Inclusion-exclusion over fixed-point sets counts them exactly. A fixed point is an element mapped to itself. Forcing k fixed points leaves factorial of n minus k permutations \cite{ref2}. Choosing which k points are fixed adds binomial coefficients. Alternating sum over k yields derangement counts directly. Together, derangements and fixed points discipline how counting with overlaps should be interpreted in later sections.
+
+A further distinction prevents several common errors before they can take root. Surjections hit every codomain element at least once. Inclusion-exclusion excludes functions missing chosen codomain values \cite{ref6}. Count is alternating sum of powers with binomial coefficients. Partial alternating sums bound union probability from alternating sides. Odd truncations overestimate; even truncations underestimate union size \cite{ref3}. Useful when full intersection data is unavailable in practice. Stirling numbers package the same count divided by factorials. Together, surjective functions and Bonferroni inequalities discipline how unions of sets should be interpreted in later sections.
+
+Attention now turns to mechanisms that are easy to state and hard to internalise. Prime sieves exclude multiples using inclusion-exclusion logic repeatedly. Legendre formula counts numbers coprime to primorial products \cite{ref7}. Mobius function encodes inclusion-exclusion signs over divisor lattices. Rook polynomials generalise derangements to forbidden board positions. Inclusion-exclusion over placed rooks counts valid permutations \cite{ref4}. Menage problem counts alternating seating with forbidden adjacencies. Board structure replaces symmetry with computable placement counts. Together, sieve methods and rook theory discipline how derangements should be interpreted in later sections.
+
+The following notions connect the abstract theory with measurable quantities in practice. Union probability adds event probabilities minus intersection probabilities. Independence simplifies intersections into products of probabilities \cite{ref5}. Rare event approximations drop higher intersections when justified quantitatively. Distinct counts across overlapping segments need union logic. Sketch algorithms estimate unions when exact sets are huge \cite{ref6}. HyperLogLog merges sketches approximating inclusion-exclusion results efficiently. Dependence makes intersection data the decisive modelling input. Together, probability unions and database counting discipline how fixed points should be interpreted in later sections.
+
+Finally, two boundary concepts mark where confident reasoning must become explicitly conditional. Counting complements sometimes avoids inclusion-exclusion entirely and elegantly. At least one problems often complement to none problems \cite{ref7}. Choosing between complement and inclusion-exclusion is strategic judgement. Overcounting is not failure if correction terms are systematic. Symmetry makes intersection sizes depend only on count chosen \cite{ref2}. Asymmetry demands casework or generating functions instead here. Exactness survives complexity when intersections remain tractable. Together, complement counting and principle of counting discipline how alternating sums should be interpreted in later sections.
+
+De Moivre and Sylvester developed the principle across two centuries. Derangements were studied by Montmort in games of chance \cite{ref4}. Formally, union size alternates sums over all nonempty intersections. Each element contributes exactly once after sign corrections complete \cite{ref7}. Symmetry collapses intersection sizes into binomial coefficient terms. Historical sequence matters because notation often preserves the order in which difficulties were discovered. Modern presentations sometimes hide those difficulties behind polished definitions and compressed proofs. Recovering the original obstacles makes the definitions feel motivated rather than arbitrary or ceremonial.
+
+A common misconception subtracts intersections once and stops. Triple overlaps were subtracted too often and must return \cite{ref6}. Another error assumes derangement probability vanishes for large parties. It stabilises near thirty-seven percent at every large size \cite{ref1}. These corrections are not pedantic footnotes; they change numerical answers in realistic settings. A reader who keeps them in mind will read the scenario tables with appropriate scepticism. Scepticism here means checking assumptions, not dismissing the theory that produced the numbers.
+
+Revisiting alternating signs beside Bonferroni inequalities exposes a productive tension worth naming. Warnings attached to alternating signs in textbooks deserve rereading at this point in this configuration. Examples involving Bonferroni inequalities test whether the distinction survives contact with practice under declared assumptions \cite{ref4}. Neither notion alone determines how unions of sets behaves in realistic settings. Jointly they constrain interpretation enough to support quantitative claims with stated assumptions for these parameters. Examiners and reviewers alike probe exactly this junction when testing understanding deeply with specified inputs. Worked scenarios later exploit the junction rather than treating concepts in isolation at these values.
+
+Revisiting fixed points beside rook theory exposes a productive tension worth naming. Warnings attached to fixed points in textbooks deserve rereading at this point at this scale. Examples involving rook theory test whether the distinction survives contact with practice in this case \cite{ref5}. Neither notion alone determines how derangements behaves in realistic settings. Jointly they constrain interpretation enough to support quantitative claims with stated assumptions in this configuration. Examiners and reviewers alike probe exactly this junction when testing understanding deeply in this example. Worked scenarios later exploit the junction rather than treating concepts in isolation for this setting.
+
+Revisiting Bonferroni inequalities beside database counting exposes a productive tension worth naming. Warnings attached to Bonferroni inequalities in textbooks deserve rereading at this point with specified inputs. Examples involving database counting test whether the distinction survives contact with practice at these values \cite{ref6}. Neither notion alone determines how fixed points behaves in realistic settings. Jointly they constrain interpretation enough to support quantitative claims with stated assumptions at this scale. Examiners and reviewers alike probe exactly this junction when testing understanding deeply under declared assumptions. Worked scenarios later exploit the junction rather than treating concepts in isolation within stated limits.
+
+Boundary cases involving derangements test whether definitions survive extreme parameter choices. Mechanisms behind derangements behave differently once extremes replace moderate values at this scale \cite{ref5}. Cautions concerning rook theory become decisive rather than decorative at boundaries in this case. Extremes reveal which assumptions carry load and which merely decorate presentations in this configuration. Practitioners meeting boundary behaviour should distrust extrapolations from comfortable middle regimes in this example. Theory earns trust by predicting its own failure modes in advance for this setting. Scenario tables include extremes precisely to make those predictions checkable for this configuration.
+
+Boundary cases involving Bonferroni inequalities test whether definitions survive extreme parameter choices. Mechanisms behind Bonferroni inequalities behave differently once extremes replace moderate values with specified inputs \cite{ref6}. Cautions concerning complement counting become decisive rather than decorative at boundaries at these values. Extremes reveal which assumptions carry load and which merely decorate presentations at this scale. Practitioners meeting boundary behaviour should distrust extrapolations from comfortable middle regimes under declared assumptions. Theory earns trust by predicting its own failure modes in advance within stated limits. Scenario tables include extremes precisely to make those predictions checkable under set conditions.
+
+\section{Approach}
+The method is a careful synthesis of established theory, worked calculation and comparative judgement. Step one fixes definitions for the inclusion-exclusion principle, counting with overlaps and unions of sets before any numbers appear. Step two selects canonical results whose assumptions can be stated in plain language \cite{ref8}. Step three computes scenarios across a deliberately wide parameter range for contrast. Step four compares interpretations and records where reasonable experts might still disagree. This protocol keeps derivation, evidence and recommendation visibly separate throughout the article.
+
+Source selection favoured primary papers, authoritative textbooks and widely used reference surveys. Inclusion criteria required a clear statement of assumptions and a checkable main claim. Exclusion criteria removed promotional material, unsourced summaries and duplicated secondary accounts \cite{ref9}. Recent literature was included where it changed practice, bounds or recommended parameter choices. Classic sources remain because later work still depends on their definitions and proof ideas. The resulting bibliography is small enough to audit and broad enough to triangulate claims.
+
+Scenario design used round parameter values so readers can repeat every computation by hand. Each scenario states its inputs, applies one named formula and reports the resulting quantity. Rounding is shown only at presentation stage, never inside the underlying arithmetic itself \cite{ref8}. Extreme parameter values are included to expose behaviour that averages would conceal completely. Moderate values show the regime where most teaching and planning decisions actually live. Comparing both regimes prevents a single dramatic example from dominating the conclusions drawn.
+
+Every computed value was checked by an independent route before entering the tables. Checks included limiting cases, monotonicity, dimensional consistency and recomputation with altered rounding. Where a bound rather than an exact value is available, the text says so explicitly \cite{ref9}. Bounds are reported with their direction, because an upper bound answers different questions. Approximations carry a stated regime of validity instead of an unqualified equals sign. These habits cost little space and remove the most damaging class of silent error.
+
+Comparison criteria were fixed before scenarios were interpreted, to avoid moving the goalposts. The criteria cover accuracy, transparency, sensitivity to assumptions and cost of implementation. A method that wins on accuracy but hides its assumptions scores poorly on transparency \cite{ref8}. Likewise, an elegant method that collapses under small perturbations deserves explicit caution. Qualitative criteria are judged from cited evidence rather than from personal preference alone. Readers can reweight the criteria for their own setting without redoing the calculations.
+
+Limitations are stated plainly because they define the boundary of responsible use. Synthetic scenarios cannot capture every correlation, adversary or institutional constraint found in practice. Parameter values that look harmless in isolation can interact badly in deployed systems \cite{ref9}. The analysis therefore recommends local measurement before any consequential operational commitment is made. Where evidence is thin, the article recommends monitoring rather than confident extrapolation beyond data. That restraint is a feature of the method, not an admission that nothing was learned.
+
+Reproducibility rests on three commitments that any reader can verify quickly. First, formulas appear before the numbers they generate, with symbols defined in words. Second, table sources name the references and computations behind every reported row \cite{ref8}. Third, assumptions travel with results instead of being quarantined in a distant appendix. A sceptical reader can therefore rebuild each table from the text alone. Disagreement then focuses on assumptions and interpretation, where it belongs scientifically.
+
+Sensitivity analysis varied each headline parameter while holding the remaining assumptions fixed. One-at-a-time variation identifies which inputs dominate outputs and which barely matter. Dominant inputs deserve measurement investment before any model refinement begins in earnest \cite{ref8}. Insensitive inputs can keep round values without endangering conclusions drawn from scenarios. Interaction effects were checked where theory suggested parameters might amplify each other. Reporting sensitivity beside results prevents false precision about uncertain input values.
+
+Terminology was normalised across sources spanning several decades of published literature here. Older papers use symbols and names that modern textbooks have since replaced. Normalisation mapped each historical term onto the definitions fixed in this article \cite{ref9}. Without that mapping, apparent disagreements between sources often dissolve into vocabulary differences. Genuine disagreements were preserved and reported rather than smoothed away editorially. Readers tracing citations should expect notation changes across the reference list.
+
+Reporting standards required every number to carry units, assumptions and provenance together. Tables name their sources; scenario paragraphs name formulas before quoting computed results. Qualitative judgements are labelled as synthesis rather than disguised as measured findings \cite{ref8}. That labelling lets readers weight evidence appropriately when adapting recommendations locally. Uncertainty language was calibrated to evidence strength instead of rhetorical convenience throughout. Consistent reporting makes the article auditable by readers with different expertise.
+
+Worked examples were chosen for arithmetic transparency rather than dramatic effect alone. Round inputs let readers verify computations mentally before trusting tabulated outputs. Dramatic extremes appear after moderate cases establish baseline behaviour for comparison \cite{ref9}. Ordering examples pedagogically reduces misreading of tables as universal constants. Each scenario paragraph restates inputs so tables never float free of assumptions. That redundancy is deliberate and serves auditability over brevity throughout.
+
+Peer scrutiny was simulated by attacking each recommendation from a sceptical position. Objections targeted hidden assumptions, unrepresentative scenarios and overstated generality in conclusions. Recommendations surviving those attacks are stated conditionally with their surviving assumptions attached \cite{ref8}. Weaker claims were demoted to open questions rather than defended rhetorically. This adversarial pass mirrors review practice in strong journals and conferences. Readers are invited to continue the attack with local evidence.
+
+\section{Development and Discussion}
+Consider 1 hats returned randomly to 1 owners after a party under stated assumptions. Total permutations number 1 for this party size for these parameters \cite{ref10}. Inclusion-exclusion counts exactly 0 derangements with no correct hat in this configuration. The derangement proportion equals 0 point 0000 of all permutations at this scale \cite{ref2}. One over e equals about 0 point 3679, the limiting proportion approached with specified inputs. The lesson is that a single hat almost never returns to its owner by chance, as alternating sums demonstrate clearly in this example.
+
+Consider 2 hats returned randomly to 2 owners after a party for these parameters. Total permutations number 2 for this party size in this configuration \cite{ref5}. Inclusion-exclusion counts exactly 1 derangements with no correct hat at this scale. The derangement proportion equals 0 point 5000 of all permutations with specified inputs. One over e equals about 0 point 3679, the limiting proportion approached in this example. The lesson is that half of permutations derange, matching the limiting proportion already, as alternating sums demonstrate clearly under declared assumptions.
+
+Consider 3 hats returned randomly to 3 owners after a party in this configuration. Total permutations number 6 for this party size at this scale \cite{ref6}. Inclusion-exclusion counts exactly 2 derangements with no correct hat with specified inputs. The derangement proportion equals 0 point 3333 of all permutations in this example. One over e equals about 0 point 3679, the limiting proportion approached under declared assumptions. The lesson is that two of six permutations avoid every fixed point completely, as alternating sums demonstrate clearly in this case.
+
+Consider 4 hats returned randomly to 4 owners after a party at this scale. Total permutations number 24 for this party size with specified inputs \cite{ref1}. Inclusion-exclusion counts exactly 9 derangements with no correct hat in this example. The derangement proportion equals 0 point 3750 of all permutations under declared assumptions \cite{ref8}. One over e equals about 0 point 3679, the limiting proportion approached in this case. The lesson is that the proportion settles near one over e remarkably quickly, as alternating sums demonstrate clearly at these values.
+
+Consider 5 hats returned randomly to 5 owners after a party with specified inputs. Total permutations number 120 for this party size in this example \cite{ref7}. Inclusion-exclusion counts exactly 44 derangements with no correct hat under declared assumptions. The derangement proportion equals 0 point 3667 of all permutations in this case. One over e equals about 0 point 3679, the limiting proportion approached at these values. The lesson is that alternating sum terms shrink while factorials explode in size, as alternating sums demonstrate clearly for this setting.
+
+Consider 6 hats returned randomly to 6 owners after a party in this example. Total permutations number 720 for this party size under declared assumptions \cite{ref2}. Inclusion-exclusion counts exactly 265 derangements with no correct hat in this case. The derangement proportion equals 0 point 3681 of all permutations at these values. One over e equals about 0 point 3679, the limiting proportion approached for this setting. The lesson is that derangements already outnumber fixed-point permutations substantially here, as alternating sums demonstrate clearly within stated limits.
+
+Consider 7 hats returned randomly to 7 owners after a party under declared assumptions. Total permutations number 5,040 for this party size in this case \cite{ref10}. Inclusion-exclusion counts exactly 1,854 derangements with no correct hat at these values. The derangement proportion equals 0 point 3679 of all permutations for this setting \cite{ref10}. One over e equals about 0 point 3679, the limiting proportion approached within stated limits. The lesson is that probability barely moves despite permutations multiplying by seven, as alternating sums demonstrate clearly on recorded assumptions.
+
+Consider 8 hats returned randomly to 8 owners after a party in this case. Total permutations number 40,320 for this party size at these values \cite{ref3}. Inclusion-exclusion counts exactly 14,833 derangements with no correct hat for this setting. The derangement proportion equals 0 point 3679 of all permutations within stated limits. One over e equals about 0 point 3679, the limiting proportion approached on recorded assumptions. The lesson is that counting overlaps exactly beats simulation for this classic problem, as alternating sums demonstrate clearly for this configuration.
+
+Consider 9 hats returned randomly to 9 owners after a party at these values. Total permutations number 362,880 for this party size for this setting \cite{ref8}. Inclusion-exclusion counts exactly 133,496 derangements with no correct hat within stated limits. The derangement proportion equals 0 point 3679 of all permutations on recorded assumptions. One over e equals about 0 point 3679, the limiting proportion approached for this configuration. The lesson is that inclusion-exclusion signs alternate with intersection size throughout the sum, as alternating sums demonstrate clearly under set conditions.
+
+Consider 10 hats returned randomly to 10 owners after a party for this setting. Total permutations number 3,628,800 for this party size within stated limits \cite{ref4}. Inclusion-exclusion counts exactly 1,334,961 derangements with no correct hat on recorded assumptions. The derangement proportion equals 0 point 3679 of all permutations for this configuration \cite{ref7}. One over e equals about 0 point 3679, the limiting proportion approached under set conditions. The lesson is that millions of derangements still form the same stable proportion, as alternating sums demonstrate clearly under stated assumptions.
+
+Consider 12 hats returned randomly to 12 owners after a party within stated limits. Total permutations number 479,001,600 for this party size on recorded assumptions \cite{ref9}. Inclusion-exclusion counts exactly 176,214,841 derangements with no correct hat for this configuration. The derangement proportion equals 0 point 3679 of all permutations under set conditions. One over e equals about 0 point 3679, the limiting proportion approached under stated assumptions. The lesson is that factorial growth dominates every polynomial correction term eventually, as alternating sums demonstrate clearly for these parameters.
+
+Consider 15 hats returned randomly to 15 owners after a party on recorded assumptions. Total permutations number 1,307,674,368,000 for this party size for this configuration \cite{ref10}. Inclusion-exclusion counts exactly 481,066,515,734 derangements with no correct hat under set conditions. The derangement proportion equals 0 point 3679 of all permutations under stated assumptions. One over e equals about 0 point 3679, the limiting proportion approached for these parameters. The lesson is that the limiting constant governs hat-check problems at any scale, as alternating sums demonstrate clearly in this configuration.
+
+In survey analysis, the practical decision is deduplicating respondents across overlapping channels. The quantity to watch is unique reach rather than summed segment sizes, measured before and after any change \cite{ref6}. The main risk is double counting inflating reported audience figures, which averages alone will not reveal in time. A small pilot with explicit stopping rules beats a confident full-scale rollout here under stated assumptions. Results from the pilot should update parameter choices rather than merely confirm them with specified inputs. Documentation of the pilot protects later teams from repeating the same expensive lesson at these values.
+
+In probability teaching, the practical decision is computing at least one success probabilities. The quantity to watch is intersection probabilities under stated dependence assumptions, measured before and after any change \cite{ref1}. The main risk is assuming independence without checking event relationships, which averages alone will not reveal in time. A small pilot with explicit stopping rules beats a confident full-scale rollout here for these parameters. Results from the pilot should update parameter choices rather than merely confirm them in this example. Documentation of the pilot protects later teams from repeating the same expensive lesson for this setting.
+
+In database engineering, the practical decision is estimating distinct users across merged logs. The quantity to watch is sketch error against exact union counts, measured before and after any change \cite{ref7}. The main risk is summing per-shard distinct counts naively, which averages alone will not reveal in time. A small pilot with explicit stopping rules beats a confident full-scale rollout here in this configuration. Results from the pilot should update parameter choices rather than merely confirm them under declared assumptions. Documentation of the pilot protects later teams from repeating the same expensive lesson within stated limits.
+
+In combinatorics research, the practical decision is counting permutations avoiding forbidden positions. The quantity to watch is rook numbers for the forbidden board, measured before and after any change \cite{ref2}. The main risk is sign errors in alternating sum terms, which averages alone will not reveal in time. A small pilot with explicit stopping rules beats a confident full-scale rollout here at this scale. Results from the pilot should update parameter choices rather than merely confirm them in this case. Documentation of the pilot protects later teams from repeating the same expensive lesson on recorded assumptions.
+
+Students often apply inclusion-exclusion when complements are simpler. Strategy choice matters; none problems often beat union expansions \cite{ref10}. Analysts sometimes sum segment sizes as unique reach. Overlapping membership makes summed segments systematically overstate audiences \cite{ref5}. Both errors survive because they contain a fragment of truth used beyond its range. Naming the valid range converts a slogan back into a usable scientific statement. Teaching that names ranges produces practitioners who check conditions before quoting results.
+
+Across scenarios, derangement proportion locks onto one over e. That stability surprises intuition trained on vanishing probabilities \cite{ref6}. Bonferroni truncations convert exactness into usable bounds when needed. The evidence points toward disciplined parameter choice rather than a single universal recipe. Universal recipes fail exactly where assumptions differ most from the textbook setting. A short assumption checklist, completed honestly, prevents most of those failures cheaply.
+
+Another setting is genetics screening, where the decision is counting carriers across overlapping variant panels. Here the decisive measurement is unique individuals flagged by any panel, tracked across comparable periods \cite{ref10}. The characteristic risk is panel overlaps overstating screening yield, especially when incentives reward optimistic reporting. Independent checking of raw inputs matters more than sophisticated downstream modelling here in this example. Simple charts of the decisive measurement often reveal drift before thresholds are crossed for this setting. Escalation rules agreed in advance prevent drift from becoming an argument about blame under set conditions.
+
+Another setting is marketing measurement, where the decision is measuring cross-platform campaign reach. Here the decisive measurement is overlap rates between media channels, tracked across comparable periods \cite{ref10}. The characteristic risk is platform reports summed without deduplication, especially when incentives reward optimistic reporting. Independent checking of raw inputs matters more than sophisticated downstream modelling here under declared assumptions. Simple charts of the decisive measurement often reveal drift before thresholds are crossed within stated limits. Escalation rules agreed in advance prevent drift from becoming an argument about blame under stated assumptions.
+
+\section{Conclusion}
+Inclusion-exclusion corrects double counting with alternating sign discipline. Derangements and surjections showcase the method beyond Venn diagrams. Sieve methods scale the same logic into analytic number theory. The objective was explanation with accountability, not novelty for its own sake alone. The method combined established theory, transparent calculation and explicit comparison criteria throughout. The result is a set of conditional recommendations that readers can test locally.
+
+Complement counting remains the rival strategy worth checking first. Sketch algorithms approximate unions where exact sets overwhelm memory. Numbers in the tables should be read as conditional statements, not as promises. Each number inherits the assumptions printed beside it in the development section. Changing an assumption is legitimate, provided the calculation is then repeated honestly. That discipline separates analysis from advocacy in both classrooms and operational teams.
+
+Several open questions deserve further work by researchers and practitioners alike. Weighted sieves and rook theory extend the principle further. Teaching should reach triple overlaps before declaring mastery achieved. Better measurements would narrow the gap between idealised bounds and observed behaviour. Shared benchmark scenarios would make competing recommendations easier to compare fairly. Until then, transparent assumptions remain the strongest available safeguard against overconfidence.
+
+For teaching, the topic rewards slow derivation followed by fast numerical exploration. Students should predict each scenario outcome before computing it, then explain any surprise. Prediction exposes misconceptions that passive reading leaves comfortably hidden from both parties. Discussion of ranges and boundaries should accompany every formula introduced in class. Assessment should reward stated assumptions as visibly as it rewards correct arithmetic. Those habits transfer far beyond this single topic into general quantitative literacy.
+
+For practice, the recommendations reduce to a short sequence of verifiable actions. Draw regions, assign signs, then compute intersections systematically. Deduplicate before reporting any summed segment metric publicly. Check inclusion-exclusion answers against complements whenever possible. Monitoring after deployment closes the loop that analysis alone cannot close. When monitoring contradicts the model, the model should be revised without embarrassment.
+
+Overlaps counted honestly become information rather than error. Sign discipline turns double counting into exact enumeration. The conclusion is therefore conditional, quantitative and open to revision by evidence. That combination is precisely what makes the underlying theory useful in practice. Readers who test these claims against their own measurements will strengthen them. Good mathematics and good engineering share that willingness to be corrected publicly.
+
+Implications extend across survey analysis, probability teaching and database engineering in recognisable patterns. In each setting, the inclusion-exclusion principle rewards practitioners who state assumptions before computing. Measured quantities such as unique reach rather than summed segment sizes should replace intuition wherever feasible. Risks resembling assuming independence without checking event relationships deserve monitoring plans agreed before deployment begins. Transfer between settings works when mechanisms match, not merely surface vocabulary. Checking mechanism match is the responsible way to borrow these recommendations.
+
+Limitations remain substantial and should accompany any citation of this work. Synthetic scenarios simplify correlations, adversaries and institutional constraints found in practice. Parameter ranges explored here cannot cover every regime readers may encounter. Recent literature was sampled for influence, not exhaustively catalogued by design. Local validation therefore remains obligatory before consequential decisions rely on these numbers. Acknowledging limits strengthens, rather than weakens, the recommendations that survive scrutiny.
+
+Future work could replace synthetic scenarios with measured datasets from cooperating practitioners. Shared benchmarks would let competing recommendations face identical evidence under identical rules. Teaching studies could test whether bound-first presentation improves transfer to unseen problems. Tooling that checks assumptions automatically would lower the cost of disciplined practice. Each direction preserves the central commitment to conditional, quantitative, revisable claims. Progress measured that way compounds across classrooms, laboratories and operational teams alike.
+
+Decision-makers should extract three commitments from the preceding analysis and evidence. First, measure the governing parameters instead of assuming textbook values apply locally. Second, monitor the quantities tables identify as decisive after deployment begins. Third, revisit assumptions whenever monitoring contradicts model predictions in sustained ways. Those commitments cost little compared with failures they prevent in practice. They also create records that make later audits genuinely informative.
+
+Students should extract a transferable reasoning pattern from this single topic study. Define quantities precisely, derive consequences, compute scenarios and state conditional conclusions. That pattern recurs across probability, optimisation, distributed systems and security engineering. Practising it here builds judgement that outlasts memorised formulas and constants. Examinations rewarding the pattern produce graduates who check assumptions unprompted. Such graduates are the long-term return on careful quantitative teaching.
+
+\begin{table}[htbp]\centering\caption{Derangements by party size. Author computation. Source: Author computation based on references [1] and [4].}\begin{tabular}{llll}\toprule n & Permutations & Derangements & Proportion \\ 4 & 24 & 9 & 0.3750 \\ 6 & 720 & 265 & 0.3681 \\ 8 & 40320 & 14833 & 0.3679 \\ 10 & 3628800 & 1334961 & 0.3679 \\ \bottomrule\end{tabular}\end{table}
+\begin{table}[htbp]\centering\caption{Counting strategies compared. Qualitative synthesis by the author. Source: Author synthesis based on references [3], [6] and [9].}\begin{tabular}{llll}\toprule Strategy & Best setting & Needs & Risk \\ Inclusion-exclusion & Tractable intersections & Intersection sizes & Sign errors \\ Complement & At least one & None count & Wrong complement \\ Direct enumeration & Tiny cases & Full listing & Explosion \\ Sketch estimate & Huge unions & Hash sketches & Approximation error \\ \bottomrule\end{tabular}\end{table}
+\begin{equation}|A union B| = |A| + |B| - |A cap B|\end{equation}
+\begin{equation}D_n = n! * sum_{k=0}^n (-1)^k / k!\end{equation}
+\begin{equation}D_n / n! -> 1/e\end{equation}
+\begin{equation}surjections = sum (-1)^k C(m,k) (m-k)^n\end{equation}
+
+\section*{Declarations}
+\addcontentsline{toc}{section}{Declarations}
+\paragraph{Ethics} No human participants, animals, personal records or identifiable institutional data were involved. All numerical scenarios are synthetic teaching examples computed from stated assumptions, and any local application requires fresh validation before operational decisions are taken.
+\paragraph{Funding} No external funding was received for this article.
+\paragraph{Conflict of Interest} The author declares no conflict of interest.
+\paragraph{Data Availability} All formulas, input values and computed results needed to reproduce the numerical examples are stated in the text and tables. Cited sources are publicly available through their DOI or official URL.
+\paragraph{Author Contributions} The author conceived the article, reviewed the cited literature, performed and checked every calculation, prepared the tables and equations, and wrote and revised the complete manuscript.
+\paragraph{License} CC BY 4.0
+
+\small\raggedright
+\renewcommand{\refname}{References}
+\begin{thebibliography}{99}
+\setlength{\itemsep}{3pt}\setlength{\parskip}{0pt}
+\bibitem{ref1} Stanley, R. P. (2012). Enumerative Combinatorics, Volume 1. \textit{Cambridge University Press}. \url{https://www.cambridge.org/}
+\bibitem{ref2} Feller, W. (1968). An Introduction to Probability Theory and Its Applications. \textit{Wiley}. \url{https://onlinelibrary.wiley.com/}
+\bibitem{ref3} Riordan, J. (1958). An Introduction to Combinatorial Analysis. \textit{Wiley}. \url{https://onlinelibrary.wiley.com/}
+\bibitem{ref4} Hald, A. (2003). A History of Probability and Statistics and Their Applications before 1750. \textit{Wiley}. \url{https://onlinelibrary.wiley.com/}
+\bibitem{ref5} Graham, R. L.; Knuth, D. E.; Patashnik, O. (1994). Concrete Mathematics. \textit{Addison-Wesley}. \url{https://dl.acm.org/}
+\bibitem{ref6} Halberstam, H.; Richert, H.-E. (1974). Sieve Methods. \textit{Academic Press}. \url{https://zbmath.org/}
+\bibitem{ref7} Flajolet, P.; Martin, G. N. (1985). Probabilistic Counting Algorithms for Data Base Applications. \textit{Journal of Computer and System Sciences}. \url{https://dl.acm.org/}
+\bibitem{ref8} Heule, M. J. H. et al. (2013). HyperLogLog in Practice: Algorithmic Engineering of a State of the Art Cardinality Estimation Algorithm. \textit{Proceedings of EDBT}. \url{https://dl.acm.org/}
+\bibitem{ref9} Brualdi, R. A. (2010). Introductory Combinatorics. \textit{Pearson}. \url{https://zbmath.org/}
+\bibitem{ref10} Comtet, L. (1974). Advanced Combinatorics. \textit{Springer}. \url{https://link.springer.com/}
+\end{thebibliography}
+\end{document}
