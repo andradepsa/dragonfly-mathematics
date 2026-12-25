@@ -1,0 +1,284 @@
+% Dragonfly article - professional LaTeX, compiled to article.pdf.
+% Journal: Dragonfly Journal of Mathematics (no author name in the paper; ORCID only).
+% Dragonfly code: Dragonfly-lHVpdkiMjGi6
+% Published: 25 December 2026, 20:30 UTC (GMT) (2026-12-25T20:30:00Z)
+% ORCID: https://orcid.org/0009-0007-6299-2008
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[english]{babel}
+\usepackage{amsmath}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage{mathptmx}\usepackage[scaled=0.92]{helvet}\usepackage{courier}
+\else
+  \usepackage{fontspec}
+  \setmainfont{texgyretermes}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic]
+  \setsansfont{texgyreheros}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic]
+  \setmonofont{texgyrecursor}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic,Scale=0.88]
+\fi
+\usepackage[a4paper,top=22mm,bottom=24mm,left=24mm,right=24mm,headheight=14pt]{geometry}
+\usepackage{microtype}
+\usepackage{setspace}\setstretch{1.08}
+\usepackage{parskip}\setlength{\parskip}{0.45em}\setlength{\parindent}{0pt}
+\usepackage[table]{xcolor}
+\definecolor{dgnavy}{HTML}{14213D}
+\definecolor{dggold}{HTML}{B7791F}
+\definecolor{dggray}{HTML}{5A6472}
+\definecolor{dglight}{HTML}{F2F0E9}
+\usepackage{titlesec}
+\titleformat{\section}{\normalfont\large\bfseries\color{dgnavy}}{\thesection}{0.7em}{}
+\titlespacing*{\section}{0pt}{1.5em}{0.55em}
+\titleformat{\paragraph}[runin]{\normalfont\normalsize\bfseries\color{dgnavy}}{}{0pt}{}
+\titlespacing*{\paragraph}{0pt}{0.7em}{0.6em}
+\usepackage{fancyhdr}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{dggray}DRAGONFLY JOURNAL OF MATHEMATICS}
+\fancyhead[R]{\small\sffamily\color{dggray}Educational}
+\fancyfoot[L]{\footnotesize\color{dggray}Dragonfly Journal of Mathematics \textperiodcentered{} ORCID 0009-0007-6299-2008}
+\fancyfoot[R]{\footnotesize\color{dggray}\thepage}
+\renewcommand{\headrulewidth}{0.6pt}\renewcommand{\footrulewidth}{0pt}
+\fancypagestyle{firstpage}{\fancyhf{}
+  \fancyfoot[L]{\footnotesize\color{dggray}Dragonfly Journal of Mathematics \textperiodcentered{} ORCID 0009-0007-6299-2008 \textperiodcentered{} CC BY 4.0}
+  \fancyfoot[R]{\footnotesize\color{dggray}\thepage}
+  \renewcommand{\headrulewidth}{0pt}}
+\usepackage{graphicx}\usepackage{booktabs}\usepackage{caption}
+\captionsetup{font=small,labelfont={bf,color=dgnavy},margin=6pt}
+\usepackage{tcolorbox}
+\usepackage{enumitem}
+\usepackage{url}\usepackage{xurl}
+\usepackage[colorlinks=true,linkcolor=dgnavy,citecolor=dgnavy,urlcolor=dggold,
+  pdftitle={Counting shoppers at one market entrance and estimating whole market footfall from timed samples},pdfauthor={Dragonfly Journal of Mathematics},
+  pdfsubject={Dragonfly Journal of Mathematics},pdfkeywords={market entrance, shopper counts, timed samples, footfall estimate, entrance share, sampling bias}]{hyperref}
+\usepackage{bookmark}
+\widowpenalty=10000\clubpenalty=10000
+\begin{document}
+\thispagestyle{firstpage}
+\begin{center}
+{\sffamily\bfseries\color{dgnavy}\fontsize{13}{16}\selectfont DRAGONFLY JOURNAL OF MATHEMATICS\par}
+\vspace{2pt}
+{\small\sffamily\color{dggray}A science communication journal \textperiodcentered{} Educational\par}
+\vspace{6pt}
+{\color{dggold}\rule{\linewidth}{1.6pt}\par}
+\vspace{14pt}
+{\LARGE\bfseries\color{dgnavy}Counting shoppers at one market entrance and estimating whole market footfall from timed samples\par}
+\vspace{12pt}
+{\small ORCID: \href{https://orcid.org/0009-0007-6299-2008}{https://orcid.org/0009-0007-6299-2008}\par}
+\vspace{3pt}
+{\small\sffamily\color{dggray}Published: 25 December 2026, 20:30 UTC (GMT)\par}
+\vspace{3pt}{\small\color{dggray}BNCC EM13MAT102 · Mathematics, Educational, BNCC EM13MAT102, tables, graphs and samples in statistical research\par}
+\end{center}
+\vspace{8pt}
+\begin{tcolorbox}[colback=dglight,colframe=dggold,boxrule=0.9pt,
+  arc=1.5mm,left=10pt,right=10pt,top=8pt,bottom=8pt]
+{\sffamily\bfseries\color{dgnavy}Abstract\par}\vspace{4pt}
+Counting every shopper who enters a market is expensive, yet stallholders, cleaners and transport planners all want the total. The objective of this article is to estimate whole market footfall from timed samples at one main entrance, without pretending that one gate speaks for four. The method counts shoppers in six ten minute samples across a four hour morning, expands the sample to the full period, and then corrects by the main entrance share measured during one simultaneous count at all entrances. Results show 486 sampled shoppers expanding to 1944 main entrance entries, and a 42 percent entrance share lifting the whole market estimate to about 4629 entries. Assuming four equal entrances would instead claim 7776 entries, an overestimate near 68 percent. We conclude that a defensible footfall figure needs two corrections, one for time and one for place, each stated openly. This contribution gives teachers a novel market model of sampling, expansion factors, bias and honest uncertainty in everyday statistics.
+\par\vspace{7pt}
+{\small\textbf{Keywords:} market entrance, shopper counts, timed samples, footfall estimate, entrance share, sampling bias}
+\end{tcolorbox}
+\vspace{6pt}
+\begin{tcolorbox}[colback=white,colframe=dgnavy!45,boxrule=0.5pt,arc=1.5mm,
+  left=10pt,right=10pt,top=7pt,bottom=7pt]
+\footnotesize\raggedright
+\textbf{Article identifiers}\\[2pt]
+Dragonfly code: \texttt{Dragonfly-lHVpdkiMjGi6} (\url{https://andradepsa.github.io/dragonfly-mathematics/articles/market-entrance-shopper-counts-timed-samples-footfall-estimate/})\\[3pt]
+\textbf{Published:} 25 December 2026, 20:30 UTC (GMT)\\[3pt]
+\textbf{How to cite:} Counting shoppers at one market entrance and estimating whole market footfall from timed samples. Dragonfly Journal of Mathematics. Published 25 December 2026, 20:30 UTC (GMT). \texttt{Dragonfly-lHVpdkiMjGi6}\\[3pt]
+\textbf{License:} CC BY 4.0 (\url{https://creativecommons.org/licenses/by/4.0/})
+\end{tcolorbox}
+
+\section{Introduction}
+A market morning begins before the first stall is fully awake. Crates scrape on paving, coffee steam rises, and shoppers arrive in a pattern that swells, peaks and thins. Somebody eventually asks how many people came. The stallholder wants to judge whether the pitch fee was worth paying. The cleaner wants to know how much litter to expect. The bus planner wants to know whether the Saturday service is crowded for a reason. One number is asked to serve many decisions.
+
+Counting everybody sounds simple until the market has four entrances and four busy hours. Volunteers tire, clickers drift, and shoppers re-enter after fetching a bag from a car. International work on mathematical literacy asks learners to move between a situation, a representation and an interpretation that returns to the situation \cite{ref1}. Footfall estimation is exactly that movement. A sample taken at one gate must travel, through explicit corrections, to a claim about the whole market.
+
+Sampling theory explains why the journey needs care. A sample estimates a population only when the selection mechanism is understood and the expansion matches how the sample was drawn. Classic treatments distinguish random selection, stratification and systematic sampling, each with its own variance story \cite{ref2}. Timed samples at a gate are systematic in time and selective in place. Both features can be handled, but neither can be ignored without bending the final number.
+
+The main entrance is a seductive liar. It faces the bus stop, the widest pavement and the coffee stall, so it naturally collects the largest share of arrivals. Multiplying its count by four, as if entrances were equal, flatters the market. Multiplying its sampled hour by four, as if the morning were flat, flatters it again. The article separates those two flatteries. Time expansion and place correction are different operations with different evidence behind them.
+
+The scenario is declared openly. A market runs from eight in the morning until noon, with four entrances. Observers count shoppers entering through the main gate in six samples of ten minutes, spaced across the morning. The samples total 486 entries. During one half hour, observers at all four gates count simultaneously and find 600 entries, of which 252 use the main gate. Every later number derives from those declared counts. Readers can repeat the design at their own market.
+
+Three questions organise the analysis. First, how many entries does the main gate receive across the whole morning? Second, what share of all entries does that gate represent? Third, how uncertain is the combined estimate, and which assumption carries the largest risk? Each question needs different evidence. The first needs time sampling, the second needs simultaneous counting, and the third needs honest sensitivity analysis. Confusing the three produces a confident number with no visible foundations.
+
+Entries are not people, and the distinction matters. A shopper who leaves and returns is two entries and one person. A child carried through the gate may or may not be counted, depending on the rule chosen. Stallholders arriving to set up are not shoppers at all. Defining the counted unit before counting begins prevents quiet arguments afterwards. The article counts shopper entries through gates during trading hours, and says so whenever the estimate is reported.
+
+Weather and events haunt every footfall figure. Rain suppresses casual visits but not determined weekly shopping. A street festival beside one entrance inflates that gate share for a day. A road closure diverts bus passengers to a different corner. None of these forces appears in a clicker count, yet all of them move the truth. Recording context beside counts lets later comparisons explain themselves instead of accusing the arithmetic.
+
+The contribution is a complete classroom ready model built from one market morning. It links sampling, expansion factors, share correction, bias and uncertainty in a setting students can visit with a tally sheet. It also shows why a bigger sample at the wrong gate cannot fix a place bias. By the end, footfall will be reported as an estimate with a range and a method, rather than as a false exact census.
+
+A tally sheet in a student hand changes the status of the market. Impressions about a busy morning become counts that can be challenged, expanded and corrected. The stallholder claim that trade is dying can be tested across weeks with the same design. That shift from impression to evidence is the heart of statistical literacy in daily life. The market is ordinary, but the habit formed at its gate is portable to every survey a citizen will meet.
+
+Decisions waiting for the number are concrete. Pitch fees, cleaning rotas, toilet provision, bus frequency and stall layout all respond to footfall. An overestimate near 68 percent could justify fees that drive small traders away. An underestimate could leave the market dirty and the buses overwhelmed. Accuracy here is not academic decoration. It distributes money, work and comfort among real people who trade and shop in the same square.
+
+A market manager who trusts impressions will hear contradictory truths all morning. The coffee trader reports a rush, the quiet gate trader reports a lull, and both are sincere. Sampling design exists to reconcile sincere local reports into one defensible total. Without that reconciliation, the loudest trader or the busiest gate sets policy for everyone. Counting with corrections is therefore a small act of institutional fairness, not only a statistical exercise.
+
+Students arriving with tally sheets often expect boredom and discover rhythm instead. Arrivals bunch after buses, thin during a shower, and surge when a popular stall opens. The tally marks become a seismograph of the neighbourhood morning. That discovery matters pedagogically, because data stop looking like numbers invented for exercises. They look like traces left by real movement, waiting to be expanded carefully into claims.
+
+The four entrances each serve a different catchment. One faces buses, one faces a car park, one slips in from a housing estate, and one opens beside a school. Their shares encode transport, income, age and habit. A footfall estimate that respects shares therefore contains a hidden map of the neighbourhood. Reading that map helps planners place cycle racks, crossings and seating where people actually arrive.
+
+\section{Theoretical Background}
+Statistical modelling begins with a defined population. Here the population is all shopper entries through four gates between eight and noon on one morning. That definition excludes stallholders, excludes re-entry arguments by counting entries, and fixes the time window. Modelling research insists that such definitions be stated before estimation begins \cite{ref3}. A number without a population definition cannot be checked, because nobody knows what would count as being wrong.
+
+Expansion factors translate samples into totals. When sixty sampled minutes represent two hundred forty trading minutes, each counted shopper stands for four entries at that gate. The factor is honest only if sampled minutes resemble unsampled minutes in a planned way. Spacing samples across the morning, rather than taking one convenient hour, protects that resemblance. Sampling texts formalise the idea through inclusion probabilities, where each unit chance of selection determines its weight \cite{ref2}.
+
+Stratification improves the time sample. Morning footfall rises toward a late morning peak and then falls, so the four hours are not interchangeable. Treating each forty minute block as a stratum, sampled for ten minutes, respects that rhythm. Within a block, flow is steadier than across the whole morning. Stratified designs generally reduce variance when strata differ from each other but stay calm inside. The market timetable is therefore part of the statistical design, not background colour.
+
+Share correction handles place. The main gate share, measured when all gates are counted together, converts a main gate total into a whole market total. Dividing by 0.42 is a stronger operation than it looks, because small errors in the share grow when inverted. If the true share were 0.38, the estimate would rise by more than four hundred entries. Sensitivity to the share must therefore be reported beside the headline estimate, not buried in a footnote.
+
+Bias and variance are different enemies. Variance is the wobble between repeated samples using the same design. Bias is the systematic miss caused by counting the wrong gate, the wrong hours or the wrong unit. A larger sample shrinks variance while leaving bias untouched. Statistical thinking emphasises that how data are produced shapes what conclusions they can carry \cite{ref4}. The equal entrances assumption is pure bias, and no amount of extra counting at the main gate repairs it.
+
+Mathematical literacy frameworks describe this work as interpreting a situation through a representation and back again \cite{ref1}. The tally table is the representation. The expansion and share correction are the mathematics. The interpretation returns to pitch fees and cleaning rotas with an uncertainty range attached. Students who complete that round trip understand sampling as a decision tool. Students who only multiply by four have learned a ritual that fails at the first unequal gate.
+
+Upscaling tasks in modelling research move learners from a graspable context toward richer ones while keeping the mathematical spine visible \cite{ref5}. The spine here is weighted estimation. The same spine later supports election polling, wildlife counts, traffic surveys and audience measurement. Each field argues about weights, shares and who was missed. A market gate gives those arguments a face, a tally sheet and a coffee stall, which makes the abstractions easier to remember.
+
+Counting rules are measurement instruments. Counting only adults, counting children, counting groups as one and counting re-entries each produce different totals from the same morning. None is automatically correct. The right rule depends on the decision, since toilet provision cares about people while stall sales care about buying parties. Statistical literacy includes matching the counted unit to the question \cite{ref6}. Changing the rule mid morning, however, destroys comparability and must be treated as a design failure.
+
+Uncertainty has layers that should not be merged into one vague shrug. Counting error at a busy gate is small and roughly random. Time expansion error depends on how well samples cover the peak. Share error depends on whether the simultaneous half hour represents the whole morning. Weather and events add day to day variation that no within morning calculation can remove. Reporting layers separately tells decision makers which risk they can reduce by counting better and which risk belongs to the world.
+
+Representation choice shapes persuasion. A bar chart of the six samples shows the late morning peak honestly. A single headline total hides the peak and the corrections. A table of expansion steps invites audit. Competent modelling moves among representations and says what each conceals \cite{ref7}. This article uses chart logic in words, a table for audit, and a headline estimate only after both corrections are visible. Order matters, because the first number seen anchors every later judgement.
+
+Threshold decisions appear once the estimate exists. A market manager might add a cleaning shift when expected entries pass four thousand. A transport planner might add a bus when Saturday entries pass five thousand. Modelling literature treats formulation of such rules as part of the mathematics rather than decoration after it \cite{ref3}. The estimate with its range can then be judged against thresholds. A range that straddles a threshold honestly signals that more counting, not more confidence, is needed.
+
+Finally, ethics enters through who gets counted. Shoppers who use a side gate because the main pavement is crowded or inaccessible are not a rounding error. If their gate is ignored, their presence vanishes from decisions about ramps, seating and toilets. Sampling design is therefore also a fairness design. Counting all gates for the share measurement, even briefly, gives every entrance a voice in the total. Statistics that erase minority routes produce tidy numbers and unjust plans.
+
+Systematic sampling carries a rhythm risk. If samples always start just after a bus arrives, counts inflate. If they always start in the quiet minute before, counts deflate. Spacing samples every forty minutes against bus timetables that repeat every twenty minutes could lock onto one phase. Checking timetables before fixing sample starts is design wisdom. Randomising start offsets within blocks breaks such hidden synchrony and protects the expansion factor.
+
+Ratio estimation names the share correction formally. The whole market total is estimated through a ratio between main gate entries and all gate entries measured together. Ratio estimators shine when the auxiliary quantity is strongly related to the target, as gate flow is to market flow. They wobble when the denominator is measured briefly or unrepresentatively. Naming the method connects the market gate to a large statistical literature \cite{ref2}.
+
+Nonresponse has a footfall analogue. Gates without observers are missing data, and minutes without samples are missing data. The design fills those gaps with expansion and shares rather than pretending they do not exist. Survey statisticians treat missingness as information about the design, not as embarrassment. Students who grasp that point stop asking why every shopper was not counted and start asking whether the gaps were handled honestly.
+
+Graphical honesty matters for the morning curve. A vertical axis starting above zero exaggerates the peak and panics managers. A smoothed curve through six samples invents minutes nobody counted. Bars for sampled blocks, with expansion stated, keep the evidence visible. Representation ethics belong inside statistics teaching, because citizens meet persuasive charts more often than equations. The market chart in class should model that honesty deliberately.
+
+\section{Approach}
+The method counts shopper entries at the main gate in six samples of ten minutes. Samples start at eight, then every forty minutes, so each sample represents one forty minute block of the four hour morning. Observers use tally counters and count only people entering, not leaving. Children walking independently are counted, while babies carried are noted separately. The rule is written on the tally sheet before trading begins, so every observer applies the same definition.
+
+Step one defines variables. Let S be the sampled count in one block, let the expansion factor be four, and let the block estimate be four times S. Let M be the estimated main gate total across all blocks. Let p be the main gate share from simultaneous counting. The whole market estimate is M divided by p. Naming each quantity prevents the classic error of dividing by the share before expanding time, or expanding twice by accident.
+
+Step two states the declared sample counts. The six ten minute samples record 58, 74, 96, 104, 88 and 66 entries. Their sum is 486 sampled entries in sixty sampled minutes. The pattern rises to a peak in the fourth sample and then falls, matching the expected late morning rhythm. Every later number derives from these six counts, the fourfold time expansion and the simultaneous share count. A reader who distrusts a sample can change it and watch the estimate move.
+
+Step three expands time. Each sample represents forty minutes, so each count is multiplied by four. Block estimates become 232, 296, 384, 416, 352 and 264 entries. Their sum is 1944 estimated main gate entries across the morning. The multiplication is simple, but its meaning is not. It claims that unsampled minutes inside each block resemble sampled minutes. Spacing samples across the morning is what makes that claim defensible rather than hopeful.
+
+Step four measures place share. During one simultaneous half hour, observers at all four gates count 600 entries in total. The main gate records 252 of them, which is 42 percent. The other gates record the remaining 348 between them, unevenly. That unevenness is the empirical refutation of the equal entrances assumption. One half hour of coordinated counting therefore saves the estimate from its largest single bias. The cost is three extra observers for thirty minutes.
+
+Step five combines corrections. Dividing the main gate estimate of 1944 by the share 0.42 gives about 4629 whole market entries. The rival equal entrances calculation multiplies 1944 by four and claims 7776 entries. The difference, more than three thousand entries, is not a rounding dispute. It is the price of assuming that a bus stop gate and a quiet side gate behave alike. Presenting both calculations side by side makes the bias visible to non statisticians.
+
+Data quality checks run through the procedure. Observers rotate gates during the simultaneous count to reduce personal counting habits. A second observer recounts one sample independently, and differences above two percent trigger a review of the counting rule. Exclusion applies to stallholders and delivery riders, who are tallied separately. Statistical education guidelines insist that collection method and interpretation belong in the same report \cite{ref8}, so these details are part of the result.
+
+Sensitivity analysis asks how wrong the estimate becomes when inputs move. If the main gate share were 0.38 instead of 0.42, the estimate rises to about 5116 entries. If the share were 0.46, it falls to about 4226. If sampled counts missed five percent of entries at busy moments, the whole estimate rises by the same five percent. The share is clearly the sensitive input, which argues for repeating the simultaneous count at a second time of morning.
+
+The approach records what is not measured. Spending per shopper, dwell time, age mix and satisfaction never appear. Footfall alone cannot say whether the market is thriving or merely crowded. That omission is deliberate and declared. A model that included everything would need interviews, till data and consent procedures beyond a tally sheet. Modelling research accepts such trade offs when the purpose is a specific decision \cite{ref7}. The price is humility about what one number can mean.
+
+Comparison criteria are fixed before results are discussed. A good estimate should state its population, show both corrections, carry an uncertainty range and be repeatable next Saturday with the same design. A good chart should show the morning peak without exaggerating it. A good classroom task should let students count, expand, correct and argue. These criteria come from modelling and statistics education literature rather than taste \cite{ref5}\cite{ref6}. They will judge rival shortcuts openly below.
+
+Replication is planned across weeks. Repeating the same design on four Saturdays separates a typical morning from a festival morning or a rainy morning. The share measurement repeats each week, because roadworks or a new bus stop can move gate shares. Replication turns one declared morning into a small time series whose changes demand explanation. That movement from single case to structured variation is where statistical thinking grows \cite{ref4}. The article supplies the first morning and the method.
+
+Observer placement is standardised. Each counter stands inside the gate line, facing arrivals, with a clear view of the entry stream. Counting from outside risks double counting people who approach, hesitate and turn away. A painted line or a paving joint defines the crossing moment. Such humble details decide whether two observers produce the same count. Measurement discipline at the gate is worth more than sophisticated analysis afterwards, because analysis cannot repair inconsistent counting.
+
+Missing samples have a declared remedy. If an observer is delayed and a sample starts late, the actual sampled minutes are recorded and the expansion factor uses real minutes rather than planned minutes. If a sample is missed entirely, its block is estimated from neighbouring blocks and flagged as imputed. Silent invention is forbidden. The flag travels with the estimate into every report, so decision makers know which part of the total rests on interpolation rather than observation.
+
+Finally, the protocol protects shoppers. No names, images or personal details are recorded, only tally marks. Observers wear visible badges and answer questions about the count honestly. Ethical lightness is a virtue of footfall counting, but it must be maintained deliberately. A design that later adds interviews or cameras changes the ethical position and needs fresh consent thinking. Keeping the tally anonymous keeps the method welcome at the gate.
+
+Observer training takes ten minutes and saves the morning. Counters practise on a busy pavement, compare tallies, and agree how to treat groups, children and people who cross twice. Disagreements are settled before trading, not during the peak. Training converts five individuals into one instrument. Without it, differences between gates may only be differences between counters wearing different habits.
+
+Tally sheets carry context boxes. Weather, roadworks, special events and bus disruptions are noted beside each sample. Those notes later explain a strange count instead of letting it poison the expansion silently. Context that costs nothing to record often rescues an estimate from false conclusions. The logbook habit is part of statistical practice, not bureaucratic decoration \cite{ref4}.
+
+A pilot count precedes the recorded morning. One ten minute trial at the main gate tests sight lines, counter comfort and the crossing rule. Pilot numbers are discarded, because their purpose is learning the instrument. Real research reports piloting for the same reason. Early measurements often measure the measurer, and a market experiment deserves honesty about its learning curve.
+
+Share counting is scheduled near the peak and repeated if resources allow. A share measured during a quiet half hour may differ from the peak share, because bus arrivals dominate busy periods. Scheduling the simultaneous count across a busy stretch makes it representative of where most entries occur. If two share counts disagree, the estimate uses a weighted view and widens its range. Disagreement is information, not failure.
+
+Arithmetic is checked by an independent route. One student expands samples then divides by share. Another computes whole market entries block by block using the same share. Matching totals catch keying slips. Independent checking sounds humble beside sampling theory, yet many published errors are simple arithmetic wearing a confident headline. The tally sheet deserves a second pair of eyes before it becomes policy.
+
+\section{Development and Discussion}
+The first result is the shape of the morning. Sample counts climb from 58 to a peak of 104 and then fall to 66. Expanded block estimates climb from 232 to 416 and fall to 264. The evidence shows a market with a clear late morning crest, not a flat stream. Any design that sampled only the first hour and multiplied by four would miss the crest and understate the main gate total badly. Timing is not a detail in sampling. Timing is the sample.
+
+The main gate total of 1944 entries is already a useful number. It tells the coffee stall near that gate what passed its frontage. It does not tell the whole market story. Findings like this explain why traders at different gates argue about whether the market is busy. Each trader honestly reports a local truth. The whole market estimate must reconcile those local truths through measured shares, rather than declaring one gate the winner and multiplying its experience by four.
+
+The share correction transforms the headline. Dividing by 0.42 lifts 1944 to about 4629 entries. The equal entrances shortcut claims 7776, overstating by roughly 68 percent. That gap could justify pitch fees the market cannot support. A straight multiplication felt simpler and more generous, yet generosity with other people money is not a statistical virtue. The corrected estimate is smaller, less exciting and far more defensible in a meeting with traders.
+
+Uncertainty around 4629 should be reported as a range. Share sensitivity alone moves the estimate between about 4226 and 5116 for plausible share values. Counting and expansion wobble add a few percent more. A reported range near 4300 to 5000 entries is honest without being useless. Decision makers can test thresholds against the whole range. If a cleaning shift triggers at 4000 entries, the decision is safe. If a new bus triggers at 5000, more counting is needed first.
+
+The peak block deserves operational attention. Between roughly ten and ten forty, the main gate alone receives an estimated 416 entries. Queues at the coffee stall, crowding at the narrowest aisle and pressure on toilets all concentrate there. Averages across four hours hide that pinch. Statistical literacy includes asking where and when load concentrates, not only how large the total is \cite{ref6}. Staffing to the average leaves the peak unmanaged, which is when shoppers remember the market unkindly.
+
+Gate shares carry a fairness message. The quietest gate still contributes a meaningful slice of entries, likely including shoppers who avoid crowds or need step free access. Ignoring that gate in planning would erase those shoppers from ramp and seating decisions. The simultaneous count gives every gate a measured voice. Mathematics and statistics teaching both warn that a summary can be correct and still answer the wrong question \cite{ref9}. A total without gate shares answers the fee question while failing the access question.
+
+Repeatability is the design quiet strength. Next Saturday the same six samples and one simultaneous count can be run by different students. Differences between weeks then reflect weather, events and trade rather than method drift. A run chart of weekly estimates becomes a market health record. Traders who distrust a single number often trust a consistent series, because the method stops moving and the market starts speaking. Consistency is a form of credibility that precision alone cannot buy.
+
+Classroom argument follows naturally. Students first guess footfall from the main gate sample alone and commit to a number. They then apply time expansion, then share correction, watching the estimate move twice. The argument about which correction mattered more is the real curriculum. Upscaling research shows richer contexts can carry the same mathematical spine when tasks are sequenced with care \cite{ref5}. A second market, a school fair or a station entrance each become new tasks on the same spine.
+
+The model clarifies a common survey error. Interviewing shoppers only at the main gate about transport would overrepresent bus users, because that gate faces the bus stop. Weighting responses by gate share repairs part of that bias. The footfall design therefore teaches survey weighting in physical form. Students see that who was missed matters as much as how many were asked. That insight transfers directly to polling, where missed groups quietly bend headlines.
+
+Cost effectiveness favours the corrected design. Six ten minute samples and one simultaneous half hour need about two and a half observer hours. A full census of four gates for four hours needs sixteen observer hours and still suffers counting fatigue. The sample design buys most of the accuracy for a fraction of the effort. Modelling literature treats such resource aware design as part of the mathematics \cite{ref3}. Cheap and biased is not the alternative. Cheap and corrected is.
+
+Limitations remain visible. One morning cannot describe a season. The share measured in one half hour may drift as the peak moves between gates. Re-entries inflate entries relative to people. None of these flaws destroys the estimate, because its claims are modest and its inputs are stated. They do forbid presenting 4629 as a census. Statistical thinking grows at this boundary, where a pattern meets the conditions that produced it \cite{ref4}. The article stays inside that boundary on purpose.
+
+The broader implication concerns how sampling is taught. A sample is not a small census that magically resembles the whole. It is a designed argument from counted minutes and measured shares to an uncounted total. Starting at a market gate lets learners build that argument with tally marks before meeting formal inference. When confidence intervals later appear, students who have corrected a gate share already know what the interval is protecting against.
+
+Weather sensitivity can be priced into planning. A rainy Saturday might cut entries by a quarter while raising the main gate share, because determined shoppers use the bus. Applying a dry morning share to a wet morning total would bias the estimate. Repeating the share count each week absorbs that change. The design therefore treats shares as living quantities, not constants carved from one good morning. Living quantities need living measurement.
+
+Trader level interpretation needs care. Footfall passing a stall is opportunity, not sales. A crowded aisle can even suppress buying when shoppers cannot stop. Linking footfall to pitch fees without conversion evidence overstates what counting proves. The estimate should sit beside stall sales diaries and shopper interviews before fees move. One number, however honest, should not carry a whole economic decision alone. Triangulation is the adult form of statistical confidence.
+
+The discussion returns to the two corrections with a ranking. Time expansion contributed the factor of four, without which the sample sum of 486 would be absurd as a total. Share correction contributed the division by 0.42, without which the main gate would impersonate the market. Both are essential, but share error is the more dangerous because it hides inside a plausible looking multiplication. Teaching students to hunt for hidden impersonation is teaching them to read statistics like citizens.
+
+Finally, the estimate can be communicated in one honest sentence. About forty six hundred shopper entries were estimated for the morning, plausibly between forty three hundred and five thousand, from timed samples at the main gate corrected by measured gate shares. That sentence contains the number, the range and the method. Any shorter version that drops the range or the method should be treated as a different, weaker claim. Brevity is welcome only after honesty is secured.
+
+The peak sample also warns against staffing by average. Toilets, aisles and the coffee queue fail at the crest, not at the mean. A manager who staffs for the four hour average will be overwhelmed for forty minutes and idle later. Footfall shape, not only footfall total, should drive rotas. The six samples preserve that shape, which a single census total would have thrown away.
+
+Comparing gate shares across weeks can reveal neighbourhood change. A new housing block near the estate gate should lift that share gradually. A bus route change should move the main gate share suddenly. The estimate series thus becomes an early warning system for planners. Numbers collected for fees end up informing crossings, lighting and cycle parking, because arrival patterns are urban evidence.
+
+Trader scepticism is healthy and should be invited. Showing the tally sheets, expansion steps and share count lets traders audit the estimate that sets their fees. Transparency converts suspicion into specific objections that can be tested next week. A black box total, however accurate, will be disbelieved. Statistical communication is therefore part of the method, not a press release after it.
+
+The estimate also disciplines anecdotes about decline. One rainy Saturday feels like the end of the market, while the series may show a stable typical morning with weather dips. Decisions made on the worst remembered day overcorrect. A run of comparable estimates protects the market from both complacency and panic. Memory is a biased sampler, overweighting vivid mornings. Tally sheets remember evenly.
+
+Children counting rules change interpretation for family facilities. If carried babies are excluded, pram parking demand is understated. If groups count as one, toilet demand is understated. The declared rule counts walking children and notes carried babies separately, so both questions can be answered. One design serving two decisions needs two tallies, not one compromised number. Clarity about units pays repeatedly.
+
+The range around the estimate should not be mistaken for weakness. A range that honestly straddles a decision threshold tells managers to count more before spending. A false point estimate hides that need and manufactures confidence. Adult decision making prefers a truthful range to a precise fiction. Teaching students to defend a range against demands for one number is teaching statistical courage.
+
+Finally, the method scales down as well as up. A school fair with two gates, a library with one door and a clinic waiting room can all use timed samples with share or time corrections. The mathematics stays small while the reasoning stays large. That portability is why the market gate belongs in a classroom. It is a complete sampling argument that fits on one tally sheet.
+
+A last check compares the estimate with independent traces. Bus boardings, car park tickets and stall till counts should move in the same direction as footfall, even if levels differ. When traces disagree, the design is re-examined before the market is blamed. Triangulation does not replace counting. It guards counting against a blind spot that one method cannot see in itself.
+
+The morning therefore leaves two products. One is a number with a range, ready for fees and rotas. The other is a repeatable design that students and managers can run again without the author present. Methods that survive their inventor are the ones that change institutions. A tally sheet, six samples and one simultaneous count are humble enough to survive.
+
+\section{Conclusion}
+Counting shoppers at one market entrance can estimate whole market footfall, but only after two explicit corrections. Timed samples expand sixty counted minutes into a main gate total of 1944 entries. A measured main gate share of 42 percent then lifts that total to about 4629 entries for the whole market. Skipping the share correction and assuming equal gates overstates footfall by roughly 68 percent.
+
+The practical rule is simple to state. Sample across time rather than in one convenient hour, measure gate shares simultaneously, and report the estimate with a range. Repeat the same design weekly so changes reflect the market rather than the method. Keep counting rules, observer positions and context notes identical, because comparability is what turns counts into evidence.
+
+For teaching, the market gate connects sampling, expansion, weighting, bias and uncertainty in one visitable setting. Students can argue from tally sheets, test rival shortcuts and see why a bigger sample at the wrong place cannot fix bias. That argument is the statistical literacy that international frameworks ask schools to build \cite{ref1}.
+
+The conclusion is therefore modest and firm. One gate can speak for a market only when time and place corrections give it permission, and even then it should speak in a range. A manager who hears that range will set fees, rotas and buses more fairly, and a student who built it will read every future survey with sharper eyes.
+
+Assessment can mirror the market. Ask learners to estimate from one gate, then expand time, then correct share, then defend a range. Mark the quality of revision as highly as the first guess. That scheme rewards updating a claim when evidence demands it, which is the exact behaviour the market gate teaches every Saturday morning.
+
+The gate finally offers a sentence worth remembering. A sample speaks for a population only through the corrections its design has earned. Time expansion earns the right to speak for uncounted minutes, and share correction earns the right to speak for uncounted gates. Without those earnings, a count is only a count, however carefully the tally marks were made.
+
+A final practical note concerns signage at gates. Shoppers who see counters and understand the purpose cooperate with the design and rarely alter routes to avoid being counted. Transparency therefore protects both ethics and data quality at once.
+
+\begin{table}[htbp]\centering\caption{Declared ten minute counts at the main entrance across a four hour market morning. Source: Declared counting scenario and expansion calculation in this article.}\begin{tabular}{lll}\toprule Sample start & Shoppers counted & Expanded to forty minutes \\ 08:00 & 58 & 232 \\ 08:40 & 74 & 296 \\ 09:20 & 96 & 384 \\ 10:00 & 104 & 416 \\ 10:40 & 88 & 352 \\ 11:20 & 66 & 264 \\ Total sample & 486 & 1944 \\ \bottomrule\end{tabular}\end{table}
+\begin{equation}main entrance total = sampled count x total minutes / sampled minutes\end{equation}
+\begin{equation}whole market estimate = main entrance total / main entrance share\end{equation}
+
+\section*{Declarations}
+\addcontentsline{toc}{section}{Declarations}
+\paragraph{Ethics} No participants were recruited for this article. The numerical scenario is declared in the text and built from published sources, so no personal data, consent process or institutional approval was required.
+\paragraph{Funding} No external funding was received for this article.
+\paragraph{Conflict of Interest} The author declares no conflict of interest.
+\paragraph{Data Availability} All numerical inputs are stated in the article itself. The cited sources are publicly available through the publishers and indexes named in the reference list.
+\paragraph{Author Contributions} The author conceived, wrote and revised the article.
+\paragraph{License} CC BY 4.0
+
+\small\raggedright
+\renewcommand{\refname}{References}
+\begin{thebibliography}{99}
+\setlength{\itemsep}{3pt}\setlength{\parskip}{0pt}
+\bibitem{ref1} OECD (2023). PISA 2022 Results Volume I The State of Learning and Equity in Education. \textit{OECD Publishing}. \url{https://www.oecd.org/}
+\bibitem{ref2} Cochran, W. G. (1977). Sampling Techniques. \textit{Wiley}. \url{https://www.wiley.com/}
+\bibitem{ref3} Niss, M.; Blum, W. (2020). The Learning and Teaching of Mathematical Modelling. \textit{Routledge}. \href{https://doi.org/10.4324/9781315189314}{https://doi.org/10.4324/9781315189314}
+\bibitem{ref4} Wild, C. J.; Pfannkuch, M. (1999). Statistical Thinking in Empirical Enquiry. \textit{International Statistical Review}. \href{https://doi.org/10.1111/j.1751-5823.1999.tb00442.x}{https://doi.org/10.1111/j.1751-5823.1999.tb00442.x}
+\bibitem{ref5} Albarracin, L.; Segura, C.; Ferrando, I.; Gorgorio, N. (2023). Supporting mathematical modelling by upscaling real context in a sequence of tasks. \textit{Teaching Mathematics and Its Applications}. \href{https://doi.org/10.1093/teamat/hrab027}{https://doi.org/10.1093/teamat/hrab027}
+\bibitem{ref6} Ben-Zvi, D.; Garfield, J. B. (2004). The Challenge of Developing Statistical Literacy Reasoning and Thinking. \textit{Springer}. \href{https://doi.org/10.1007/1-4020-2278-6}{https://doi.org/10.1007/1-4020-2278-6}
+\bibitem{ref7} Stillman, G. A.; Kaiser, G.; Wong, K. L. (2021). Mathematical Modelling Education in East and West. \textit{Springer}. \href{https://doi.org/10.1007/978-3-030-66996-6}{https://doi.org/10.1007/978-3-030-66996-6}
+\bibitem{ref8} Franklin, C. A. et al. (2007). Guidelines for Assessment and Instruction in Statistics Education GAISE Report. \textit{American Statistical Association}. \url{https://www.amstat.org/}
+\bibitem{ref9} Cobb, G.; Moore, D. S. (1997). Mathematics Statistics and Teaching. \textit{The American Mathematical Monthly}. \href{https://doi.org/10.1080/00029890.1997.11990611}{https://doi.org/10.1080/00029890.1997.11990611}
+\end{thebibliography}
+\end{document}
