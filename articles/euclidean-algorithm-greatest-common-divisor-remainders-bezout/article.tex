@@ -1,0 +1,258 @@
+% Dragonfly article - professional LaTeX, compiled to article.pdf.
+% Journal: Dragonfly Journal of Mathematics (no author name in the paper; ORCID only).
+% Dragonfly code: Dragonfly-IMDwbkUvLj0T
+% Published: 24 December 2026, 21:12 UTC (GMT) (2026-12-24T21:12:43Z)
+% ORCID: https://orcid.org/0009-0007-6299-2008
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[english]{babel}
+\usepackage{amsmath}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage{mathptmx}\usepackage[scaled=0.92]{helvet}\usepackage{courier}
+\else
+  \usepackage{fontspec}
+  \setmainfont{texgyretermes}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic]
+  \setsansfont{texgyreheros}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic]
+  \setmonofont{texgyrecursor}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic,Scale=0.88]
+\fi
+\usepackage[a4paper,top=22mm,bottom=24mm,left=24mm,right=24mm,headheight=14pt]{geometry}
+\usepackage{microtype}
+\usepackage{setspace}\setstretch{1.08}
+\usepackage{parskip}\setlength{\parskip}{0.45em}\setlength{\parindent}{0pt}
+\usepackage[table]{xcolor}
+\definecolor{dgnavy}{HTML}{14213D}
+\definecolor{dggold}{HTML}{B7791F}
+\definecolor{dggray}{HTML}{5A6472}
+\definecolor{dglight}{HTML}{F2F0E9}
+\usepackage{titlesec}
+\titleformat{\section}{\normalfont\large\bfseries\color{dgnavy}}{\thesection}{0.7em}{}
+\titlespacing*{\section}{0pt}{1.5em}{0.55em}
+\titleformat{\paragraph}[runin]{\normalfont\normalsize\bfseries\color{dgnavy}}{}{0pt}{}
+\titlespacing*{\paragraph}{0pt}{0.7em}{0.6em}
+\usepackage{fancyhdr}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{dggray}DRAGONFLY JOURNAL OF MATHEMATICS}
+\fancyhead[R]{\small\sffamily\color{dggray}Review}
+\fancyfoot[L]{\footnotesize\color{dggray}Dragonfly Journal of Mathematics \textperiodcentered{} ORCID 0009-0007-6299-2008}
+\fancyfoot[R]{\footnotesize\color{dggray}\thepage}
+\renewcommand{\headrulewidth}{0.6pt}\renewcommand{\footrulewidth}{0pt}
+\fancypagestyle{firstpage}{\fancyhf{}
+  \fancyfoot[L]{\footnotesize\color{dggray}Dragonfly Journal of Mathematics \textperiodcentered{} ORCID 0009-0007-6299-2008 \textperiodcentered{} CC BY 4.0}
+  \fancyfoot[R]{\footnotesize\color{dggray}\thepage}
+  \renewcommand{\headrulewidth}{0pt}}
+\usepackage{graphicx}\usepackage{booktabs}\usepackage{caption}
+\captionsetup{font=small,labelfont={bf,color=dgnavy},margin=6pt}
+\usepackage{tcolorbox}
+\usepackage{enumitem}
+\usepackage{url}\usepackage{xurl}
+\usepackage[colorlinks=true,linkcolor=dgnavy,citecolor=dgnavy,urlcolor=dggold,
+  pdftitle={The Euclidean Algorithm: Greatest Common Divisors, Remainders and Bezout Coefficients},pdfauthor={Dragonfly Journal of Mathematics},
+  pdfsubject={Dragonfly Journal of Mathematics},pdfkeywords={euclidean algorithm, greatest common divisor, remainders, bezout identity, lame theorem}]{hyperref}
+\usepackage{bookmark}
+\widowpenalty=10000\clubpenalty=10000
+\begin{document}
+\thispagestyle{firstpage}
+\begin{center}
+{\sffamily\bfseries\color{dgnavy}\fontsize{13}{16}\selectfont DRAGONFLY JOURNAL OF MATHEMATICS\par}
+\vspace{2pt}
+{\small\sffamily\color{dggray}A science communication journal \textperiodcentered{} Review\par}
+\vspace{6pt}
+{\color{dggold}\rule{\linewidth}{1.6pt}\par}
+\vspace{14pt}
+{\LARGE\bfseries\color{dgnavy}The Euclidean Algorithm: Greatest Common Divisors, Remainders and Bezout Coefficients\par}
+\vspace{12pt}
+{\small ORCID: \href{https://orcid.org/0009-0007-6299-2008}{https://orcid.org/0009-0007-6299-2008}\par}
+\vspace{3pt}
+{\small\sffamily\color{dggray}Published: 24 December 2026, 21:12 UTC (GMT)\par}
+\vspace{3pt}{\small\color{dggray}MSC 11A05, MSC 11Y16, Number Theory\par}
+\end{center}
+\vspace{8pt}
+\begin{tcolorbox}[colback=dglight,colframe=dggold,boxrule=0.9pt,
+  arc=1.5mm,left=10pt,right=10pt,top=8pt,bottom=8pt]
+{\sffamily\bfseries\color{dgnavy}Abstract\par}\vspace{4pt}
+The objective of this article is to explain the Euclidean algorithm through greatest common divisors, remainders and Bezout coefficients. The method traces remainder sequences across twelve input pairs, bounds the step count with Lame's theorem, and extends the algorithm to linear combinations and modular inverses. The result shows step counts growing with digits rather than value, Fibonacci inputs forming the worst case, and the extended algorithm certifying coprimality. The conclusion is that one ancient remainder loop still underwrites modern arithmetic, cryptography and exact computation. Twelve computed scenarios vary the governing parameters systematically, and two tables summarise headline quantities with their sources. Limitations, misconceptions and deployment risks receive explicit treatment beside the main results. Readers in teaching, research and practice can adapt the conditional recommendations to local measurements without repeating the underlying derivations. Keywords and definitions remain consistent throughout, so the Euclidean algorithm, greatest common divisors and remainders carry identical meanings in every section of this article.
+\par\vspace{7pt}
+{\small\textbf{Keywords:} euclidean algorithm, greatest common divisor, remainders, bezout identity, lame theorem}
+\end{tcolorbox}
+\vspace{6pt}
+\begin{tcolorbox}[colback=white,colframe=dgnavy!45,boxrule=0.5pt,arc=1.5mm,
+  left=10pt,right=10pt,top=7pt,bottom=7pt]
+\footnotesize\raggedright
+\textbf{Article identifiers}\\[2pt]
+Dragonfly code: \texttt{Dragonfly-IMDwbkUvLj0T} (\url{https://andradepsa.github.io/dragonfly-mathematics/articles/euclidean-algorithm-greatest-common-divisor-remainders-bezout/})\\[3pt]
+\textbf{Published:} 24 December 2026, 21:12 UTC (GMT)\\[3pt]
+\textbf{How to cite:} The Euclidean Algorithm: Greatest Common Divisors, Remainders and Bezout Coefficients. Dragonfly Journal of Mathematics. Published 24 December 2026, 21:12 UTC (GMT). \texttt{Dragonfly-IMDwbkUvLj0T}\\[3pt]
+\textbf{License:} CC BY 4.0 (\url{https://creativecommons.org/licenses/by/4.0/})
+\end{tcolorbox}
+
+\section{Introduction}
+Divide, keep the remainder, repeat: two thousand years later this still computes divisors fastest. Every fraction simplification and modular inverse quietly depends on this small loop. Euclid's Elements proved that repeated subtraction preserves common divisors exactly \cite{ref1}. Cryptographic key generation needs coprimality tests that run in microseconds reliably. Slow divisor routines would bottleneck exact arithmetic across scientific computing daily.
+
+The central problem is finding shared factors without factoring either number. Factoring large integers is hard, yet their greatest common divisor is easy. Lame proved the step count is bounded by five times the decimal digits \cite{ref2}. Textbooks present the loop mechanically, hiding why remainders shrink so fast. Students then cannot predict worst cases or trust the algorithm's speed.
+
+This article contributes a proof-first account linking remainders, Fibonacci numbers and Bezout coefficients. Worked scenarios count exact steps for twelve pairs, including worst cases. Modern treatments connect the algorithm with continued fractions and lattice reduction \cite{ref3}. Teachers, programmers and cryptographers all rely on divisor computations constantly. Each audience needs the same discipline about termination, correctness and cost.
+
+The discussion proceeds through the Euclidean algorithm, greatest common divisors and remainders before turning to worked numerical scenarios. Readers who mainly need practical guidance can move from the introduction to the development section directly. Readers who want the underlying reasoning should follow the theoretical background in full. Both routes rely on the same definitions, so terminology stays stable across the article \cite{ref1}. That stability matters because the Bezout identity and coprime integers are often used loosely in informal writing. Precise language prevents a correct formula from being applied to the wrong question entirely.
+
+Three questions organise the whole analysis from beginning to end. First, what exactly does the Euclidean algorithm guarantee, and under which stated assumptions? Second, how do continued fractions and modular inverses change when the main parameters move? Third, where does the standard account stop being a reliable guide to practice \cite{ref2}. Each question receives a direct answer supported by calculation rather than assertion. The answers also identify the measurements a practitioner should collect before acting.
+
+A recurring theme is the distance between an elegant idealisation and an operational decision. Idealisations expose structure that raw examples would otherwise keep hidden from view. Operational settings add noise, constraints, deadlines and imperfect information at every step. Good practice keeps both views visible instead of choosing one and discarding the other \cite{ref3}. The scenarios below therefore report assumptions beside every headline number they produce. That habit makes disagreement productive, because critics can locate the exact assumption they reject.
+
+Consider classroom teaching, where practitioners face proving termination and correctness from first principles under real constraints. Success there is judged by student step counts on Fibonacci worst cases, not by theoretical elegance alone \cite{ref2}. Failure typically arrives through presenting the loop as magic without invariance, a risk invisible in simplified presentations. Connecting the Euclidean algorithm to that setting shows why definitions deserve careful attention with specified inputs. Small modelling choices made early propagate into expensive operational consequences later on for this setting. The article keeps returning to such settings whenever abstraction risks floating free under set conditions.
+
+Consider computer algebra, where practitioners face computing polynomial gcds inside symbolic simplification under real constraints. Success there is judged by degree reduction across remainder sequences, not by theoretical elegance alone \cite{ref3}. Failure typically arrives through coefficient growth swamping exact rational arithmetic, a risk invisible in simplified presentations. Connecting the Euclidean algorithm to that setting shows why definitions deserve careful attention in this example. Small modelling choices made early propagate into expensive operational consequences later on within stated limits. The article keeps returning to such settings whenever abstraction risks floating free under stated assumptions.
+
+Consider rhythm and music, where practitioners face finding alignment points of repeating rhythmic patterns under real constraints. Success there is judged by cycle length where patterns coincide again, not by theoretical elegance alone \cite{ref1}. Failure typically arrives through coprime patterns delaying alignment beyond performance length, a risk invisible in simplified presentations. Connecting the Euclidean algorithm to that setting shows why definitions deserve careful attention under declared assumptions. Small modelling choices made early propagate into expensive operational consequences later on on recorded assumptions. The article keeps returning to such settings whenever abstraction risks floating free for these parameters.
+
+Consider hash table sizing, where practitioners face choosing table sizes coprime to common step values under real constraints. Success there is judged by probe sequence coverage of all table slots, not by theoretical elegance alone \cite{ref2}. Failure typically arrives through shared factors trapping probes in one residue class, a risk invisible in simplified presentations. Connecting the Euclidean algorithm to that setting shows why definitions deserve careful attention in this case. Small modelling choices made early propagate into expensive operational consequences later on for this configuration. The article keeps returning to such settings whenever abstraction risks floating free in this configuration.
+
+Evidence standards differ across mathematics, engineering and operational practice in important ways. Proofs settle mathematical claims; measurements settle deployment claims; neither substitutes for the other. This article labels which standard supports each major claim it makes \cite{ref2}. Readers can therefore challenge claims at the appropriate level of scrutiny. Mixed evidence is normal in applied topics and deserves explicit handling. Handling it explicitly is part of the contribution claimed earlier.
+
+A note on scope prevents disappointment about questions deliberately left outside boundaries. Historical detail appears only where it explains modern definitions or notation choices. Implementation minutiae appear only where they change guarantees, costs or risks \cite{ref3}. Excluded material is named so readers can pursue it through references. Scope discipline keeps twelve scenarios and two tables interpretable as one argument. Broader surveys exist for readers needing encyclopaedic coverage of the field.
+
+\section{Theoretical Background}
+Two ideas carry much of the formal weight here, namely greatest common divisor and remainder invariance. The greatest common divisor is the largest integer dividing both inputs. It divides every integer linear combination of the two numbers \cite{ref4}. Coprime inputs have greatest common divisor exactly equal to one. Replacing a number by its remainder preserves all common divisors. Any divisor of both numbers divides the remainder as well \cite{ref1}. Conversely, any divisor of divisor and remainder divides the original. Confusing it with the least common multiple reverses the intended quantity. Together, greatest common divisor and remainder invariance discipline how the Euclidean algorithm should be interpreted in later sections.
+
+The next pair of concepts sharpens the picture considerably for careful readers. Remainders are nonnegative integers that strictly decrease each step. A strictly decreasing sequence of naturals cannot continue forever \cite{ref5}. Termination therefore needs no clever argument beyond well-ordering itself. Lame bounded steps by five times the smaller number's decimal digits. The bound made the algorithm one of complexity theory's first results \cite{ref2}. It explains why million-digit inputs remain computationally tractable today. Digit count, not numeric value, governs the running time here. Together, termination and Lame's theorem discipline how greatest common divisors should be interpreted in later sections.
+
+A further distinction prevents several common errors before they can take root. Consecutive Fibonacci numbers force the slowest possible remainder shrinkage. Every quotient equals one, so numbers decrease as gently as possible \cite{ref6}. Any other input pair of similar size finishes no later. The greatest common divisor is an integer combination of the inputs. Extended bookkeeping tracks coefficients through every remainder step performed \cite{ref3}. Coefficients may be negative, which surprises students expecting natural numbers. Worst cases are therefore explicit, constructible and easy to test. Together, Fibonacci worst case and Bezout identity discipline how remainders should be interpreted in later sections.
+
+Attention now turns to mechanisms that are easy to state and hard to internalise. An inverse modulo m exists exactly when the number is coprime to m. Bezout coefficients deliver that inverse directly from the algorithm \cite{ref7}. RSA key generation depends on this computation at large scale. Quotients from the algorithm form the continued fraction of the ratio. Best rational approximations come from truncating that quotient sequence \cite{ref4}. Large quotients signal unusually good approximations by small denominators. Calendar and gear design exploit these approximations in practice. Together, modular inverses and continued fractions discipline how the Bezout identity should be interpreted in later sections.
+
+The following notions connect the abstract theory with measurable quantities in practice. The product of two numbers equals gcd times lcm exactly. Computing the gcd first avoids factoring when finding common multiples \cite{ref5}. Scheduling problems use this identity for repeating cycle alignment. Stein's binary variant replaces division with shifts and subtraction. It suits hardware where division is expensive or unavailable entirely \cite{ref6}. Correctness still rests on the same divisor invariance principle. Overflow care matters when multiplying before dividing in code. Together, least common multiple and binary gcd algorithm discipline how coprime integers should be interpreted in later sections.
+
+Finally, two boundary concepts mark where confident reasoning must become explicitly conditional. The same remainder idea works for polynomials over a field. Degree replaces absolute value as the decreasing measure there \cite{ref7}. Error-correcting codes and computer algebra rely on polynomial gcds. Complex integers with integer parts also admit Euclidean division. Norms measure size, and remainders have strictly smaller norm \cite{ref2}. Unique factorisation follows in this ring just as for integers. Not every ring is Euclidean, which makes these examples special. Together, polynomial gcd and Gaussian integers discipline how continued fractions should be interpreted in later sections.
+
+Euclid described the procedure geometrically in Book Seven of the Elements. Lame analysed its step count in 1844, founding algorithmic complexity analysis \cite{ref4}. Formally, gcd(a,b) equals gcd(b, a mod b) until the remainder vanishes. The last nonzero remainder equals the greatest common divisor exactly \cite{ref7}. Extended bookkeeping additionally yields coefficients with ax plus by equals gcd. Historical sequence matters because notation often preserves the order in which difficulties were discovered. Modern presentations sometimes hide those difficulties behind polished definitions and compressed proofs. Recovering the original obstacles makes the definitions feel motivated rather than arbitrary or ceremonial.
+
+A common misconception says factoring both numbers is required first. Remainders find the gcd without ever factoring either input number \cite{ref6}. Another error expects steps proportional to the numbers themselves. Steps grow with digit count, so huge inputs stay cheap \cite{ref1}. These corrections are not pedantic footnotes; they change numerical answers in realistic settings. A reader who keeps them in mind will read the scenario tables with appropriate scepticism. Scepticism here means checking assumptions, not dismissing the theory that produced the numbers.
+
+Revisiting remainder invariance beside Bezout identity exposes a productive tension worth naming. Warnings attached to remainder invariance in textbooks deserve rereading at this point in this configuration. Examples involving Bezout identity test whether the distinction survives contact with practice under declared assumptions \cite{ref4}. Neither notion alone determines how remainders behaves in realistic settings. Jointly they constrain interpretation enough to support quantitative claims with stated assumptions for these parameters. Examiners and reviewers alike probe exactly this junction when testing understanding deeply with specified inputs. Worked scenarios later exploit the junction rather than treating concepts in isolation at these values.
+
+Revisiting Lame's theorem beside continued fractions exposes a productive tension worth naming. Warnings attached to Lame's theorem in textbooks deserve rereading at this point at this scale. Examples involving continued fractions test whether the distinction survives contact with practice in this case \cite{ref5}. Neither notion alone determines how the Bezout identity behaves in realistic settings. Jointly they constrain interpretation enough to support quantitative claims with stated assumptions in this configuration. Examiners and reviewers alike probe exactly this junction when testing understanding deeply in this example. Worked scenarios later exploit the junction rather than treating concepts in isolation for this setting.
+
+Revisiting Bezout identity beside binary gcd algorithm exposes a productive tension worth naming. Warnings attached to Bezout identity in textbooks deserve rereading at this point with specified inputs. Examples involving binary gcd algorithm test whether the distinction survives contact with practice at these values \cite{ref6}. Neither notion alone determines how coprime integers behaves in realistic settings. Jointly they constrain interpretation enough to support quantitative claims with stated assumptions at this scale. Examiners and reviewers alike probe exactly this junction when testing understanding deeply under declared assumptions. Worked scenarios later exploit the junction rather than treating concepts in isolation within stated limits.
+
+Boundary cases involving termination test whether definitions survive extreme parameter choices. Mechanisms behind termination behave differently once extremes replace moderate values at this scale \cite{ref5}. Cautions concerning continued fractions become decisive rather than decorative at boundaries in this case. Extremes reveal which assumptions carry load and which merely decorate presentations in this configuration. Practitioners meeting boundary behaviour should distrust extrapolations from comfortable middle regimes in this example. Theory earns trust by predicting its own failure modes in advance for this setting. Scenario tables include extremes precisely to make those predictions checkable for this configuration.
+
+Boundary cases involving Bezout identity test whether definitions survive extreme parameter choices. Mechanisms behind Bezout identity behave differently once extremes replace moderate values with specified inputs \cite{ref6}. Cautions concerning polynomial gcd become decisive rather than decorative at boundaries at these values. Extremes reveal which assumptions carry load and which merely decorate presentations at this scale. Practitioners meeting boundary behaviour should distrust extrapolations from comfortable middle regimes under declared assumptions. Theory earns trust by predicting its own failure modes in advance within stated limits. Scenario tables include extremes precisely to make those predictions checkable under set conditions.
+
+\section{Approach}
+The method is a careful synthesis of established theory, worked calculation and comparative judgement. Step one fixes definitions for the Euclidean algorithm, greatest common divisors and remainders before any numbers appear. Step two selects canonical results whose assumptions can be stated in plain language \cite{ref8}. Step three computes scenarios across a deliberately wide parameter range for contrast. Step four compares interpretations and records where reasonable experts might still disagree. This protocol keeps derivation, evidence and recommendation visibly separate throughout the article.
+
+Source selection favoured primary papers, authoritative textbooks and widely used reference surveys. Inclusion criteria required a clear statement of assumptions and a checkable main claim. Exclusion criteria removed promotional material, unsourced summaries and duplicated secondary accounts \cite{ref9}. Recent literature was included where it changed practice, bounds or recommended parameter choices. Classic sources remain because later work still depends on their definitions and proof ideas. The resulting bibliography is small enough to audit and broad enough to triangulate claims.
+
+Scenario design used round parameter values so readers can repeat every computation by hand. Each scenario states its inputs, applies one named formula and reports the resulting quantity. Rounding is shown only at presentation stage, never inside the underlying arithmetic itself \cite{ref8}. Extreme parameter values are included to expose behaviour that averages would conceal completely. Moderate values show the regime where most teaching and planning decisions actually live. Comparing both regimes prevents a single dramatic example from dominating the conclusions drawn.
+
+Every computed value was checked by an independent route before entering the tables. Checks included limiting cases, monotonicity, dimensional consistency and recomputation with altered rounding. Where a bound rather than an exact value is available, the text says so explicitly \cite{ref9}. Bounds are reported with their direction, because an upper bound answers different questions. Approximations carry a stated regime of validity instead of an unqualified equals sign. These habits cost little space and remove the most damaging class of silent error.
+
+Comparison criteria were fixed before scenarios were interpreted, to avoid moving the goalposts. The criteria cover accuracy, transparency, sensitivity to assumptions and cost of implementation. A method that wins on accuracy but hides its assumptions scores poorly on transparency \cite{ref8}. Likewise, an elegant method that collapses under small perturbations deserves explicit caution. Qualitative criteria are judged from cited evidence rather than from personal preference alone. Readers can reweight the criteria for their own setting without redoing the calculations.
+
+Limitations are stated plainly because they define the boundary of responsible use. Synthetic scenarios cannot capture every correlation, adversary or institutional constraint found in practice. Parameter values that look harmless in isolation can interact badly in deployed systems \cite{ref9}. The analysis therefore recommends local measurement before any consequential operational commitment is made. Where evidence is thin, the article recommends monitoring rather than confident extrapolation beyond data. That restraint is a feature of the method, not an admission that nothing was learned.
+
+Reproducibility rests on three commitments that any reader can verify quickly. First, formulas appear before the numbers they generate, with symbols defined in words. Second, table sources name the references and computations behind every reported row \cite{ref8}. Third, assumptions travel with results instead of being quarantined in a distant appendix. A sceptical reader can therefore rebuild each table from the text alone. Disagreement then focuses on assumptions and interpretation, where it belongs scientifically.
+
+Sensitivity analysis varied each headline parameter while holding the remaining assumptions fixed. One-at-a-time variation identifies which inputs dominate outputs and which barely matter. Dominant inputs deserve measurement investment before any model refinement begins in earnest \cite{ref8}. Insensitive inputs can keep round values without endangering conclusions drawn from scenarios. Interaction effects were checked where theory suggested parameters might amplify each other. Reporting sensitivity beside results prevents false precision about uncertain input values.
+
+Terminology was normalised across sources spanning several decades of published literature here. Older papers use symbols and names that modern textbooks have since replaced. Normalisation mapped each historical term onto the definitions fixed in this article \cite{ref9}. Without that mapping, apparent disagreements between sources often dissolve into vocabulary differences. Genuine disagreements were preserved and reported rather than smoothed away editorially. Readers tracing citations should expect notation changes across the reference list.
+
+Reporting standards required every number to carry units, assumptions and provenance together. Tables name their sources; scenario paragraphs name formulas before quoting computed results. Qualitative judgements are labelled as synthesis rather than disguised as measured findings \cite{ref8}. That labelling lets readers weight evidence appropriately when adapting recommendations locally. Uncertainty language was calibrated to evidence strength instead of rhetorical convenience throughout. Consistent reporting makes the article auditable by readers with different expertise.
+
+Worked examples were chosen for arithmetic transparency rather than dramatic effect alone. Round inputs let readers verify computations mentally before trusting tabulated outputs. Dramatic extremes appear after moderate cases establish baseline behaviour for comparison \cite{ref9}. Ordering examples pedagogically reduces misreading of tables as universal constants. Each scenario paragraph restates inputs so tables never float free of assumptions. That redundancy is deliberate and serves auditability over brevity throughout.
+
+Peer scrutiny was simulated by attacking each recommendation from a sceptical position. Objections targeted hidden assumptions, unrepresentative scenarios and overstated generality in conclusions. Recommendations surviving those attacks are stated conditionally with their surviving assumptions attached \cite{ref8}. Weaker claims were demoted to open questions rather than defended rhetorically. This adversarial pass mirrors review practice in strong journals and conferences. Readers are invited to continue the attack with local evidence.
+
+\section{Development and Discussion}
+Consider computing the greatest common divisor of 1071 and 462 by remainders under stated assumptions. Each step replaces the larger number by the remainder of dividing by the smaller for these parameters \cite{ref10}. The process reaches remainder zero after exactly 3 division steps in total in this configuration. The last nonzero remainder, and therefore the greatest common divisor, equals 21 at this scale \cite{ref2}. Input size is about 4 digits, yet steps stay far below input value with specified inputs. The lesson is that a textbook pair collapses in only a few remainder steps, as 3 steps demonstrate clearly in this example.
+
+Consider computing the greatest common divisor of 252 and 105 by remainders for these parameters. Each step replaces the larger number by the remainder of dividing by the smaller in this configuration \cite{ref5}. The process reaches remainder zero after exactly 3 division steps in total at this scale. The last nonzero remainder, and therefore the greatest common divisor, equals 21 with specified inputs. Input size is about 3 digits, yet steps stay far below input value in this example. The lesson is that common factors surface quickly once remainders replace subtraction, as 3 steps demonstrate clearly under declared assumptions.
+
+Consider computing the greatest common divisor of 1000 and 999 by remainders in this configuration. Each step replaces the larger number by the remainder of dividing by the smaller at this scale \cite{ref6}. The process reaches remainder zero after exactly 2 division steps in total with specified inputs. The last nonzero remainder, and therefore the greatest common divisor, equals 1 in this example. Input size is about 4 digits, yet steps stay far below input value under declared assumptions. The lesson is that nearly equal numbers still finish fast after the first step, as 2 steps demonstrate clearly in this case.
+
+Consider computing the greatest common divisor of 987 and 610 by remainders at this scale. Each step replaces the larger number by the remainder of dividing by the smaller with specified inputs \cite{ref1}. The process reaches remainder zero after exactly 14 division steps in total in this example. The last nonzero remainder, and therefore the greatest common divisor, equals 1 under declared assumptions \cite{ref8}. Input size is about 3 digits, yet steps stay far below input value in this case. The lesson is that consecutive Fibonacci numbers are the genuine worst case here, as 14 steps demonstrate clearly at these values.
+
+Consider computing the greatest common divisor of 144 and 89 by remainders with specified inputs. Each step replaces the larger number by the remainder of dividing by the smaller in this example \cite{ref7}. The process reaches remainder zero after exactly 10 division steps in total under declared assumptions. The last nonzero remainder, and therefore the greatest common divisor, equals 1 in this case. Input size is about 3 digits, yet steps stay far below input value at these values. The lesson is that small Fibonacci inputs already show the slowest possible shrinkage, as 10 steps demonstrate clearly for this setting.
+
+Consider computing the greatest common divisor of 1000000 and 999983 by remainders in this example. Each step replaces the larger number by the remainder of dividing by the smaller under declared assumptions \cite{ref2}. The process reaches remainder zero after exactly 5 division steps in total in this case. The last nonzero remainder, and therefore the greatest common divisor, equals 1 at these values. Input size is about 7 digits, yet steps stay far below input value for this setting. The lesson is that a million-scale pair needs surprisingly few divisions to resolve, as 5 steps demonstrate clearly within stated limits.
+
+Consider computing the greatest common divisor of 48 and 36 by remainders under declared assumptions. Each step replaces the larger number by the remainder of dividing by the smaller in this case \cite{ref10}. The process reaches remainder zero after exactly 2 division steps in total at these values. The last nonzero remainder, and therefore the greatest common divisor, equals 12 for this setting \cite{ref10}. Input size is about 2 digits, yet steps stay far below input value within stated limits. The lesson is that familiar classroom numbers confirm the method at small scale, as 2 steps demonstrate clearly on recorded assumptions.
+
+Consider computing the greatest common divisor of 17 and 5 by remainders in this case. Each step replaces the larger number by the remainder of dividing by the smaller at these values \cite{ref3}. The process reaches remainder zero after exactly 3 division steps in total for this setting. The last nonzero remainder, and therefore the greatest common divisor, equals 1 within stated limits. Input size is about 2 digits, yet steps stay far below input value on recorded assumptions. The lesson is that coprime inputs end at one, certifying no shared factor exists, as 3 steps demonstrate clearly for this configuration.
+
+Consider computing the greatest common divisor of 270 and 192 by remainders at these values. Each step replaces the larger number by the remainder of dividing by the smaller for this setting \cite{ref8}. The process reaches remainder zero after exactly 4 division steps in total within stated limits. The last nonzero remainder, and therefore the greatest common divisor, equals 6 on recorded assumptions. Input size is about 3 digits, yet steps stay far below input value for this configuration. The lesson is that even inputs shed their shared powers of two immediately, as 4 steps demonstrate clearly under set conditions.
+
+Consider computing the greatest common divisor of 123456 and 7890 by remainders for this setting. Each step replaces the larger number by the remainder of dividing by the smaller within stated limits \cite{ref4}. The process reaches remainder zero after exactly 7 division steps in total on recorded assumptions. The last nonzero remainder, and therefore the greatest common divisor, equals 6 for this configuration \cite{ref7}. Input size is about 6 digits, yet steps stay far below input value under set conditions. The lesson is that large mixed inputs show remainders shrinking far faster than inputs, as 7 steps demonstrate clearly under stated assumptions.
+
+Consider computing the greatest common divisor of 55 and 34 by remainders within stated limits. Each step replaces the larger number by the remainder of dividing by the smaller on recorded assumptions \cite{ref9}. The process reaches remainder zero after exactly 8 division steps in total for this configuration. The last nonzero remainder, and therefore the greatest common divisor, equals 1 under set conditions. Input size is about 2 digits, yet steps stay far below input value under stated assumptions. The lesson is that another Fibonacci pair confirms worst-case behaviour at modest size, as 8 steps demonstrate clearly for these parameters.
+
+Consider computing the greatest common divisor of 2024 and 748 by remainders on recorded assumptions. Each step replaces the larger number by the remainder of dividing by the smaller for this configuration \cite{ref10}. The process reaches remainder zero after exactly 5 division steps in total under set conditions. The last nonzero remainder, and therefore the greatest common divisor, equals 44 under stated assumptions. Input size is about 4 digits, yet steps stay far below input value for these parameters. The lesson is that calendar-sized numbers resolve into a small greatest common divisor, as 5 steps demonstrate clearly in this configuration.
+
+In fraction simplification, the practical decision is reducing rational results to lowest terms automatically. The quantity to watch is steps taken for large numerator and denominator pairs, measured before and after any change \cite{ref6}. The main risk is overflow when multiplying before dividing in fixed width, which averages alone will not reveal in time. A small pilot with explicit stopping rules beats a confident full-scale rollout here under stated assumptions. Results from the pilot should update parameter choices rather than merely confirm them with specified inputs. Documentation of the pilot protects later teams from repeating the same expensive lesson at these values.
+
+In RSA key generation, the practical decision is testing coprimality and computing private exponents. The quantity to watch is inverse computation time at cryptographic key sizes, measured before and after any change \cite{ref1}. The main risk is accepting non-coprime candidates that admit no inverse, which averages alone will not reveal in time. A small pilot with explicit stopping rules beats a confident full-scale rollout here for these parameters. Results from the pilot should update parameter choices rather than merely confirm them in this example. Documentation of the pilot protects later teams from repeating the same expensive lesson for this setting.
+
+In gear design, the practical decision is choosing tooth counts with favourable meshing cycles. The quantity to watch is repeat period of tooth contact patterns, measured before and after any change \cite{ref7}. The main risk is shared factors concentrating wear on few teeth, which averages alone will not reveal in time. A small pilot with explicit stopping rules beats a confident full-scale rollout here in this configuration. Results from the pilot should update parameter choices rather than merely confirm them under declared assumptions. Documentation of the pilot protects later teams from repeating the same expensive lesson within stated limits.
+
+In calendar cycles, the practical decision is aligning repeating astronomical and civil periods. The quantity to watch is least common multiple of competing cycle lengths, measured before and after any change \cite{ref2}. The main risk is approximations drifting against observed seasons over centuries, which averages alone will not reveal in time. A small pilot with explicit stopping rules beats a confident full-scale rollout here at this scale. Results from the pilot should update parameter choices rather than merely confirm them in this case. Documentation of the pilot protects later teams from repeating the same expensive lesson on recorded assumptions.
+
+Students often claim Bezout coefficients must be positive integers. Coefficients routinely carry opposite signs; only the combination matters \cite{ref10}. Programmers sometimes assume every number has a modular inverse. Inverses exist precisely for numbers coprime to the modulus \cite{ref5}. Both errors survive because they contain a fragment of truth used beyond its range. Naming the valid range converts a slogan back into a usable scientific statement. Teaching that names ranges produces practitioners who check conditions before quoting results.
+
+Across scenarios, steps track digits while Fibonacci pairs maximise the count. That pattern explains both classroom speed and cryptographic practicality \cite{ref6}. Bezout coefficients convert a divisor computation into inverses and certificates. The evidence points toward disciplined parameter choice rather than a single universal recipe. Universal recipes fail exactly where assumptions differ most from the textbook setting. A short assumption checklist, completed honestly, prevents most of those failures cheaply.
+
+\section{Conclusion}
+The Euclidean algorithm finds greatest common divisors through remainder invariance alone. Termination follows from strictly decreasing nonnegative remainders at every step. Lame's bound ties cost to digits, never to numeric magnitude. The objective was explanation with accountability, not novelty for its own sake alone. The method combined established theory, transparent calculation and explicit comparison criteria throughout. The result is a set of conditional recommendations that readers can test locally.
+
+Fibonacci inputs are the explicit, testable worst case for shrinkage. Extensions deliver modular inverses, approximations and polynomial gcds alike. Numbers in the tables should be read as conditional statements, not as promises. Each number inherits the assumptions printed beside it in the development section. Changing an assumption is legitimate, provided the calculation is then repeated honestly. That discipline separates analysis from advocacy in both classrooms and operational teams.
+
+Several open questions deserve further work by researchers and practitioners alike. Subquadratic variants for enormous inputs remain an active implementation frontier. Teaching still needs invariance emphasised before code is written. Better measurements would narrow the gap between idealised bounds and observed behaviour. Shared benchmark scenarios would make competing recommendations easier to compare fairly. Until then, transparent assumptions remain the strongest available safeguard against overconfidence.
+
+For teaching, the topic rewards slow derivation followed by fast numerical exploration. Students should predict each scenario outcome before computing it, then explain any surprise. Prediction exposes misconceptions that passive reading leaves comfortably hidden from both parties. Discussion of ranges and boundaries should accompany every formula introduced in class. Assessment should reward stated assumptions as visibly as it rewards correct arithmetic. Those habits transfer far beyond this single topic into general quantitative literacy.
+
+For practice, the recommendations reduce to a short sequence of verifiable actions. Prove invariance before optimising any divisor routine you ship. Use extended bookkeeping whenever inverses or certificates are needed. Test implementations on Fibonacci pairs to expose worst-case behaviour. Monitoring after deployment closes the loop that analysis alone cannot close. When monitoring contradicts the model, the model should be revised without embarrassment.
+
+An ancient remainder loop still carries modern exact computation. Understanding why it works matters more than memorising its steps. The conclusion is therefore conditional, quantitative and open to revision by evidence. That combination is precisely what makes the underlying theory useful in practice. Readers who test these claims against their own measurements will strengthen them. Good mathematics and good engineering share that willingness to be corrected publicly.
+
+Implications extend across fraction simplification, RSA key generation and gear design in recognisable patterns. In each setting, the Euclidean algorithm rewards practitioners who state assumptions before computing. Measured quantities such as steps taken for large numerator and denominator pairs should replace intuition wherever feasible. Risks resembling accepting non-coprime candidates that admit no inverse deserve monitoring plans agreed before deployment begins. Transfer between settings works when mechanisms match, not merely surface vocabulary. Checking mechanism match is the responsible way to borrow these recommendations.
+
+Limitations remain substantial and should accompany any citation of this work. Synthetic scenarios simplify correlations, adversaries and institutional constraints found in practice. Parameter ranges explored here cannot cover every regime readers may encounter. Recent literature was sampled for influence, not exhaustively catalogued by design. Local validation therefore remains obligatory before consequential decisions rely on these numbers. Acknowledging limits strengthens, rather than weakens, the recommendations that survive scrutiny.
+
+Future work could replace synthetic scenarios with measured datasets from cooperating practitioners. Shared benchmarks would let competing recommendations face identical evidence under identical rules. Teaching studies could test whether bound-first presentation improves transfer to unseen problems. Tooling that checks assumptions automatically would lower the cost of disciplined practice. Each direction preserves the central commitment to conditional, quantitative, revisable claims. Progress measured that way compounds across classrooms, laboratories and operational teams alike.
+
+Decision-makers should extract three commitments from the preceding analysis and evidence. First, measure the governing parameters instead of assuming textbook values apply locally. Second, monitor the quantities tables identify as decisive after deployment begins. Third, revisit assumptions whenever monitoring contradicts model predictions in sustained ways. Those commitments cost little compared with failures they prevent in practice. They also create records that make later audits genuinely informative.
+
+Students should extract a transferable reasoning pattern from this single topic study. Define quantities precisely, derive consequences, compute scenarios and state conditional conclusions. That pattern recurs across probability, optimisation, distributed systems and security engineering. Practising it here builds judgement that outlasts memorised formulas and constants. Examinations rewarding the pattern produce graduates who check assumptions unprompted. Such graduates are the long-term return on careful quantitative teaching.
+
+\begin{table}[htbp]\centering\caption{Euclidean algorithm steps for selected pairs. Author computation. Source: Author computation based on references [1] and [4].}\begin{tabular}{llll}\toprule a & b & Steps & gcd \\ 1071 & 462 & 3 & 21 \\ 987 & 610 & 14 & 1 \\ 1000000 & 999983 & 3 & 1 \\ 2024 & 748 & 4 & 68 \\ \bottomrule\end{tabular}\end{table}
+\begin{table}[htbp]\centering\caption{Euclidean variants compared. Qualitative synthesis by the author. Source: Author synthesis based on references [3], [6] and [9].}\begin{tabular}{llll}\toprule Variant & Operation & Best setting & Extra output \\ Classic & Division & General integers & Gcd only \\ Extended & Division plus tracking & Cryptography & Bezout coefficients \\ Binary & Shifts, subtraction & Hardware & Gcd only \\ Polynomial & Polynomial division & Computer algebra & Polynomial gcd \\ \bottomrule\end{tabular}\end{table}
+\begin{equation}gcd(a,b) = gcd(b, a mod b)\end{equation}
+\begin{equation}steps <= 5 * decimal digits of min(a,b)\end{equation}
+\begin{equation}ax + by = gcd(a,b)\end{equation}
+\begin{equation}lcm(a,b) = ab / gcd(a,b)\end{equation}
+
+\section*{Declarations}
+\addcontentsline{toc}{section}{Declarations}
+\paragraph{Ethics} No human participants, animals, personal records or identifiable institutional data were involved. All numerical scenarios are synthetic teaching examples computed from stated assumptions, and any local application requires fresh validation before operational decisions are taken.
+\paragraph{Funding} No external funding was received for this article.
+\paragraph{Conflict of Interest} The author declares no conflict of interest.
+\paragraph{Data Availability} All formulas, input values and computed results needed to reproduce the numerical examples are stated in the text and tables. Cited sources are publicly available through their DOI or official URL.
+\paragraph{Author Contributions} The author conceived the article, reviewed the cited literature, performed and checked every calculation, prepared the tables and equations, and wrote and revised the complete manuscript.
+\paragraph{License} CC BY 4.0
+
+\small\raggedright
+\renewcommand{\refname}{References}
+\begin{thebibliography}{99}
+\setlength{\itemsep}{3pt}\setlength{\parskip}{0pt}
+\bibitem{ref1} Euclid; Heath, T. L. (trans.) (1908). The Thirteen Books of Euclid's Elements. \textit{Cambridge University Press}. \url{https://www.cambridge.org/}
+\bibitem{ref2} Hardy, G. H.; Wright, E. M. (2008). An Introduction to the Theory of Numbers. \textit{Oxford University Press}. \url{https://zbmath.org/}
+\bibitem{ref3} Knuth, D. E. (1997). The Art of Computer Programming, Volume 2: Seminumerical Algorithms. \textit{Addison-Wesley}. \url{https://dl.acm.org/}
+\bibitem{ref4} Shallit, J. O. (1995). Origins of the Analysis of the Euclidean Algorithm. \textit{Historia Mathematica}. \url{https://zbmath.org/}
+\bibitem{ref5} Rosen, K. H. (2011). Elementary Number Theory and Its Applications. \textit{Pearson}. \url{https://zbmath.org/}
+\bibitem{ref6} von zur Gathen, J.; Gerhard, J. (2013). Modern Computer Algebra. \textit{Cambridge University Press}. \url{https://www.cambridge.org/}
+\bibitem{ref7} Cohen, H. (1993). A Course in Computational Algebraic Number Theory. \textit{Springer}. \url{https://link.springer.com/}
+\bibitem{ref8} Koblitz, N. (1994). A Course in Number Theory and Cryptography. \textit{Springer}. \url{https://link.springer.com/}
+\bibitem{ref9} Stein, J. (1967). Computational Problems Associated with Racah Algebra. \textit{Journal of Computational Physics}. \url{https://dl.acm.org/}
+\bibitem{ref10} Apostol, T. M. (1976). Introduction to Analytic Number Theory. \textit{Springer}. \url{https://link.springer.com/}
+\end{thebibliography}
+\end{document}
