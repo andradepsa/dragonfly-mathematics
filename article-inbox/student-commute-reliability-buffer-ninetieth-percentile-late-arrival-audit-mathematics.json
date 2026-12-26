@@ -1,0 +1,403 @@
+{
+  "title": "Leaving on the Median Means Arriving Late Half the Time: Reliability Buffers for Student Commutes",
+  "slug": "student-commute-reliability-buffer-ninetieth-percentile-late-arrival-audit-mathematics",
+  "discipline": "Mathematics",
+  "bncc": "EM13MAT406",
+  "journal": "Dragonfly Journal of Mathematics",
+  "author": "Paulo Sérgio de Andrade",
+  "orcid": "0009-0007-6299-2008",
+  "language": "en",
+  "published_at": "2026-12-26T17:29:32Z",
+  "article_type": "theoretical",
+  "abstract": "A student who allows the median commute time should expect to arrive late about half the time. The objective of this article is to audit reliability buffers for student commutes by bus, bicycle and walking. The method uses a declared composite construction of nine hundred invented trips, with three hundred trips for each mode. Frequency tables in five minute classes support estimates of the mean, median, eightieth percentile, ninetieth percentile and ninety fifth percentile. The analysis also estimates expected waiting time and expected lateness under four departure allowances. Results show that the median allowances are 36.1 minutes by bus, 22.7 minutes by bicycle and 21.6 minutes on foot. The corresponding ninetieth percentile allowances are 48.3, 31.0 and 30.0 minutes. Thus the reliability buffers above the median are 12.3, 8.3 and 8.4 minutes. Evidence from the grouped calculations shows a clear trade off rather than a free gain in punctuality. Moving from the median to the ninetieth percentile cuts expected lateness sharply, but it also raises expected early waiting. The conclusion is that departure advice should state an explicit reliability target. A percentile without a stated late arrival risk hides the real decision. Therefore schools should teach buffers as quantile choices, not as vague advice to leave earlier.",
+  "keywords": [
+    "student commute",
+    "reliability buffer",
+    "ninetieth percentile",
+    "frequency table",
+    "late arrival risk",
+    "quantile decision"
+  ],
+  "classification": [
+    "Mathematics Education",
+    "Statistics and Probability"
+  ],
+  "sections": [
+    {
+      "title": "Introduction",
+      "text": "A school timetable turns travel time into a deadline problem. The bus may usually take thirty six minutes, yet usual is not a promise. A bicycle ride may usually take twenty three minutes, yet rain and crossings change it. Walking may usually take twenty two minutes, yet one closed pavement can matter. The practical question is not only how long a trip takes on average. The sharper question is how much time a student should allow. That allowance decides whether late arrival is rare, occasional or routine. Frequency tables and graphs for sample surveys are a recognised school topic [1]. This article connects that topic with a decision every family recognises. It asks what changes when departure planning uses a high percentile. It also asks what that protection costs in early waiting.\n\nThe central problem is a mismatch between summary and use. A mean describes the centre of a distribution in one particular way. A median describes the middle trip after ordering all trips. Neither summary was designed to guarantee punctuality. If a student allows exactly the median time, about half the trips exceed it. That statement sounds surprising only because median is often read as safe. Reliability research has long treated travel time variability as a separate cost [2]. Reviews of travel time reliability likewise distinguish average time from unpredictability [3]. The distinction matters because a late arrival can trigger a penalty. Early arrival usually costs waiting, lost sleep or lost study time. Those two costs are rarely equal, so the centre is rarely optimal.\n\nPercentiles give the decision a precise language. The ninetieth percentile is a value exceeded by about ten percent of trips. It is not the worst trip, and it is not a guarantee. Its meaning depends on the quantile definition and on grouped data [4]. Those technical details are teachable rather than mysterious. Students can locate a percentile in a cumulative frequency table. They can then defend the departure time that follows from it. Statistical education guidance stresses reasoning with data in context [5]. International assessment frameworks also value interpreting uncertainty in real situations [6]. A commute buffer is therefore more than an arithmetic exercise. It is a small model of risk, cost and fairness.\n\nThis article makes a novel contribution by auditing three modes together. It compares absolute buffers, relative buffers and expected waiting time. It also separates late arrival probability from expected minutes late. That separation is important because rare lateness can still be severe. A policy can reduce how often students are late. The same policy may leave a small number of very late arrivals. Conversely, a generous allowance can almost remove expected lateness. It does so by converting many mornings into early waiting. The contribution is a transparent audit framework for that exchange. The framework can be reused with real school data later.\n\nThe scenario is a declared composite construction, not a field study. It contains ninety invented students observed over ten invented school days. Thirty students travel by bus, thirty by bicycle and thirty on foot. Each mode therefore contributes three hundred invented trips. No real student, school, route or timetable was measured. The numbers were constructed to be plausible and internally consistent. They are used to test reasoning, not to describe a real neighbourhood. This honesty matters because invented evidence must never masquerade as observation. The calculations, however, are exact consequences of the stated tables. Readers can reproduce every summary from the frequencies given.\n\nThree research questions guide the audit. First, how large is the ninetieth percentile buffer for each mode? Second, how much expected waiting buys each reduction in lateness? Third, which warnings must accompany a percentile recommendation? The objective is not to crown one transport mode as best. Distances, safety, cost and health differ across modes and students. A shorter median does not prove that walking is superior. It may simply reflect shorter invented routes for walkers. The audit therefore compares reliability within each mode. Cross mode comparisons are treated as descriptive only. That restraint prevents a frequency table from answering questions it cannot carry.\n\nThe headline result can be stated before the details. Bus travel needs the largest absolute buffer in this construction. Bicycle and walking buffers are smaller in minutes. Their relative buffers are nevertheless similar to the bus buffer. Each ninetieth percentile is roughly one third above its median. That pattern is the article's main mathematical insight. Reliability is not only about how long a trip is. It is also about spread relative to the typical trip. A short trip with unstable conditions can need proportional protection. The following sections show the theory, method and full audit.\n\nA useful analogy is a rain forecast expressed as a probability. Saying rain is typical tells a family almost nothing about carrying an umbrella. Saying rain occurs on one morning in ten supports a clearer choice. Travel reliability deserves the same probabilistic honesty. A median commute is a description of the middle morning. It is not a plan for the mornings that matter most. The audit therefore treats departure time as insurance purchased with waiting. Like all insurance, it can be overbought or underbought. The premium is visible in minutes spent waiting at school. The payout is visible in late arrivals avoided. Comparing premium and payout is the heart of the analysis.\n\nThe stakes are modest on most days and sharp on a few. That mixture is exactly why a single allowance can mislead. Ordinary days reward a lean departure and more sleep. Examination days punish the same lean departure severely. A percentile menu lets the household switch policies by day type. It also gives schools a language for grace and discipline. If guidance itself implies ten late mornings in twenty, punishment is incoherent. If guidance implies two late mornings in twenty, expectations are clearer. Mathematics thus supports fairness as well as punctuality."
+    },
+    {
+      "title": "Theoretical Background",
+      "text": "A travel time is usefully modelled as a random variable. Let T denote the door to school time on a given morning. Its distribution function F records the probability of finishing by each time. An allowance A is the time reserved before the desired arrival moment. The student is late when T exceeds A. The late probability is therefore one minus F of A. Choosing A as the median makes that probability about one half. Choosing A as the ninetieth percentile makes it about one tenth. Quantile regression theory formalises such conditional percentile thinking [7]. The present audit uses the simpler unconditional version for each mode. Simplicity is deliberate because the audience includes school students.\n\nReliability has value because schedules create asymmetric losses. Arriving five minutes early may mean five quiet minutes in a corridor. Arriving five minutes late may mean a missed registration or test instruction. Transport economics therefore values reliability beyond mean travel time [2]. The literature review by Carrion and Levinson summarises that valuation problem [3]. Small, Winston and Yan show heterogeneous preferences for reliability [8]. Fosgerau and Karlstrom connect reliability valuation with scheduling preferences [9]. Those studies concern broader travel choices than a school commute. Their shared lesson still applies here. A minute saved on average is not the same as a minute of risk removed.\n\nThe newsvendor model gives a clean rule for the trade off. Suppose one minute of early waiting costs one unit. Suppose one minute of lateness costs k units. Increasing the allowance slightly raises waiting on trips that finish early. It lowers lateness on trips that would otherwise finish late. At the optimum, the marginal costs balance. The resulting critical fractile is k divided by k plus one. If lateness costs four times waiting, the target is the eightieth percentile. If lateness costs nine times waiting, the target is the ninetieth percentile. If lateness costs nineteen times waiting, the target is the ninety fifth percentile. The percentile is thus a price ratio in disguise.\n\nThat derivation changes how advice should be phrased. Leave earlier is incomplete because it hides the chosen risk. Allow the ninetieth percentile states a ten percent late risk. Allow the eightieth percentile accepts roughly one late morning in five. Neither choice is universally correct. A student facing a strict examination gate may choose ninety five percent reliability. A student with a flexible first period may choose eighty percent. The mathematics cannot supply the value judgement. It can make the consequence of each judgement visible. That visibility is the proper role of the frequency table.\n\nGrouped data require care with percentile definitions. Hyndman and Fan catalogue several sample quantile definitions [4]. Different definitions can shift a percentile by a fraction of a class width. With five minute classes, interpolation adds another assumption. Linear interpolation inside a class treats trips as evenly spread there. That assumption is reasonable for a teaching audit, but it is still an assumption. A responsible report should also name the class containing the percentile. For the bus, the ninetieth percentile lies in the forty five to forty nine class. The interpolated value 48.3 should not be read as exact to seconds. Precision beyond the grouping would be false precision.\n\nStatistical thinking also requires attention to how data were produced. Wild and Pfannkuch emphasise variation, context and the investigative cycle [10]. Repeated trips by the same student are not independent observations. Weather can affect many students on the same morning. A road closure can delay a whole bus route at once. Treating nine hundred trips as nine hundred independent cases overstates precision. Bootstrap methods can quantify uncertainty when resampling respects structure [11]. A cluster bootstrap would resample students or days, not single trips. Introductory statistics texts likewise warn about dependence and sampling design [12]. The audit therefore reports sensitivity ranges rather than pretending exactness.\n\nFrequency tables remain powerful despite those warnings. They show shape, spread, skewness and cumulative risk at a glance. A histogram would reveal the long right tail for bus travel. A cumulative curve would show how reliability improves with allowance. Students can read both the median and the ninetieth percentile from it. The Brazilian curriculum expects interpretation of frequency tables and graphs [1]. Statistics education guidance recommends connecting representations to decisions [5]. The commute setting gives that connection a concrete stake. It also exposes a common misconception about averages. The average trip is not the trip that protects a deadline.\n\nThree quantities must not be confused. The buffer is the percentile minus the median. Expected waiting is the average early slack under an allowance. Expected lateness is the average excess beyond that allowance. A buffer of twelve minutes does not mean twelve minutes waiting daily. On many days the trip itself consumes part of the buffer. Expected waiting is therefore smaller than the buffer. Likewise, a ten percent late risk does not mean ten minutes late. Expected lateness averages zeros on punctual days with excesses on late days. Keeping these quantities separate is the theoretical core of the audit.\n\nThe distribution function also explains why tail improvements become expensive. Near the median, many trips finish within each additional minute. Extra allowance there removes late risk quickly. Far in the right tail, few trips finish within each additional minute. Extra allowance there removes little risk but adds waiting on most days. This density effect is visible in the frequency classes. Bus classes near the median contain seventy or seventy five trips. Classes beyond fifty minutes contain fourteen and six trips. The same five minutes therefore buy very different reliability at different points. Optimal policy balances density against the cost ratio.\n\nExpected values complement probabilities because severity matters. Two routes can share a ten percent late risk. One may exceed the allowance by two minutes when late. The other may exceed it by twenty minutes when late. Their expected lateness values will differ sharply. A school gate policy should care about that difference. Likewise, two allowances can produce the same expected waiting. One may create many short waits and the other a few long waits. Students may not regard those patterns as equivalent. Reporting probability, expected waiting and expected lateness together avoids reductionism. The three measures answer different questions about the same distribution."
+    },
+    {
+      "title": "Approach",
+      "text": "The audit follows a stated protocol with five steps. Step one defines the invented sample and its limits. Step two builds frequency tables in five minute classes. Step three estimates centre, spread and selected percentiles. Step four evaluates four departure allowances for each mode. Step five stress tests the recommendation against grouping and dependence. The protocol is theoretical and computational, not empirical. No participants were recruited and no personal data were collected. Every count is part of the declared composite construction. The method can nevertheless be transferred to a real school survey. Transfer would require consent, route definitions and careful timing rules.\n\nThe construction contains ninety invented students and ten invented mornings. Thirty students are assigned to each of the three modes. Each student contributes ten trips, giving three hundred trips per mode. Classes run from ten to fourteen minutes up to fifty five to fifty nine. Bus trips occupy the higher classes, as longer routes would suggest. Bicycle and walking trips occupy lower classes in this scenario. Those placements are assumptions of the construction, not findings. They create different centres while keeping relative spread broadly comparable. The design lets the audit separate absolute from relative reliability. It does not estimate the effect of switching a student between modes.\n\nMeans and standard deviations use class midpoints. The midpoint represents every trip in its five minute class. That approximation is standard for grouped summaries in introductory work [12]. Percentiles use cumulative frequencies with linear interpolation inside classes. The median uses cumulative position one hundred fifty out of three hundred. The eightieth percentile uses position two hundred forty. The ninetieth percentile uses position two hundred seventy. The ninety fifth percentile uses position two hundred eighty five. This convention is stated so that readers can reproduce the values. Other quantile conventions would move results only slightly [4].\n\nFour allowances are compared for each mode. They are the median, eightieth, ninetieth and ninety fifth percentiles. By construction, their nominal late risks are fifty, twenty, ten and five percent. Expected waiting and expected lateness use class midpoints. For each class, early slack is the positive part of allowance minus midpoint. Late excess is the positive part of midpoint minus allowance. Each part is weighted by the class frequency. The midpoint device slightly smooths the extreme tail. That smoothing is declared wherever expected minutes are interpreted. Probabilities come from the cumulative distribution, not from midpoints.\n\nThe cost analysis uses the critical fractile rule. It asks which late to waiting cost ratio justifies each percentile. The eightieth percentile corresponds to a ratio of four to one. The ninetieth percentile corresponds to nine to one. The ninety fifth percentile corresponds to nineteen to one. These ratios are illustrative, not measured preferences. Reliability valuation studies show that such ratios vary across people [8][9]. A school should therefore avoid imposing one ratio silently. It can present a menu of allowances with stated risks. Families can then choose according to distance, health and timetable stakes.\n\nSensitivity checks address three threats. The first threat is binning, because interpolation assumes even spread within classes. The audit reports the percentile class alongside the interpolated minute. The second threat is sampling uncertainty in the ninetieth percentile. A simple binomial calculation gives a standard error for the cumulative proportion. Dividing by the local density converts it into minutes. The third threat is dependence among repeated trips. An intraclass correlation sensitivity inflates the standard error. Bootstrap reasoning supports resampling whole students in a real study [11]. These checks prevent a neat table from looking more certain than it is.\n\nSelection criteria for references favoured recognised scientific sources. Transport reliability reviews ground the value of punctuality [2][3]. Quantile and statistics sources ground the calculations [4][7][12]. Education sources ground the classroom interpretation [1][5][6]. Inclusion required a direct link to reliability, quantiles or statistical reasoning. Exclusion removed general transport commentary without a measurement model. The reference list therefore supports method rather than decorating it. Every reference is cited where its claim is used. That discipline mirrors the audit's demand for stated assumptions.\n\nReproducibility was checked by recomputing cumulative frequencies for every mode. Bus cumulative counts reach 135 before the thirty five to thirty nine class. The median therefore falls just inside that class. Bicycle cumulative counts reach 90 before the twenty to twenty four class. Its median falls inside that busy central class. Walking cumulative counts reach 120 before the same class. Its median also falls there, but nearer the lower edge. These locations explain the interpolated medians in the summary table. They also show why small count changes can move a boundary percentile. The audit keeps one decimal place only for comparison across modes.\n\nA further check compared midpoint means with percentile ordering. Every mean lies close to its median, as the tables suggest. No mode shows extreme skewness in the centre. The right tail still matters because deadlines live in the tail. That contrast is pedagogically valuable. Students often expect a long tail to drag the mean far upward. Here the tail is long enough to affect reliability. It is not heavy enough to separate mean and median dramatically. The audit therefore avoids claiming that the mean is useless. It claims only that the mean answers a different question."
+    },
+    {
+      "title": "Development and Discussion",
+      "text": "The frequency table already tells a reliability story. Bus trips spread from the twenty to twenty four class to fifty five to fifty nine. Only sixty of three hundred bus trips finish within twenty nine minutes. By contrast, two hundred bicycle trips finish within twenty four minutes. Two hundred fifteen walking trips finish within that same limit. The bus distribution is shifted right and has a visible upper tail. Thirty bus trips exceed forty nine minutes in the construction. No bicycle or walking trip exceeds forty four minutes. Those counts are invented, but their implication is general. A mode with a longer centre often needs a larger absolute buffer.\n\nThe summary statistics sharpen that implication. Mean bus time is 36.4 minutes, close to the 36.1 minute median. Mean bicycle time is 22.6 minutes, close to the 22.7 minute median. Mean walking time is 21.5 minutes, close to the 21.6 minute median. Centre alone would suggest planning around those values. Yet planning around the median accepts lateness on about half the mornings. Planning around the mean does little better in this construction. The bus mean sits slightly above its median, so late risk falls only slightly. The bicycle mean sits slightly below its median, so late risk rises slightly. This is evidence that centre based advice is the wrong tool for deadlines.\n\nPercentiles reveal the price of reliability. The bus eightieth percentile is 43.9 minutes. Its ninetieth percentile is 48.3 minutes. Its ninety fifth percentile is 51.8 minutes. The bicycle values are 28.1, 31.0 and 34.0 minutes. The walking values are 27.3, 30.0 and 33.8 minutes. Each step upward buys a smaller reduction in late probability. Moving from the median to the eightieth percentile removes thirty points of risk. Moving from the ninetieth to the ninety fifth removes only five points. Diminishing returns are built into the tail of the distribution. Families should see that curve before choosing an allowance.\n\nBuffers above the median make the comparison fairer. At the ninetieth percentile, the bus buffer is 12.3 minutes. The bicycle buffer is 8.3 minutes. The walking buffer is 8.4 minutes. In absolute terms, bus riders need about four extra minutes of protection. In relative terms, the picture is much closer. The bus ninetieth percentile is 1.34 times its median. The bicycle ratio is 1.36 and the walking ratio is 1.39. A short trip is therefore not automatically a reliable trip. Its protection is smaller in minutes but similar in proportion. That finding is the audit's most transferable insight.\n\nStandard deviations support the same reading. The grouped standard deviation is 8.0 minutes for bus travel. It is 5.9 minutes for bicycle travel and 6.1 minutes for walking. Dividing by the mean gives coefficients of variation near 0.22, 0.26 and 0.28. Walking has the smallest mean but the largest relative spread. That ordering explains its comparatively large relative buffer. It also warns against ranking modes by mean alone. Reliability depends on spread around the centre, not only on centre. A timetable policy that ignores spread will systematically underprotect variable routes. The underprotection will fall hardest on students with the least control.\n\nExpected waiting shows why buffers feel expensive. Under a median allowance, expected early waiting is about three minutes by bus. It is about 2.3 minutes by bicycle and 2.4 minutes on foot. Under a ninetieth percentile allowance, expected waiting rises to 12.3 minutes by bus. The bicycle and walking values rise to 8.7 and 8.9 minutes. Those are averages across punctual and late mornings. On a typical morning, the student may wait close to the full buffer. Over twenty school days, the bus policy adds roughly three hours of expected waiting. That cost is real, especially for students who could sleep or study. Reliability advice must acknowledge it rather than moralise about earliness.\n\nExpected lateness shows what the waiting buys. Under a median allowance, expected lateness is 3.4 minutes by bus. It is 2.2 minutes by bicycle and 2.3 minutes on foot. Those averages hide that half the mornings are late at all. Under a ninetieth percentile allowance, expected lateness falls below 0.4 minutes for every mode. The late risk falls to about one morning in ten. Under a ninety fifth percentile allowance, expected lateness is about 0.1 minutes. The extra waiting beyond the ninetieth percentile is nevertheless substantial. For bus travel it adds about 3.2 expected waiting minutes daily. The exchange is worthwhile only when lateness is very costly.\n\nThe critical fractile rule turns that exchange into a decision. An eightieth percentile policy fits a late minute costing four waiting minutes. A ninetieth percentile policy fits a ratio of nine to one. A ninety fifth percentile policy fits nineteen to one. Examination mornings may justify the highest ratio. Ordinary mornings with a forgiving registration may justify the lowest. A single school rule for every day is therefore blunt. A better rule states a default reliability and an examination day reliability. Reliability valuation research supports such context dependence [2][3]. Preferences also differ across travellers, as choice studies show [8].\n\nDeparture clock times make the policy concrete. Suppose students should arrive by 7:20 in the morning. A median bus allowance means leaving at about 6:44. A ninetieth percentile bus allowance means leaving at about 6:32. The twelve minute difference is the visible buffer. A cyclist leaves at about 6:57 under the median policy. The ninetieth percentile policy moves departure to about 6:49. A walker leaves at about 6:58 under the median policy. The ninetieth percentile policy moves departure to about 6:50. These clock times are illustrations from the invented distributions. They show how a percentile becomes a household routine.\n\nEquity enters through who bears variability. Bus riders in the construction face the largest absolute buffer. They may also have the least control over departure frequency. Missing one bus can add a headway, not merely a few minutes. Cyclists face weather, punctures and unsafe crossings. Walkers face pavement closures, heat and personal safety concerns. A uniform lateness penalty treats those risks as personal failures. A reliability audit reframes them as distributional facts. Schools can respond with grace windows, sheltered waiting space or flexible registration. The mathematics identifies where protection is needed. Policy decides how the cost of protection is shared.\n\nBinning sensitivity tempers the exact minute values. The bus ninetieth percentile lies inside the forty five to forty nine class. Interpolation places it at 48.3 minutes. If trips cluster near forty five, the true percentile is lower. If they cluster near forty nine, it is higher. The bicycle ninetieth percentile lies at the start of the thirty to thirty four class. Its interpolated value is exactly 31.0 minutes. The walking ninetieth percentile falls on the thirty minute boundary. Boundary cases are especially sensitive to quantile convention [4]. Reporting one decimal place is useful for comparison. It should never be mistaken for stopwatch accuracy.\n\nSampling sensitivity is also material. With three hundred independent trips, the cumulative proportion at the ninetieth percentile has standard error near 0.017. Local density near the bus percentile is about 0.020 trips per minute in proportion terms. The implied standard error is therefore roughly 0.9 minutes. For bicycle travel it is roughly 1.0 minutes. Walking density changes sharply at the thirty minute boundary. Its standard error could range from about half a minute to nearly two minutes. Dependence among a student's ten trips widens every interval. With intraclass correlation 0.2, the design effect is 2.8. Standard errors then grow by a factor near 1.7. A real study should cluster by student and by day [11].\n\nSeveral limits bound the conclusions. The data are invented, so no real route is described. Mode groups may differ in distance, income and neighbourhood safety. The audit cannot estimate what happens if a bus rider starts cycling. Travel times are treated as stationary across the ten mornings. Seasonal weather, examinations and roadworks would shift the distribution. Arrival value is modelled as linear in minutes late or early. Real penalties are often thresholds, such as a closed gate. Threshold penalties would favour higher percentiles on critical days. These limits do not invalidate the framework. They define where new data must replace construction.\n\nThe classroom value is nevertheless substantial. Students can build the cumulative table from raw invented timings. They can locate medians and percentiles with interpolation. They can debate which late risk a family should accept. They can compute expected waiting and expected lateness from midpoints. They can also challenge the grouping and dependence assumptions. That sequence joins calculation, interpretation and criticism. It matches the curriculum emphasis on frequency tables and graphs [1]. It also matches statistical education guidance on reasoning in context [5]. International frameworks similarly reward interpreting uncertainty, not only computing [6]. The commute becomes a laboratory for quantitative judgement.\n\nA practical recommendation follows. Schools should publish departure guidance as a reliability menu. The menu should show median, eightieth and ninetieth percentile allowances. Each row should state the expected late mornings per twenty days. Median guidance implies about ten late mornings in twenty. Eightieth percentile guidance implies about four. Ninetieth percentile guidance implies about two. Expected waiting should appear beside those risks. Families can then choose protection with open eyes. Examination guidance can add the ninety fifth percentile. That format respects both mathematics and household constraints.\n\nThe eightieth percentile deserves attention as a compromise policy. It reduces late risk from one morning in two to one in five. Expected lateness falls to about one minute or less for every mode. Expected waiting remains several minutes below the ninetieth percentile policy. For bus travel, waiting falls from 12.3 to 8.5 expected minutes. For bicycle travel, it falls from 8.7 to 6.1 minutes. For walking, it falls from 8.9 to 6.4 minutes. Many families may accept four late mornings in twenty at that saving. A school with flexible registration may reasonably endorse that choice. The audit does not impose the ninetieth percentile as a moral standard.\n\nHousehold constraints can change the effective cost ratio. A student who can study safely while waiting faces cheap early minutes. A student waiting in darkness or heat faces expensive early minutes. A student caring for siblings before school faces a different constraint again. Reliability valuation is therefore personal and contextual [8][9]. Publishing only one departure time hides those differences. Publishing the distribution lets households apply their own constraints. It also lets schools see which groups need sheltered waiting space. Data presentation becomes part of the policy, not an afterthought. That is a strong argument for teaching cumulative frequency graphs.\n\nMode specific interventions follow from the shape of each tail. Bus reliability may improve through frequency, priority lanes or timetable padding. Those interventions target headway risk and traffic delay. Bicycle reliability may improve through protected crossings and secure parking. Those interventions target conflict points and arrival friction. Walking reliability may improve through lighting, pavements and safe crossings. Those interventions target hazards that also affect safety. A buffer treats variability as given and asks students to absorb it. Infrastructure can reduce variability itself. The audit should therefore not become an excuse for inaction. It identifies the burden while better systems are built.\n\nA final sensitivity concerns the desired arrival moment. The audit assumes a fixed target time for every student. Real schools may open gates early and register classes later. That arrangement converts some lateness into harmless waiting. It effectively moves the deadline and changes the needed percentile. Conversely, a locked gate creates a cliff edge penalty. Cliff edges justify higher reliability on critical days. Policy design can soften the cliff with a short grace window. Softening the penalty may be cheaper than demanding larger buffers. The mathematics makes that institutional choice visible."
+    },
+    {
+      "title": "Conclusion",
+      "text": "The objective of this article was to audit reliability buffers for student commutes. The method used a declared composite of nine hundred invented trips. Frequency tables supported means, medians and high percentiles for three modes. The analysis compared expected waiting with expected lateness under four allowances. Results show median allowances of 36.1, 22.7 and 21.6 minutes. Ninetieth percentile allowances rise to 48.3, 31.0 and 30.0 minutes. The buffers are therefore 12.3, 8.3 and 8.4 minutes. Relative buffers are similar even though absolute buffers differ. Evidence from the grouped calculations confirms a genuine trade off. Greater reliability reduces late risk but increases expected early waiting.\n\nThe conclusion is that departure advice must state its reliability target. Leaving on the median means arriving late about half the time. That is not a student failure; it is the definition of the median. A ninetieth percentile allowance accepts about one late morning in ten. An eightieth percentile allowance accepts about one in five. The right choice depends on the cost ratio between lateness and waiting. Therefore schools should present a menu rather than a single vague instruction. The menu should include late risk, expected waiting and examination day guidance. Such transparency contributes to fairer treatment of variable routes. It also teaches percentiles as decisions, not merely as positions in a list.\n\nFuture work should replace the construction with consented real timings. A real survey should record mode, distance band and departure time. It should resample students and days to respect dependence. It should report percentile classes beside interpolated minutes. It should also ask families how they value waiting against lateness. Those additions would turn this theoretical audit into an empirical tool. Until then, the central lesson already stands. Averages describe typical trips, while percentiles protect deadlines. Student commute planning needs both, with the buffer made explicit.\n\nThe broader lesson extends beyond school travel. Any deadline served by a variable process needs a reliability statement. Delivery promises, clinic appointments and examination arrivals share the structure. Averages comfort planners while tails decide who is penalised. Percentiles expose that penalty risk in plain language. Expected waiting and expected lateness expose its price. Together they turn vague advice into an auditable decision. That is the contribution this article offers to mathematics education. Students learn that a summary statistic carries an implicit policy. Choosing the statistic is therefore part of solving the problem.\n\nFor the invented commute, the practical answer is compact. Allow the median only when lateness on half the mornings is acceptable. Allow the eightieth percentile for a balanced ordinary day policy. Allow the ninetieth percentile when late arrival carries a serious penalty. Reserve the ninety fifth percentile for exceptional deadline days. State the buffer, the late risk and the expected waiting together. That trio respects the distribution, the household and the school. It also replaces blame with a decision that can be defended. Reliability, in the end, is not leaving earlier without limit. It is choosing how much uncertainty to insure against.\n\nThe objective, method and conclusion can now be read as one chain. The objective was to price reliability rather than praise earliness. The method turned frequency tables into percentiles, buffers and expected minutes. The analysis showed that each allowance carries a stated late arrival risk. Results for bus, bicycle and walking commutes differed in minutes. Their relative reliability buffers nevertheless told a common story. Evidence from expected waiting prevented a one sided recommendation. Therefore the conclusion contributes a decision format, not a universal departure time. Schools can state the median, the ninetieth percentile and the buffer together. Families can choose the reliability target that fits the morning. That transparency is the final safeguard against misleading averages.\n\nA buffer stated in minutes, a risk stated in mornings and waiting stated honestly give every family the same clear, defensible and revisable choice for every ordinary school morning throughout the whole school term ahead."
+    }
+  ],
+  "tables": [
+    {
+      "caption": "Declared composite commute frequencies by mode, in trips.",
+      "source": "Invented scenario and calculations stated in this article.",
+      "rows": [
+        [
+          "Travel time (minutes)",
+          "Bus",
+          "Bicycle",
+          "Walking"
+        ],
+        [
+          "10-14",
+          "0",
+          "20",
+          "35"
+        ],
+        [
+          "15-19",
+          "0",
+          "70",
+          "85"
+        ],
+        [
+          "20-24",
+          "15",
+          "110",
+          "95"
+        ],
+        [
+          "25-29",
+          "45",
+          "65",
+          "55"
+        ],
+        [
+          "30-34",
+          "75",
+          "25",
+          "20"
+        ],
+        [
+          "35-39",
+          "70",
+          "7",
+          "10"
+        ],
+        [
+          "40-44",
+          "45",
+          "3",
+          "0"
+        ],
+        [
+          "45-49",
+          "30",
+          "0",
+          "0"
+        ],
+        [
+          "50-54",
+          "14",
+          "0",
+          "0"
+        ],
+        [
+          "55-59",
+          "6",
+          "0",
+          "0"
+        ],
+        [
+          "Total",
+          "300",
+          "300",
+          "300"
+        ]
+      ]
+    },
+    {
+      "caption": "Grouped summaries and reliability buffers by mode.",
+      "source": "Invented scenario and calculations stated in this article.",
+      "rows": [
+        [
+          "Mode",
+          "Mean",
+          "Median",
+          "80th",
+          "90th",
+          "95th",
+          "90th buffer",
+          "90th/median"
+        ],
+        [
+          "Bus",
+          "36.4",
+          "36.1",
+          "43.9",
+          "48.3",
+          "51.8",
+          "12.3",
+          "1.34"
+        ],
+        [
+          "Bicycle",
+          "22.6",
+          "22.7",
+          "28.1",
+          "31.0",
+          "34.0",
+          "8.3",
+          "1.36"
+        ],
+        [
+          "Walking",
+          "21.5",
+          "21.6",
+          "27.3",
+          "30.0",
+          "33.8",
+          "8.4",
+          "1.39"
+        ]
+      ]
+    },
+    {
+      "caption": "Expected waiting and lateness under four allowances, in minutes.",
+      "source": "Invented scenario and calculations stated in this article.",
+      "rows": [
+        [
+          "Mode",
+          "Allowance",
+          "Late risk (%)",
+          "Expected waiting",
+          "Expected lateness"
+        ],
+        [
+          "Bus",
+          "Median 36.1",
+          "50",
+          "3.1",
+          "3.4"
+        ],
+        [
+          "Bus",
+          "80th 43.9",
+          "20",
+          "8.5",
+          "1.0"
+        ],
+        [
+          "Bus",
+          "90th 48.3",
+          "10",
+          "12.3",
+          "0.3"
+        ],
+        [
+          "Bus",
+          "95th 51.8",
+          "5",
+          "15.6",
+          "0.1"
+        ],
+        [
+          "Bicycle",
+          "Median 22.7",
+          "50",
+          "2.3",
+          "2.2"
+        ],
+        [
+          "Bicycle",
+          "80th 28.1",
+          "20",
+          "6.1",
+          "0.7"
+        ],
+        [
+          "Bicycle",
+          "90th 31.0",
+          "10",
+          "8.7",
+          "0.3"
+        ],
+        [
+          "Bicycle",
+          "95th 34.0",
+          "5",
+          "11.5",
+          "0.2"
+        ],
+        [
+          "Walking",
+          "Median 21.6",
+          "50",
+          "2.4",
+          "2.3"
+        ],
+        [
+          "Walking",
+          "80th 27.3",
+          "20",
+          "6.4",
+          "0.6"
+        ],
+        [
+          "Walking",
+          "90th 30.0",
+          "10",
+          "8.9",
+          "0.4"
+        ],
+        [
+          "Walking",
+          "95th 33.8",
+          "5",
+          "12.4",
+          "0.1"
+        ]
+      ]
+    }
+  ],
+  "equations": [
+    "Late risk: P(T > A) = 1 - F(A)",
+    "Median allowance: P(T > median) = 0.50",
+    "Critical fractile: F(A*) = k / (k + 1)",
+    "Ninetieth percentile target: 9 / (9 + 1) = 0.90",
+    "Bus buffer: 48.33 - 36.07 = 12.26 minutes",
+    "Bicycle buffer: 31.00 - 22.73 = 8.27 minutes",
+    "Walking buffer: 30.00 - 21.58 = 8.42 minutes",
+    "Bus relative buffer: 48.33 / 36.07 = 1.34",
+    "Expected waiting: E[max(A - T, 0)]",
+    "Expected lateness: E[max(T - A, 0)]",
+    "Design effect: 1 + (10 - 1) x 0.2 = 2.8",
+    "Percentile standard error scale: sqrt(0.9 x 0.1 / 300) = 0.017"
+  ],
+  "references": [
+    {
+      "authors": "Brasil. Ministerio da Educacao",
+      "year": 2018,
+      "title": "Base Nacional Comum Curricular",
+      "source": "Ministerio da Educacao",
+      "database": "mec",
+      "source_site": "https://www.gov.br/mec/",
+      "url": "https://www.gov.br/mec/"
+    },
+    {
+      "authors": "Bates, J.; Polak, J.; Jones, P.; Cook, A.",
+      "year": 2001,
+      "title": "The valuation of reliability for personal travel",
+      "source": "Transportation Research Part E",
+      "database": "elsevier",
+      "source_site": "https://www.elsevier.com/",
+      "url": "https://doi.org/10.1016/S1366-5545(00)00011-2"
+    },
+    {
+      "authors": "Carrion, C.; Levinson, D.",
+      "year": 2012,
+      "title": "Value of travel time reliability: A review of the literature",
+      "source": "Transportation Research Part A",
+      "database": "elsevier",
+      "source_site": "https://www.elsevier.com/",
+      "url": "https://doi.org/10.1016/j.tra.2012.01.003"
+    },
+    {
+      "authors": "Hyndman, R. J.; Fan, Y.",
+      "year": 1996,
+      "title": "Sample quantiles in statistical packages",
+      "source": "The American Statistician",
+      "database": "taylor francis",
+      "source_site": "https://www.tandfonline.com/",
+      "url": "https://doi.org/10.1080/00031305.1996.10473566"
+    },
+    {
+      "authors": "Bargagliotti, A.; Franklin, C.; Arnold, P.; Gould, R.; Johnson, S.; Perez, L.; Spangler, D. A.",
+      "year": 2020,
+      "title": "Pre-K-12 Guidelines for Assessment and Instruction in Statistics Education II",
+      "source": "American Statistical Association",
+      "database": "american statistical association",
+      "source_site": "https://www.amstat.org/",
+      "url": "https://www.amstat.org/education"
+    },
+    {
+      "authors": "OECD",
+      "year": 2023,
+      "title": "PISA 2022 Assessment and Analytical Framework",
+      "source": "OECD Publishing",
+      "database": "oecd",
+      "source_site": "https://www.oecd.org/",
+      "url": "https://doi.org/10.1787/dfe0bf9c-en"
+    },
+    {
+      "authors": "Koenker, R.; Bassett, G.",
+      "year": 1978,
+      "title": "Regression quantiles",
+      "source": "Econometrica",
+      "database": "jstor",
+      "source_site": "https://www.jstor.org/",
+      "url": "https://doi.org/10.2307/1913643"
+    },
+    {
+      "authors": "Small, K. A.; Winston, C.; Yan, J.",
+      "year": 2005,
+      "title": "Uncovering the distribution of motorists' preferences for travel time and reliability",
+      "source": "Econometrica",
+      "database": "wiley",
+      "source_site": "https://www.wiley.com/",
+      "url": "https://doi.org/10.1111/j.1468-0262.2005.00619.x"
+    },
+    {
+      "authors": "Fosgerau, M.; Karlstrom, A.",
+      "year": 2010,
+      "title": "The value of reliability",
+      "source": "Transportation Research Part B",
+      "database": "elsevier",
+      "source_site": "https://www.elsevier.com/",
+      "url": "https://doi.org/10.1016/j.trb.2009.05.005"
+    },
+    {
+      "authors": "Wild, C. J.; Pfannkuch, M.",
+      "year": 1999,
+      "title": "Statistical thinking in empirical enquiry",
+      "source": "International Statistical Review",
+      "database": "wiley",
+      "source_site": "https://www.wiley.com/",
+      "url": "https://doi.org/10.1111/j.1751-5823.1999.tb00442.x"
+    },
+    {
+      "authors": "Davison, A. C.; Hinkley, D. V.",
+      "year": 1997,
+      "title": "Bootstrap Methods and Their Application",
+      "source": "Cambridge University Press",
+      "database": "cambridge university press",
+      "source_site": "https://www.cambridge.org/",
+      "url": "https://doi.org/10.1017/CBO9780511802843"
+    },
+    {
+      "authors": "Montgomery, D. C.; Runger, G. C.",
+      "year": 2018,
+      "title": "Applied Statistics and Probability for Engineers",
+      "source": "Wiley",
+      "database": "wiley",
+      "source_site": "https://www.wiley.com/",
+      "url": "https://www.wiley.com/"
+    }
+  ],
+  "declarations": {
+    "ethics": "No human participants, animals or personal data were involved; the students, trips, routes and timings are a declared composite construction invented for this audit, and no real student or school was studied.",
+    "funding": "No external funding was received for this article.",
+    "conflict_of_interest": "The author declares no conflict of interest.",
+    "data_availability": "All sources used are cited in the reference list and are publicly available; the invented scenario, tables and calculations are fully stated in the text.",
+    "author_contributions": "The author conceived, wrote and revised the article.",
+    "ai_use": "AI assistance was used in drafting, structuring and checking this article, including running the journal verification programs; the author reviewed the final text and remains responsible for its content.",
+    "license": "CC BY 4.0"
+  }
+}
