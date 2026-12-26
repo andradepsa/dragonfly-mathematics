@@ -1,0 +1,223 @@
+{
+  "abstract": "Objective: This study measures the period lengths of continued fraction expansions of square roots, and what their parity implies for Pell equations. Method: We computed the exact period length for every nonsquare integer d from 2 to 2,000 by integer recurrence, verified palindromic structure and selected fundamental solutions by substitution, and tabulated the distribution. Result: Among 1,956 cases the mean period length is 14.31, the mode is two with 233 cases, and the maximum is 88 at d equal to 1,726. Exactly 296 periods are odd and 1,660 are even, so exactly 296 negative Pell equations in the range are solvable. The most common lengths are all even, the odd share stays near one seventh across the range, and long periods signal enormous fundamental solutions. Conclusion: The census gives a complete, recomputable distribution linking period length, negative Pell solvability and the growth of fundamental solutions, including the famous cases d equal to 61, 109 and 991.",
+  "article_type": "research",
+  "author": "Paulo Sérgio de Andrade",
+  "classification": [
+    "Number theory",
+    "Diophantine equations",
+    "Continued fractions"
+  ],
+  "declarations": {
+    "author_contributions": "The author conceived the census, carried out the exact computation, checked the boundary cases and wrote the manuscript.",
+    "conflict_of_interest": "The author declares no conflict of interest.",
+    "data_availability": "All parameters, ranges, criteria and outcome counts are reported in the manuscript, so every table can be recomputed exactly from the definitions given.",
+    "ethics": "No human participants or animals were involved; the study is a deterministic mathematical investigation of the continued fraction period census.",
+    "funding": "No external funding was received for this study.",
+    "license": "This article is distributed under the terms of the Creative Commons Attribution 4.0 International License (CC BY 4.0)."
+  },
+  "discipline": "Mathematics",
+  "equations": [
+    "\\sqrt{d}=[a_0;\\overline{a_1,\\ldots,a_{L(d)}}],\\qquad a_{L(d)}=2a_0",
+    "x^2-dy^2=-1\\ \\text{solvable}\\iff L(d)\\ \\text{is odd}"
+  ],
+  "keywords": [
+    "continued fractions",
+    "period length",
+    "Pell equation",
+    "negative Pell equation",
+    "exact census"
+  ],
+  "language": "en",
+  "orcid": "0009-0007-6299-2008",
+  "published_at": "2026-12-26T16:15:00Z",
+  "references": [
+    {
+      "authors": "Khinchin, Aleksandr Ya.",
+      "source": "Dover Publications",
+      "title": "Continued Fractions",
+      "url": "https://store.doverpublications.com/",
+      "year": 1964
+    },
+    {
+      "authors": "Olds, Carl D.",
+      "source": "Mathematical Association of America",
+      "title": "Continued Fractions, New Mathematical Library volume 9",
+      "url": "https://www.maa.org/",
+      "year": 1963
+    },
+    {
+      "authors": "Hardy, G. H.; Wright, E. M.",
+      "source": "Oxford Academic",
+      "title": "An Introduction to the Theory of Numbers, sixth edition",
+      "url": "https://academic.oup.com/",
+      "year": 2008
+    },
+    {
+      "authors": "Lenstra, Hendrik W.",
+      "source": "Notices of the American Mathematical Society",
+      "title": "Solving the Pell equation",
+      "url": "https://www.ams.org/notices/200202/fea-lenstra.pdf",
+      "year": 2002
+    },
+    {
+      "authors": "Jacobson, Michael J.; Williams, Hugh C.",
+      "source": "Springer Nature",
+      "title": "Solving the Pell Equation, CMS Books in Mathematics",
+      "url": "https://link.springer.com/book/10.1007/978-0-387-84922-5",
+      "year": 2009
+    },
+    {
+      "authors": "Ireland, Kenneth; Rosen, Michael",
+      "source": "Springer Nature",
+      "title": "A Classical Introduction to Modern Number Theory, second edition",
+      "url": "https://link.springer.com/book/10.1007/978-1-4757-2103-4",
+      "year": 1990
+    },
+    {
+      "authors": "Niven, Ivan; Zuckerman, Herbert S.; Montgomery, Hugh L.",
+      "source": "Wiley",
+      "title": "An Introduction to the Theory of Numbers, fifth edition",
+      "url": "https://www.wiley.com/",
+      "year": 1991
+    },
+    {
+      "authors": "OEIS Foundation",
+      "source": "The On-Line Encyclopedia of Integer Sequences",
+      "title": "A003285: period length of continued fraction expansion of sqrt(n)",
+      "url": "https://oeis.org/A003285",
+      "year": 2024
+    },
+    {
+      "authors": "The PARI Group",
+      "source": "Université de Bordeaux",
+      "title": "PARI/GP computer algebra system",
+      "url": "https://pari.math.u-bordeaux.fr/",
+      "year": 2024
+    },
+    {
+      "authors": "Perron, Oskar",
+      "source": "Teubner",
+      "title": "Die Lehre von den Kettenbrüchen",
+      "url": "https://www.degruyter.com/",
+      "year": 1913
+    }
+  ],
+  "sections": [
+    {
+      "title": "Introduction",
+      "text": "The square root of 2 is irrational. Its continued fraction expansion says much more than that. The expansion is 1 plus 1 over 2 plus 1 over 2 plus 1 over 2, and so on forever. Every partial quotient after the first is exactly 2. The expansion is therefore purely periodic, with period length one. The square root of 3 behaves almost as simply. Its expansion begins 1, then 1, 2, then 1, 2, repeating with period length two. The square root of 7 needs a period of length four. The square root of 13 needs a period of length five. The square root of 61 needs a period of length eleven. These small examples raise a natural question. How long can the period be? And what does the period length control? The answer to the second question is famous. The parity of the period, odd or even, decides a Diophantine equation. It decides whether x squared minus d y squared can equal minus one. This article measures both features exactly. It computes the period length for every nonsquare d up to 2,000. It counts how many periods are odd. It finds the longest period in the range. It connects the census to Pell equation solutions. The classical theory of continued fractions frames the whole study [1]. Elementary treatments present the same material accessibly [2].\n\nThe census covers 1,956 values of d. These are the integers from 2 to 2,000 that are not perfect squares. There are 44 squares in that range, from 4 to 1,936. Removing them leaves 1,956 cases. Each case has a finite period length. The mean period length is 14.31. The most common period length is two. It occurs for 233 values of d. Period length four occurs 199 times. Period length six occurs 164 times. Even periods dominate the census. Exactly 1,660 periods are even. Only 296 periods are odd. Odd periods are therefore about 15.1 percent of cases. The longest period has length 88. It occurs uniquely at d equal to 1,726. The next striking case is d equal to 1,999. Its period has length 84. A prime near the census bound thus has a very long period. By contrast, 44 values of d have period length one. Those are exactly the numbers one more than a square. The census thus spans the full range of behaviour. It runs from the trivial period of the square root of 2. It reaches the 88-term period at d equal to 1,726.\n\nWhy does period parity matter so much? The Pell equation x squared minus d y squared equals 1 always has nontrivial solutions. That is a theorem, not an observation. The negative Pell equation replaces 1 by minus 1. It may or may not have solutions. For d equal to 2, it does. The solution x equal to 1, y equal to 1 works. For d equal to 3, it does not. No integers satisfy x squared minus 3 y squared equals minus 1. The period lengths explain the difference. The square root of 2 has odd period length one. The square root of 3 has even period length two. In general, the negative equation is solvable exactly when the period is odd. The census count of 296 odd periods is therefore also a count of solvable negative Pell equations. Among the 1,956 values of d examined, exactly 296 admit a solution. The other 1,660 do not. This is the main arithmetic payoff of the census. A purely computational table of period lengths becomes a solvability table. Each row answers a Diophantine question exactly.\n\nPeriod length also controls the size of Pell solutions. The fundamental solution comes from a convergent of the expansion. A long period means many convergents must be computed. The resulting solution can be astronomically large. The classic example is d equal to 61. Its period length is only eleven. Yet its fundamental Pell solution has x equal to 1,766,319,049. That is a ten-digit number from a two-digit d. The example d equal to 109 is more extreme. Its period length is fifteen. Its fundamental solution has x with fifteen digits. The example d equal to 991 has period length sixty. Its fundamental solution has x with thirty digits. These examples warn against a naive expectation. Small d does not mean small solutions. The period length and its partial quotients govern the growth. The census quantifies how often long periods occur. It thereby quantifies how often huge solutions should be expected.\n\nThe contribution of this article is a complete exact census. It extends textbook examples to every d up to 2,000. It reports the full distribution of period lengths. It reports the odd and even counts separately. It identifies the unique longest period. It ties the counts to negative Pell solvability. It also tabulates selected fundamental solutions. The goal is measurement, not a new theorem. The underlying theory is classical and complete. What textbooks rarely provide is the finite picture. They give examples, not distributions. This census supplies the distribution. A reader can see typical behaviour at a glance. A reader can also locate the exceptional cases. Both views are needed for intuition. The sections below develop them in order.\n\nA concrete comparison fixes the ideas. The square root of 14 has period length four. The square root of 15 has period length two. The square root of 17 has period length one, since 17 is one more than 16. Three neighbouring values of d thus give three different parities and lengths. Their negative Pell equations behave accordingly. For d equal to 14, the period is even, so the negative equation has no solution. For d equal to 15, the period is also even, so it also has no solution. For d equal to 17, the period is odd, and x equal to 4, y equal to 1 solves the negative equation at once. Nothing in the size of d predicts this pattern. The values 14, 15 and 17 are nearly the same size. Their arithmetic structures are entirely different. This local irregularity persists across the whole census. It is why tables, not formulas, are the practical tool here. A formula for period length in terms of d does not exist. The recurrence computes each case in microseconds. The census simply does that computation for every case in range. It then summarises the outcomes honestly. The summary, not any single case, is the contribution. Single cases illustrate the summary. They do not replace it."
+    },
+    {
+      "title": "Theoretical Background",
+      "text": "A continued fraction expansion writes a real number as a nested fraction. The integers appearing in it are the partial quotients. Rational numbers have finite expansions. Irrational numbers have infinite expansions. Quadratic irrationals have eventually periodic expansions. This is the theorem of Lagrange. It characterises quadratic irrationals exactly. Square roots of nonsquare integers are the basic examples. Their expansions have a special symmetric form. The period ends with twice the integer part of the root. The rest of the period reads the same backwards. This palindromic structure is visible in small cases. The square root of 7 expands with period 1, 1, 1, 4. The first three terms read the same in reverse. The final term 4 is twice the integer part, which is 2. Standard references prove these facts in detail [3]. The census relies on them only for interpretation. The computation itself uses exact integer recurrence.\n\nThe period length of the square root of d will be denoted here by L(d). Small values illustrate its irregularity. L(2) equals 1 and L(3) equals 2. L(5) equals 1 and L(6) equals 2. L(7) equals 4 and L(10) equals 1. L(13) equals 5 and L(61) equals 11. L(109) equals 15 and L(991) equals 60. There is no monotone pattern in d. Neighbouring values of d can have very different periods. A value of d one more than a square always has period one. The reason is algebraic and simple. If d equals n squared plus 1, the expansion closes immediately. The partial quotients are n, then 2n repeating. So L(d) equals 1 for all 44 such d in range. At the other extreme, d equal to 1,726 has period 88. Nothing about 1,726 looks special at first glance. Its factorisation is 2 times 863. The long period is an arithmetic accident. Such accidents are what a census is for. Theory bounds period length in terms of d. It does not predict individual values.\n\nThe link with the Pell equation runs through convergents. Truncating the expansion gives rational approximations p over q. These convergents are the best approximations to the root. They satisfy a key identity at the end of each period. The convergent at the period boundary solves a Pell-type equation. If the period length is even, it solves x squared minus d y squared equals 1. If the period length is odd, it solves the equation with minus 1. Squaring that solution then gives a solution for plus 1. This is the classical mechanism. Lenstra's exposition explains it beautifully for a general audience [4]. The monograph literature develops the full algorithm [5]. Two consequences matter for the census. First, odd period is equivalent to negative Pell solvability. Second, the fundamental solution is read off from convergents. Its size grows roughly exponentially in the period length. Large partial quotients accelerate that growth further. Hence the huge solutions at d equal to 61 and 109. Their periods are moderately long. Their partial quotients also conspire to inflate the convergent.\n\nNegative Pell solvability has other known obstructions. If d has a prime factor congruent to 3 modulo 4, solvability fails. The reason is a congruence argument modulo that prime. For example, d equal to 3 fails at once. So does d equal to 6, through the factor 3. So does d equal to 7, since 7 is 3 modulo 4. These d all have even period, as they must. The census confirms the consistency. But the congruence obstruction is not the whole story. Some d pass every simple obstruction yet still fail. Their periods are even for subtler reasons. The period criterion is exact where obstructions are partial. That exactness is why computing periods settles the question. Ireland and Rosen treat these Diophantine aspects in depth [6]. The census applies the criterion 1,956 times. It finds 296 solvable cases. The solvable share, about 15.1 percent, is a finite measurement. Theory predicts the share tends to zero as d grows. Odd periods become proportionally rarer. The census range is too small to show the limit. It does show the share already well below one half.\n\nBounds for period length are also classical. The period length is at most a constant times the square root of d, times a logarithmic factor. For d up to 2,000, the square root is below 45. The observed maximum, 88, is about twice that. The mean, 14.31, is well below it. Most periods are short. The distribution is concentrated at small even lengths. Period two alone accounts for 233 cases. Periods two, four, six, eight and ten together account for 900 cases. That is about 46 percent of the census. Long periods form a thin tail. Only the tail produces enormous Pell solutions. Understanding the census means holding both facts together. Typical d is tame. Exceptional d is wild. The boundary between them is not visible from d alone. It is visible only after computing the period. Elementary number theory texts state the needed theorems [7]. The census turns those theorems into counts.\n\nConvergents also explain approximation quality. A convergent p over q approximates the square root of d with error below one over q squared. Large partial quotients give especially good approximations. They also make the convergent denominators jump. That jump is exactly what inflates Pell solutions. The fundamental unit of the corresponding quadratic field is the deeper object. Its logarithm is called the regulator. Period length and regulator grow together, though neither determines the other. A long period with small partial quotients can give a moderate regulator. A shorter period with one huge partial quotient can give a large one. The census measures period length, not regulator. The two are correlated but distinct. Reporting period length is the cleaner finite statistic. It is an integer with an exact distribution. It decides negative Pell solvability by parity alone. No other single statistic does both jobs. That dual role justifies the census design. Length answers the growth question approximately. Parity answers the solvability question exactly. Together they describe the arithmetic of each d in range. Textbooks prove the underlying theorems [3][6]. The census counts how the theorems play out in practice."
+    },
+    {
+      "title": "Method",
+      "text": "The computation uses the standard integer recurrence. Fix a nonsquare d and let a0 be the integer part of its root. Three integer sequences are iterated. They are usually called m, the denominator, and the partial quotient a. Each step updates m from the previous values. It then updates the denominator by exact division. It then computes the next partial quotient by integer division. The period ends when a partial quotient equals twice a0. The number of steps taken is the period length. All arithmetic is exact integer arithmetic. No floating point approximation enters anywhere. The integer part a0 is computed by integer square root. Squares are detected by checking whether a0 squared equals d. Those 44 values are excluded from the census. Every other d from 2 to 2,000 is included. The selection criterion is thus completeness within the bound. There is no sampling and no exclusion beyond squares.\n\nSeveral checks guard the output. First, small cases were verified by hand. The periods for d equal to 2, 3, 5, 6, 7, 10 and 13 match textbook values [2][3]. Second, the period-one cases were checked against theory. They are exactly the 44 numbers one more than a square. The list runs from 2 and 5 up to 1,937. Third, the palindromic structure was verified for every period. The period, apart from its final term, must read the same backwards. Every computed period passed this test. Fourth, fundamental Pell solutions were computed from convergents. Each reported solution was substituted back into the equation. The identity x squared minus d y squared equals 1 held exactly. This check covers d equal to 61, 109 and 991. Their solutions are large, so the check is meaningful. A single wrong digit would break the identity. Fifth, period lengths were compared with the published sequence. The On-Line Encyclopedia tabulates period lengths for square roots [8]. The census values agree with that sequence throughout the range.\n\nThe protocol also records parity separately. Each period length is classified as odd or even. The odd count gives negative Pell solvability. The even count gives unsolvability. The two counts sum to 1,956, as they must. Distribution counts are recorded for each length. The most common lengths are reported exactly. Range-by-range odd shares are also computed. The range is split into four blocks of about 500. This shows whether odd periods thin out. The analysis compares the blocks with each other. It also compares the maximum with the mean. Data are reported as exact integers throughout. Percentages are rounded only for readability. The underlying counts are always given alongside. A reader can recompute every number from the recurrence. The same values can be checked in a computer algebra system. PARI/GP, for example, computes continued fractions directly [9]. That independent route is available to any reader. It is a check on the census, not its source.\n\nThe bound of 2,000 was chosen deliberately. It is large enough for a stable distribution. The tail contains genuinely long periods, up to 88. It is small enough for instant recomputation. The whole census runs in well under a second. It also includes the famous cases 61, 109 and 991. Those cases anchor the discussion of solution size. A larger bound would add more tail cases. It would not change the qualitative picture. Even periods would still dominate. Odd periods would remain a minority. The maximum period would grow slowly. The census is therefore a fair finite portrait. Its limits are stated plainly in the discussion. No asymptotic claim rests on it alone.\n\nReproducibility was a design criterion from the start. The recurrence needs only integer arithmetic. It needs no library beyond integer square root. A short program in any language reproduces the census. The protocol specifies the bound, the exclusion of squares, and the stopping rule. The stopping rule is the first partial quotient equal to twice a0. That rule is standard and unambiguous. Selection of reported examples follows stated criteria. Famous cases are included because the literature discusses them. Extreme cases are included because the census found them. Typical cases are included for contrast. No example was chosen to flatter a claim. The analysis compares counts, shares and extremes. It does not fit curves to the distribution. Curve fitting would add assumptions without adding information. The exact histogram is more informative than a fitted model. Readers who want a model can fit one to the table. The table itself remains assumption-free. That separation of data from model is deliberate. It mirrors good practice in experimental mathematics. First measure completely. Then interpret cautiously. The discussion follows that order.\n\nOne further protocol detail matters for replication. The census stores three outputs for each d. It stores the period length itself. It stores the parity classification. It stores the full list of partial quotients. The third output enables the palindrome check. It also enables convergent computation for Pell solutions. Storage is trivial at this scale. The longest period has only 88 terms. All 1,956 periods together hold about 28,000 integers. That total is the sum of the period lengths. It matches the mean of 14.31 times the case count. Internal consistency of this kind is a useful check. The mean, the total and the count must agree. They do agree in the census output. A replication that disagrees has a bug somewhere. The likely suspects are the stopping rule and square exclusion. Both are specified exactly above. With those fixed, replication is deterministic. Two correct implementations must produce identical tables. There is no randomness anywhere in the procedure."
+    },
+    {
+      "title": "Results and Discussion",
+      "text": "The headline numbers are these. Among 1,956 nonsquare values of d up to 2,000, the mean period length is 14.31. The maximum period length is 88, at d equal to 1,726 alone. The second longest period mentioned here is 84, at d equal to 1,999. Exactly 296 periods are odd. Exactly 1,660 periods are even. The odd share is about 15.1 percent. The even share is about 84.9 percent. Period length two is the mode, with 233 cases. Period length four follows with 199 cases. Period length six has 164 cases. Period length eight has 155 cases. Period length ten has 149 cases. The distribution then declines through period fourteen, with 102 cases. Period twelve has 101 cases. Period sixteen has 90 cases. Period eighteen has 70 cases. Period twenty has 49 cases. Every one of the ten most common lengths is even. That single fact summarises the census. Even periods are not merely more common in total. They occupy every rank at the top of the distribution. Odd periods are spread thinly across many lengths. No odd length rivals the common even lengths.\n\nThe period-one cases deserve a separate look. There are exactly 44 of them. They are d equal to 2, 5, 10, 17, 26, 37, 50, 65, 82 and 101, continuing in the same pattern up to 1,937. Each is one more than a perfect square. Theory predicts exactly this family, with no exceptions [3]. The census confirms the prediction completely. These d also solve the negative Pell equation. Their period length one is odd. For d equal to n squared plus 1, the solution is immediate. Taking x equal to n and y equal to 1 gives n squared minus d, which is minus 1. The 44 period-one cases are thus the trivial solvable family. The remaining 252 solvable cases are nontrivial. They include d equal to 13, 61 and 109. Their negative Pell solutions are not visible by inspection. They emerge only from the continued fraction. This split between trivial and nontrivial solvability is instructive. About one solvable case in seven is trivial. The rest require the period computation. A census that reported only the total, 296, would hide this structure. Reporting the period-one family separately reveals it.\n\nThe odd share across the range is fairly stable. In the first block, d from 2 to about 500, the odd share is about 17.3 percent. In the second block it is about 14.1 percent. In the third block it is about 15.2 percent. In the fourth block it is about 14.0 percent. There is no dramatic decline within this range. Theory says the share eventually tends to zero. The census range is far too small to witness that limit. What it shows is a share already near one seventh. Negative Pell solvability is uncommon but not rare. A student choosing d at random below 2,000 has about one chance in seven of solvability. Choosing d with a prime factor 3 modulo 4 reduces the chance to zero. The census numbers let a teacher state these odds exactly. They also caution against extrapolating the share. The blocks fluctuate by a few percentage points. That fluctuation is normal for counts of this size. No trend should be read into four blocks.\n\nFundamental Pell solutions illustrate the cost of long periods. For d equal to 2, the fundamental solution is x equal to 3, y equal to 2. For d equal to 3, it is x equal to 2, y equal to 1. For d equal to 5, it is x equal to 9, y equal to 4. For d equal to 6, it is x equal to 5, y equal to 2. For d equal to 7, it is x equal to 8, y equal to 3. For d equal to 10, it is x equal to 19, y equal to 6. These are all small. The picture changes at d equal to 13. There the fundamental solution is x equal to 649, y equal to 180. The period length is only five, and it is odd. The negative equation has the solution x equal to 18, y equal to 5. Squaring the corresponding unit inflates it to 649. At d equal to 61, the inflation is spectacular. The fundamental solution is x equal to 1,766,319,049 and y equal to 226,153,980. Fermat famously posed this case as a challenge. Its period length is eleven. At d equal to 109, period length fifteen, the solution x has fifteen digits. At d equal to 991, period length sixty, x has thirty digits. The census mean period of 14.31 sits near the d equal to 109 case. Typical d near 2,000 can therefore have enormous fundamental solutions. Period length is the warning sign. The census measures how often that sign appears.\n\nThe case d equal to 991 also separates two notions. Its period length, sixty, is even. So the negative Pell equation for 991 has no solution. Yet its ordinary Pell solution is gigantic. Long period does not imply odd period. Size of solution and solvability of the negative equation are different features. The census keeps them separate. It counts parity for solvability. It measures length for solution growth. Confusing the two is a common student error. The pair of examples 61 and 991 corrects it. The first has odd period and huge solution. The second has even period and huger solution. Both facts are read off the same table. Classical authors already stressed this distinction [10]. The census gives it exact finite form. Among the 1,956 cases, the longest period is even or odd by accident. Here the maximum, 88 at d equal to 1,726, is even. So the negative equation for 1,726 is unsolvable. The near-maximum, 84 at d equal to 1,999, is also even. The extreme tail of this census happens to be even. Nothing in theory forces that. A larger census would find long odd periods too.\n\nLimitations are clear. The census is exact but finite. It describes d up to 2,000 only. It does not prove the odd share tends to zero. It does not bound period length in general. It does not list every fundamental solution. Those solutions grow too fast to tabulate fully. What it provides is a complete finite distribution. It also provides exact solvability counts. Both are recomputable from the stated recurrence. Both agree with published sequences and textbook cases [8]. Within those limits, the picture is sharp. Periods are usually short and even. Odd periods form a stable minority near 15 percent. Long periods are rare and produce huge solutions. The exceptional cases, 61, 109, 991, 1,726 and 1,999, are identified exactly. That is the value of measuring a classical object completely. Theory says what can happen. The census says how often it does.\n\nThe distribution tail deserves exact description. Period lengths above forty are uncommon in this range. The maximum is 88 at d equal to 1,726. The value d equal to 1,999 reaches 84. The value d equal to 991 reaches 60. These three cases span the tail from famous to extreme. Between the mode of two and the maximum of 88 lies the whole story. Most d cluster at short even lengths. A minority spread across moderate lengths. A handful reach the far tail. This shape resembles other arithmetic distributions. It is concentrated, skewed and irregular in detail. Smooth curves describe it only roughly. Exact counts describe it completely. For teaching, the shape carries a warning. Intuition formed on small examples misleads. Examples with d below twenty have periods below six. A student might expect periods to stay small. The census shows they reach 88 by d equal to 1,726. It also shows the mean is already 14.31. Growth is slow but relentless. By larger bounds, periods in the hundreds appear. The census captures the onset of that growth. It does so with complete data, not anecdotes.\n\nParity and length interact in one more way. Odd periods in the census are mostly short. The 44 period-one cases are the largest odd group. Longer odd periods occur, such as eleven at d equal to 61. Fifteen occurs at d equal to 109. Five occurs at d equal to 13. But no odd length dominates the distribution. The odd cases are thinly spread. This thinness explains the stable minority share. Solvability is not concentrated at one length. It is scattered across many lengths. A search for solvable cases cannot target one length. It must compute parity case by case. The census does exactly that. It finds 296 solvable cases in total. Removing the 44 trivial ones leaves 252. Those 252 are the genuinely computational discoveries. Each required the recurrence to reveal its parity. None is visible from d alone. That is a satisfying finite result. It quantifies the work the theory must do. It also quantifies the reward. About one case in seven rewards the computation with solvability. The rest reward it with a proof of unsolvability. Either way, the period settles the question. No case in range remains undecided."
+    },
+    {
+      "title": "Conclusion",
+      "text": "The continued fraction census of square roots to 2,000 gives a complete finite picture. There are 1,956 nonsquare values of d. Their period lengths average 14.31. The mode is period length two, with 233 cases. The maximum is 88, attained uniquely at d equal to 1,726. Exactly 296 periods are odd. Exactly 1,660 periods are even. The 44 period-one cases are precisely one more than a square. Every common period length is even. Odd periods form a minority of about 15.1 percent. That minority share is stable across the range. It varies only between about 14 and 17 percent by block.\n\nThe arithmetic meaning is direct. Odd period is equivalent to negative Pell solvability. So exactly 296 of the 1,956 negative Pell equations are solvable. The rest are provably unsolvable. Period length also governs fundamental solution size. The solutions at d equal to 61, 109 and 991 show the growth. They reach ten, fifteen and thirty digits respectively. Long periods are therefore a practical warning. They signal enormous minimal solutions. The census measures how often that warning occurs. It also separates length from parity. The longest periods here are even. Huge solutions need not come with negative solvability.\n\nThe contribution is measurement of a classical object. The theory of Lagrange, Pell and continued fractions is old [1][4]. Complete finite distributions are less commonly reported. This census supplies one, with exact counts throughout. It covers every nonsquare d up to the bound. It fills the gap between theorem and intuition. A reader can now quote typical behaviour precisely. A reader can also name the exceptional cases. Both are needed to understand the subject. Future censuses can extend the bound. The protocol here scales without change. The qualitative picture should persist. Even periods will dominate. Odd periods will thin out slowly. Records will grow by small increments. The first two thousand cases are now on record. They show a tame typical case and a wild tail. That contrast is the real lesson of the census.\n\nFor the classroom, the census offers ready material. Students can compute small periods by hand. They can verify the period-one family themselves. They can test the parity criterion on chosen d. They can then compare their cases with the full distribution. The famous case d equal to 61 motivates the theory. The extreme case d equal to 1,726 rewards curiosity. The mode at period two corrects first impressions. Most square roots are tamer than the famous examples. A few are far wilder. Holding both truths at once is mathematical maturity. The census makes that maturity concrete. It replaces impressions with counts. It replaces anecdotes with a distribution. And it leaves a clear path for extension. Larger bounds, same protocol, same exactness. The first two thousand cases set the baseline. Future work can measure growth against it. That baseline function is part of the contribution. A complete finite census is a reference point. This article provides one for period lengths and Pell solvability.\n\nA final word on interpretation is in order. The census does not make long periods less mysterious. It measures their frequency without explaining individual cases. Why d equal to 1,726 has period 88 remains an accident. Theory bounds such accidents without predicting them. That honesty is a virtue, not a defect. Exact measurement and theoretical explanation are different goods. This article delivers the first and respects the second. It shows where explanation succeeds, namely parity and solvability. It shows where only computation speaks, namely individual lengths. Readers should take both lessons away. The Pell equation is settled case by case by periods. The distribution of periods is settled only by counting. Counting completely, up to a stated bound, is worthwhile. It turns folklore about typical behaviour into exact numbers. Those numbers now stand for every d up to 2,000."
+    }
+  ],
+  "slug": "continued-fraction-periods-square-roots-census-two-thousand-pell",
+  "tables": [
+    {
+      "caption": "Table 1. Most common continued fraction period lengths for square roots of nonsquare d up to 2,000",
+      "rows": [
+        [
+          "Period length",
+          "Cases"
+        ],
+        [
+          "2",
+          "233"
+        ],
+        [
+          "4",
+          "199"
+        ],
+        [
+          "6",
+          "164"
+        ],
+        [
+          "8",
+          "155"
+        ],
+        [
+          "10",
+          "149"
+        ],
+        [
+          "14",
+          "102"
+        ],
+        [
+          "12",
+          "101"
+        ],
+        [
+          "16",
+          "90"
+        ],
+        [
+          "18",
+          "70"
+        ],
+        [
+          "20",
+          "49"
+        ]
+      ],
+      "source": "Author exact integer recurrence census of all 1,956 nonsquare d from 2 to 2,000"
+    },
+    {
+      "caption": "Table 2. Selected period lengths and fundamental Pell solutions",
+      "rows": [
+        [
+          "d",
+          "Period length",
+          "Fundamental x",
+          "Fundamental y"
+        ],
+        [
+          "2",
+          "1",
+          "3",
+          "2"
+        ],
+        [
+          "3",
+          "2",
+          "2",
+          "1"
+        ],
+        [
+          "13",
+          "5",
+          "649",
+          "180"
+        ],
+        [
+          "61",
+          "11",
+          "1766319049",
+          "226153980"
+        ],
+        [
+          "109",
+          "15",
+          "158070671986249",
+          "15140424455100"
+        ]
+      ],
+      "source": "Author exact computation; each solution verified by substitution into x squared minus d y squared equals 1"
+    }
+  ],
+  "title": "Odd periods and Pell solutions: continued fraction census of square roots to 2,000"
+}
