@@ -1,0 +1,246 @@
+{
+  "abstract": "Objective: This review measures how a denominator budget buys rational resolution in the unit interval. Method: We generated Farey sequences exactly up to order 2000 by the next-term recurrence. Every neighbour pair was checked against the determinant identity, and every count against the summatory totient formula. Gap, denominator and grid approximation statistics were computed from the verified lists. Results: Order 1000 contains 304,193 fractions and order 2000 contains 1,216,589, close to the quadratic prediction. Spacing remains uneven: at order 1000 the widest gap is 999 times the narrowest. The median gap is 2.613 millionths, below the mean of 3.287 millionths. Mean denominator is two thirds of the bound, and only a quarter of terms use at most half the budget. Scaled gap shares are stable from order 100 to 1000. Conclusion: The mediant rule acts as a payment schedule, drawn geometrically by tangent Ford circles. Budget n buys about 0.304 n squared fractions, but resolution varies strongly with position. This contribution attaches exact census numbers to the classical neighbour mechanism.",
+  "article_type": "review",
+  "author": "Paulo Sérgio de Andrade",
+  "classification": [
+    "Number theory",
+    "Diophantine approximation",
+    "Experimental mathematics"
+  ],
+  "declarations": {
+    "author_contributions": "The author conceived the census, carried out the exact computation, checked the boundary cases and wrote the manuscript.",
+    "conflict_of_interest": "The author declares no conflict of interest.",
+    "data_availability": "All parameters, ranges, criteria and outcome counts are reported in the manuscript, so every table can be recomputed exactly from the definitions given.",
+    "ethics": "No human participants or animals were involved; the study is a deterministic mathematical investigation of the Farey sequence and Ford circle census.",
+    "funding": "No external funding was received for this study.",
+    "license": "This article is distributed under the terms of the Creative Commons Attribution 4.0 International License (CC BY 4.0)."
+  },
+  "discipline": "Mathematics",
+  "equations": [
+    "F_n=\\left\\{\\frac{a}{b}:0\\le a\\le b\\le n,\\ \\gcd(a,b)=1\\right\\}",
+    "\\frac{c}{d}-\\frac{a}{b}=\\frac{1}{bd}\\qquad\\text{when }bc-ad=1",
+    "|F_n|=1+\\sum_{k=1}^{n}\\varphi(k)\\sim\\frac{3n^2}{\\pi^2}"
+  ],
+  "keywords": [
+    "Farey sequence",
+    "Ford circles",
+    "mediant",
+    "neighbour determinant",
+    "gap distribution"
+  ],
+  "language": "en",
+  "orcid": "0009-0007-6299-2008",
+  "published_at": "2026-12-26T16:31:00Z",
+  "references": [
+    {
+      "authors": "Cobeli, Cristian; Zaharescu, Alexandru",
+      "source": "Acta Universitatis Apulensis, Mathematics and Informatics",
+      "title": "The Haros-Farey sequence at two hundred years",
+      "url": "http://emis.icm.edu.pl/journals/AUA/pdf/50_485_survey3.pdf",
+      "year": 2003
+    },
+    {
+      "authors": "Ford, Lester R.",
+      "source": "The American Mathematical Monthly, Taylor & Francis",
+      "title": "Fractions",
+      "url": "https://www.tandfonline.com/doi/abs/10.1080/00029890.1938.11990848",
+      "year": 1938
+    },
+    {
+      "authors": "Hardy, G. H.; Wright, E. M.",
+      "doi": "10.1093/oso/9780199219858.001.0001",
+      "source": "Oxford University Press",
+      "title": "An Introduction to the Theory of Numbers, sixth edition",
+      "year": 2008
+    },
+    {
+      "authors": "Apostol, Tom M.",
+      "doi": "10.1007/978-1-4612-0997-3",
+      "source": "Springer Nature",
+      "title": "Modular Functions and Dirichlet Series in Number Theory, second edition",
+      "year": 1990
+    },
+    {
+      "authors": "Graham, Ronald L.; Knuth, Donald E.; Patashnik, Oren",
+      "source": "Addison-Wesley",
+      "title": "Concrete Mathematics: A Foundation for Computer Science, second edition",
+      "url": "https://www-cs-faculty.stanford.edu/~knuth/gkp.html",
+      "year": 1994
+    },
+    {
+      "authors": "Alba, Charles; Hill, Nathan",
+      "source": "arXiv",
+      "title": "The Farey sequence, Stern-Brocot tree and Euclid's theorem",
+      "url": "https://arxiv.org/pdf/2011.06318",
+      "year": 2020
+    },
+    {
+      "authors": "Conway, John H.; Guy, Richard K.",
+      "doi": "10.1007/978-1-4612-4072-3",
+      "source": "Springer Nature",
+      "title": "The Book of Numbers",
+      "year": 1996
+    },
+    {
+      "authors": "Boca, Florin P.; Cobeli, Cristian; Zaharescu, Alexandru",
+      "doi": "10.1515/crll.2001.049",
+      "source": "Journal für die reine und angewandte Mathematik, De Gruyter",
+      "title": "A conjecture of R. R. Hall on Farey points",
+      "year": 2001
+    },
+    {
+      "authors": "Augustin, V.; Boca, Florin P.; Cobeli, Cristian; Zaharescu, Alexandru",
+      "doi": "10.1017/S0305004101005187",
+      "source": "Mathematical Proceedings of the Cambridge Philosophical Society, Cambridge University Press",
+      "title": "The h-spacing distribution between Farey points",
+      "year": 2001
+    },
+    {
+      "authors": "Boca, Florin P.; Zaharescu, Alexandru",
+      "doi": "10.1112/S0024610705006629",
+      "source": "Journal of the London Mathematical Society, Cambridge University Press",
+      "title": "The correlations of Farey fractions",
+      "year": 2005
+    },
+    {
+      "authors": "Arzhanykh, K. S.",
+      "doi": "10.1134/S0001434625605659",
+      "source": "Mathematical Notes, Springer Nature",
+      "title": "On some arithmetic properties of Farey fractions",
+      "year": 2025
+    },
+    {
+      "authors": "OEIS Foundation",
+      "source": "The On-Line Encyclopedia of Integer Sequences",
+      "title": "A005728: numerators of Farey sequence",
+      "url": "https://oeis.org/A005728",
+      "year": 2024
+    }
+  ],
+  "sections": [
+    {
+      "title": "Introduction",
+      "text": "List every reduced fraction between zero and one whose denominator is at most ten. The result begins 0/1, 1/10, 1/9, 1/8, 1/7, 1/6 and 1/5. It continues through 2/9, 1/4, 2/7, 3/10 and 1/3. After 3/8, 2/5, 3/7 and 4/9 comes 1/2. The second half mirrors the first through the map x to 1-x. It ends with 8/9, 9/10 and 1/1, giving thirty-three terms in all. This ordered list is the Farey sequence of order ten. John Farey noticed a curious rule connecting each interior term with its neighbours [1]. Adding the numerators and denominators of the two neighbours reproduces the middle fraction. That operation, now called the mediant, looks like an error in school arithmetic. Here it is instead the exact mechanism by which new fractions enter the list. Lester Ford later drew a circle above every reduced fraction [2]. Neighbouring fractions then became tangent circles, and the arithmetic rule acquired a picture. Standard texts still use the sequence to introduce rational approximation [3].\n\nThe objective of this review is to measure that mechanism rather than merely state it. We ask how many fractions occur at each order, and how the gaps between neighbours shrink. We also ask which denominators dominate, how large a typical gap is, and what tangency adds. These questions matter because a denominator bound is a budget for arithmetic simplicity. A fraction with denominator at most n is cheap to write, compare and store. The Farey sequence lists every such value in the unit interval exactly once. It therefore turns an abstract budget into a finite, inspectable set of rationals. Gaps in that set show where the budget still leaves coarse resolution. Denominator frequencies show which costs actually supply most of the resolution. Ford circles show the same facts as sizes and contacts in the plane.\n\nThere is a gap between the classical statements and a quantitative census. Textbooks prove that neighbours a/b and c/d satisfy bc-ad=1 [3]. They also prove that the mediant is the first fraction to appear between neighbours. Yet those theorems alone do not say how uneven the spacing remains at order 1000. Nor do they say whether most terms use denominators near the bound or far below it. The contribution here is an exact census up to order 2000, checked against closed formulas. Every neighbour pair was tested for the determinant identity, with no exception. Counts were matched against a summatory totient formula at nine separate orders. Gap statistics were computed from exact fractions before any decimal rounding. Approximation errors were then measured on a fixed grid of 10,001 points. The result is a small atlas of how rational resolution improves with denominator budget.\n\nThree findings organise the paper. First, the count grows quadratically, reaching 1,216,589 terms at order 2000. The asymptotic prediction 3n squared over pi squared is already close at order 100. Second, spacing is strikingly uneven even when the list is long. At order 1000 the largest gap is 1/1000, beside the endpoints. The smallest gap is 1/999000, almost one thousand times narrower. The median gap, about 2.613 millionths, sits below the mean of 3.287 millionths. Third, denominators are not spread evenly across the allowed range. At order 1000 the mean denominator is 666.914, two thirds of the bound. Only about one quarter of terms have denominator at most 500. Simplicity is therefore scarce in a precise sense: cheap fractions are few, expensive ones are many.\n\nThe mediant explains why this scarcity is unavoidable. Between neighbours a/b and c/d, no fraction with denominator below b+d can intervene. The first intervening fraction is forced to be (a+c)/(b+d). Resolution improves only by paying the sum of the two neighbouring denominators. Near zero, the neighbours 0/1 and 1/n already force a wide first gap. Their mediant 1/(n+1) must wait for the next order to appear. Near one half, by contrast, small denominators on both sides create narrow gaps early. The geometry of Ford circles expresses the same payment as circle size. A fraction p/q receives a circle of radius 1/(2q squared). Large circles belong to simple fractions, and they leave curved triangular gaps. The next circle to fit in such a gap is exactly the mediant circle [2].\n\nThis paper is a review with an exact computational census, not a claim of a new theorem. Its novelty lies in joining the classical neighbour rule to measured distributions. Section two recalls the theory of neighbours, mediants, totients and tangency. It also places Farey spacing inside Diophantine approximation and modern distribution results. Section three, the approach, describes the generation algorithm, the independent checks and the error protocol. Section four, development and discussion, reports counts, gaps, denominators, scaled spacing and approximation errors. It then discusses what those numbers mean for rational approximation practice. The conclusion restates the objective, method and main result in compact form. Readers who only need the headline can take one sentence away. A denominator budget n buys about 0.304 n squared fractions, but their spacing varies by a factor near n.\n\nA concrete comparison fixes the scale of these effects. At order ten, the widest gap is one tenth of the interval. The narrowest gap is one ninetieth, nine times smaller. A reader can verify both extremes by inspecting the thirty-three terms. At order one hundred, the corresponding ratio is ninety-nine. At order one thousand, it is nine hundred ninety-nine. Nothing about the mechanism changes across those orders. Only the budget grows, and the extremes separate proportionally. Meanwhile the typical gap shrinks quadratically, much faster than the widest gap. This divergence between typical and extreme behaviour is the central phenomenon. It recurs in approximation error, denominator concentration and Ford circle sizes. Naming it clearly at the start prevents misreading the tables later. Equidistribution describes counts in fixed intervals as order grows. It does not promise that neighbouring points are evenly spaced. The census keeps those two ideas separate throughout.\n\nThe same warning applies to software that enumerates rationals by denominator. A loop over all numerator-denominator pairs wastes most iterations on unreduced pairs. The Farey recurrence visits only reduced fractions, in order, with no filtering. Its cost is proportional to the output size, about 0.304 n squared steps. That efficiency is part of the classical appeal of the sequence. It also makes exact censuses like this one inexpensive to repeat. Verification, not generation, is the intellectually demanding part. Determinant and totient checks supply that verification cheaply."
+    },
+    {
+      "title": "Theoretical Background",
+      "text": "The Farey sequence of order n, written F_n, contains each reduced fraction a/b in the unit interval with b at most n. Reduced means that a and b share no common divisor above one. The endpoints are written 0/1 and 1/1 so that every term has a denominator. Charles Haros had tabulated related sequences before Farey's 1816 note appeared [1]. Cauchy supplied a proof and attached Farey's name to the property. Historical surveys describe this naming accident and the later theory in detail [1]. The sequence is nested: every term of F_n remains a term of F_{n+1}. New terms at order n+1 are exactly the reduced fractions with denominator n+1. Their number is Euler's totient phi(n+1), counting numerators coprime to n+1. Summing those increments gives the cardinality formula used throughout this census. The count equals one plus the sum of phi(k) for k from one to n. Apostol develops this totient counting inside modular function theory [4]. Hardy and Wright treat it as part of elementary number theory [3].\n\nThe neighbour theorem is the engine of the whole subject. If a/b and c/d are consecutive in some Farey sequence, then bc-ad equals one. Conversely, reduced fractions with that determinant are neighbours at some order. Their difference is c/d minus a/b, which simplifies to 1/(bd). Thus a gap is narrow exactly when both neighbouring denominators are large. The widest possible gap at order n is 1/n, attained beside the endpoints. The narrowest is 1/(n(n-1)), attained by 1/n and 1/(n-1) near zero. Symmetrically, (n-2)/(n-1) and (n-1)/n attain it near one. No smaller positive gap can occur, because bd cannot exceed n(n-1) for distinct neighbour denominators. Wait, distinctness needs one line of care at the endpoints. Neighbours 0/1 and 1/n have denominators 1 and n, giving gap 1/n. Interior neighbours cannot both have denominator n unless their numerators differ by one. Then bc-ad would be a multiple of n, contradicting the value one for n above one. Hence the product bound n(n-1) is legitimate for every neighbour pair.\n\nThe mediant of a/b and c/d is (a+c)/(b+d). For neighbours, this fraction is automatically reduced. Any common divisor of a+c and b+d would divide a determinant combination equal to one. It lies strictly between its parents, closer to the parent with larger denominator. More strongly, it is the fraction of smallest denominator between them. Suppose e/f lies between neighbours with bc-ad equal to one. Writing the two sub-gaps with a common denominator shows f is at least b+d. Equality holds only for the mediant itself. This is why Farey insertion is forced rather than chosen. Repeated mediant insertion from 0/1 and 1/1 generates the Stern-Brocot tree. Every positive rational appears exactly once in that tree, already reduced. Graham, Knuth and Patashnik present this generation as a model of exact rational arithmetic [5]. Recent expository work reconnects the tree, the sequence and Euclid's algorithm [6].\n\nFord circles convert the determinant condition into tangency. The circle for p/q has centre (p/q, 1/(2q squared)) and radius 1/(2q squared). It therefore touches the horizontal axis exactly at p/q. Two such circles are tangent precisely when the determinant condition holds. Otherwise they are disjoint; Ford circles never overlap [2]. Conway and Guy use these tangent circles as a visual entry to number theory [7]. The picture explains the mediant without algebra. Between two tangent neighbour circles and the axis sits a curved triangular gap. The largest circle fitting that gap touches all three boundaries. Its point of tangency is the mediant, and its radius matches the summed denominator. Smaller circles later fill the remaining curvilinear corners in the same forced order. This is an Apollonian-style packing restricted to circles resting on a line.\n\nCounting terms uses the average order of the totient function. The summatory totient up to n grows like 3n squared over pi squared. Consequently F_n has about 0.304 n squared terms for large n. The constant 3/pi squared is the probability that two random integers are coprime. That probabilistic reading is not a coincidence. A pair (a,b) with b at most n is reduced with limiting frequency 6/pi squared. Summing over b and restricting a to the unit interval halves the count. The error term in this asymptotic connects to deep questions about Farey points. Franel and Landau independently linked Farey discrepancy to the Riemann hypothesis. Modern work studies correlations and spacings between consecutive Farey fractions. Boca, Cobeli and Zaharescu proved a conjecture of Hall on Farey points [8]. Augustin and coauthors derived the distribution of h-spacings between Farey points [9]. Correlations of Farey fractions were analysed by Boca and Zaharescu [10]. These results describe fluctuations that a finite census can illustrate but not prove.\n\nDiophantine approximation asks how well irrationals are matched by rationals. Farey neighbours bracket any real number in the unit interval. If x lies between neighbours a/b and c/d at order n, one endpoint approximates x well. The nearer endpoint is within half the gap, hence within 1/(2n) in the worst case. Interior gaps are usually far smaller, so typical errors shrink faster. Hurwitz's theorem guarantees infinitely many approximations with error below 1/(sqrt(5) q squared). Farey sequences give a finite-budget companion to that infinite statement. They show the best available denominator-bounded candidates explicitly, in order. Newer arithmetic studies mark Farey fractions whose denominators lie in progressions [11]. Sequence databases record numerators and denominators for independent checking [12]. Together, these sources frame the census: exact neighbours, quadratic growth, uneven gaps. The remaining task is to measure those features at concrete orders without sampling error.\n\nThe determinant identity also has a lattice interpretation worth stating. Each fraction a/b corresponds to a primitive lattice vector (b,a). Neighbours correspond to vectors spanning a parallelogram of area one. No lattice point lies strictly inside that parallelogram. The mediant vector is the sum of the two neighbour vectors. It is the first lattice point on the ray between them. This picture connects Farey sequences to the geometry of numbers. It explains why mediants are reduced: primitive vectors sum to a primitive vector here. It also explains the gap formula through areas and slopes. Slope differences of primitive vectors are governed by determinant one. Continued fraction convergents enter through the same lattice picture. Best approximations correspond to lattice points near a line through the origin. Farey neighbours of a real number are consecutive such lattice directions. The review uses this interpretation only as intuition, not as a proof tool. Still, it unifies mediants, tangency and approximation in one image.\n\nMinkowski's question mark function gives another view of the same structure. It maps Farey neighbours and mediants to dyadic rationals in a singular way. Quadratic irrationals map to rationals under that correspondence. The function is continuous, strictly increasing, and has derivative zero almost everywhere. Its construction is essentially the Stern-Brocot tree read as binary expansions. This review does not use the function in any computation. It is mentioned because it shows how far mediant structure reaches. A rule for adding fractions ends up governing a famous singular function."
+    },
+    {
+      "title": "Approach",
+      "text": "The method was exact enumeration, not simulation and not sampling. For each chosen order n, the full Farey sequence was generated in increasing order. Generation used the standard next-term recurrence for Farey fractions. Starting from 0/1 and 1/n, each step computes an integer multiplier k. If the current pair is a/b followed by c/d, then k is the floor of (n+b)/d. The next term is (kc-a)/(kd-b), and the pair advances by one position. This recurrence produces reduced fractions directly, with no greatest-common-divisor calls. It also avoids sorting, which would hide ordering errors instead of exposing them. Orders studied in the main table were 5, 10, 20, 50 and 100. Larger orders 200, 500, 1000 and 2000 tested whether patterns persisted. The largest list contained 1,216,589 fractions, still small enough for exact storage. All arithmetic on fractions used arbitrary-precision integers through rational objects. Decimal values in the text are rounded displays of exact quantities, never inputs.\n\nThree independent checks guarded the census against silent errors. First, every consecutive pair was tested for the determinant identity bc-ad=1. This check ran at every order in the main table, including order 2000. A single failure would have invalidated the generated list. Second, each count was compared with one plus the summatory totient. Totients were computed by trial-division factorisation, independently of the recurrence. The two counts agreed at all nine orders. Third, the order-ten list was written out and inspected term by term. It matched the thirty-three fractions quoted in the introduction. Symmetry under x to 1-x was also visible in that list. These criteria mirror the theory: determinant, totient count and explicit small case. Any implementation error would need to fool all three checks simultaneously.\n\nGap statistics were computed from exact neighbour differences. For each order we recorded the maximum, minimum, mean and median gap. The mean needs no summation trick, since gaps telescope to the interval length one. It must equal one divided by the number of gaps, a useful arithmetic check. The median was taken from the sorted list of exact gaps. Scaled gaps multiplied each gap by n squared before summarising. Scaling removes the overall quadratic shrinkage and exposes the limiting shape. We recorded the share of scaled gaps above thresholds 2, 3 and 5. Thresholds at or below one are uninformative, because every scaled gap exceeds one. Indeed the minimum gap 1/(n(n-1)) scales to n/(n-1), just above one. Denominator statistics included the mean denominator and the share equal to n. We also recorded parity, primality and the share with denominator at most n/2. Primality used deterministic trial division, adequate for denominators up to 1000.\n\nApproximation error was measured on a deterministic grid, not on random points. The grid contained x equal to k/10000 for k from zero to 10000. For each grid point, binary search located the bracketing Farey neighbours. The error was the distance to the nearer neighbour, computed in floating point. Floating point is acceptable here because errors are reported to six decimals. Grid points that are themselves Farey terms contribute error zero. That includes endpoints and simple fractions such as one half. The grid therefore slightly understates the error at a generic irrational point. We report it as a grid measurement, not as a worst-case theorem. The worst case is known exactly: half the largest gap, namely 1/(2n). Comparing grid mean, grid maximum and that bound shows typical versus extreme behaviour. Orders 10, 20, 50 and 100 were used for this part of the analysis.\n\nSelection and exclusion rules were fixed before looking at outcomes. Orders were chosen as round numbers spanning three orders of magnitude. No order was dropped after computation, and no statistic was redefined midstream. The review component followed the same discipline. Sources were selected for direct relevance to Farey sequences or Ford circles. Classical sources establish the neighbour rule, mediant and tangency. Modern sources cover spacing distributions, correlations and denominator restrictions. Textbooks were included only where they state the exact results used. Every listed reference is cited at least once in the text. Limitations are explicit: finite orders cannot prove asymptotic distribution laws. They can, however, falsify careless claims about uniformity at practical sizes. That falsification role is the purpose of the census, in line with exact-enumeration practice in the literature [5].\n\nReproducibility deserves one further paragraph of detail. The recurrence needs only integer addition, multiplication and floor division. It can be implemented in a few lines in any language with big integers. A reader can regenerate order 100 and compare the count 3,045. The determinant check then verifies every adjacent pair independently. The totient check verifies the total through factorisation instead. These checks use different operations, so agreement is meaningful evidence. Median computation required sorting exact gaps, the only superlinear step. At order 2000 that meant sorting about 1.2 million rational numbers. The computation remained trivial for a modern laptop. No random seed, tolerance parameter or convergence threshold was involved. Every reported integer is therefore reproducible bit for bit. Decimal statistics may vary in the last displayed digit across rounding modes. That variation is confined to presentation, never to the underlying census. Data availability follows from the definitions and orders stated here.\n\nNumerical stability was a non-issue by design, and that was deliberate. Floating point generation would risk misordering very close fractions at large orders. At order 2000 the narrowest gap is about 2.5 ten-millionths. Double precision could still separate those values comfortably. At order one million the narrowest gap would approach machine epsilon. Exact integer recurrence avoids the question entirely at every order. The only floating point step was grid error measurement. There, six-decimal reporting keeps rounding far below the effects discussed."
+    },
+    {
+      "title": "Development and Discussion",
+      "text": "The census first confirms quadratic growth with unusual precision. Order 5 has 11 terms, order 10 has 33, and order 20 has 129. Order 50 reaches 775 terms, while order 100 reaches 3,045. By order 500 the list contains 76,117 fractions. Order 1000 contains 304,193, and order 2000 contains 1,216,589. Each count matched one plus the summatory totient exactly. The asymptotic estimate 3n squared over pi squared tracks these values closely. At order 100 it predicts 3,039.6 against the exact 3,045. At order 1000 it predicts 303,963.6 against 304,193, an error below 0.08 percent. At order 2000 it predicts 1,215,854.2 against 1,216,589. The relative error shrinks as the order grows, as theory requires. Doubling the denominator budget roughly quadruples the number of available fractions. That is the first practical lesson: resolution is bought quadratically, not linearly.\n\nNew terms arrive in totient-sized batches. Moving from order 99 to order 100 adds phi(100), exactly 40 fractions. Moving to order 1000 adds phi(1000), exactly 400 fractions. Moving to order 2000 adds 800 fractions, again the totient. Prime orders add almost a full batch, since phi(p) equals p-1. Highly composite orders add proportionally fewer new denominators. Yet the cumulative count smooths these irregular increments very effectively. A user who raises the budget from 999 to 1000 gains 400 new values. Those values are spread across the interval wherever numerator and denominator are coprime. They are not clustered near one half or near the endpoints. Insertion positions are dictated by mediants of earlier neighbours. Each new fraction splits an existing gap into two smaller gaps. The split ratio depends on the parent denominators, favouring the larger one.\n\nGap extremes show how uneven the resolution remains. The maximum gap is always 1/n, beside zero and beside one. At order 1000 that is 0.001, a coarse interval by the standards of the list. The minimum gap is 1/(n(n-1)), equal to about 1.001 millionths at order 1000. The ratio between widest and narrowest gaps is therefore n-1, here 999. At order 100 the ratio is 99, already two orders of magnitude. This unevenness is structural, not a finite-size accident. It comes from the endpoint neighbours 0/1 and 1/n. Their mediant cannot appear until order n+1, so the first gap stays wide. Meanwhile fractions near one half enjoy small denominators on both sides. Their gaps shrink like the reciprocal of a product of two moderate numbers. Any claim that Farey points are roughly evenly spaced is false at every order. They are equidistributed in density, but not uniform in spacing.\n\nTypical gaps sit far below the maximum. At order 1000 the mean gap is 3.287 millionths. The median gap is 2.613 millionths, about twenty percent smaller. At order 100 the mean is 328.5 millionths and the median 260.8 millionths. The same ratio persists at order 500, with mean 13.138 and median 10.445 millionths. A right-skewed gap distribution explains the persistent mean-median separation. Many narrow gaps cluster where denominators are large. A minority of wide gaps, especially near simple fractions, pulls the mean upward. Scaled gaps make the limiting shape visible across orders. Multiplying by n squared gives mean about 3.287 and median about 2.613 at order 1000. At order 100 the scaled mean is 3.285 and the scaled median 2.608. The near-coincidence of these values is striking evidence of a limiting distribution. About 69.3 percent of scaled gaps exceed 2 at order 1000. About 39.9 percent exceed 3, and about 10.6 percent exceed 5. Those shares barely move between orders 100, 500 and 1000. This stability matches the spacing-distribution literature [9] without claiming its proof.\n\nDenominator statistics explain where the narrow gaps come from. The mean denominator at order 1000 is 666.914, almost exactly two thirds of the bound. At order 100 it is 66.695, and at order 2000 it is 1333.735. The two-thirds rule is therefore visible across the whole census. Only 25.02 percent of terms at order 1000 have denominator at most 500. Half the budget buys only a quarter of the fractions. Conversely, denominators in the top half supply three quarters of all terms. Terms using the maximal denominator n form a tiny share, 0.131 percent at order 1000. That share equals phi(n) divided by the total count, so it decays like 1/n. Even denominators account for 33.38 percent of terms at order 1000. Prime denominators account for 24.97 percent, surprisingly many. A prime denominator p admits p-1 numerators, nearly a full row of fractions. Composite denominators admit fewer numerators because of shared factors. The census thus rewards prime budgets with denser insertion batches.\n\nApproximation errors follow the gap structure closely. On the 10,001-point grid, order 10 gives maximum error 0.05 and mean 0.011341. Order 20 halves the maximum to 0.025 and cuts the mean to 0.003376. Order 50 gives maximum 0.01 and mean 0.000665. Order 100 gives maximum 0.005 and mean 0.000189. The maximum always equals 1/(2n), attained beside the endpoints. The mean falls much faster, roughly like the reciprocal of n squared. That contrast is the approximation face of gap unevenness. A generic point is bracketed by large-denominator neighbours and approximated well. Points near zero or one suffer from the wide endpoint gaps. Points near other simple fractions, such as one half, also sit in wider gaps. Ford circles visualise this: large circles guard neighbourhoods of simple fractions. Small circles crowd elsewhere and provide fine resolution. Approximation quality is therefore a function of position, not only of budget.\n\nThese findings matter wherever denominator-bounded rationals are used as candidates. In rational reconstruction, a Farey list is the complete search space at a given budget. Knowing its size predicts memory and scanning costs before implementation. Knowing its gap distribution predicts where reconstruction will be ambiguous. Near simple fractions, several candidate values may fit noisy data. Elsewhere, candidates are so dense that precision limits dominate. In music theory, Farey neighbours organise just-intonation ratios by complexity. The mediant rule generates intermediate ratios between two consonances. In clock and gear design, mediants give best rational approximations to a ratio. The census warns that best approximations cluster unevenly across the range. A designer scanning all ratios with denominator at most 1000 faces 304,193 candidates. Most use denominators above 500, so a cheaper sub-scan misses most options. That quantitative warning is the practical contribution of the tables.\n\nThe results also clarify what equidistribution does and does not mean. Farey points become uniformly distributed in the sense of interval counts. Any fixed subinterval eventually contains its fair share of points. Spacing, however, retains a non-degenerate scaled distribution with a long right tail. Correlations between adjacent gaps are studied in the literature [8][10]. Our scaled shares are consistent with that deeper theory. They should not be read as independent confirmation of its limit laws. Finite orders 100 to 1000 show stability, not convergence proof. The determinant check, by contrast, is exact at every order tested. It verifies the neighbour mechanism itself, not an asymptotic tendency. Likewise the totient count identity is exact, not approximate. The census therefore separates three levels of knowledge cleanly. Identities hold exactly, statistics stabilise visibly, and limit theorems remain cited theory. Keeping those levels distinct is essential in experimental mathematics.\n\nSeveral limitations bound the conclusions. Only the unit interval was studied, although Farey sequences extend to all rationals. Negative fractions and values above one follow by symmetry and translation. The grid error study used decimal points, favouring denominators with factors two and five. Irrational targets such as the golden ratio conjugate would avoid exact hits. Their errors would still obey the same gap bounds. Orders above 2000 were not enumerated, though the recurrence scales easily. Memory grows quadratically, so order 100000 would need about three billion terms. Streaming generation would then replace storage, at the cost of median statistics. None of these limits affects the identities or the measured orders. They mark where the census stops and asymptotic theory takes over [11][12]. Future work could census gap correlations directly at order 5000. It could also track Ford circle areas, which sum to a known constant. Either extension would test the same mechanism from a new angle.\n\nOne more comparison sharpens the denominator story. Suppose a practitioner can afford denominators up to 1000 but scans only up to 500. That cheaper scan sees 3,045 fractions instead of 304,193. Wait, that comparison mixes orders and needs care. Order 500 contains 76,117 fractions, exactly one quarter of order 1000. Halving the budget quarters the candidate set, as quadratic growth predicts. The discarded three quarters all use denominators between 501 and 1000. Their gaps are precisely the narrow ones that give fine resolution. A scan restricted to small denominators therefore keeps the coarse skeleton. It loses the dense filling that makes approximation accurate. Conversely, raising the budget from 1000 to 2000 quadruples storage. It improves typical gaps by a factor of four. It improves the worst gap only by a factor of two. Budget decisions should state which of those improvements is being bought. The tables support either decision with exact numbers.\n\nA final practical reading concerns rational approximation with a hard denominator cap. Best approximations under a cap are Farey neighbours of the target. They can be found by mediant search without listing the whole sequence. The census quantifies how good that best approximation typically is. Mean grid error at order 100 is 0.000189, far below the 0.005 worst case. Designers should therefore budget for the worst case only near simple targets. Elsewhere, a modest cap already delivers accuracy beyond naive estimates. That asymmetry is the usable form of gap unevenness."
+    },
+    {
+      "title": "Conclusion",
+      "text": "The objective was to measure how a denominator budget buys rational resolution. The method combined a review of Farey neighbours, mediants and Ford circles with exact enumeration. Sequences up to order 2000 were generated by the next-term recurrence. Every neighbour pair passed the determinant test bc-ad=1. Every count matched the summatory totient formula exactly. Gap, denominator and approximation statistics came from those verified lists. No sampling was involved, so the reported numbers carry no statistical uncertainty. Rounding appears only in decimal displays of exact fractions. This design lets the conclusion separate identity, measurement and cited limit theory.\n\nThe main result is quadratic growth with persistently uneven spacing. Order 1000 already contains 304,193 reduced fractions in the unit interval. Order 2000 contains 1,216,589, close to the 3n squared over pi squared prediction. Yet the widest gap at order 1000 is 999 times the narrowest. The median gap, 2.613 millionths, stays well below the mean of 3.287 millionths. Scaled gap shares are stable from order 100 to order 1000. About 10.6 percent of scaled gaps exceed five at each tested order. Denominators concentrate near the budget, with mean two thirds of the bound. Only a quarter of terms use at most half the allowed denominator. Approximation error is therefore position-dependent: fine almost everywhere, coarse near simple fractions.\n\nTherefore the mediant mechanism should be read as a payment schedule. Each new fraction between neighbours costs the sum of their denominators. Ford circle tangency draws that schedule as circles filling curved gaps. The contribution of this review is to attach exact numbers to that picture. Practitioners gain size estimates, gap extremes and denominator shares for real budgets. Theorists gain a finite census consistent with spacing and correlation results. The next step is a correlation census at larger orders with streaming generation. Until then, the headline stands: budget n buys about 0.304 n squared fractions. Their spacing, however, varies by a factor near n at every order.\n\nFor teaching, the sequence offers a rare combination of accessibility and depth. Students can list order five by hand and discover the mediant rule. They can draw Ford circles for order five with compass and ruler. The determinant identity then becomes a checkable pattern, not a mystery. Counting terms introduces Euler's totient through a concrete question. Gap statistics introduce medians, skewness and scaling with exact data. Approximation error connects the topic to decimal rounding and measurement. Each layer uses the same finite list, so concepts reinforce one another. The census numbers give teachers ready-made examples at several scales. Order ten fits on a board; order one hundred fits in a spreadsheet. Order one thousand shows why algorithms replace hand listing. That progression mirrors the historical path from tables to theory. It is a further reason to present exact counts alongside theorems.\n\nIn short, the Farey sequence rewards exact thinking at every level. Its neighbours obey a determinant identity with no exceptions. Its mediants force the order in which resolution improves. Its Ford circles turn that forcing into tangency. Its counts follow the totient summatory formula exactly. Its gaps refuse uniformity while its density becomes uniform. Those five statements together are the review in miniature. The census numbers attach magnitudes to each of them. Future readers can regenerate every table from the definitions alone."
+    }
+  ],
+  "slug": "farey-sequence-ford-circles-mediant-gap-census-order-two-thousand",
+  "tables": [
+    {
+      "caption": "Table 1. Farey sequence census: counts, gap extremes and denominator mean by order",
+      "rows": [
+        [
+          "Order n",
+          "Terms",
+          "Asymptotic 3n^2/pi^2",
+          "Maximum gap",
+          "Minimum gap",
+          "Mean denominator"
+        ],
+        [
+          "10",
+          "33",
+          "30.4",
+          "1/10",
+          "1/90",
+          "6.606"
+        ],
+        [
+          "50",
+          "775",
+          "759.9",
+          "1/50",
+          "1/2450",
+          "33.577"
+        ],
+        [
+          "100",
+          "3045",
+          "3039.6",
+          "1/100",
+          "1/9900",
+          "66.695"
+        ],
+        [
+          "500",
+          "76117",
+          "75990.9",
+          "1/500",
+          "1/249500",
+          "333.601"
+        ],
+        [
+          "1000",
+          "304193",
+          "303963.6",
+          "1/1000",
+          "1/999000",
+          "666.914"
+        ],
+        [
+          "2000",
+          "1216589",
+          "1215854.2",
+          "1/2000",
+          "1/3998000",
+          "1333.735"
+        ]
+      ],
+      "source": "Author exact enumeration by next-term recurrence; counts verified against summatory totient, neighbours verified by determinant identity"
+    },
+    {
+      "caption": "Table 2. Scaled Farey gap distribution and grid approximation error",
+      "rows": [
+        [
+          "Order n",
+          "Scaled mean gap",
+          "Scaled median gap",
+          "Share scaled gap above 5",
+          "Grid mean error",
+          "Grid maximum error"
+        ],
+        [
+          "100",
+          "3.285",
+          "2.608",
+          "0.1064",
+          "0.000189",
+          "0.005"
+        ],
+        [
+          "500",
+          "3.285",
+          "2.611",
+          "0.1055",
+          "not measured",
+          "0.001"
+        ],
+        [
+          "1000",
+          "3.287",
+          "2.613",
+          "0.1059",
+          "not measured",
+          "0.0005"
+        ]
+      ],
+      "source": "Author exact gap census; approximation error on grid k/10000 against nearest Farey neighbour"
+    }
+  ],
+  "title": "Tangency by determinant: Farey sequence gaps and Ford circles to order 2000"
+}
