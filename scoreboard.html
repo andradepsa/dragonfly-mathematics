@@ -32,7 +32,7 @@ async function load(){
   }).join("");
   document.getElementById("today-total").textContent=tt;
   var allSp=Object.values(spans).flat().sort();document.getElementById("span-total").textContent=allSp.length?allSp[0]+"–"+allSp[allSp.length-1]:"—";
-  var latest=latestAll.sort(function(a,b){return String(b.published_at||"").localeCompare(String(a.published_at||""))}).slice(0,10);
+  var latest=latestAll.filter(function(a){var t=Date.parse(a.published_at||"");return isNaN(t)||t<=Date.now()-60000}).sort(function(a,b){return String(b.published_at||"").localeCompare(String(a.published_at||""))}).slice(0,10);
   document.getElementById("latest").innerHTML=latest.length?latest.map(function(a){
     var when=a.published_long||a.published_at||"";
     return '<li><a href="'+esc(a.base||"")+'articles/'+encodeURIComponent(a.slug||"")+'/">'+esc(a.title)+'</a> — '+esc(a.discipline)+(when?' · '+esc(when):"")+'</li>';
