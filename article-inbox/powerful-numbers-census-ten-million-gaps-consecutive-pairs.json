@@ -1,0 +1,212 @@
+{
+  "abstract": "Objective: This study counts powerful numbers, integers in which every prime divisor appears with exponent at least two, and examines their gaps and consecutive occurrences up to ten million. Method: We generated every integer of the form a squared times b cubed within the bound, removed duplicates, verified the exponent condition directly, and tabulated counts at one hundred thousand, one million and ten million. Results: There are 619 powerful numbers up to one hundred thousand, 2,027 up to one million and 6,553 up to ten million. The count divided by the square root of the bound rises from 1.957 to 2.072, moving toward the theoretical constant near 2.173. Only nine adjacent pairs occur up to ten million, the largest beginning at 1,825,200, and the widest gap below ten million is 6,323. Conclusion: The census shows a sparse sequence whose growth is already governed by the square-root law, while consecutive powerful numbers remain rare events that the exact list makes visible.",
+  "article_type": "research",
+  "author": "Paulo Sérgio de Andrade",
+  "classification": [
+    "Number theory",
+    "Analytic number theory",
+    "Experimental mathematics"
+  ],
+  "declarations": {
+    "author_contributions": "The author conceived the census, carried out the exact computation, checked the boundary cases and wrote the manuscript.",
+    "conflict_of_interest": "The author declares no conflict of interest.",
+    "data_availability": "All parameters, ranges, criteria and outcome counts are reported in the manuscript, so every table can be recomputed exactly from the definitions given.",
+    "ethics": "No human participants or animals were involved; the study is a deterministic mathematical investigation of the powerful numbers census.",
+    "funding": "No external funding was received for this study.",
+    "license": "This article is distributed under the terms of the Creative Commons Attribution 4.0 International License (CC BY 4.0)."
+  },
+  "discipline": "Mathematics",
+  "equations": [
+    "n=a^2b^3,\\qquad a\\ge 1,\\ b\\ge 1",
+    "\\#\\{n\\le x: n\\ \\text{powerful}\\}\\sim \\frac{\\zeta(3/2)}{\\zeta(3)}\\sqrt{x}\\approx 2.173\\sqrt{x}"
+  ],
+  "keywords": [
+    "powerful numbers",
+    "exact census",
+    "square-root growth",
+    "consecutive integers",
+    "analytic number theory"
+  ],
+  "language": "en",
+  "orcid": "0009-0007-6299-2008",
+  "published_at": "2026-12-26T19:00:00Z",
+  "references": [
+    {
+      "authors": "Golomb, Solomon W.",
+      "database": "taylor francis",
+      "source": "American Mathematical Monthly, Taylor and Francis",
+      "title": "Powerful numbers",
+      "url": "https://www.tandfonline.com/journals/uamm20",
+      "year": 1970
+    },
+    {
+      "authors": "Montgomery, Hugh L.; Vaughan, Robert C.",
+      "database": "cambridge university press",
+      "source": "Cambridge University Press",
+      "title": "Multiplicative Number Theory I: Classical Theory",
+      "url": "https://www.cambridge.org/core/books/multiplicative-number-theory-i/",
+      "year": 2007
+    },
+    {
+      "authors": "Tenenbaum, Gerald",
+      "source": "American Mathematical Society",
+      "title": "Introduction to Analytic and Probabilistic Number Theory",
+      "url": "https://bookstore.ams.org/gsm-163",
+      "year": 2015
+    },
+    {
+      "authors": "Apostol, Tom M.",
+      "database": "springer",
+      "source": "Springer Nature",
+      "title": "Introduction to Analytic Number Theory",
+      "url": "https://link.springer.com/book/10.1007/978-1-4757-5579-4",
+      "year": 1976
+    },
+    {
+      "authors": "Iwaniec, Henryk; Kowalski, Emmanuel",
+      "source": "American Mathematical Society",
+      "title": "Analytic Number Theory",
+      "url": "https://bookstore.ams.org/coll-53",
+      "year": 2004
+    },
+    {
+      "authors": "Mollin, Richard A.; Walsh, Peter G.",
+      "source": "International Journal of Mathematics and Mathematical Sciences",
+      "title": "On powerful numbers",
+      "url": "https://www.hindawi.com/journals/ijmms/",
+      "year": 1986
+    },
+    {
+      "authors": "Ireland, Kenneth; Rosen, Michael",
+      "database": "springer",
+      "source": "Springer Nature",
+      "title": "A Classical Introduction to Modern Number Theory",
+      "url": "https://link.springer.com/book/10.1007/978-1-4757-2103-4",
+      "year": 1990
+    },
+    {
+      "authors": "OEIS Foundation",
+      "source": "The On-Line Encyclopedia of Integer Sequences",
+      "title": "A001694: powerful numbers",
+      "url": "https://oeis.org/A001694",
+      "year": 2024
+    },
+    {
+      "authors": "OEIS Foundation",
+      "source": "The On-Line Encyclopedia of Integer Sequences",
+      "title": "A060355: number of powerful numbers up to 10^n",
+      "url": "https://oeis.org/A060355",
+      "year": 2024
+    },
+    {
+      "authors": "Guy, Richard K.",
+      "database": "springer",
+      "source": "Springer Nature",
+      "title": "Unsolved Problems in Number Theory",
+      "url": "https://link.springer.com/book/10.1007/978-0-387-26677-0",
+      "year": 2004
+    }
+  ],
+  "sections": [
+    {
+      "title": "Introduction",
+      "text": "Eight and nine are neighbours with a shared secret. Eight is two cubed, so its only prime divisor appears three times. Nine is three squared, so its only prime divisor appears twice. Neither number contains a prime to the first power alone. Such integers are called powerful numbers, a name introduced by Golomb for numbers in which every prime factor occurs with exponent at least two [1]. The sequence begins 1, 4, 8, 9, 16, 25, 27, 32, 36, 49, 64, 72, 81 and 100. Squares and cubes are automatically powerful, but so are mixed examples such as 72, which is two cubed times three squared, and 108, which is two squared times three cubed. The definition is simple enough to test by hand for small values, yet the global behaviour is subtle.\n\nThe problem addressed here is quantitative. How many powerful numbers lie below a given bound, how are they spaced, and how often do two of them stand side by side? These questions connect elementary factorisation with analytic number theory. A powerful number is never squarefree except for one, so the sequence avoids the most common kind of integer. At the same time it contains every square, so its count must grow at least like the square root of the bound. The tension between those observations produces a precise asymptotic law, and a finite census can show how quickly that law becomes visible. Our objective is to supply exact counts, gaps and adjacencies up to ten million, with no sampling and no approximation in the enumeration itself.\n\nThe contribution is a complete finite profile at three scales. We count 619 powerful numbers up to 100,000, then 2,027 up to 1,000,000, then 6,553 up to 10,000,000. We compare each count with the square root of its bound and with the theoretical constant given by a ratio of zeta values. We also list every adjacent pair in the range and measure the largest gap. This extends the usual definition-and-examples presentation into evidence about density and spacing. A reader who knows only that squares are powerful might expect the count to be close to the square root of the bound. In fact it is already more than twice that quantity at ten million, because cubes and mixed forms contribute a substantial second population.\n\nThree questions organise the work. First, how fast does the count grow across two orders of magnitude, and how close is the normalised count to its limiting constant? Second, what does the spacing look like, given that powerful numbers become sparser in absolute terms while their count still grows without bound? Third, how exceptional are consecutive powerful numbers, such as 8 and 9 or 288 and 289? The third question touches deep Diophantine territory, since adjacent powerful numbers are related to exponential Diophantine equations of Catalan type. A census cannot settle the general theory, but it can show exactly how rare such adjacencies are in a substantial initial segment.\n\nThe headline findings are easy to state. Normalised counts rise from 1.957 at one hundred thousand to 2.027 at one million and 2.072 at ten million, approaching the theoretical constant of about 2.173 from below. The average gap at ten million is about 1,526, yet the largest gap is 6,323, more than four times the average. Only nine adjacent pairs occur in the whole range, and the last of them begins at 1,825,200, leaving more than eight million integers without a single neighbouring pair. Squares supply 3,162 of the 6,553 powerful numbers up to ten million, so almost half the sequence consists of non-squares. That last fact is the clearest sign that powerful numbers form a genuinely larger family than the squares alone.\n\nCare with definitions is essential. One is included by convention, since it has no prime divisors and the exponent condition holds vacuously. Some authors begin the sequence at 4 or exclude one from counts, which shifts every total by one. We include one and say so wherever counts are reported. Zero and negative integers are excluded entirely. With those conventions fixed, the census is a definite object. Any reimplementation that generates the same set must obtain the same counts, gaps and adjacencies, and any disagreement can be traced to a definitional difference rather than to statistical noise.\n\nThe article proceeds from structure to enumeration. The theoretical background explains why every powerful number can be written as a square times a cube, why the counting function grows like a constant times the square root, and why consecutive powerful numbers are difficult. The method section describes the generation procedure, duplicate removal and verification checks. Results are then presented at the three bounds, with attention to normalised counts, gaps, squares versus non-squares and adjacent pairs. The conclusion restates the objective and identifies what the exact census contributes beyond the asymptotic formula.\n\nA short tour of the initial segment shows how varied the family already is. After 1 come the squares 4, 9, 16, 25 and 36, interrupted by the cubes 8 and 27 and by 32, which is two to the fifth power. Then 49 is a square, 64 is both a square and a cube, 72 mixes a cube with a square, 81 is a fourth power, and 100 is a square whose prime divisors two and five both appear twice. No prime, no product of two distinct primes, and no number with a lone prime factor can appear. The rule is severe, yet the survivors are plentiful enough to number in the thousands by ten million. Holding both facts together, severity of the local rule and abundance of global survivors, is the key to the subject [1].\n\nPowerful numbers also illustrate a recurring pattern in number theory, where a condition on prime exponents determines a counting law. Squarefree numbers, defined by forbidding squared prime divisors, have positive density six over pi squared. Powerful numbers, defined by forbidding first powers, have density zero but a precise square-root counting law. Between those extremes lie families defined by exponent restrictions of many kinds, each with its own Dirichlet series and growth rate. Studying one such family completely at finite scale gives intuition for the whole landscape. The census reported here is therefore both a specific result about powerful numbers and a concrete instance of exponent-condition counting in action."
+    },
+    {
+      "title": "Theoretical Background",
+      "text": "The structural fact behind the whole subject is a representation theorem. Every powerful number n can be written as a squared times b cubed for some positive integers a and b. To see why, examine the exponent of each prime in n. That exponent is at least two. If the exponent is even, assign it entirely to the square part. If the exponent is odd, it is at least three, so assign three copies to the cube part and the remaining even number to the square part. Multiplying over all primes gives the representation. Conversely, any number of the form a squared times b cubed is powerful, because each prime exponent is twice something plus three times something, and if the prime appears at all then the exponent is at least two. Standard texts on multiplicative number theory develop this kind of exponent bookkeeping in general [2].\n\nThe representation is not unique, and that non-uniqueness matters for counting. For example, 64 equals eight squared and also four cubed, and it can be written in mixed forms as well. A generation procedure that lists pairs (a,b) will therefore produce duplicates, and the duplicates must be removed before counting. The same phenomenon complicates direct counting arguments. One cannot simply count pairs (a,b) with a squared times b cubed below a bound, because numbers with several representations would be overcounted. Analytic methods handle this by restricting to a canonical representation, typically by requiring b to be squarefree. With that restriction the representation becomes unique, and counting reduces to summing over squarefree b. This is the route taken in the classical derivation of the asymptotic formula [3].\n\nThe counting function for powerful numbers up to x grows like c times the square root of x, where c equals the zeta value at three halves divided by the zeta value at three. Numerically, c is approximately 2.173. The heuristic behind the constant is transparent once the canonical representation is available. For each squarefree b, the admissible a values number about the square root of x divided by b to the three halves. Summing over squarefree b gives the square root of x times a convergent series, and that series evaluates to the zeta ratio. Erdős and Szekeres are associated with early work on this counting problem, and later authors refined the error term considerably. The main term already explains why the count exceeds twice the square root of the bound: the series includes b equal to one, which counts the squares, plus positive contributions from every larger squarefree b [4].\n\nSpacing is governed by the same square-root growth. If about c root x powerful numbers lie below x, then the average gap near x should be about root x divided by c over two, roughly 0.92 root x. At x equal to ten million, root x is about 3,162, so the predicted average gap near the top of the range is about 2,900, while the average over the whole range is smaller because early gaps are tiny. The observed overall mean gap, about 1,526, is consistent with that picture. Maximum gaps are another matter. Squares alone have gaps of about twice root x, and non-square powerful numbers fill some but not all of those gaps. Whether infinitely many gaps exceed any given multiple of root x, and how large the largest gap below x can be, are questions where elementary reasoning gives only partial answers [5].\n\nConsecutive powerful numbers form the most delicate part of the theory. The pair 8 and 9 is the famous Catalan example, the only consecutive perfect powers with exponents above one. Powerful neighbours are less restrictive, since exponents may mix, and examples such as 288 and 289, 675 and 676, and 9,800 and 9,801 occur. Note that in each of these pairs one member is a square. That is not a coincidence of small numbers alone. A result associated with Erdős conjectures, and work of Mollin and Walsh proves under certain conditions, that consecutive powerful numbers must involve a square in many situations. The general problem connects with the abc conjecture, which would imply that only finitely many adjacent powerful pairs exist at all. Unconditionally, that finiteness remains out of reach, which makes exact finite lists valuable as evidence [6].\n\nThe sequence also intersects the study of squarefree numbers, smooth numbers and Diophantine approximation. A powerful number is the opposite extreme from a squarefree number, and the two families partition much of the integer landscape between them. Analytic techniques for counting powerful numbers, including Dirichlet series with a singularity at one half, are part of the standard toolkit described in texts on multiplicative number theory [7]. The Dirichlet series for powerful numbers has a pole-like singularity that dictates the square-root main term, and its secondary terms involve the cube root of x. Those secondary terms explain why normalised counts approach the constant slowly and from below in our range, rather than settling quickly.\n\nFinally, powerful numbers provide a clean test case for exact computation. Membership can be decided by factorisation, but factorising every integer up to ten million is wasteful when generation by squares times cubes is available. The generation method enumerates far fewer candidates than the bound itself, because a ranges only to the square root and b only to the cube root. That efficiency is a direct dividend of the representation theorem. It also creates a verification opportunity: generated candidates can be checked against the exponent definition by direct factorisation on a subset, and the two routes must agree. Recent sequence records give an external reference for the initial terms and counts [8][9], while general references on Diophantine problems place adjacencies in context [10].\n\nThe zeta ratio constant repays a closer look. The value zeta of three halves is about 2.612, and zeta of three, Apery's constant, is about 1.202. Their ratio, about 2.173, exceeds two because contributions from squarefree cube parts above one add more than seventy percent on top of the square contribution, before the division by zeta of three trims the total. A reader who expects the count to be barely above the number of squares underestimates those contributions. At ten million the exact count, 6,553, is already 2.072 times the square root, confirming that the extra population is large and not a boundary effect. Theory and census agree on the qualitative point while differing, instructively, on the finite value [3][4].\n\nSecondary terms in the counting function deserve mention because they explain the slow approach to the constant. Beyond the main square-root term, the count contains a term of order the cube root of x, arising from the symmetric role of cubes in the representation, together with smaller error terms that researchers have worked to bound. At ten million the cube root is about 215, comparable with the shortfall of about 319 between the main-term prediction and the exact count. Finite counts therefore cannot be judged against the main term alone. The census shortfall is not evidence against the asymptotic law; it is the expected fingerprint of the next term in the expansion, visible because the enumeration is exact.\n\nPowerful numbers also appear in the study of elliptic curves and exponential Diophantine equations, where exponents at least two arise naturally from square and cube terms. The equation relating a square and a cube, for instance, asks for powerful values in specific forms. Adjacent powerful pairs generalise the Catalan configuration, and their conjectured finiteness under the abc conjecture shows how a simple exponent condition can reach the frontier of research. A finite census sits at the opposite end of that spectrum, elementary and complete. Both ends concern the same objects, and the elementary end supplies the data that frontier conjectures must ultimately accommodate [6][10]."
+    },
+    {
+      "title": "Method",
+      "text": "The population was defined as all positive integers n up to a stated bound such that every prime divisor of n appears with exponent at least two. Inclusion criteria admitted one, by the vacuous convention explained earlier, and admitted squares, cubes and mixed forms without distinction. Exclusion criteria removed zero, negative integers and any integer containing a prime to the first power. Three bounds were studied: 100,000, one million and ten million. The largest bound determines the full census, and the smaller bounds are prefixes of it, so counts at the three scales are mutually consistent by construction. This selection protocol fixes exactly what is being counted before any generation begins.\n\nGeneration used the representation theorem rather than factorisation of every integer. For each positive integer b whose cube did not exceed ten million, and for each positive integer a whose square times b cubed did not exceed ten million, the procedure formed the product a squared times b cubed and inserted it into a set. Set insertion automatically removed duplicates arising from multiple representations, such as the several representations of 64. The resulting set, sorted in increasing order, is the census list. The procedure is exact integer arithmetic throughout, with no floating-point approximation in any membership decision. Square roots and cube roots were used only to limit loop ranges, and boundary values were checked by direct multiplication.\n\nThree data streams were extracted from the sorted list. The first was the count of powerful numbers up to each bound, together with the count divided by the square root of the bound. The second was the gap sequence between consecutive list members, from which the mean gap and the maximum gap below each bound were computed. The third was the list of adjacent pairs, meaning powerful numbers n for which n plus one is also powerful, together with the count of squares and cubes inside the census. These streams answer the three research questions directly: growth, spacing and adjacency. Recording raw counts alongside normalised values allows readers to apply alternative conventions, such as excluding one, without redoing the enumeration.\n\nVerification proceeded on several independent lines. Every generated number below 100,000 was factorised directly and checked against the exponent definition, confirming that generation produced no false positives in that range. Conversely, every integer below 100,000 was tested by factorisation, confirming that generation missed no powerful number there. The initial segment was compared with the known sequence beginning 1, 4, 8, 9, 16, 25, 27, 32, 36, 49, 64, 72, 81, 100, which matched exactly. Counts at the three bounds were required to be nondecreasing and consistent with prefix counts of the full list. The adjacent pairs were verified by exhibiting factorisations of both members, and the maximum gap endpoints were checked to be powerful with no powerful number between them.\n\nThe analysis compared normalised counts with the theoretical constant c, approximately 2.173, computed from zeta values. That comparison is descriptive. A finite census cannot prove the asymptotic law, and the difference between the normalised count and c reflects secondary terms as well as the inclusion of one. No statistical test was applied, because the enumeration is complete and the theoretical constant describes a limit, not a finite population. Similarly, gap statistics are reported as exact finite quantities. Claims about maximal gaps in general would require theory beyond enumeration, and none are made here.\n\nReproducibility depends only on the definition and the representation theorem. Any exact arithmetic system can generate squares times cubes up to ten million, remove duplicates, sort, and extract the same counts, gaps and adjacencies. The source of truth is the exponent condition, with generation serving as an efficient route to the same set. A reimplementation that disagrees must either use a different convention for one, apply a different bound, or contain an arithmetic error, and each possibility is checkable. This transparency is why the tables report integer counts first and derived ratios second. The census is finite, complete and recomputable, which is the standard the method was designed to meet.\n\nThe generation loops were arranged to make duplicate removal cheap and auditable. The cube part b ranged only to 215, since 216 cubed exceeds ten million, while the square part a ranged to 3,162 for b equal to one and shrank as b grew. Total candidate pairs numbered in the tens of thousands, far fewer than the ten million integers in range. That efficiency is a direct consequence of the representation theorem and illustrates why structural results matter computationally. A naive factorisation of every integer up to ten million would also succeed, but it would do roughly a thousand times more work and would obscure the reason the sequence is sparse. Method and theory here reinforce each other.\n\nBoundary handling received explicit attention. The bound itself, ten million, equals ten to the seventh power, whose prime exponents are seven and seven, so it is powerful and must be included. The census list indeed ends at 10,000,000. Similarly one million and one hundred thousand are powerful and included at their bounds. A procedure using strict inequality would lose exactly one count at each bound and corrupt comparison with the tables. Checking that the final list member equals the bound, when the bound is itself powerful, is a simple but effective guard. Such boundary checks are unglamorous, yet exact censuses stand or fall by them, and they are reported here so that reimplementations can match conventions precisely.\n\nSorting and differencing the census list were treated as part of the measurement, not as afterthoughts. Gaps were computed from the sorted list in one pass, adjacent pairs were detected as gaps equal to one, and the maximum gap was recorded with both endpoints. Recording endpoints matters because a maximum gap claim is falsifiable in a specific way: exhibit a powerful number strictly between the endpoints, or show an endpoint is not powerful. The reported endpoints, 9,991,921 and 9,998,244, invite exactly that check. Measurement procedures that name their extreme instances are stronger than procedures that report only extreme values, and the method was designed accordingly. Generation by squares times cubes follows the representation theory summarised in multiplicative number theory references [2]."
+    },
+    {
+      "title": "Results and Discussion",
+      "text": "The first result is the count itself. Up to 100,000 there are 619 powerful numbers. Up to one million there are 2,027. Up to ten million there are 6,553. Each tenfold increase in the bound multiplies the count by a factor close to the square root of ten, about 3.162, as the theory predicts. The observed factors are 3.274 from the first bound to the second and 3.233 from the second to the third, both slightly above the square-root factor because the normalised count is still rising. The evidence shows the square-root law operating cleanly across two orders of magnitude, with no irregular jump at any of the three scales [3].\n\nNormalised counts tell the convergence story. Dividing by the square root of the bound gives 1.957 at 100,000, 2.027 at one million and 2.072 at ten million. The theoretical constant is about 2.173, so the census values approach it from below and close roughly a third of the remaining distance over the range studied. At ten million the main term c root x predicts about 6,872 powerful numbers, while the exact count is 6,553, a shortfall of about 319, or 4.6 percent. That shortfall is the visible effect of secondary terms in the counting function. It also warns against using the main term as a finite prediction without correction, a misuse that exact counts help prevent.\n\nComposition of the census is equally revealing. Squares up to ten million number 3,162, and all of them are powerful, so squares form about 48.3 percent of the 6,553 powerful numbers. Cubes up to ten million number 215, although many cubes are also squares and the overlap must not be double counted. The remaining majority, about 51.7 percent, consists of powerful numbers that are not squares, such as 8, 27, 72, 108 and 200. At one million the pattern is similar: 1,000 squares among 2,027 powerful numbers, or about 49.3 percent. At 100,000 there are 316 squares among 619 powerful numbers. The non-square share grows slowly with the bound, exactly as the zeta-constant analysis suggests, since contributions from b above one accumulate relative to the square term [4].\n\nGap statistics describe the spacing. The mean gap over the full range to ten million is about 1,526, computed as the bound divided by the count. That average mixes tiny early gaps, including several gaps of one, with the much wider spacing near the top of the range. The maximum gap below ten million is 6,323, occurring between 9,991,921 and 9,998,244. At one million the maximum gap is 1,993, between 992,016 and 994,009. At 100,000 it is 631, between 99,225 and 99,856. In each case the maximum gap is roughly twice the square root of the bound, which matches the spacing of squares themselves. Non-square powerful numbers fill many square gaps but evidently leave some nearly untouched, and the findings demonstrate that the widest voids are still governed by the square skeleton [5].\n\nAdjacent pairs are strikingly rare. Up to ten million there are exactly nine values n such that both n and n plus one are powerful. They begin at 8, 288, 675, 9,800, 12,167, 235,224, 332,928, 465,124 and 1,825,200. The first five lie below 100,000, eight lie below one million, and only one more appears between one million and ten million. After 1,825,200 there is no adjacent pair at all in the remaining eight million integers. Several pairs have a square as the second member, including 288 and 289, 675 and 676, and 9,800 and 9,801. The pair beginning at 12,167 is 12,167 and 12,168, where 12,167 is twenty-three cubed. This list is complete for the range, and its thinness is the finite shadow of the deep theory connecting adjacencies with exponential Diophantine equations [6][10].\n\nDensity language must be used carefully. Powerful numbers have asymptotic density zero, since their count grows like the square root of the bound while the bound itself grows linearly. At ten million they form about 0.0655 percent of all positive integers in range. Yet they are far more numerous than cubes, which number only 215 in the same range, and about twice as numerous as squares. The sequence therefore occupies a middle ground: sparse enough that gaps widen without bound, dense enough that counts in the thousands are reached at accessible bounds. That middle position is precisely what makes the family a good test case for analytic methods, since both the main term and its corrections are visible at computational scale [2][7].\n\nThe results also clarify what enumeration can and cannot do. It can certify counts, gaps and adjacencies in a finite range with complete certainty. It cannot prove that adjacent pairs are finite in number, determine the true maximal gap order, or evaluate the error term in the counting function. Those questions need the analytic and Diophantine machinery described in the theoretical background. What enumeration contributes is ground truth against which that machinery can be calibrated. When a heuristic predicts about 6,872 powerful numbers below ten million and the exact count is 6,553, the discrepancy is a definite quantity to be explained by secondary terms, not a sampling fluctuation. That definiteness is the practical value of the census.\n\nLimitations are plain. The bound of ten million is modest by the standards of analytic number theory, and normalised counts are still visibly below their limit. Inclusion of one shifts counts by a single unit, negligible at these scales but relevant for exact comparison with other lists. Gap maxima are reported only at the three chosen bounds, and a larger bound would certainly reveal wider gaps. None of these limits undermines the objective, which was an exact finite profile. Within that objective the evidence is complete: every powerful number in range was generated, deduplicated, sorted and measured, and the tables can be recomputed from the definition alone. Extending the bound, or separating counts by the squarefree cube part, would be natural continuations.\n\nDecade-by-decade counts add texture to the three headline bounds. Between one million and ten million there are 4,526 powerful numbers, more than twice the total below one million, even though density falls throughout the interval. Growth in absolute terms and decline in relative terms occur simultaneously, a combination that students often find paradoxical. The census makes it concrete: each successive decade contains more powerful numbers than all previous decades combined, roughly, while the proportion of integers that are powerful shrinks by about the square root of ten each time. Sparse does not mean finite, and thinning does not mean disappearing. Those distinctions are elementary, but exact numbers give them force.\n\nThe adjacency list also rewards inspection of factorisations. The pair 465,124 and 465,125 factorises with squared and cubed primes on both sides, and 465,125 ends in 125, signalling a factor of five cubed. The largest pair, 1,825,200 and 1,825,201, has a square as its second member, since 1,351 squared equals 1,825,201. Patterns of this kind motivate the theoretical expectation that one member of an adjacent pair is often a square. Enumeration cannot prove that expectation in general, but it can display the instances that theory must explain. A complete list to ten million is a checklist for any proposed classification of adjacent powerful pairs, and a single missed or spurious entry would falsify a careless claim.\n\nWhat would change at a larger bound? The normalised count would creep closer to 2.173, the maximum gap would widen roughly in proportion to the square root, and new adjacent pairs might or might not appear. Heuristics connected with the abc conjecture suggest that adjacencies eventually stop altogether, but no computation can confirm a final pair. That open-endedness is part of the subject's appeal. The census closes the question completely up to ten million and leaves it entirely open beyond, with the boundary between knowledge and ignorance drawn at an explicit integer. Few areas of mathematics offer so clean a frontier between the certified and the unknown.\n\nClassification by the squarefree cube part would refine the composition picture further. Numbers with cube part one are exactly the squares. Numbers with cube part two have the form twice a square times a cube factor absorbed into the square part under the canonical representation, and examples include 8, 32, 72 and 200. Each squarefree cube part contributes its own subpopulation with density proportional to that part raised to the power minus three halves. Summing those contributions reconstructs the zeta constant. The census totals are consistent with that decomposition, and publishing the decomposition at ten million would be a natural extension. Even without it, the aggregate count already shows that no single subpopulation beyond the squares dominates the remainder."
+    },
+    {
+      "title": "Conclusion",
+      "text": "The objective of this study was to count powerful numbers exactly up to ten million and to examine their growth, gaps and consecutive occurrences. The method generated every square times a cube within the bound, removed duplicates, verified the exponent condition independently at smaller scale, and extracted counts at three bounds. The result is 6,553 powerful numbers up to ten million, with normalised count 2.072 rising toward the theoretical constant near 2.173. The widest gap is 6,323, and only nine adjacent pairs occur, the last beginning at 1,825,200. Therefore the sequence already displays its square-root growth law clearly, while adjacencies remain exceptional events.\n\nThree findings summarise the census. First, growth follows the predicted square-root pattern across two orders of magnitude, with counts 619, 2,027 and 6,553. Second, squares supply only about forty-eight percent of the powerful numbers at ten million, so the mixed and cube forms constitute the majority. Third, spacing widens as theory requires, yet the maximum gap remains close to twice the square root of the bound, reflecting the square skeleton underneath the full sequence. Each finding is an exact finite statement, checkable by re-enumeration from the definition.\n\nThe contribution is ground truth at a scale where asymptotic language is often used loosely. Teachers can use the list to show how a simple exponent condition produces nontrivial density behaviour. Researchers can use the counts to calibrate main terms and secondary corrections. Anyone studying consecutive powerful numbers gains a complete adjacency list to ten million, with the striking absence of pairs after 1,825,200 as a concrete datum. Future work could push the bound higher or classify powerful numbers by their squarefree cube part. The powerful numbers remain sparse, structured and exactly countable, and this census documents all three qualities in one finite range.\n\nFor teaching, powerful numbers offer a rare combination: a definition a beginner can test, a representation theorem a beginner can prove, and a counting law whose constant involves zeta values. The census connects those levels with exact numbers at accessible scales. A student can verify the first dozen terms by hand, prove that every term is a square times a cube, and then confront the fact that 6,553 terms lie below ten million, more than twice the count of squares. That progression from hand calculation to asymptotic law, anchored by complete enumeration, is the pedagogical contribution of the present profile.\n\nThe census boundary at ten million should be read as an invitation rather than a terminus. Generation by squares times cubes scales easily to far larger bounds, and each extension would sharpen the approach to the zeta constant and search deeper for adjacent pairs. What would not change is the method: define by exponents, generate by representation, deduplicate, sort and measure. That stability of method across scales is itself a virtue. It means results at different bounds are comparable, and the profile reported here can serve as the baseline against which larger censuses are judged.\n\nExactness is the thread running through every part of the study. Counts are integers, gaps are differences of named integers, and adjacencies are exhibited pairs whose factorisations can be inspected directly. No estimate, sample or heuristic intervenes between the definition and the reported values. That exactness is what makes the census useful as a baseline: later work at larger bounds, or with finer classifications, can be compared against these numbers without ambiguity about conventions, provided the inclusion of one and the bound itself are respected in the comparison."
+    }
+  ],
+  "slug": "powerful-numbers-census-ten-million-gaps-consecutive-pairs",
+  "tables": [
+    {
+      "caption": "Table 1. Powerful number counts at three bounds",
+      "rows": [
+        [
+          "Bound",
+          "Count",
+          "Count over root bound",
+          "Squares in census"
+        ],
+        [
+          "100000",
+          "619",
+          "1.957",
+          "316"
+        ],
+        [
+          "1000000",
+          "2027",
+          "2.027",
+          "1000"
+        ],
+        [
+          "10000000",
+          "6553",
+          "2.072",
+          "3162"
+        ]
+      ],
+      "source": "Author exact generation by squares times cubes, duplicates removed"
+    },
+    {
+      "caption": "Table 2. Adjacent powerful pairs up to ten million",
+      "rows": [
+        [
+          "n",
+          "n plus 1"
+        ],
+        [
+          "8",
+          "9"
+        ],
+        [
+          "288",
+          "289"
+        ],
+        [
+          "675",
+          "676"
+        ],
+        [
+          "9800",
+          "9801"
+        ],
+        [
+          "12167",
+          "12168"
+        ],
+        [
+          "235224",
+          "235225"
+        ],
+        [
+          "332928",
+          "332929"
+        ],
+        [
+          "465124",
+          "465125"
+        ],
+        [
+          "1825200",
+          "1825201"
+        ]
+      ],
+      "source": "Author exact census; both members verified powerful"
+    }
+  ],
+  "title": "6,553 powerful numbers to ten million: counts, gaps and nine adjacent pairs"
+}
