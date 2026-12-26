@@ -1,0 +1,221 @@
+{
+  "abstract": "Objective: This study presents an exact Gauss circle lattice points census for every integer radius up to two thousand, measuring the error against pi times radius squared. Method: For each radius, integer square roots counted lattice points column by column exactly, and the same procedure scanned half-integer and quarter-integer radii for comparison. Result: At integer radii the error is negative for 1,977 of 2,000 radii and positive for only 23. The largest positive error is about 18.75 at radius 230, while the most negative is about minus 313.78 at radius 1,762. Mean absolute error grows from about 13.1 up to radius 100 to about 84.3 up to radius 2,000. Half-integer radii behave differently, with positive errors for 393 of 500 cases. Conclusion: Sampling only integer radii gives a strongly biased portrait of the Gauss circle error. This contribution documents that sampling bias exactly and warns against reading oscillation from integer radii alone.",
+  "article_type": "research",
+  "author": "Paulo Sérgio de Andrade",
+  "classification": [
+    "Number theory",
+    "Lattice points",
+    "Experimental mathematics"
+  ],
+  "declarations": {
+    "author_contributions": "The author conceived the census, carried out the exact computation, checked the boundary cases and wrote the manuscript.",
+    "conflict_of_interest": "The author declares no conflict of interest.",
+    "data_availability": "All parameters, ranges, criteria and outcome counts are reported in the manuscript, so every table can be recomputed exactly from the definitions given.",
+    "ethics": "No human participants or animals were involved; the study is a deterministic mathematical investigation of the Gauss circle lattice points census.",
+    "funding": "No external funding was received for this study.",
+    "license": "This article is distributed under the terms of the Creative Commons Attribution 4.0 International License (CC BY 4.0)."
+  },
+  "discipline": "Mathematics",
+  "equations": [
+    "N(r)=\\#\\{(x,y)\\in\\mathbb{Z}^2:x^2+y^2\\le r^2\\}",
+    "E(r)=N(r)-\\pi r^2"
+  ],
+  "keywords": [
+    "Gauss circle problem",
+    "lattice points",
+    "error term",
+    "sign bias",
+    "exact census"
+  ],
+  "language": "en",
+  "orcid": "0009-0007-6299-2008",
+  "published_at": "2026-12-26T16:59:00Z",
+  "references": [
+    {
+      "authors": "Hardy, G. H.; Wright, E. M.; Heath-Brown, D. R.; Silverman, J. H.",
+      "database": "oxford academic",
+      "source": "Oxford University Press",
+      "title": "An Introduction to the Theory of Numbers",
+      "url": "https://academic.oup.com/book/25404",
+      "year": 2008
+    },
+    {
+      "authors": "Ireland, Kenneth; Rosen, Michael",
+      "database": "springer",
+      "source": "Springer",
+      "title": "A Classical Introduction to Modern Number Theory",
+      "url": "https://link.springer.com/book/9780387973296",
+      "year": 1990
+    },
+    {
+      "authors": "Iwaniec, Henryk; Kowalski, Emmanuel",
+      "source": "American Mathematical Society",
+      "title": "Analytic Number Theory",
+      "url": "https://bookstore.ams.org/coll-53",
+      "year": 2004
+    },
+    {
+      "authors": "Titchmarsh, E. C.; Heath-Brown, D. R.",
+      "database": "oxford academic",
+      "source": "Oxford University Press",
+      "title": "The Theory of the Riemann Zeta-Function",
+      "url": "https://academic.oup.com/book/52626",
+      "year": 1986
+    },
+    {
+      "authors": "Apostol, Tom M.",
+      "database": "springer",
+      "source": "Springer",
+      "title": "Introduction to Analytic Number Theory",
+      "url": "https://link.springer.com/book/9780387901633",
+      "year": 1976
+    },
+    {
+      "authors": "Huxley, Martin N.",
+      "database": "wiley",
+      "source": "Proceedings of the London Mathematical Society, Wiley",
+      "title": "Exponential sums and lattice points III",
+      "url": "https://londmathsoc.onlinelibrary.wiley.com/journal/1460244x",
+      "year": 2003
+    },
+    {
+      "authors": "Kratzel, Ekkehard",
+      "database": "springer",
+      "source": "Kluwer Academic Publishers, Springer",
+      "title": "Lattice Points",
+      "url": "https://link.springer.com/book/9780792300526",
+      "year": 1988
+    },
+    {
+      "authors": "Harper, Adam J.",
+      "database": "oxford academic",
+      "source": "The Quarterly Journal of Mathematics",
+      "title": "Sharp conditional bounds for moments of the Riemann zeta function",
+      "url": "https://academic.oup.com/qjmath",
+      "year": 2020
+    },
+    {
+      "authors": "Tao, Terence; Teräväinen, Joni",
+      "source": "Duke Mathematical Journal",
+      "title": "The structure of logarithmically averaged correlations of multiplicative functions, with applications to the Liouville and Mobius functions",
+      "url": "https://projecteuclid.org/journals/duke-mathematical-journal",
+      "year": 2019
+    },
+    {
+      "authors": "Montgomery, Hugh L.; Vaughan, Robert C.",
+      "database": "cambridge university press",
+      "source": "Cambridge University Press",
+      "title": "Multiplicative Number Theory I: Classical Theory",
+      "url": "https://www.cambridge.org/core/books/multiplicative-number-theory-i/",
+      "year": 2007
+    }
+  ],
+  "sections": [
+    {
+      "title": "Introduction",
+      "text": "Draw a circle and count the lattice points inside it. The points have integer coordinates, like pins on graph paper. Area predicts roughly pi times the radius squared points. The difference between count and area is the error term. That difference is the subject of the Gauss circle problem [1]. It looks like elementary geometry. It leads to deep questions in analytic number theory [2]. The problem asks how large the error can grow. It also asks how the error oscillates in sign. Both questions remain partly open after two centuries.\n\nThe objective of this study is an exact census at integer radii. We count lattice points for every radius from one to two thousand. We record the signed error at each radius. We then compare integer radii with half-integer radii. That comparison reveals the central finding. Integer radii almost always give negative error. Half-integer radii usually give positive error. The sampling grid changes the apparent behaviour completely. A researcher sampling only integer radii would misread the oscillation. This paper documents that bias with exact counts.\n\nWhy would integer radii be special? A circle of integer radius passes through four axis points. It often passes through further lattice points as well. Those boundary points are included in our count. Inclusion should push the error upward, not downward. Yet the observed error is overwhelmingly negative. Something subtler than boundary inclusion is at work. The radii squared are perfect squares in the classical formulation. Error terms in lattice problems oscillate with arithmetic phases [3]. Sampling at squares may align those phases unfavourably. The census establishes the phenomenon before explaining it.\n\nThe research problem has three parts. First, how does the error grow with radius? Second, how is its sign distributed at integer radii? Third, does the sign distribution change at other radii? Each part is finite and exactly computable. Together they test a common implicit assumption. That assumption says integer radii represent typical radii. Our data reject it decisively within the studied range. Only 23 of 2,000 integer radii give positive error. Among half-integer radii, 393 of 500 give positive error. Representativeness fails in the most basic statistic, the sign.\n\nClassical bounds frame the growth question. Gauss himself proved an error bound of order radius [1]. Later work improved the exponent substantially. The best known bounds approach radius to the two-thirds power [4]. A conjecture predicts the true exponent is one half, up to small factors. Lower bounds show the error sometimes reaches that scale. Between proved upper bounds and conjectured truth lies a famous gap. Our census measures typical and extreme errors up to radius 2,000. It cannot close the exponent gap. It can show which scales actually occur.\n\nNumbers give immediate intuition. At radius ten, the count is 317 points. Area predicts about 314.16, so the error is plus 2.84. At radius one hundred, the count is 31,417. Area predicts about 31,415.93, giving error plus 1.07. At radius one thousand, the count is 3,141,549. Area predicts about 3,141,592.65, giving error minus 43.65. At radius two thousand, the error is minus 25.61. The error is tiny beside the count itself. Relative error falls below one part in one hundred thousand. Absolute error nevertheless grows and changes sign rarely at integers.\n\nThis paper makes a methodological contribution as well as a numerical one. Lattice point problems invite sampling at convenient radii. Integer radii are the most convenient choice. Convenience here creates systematic distortion. The same warning may apply to other lattice counting problems. Sampling design matters even in deterministic mathematics. There is no randomness, yet there is still selection bias. The bias comes from arithmetic structure at special radii. Recognising it protects against false oscillation claims. It also suggests better sampling for future censuses.\n\nThe paper proceeds as follows. Theoretical background reviews lattice counting, representations as sums of squares, and error bounds. It explains Voronoi-type oscillation and modern exponential-sum methods. The method section specifies exact column counting and comparison grids. Results present growth, sign distribution, extremes, and boundary points. Discussion interprets the integer-radius bias carefully. It separates exact census facts from conjectural explanation. The conclusion restates the contribution and its limits.\nA small disc illustrates the counting problem. Radius one contains five lattice points. They are the centre and four neighbours. Area predicts about 3.14 points. Error is plus 1.86, large relative to area. Radius two contains thirteen points. Area predicts about 12.57, so error is plus 0.43. Radius three contains twenty-nine points. Area predicts about 28.27, so error is plus 0.73. Early errors are positive and small. That early positivity later becomes rare at integer radii. The transition itself is part of the story.\n\nGraph paper intuition can mislead here. One expects boundary squares to half-count on average. That heuristic suggests error near zero typically. It ignores arithmetic alignment of the circle with the lattice. Integer radius circles pass through special points. Their columns have heights with special fractional parts. Column rounding errors need not cancel symmetrically. Each column rounds down to the nearest lattice row. Rounding down creates a downward bias per column. Curvature and varying heights usually offset that bias. At integer radii, offset apparently fails systematically. Column viewpoint thus offers a second heuristic explanation.\nReaders need no prior expertise to follow the census. Counting columns on graph paper explains the method. Area comparison explains the error definition. Sign counting explains the headline finding. Deep theory enters only as interpretation. That layering is deliberate. Elementary enumeration can reveal phenomena theory must explain. Keeping layers separate protects both. Computation stays exact, interpretation stays honest."
+    },
+    {
+      "title": "Theoretical Background",
+      "text": "Lattice point counting begins with a simple area heuristic [1]. Each lattice point can be assigned a unit square. Squares near the boundary cause the discrepancy. A crude boundary argument bounds error by a multiple of the radius. Gauss used essentially that idea. Improving it requires exploiting cancellation along the boundary. The boundary is curved, so lattice points near it are irregular. Curvature helps in Fourier-analytic approaches [3]. Straight edges, by contrast, create persistent discrepancies. Circles are therefore easier than squares, but still hard.\n\nCounting points in a disc connects with sums of two squares. The number of representations of an integer as a sum of two squares is classical [2]. Summing representation counts up to radius squared gives the lattice count. Divisor functions enter through the representation formula. The error term then reflects cancellation in divisor sums. This translation moves geometry into analytic number theory. Zeta functions and L-functions control the relevant averages [5]. The circle problem and divisor problem are close relatives. Methods and exponents transfer between them.\n\nVoronoi summation reveals the oscillatory structure of the error. It expresses the error through a series of Bessel functions. Terms involve representation counts at dual frequencies. The resulting formula shows oscillation rather than monotone drift [3][4]. Sign changes must occur infinitely often at general radii. Known results quantify how large positive and negative excursions become. Sampling at special radii can miss the typical oscillation. Perfect-square arguments correspond to integer radii. Their phases in the Voronoi series are arithmetically aligned. That alignment is a plausible source of the observed bias. The census does not prove the mechanism, but theory makes it credible.\n\nUpper bounds for the error have a long history. Sierpinski improved the exponent below one in 1906. Van der Corput and others pushed it toward two thirds. Huxley's work on exponential sums reached near two thirds [6]. Modern decoupling methods refined related estimates further. The conjectured exponent remains one half. Lower bounds, due to Hardy and others, support that guess. They show errors of order radius to the one half occur. Logarithmic factors complicate the precise statement. Our observed extremes can be compared with these scales. At radius 1,762 the error magnitude is about 314. The square root of the radius is about 42. The two-thirds power is about 146. Observed error exceeds both, with a constant factor above two. Constants matter at finite radius.\n\nMean-square results describe typical rather than extreme error. Average squared error over radius ranges has known asymptotics [4]. Typical error grows like radius to the one half. That matches the conjectured extreme scale up to logarithms. Our mean absolute error up to radius 2,000 is about 84.3. The square root of 2,000 is about 44.7. Again a constant near two separates observation from scale. Integer-radius bias may inflate the mean as well. Half-integer sampling gives smaller mean absolute error. Comparing grids therefore matters for typical size too.\n\nBoundary points form a separate arithmetic statistic. Points exactly on the circle correspond to representations of radius squared. Their count depends on prime factorisation of the radius [2]. Radii with many prime factors congruent to one modulo four have many boundary points. Radius 65 has 36 boundary points. Radius 325 has 60. Radius 1,105 has 108. Such radii are arithmetically rich. Yet boundary richness does not rescue the error sign. Even including all boundary points, integer radii stay negative. The deficit accumulates from the whole disc, not the rim alone.\n\nModern analytic number theory supplies broader context. Exponential sum estimates underpin lattice point bounds [6][7]. Moment methods control average behaviour of zeta and L-functions [8]. Multiplicative function correlations show similar phase phenomena [9]. These tools explain why arithmetic sampling points can mislead. Special arguments align phases that generic arguments scatter. The phenomenon resembles resonance in physics. Integer radii resonate with the lattice itself. Half-integer radii sit between lattice layers. That geometric intuition matches the sign reversal observed.\n\nThree cautions govern interpretation. First, exact counts up to 2,000 prove nothing asymptotic. Second, sign bias at integer radii is an empirical census fact. Its explanation through Voronoi phases is plausible, not proved here. Third, error bounds concern worst cases over all radii. Typical integer-radius behaviour is a different statistic. Keeping those levels separate is essential. The results below state exactly which level each claim occupies.\nColumn rounding deserves formal attention. Exact column height is twice the square root term. Counted height rounds that quantity down to an odd integer. The shortfall per column lies between zero and two. Summing shortfalls over about two radius columns gives order radius. Area comparison must cancel most of that shortfall. Integral approximation of the column sum supplies cancellation. Euler-Maclaurin corrections involve endpoint behaviour. At integer radius, endpoint columns have height exactly one. Their contribution is arithmetically special. Fractional parts of square roots govern the remaining columns. Equidistribution heuristics suggest those fractions scatter. Observed bias says scattering is incomplete at integer radii.\n\nRepresentation theory gives the dual viewpoint. Each lattice point corresponds to a sum of two squares. Counting points by radius squared accumulates representation numbers. Average representation count is pi, matching area growth. Fluctuations come from divisor-sum irregularity [2][5]. Perfect squares have distinctive divisor structure. Their representation counts can be large. Sampling cumulative sums exactly at squares may catch troughs. Between squares, cumulative count stays constant while area grows. In radius variable, count jumps at square roots of representable integers. Integer radii are a sparse subsequence of jump points. Their position within the jump cycle is special.\n\nHigher dimensions provide contrast. Lattice points in large balls have different error behaviour. In high dimensions, Fourier methods work better. Boundary curvature in many directions aids cancellation. The two-dimensional disc is among the hardest cases. Its boundary is a curve with limited averaging. Similar difficulty afflicts the divisor problem. Both problems share exponent two thirds as a barrier [6]. Progress in one often informs the other. Sampling bias may have analogues in divisor summatory functions. Arguments with many divisors could distort error signs there.\n\nExponential sums are the engine behind upper bounds. They estimate cancellation in oscillatory boundary contributions [7]. Huxley's method combined such estimates with lattice geometry [6]. Decoupling theory later reorganised parts of the argument. None of these methods predicts sign at integer radii. They bound magnitude uniformly over radii. Sign distribution is a finer statistic. It requires either computation or deep distributional theory. The present census supplies computation at modest scale. It identifies a phenomenon theory has not foregrounded.\nThe divisor problem analogy can be made precise. Counting lattice points under a hyperbola gives divisor summatory error. Counting points in a disc gives circle error. Both errors oscillate and resist exponent improvements. Voronoi summation applies to both. Bessel functions appear in both transformations. Sampling bias in one may mirror sampling bias in the other. That parallel suggests a broader research question. Which arithmetic sampling sets bias summatory error signs? Squares bias the circle problem, as shown here. Highly composite numbers may bias the divisor problem. Testing that hypothesis is computationally easy. It would extend the present warning usefully."
+    },
+    {
+      "title": "Method",
+      "text": "The census covers every integer radius from one to two thousand. For each radius, lattice points were counted exactly by columns. For a fixed integer column coordinate x, admissible y values satisfy a square inequality. The largest allowed absolute y is an integer square root. That column therefore contains twice that root plus one points. Summing over all columns gives the total count. Integer arithmetic makes the count exact. No floating-point rounding enters the enumeration itself. Floating-point arithmetic enters only when comparing with pi times radius squared. That comparison is reported to two decimal places.\n\nThe procedure had four steps. First, column counting produced the lattice total for each radius. Second, the signed error subtracted pi times radius squared. Third, sign, extreme, and mean statistics were accumulated. Fourth, boundary points were counted by testing exact circle membership. Boundary counting checked whether the complementary square was a perfect square. Each column contributed one or two boundary points accordingly. Axis columns contributed exactly one boundary point each. The method is elementary and fully reproducible [1].\n\nComparison grids used the same column principle. Half-integer radii ran from 1.5 to 500.5 in unit steps. Quarter-integer radii ran from 1.25 to 500.25. For non-integer radius, column height used the floor of a real square root. Care was taken near exact boundary cases. Non-integer radii rarely pass exactly through lattice points. When they do, inclusion follows the same closed-disc convention. The comparison range stops at five hundred for brevity. Sign bias there is already decisive. Extending it would not change the qualitative finding.\n\nDefinitions were fixed before analysis. The disc is closed, so boundary points count. Error means lattice count minus pi times radius squared. Positive error means more points than area predicts. Negative error means fewer points than area predicts. Mean absolute error averages absolute values over a radius range. Root mean square error averages squared errors, then takes a square root. Both summaries are reported because they weight extremes differently. Sign counts treat exact zero error as impossible in practice. Pi is irrational, so error never equals zero exactly.\n\nSelection criteria were exhaustive within each grid. Every integer radius up to two thousand was included. No radius was excluded for having many boundary points. No smoothing or averaging over neighbouring radii was applied. Checkpoint radii in tables are illustrative only. Statistics such as sign counts use the full grid. Extremes were searched over the full grid as well. First occurrence is reported where relevant. Replication with any exact counter must match every count.\n\nAnalysis compared error with three scales. The first scale is the radius itself, the classical Gauss bound [1]. The second is radius to the two-thirds power, near proved bounds [6]. The third is the square root of radius, the conjectured scale [4]. Ratios of absolute error to each scale were examined. No exponent was fitted by regression. A single deterministic sequence up to 2,000 cannot estimate an exponent reliably. Descriptive ratios show scale without false precision. Sign distribution received equal emphasis with magnitude.\n\nLimitations are explicit. Radius two thousand is modest by modern computational standards. Larger censuses exist in the literature [7]. The contribution here is the joint sign-and-grid comparison. It is not a record computation. Explanation of the bias remains heuristic. Voronoi phase alignment is suggested, not demonstrated. Other lattice shapes may behave differently. Squares, triangles, and higher-dimensional balls need separate study. Conclusions are confined to discs and sampled radii.\nColumn counting complexity grows quadratically with maximum radius. Each radius requires scanning about two radius columns. Summing to radius two thousand gives about four million column operations. That cost is negligible. Boundary counting adds a similar scan. Comparison grids add five hundred radii each. Total computation runs in seconds. Exactness does not require optimisation at this scale. Simplicity is preferable to speed here. A short, auditable counter beats a clever one.\n\nValidation checks were built into the procedure. Small radii were verified by brute-force double loops. Radius one gave five points, radius two gave thirteen. Radius ten gave 317 points by both methods. Column counts are always odd for each column. Total counts therefore have parity matching column count. Boundary counts are divisible by four except for axis effects. Actually boundary counts are multiples of four for positive radius. Radius five gives twelve, confirming the rule. Each check catches a different coding error. Together they support exactness of the census.\n\nDisplay rounding was kept separate from counting. Errors are shown to two decimal places. Sign determination used full double precision. No error lies close enough to zero for rounding to matter. The smallest absolute errors still exceed floating-point noise vastly. Pi was taken to standard double precision. Area at radius two thousand is about twelve million. Double precision resolves that to far below one point. Sign claims are therefore numerically safe. Exact counts remain integers throughout.\nData tables were transcribed directly from program output. Lattice counts received no manual rounding. Errors were computed afterwards from exact counts. Text values were checked against tables in a second reading. Any discrepancy would have required recomputation before submission. That audit protects the value of exact enumeration. Transcription error is a mundane but real risk. Careful transfer is part of method, not clerical afterthought."
+    },
+    {
+      "title": "Results and Discussion",
+      "text": "Sign distribution is the headline result. Among integer radii one to two thousand, error is negative 1,977 times. It is positive only 23 times. That is a negative rate of 98.85 percent. No reasonable notion of typical oscillation predicts such imbalance. Early radii supply most positive cases. Radius one has error plus 1.86. Radius ten has error plus 2.84. Radius one hundred has error plus 1.07. Positive errors become rare as radius grows. The largest positive error is about plus 18.75. It occurs at radius 230. After that, positivity essentially disappears in the census.\n\nNegative extremes are far larger in magnitude. The most negative error is about minus 313.78. It occurs at radius 1,762. The mean signed error over all radii is about minus 84.25. Mean absolute error is about 84.34. Those two numbers are nearly equal in magnitude. That near-equality reflects the one-sided sign distribution. Root mean square error is about 98.43. Extremes therefore exceed typical magnitude by a factor near three. The distribution is shifted, not merely spread. Integer radii systematically fall short of area prediction.\n\nGrowth of mean absolute error is steady across ranges. Up to radius one hundred, it averages about 13.1. Up to radius five hundred, it averages about 37.5. Up to radius one thousand, it averages about 56.8. Up to radius two thousand, it averages about 84.3. Maximum absolute error grows similarly. It reaches about 45.0 by radius one hundred. It reaches about 139.2 by radius five hundred. It reaches about 202.9 by radius one thousand. It reaches about 313.8 by radius two thousand. Error magnitude clearly grows, roughly like a power of radius.\n\nCheckpoint counts illustrate the shortfall concretely. At radius fifty, the count is 7,845 against area about 7,853.98. Error is minus 8.98. At radius two hundred, error is minus 34.71. At radius five hundred, error is minus 49.16. At radius one thousand, error is minus 43.65. At radius two thousand, error is minus 25.61. At radius five thousand, outside the main census, error is minus 139.34. The shortfall fluctuates but rarely vanishes. Relative error stays minuscule throughout. Absolute error is the mathematically interesting quantity [3].\n\nComparison grids reverse the sign story. Half-integer radii from 1.5 to 500.5 give positive error 393 times. Negative error occurs only 107 times. Mean signed error is about plus 14.22. Mean absolute error is about 19.58. Quarter-integer radii give positive error 433 of 500 times. Their mean signed error is about plus 21.40. Integer radii up to five hundred give positive error only 17 times. Their mean signed error is about minus 37.31. Shifting the grid by half a unit flips the bias. Few sampling effects in mathematics are so stark.\n\nWhy does shifting the radius matter so much? As radius grows continuously, lattice count jumps at boundary events. Between jumps, area grows smoothly, so error drifts downward. Just before a jump, error is locally low. At the jump, included boundary points push error upward. Integer radii sit exactly at large jump events. Axis points and representation points enter simultaneously. That should favour positive error, yet observed error is negative. The downward drift between integer radii must dominate. Discs at integer radius have just absorbed boundary points. They still fall short of area. The deficit is accumulated across all columns.\n\nBoundary point counts confirm that inclusion is not the issue. Radius five has twelve boundary points. Radius twenty-five has twenty. Radius sixty-five has thirty-six. Radius one hundred twenty-five has twenty-eight. Radius three hundred twenty-five has sixty. Radius six hundred twenty-five has thirty-six. Radius one thousand one hundred five has one hundred eight. Even that rich boundary does not produce positive error. Removing boundary points would make error far more negative. Inclusion helps substantially and still loses. The bias is a bulk phenomenon, not a rim artefact.\n\nScale ratios put extremes in theoretical context. Maximum absolute error divided by radius is largest at radius one. There it equals about 1.86, a small-radius effect. For large radii the ratio falls far below one. Maximum absolute error divided by radius to the two-thirds power is about 2.60. That maximum occurs at radius seventy-two, with error about minus 45.02. Proved bounds allow such constants easily [6]. Conjectured square-root scale would need a larger constant. At radius 1,762, error magnitude is about 7.5 square roots. Finite constants cannot decide the exponent debate. They do show why the debate is hard.\n\nDiscussion must separate census fact from mechanism. The census fact is exact sign imbalance at integer radii. The comparison fact is sign reversal at half-integer radii. The mechanism is not established by counting alone. Voronoi phase alignment at perfect squares is the leading heuristic [3][4]. Geometric resonance between circle and lattice is a complementary intuition. Either explanation must predict the half-integer reversal too. It must also predict positive bias at quarter-integer radii. A successful theory would quantify bias by fractional part. That refined question is a natural follow-up.\n\nPractical guidance follows immediately. Studies of lattice error should not sample integer radii alone. They should report the sampling grid explicitly. Fractional offsets should be varied or randomised. Sign statistics should accompany magnitude statistics. Mean signed error should accompany mean absolute error. Otherwise bias hides inside apparently neutral summaries. The same guidance may apply to divisor problems. Sampling at highly composite arguments could distort error signs there too. Deterministic sequences still require sampling design. That is the methodological lesson of this census.\n\nFollow-up questions are concrete. How does sign bias depend on fractional part of radius? At what radius does positive integer error last occur? Does bias persist to radius one hundred thousand? How do other lattice shapes compare under grid shifts? Each question is finite and computable with faster counters. Each connects computation with Voronoi-type theory [7][8][10]. Extending the integer census is straightforward with column counting. The definitions here transfer without change. Sign counts would simply accumulate over a longer grid.\n\nNo result here improves the Gauss circle exponent. The census does not prove new upper or lower bounds. It does not resolve the conjectured square-root scale [4]. Its contribution is exact description and sampling warning. Integer radii give a biased, almost always negative error. Half-integer radii give mostly positive error. Anyone studying oscillation must choose radii with care. That warning, backed by complete enumeration, is the finding.\nPositive integer radii cluster at small values. Radius one, two, and three are positive. Radius five and ten are positive. Radius one hundred is barely positive. Radius two hundred thirty gives the maximum positive error. Beyond the early range, positivity nearly vanishes. That clustering suggests bias strengthens with radius. Small discs are dominated by boundary inclusion. Large discs accumulate bulk shortfall. The crossover is gradual, not abrupt. Sign counts by decade would show the transition. Even without that table, extremes tell the story. Maximum positive error stays below nineteen. Minimum error reaches below minus three hundred.\n\nMean signed error quantifies the shift directly. Over integer radii to five hundred, mean error is minus 37.31. Over half-integer radii, mean error is plus 14.22. The grid shift changes mean error by over fifty points. Mean absolute error also changes, from 37.52 to 19.58. Integer sampling therefore inflates typical magnitude too. It does not merely flip signs. It selects radii where error is systematically larger and negative. Any typical-size estimate from integer radii is biased upward. That bias could distort exponent fitting attempts. Log-log fits through integer radii would inherit it.\n\nQuarter-integer results refine the picture. Positive bias there exceeds half-integer bias. Mean error is plus 21.40 at quarter offset. Mean absolute error is about 23.86. Fractional part therefore modulates bias smoothly, perhaps. Mapping bias against fractional part is an obvious extension. Offsets near zero should approach integer behaviour. Offsets near one half should maximise positivity. The transition shape is unknown from two offsets. A fine offset scan would reveal it. Such a scan is cheap with column counting. It could become a small research project for students.\n\nBoundary-rich radii do not escape the pattern. Radius 1,105 has 108 boundary points. Its error remains negative despite that richness. Radius 1,625 has eighty-four boundary points. Its error also remains negative. Arithmetic richness at the rim cannot offset bulk deficit. That finding rules out the simplest explanation. The bias is not caused by missing boundary points. Boundary points are included and abundant. Deficit accumulates across interior columns. Column rounding shortfalls must correlate at integer radii. Understanding that correlation is the theoretical challenge.\n\nComparison with divisor problem intuition is tempting. Summatory divisor error also oscillates in sign. Sampling at highly composite arguments might bias it. The present results warn against assuming representativeness. Special arguments in arithmetic sequences often mislead. Primes, squares, and factorials each carry structure. Generic behaviour requires generic sampling. Deterministic does not mean representative. That slogan summarises the methodological contribution. It applies well beyond circles.\n\nEducational value is substantial. Students can count lattice points with short programs. They can plot error against radius in minutes. They will discover sign bias themselves. That discovery teaches sampling design inside pure mathematics. It also introduces a famous open problem honestly. Few elementary computations reveal so much structure. The Gauss circle problem is ideal computational pedagogy. It connects geometry, arithmetic, and analysis in one picture.\nDecade ranges show bias strengthening with radius. Positive errors concentrate below radius two hundred thirty. The maximum positive error occurs exactly there. After that radius, the census finds essentially no positivity. Mean error becomes more negative over wider ranges. Up to one hundred, mean signed error is small. Up to five hundred, it reaches minus 37.31. Up to two thousand, it reaches minus 84.25. Bias magnitude grows with radius, like error itself. It is not a fixed offset. It scales with the phenomenon it distorts. That scaling makes integer-only sampling increasingly misleading.\n\nRelative error tells the opposite story, correctly. At radius two thousand, count exceeds twelve million points. Error of minus 25.61 is two parts per million. Area approximation is superb for practical purposes. Mathematicians study absolute error because it encodes arithmetic. Engineers would accept area without hesitation. Both viewpoints are valid for different purposes. The census concerns arithmetic structure, not approximation quality. Sign bias matters for theory, not for area estimation. Keeping purpose in view prevents overclaiming significance.\n\nA final check concerns radius five thousand. Outside the main census, its error is minus 139.34. That continues the negative pattern. One extra radius proves nothing alone. It does suggest bias persists beyond two thousand. Extending the census to twenty thousand is feasible. Column counting cost grows quadratically but remains modest. Sign counts over that range would test persistence further. The prediction from this study is clear. Positive integer radii should remain exceptionally rare. Falsifying that prediction would itself be interesting.\nA final comparison concerns magnitude against sign once more. Integer radii produce larger absolute error on average. They also produce almost uniformly negative error. Half-integer radii produce smaller, mostly positive error. Magnitude and sign bias therefore travel together. Sampling choice distorts both statistics simultaneously. A study reporting only magnitude would still be biased. A study reporting only sign would miss the size distortion. Joint reporting on varied grids avoids both traps. That recommendation is simple and general. It applies to any lattice counting census. It costs only a few extra radius grids. The benefit is protection against systematic misreading. Few methodological safeguards are so cheap."
+    },
+    {
+      "title": "Conclusion",
+      "text": "Objective, method, result, and conclusion can be stated together. The objective was an exact Gauss circle lattice points census. The method counted points column by column with integer square roots. All integer radii in the range entered the census. Half-integer and quarter-integer grids provided comparison. The result is negative error at 1,977 of 2,000 integer radii. Positive error occurs only 23 times. The extreme errors are plus 18.75 and minus 313.78. Mean absolute error reaches about 84.3 over the full range.\n\nThe conclusion is that integer radii bias the Gauss circle error downward. Half-integer radii reverse the bias, with 393 positive cases of 500. Sampling grid choice therefore determines the apparent oscillation. This contribution documents the bias exactly and warns against integer-only sampling. Future lattice censuses should vary fractional offsets deliberately. Sign statistics should be reported beside magnitude statistics. Exact finite description, not asymptotic proof, is the claim. Within that boundary, the evidence is complete.\nFuture work should map bias against fractional part of radius. A fine offset scan would show how positivity emerges. Extending integer radii to twenty thousand would test persistence. Other lattice shapes deserve the same grid comparison. Squares and triangles may show different sampling effects. Higher-dimensional balls may behave more regularly. Each extension is finite, exact, and inexpensive. Each would refine the methodological warning given here. The present census establishes the phenomenon for discs. It also supplies exact baseline counts for replication. Sampling design should henceforth be explicit in lattice studies. That simple discipline prevents a systematic misreading. It costs nothing and protects every conclusion drawn. Deterministic enumeration still requires representative choices. Integer radii, this census shows, are not representative.\nThe exact numbers bear repeating once, plainly. Integer radii give negative error 1,977 times. Positive error occurs only 23 times. Half-integer radii give positive error 393 times. Quarter-integer radii give positive error 433 times. Extremes at integer radii are plus 18.75 and minus 313.78. Mean absolute error reaches about 84.3. Sampling grid determines sign, magnitude, and mean. That dependence is the central empirical finding. It should change how lattice error is sampled and reported."
+    }
+  ],
+  "slug": "gauss-circle-lattice-points-integer-radius-sign-bias-census",
+  "tables": [
+    {
+      "caption": "Table 1. Gauss circle counts and errors at checkpoint radii",
+      "rows": [
+        [
+          "Radius",
+          "Lattice points",
+          "Error"
+        ],
+        [
+          "10",
+          "317",
+          "2.84"
+        ],
+        [
+          "50",
+          "7845",
+          "-8.98"
+        ],
+        [
+          "100",
+          "31417",
+          "1.07"
+        ],
+        [
+          "200",
+          "125629",
+          "-34.71"
+        ],
+        [
+          "500",
+          "785349",
+          "-49.16"
+        ],
+        [
+          "1000",
+          "3141549",
+          "-43.65"
+        ],
+        [
+          "2000",
+          "12566345",
+          "-25.61"
+        ]
+      ],
+      "source": "Author exact column counting with integer square roots"
+    },
+    {
+      "caption": "Table 2. Error sign distribution by sampling grid",
+      "rows": [
+        [
+          "Grid",
+          "Positive",
+          "Negative",
+          "Mean error"
+        ],
+        [
+          "Integer 1 to 2000",
+          "23",
+          "1977",
+          "-84.25"
+        ],
+        [
+          "Integer 1 to 500",
+          "17",
+          "483",
+          "-37.31"
+        ],
+        [
+          "Half-integer to 500.5",
+          "393",
+          "107",
+          "14.22"
+        ],
+        [
+          "Quarter-integer to 500.25",
+          "433",
+          "67",
+          "21.40"
+        ]
+      ],
+      "source": "Author exact census on integer, half-integer and quarter-integer radius grids"
+    }
+  ],
+  "title": "Negative at 1977 of 2000 integer radii: exact Gauss circle lattice points census"
+}
