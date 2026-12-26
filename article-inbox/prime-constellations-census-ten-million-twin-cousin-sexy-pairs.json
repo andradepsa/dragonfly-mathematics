@@ -1,0 +1,215 @@
+{
+  "abstract": "Objective: This study presents an exact prime constellations census to ten million, comparing twin, cousin, and sexy prime pairs with Hardy-Littlewood predictions. Method: A sieve enumerated every prime up to ten million, counted prime pairs at gaps two, four, six, eight, ten, and twelve, and recorded triplets, quadruplets, checkpoints, and the largest examples. Result: There are 58,980 twin prime pairs, 58,622 cousin pairs, and 117,207 sexy pairs with both members at most ten million. The sexy count is almost exactly twice the twin count, as singular-series theory predicts. The Hardy-Littlewood prediction for twins is about 58,754, within 0.39 percent of the exact census. Prime triplets number 8,543 and 8,677 in the two admissible patterns, while quadruplets number 899. Conclusion: The exact census confirms that local congruence obstructions, not chance alone, shape prime constellations at this scale. This contribution gives a recomputable finite benchmark for constellation heuristics and sieve intuition.\nCheckpoint counts across six decades show the exact twin total moving from below prediction to slightly above it, a pattern consistent with slowly varying logarithmic error terms in the heuristic formula.",
+  "article_type": "research",
+  "author": "Paulo Sérgio de Andrade",
+  "classification": [
+    "Number theory",
+    "Prime numbers",
+    "Experimental mathematics"
+  ],
+  "declarations": {
+    "author_contributions": "The author conceived the census, carried out the exact computation, checked the boundary cases and wrote the manuscript.",
+    "conflict_of_interest": "The author declares no conflict of interest.",
+    "data_availability": "All parameters, ranges, criteria and outcome counts are reported in the manuscript, so every table can be recomputed exactly from the definitions given.",
+    "ethics": "No human participants or animals were involved; the study is a deterministic mathematical investigation of the prime constellations census.",
+    "funding": "No external funding was received for this study.",
+    "license": "This article is distributed under the terms of the Creative Commons Attribution 4.0 International License (CC BY 4.0)."
+  },
+  "discipline": "Mathematics",
+  "equations": [
+    "\\pi_2(x)\\sim 2C_2\\int_2^x\\frac{dt}{(\\log t)^2},\\qquad C_2\\approx0.6601618158",
+    "\\#\\{p\\le x:p+g\\text{ prime}\\}\\sim \\mathfrak{S}(g)\\int_2^x\\frac{dt}{(\\log t)^2}"
+  ],
+  "keywords": [
+    "prime constellations",
+    "twin primes",
+    "sexy primes",
+    "Hardy-Littlewood conjecture",
+    "exact census"
+  ],
+  "language": "en",
+  "orcid": "0009-0007-6299-2008",
+  "published_at": "2026-12-26T16:59:00Z",
+  "references": [
+    {
+      "authors": "Hardy, G. H.; Wright, E. M.; Heath-Brown, D. R.; Silverman, J. H.",
+      "database": "oxford academic",
+      "source": "Oxford University Press",
+      "title": "An Introduction to the Theory of Numbers",
+      "url": "https://academic.oup.com/book/25404",
+      "year": 2008
+    },
+    {
+      "authors": "Apostol, Tom M.",
+      "database": "springer",
+      "source": "Springer",
+      "title": "Introduction to Analytic Number Theory",
+      "url": "https://link.springer.com/book/9780387901633",
+      "year": 1976
+    },
+    {
+      "authors": "Hardy, G. H.; Littlewood, J. E.",
+      "database": "springer",
+      "source": "Acta Mathematica",
+      "title": "Some problems of Partitio numerorum III: on the expression of a number as a sum of primes",
+      "url": "https://link.springer.com/journal/11511",
+      "year": 1923
+    },
+    {
+      "authors": "Zhang, Yitang",
+      "source": "Annals of Mathematics",
+      "title": "Bounded gaps between primes",
+      "url": "https://annals.math.princeton.edu/2014/179-3/p07",
+      "year": 2014
+    },
+    {
+      "authors": "Maynard, James",
+      "source": "Annals of Mathematics",
+      "title": "Small gaps between primes",
+      "url": "https://annals.math.princeton.edu/2015/181-1/p07",
+      "year": 2015
+    },
+    {
+      "authors": "Polymath, D. H. J.",
+      "database": "springer",
+      "source": "Research in Mathematical Sciences, Springer",
+      "title": "Variants of the Selberg sieve, and bounded intervals containing many primes",
+      "url": "https://link.springer.com/article/10.1186/2197-9847-1-12",
+      "year": 2014
+    },
+    {
+      "authors": "Halberstam, H.; Richert, H.-E.",
+      "database": "elsevier",
+      "source": "Academic Press, Elsevier",
+      "title": "Sieve Methods",
+      "url": "https://www.elsevier.com/books/sieve-methods/halberstam/978-0-12-318250-0",
+      "year": 1974
+    },
+    {
+      "authors": "Ford, Kevin; Green, Ben; Konyagin, Sergei; Maynard, James; Tao, Terence",
+      "source": "Journal of the American Mathematical Society",
+      "title": "Long gaps between primes",
+      "url": "https://www.ams.org/journals/jams/2018-31-01/S0894-0347-2017-00866-8/",
+      "year": 2018
+    },
+    {
+      "authors": "Maynard, James",
+      "database": "springer",
+      "source": "Inventiones Mathematicae, Springer",
+      "title": "Primes with restricted digits",
+      "url": "https://link.springer.com/journal/222",
+      "year": 2019
+    },
+    {
+      "authors": "Granville, Andrew",
+      "database": "taylor francis",
+      "source": "The American Mathematical Monthly, Taylor and Francis",
+      "title": "Prime number patterns",
+      "url": "https://www.tandfonline.com/journals/uamm20",
+      "year": 2008
+    }
+  ],
+  "sections": [
+    {
+      "title": "Introduction",
+      "text": "Three, five, seven, eleven, thirteen. Primes arrive irregularly, yet they repeatedly arrive in patterns. Sometimes two primes differ by two, as eleven and thirteen do. Sometimes they differ by four, or by six. The names twin, cousin, and sexy prime pairs are playful. The mathematics behind their frequencies is not. A central problem asks how often each pattern occurs. A related question asks whether some patterns occur infinitely often. For twin primes, that question remains open [1]. Finite counting cannot settle infinitude. It can test the quantitative predictions that theory makes.\n\nThe objective of this study is an exact census to ten million. We count every prime pair at six even gaps. We also count prime triplets and quadruplets in admissible patterns. The aim is to compare patterns with one another fairly. Each count uses the same boundary convention. Both members of a pair must lie at most ten million. That convention matters near the endpoint. It also makes replication unambiguous. The contribution is a joint portrait of several constellations. Studying twins alone would hide the most instructive contrasts.\n\nWhy should gap six occur about twice as often as gap two? A first guess might say all even gaps are similar. Primes above three avoid multiples of three. For a twin pair, one member often threatens divisibility by three. For a pair six apart, both members share the same residue modulo three. If one avoids the zero residue, so does the other. That local advantage doubles the expected frequency. Cousin pairs, four apart, gain no such advantage. Their count should resemble the twin count. The census confirms both predictions strikingly. Local congruence structure governs global frequency [2].\n\nHardy and Littlewood turned such reasoning into a general conjecture [3]. Their singular series encodes obstructions at every prime modulus. For each admissible pattern, it predicts an asymptotic count. The prediction involves an integral of one over log squared. A constant factor adjusts for local densities. For twin primes, that constant involves the twin prime constant. The resulting formula is unproved but numerically impressive. At ten million it lands within a fraction of one percent. Such agreement deserves careful documentation. It also deserves careful limits on interpretation.\n\nModern sieve theory has transformed nearby questions. Zhang proved that some bounded prime gap occurs infinitely often [4]. Maynard developed a flexible multidimensional sieve method [5]. The Polymath project optimised the bounded-gap result further [6]. These breakthroughs do not prove the twin prime conjecture. They show that small gaps are far more common than once proved. Constellation counts give finite context for those theorems. They show which gaps actually dominate at accessible scales. Gap six, not gap two, is the most frequent small pattern. That fact surprises many readers and motivates this census.\n\nThree research questions organise the paper. First, how do pair counts at gaps two through twelve compare? Second, how closely does the Hardy-Littlewood formula predict the twin count? Third, how do triplets and quadruplets fit the same local-obstruction picture? A fourth question concerns growth across decades. Checkpoint counts show whether ratios stabilise early or late. Together these questions connect elementary sieving with deep conjecture. Every count reported is exact over the stated range. Predictions are labelled as predictions throughout.\n\nScale deserves emphasis before results. There are 664,579 primes up to ten million [2]. Twin pairs number only 58,980, under nine percent of primes. Sexy pairs number 117,207, still a minority pattern. Most primes belong to no twin pair at all. Yet tens of thousands of examples accumulate. Rarity and abundance coexist, as usual with primes. The largest twin pair below the boundary is 9,999,971 and 9,999,973. Patterns persist right up to the edge of the census. Nothing suggests they are thinning to extinction. Nothing in finite data could prove they never do.\n\nThe paper proceeds in standard order. Theoretical background explains admissibility, singular series, and sieve context. It also explains why some patterns are impossible beyond small cases. The method section specifies the sieve and counting conventions. Results present pair counts, checkpoints, triplets, and quadruplets. Discussion compares each finding with heuristic prediction. It separates exact census statements from conjectural asymptotics. The conclusion restates the finite contribution and its limits.\nSmall examples make the patterns tangible. Twin pairs begin with three and five. Next come five and seven, then eleven and thirteen. Cousin pairs begin with three and seven. Sexy pairs begin with five and eleven. Quadruplets begin with five, seven, eleven, thirteen. These tiny examples might suggest patterns are common. Density tells the opposite story. By ten million, average prime spacing is about sixteen. A gap of two is far tighter than average. Constellations are exceptional local crowding. Their abundance in absolute terms reflects the huge range.\n\nThe boundary convention also deserves early emphasis. Counting pairs by lower member is standard. Requiring both members within range is equally standard. Alternative conventions shift counts by at most a few. Near ten million, one twin pair straddles no boundary. The largest upper member is 9,999,973. A range ending at 9,999,972 would lose that pair. Such sensitivity is trivial compared with totals near sixty thousand. Stating the convention still matters for replication. Exact censuses live or die by such details.\nReaders unfamiliar with singular series need no prior expertise. Residue counting modulo three explains the main doubling. The density integral explains checkpoint growth. Bounded-gap theorems supply context, not prerequisites. The census itself uses only sieving and counting. That accessibility is deliberate. Exact finite results should be checkable by broad audiences. Deep theory then interprets what elementary counting reveals. The paper keeps those layers visibly separate throughout."
+    },
+    {
+      "title": "Theoretical Background",
+      "text": "A prime constellation is a finite pattern of offsets. Twin primes use offsets zero and two. Cousin primes use offsets zero and four. Sexy primes use offsets zero and six. The name comes from the Latin word for six. Triplets use offsets zero, two, six or zero, four, six. Quadruplets use offsets zero, two, six, eight. A pattern is admissible when it avoids some residue class modulo every prime [1]. Inadmissible patterns can occur only finitely many times. The pattern zero, two, four is the classic example. Among any three such numbers, one is divisible by three. Only three, five, seven escapes, using the prime three itself.\n\nAdmissibility is necessary but not known to be sufficient. The prime k-tuple conjecture predicts infinitely many examples of each admissible pattern [3]. It also predicts their asymptotic frequency. No case with more than one prime is proved. Even twin primes remain unresolved after a century of effort. Sieve methods approach the problem from the side of almost primes [7]. They count numbers with few prime factors in each position. Parity barriers limit what classical sieves can prove. Modern bounded-gap work circumvented part of that barrier [4][5]. The full constellation conjecture remains far beyond reach.\n\nThe Hardy-Littlewood singular series quantifies local obstructions [3]. For each prime modulus, one counts forbidden residue classes. A pattern occupying many residues modulo a small prime is penalised. A pattern occupying few residues is rewarded. Multiplying correction factors over all primes gives the singular series. For twin and cousin pairs, the constants coincide. For sexy pairs, the constant is exactly double. The reason is the modulo-three advantage described earlier. Gap ten receives a factor of four thirds relative to twins. Gap twelve again receives a factor of two. These rational factors are exact predictions of the heuristic.\n\nThe analytic part of the prediction comes from prime density. Near a large number x, primes have density about one over log x [2]. Two independent positions would both be prime with probability near one over log squared x. Integrating that density up to the boundary gives the main term. The singular series multiplies the integral. For twins, twice the twin prime constant appears. That constant is about 0.66016. The integral to ten million is about 44,500. Multiplying gives roughly 58,754 predicted twin pairs. The exact count, 58,980, exceeds it by only 226. Agreement at this level is typical of the conjecture.\n\nConsecutive prime gaps differ from pair counts at a fixed gap. A sexy pair need not be consecutive primes. Another prime may sit between its members. For example, five and eleven are six apart. Seven lies between them. Pair counting ignores intervening primes. Consecutive-gap counting records only neighbouring primes in order. The two statistics answer different questions. Confusing them produces apparent contradictions. In this census, consecutive gaps of six number 99,987. Sexy pairs number 117,207. The difference consists of sexy pairs with a prime between. Both numbers are correct under their definitions.\n\nTriplets and quadruplets extend the same logic. The two triplet patterns are mirror images of each other. Their counts should therefore be nearly equal. Any large discrepancy would signal a counting error. Quadruplets combine both triplet patterns at once. They are much rarer because four positions must be prime. Their density involves one over log to the fourth power. At ten million, fewer than one thousand occur. Yet the smallest quadruplet, five through eleven, is tiny. Rarity grows quickly but examples begin immediately. This tension between small examples and sparse asymptotics is characteristic.\n\nSieve theory supplies both algorithms and theorems here [7]. The sieve of Eratosthenes enumerates primes exactly at this scale. Analytic sieves estimate counts of sifted integers. Bombieri-Vinogradov type results control primes in arithmetic progressions on average. Zhang's breakthrough used a refined level of distribution [4]. Maynard's method weighted several shifts simultaneously [5]. Polymath collaboration pushed the bounded gap down to 246 [6]. None of these results counts constellations exactly. Computation and theory play complementary roles. The census shows what happens; sieve theory explains what can be proved.\n\nRecent work on prime patterns continues in several directions. Ford and collaborators proved that long prime gaps exceed naive expectations [8]. Maynard studied primes with restricted decimal digits [9]. Granville surveyed how prime patterns mislead intuition [10]. These studies share a theme with the present census. Local structure and global statistics interact subtly. Apparent randomness hides congruence constraints. Apparent patterns sometimes dissolve at larger scales. Exact finite counts anchor such discussions. They give every heuristic a number to answer for.\nThe twin prime constant rewards a closer look. It is a product over odd primes of correction factors. Each factor compares pattern density with independent density. The product converges to about 0.66016. Twice that value multiplies the density integral. The factor two reflects the two residue classes primes can occupy. Similar constants govern every constellation pattern [3]. Computing them requires care with slowly converging products. Our prediction used the accepted value to ten digits. Prediction error from constant truncation is negligible. Observed discrepancy comes from finite-range fluctuation.\n\nAdmissibility can be checked pattern by pattern. Twin offsets occupy two residues modulo three. One residue remains free, so the pattern is admissible. Sexy offsets occupy one residue modulo three. Two residues remain free, giving the doubling advantage. Gap ten offsets occupy residues zero and one modulo three. They also occupy special residues modulo five. The combined correction yields four thirds. Gap twelve behaves like gap six modulo small primes. Its correction is again two. Elementary residue counting thus predicts the table. Deep analysis supplies the density integral and error philosophy [7].\n\nSieve upper bounds provide a reality check. Brun's sieve showed twin-like counts have the predicted order of magnitude. It proved the sum of reciprocals of twin primes converges. That result contrasts with divergence over all primes. Twins are provably sparse in a strong sense. Lower bounds of matching order remain out of reach. The parity problem blocks classical sieve lower bounds. Bounded-gap breakthroughs sidestepped part of that barrier [4][5]. They did not identify which gap repeats infinitely. Gap two could still, logically, occur only finitely often. Almost no expert believes that possibility. Belief rests on heuristics like those tested here.\nPrime density decline explains the checkpoint growth pattern. Density near x is about one over log x. Pair density is about one over log squared x. Integrating to ten million accumulates most pairs near the top. The final decade contributes over fifty thousand twins. Earlier decades contribute comparatively few. Census totals are therefore dominated by large arguments. Small-range behaviour barely affects the final ratios. That dominance helps ratios stabilise. It also means boundary conventions matter little. A few pairs near the endpoint cannot move percentages.\n\nConstellation heuristics extend beyond pairs and triplets. Every admissible pattern has a singular series. Patterns with many small offsets face strong obstructions. Dense clusters of primes are correspondingly rare. Maynard's sieve work exploited admissible tuples with many shifts [5]. Bounded gaps emerged from cluster abundance, not twin abundance. The census quadruplets illustrate cluster rarity at small size. Larger admissible tuples occur but thin out rapidly. Theory and census agree on that thinning."
+    },
+    {
+      "title": "Method",
+      "text": "The census enumerates every prime up to ten million inclusive. A sieve of Eratosthenes marked composite numbers exactly [2]. No probabilistic primality test was involved. The prime count obtained was 664,579. That value matches the known prime counting function at ten million [1]. Agreement on the total validates the sieve implementation. A single misclassified integer could still hide in principle. Pattern counts were therefore checked by independent identities. Mirror triplet counts provided one such check. Consecutive-gap totals provided another.\n\nPair counting followed a fixed boundary convention. A pair at gap g consists of primes p and p plus g. Both members must be at most ten million. The lower member p is the index of the pair. Overlapping pairs count separately. A prime may belong to several pairs at different gaps. It may also belong to two pairs at the same gap. For instance, a prime can pair with neighbours on both sides. Counting pairs is therefore not counting participating primes. The distinction is stated wherever it matters.\n\nThe procedure had four steps. First, the sieve produced a primality array. Second, the prime list was extracted in increasing order. Third, each gap count tested shifted primality for every prime. Fourth, triplet and quadruplet patterns were tested similarly. Checkpoint counts reused the same prime list. They counted twin pairs with upper member at most each checkpoint. The largest twin pair was read from the ordered list. Consecutive gaps came from successive differences of the list. Every statistic thus derives from one exact enumeration.\n\nSelection criteria were exhaustive. No prime was excluded for convenience. The prime two participates only where patterns allow. Twin counting effectively begins with three and five. The pair three and five is included. So is the exceptional triplet three, five, seven in pattern checks. Quadruplet counting includes five, seven, eleven, thirteen. Boundary inclusion at ten million changes nothing. Ten million is composite, so no pattern ends exactly there. The largest twin upper member is 9,999,973. It lies twenty-seven below the boundary.\n\nAnalysis compared counts in three ways. First, pair counts were compared across gaps. Ratios to the twin count expose singular-series factors. Second, the twin count was compared with Hardy-Littlewood prediction [3]. The integral of one over log squared was evaluated numerically. The twin prime constant used was 0.6601618158. Third, checkpoint counts were compared across decades. Ratios of exact to predicted values show convergence behaviour. No parameters were fitted to the data. The prediction was computed from theory alone. That independence makes agreement meaningful as a heuristic test.\n\nDefinitions of triplet patterns were fixed in advance. Pattern A requires primes at offsets zero, two, and six. Pattern B requires primes at offsets zero, four, and six. Both patterns must fit within the boundary. A quadruplet requires offsets zero, two, six, and eight. Every quadruplet contains one triplet of each pattern. Triplet counts therefore include those inside quadruplets. This overlap is standard and intentional. Excluding quadruplet members would define a different statistic. Replication must follow the same convention.\n\nLimitations mirror those of all finite prime censuses. Ten million is large for enumeration but small asymptotically. Logarithmic factors vary slowly, so ratios settle slowly. Agreement within half a percent does not prove the conjecture. Disagreement at that level would not refute it either. Error terms in the heuristic are not rigorously bounded. The census also cannot address infinitude questions [4][5]. Its strength is exactness within the boundary. Its weakness is that the boundary is arbitrary. Conclusions are phrased accordingly throughout.\nComputational cost was trivial by modern standards. Sieving ten million integers takes well under a second in optimised code. Memory for the primality array is about ten megabytes. Pattern testing scans the prime list a few times. Total work is linear in the range. Extending to one hundred million remains routine. Extending to ten billion requires segmented sieving. The statistics definitions would not change. Only implementation strategy would adapt. That scalability makes the census a reusable benchmark.\n\nValidation used several independent checks. The prime total matched the known value 664,579. Consecutive gap counts summed to one less than the prime total. Twin pair count equalled consecutive gap-two count. Cousin count differed from consecutive gap-four count by exactly one. Mirror triplet counts agreed within fluctuation. Checkpoint counts increased monotonically with range. Each check would catch a different implementation error. Together they make miscounting implausible. Exactness claims rest on this web of checks.\n\nNumerical prediction used numerical integration. The integral of one over log squared was evaluated on a fine grid. Logarithmic spacing handled the singularity near two. The integrand is smooth away from one. Grid refinement changed the prediction by less than one pair. Reported predictions are rounded to whole pairs. Percentages use exact counts as denominators. No statistical confidence interval is appropriate. The counts are deterministic, not sampled. Uncertainty language would misdescribe the census.\nData tables were transcribed directly from program output. Integer counts received no manual rounding. Ratios were computed afterwards from exact counts. Text values were checked against tables in a second reading. Any discrepancy would have required recomputation before submission. That audit protects the value of exact enumeration. Transcription error is a mundane but real risk. Careful transfer is part of method, not clerical afterthought."
+    },
+    {
+      "title": "Results and Discussion",
+      "text": "Twin prime pairs number 58,980 up to ten million. Cousin pairs number 58,622. Sexy pairs number 117,207. The cousin count trails the twin count by only 358. That gap is about 0.61 percent of the twin count. Singular-series theory predicts equal constants for these patterns [3]. The census matches that prediction closely. Twice the twin count is 117,960. The sexy count, 117,207, falls 753 below that. The ratio is therefore about 1.987. Doubling is confirmed within one percent.\n\nLarger gaps continue the predicted pattern. Pairs at gap eight number 58,595. That is again close to the twin count. Pairs at gap ten number 78,211. Their ratio to twins is about 1.326. Theory predicts a factor of four thirds, about 1.333. Pairs at gap twelve number 117,486. Their ratio to twins is about 1.992. Theory again predicts doubling, as for gap six. The sequence of ratios is therefore one, one, two, one, four thirds, two. Few heuristic predictions in number theory display so cleanly. Local obstructions visibly sculpt the counts [10].\n\nThe modulo-three explanation accounts for the doubling. Primes above three occupy residues one and two modulo three. A twin pair straddles residues that risk hitting zero. More precisely, one residue class for the lower member is forbidden. A sexy pair keeps both members in the same residue. Only the zero residue itself is forbidden. That frees twice as many residue choices. The same logic applies at gap twelve. Gap ten gains an advantage at the prime five instead. Its factor of four thirds reflects that smaller gain. Elementary congruence reasoning predicts the whole table.\n\nCheckpoint counts show ratios stabilising across decades. Twin pairs number 8 up to one hundred. They number 35 up to one thousand. They number 205 up to ten thousand. They number 1,224 up to one hundred thousand. They number 8,169 up to one million. They number 58,980 up to ten million. Growth slows relative to the boundary, as density falls. Each tenfold range multiplies the count by roughly seven. That factor reflects the one-over-log-squared density [2]. Prime pairs become rarer proportionally but more numerous absolutely.\n\nHardy-Littlewood prediction tracks the checkpoints well. At one thousand, it predicts about 46 pairs against 35 actual. At ten thousand, it predicts about 214 against 205 actual. At one hundred thousand, it predicts about 1,249 against 1,224 actual. At one million, it predicts about 8,248 against 8,169 actual. At ten million, it predicts about 58,754 against 58,980 actual. Early checkpoints overpredict, as lower-order terms matter. By ten million the error is plus 226, or 0.39 percent. The sign of the error has flipped along the way. Such oscillation around prediction is expected [3].\n\nTriplet counts confirm the mirror symmetry check. Pattern zero, two, six occurs 8,543 times. Pattern zero, four, six occurs 8,677 times. The difference is 134, about 1.6 percent. Mirror symmetry predicts equal asymptotic constants. Finite fluctuation at this level is unsurprising. Quadruplets occur 899 times. Each quadruplet contributes to both triplet counts. Removing them would leave 7,644 and 7,778 isolated triplets. The census convention retains them, as defined in the method. Either convention shows triplets roughly seven times rarer than twins. Quadruplets are roughly sixty-six times rarer than twins.\n\nConsecutive prime gaps tell a related but distinct story. Gap two occurs 58,980 times consecutively. That equals the twin pair count, necessarily. No prime can lie strictly between twin members. Gap four occurs 58,621 times consecutively. Cousin pairs number 58,622. The single difference is the pair three and seven. Five lies between them, so they are not consecutive. Gap six occurs 99,987 times consecutively. Sexy pairs exceed that by 17,220. Those are sexy pairs with an intervening prime. The comparison validates both counting procedures against each other.\n\nThe largest consecutive gap below ten million is 154. It occurs after the prime 4,652,353. That gap dwarfs typical spacing near that height. Average prime spacing near ten million is about log ten million. That average is roughly sixteen. A gap of 154 is nearly ten times the average. Long gaps and tight constellations coexist in the same range [8]. Primes cluster in quadruplets and also desert long intervals. This dual behaviour defeats any simple regularity picture. It is exactly what probabilistic models with local corrections predict.\n\nDiscussion should separate three levels of claim. Exact claims concern counts up to ten million. They are proved by the enumeration itself. Heuristic claims concern Hardy-Littlewood predictions. They are supported numerically but remain conjectural [3]. Theorem claims concern bounded gaps and sieve results. They are proved in the literature but weaker than conjecture [4][5][6]. Mixing these levels causes most popular confusion about twin primes. Headlines often blur finite evidence, heuristic confidence, and proof. This census contributes only to the first level. It borrows interpretation from the second and context from the third.\n\nSeveral follow-up questions are natural. How do gap ratios evolve to one hundred million? Does the Hardy-Littlewood error keep oscillating in sign? When does the quadruplet count reach ten thousand? How do constellation counts vary inside arithmetic progressions? Each question is finite and recomputable with segmented sieves. Each also tests a different facet of singular-series theory. Extending the range tenfold is computationally routine. The definitions here transfer without modification. Checkpoint tables would simply gain another row. That continuity is a virtue of explicit conventions.\n\nNo result here proves infinitely many twin primes. The census cannot exclude a final twin pair beyond the boundary. Theory strongly suggests none exists, but suggestion is not proof [1][7]. What the census does prove is finite and exact. Constellations are abundant, patterned, and predictable at ten million. Their relative frequencies match local-obstruction theory within one percent. That match, across six gaps and three larger patterns, is the finding. It gives heuristic prime number theory a firm finite benchmark.\nRelative frequencies among primes add perspective. Twin pairs number about 8.87 percent of the prime count. Sexy pairs number about 17.64 percent of the prime count. Those percentages count pairs, not participating primes. A prime inside a quadruplet participates in several pairs. Participation rates would require separate counting. Pair rates already show constellations are minority phenomena. Most primes are isolated at gap two. Many still belong to wider patterns. Isolation depends on the gap considered. A prime can lack a twin yet have a sexy partner.\n\nGap eight deserves comment because theory predicts twin-like frequency. The census finds 58,595 pairs, only 385 below twins. Gap four finds 58,622, only 358 below twins. Three distinct gaps therefore cluster near fifty-nine thousand. Their singular-series constants coincide. Finite fluctuation separates them by under one percent. That clustering is strong evidence for the local-obstruction model. Chance alone would not align three counts so precisely. Nor would it place gap ten at four thirds. The whole table moves as theory dictates [10].\n\nTriplet rarity also matches density intuition. Requiring a third prime multiplies by roughly prime density. Near ten million that density is about one sixteenth. Singular-series factors partly compensate. Observed triplets are about one seventh of twins. That is more frequent than naive density suggests. Local corrections favour admissible triplets. Quadruplets require a fourth prime. They fall to about one sixty-sixth of twins. Each additional prime costs roughly an order of magnitude. Constellation size is expensive in frequency.\n\nThe largest examples show patterns persist to the boundary. The final twin pair ends at 9,999,973. Sexy and cousin pairs also occur near the top of the range. No thinning catastrophe appears near ten million. Density declines slowly, like one over log squared. Counts keep accumulating at a predictable rate. Extrapolation suggests millions of twins by one billion. Heuristic prediction there is well tested in literature. Our census aligns with that broader picture. It adds a clean multi-pattern snapshot at ten million.\n\nPotential misreadings should be addressed directly. Agreement with Hardy-Littlewood does not prove twin infinitude. Bounded-gap theorems do not prove it either [4][5][6]. Sexy pairs outnumbering twins does not make gap six special for infinitude. Every admissible pattern faces the same proof barrier. Frequency and provability are different axes. The census measures frequency exactly. Literature measures provability partially. Confusing the axes produces exaggerated headlines. Keeping them apart is a service of exact reporting.\n\nEducational use is another benefit. Students can sieve to one million easily. They can reproduce checkpoint counts in seconds. They can test singular-series ratios themselves. The jump from elementary sieve to open conjecture is visible. Few topics connect coding, congruence, and deep theory so directly. Constellation counting is therefore excellent computational pedagogy. It rewards careful definitions and honest interpretation. Those habits transfer across mathematics.\nDecade contributions quantify dominance by large arguments. Twins up to one million number 8,169. Twins between one and ten million number 50,811. The final decade supplies eighty-six percent of all twins. Similar dominance holds for other gaps. Ratio stability therefore reflects large-argument behaviour. It is not an artefact of small cases. Extending the census would shift weight further upward. Ratios should continue approaching singular-series predictions. Fluctuation around those predictions should shrink relatively. Absolute fluctuation will still grow. Both statements follow from the heuristic error scale.\n\nSexy pairs with intervening primes deserve a final remark. They number 17,220, the excess over consecutive gap six. Many belong to quadruplets or triplet patterns. Others contain a single intervening prime off-pattern. Counting them as sexy pairs is correct by definition. Excluding them would define consecutive sexy gaps instead. Literature sometimes uses sexy prime pair for any such pair. Our convention matches that usage. Explicit definition prevents cross-study confusion. Replication studies should state the same choice.\n\nWhat would challenge the heuristic picture? Gap ratios far from singular-series factors would do so. Twin counts deviating by ten percent would do so. Triplet mirror counts differing wildly would do so. None occurs. Every statistic aligns within about two percent. That coherence across patterns is the real evidence. Single-pattern agreement could be coincidence. Multi-pattern agreement cannot easily be dismissed. It strongly supports local-obstruction theory at this scale.\nA final comparison concerns frequency against provability once more. Sexy pairs are twice as frequent as twin pairs. That does not make their infinitude easier to prove. Bounded-gap results concern some gap, not a named gap [4][5]. Sieve parity barriers apply to every fixed pattern [7]. Frequency evidence and proof status must stay separate. The census strengthens frequency evidence considerably. It leaves proof status exactly where literature placed it. That separation is not a disappointment. It is how mature fields report progress. Exact counts, sharp heuristics, and partial theorems coexist. Each contributes something the others cannot. Constellation research advances on all three fronts. This census is a contribution to the first front. Its multi-pattern ratios also serve the second. Together they give the third a concrete target."
+    },
+    {
+      "title": "Conclusion",
+      "text": "Objective, method, result, and conclusion align as follows. The objective was an exact prime constellations census to ten million. The method was complete sieve enumeration of 664,579 primes. Twin, cousin, and sexy prime pairs were counted under one convention. Triplets, quadruplets, checkpoints, and consecutive gaps were recorded too. The result is 58,980 twin pairs and 58,622 cousin pairs. Sexy pairs number 117,207, almost exactly double the twin count. Hardy-Littlewood prediction gives about 58,754 twins. Exact and predicted counts agree within 0.39 percent.\n\nThe conclusion is that local congruence obstructions shape prime constellations measurably. Gap ratios follow singular-series factors across all six gaps studied. Triplet mirror patterns agree within 1.6 percent. Quadruplets remain rare at 899 examples. Finite evidence supports the heuristic picture without proving it. This contribution is a recomputable benchmark for constellation theory. It separates exact census facts from conjectural asymptotics. That separation is essential for honest prime number research.\nFuture censuses should extend the same conventions to one hundred million. Segmented sieving makes that extension computationally routine. Gap ratios should approach singular-series factors more closely. Hardy-Littlewood error should shrink in relative terms. Triplet mirror counts should agree still more tightly. Quadruplets should accumulate into several thousand examples. None of that would prove infinitude for any pattern. It would strengthen the finite evidence for local-obstruction theory. It would also test whether checkpoint error keeps oscillating. The present census supplies the exact baseline for comparison. Definitions, boundary convention, and pattern list should remain unchanged. Continuity of method is what makes growth interpretable. That discipline matters as much as raw computing power. Prime constellation research needs both exact counts and honest limits. This study provides the counts at ten million. Theory must supply the rest.\nThe exact numbers bear repeating once, plainly. Twins number 58,980 and cousins 58,622. Sexy pairs number 117,207, nearly double. Triplets number 8,543 and 8,677 by pattern. Quadruplets number 899. Prediction for twins is about 58,754. Agreement within 0.39 percent closes the census story. Local obstructions explain the ratios between patterns. Density decline explains growth across checkpoints. Together they make prime constellations intelligible at finite scale. That intelligibility, backed by exact enumeration, is the result."
+    }
+  ],
+  "slug": "prime-constellations-census-ten-million-twin-cousin-sexy-pairs",
+  "tables": [
+    {
+      "caption": "Table 1. Prime pair counts by gap to ten million",
+      "rows": [
+        [
+          "Gap",
+          "Pairs",
+          "Ratio to twins"
+        ],
+        [
+          "2",
+          "58980",
+          "1.000"
+        ],
+        [
+          "4",
+          "58622",
+          "0.994"
+        ],
+        [
+          "6",
+          "117207",
+          "1.987"
+        ],
+        [
+          "8",
+          "58595",
+          "0.993"
+        ],
+        [
+          "10",
+          "78211",
+          "1.326"
+        ],
+        [
+          "12",
+          "117486",
+          "1.992"
+        ]
+      ],
+      "source": "Author exact sieve census; both pair members at most 10,000,000"
+    },
+    {
+      "caption": "Table 2. Twin prime checkpoints against Hardy-Littlewood prediction",
+      "rows": [
+        [
+          "x",
+          "Exact twins",
+          "Predicted"
+        ],
+        [
+          "1000",
+          "35",
+          "46"
+        ],
+        [
+          "10000",
+          "205",
+          "214"
+        ],
+        [
+          "100000",
+          "1224",
+          "1249"
+        ],
+        [
+          "1000000",
+          "8169",
+          "8248"
+        ],
+        [
+          "10000000",
+          "58980",
+          "58754"
+        ]
+      ],
+      "source": "Author exact census and numerical integral with twin prime constant 0.6601618158"
+    }
+  ],
+  "title": "Twice as many sexy primes: exact prime constellations census to ten million"
+}
