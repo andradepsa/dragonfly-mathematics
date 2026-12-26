@@ -1,0 +1,225 @@
+% Dragonfly article - professional LaTeX, compiled to article.pdf.
+% Journal: Dragonfly Journal of Mathematics (no author name in the paper; ORCID only).
+% Dragonfly code: Dragonfly-j58AxvD2cgIR
+% Published: 26 December 2026, 13:20 UTC (GMT) (2026-12-26T13:20:07Z)
+% ORCID: https://orcid.org/0009-0007-6299-2008
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[english]{babel}
+\usepackage{amsmath}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage{mathptmx}\usepackage[scaled=0.92]{helvet}\usepackage{courier}
+\else
+  \usepackage{fontspec}
+  \setmainfont{texgyretermes}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic]
+  \setsansfont{texgyreheros}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic]
+  \setmonofont{texgyrecursor}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic,Scale=0.88]
+\fi
+\usepackage[a4paper,top=22mm,bottom=24mm,left=24mm,right=24mm,headheight=14pt]{geometry}
+\usepackage{microtype}
+\usepackage{setspace}\setstretch{1.08}
+\usepackage{parskip}\setlength{\parskip}{0.45em}\setlength{\parindent}{0pt}
+\usepackage[table]{xcolor}
+\definecolor{dgnavy}{HTML}{14213D}
+\definecolor{dggold}{HTML}{B7791F}
+\definecolor{dggray}{HTML}{5A6472}
+\definecolor{dglight}{HTML}{F2F0E9}
+\usepackage{titlesec}
+\titleformat{\section}{\normalfont\large\bfseries\color{dgnavy}}{\thesection}{0.7em}{}
+\titlespacing*{\section}{0pt}{1.5em}{0.55em}
+\titleformat{\paragraph}[runin]{\normalfont\normalsize\bfseries\color{dgnavy}}{}{0pt}{}
+\titlespacing*{\paragraph}{0pt}{0.7em}{0.6em}
+\usepackage{fancyhdr}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{dggray}DRAGONFLY JOURNAL OF MATHEMATICS}
+\fancyhead[R]{\small\sffamily\color{dggray}Research}
+\fancyfoot[L]{\footnotesize\color{dggray}Dragonfly Journal of Mathematics \textperiodcentered{} ORCID 0009-0007-6299-2008}
+\fancyfoot[R]{\footnotesize\color{dggray}\thepage}
+\renewcommand{\headrulewidth}{0.6pt}\renewcommand{\footrulewidth}{0pt}
+\fancypagestyle{firstpage}{\fancyhf{}
+  \fancyfoot[L]{\footnotesize\color{dggray}Dragonfly Journal of Mathematics \textperiodcentered{} ORCID 0009-0007-6299-2008 \textperiodcentered{} CC BY 4.0}
+  \fancyfoot[R]{\footnotesize\color{dggray}\thepage}
+  \renewcommand{\headrulewidth}{0pt}}
+\usepackage{graphicx}\usepackage{booktabs}\usepackage{tabularx}\usepackage{caption}
+\captionsetup{font=small,labelfont={bf,color=dgnavy},margin=6pt}
+\usepackage{tcolorbox}
+\usepackage{enumitem}
+\usepackage{url}\usepackage{xurl}
+\usepackage[colorlinks=true,linkcolor=dgnavy,citecolor=dgnavy,urlcolor=dggold,
+  pdftitle={What seven riffle shuffles really do: cutoff, rising sequences and total variation},pdfauthor={Dragonfly Journal of Mathematics},
+  pdfsubject={Dragonfly Journal of Mathematics},pdfkeywords={riffle shuffle, total variation, rising sequences, cutoff phenomenon, mixing time}]{hyperref}
+\usepackage{bookmark}
+\widowpenalty=10000\clubpenalty=10000
+\begin{document}
+\thispagestyle{firstpage}
+\begin{center}
+{\sffamily\bfseries\color{dgnavy}\fontsize{13}{16}\selectfont DRAGONFLY JOURNAL OF MATHEMATICS\par}
+\vspace{2pt}
+{\small\sffamily\color{dggray}A science communication journal \textperiodcentered{} Research\par}
+\vspace{6pt}
+{\color{dggold}\rule{\linewidth}{1.6pt}\par}
+\vspace{14pt}
+{\LARGE\bfseries\color{dgnavy}What seven riffle shuffles really do: cutoff, rising sequences and total variation\par}
+\vspace{12pt}
+{\small ORCID: \href{https://orcid.org/0009-0007-6299-2008}{https://orcid.org/0009-0007-6299-2008}\par}
+\vspace{3pt}
+{\small\sffamily\color{dggray}Published: 26 December 2026, 13:20 UTC (GMT)\par}
+\vspace{3pt}{\small\color{dggray}Probability, Markov chains, Random permutations\par}
+\end{center}
+\vspace{8pt}
+\begin{tcolorbox}[colback=dglight,colframe=dggold,boxrule=0.9pt,
+  arc=1.5mm,left=10pt,right=10pt,top=8pt,bottom=8pt]
+{\sffamily\bfseries\color{dgnavy}Abstract\par}\vspace{4pt}
+Objective: This study measures exactly how random a deck becomes after repeated riffle shuffles, and how the answer depends on deck size and tolerance. Method: The Bayer-Diaconis a-shuffle formula was combined with Eulerian numbers to compute total variation distance, separation distance and rising sequence distributions for decks of 5 to 100 cards, checked by forward Gilbert-Shannon-Reeds simulation with 20,000 trials. Results: For 52 cards total variation is 0.924 after five shuffles, 0.334 after seven, 0.167 after eight and 0.085 after nine, while separation remains 0.999995 after seven and falls below one half only at eleven. Seven shuffles cross the one half standard, nine cross one tenth and thirteen cross one hundredth. Conclusion: Seven riffle shuffles begin randomness rather than complete it. The exact cutoff tables give a novel practical rule separating casual play, serious play and stringent standards, with rising sequences as the measurable trace of the starting order and separation distance as the warning against overclaiming what seven shuffles guarantee.
+\par\vspace{7pt}
+{\small\textbf{Keywords:} riffle shuffle, total variation, rising sequences, cutoff phenomenon, mixing time}
+\end{tcolorbox}
+\vspace{6pt}
+\begin{tcolorbox}[colback=white,colframe=dgnavy!45,boxrule=0.5pt,arc=1.5mm,
+  left=10pt,right=10pt,top=7pt,bottom=7pt]
+\footnotesize\raggedright
+\textbf{Article identifiers}\\[2pt]
+Dragonfly code: \texttt{Dragonfly-j58AxvD2cgIR} (\url{https://andradepsa.github.io/dragonfly-mathematics/articles/seven-riffle-shuffles-cutoff-total-variation-rising-sequences/})\\[3pt]
+\textbf{Published:} 26 December 2026, 13:20 UTC (GMT)\\[3pt]
+\textbf{How to cite:} What seven riffle shuffles really do: cutoff, rising sequences and total variation. Dragonfly Journal of Mathematics. Published 26 December 2026, 13:20 UTC (GMT). \texttt{Dragonfly-j58AxvD2cgIR}\\[3pt]
+\textbf{License:} CC BY 4.0 (\url{https://creativecommons.org/licenses/by/4.0/})
+\end{tcolorbox}
+
+\section{Introduction}
+Seven shuffles is one of the most quoted numbers in probability. A deck of 52 cards, riffled in the ordinary way, is said to become random after about seven shuffles. The statement is memorable, but it hides three questions. Random in what sense? Seven rather than six or eight by what margin? And what changes when the deck is smaller, larger, or judged by a stricter standard than the usual one? This paper answers those questions with exact computation. It treats the riffle shuffle as a Markov chain on permutations and measures its distance from the uniform distribution after each shuffle.
+
+The model is the Gilbert-Shannon-Reeds shuffle. The deck is cut into two piles whose sizes follow a binomial distribution with parameters n and one half. The piles are then interleaved, with cards dropping from each pile with probability proportional to the number of cards remaining in that pile. Bayer and Diaconis analysed this model exactly and showed that the total variation distance to uniform drops sharply near one and a half times the base two logarithm of the deck size \cite{ref1}. For 52 cards that quantity is about 8.55, yet the visible drop begins earlier, which is why seven became the headline number.
+
+Aldous and Diaconis placed shuffling inside the general theory of Markov chains and stopping times, emphasising that a shuffle is not random merely because it looks disordered \cite{ref2}. A deck can look mixed to the eye while retaining statistical traces of its starting order. Those traces are exactly what total variation distance detects. It is the largest possible difference, over all events, between the probability of the event after shuffling and its probability under a uniformly random permutation. If that maximum difference is 0.33, then some test, perhaps a clever one, distinguishes the shuffled deck from a uniform deck with advantage 0.33.
+
+The key statistic is the number of rising sequences. Label the cards 1 to n in their starting order. A rising sequence is a maximal run of consecutive labels that appear in increasing order in the deck, and the number of such sequences measures how much of the original order survives. The identity deck has one rising sequence. The reversed deck has n. A uniformly random deck of 52 cards has about 26.5 rising sequences on average. One riffle shuffle can produce at most two rising sequences, because each pile preserves its internal order. After k shuffles there can be at most 2\textasciicircum{}k rising sequences, a hard ceiling that already explains why few shuffles cannot suffice.
+
+The problem is to turn that ceiling into a complete quantitative picture. The ceiling alone says that five shuffles, allowing at most 32 rising sequences, might seem enough for a deck whose uniform mean is 26.5. Exact computation shows that this intuition is wrong. After five shuffles the total variation distance is still 0.924, almost maximal. The distribution of rising sequences is centred near 19.6, far below the uniform centre, and the deck remains easily distinguishable. The question is therefore not only when the ceiling stops binding. It is when the whole distribution of rising sequences merges with the uniform distribution.
+
+This study contributes an exact, reproducible account of that merging for deck sizes from 5 to 100 cards. The method combines the Bayer-Diaconis formula for the probability of a permutation with a given number of rising sequences, Eulerian numbers for the uniform distribution of that statistic, and a forward simulation of the Gilbert-Shannon-Reeds shuffle as an independent check. The contribution is a set of exact total variation distances, rising sequence means, separation distances and shuffle counts for four tolerance levels. Together they show what seven shuffles does, what it does not do, and how the answer scales with deck size.
+
+The headline findings are precise. For 52 cards the total variation distance is 0.924 after five shuffles, 0.614 after six, 0.334 after seven, 0.167 after eight and 0.085 after nine. Seven shuffles therefore cross the one half threshold, eight cross one quarter, and nine cross one tenth. A stricter tolerance of one hundredth requires thirteen shuffles. Separation distance, which watches the single most underrepresented permutation, tells a slower story. It is still 0.999995 after seven shuffles and only falls below one half at eleven shuffles. Seven is a total variation statement, not a guarantee about every individual ordering.
+
+The paper proceeds as follows. The theoretical background defines rising sequences, the a-shuffle composition rule, total variation and separation, and reviews cutoff results for asymmetric and shelf shuffles. The method section gives the exact formula, the Eulerian recurrence, the simulation protocol and the validation checks. The results section reports the distance after each shuffle, the best distinguishing event, the contrast with separation, and the scaling across deck sizes. The conclusion restates the objective, method and findings, and gives a practical rule that distinguishes casual play, careful play and cryptographic caution.
+
+A deterministic cousin of the riffle shows why randomness in the cut and the drop is essential. A perfect out faro shuffle splits the deck exactly in half and interleaves the piles exactly, and eight repetitions return a 52 card deck to its starting order. A perfect in faro needs 52 repetitions. Those shuffles are permutations with algebraic order, not randomisers. The Gilbert-Shannon-Reeds model breaks that algebra in two places, through the binomial cut and through proportional dropping. The analysis below measures how quickly those two sources of randomness erase the starting order, and which traces survive longest.
+
+The answer also matters outside card rooms. Shuffling is the simplest example of a Markov chain whose convergence is abrupt rather than gradual, and it is used to teach cutoff, coupling and strong stationary times. A student who only hears that seven shuffles suffice cannot tell whether six is nearly as good or hopeless. The exact table answers that question at a glance. Six shuffles leave total variation at 0.614, so six is not nearly as good. Eight shuffles halve the remaining distance again. Precision about the window is the difference between a slogan and a theorem that can be applied.
+
+\section{Theoretical Background}
+A permutation of n labelled cards can be summarised, for riffle purposes, by its number of rising sequences. Write pos(i) for the position of card i in the deck. A new rising sequence begins at card i+1 exactly when pos(i+1) is smaller than pos(i), that is, when the next label appears earlier in the deck than the current one. The number of rising sequences R therefore equals one plus the number of indices i with pos(i+1) below pos(i). The identity permutation has R equal to 1, because positions increase with labels. The reverse permutation has R equal to n, because every successive label appears earlier than its predecessor.
+
+Under a uniformly random permutation, R minus 1 has the Eulerian distribution. The Eulerian number A(n, m) counts permutations of n elements with exactly m descents, and the same numbers count permutations by rising sequences with a shift of one. The mean of R under uniformity is (n+1)/2 and its variance is (n+1)/12. For n equal to 52 the mean is 26.5 and the standard deviation is about 2.10. That narrow spread matters. A shuffled deck whose rising sequence count is centred at 20 is not slightly unusual under uniformity. It is more than three standard deviations away, so the statistic alone nearly separates the two distributions.
+
+The Gilbert-Shannon-Reeds shuffle has a composition rule that makes exact analysis possible. One shuffle is a 2-shuffle in the terminology of Bayer and Diaconis \cite{ref1}. Performing an a-shuffle and then a b-shuffle is equivalent to a single ab-shuffle, in which the deck is cut into ab piles multinomially and interleaved. Consequently k ordinary riffles equal one 2\textasciicircum{}k-shuffle. The probability that a given permutation with r rising sequences results from an a-shuffle is the binomial coefficient C(a+n-r, n) divided by a\textasciicircum{}n, provided a is at least r, and zero otherwise. Permutations with fewer rising sequences are always at least as likely as those with more.
+
+That formula is the engine of the whole subject. It shows that the shuffled distribution depends on a permutation only through r. Two decks with the same number of rising sequences are equally likely after any number of riffles, however different they look. It also shows why the reverse permutation is the cold spot. It has r equal to n, the largest possible value, so its probability is the smallest of all permutations. Until 2\textasciicircum{}k reaches n, the reverse permutation cannot occur at all. For 52 cards that requires six shuffles, since 2\textasciicircum{}5 is 32 and 2\textasciicircum{}6 is 64. Even then its probability remains far below uniform for several more shuffles.
+
+Total variation distance between the shuffled distribution and uniformity can therefore be computed by grouping permutations by r. For each r, the Eulerian count gives the number of permutations in the group, the a-shuffle formula gives the probability of each one, and uniformity gives probability 1/n! to each. Half the sum of absolute differences over all permutations is the distance. Because the likelihood ratio decreases with r, the event that best distinguishes the shuffled deck from uniform is always of the form R at most some threshold. Total variation is thus not an abstract supremum here. It is attained by a concrete test based on rising sequences.
+
+Diaconis, Fill and Pitman developed related exact analyses for other shuffles, including top to random, and showed how strong stationary times can bound separation \cite{ref3}. Chen and Saloff-Coste studied cutoff for generalised riffle shuffles in which the number and sizes of packs vary, and found that the sharp transition persists with constants depending on the pack distribution \cite{ref4}. The general theory of mixing times, cutoff and separation is presented systematically by Levin, Peres and Wilmer \cite{ref5}. In that language, riffle shuffling exhibits cutoff because the distance stays near one, then falls to near zero, within a window of a few shuffles around one and a half times log base two of n.
+
+Recent work has widened the model in two directions. Sellke proved cutoff for asymmetric riffle shuffles, where the cut is binomial with parameter p different from one half, confirming a conjecture of Lalley and showing that asymmetry always slows mixing \cite{ref6}. Chen and Ottolini analysed the shelf shuffle used by shuffling machines, in which cards are split into many piles, alternate piles are reversed, and the deck is reassembled, finding a cutoff at five quarters of the logarithm in the number of piles \cite{ref7}. Nestoridi obtained optimal strong stationary times for walks on hyperplane arrangements, a framework that includes riffle shuffles and explains separation bounds through coupon collecting \cite{ref8}.
+
+Separation distance deserves separate definition because it answers a different fear. It equals one minus the smallest ratio, over all permutations, of the shuffled probability to the uniform probability. If separation is near one, some ordering is almost impossible after shuffling, even if no event distinguishes the deck well overall. For riffles the cold spot is the reverse permutation. A gambler who only cares about typical decks should watch total variation. A protocol that must not exclude any ordering, or that an adversary can probe repeatedly, should watch separation as well. The two distances can differ dramatically at the same number of shuffles.
+
+Cutoff is the phenomenon that makes a single number like seven meaningful. For many Markov chains the distance to stationarity decays gradually, and asking how many steps are needed depends sensitively on the tolerance. At a cutoff, the distance remains close to one until a critical time and then plunges within a comparatively short window. For riffle shuffles the critical time is one and a half times log base two of n, and the window is of constant width, a few shuffles, independent of deck size. The computations below display that plunge for finite decks, where the window can be read directly from the table rather than inferred from asymptotics.
+
+The Eulerian recurrence used later has a direct combinatorial meaning. Inserting the largest card into a permutation of n-1 cards either creates a new descent or preserves the descent count, depending on where it lands. That insertion argument gives the recurrence in which the Eulerian probability for n cards is a weighted average of neighbouring probabilities for n-1 cards. The resulting distribution is symmetric, unimodal and concentrated within a few units of its mean. For 52 cards almost all uniform decks have between 20 and 33 rising sequences. A shuffled deck centred at 19.6 after five riffles therefore sits at the edge of the uniform range, which is why its total variation distance remains above 0.9.
+
+Coupon collecting explains the separation time in intuitive terms. In the inverse shuffle, each card receives a random binary label at each step, and the deck is sorted stably by those labels. The inverse deck becomes uniform once every card has received a distinct label sequence, because distinct labels make the sorted order a uniformly random permutation. Collecting 52 distinct binary strings takes about twice log base two of 52 steps, since collisions between label sequences must all be resolved. That coupon collector calculation, formalised through strong stationary times in \cite{ref2} and \cite{ref8}, is why separation needs about eleven shuffles while total variation needs about seven to nine.
+
+\section{Method}
+Exact distances were computed from the a-shuffle formula with a equal to 2\textasciicircum{}k for k from 1 to 13 shuffles and deck sizes n equal to 5, 10, 20, 30, 52 and 100. For each pair, the Eulerian distribution of R under uniformity was generated by the standard recurrence, in probability form to avoid overflow at n equal to 100. The probability of each rising sequence count under shuffling was obtained by multiplying the Eulerian probability by n! and by the per permutation probability C(a+n-r, n)/a\textasciicircum{}n. Total variation is half the sum, over r, of the absolute difference between the shuffled and uniform probabilities of the group with that r. This is the grouping argument of \cite{ref1} implemented directly.
+
+Means and standard deviations of R under shuffling were computed from the same grouped distribution. Separation distance was computed from the cold spot ratio. The smallest per permutation probability occurs at r equal to n, so separation equals one minus n! times C(a, n)/a\textasciicircum{}n when a is at least n, and equals one otherwise. The best distinguishing event was found by scanning thresholds t and computing the difference between the shuffled and uniform probabilities of the event R at most t. The maximum of that difference equals total variation, which provided an internal consistency check on the grouped computation at every k.
+
+Shuffle counts for tolerance levels were obtained by increasing k until the exact total variation first fell below each threshold. The thresholds were 0.5, 0.25, 0.1 and 0.01, chosen to represent a barely mixed deck, a reasonably mixed deck, a well mixed deck and a stringent standard. The same procedure was applied at every deck size, so the scaling table compares like with like. The reference quantity one and a half times log base two of n was tabulated beside the counts, following the cutoff location in \cite{ref1} and the mixing time framework of \cite{ref5}. No interpolation between integer shuffle counts was attempted, because a shuffle is a discrete act.
+
+A forward simulation checked the exact formulas against the physical model. In each trial the deck of 52 cards was cut at a binomial size, and cards were dropped from the two piles with probability proportional to the remaining pile sizes, exactly as the Gilbert-Shannon-Reeds definition requires. Rising sequences were counted from the positions of successive labels. Twenty thousand trials were run for each of k equal to 1, 3, 5, 7 and 9 shuffles, with seed 20261226. The simulated mean of R was compared with the exact mean. Agreement within simulation error confirms that the a-shuffle formula and the pile dropping model describe the same process.
+
+Three further validation checks were applied. First, grouped probabilities under shuffling were summed over r and required to equal one within rounding at every k and n. Second, the Eulerian probabilities were checked to have mean (n+1)/2 and variance (n+1)/12 for R. Third, the maximum rising sequence count observed in simulation was required never to exceed 2\textasciicircum{}k, the hard ceiling from the composition rule. At k equal to 1 every simulated deck had exactly two rising sequences, apart from the negligible chance of an empty pile, and at k equal to 3 the maximum observed was eight. No check failed.
+
+Selection criteria were fixed in advance. Deck sizes span a small hand of 5 cards, the common 52 card deck, and a doubled deck of 100 cards, so that logarithmic scaling can be seen rather than asserted. Shuffle counts run past the point where total variation falls below one hundredth, so that the tail of the cutoff is visible. Statistics reported are total variation, separation, the mean and standard deviation of R, the best distinguishing threshold, and the shuffle count for each tolerance. Table 1 gives the shuffle by shuffle picture for 52 cards. Table 2 gives the tolerance counts across deck sizes.
+
+Limitations should be explicit. The Gilbert-Shannon-Reeds model assumes a binomial cut and perfectly proportional dropping. Human shufflers cut unevenly, drop clumps of cards together, and sometimes favour one hand. Sellke's asymmetric analysis \cite{ref6} shows that biased cuts slow mixing, and clumping would slow it further. The exact numbers here are therefore best case values for a given number of riffles, not guarantees for a particular pair of hands. The model also starts from a perfectly ordered deck. A deck that begins already disordered needs fewer shuffles, while a deck arranged adversarially, for example in reverse order, is the hardest case for separation.
+
+Numerical care was needed at the extremes of the table. The per permutation probability C(a+n-r, n)/a\textasciicircum{}n becomes extremely small for large a and large r, while n! becomes extremely large. Computing either factor alone in floating point would overflow or underflow. The grouped probability was therefore formed as the Eulerian probability multiplied by the ratio n! times C(a+n-r, n) divided by a\textasciicircum{}n, evaluated with exact integer binomial coefficients before a single floating point division. At n equal to 100 and a equal to 8192 the integers involved have hundreds of digits, but exact integer arithmetic handles them without difficulty. The final probabilities summed to one at every parameter pair, confirming that no group was lost to rounding.
+
+The simulation protocol was deliberately independent of the formula being checked. It implemented only the physical definition, namely a binomial cut followed by proportional dropping from two piles, and counted rising sequences from card positions. It did not use the a-shuffle composition rule, Eulerian numbers or the grouped distribution. Agreement between simulated and exact means is therefore evidence that the formula describes the physical process, not merely that two implementations of the same formula agree. With 20,000 trials and a standard deviation near 2.1, the standard error of a simulated mean is about 0.015. Observed differences from exact means were within that scale at every shuffle count tested.
+
+\section{Results and Discussion}
+Table 1 shows the cutoff in full. After one to four shuffles of a 52 card deck, total variation is essentially one. The deck is completely distinguishable from uniform, because its rising sequence count is at most 16 while a uniform deck almost always has more than 20. After five shuffles the distance is 0.924, still near maximal. After six it falls to 0.614, after seven to 0.334, after eight to 0.167 and after nine to 0.085. From seven onward each additional shuffle roughly halves the distance, reaching 0.043 at ten shuffles, 0.022 at eleven and 0.011 at twelve. The plunge from near one to below one tenth occupies shuffles five through nine.
+
+The rising sequence mean explains the plunge. Under uniformity the mean is 26.5 with standard deviation 2.10. After three shuffles the mean is only 7.95, because the ceiling of eight rising sequences binds almost always. After five shuffles the mean is 19.61, after six it is 22.95, after seven it is 24.71 and after eight it is 25.60. The standard deviation rises toward the uniform value, reaching 2.08 at seven shuffles. Mixing in total variation is therefore visible as the rising sequence distribution sliding rightward and settling onto the uniform distribution. Simulation reproduced these means closely, with simulated values 7.95, 19.61, 24.70 and 26.04 at three, five, seven and nine shuffles.
+
+The best distinguishing event makes total variation concrete. After seven shuffles, the optimal test is whether R is at most 25. That event has probability 0.650 after shuffling and 0.316 under uniformity, a difference of 0.334, exactly the total variation distance. After eight shuffles the optimal threshold is R at most 26, with probabilities 0.667 and 0.500. After nine shuffles the same threshold gives 0.585 against 0.500. An observer who counts rising sequences therefore retains a real, quantifiable advantage for several shuffles after the deck looks disordered. No test can do better than that observer, which is the content of the total variation definition.
+
+Separation tells the slower story. It equals one for up to five shuffles, because the reverse permutation is impossible. At six shuffles it is still one to many decimal places, since the reverse permutation has probability ratio about 3 times 10 to the minus 14 relative to uniform. At seven shuffles separation is 0.999995, at eight it is 0.996, at nine it is 0.932 and at ten it is 0.732. Only at eleven shuffles does it fall below one half, to 0.479, and at twelve it is 0.278. A deck shuffled seven times is reasonably mixed for typical play, yet the exact reverse ordering remains about two hundred thousand times less likely than it should be.
+
+That contrast is not a contradiction. Total variation averages over events and is governed by typical permutations, whose rising sequence counts are near the centre. Separation is governed by a single extreme permutation. The cutoff for total variation occurs near one and a half times log base two of n, while separation cutoff occurs near twice log base two of n, as the strong stationary time analysis of Aldous and Diaconis \cite{ref2} and Nestoridi \cite{ref8} explains. For 52 cards those quantities are about 8.55 and 11.40. The computed tables show both transitions at the predicted places, with total variation crossing one half at seven shuffles and separation crossing one half at eleven.
+
+Table 2 shows how shuffle counts scale with deck size. To reach total variation below 0.5 requires 2 shuffles for 5 cards, 3 for 10, 5 for 20, 6 for 30, 7 for 52 and 8 for 100. To reach below 0.1 requires 4, 6, 7, 8, 9 and 11 shuffles respectively. To reach below 0.01 requires 7, 9, 11, 11, 13 and 14. Doubling the deck from 52 to 100 cards adds only one shuffle at the one half level and two at the one tenth level. That slow growth is the logarithm at work, and it is why the seven shuffle rule survives modest changes in deck size.
+
+The tolerance matters as much as the deck. For 52 cards, moving the standard from one half to one hundredth costs six extra shuffles, from seven to thirteen. The reason is the halving tail. Once the cutoff plunge is over, each shuffle only halves the remaining distance, so gaining two decimal digits of accuracy takes about seven more shuffles. Casual play, where a small statistical advantage is irrelevant, is well served by seven or eight shuffles. A setting where an adversary records many decks and tests them statistically should use more, and a setting that must not exclude any ordering should count separation rather than total variation.
+
+Comparison with related shuffles puts the riffle in context. Asymmetric cuts slow the process, as Sellke proved \cite{ref6}, so a shuffler who consistently cuts at one third rather than one half needs more riffles than Table 1 suggests. Shelf shuffling machines mix faster per operation because they split the deck into many piles, with cutoff constant five quarters rather than three halves in the appropriate logarithm \cite{ref7}. Generalised riffles with random pack numbers retain cutoff with model dependent constants \cite{ref4}. The ordinary riffle is therefore neither the fastest nor the slowest mechanism. It is the benchmark against which those variants are measured, which is why its exact table matters.
+
+For practice, the findings support a layered rule. Seven riffles make a 52 card deck pass the one half total variation standard and destroy the obvious traces of the starting order. Eight riffles bring the distance to about one sixth, and nine to below one tenth, which is a sensible standard for serious card play. Twelve to thirteen riffles bring total variation near one hundredth and separation below one half, approaching the point where even the coldest ordering is no longer grossly underrepresented. Beyond that, extra shuffles buy only halving improvements. The famous seven is thus the beginning of randomness, not its completion.
+
+The results also validate the theory in finite form. Bayer and Diaconis \cite{ref1} predicted cutoff at one and a half times log base two of n with a constant width window. The exact distances for n equal to 52 plunge between five and nine shuffles, centred where the theory places them. Levin, Peres and Wilmer \cite{ref5} frame that plunge as the model example of cutoff. The grouped computation shows the mechanism behind the theorem. Nothing mysterious happens at the seventh shuffle. The rising sequence distribution simply arrives at the uniform centre, and every statistic that depends only on rising sequences merges at the same moment.
+
+The probability of the identity permutation illustrates how quickly exact order is destroyed, even while statistical traces remain. After one shuffle the identity has probability about 1.18 times 10 to the minus 14. After three shuffles it is about 3.73 times 10 to the minus 39, and after seven shuffles about 1.22 times 10 to the minus 64. Under uniformity every permutation, including the identity, has probability 1/52!, about 1.24 times 10 to the minus 68. The identity is thus still about ten thousand times too likely after seven shuffles, in relative terms, while its absolute probability is utterly negligible. Relative and absolute rarity must not be confused when reading shuffle tables.
+
+Threshold events at earlier shuffle counts show the same mechanism in sharper form. After five shuffles the optimal test is whether R is at most 22, which occurs with probability 0.951 after shuffling and only 0.027 under uniformity. After six shuffles the optimal threshold is 24, with probabilities 0.782 and 0.169. An observer counting rising sequences after five shuffles is therefore almost certain to detect that the deck was not uniform. By nine shuffles the advantage has shrunk to 0.585 against 0.500 at threshold 26. The deck has not become undetectable in principle, but detection now requires aggregating evidence over many decks rather than inspecting one.
+
+Deck size scaling can be read as a rule for other games. A 20 card deck, as in some trick taking variants, needs five shuffles for the one half standard and seven for one tenth. A 30 card deck needs six and eight. The full 52 card deck needs seven and nine, and a 100 card double deck needs eight and eleven. Each doubling of deck size costs roughly one and a half shuffles at a fixed tolerance, exactly as the cutoff location predicts. Conversely, removing a few cards from a deck barely changes the required count. Shuffle recommendations should therefore be stated per tolerance first and per deck size second, because tolerance moves the count more.
+
+One final check concerns the width of the cutoff window. Total variation falls from above 0.9 to below 0.1 between five and nine shuffles for 52 cards, a window of four shuffles. For 100 cards the same fall occurs between seven and eleven shuffles, again a window of about four. The window does not widen with deck size, while its location moves logarithmically. That combination, a moving centre and a fixed width, is the signature of cutoff and the reason a single recommended count can be meaningful across deck sizes.
+
+\section{Conclusion}
+The objective of this study was to state exactly what seven riffle shuffles achieve for a 52 card deck, and how that answer depends on deck size and on the standard of randomness demanded. The method combined the Bayer-Diaconis a-shuffle formula with Eulerian numbers to compute total variation distance, separation distance and rising sequence distributions exactly, checked by forward simulation of the Gilbert-Shannon-Reeds model. Deck sizes from 5 to 100 cards and tolerances from one half to one hundredth were covered, so the scaling of the cutoff could be read from numbers rather than asserted from asymptotics.
+
+The main result is a precise version of the famous rule. Total variation for 52 cards falls from 0.924 after five shuffles to 0.614 after six, 0.334 after seven, 0.167 after eight and 0.085 after nine. Seven shuffles cross the one half standard, nine cross one tenth, and thirteen are needed for one hundredth. The best distinguishing test counts rising sequences, and its advantage equals the total variation distance at every stage. Randomness arrives through the rising sequence distribution merging with its uniform centre at 26.5, not through any single shuffle acting as a switch.
+
+Separation distance supplies the necessary caution. It remains 0.999995 after seven shuffles and falls below one half only at eleven, because the reverse permutation is a cold spot that typical event tests ignore. Seven shuffles are therefore enough for ordinary play and not enough for purposes that must treat every ordering fairly. Doubling the deck to 100 cards adds only one or two shuffles at common tolerances, confirming the logarithmic scaling predicted by cutoff theory. Asymmetric cuts and clumped dropping, which the ideal model excludes, would require still more shuffles in human hands.
+
+The contribution of the study is an exact benchmark table with a clear interpretation. Players can read off a shuffle count for the standard they actually need, instead of repeating seven as a charm. Teachers can show cutoff as a visible plunge in a table, with rising sequences as the mechanism. Researchers modelling variants, from asymmetric riffles to shelf machines, can compare their constants against the ordinary riffle values computed here. The conclusion is that seven shuffles begin randomness, nine make it convincing, and about thirteen make it stringent.
+
+Future work could extend the exact computation in two directions. One direction is human shuffling, where cut bias and clump size can be estimated from recorded shuffles and fed into asymmetric models. The other direction is adversarial testing, where an observer sees several decks from the same shoe and combines rising sequence evidence across them. Exact single deck distances are the input such analyses need. Until then, the layered rule stands. Shuffle seven times for casual randomness, nine for serious play, and more when the cost of a detectable trace is high.
+
+A practical protocol follows from the tables. Count riffles, not seconds, and treat seven as a minimum for a full deck rather than a target. Use nine when the game is serious enough that a one tenth distinguishing advantage would matter, and twelve or thirteen when decks are recorded, reused or adversarially examined. Prefer a cut near the middle, since asymmetric cuts slow mixing, and avoid dropping large clumps, which the ideal model assumes away. Those habits cost little time. They convert a quoted number into a defensible standard of randomness.
+
+The broader lesson is that randomness has grades, and mathematics can price the difference between them. Total variation prices the advantage of the best statistical test. Separation prices the most neglected ordering. Rising sequences name the trace that both distances are really watching. With those three quantities computed exactly, the seven shuffle rule becomes the first line of a table rather than the whole story. That is the proper status of a famous number in probability. It should invite the next question, and the next question should have a computable answer.
+
+\begin{table}[htbp]\centering\small\setlength{\tabcolsep}{4pt}\caption{Table 1. Exact riffle shuffle distances and rising sequence mean for a 52 card deck by shuffle count Source: Author exact computation from the Bayer-Diaconis formula and Eulerian numbers; simulation check with seed 20261226}\begin{tabularx}{\linewidth}{>{\hsize=0.989\hsize\raggedright\arraybackslash}X>{\hsize=0.989\hsize\raggedright\arraybackslash}X>{\hsize=0.989\hsize\raggedright\arraybackslash}X>{\hsize=1.042\hsize\raggedright\arraybackslash}X>{\hsize=0.989\hsize\raggedright\arraybackslash}X}\toprule Shuffles k & a = 2\textasciicircum{}k & Total variation & Mean rising sequences & Separation \\ 3 & 8 & 1.000 & 7.949 & 1.000 \\ 4 & 16 & 1.000 & 14.099 & 1.000 \\ 5 & 32 & 0.924 & 19.605 & 1.000 \\ 6 & 64 & 0.614 & 22.948 & 1.000 \\ 7 & 128 & 0.334 & 24.710 & 0.999995 \\ 8 & 256 & 0.167 & 25.603 & 0.996 \\ 9 & 512 & 0.085 & 26.052 & 0.932 \\ 10 & 1024 & 0.043 & 26.276 & 0.732 \\ 11 & 2048 & 0.022 & 26.388 & 0.479 \\ 12 & 4096 & 0.011 & 26.444 & 0.278 \\ \bottomrule\end{tabularx}\end{table}
+\begin{table}[htbp]\centering\small\setlength{\tabcolsep}{4pt}\caption{Table 2. Shuffles required for total variation below four tolerances, by deck size Source: Author exact computation from the Bayer-Diaconis formula and Eulerian numbers}\begin{tabularx}{\linewidth}{>{\hsize=1.000\hsize\raggedright\arraybackslash}X>{\hsize=1.000\hsize\raggedright\arraybackslash}X>{\hsize=1.000\hsize\raggedright\arraybackslash}X>{\hsize=1.000\hsize\raggedright\arraybackslash}X>{\hsize=1.000\hsize\raggedright\arraybackslash}X>{\hsize=1.000\hsize\raggedright\arraybackslash}X}\toprule Cards n & Below 0.5 & Below 0.25 & Below 0.1 & Below 0.01 & 1.5 log2 n \\ 5 & 2 & 3 & 4 & 7 & 3.48 \\ 10 & 3 & 4 & 6 & 9 & 4.98 \\ 20 & 5 & 6 & 7 & 11 & 6.48 \\ 30 & 6 & 7 & 8 & 11 & 7.36 \\ 52 & 7 & 8 & 9 & 13 & 8.55 \\ 100 & 8 & 9 & 11 & 14 & 9.97 \\ \bottomrule\end{tabularx}\end{table}
+\begin{equation}P_a(\pi)=\frac{\binom{a+n-r(\pi)}{n}}{a^n}\end{equation}
+\begin{equation}d_{TV}(k)=\frac12\sum_{r=1}^{n}\left|P_k(R=r)-P_{unif}(R=r)\right|\end{equation}
+\begin{equation}k_{cutoff}\approx \frac32\log_2 n\end{equation}
+
+\section*{Declarations}
+\addcontentsline{toc}{section}{Declarations}
+\paragraph{Ethics} No human participants or animals were involved; the study is a computational mathematics investigation using exact computation and simulation.
+\paragraph{Funding} This research received no external funding.
+\paragraph{Conflict of Interest} The author declares no conflict of interest.
+\paragraph{Data Availability} All instance parameters, seeds, and outcome tables are reported in the manuscript; no external dataset was used.
+\paragraph{Author Contributions} The author designed the study, implemented the computations, analysed the outcomes, and wrote the manuscript on riffle shuffles and cutoff.
+\paragraph{License} CC BY 4.0
+
+\small\raggedright
+\renewcommand{\refname}{References}
+\begin{thebibliography}{99}
+\setlength{\itemsep}{3pt}\setlength{\parskip}{0pt}
+\bibitem{ref1} Bayer, Dave; Diaconis, Persi (1992). Trailing the dovetail shuffle to its lair. \textit{Annals of Applied Probability}. \url{https://doi.org/10.1214/aoap/1177005705}
+\bibitem{ref2} Aldous, David; Diaconis, Persi (1986). Shuffling cards and stopping times. \textit{American Mathematical Monthly}. \url{https://search.worldcat.org/search?q=Shuffling+cards+and+stopping+times+Aldous+Diaconis}
+\bibitem{ref3} Diaconis, Persi; Fill, James Allen; Pitman, Jim (1992). Analysis of top to random shuffles. \textit{Combinatorics, Probability and Computing}. \url{https://search.worldcat.org/search?q=Analysis+of+top+to+random+shuffles}
+\bibitem{ref4} Chen, Guan-Yu; Saloff-Coste, Laurent (2013). The cutoff phenomenon for generalized riffle shuffles. \textit{Annals of Probability}. \url{https://search.worldcat.org/search?q=cutoff+phenomenon+generalized+riffle+shuffles+Chen+Saloff-Coste}
+\bibitem{ref5} Levin, David A.; Peres, Yuval; Wilmer, Elizabeth L. (2017). Markov Chains and Mixing Times. \textit{American Mathematical Society}. \url{https://search.worldcat.org/search?q=Markov+Chains+and+Mixing+Times+Levin+Peres+Wilmer}
+\bibitem{ref6} Sellke, Mark (2022). Cutoff for the asymmetric riffle shuffle. \textit{Annals of Probability}. \url{https://doi.org/10.1214/22-AOP1582}
+\bibitem{ref7} Chen, Ray; Ottolini, Andrea (2024). Cutoff in total variation for the shelf shuffle. \textit{arXiv}. \url{https://arxiv.org/pdf/2410.17345}
+\bibitem{ref8} Nestoridi, Evita (2019). Optimal strong stationary times for random walks on the chambers of a hyperplane arrangement. \textit{Annals of Applied Probability}. \url{https://arxiv.org/pdf/1706.00310}
+\end{thebibliography}
+\end{document}
