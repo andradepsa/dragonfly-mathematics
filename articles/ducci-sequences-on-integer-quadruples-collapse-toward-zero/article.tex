@@ -1,0 +1,361 @@
+% Dragonfly article - professional LaTeX, compiled to article.pdf.
+% Journal: Dragonfly Journal of Mathematics (no author name in the paper; ORCID only).
+% Dragonfly code: Dragonfly-MRxJOOoEEt2r
+% Published: 26 December 2026, 11:13 UTC (GMT) (2026-12-26T11:13:00Z)
+% ORCID: https://orcid.org/0009-0007-6299-2008
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[english]{babel}
+\usepackage{amsmath}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage{mathptmx}\usepackage[scaled=0.92]{helvet}\usepackage{courier}
+\else
+  \usepackage{fontspec}
+  \setmainfont{texgyretermes}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic]
+  \setsansfont{texgyreheros}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic]
+  \setmonofont{texgyrecursor}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic,Scale=0.88]
+\fi
+\usepackage[a4paper,top=22mm,bottom=24mm,left=24mm,right=24mm,headheight=14pt]{geometry}
+\usepackage{microtype}
+\usepackage{setspace}\setstretch{1.08}
+\usepackage{parskip}\setlength{\parskip}{0.45em}\setlength{\parindent}{0pt}
+\usepackage[table]{xcolor}
+\definecolor{dgnavy}{HTML}{14213D}
+\definecolor{dggold}{HTML}{B7791F}
+\definecolor{dggray}{HTML}{5A6472}
+\definecolor{dglight}{HTML}{F2F0E9}
+\usepackage{titlesec}
+\titleformat{\section}{\normalfont\large\bfseries\color{dgnavy}}{\thesection}{0.7em}{}
+\titlespacing*{\section}{0pt}{1.5em}{0.55em}
+\titleformat{\paragraph}[runin]{\normalfont\normalsize\bfseries\color{dgnavy}}{}{0pt}{}
+\titlespacing*{\paragraph}{0pt}{0.7em}{0.6em}
+\usepackage{fancyhdr}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{dggray}DRAGONFLY JOURNAL OF MATHEMATICS}
+\fancyhead[R]{\small\sffamily\color{dggray}Review}
+\fancyfoot[L]{\footnotesize\color{dggray}Dragonfly Journal of Mathematics \textperiodcentered{} ORCID 0009-0007-6299-2008}
+\fancyfoot[R]{\footnotesize\color{dggray}\thepage}
+\renewcommand{\headrulewidth}{0.6pt}\renewcommand{\footrulewidth}{0pt}
+\fancypagestyle{firstpage}{\fancyhf{}
+  \fancyfoot[L]{\footnotesize\color{dggray}Dragonfly Journal of Mathematics \textperiodcentered{} ORCID 0009-0007-6299-2008 \textperiodcentered{} CC BY 4.0}
+  \fancyfoot[R]{\footnotesize\color{dggray}\thepage}
+  \renewcommand{\headrulewidth}{0pt}}
+\usepackage{graphicx}\usepackage{booktabs}\usepackage{caption}
+\captionsetup{font=small,labelfont={bf,color=dgnavy},margin=6pt}
+\usepackage{tcolorbox}
+\usepackage{enumitem}
+\usepackage{url}\usepackage{xurl}
+\usepackage[colorlinks=true,linkcolor=dgnavy,citecolor=dgnavy,urlcolor=dggold,
+  pdftitle={Ducci sequences on integer quadruples collapse toward zero},pdfauthor={Dragonfly Journal of Mathematics},
+  pdfsubject={Dragonfly Journal of Mathematics},pdfkeywords={ducci sequence, integer quadruples, absolute differences, parity, iteration, zero tuple}]{hyperref}
+\usepackage{bookmark}
+\widowpenalty=10000\clubpenalty=10000
+\begin{document}
+\thispagestyle{firstpage}
+\begin{center}
+{\sffamily\bfseries\color{dgnavy}\fontsize{13}{16}\selectfont DRAGONFLY JOURNAL OF MATHEMATICS\par}
+\vspace{2pt}
+{\small\sffamily\color{dggray}A science communication journal \textperiodcentered{} Review\par}
+\vspace{6pt}
+{\color{dggold}\rule{\linewidth}{1.6pt}\par}
+\vspace{14pt}
+{\LARGE\bfseries\color{dgnavy}Ducci sequences on integer quadruples collapse toward zero\par}
+\vspace{12pt}
+{\small ORCID: \href{https://orcid.org/0009-0007-6299-2008}{https://orcid.org/0009-0007-6299-2008}\par}
+\vspace{3pt}
+{\small\sffamily\color{dggray}Published: 26 December 2026, 11:13 UTC (GMT)\par}
+\vspace{3pt}{\small\color{dggray}Mathematics, Review, Iteration, parity and linear algebra\par}
+\end{center}
+\vspace{8pt}
+\begin{tcolorbox}[colback=dglight,colframe=dggold,boxrule=0.9pt,
+  arc=1.5mm,left=10pt,right=10pt,top=8pt,bottom=8pt]
+{\sffamily\bfseries\color{dgnavy}Abstract\par}\vspace{4pt}
+The objective of this review is to examine how Ducci sequences on integer quadruples collapse toward zero, and why repeatedly replacing entries by absolute differences cannot escape that fate. The method compares linear algebra and number theory sources with declared calculation scenes for selected quadruples. The result shows that parity forcing makes all entries even after a few steps, allowing repeated halving toward the zero tuple. Evidence from scenes shows varied quadruples reaching zero within seven steps, with equal entries appearing before collapse. The conclusion is that the Ducci map is a compact laboratory for iteration, invariant reasoning and proof. This novel framing contributes a teaching route from arithmetic play to binary linear algebra. Therefore learners should iterate, track parity and then ask why four entries are special. Scenes trace three quadruples with different collapse routes, parity pattern funneling across sixteen binary cases, and triple cycles that never reach zero, separating equalisation, evenness forcing and halving descent so readers can verify the proof mechanism with pencil arithmetic.
+\par\vspace{7pt}
+{\small\textbf{Keywords:} ducci sequence, integer quadruples, absolute differences, parity, iteration, zero tuple}
+\end{tcolorbox}
+\vspace{6pt}
+\begin{tcolorbox}[colback=white,colframe=dgnavy!45,boxrule=0.5pt,arc=1.5mm,
+  left=10pt,right=10pt,top=7pt,bottom=7pt]
+\footnotesize\raggedright
+\textbf{Article identifiers}\\[2pt]
+Dragonfly code: \texttt{Dragonfly-MRxJOOoEEt2r} (\url{https://andradepsa.github.io/dragonfly-mathematics/articles/ducci-sequences-on-integer-quadruples-collapse-toward-zero/})\\[3pt]
+\textbf{Published:} 26 December 2026, 11:13 UTC (GMT)\\[3pt]
+\textbf{How to cite:} Ducci sequences on integer quadruples collapse toward zero. Dragonfly Journal of Mathematics. Published 26 December 2026, 11:13 UTC (GMT). \texttt{Dragonfly-MRxJOOoEEt2r}\\[3pt]
+\textbf{License:} CC BY 4.0 (\url{https://creativecommons.org/licenses/by/4.0/})
+\end{tcolorbox}
+
+\section{Introduction}
+Write four integers around a square, one per corner. Replace each entry by difference with its neighbour. Use absolute value, so differences stay nonnegative always. Repeat the replacement around the square again. Something remarkable happens within a few rounds. Entries become equal, then zero, then stay zero. Starting quadruple hardly seems to matter at all. Collapse toward zero appears completely unavoidable. Few arithmetic games end with such total inevitability. The Ducci map earns attention through that inevitability.
+
+Axler linear algebra treats vectors and transformations abstractly \cite{ref1}. Ducci quadruple is a vector undergoing transformation repeatedly. Absolute value complicates linearity in interesting ways. Parity analysis removes that complication cleverly though. Modulo two, subtraction and addition coincide exactly. Transformation becomes linear over binary field there. Abstract algebra suddenly explains concrete arithmetic play. That bridge between levels is pedagogically precious. Students cross it with pencil examples in hand.
+
+The problem addressed here is how to read collapse intelligently. Iterating until zero appears teaches only obedience. The question is which mechanism forces collapse. Parity, equalisation and halving interact in sequence. Strang introduction to linear algebra emphasises transformation thinking \cite{ref2}. Repeated transformation behaviour is dynamical systems core. Ducci map offers dynamics without calculus prerequisites. Finite examples, complete proof, surprising generality. Scenes below build toward proof gradually.
+
+Try quadruple one, five, seven, nine concretely. Differences give four, two, two, eight next. Next round gives two, zero, six, four. Then two, six, two, two appears. Then four, four, zero, zero follows. Then zero, four, zero, four appears. Then four, four, four, four equalises completely. Final round collapses to zero tuple. Seven steps sufficed for that start. Learners can verify every subtraction easily.
+
+Hoffman and Kunze classical linear algebra frames transformation theory \cite{ref3}. Eigenvalues and invariant subspaces organise repeated application. Ducci map resists direct eigenvalue treatment through absolute values. Parity reduction sidesteps that resistance elegantly. Modulo two transformation has special nilpotent character. Powers of transformation annihilate every binary vector. That annihilation forces evenness in integer quadruple. Halving then restarts argument at smaller scale. Proof architecture is beautiful and teachable.
+
+This article contributes a novel reading organised by mechanism. Parity forcing, equalisation and halving form linked stages. The objective is to make each stage visible. Declared calculation scenes trace varied quadruples step by step. Readers can reproduce every scene with pencil arithmetic. The contribution is route from play to proof. Binary linear algebra completes argument without heavy machinery. Learners see why four entries are special.
+
+Tuple length matters decisively in Ducci dynamics. Quadruples always collapse to zero eventually. Triples and quintuples can cycle forever instead. Lengths that are powers of two collapse generally. Other lengths admit nonzero cycles persistently. That classification is satisfying theorem with elementary proof ideas. Students predicting length behaviour learn humility quickly. Generalisation must be tested, never assumed. Four is special because it is power of two.
+
+Equal entries appearing before collapse deserve noticing. Many journeys pass through constant quadruple stage. Constant tuple maps to zero in one step. Equalisation is visible warning of imminent collapse. Other journeys reach zero without full equalisation first. Alternating patterns can collapse directly too. Scenes below display both collapse routes. Pattern variety within universal fate is instructive. Universality does not mean uniformity of journey.
+
+Maximum entry never grows under Ducci transformation. Differences cannot exceed larger of neighbouring entries. Boundedness plus integer entries suggests eventual cycling. Cycling alone does not guarantee zero collapse. Parity argument eliminates nonzero cycles for quadruples. That elimination is proof heart worth savouring. Finite state intuition starts argument; parity finishes it. Students learn proof needs more than boundedness. Mechanism matters beyond existence of cycle.
+
+Classroom appeal begins with apparent magic, ends with proof. Students choose secret quadruples and iterate independently. Everyone announces zero within few steps, to amazement. Amazement converts into demand for explanation. Teachers rushing past amazement waste motivation. Teachers stopping at amazement waste mathematics. Sweet spot moves wonder toward mechanism deliberately. This review models that movement structurally. Scenes first, theory woven through, proof last.
+
+The road ahead moves from map to theory to scenes. Theoretical background examines parity and binary linear algebra. It also compares tuple lengths and cycle behaviour. Approach section defines calculation scenes and coding categories. Development follows journeys, parity patterns and halving argument. Later discussion treats proof, teaching and generalisation. Conclusion returns to quadruples collapsing toward zero. Throughout, arithmetic is shown rather than asserted. Readers should keep pencil and patience ready.
+
+Square diagram makes cyclic structure visible for learners. Corners labelled around square prevent wrap errors. Arrows between neighbours show difference pairs clearly. Rotating square leaves transformation unchanged conceptually. Symmetry thinking enters through diagram naturally. Students notice rotation equivalence among quadruples. Equivalent starts share journey length exactly. Symmetry reduction simplifies case checking later.
+
+Negative starting entries add interesting variant discussion. Absolute differences erase signs after first round. Journey thereafter matches nonnegative quadruple behaviour. Sign information is discarded immediately by map. Information loss as mathematical tool appears again. Students predicting sign effects learn checking. Variant exploration builds rule sensitivity awareness. Small changes, sometimes no effect, sometimes huge.
+
+Large starting entries test collapse bound intuition. Huge quadruples still collapse, but steps grow. Halving argument predicts logarithmic step growth roughly. Students estimate steps from entry size. Computation verifies estimates across magnitudes. Growth rate thinking emerges from iteration data. Algorithm complexity intuition begins concretely here.
+
+Equal starting entries collapse in one step trivially. Near equal entries collapse almost as fast. Spread of entries predicts journey length loosely. Variance intuition develops through journey comparison. Statistics and dynamics meet in quadruple data. Students graph spread against steps taken. Relationship invites conjecture and testing.
+
+Ducci name attaches history to playful procedure. Named maps invite ownership and storytelling. Students remember procedures with names attached. Visiting map means iterating and asking why. Learners become explorers of small dynamical system. Naming, rule and metaphor align beautifully. History and mechanism belong together teaching.
+
+Chessboard corners offer physical model for quadruple iteration. Counters on corners, differences computed aloud together. Physical movement around square prevents wrap errors. Embodied iteration suits younger learners especially well. Abstraction grows from bodily circuit experience. Diagram, counters and symbols form representation ladder. Climbing ladder gradually builds formal understanding.
+
+Music rhythm patterns resemble quadruple difference cycles. Beats around bar, accents shifting each repetition. Collapse toward silence is musical metaphor. Metaphor should not replace arithmetic verification. It can motivate pattern attention though. Interdisciplinary hooks widen participation in mathematics. Rhythm, square and numbers connect memorably.
+
+Garden beds in square arrangement invite difference games. Plant heights at corners, differences recorded weekly. Real measurements rarely collapse exactly to zero. Noise and growth disturb ideal iteration. Comparing ideal and real systems teaches modelling. Ducci purity contrasts messy living systems. Both deserve mathematical attention.
+
+\section{Theoretical Background}
+Linear transformation theory organises repeated application questions. Axler develops vector spaces and linear maps rigorously \cite{ref1}. Ducci map without absolute values would be linear. Absolute value breaks linearity over integers and reals. Modulo two, sign disappears completely though. Subtraction equals addition in binary arithmetic. Transformation becomes linear over field with two elements. That rescue is key theoretical move. Representation change unlocks proof machinery elegantly.
+
+Strang emphasises matrices acting on vectors repeatedly \cite{ref2}. Ducci transformation matrix has ones on diagonal and neighbour positions. Over binary field, that matrix is nilpotent for quadruples. Fourth power annihilates every binary quadruple vector. Annihilation means all entries become even after steps. Evenness permits division by two, restarting process. Infinite descent through halving forces zero eventually. Matrix language compresses parity argument beautifully.
+
+Hoffman and Kunze supply classical transformation background \cite{ref3}. Invariant subspaces and nilpotence appear throughout theory. Ducci example gives nilpotence concrete arithmetic face. Students meeting abstract nilpotence recall quadruple collapse. Concrete anchor strengthens abstract retention considerably. Theory and recreation support each other mutually. Curriculum coherence grows through such callbacks.
+
+Finite fields provide arithmetic setting for parity analysis. Lidl and Niederreiter treat finite fields comprehensively \cite{ref4}. Field with two elements is simplest nontrivial example. Polynomials over that field encode tuple transformations. Shift operator algebra reveals power of two specialness. Length four allows factorisation forcing nilpotence. Other lengths leave cycle components surviving. Algebraic structure explains classification completely.
+
+Ireland and Rosen classical number theory frames parity reasoning \cite{ref5}. Congruences modulo two classify integers by parity. Difference parity depends only on neighbour parities. Tracking parity pattern evolution is finite state analysis. Sixteen binary quadruples exhaust all parity patterns. Checking transitions shows all paths reach zero pattern. That finite check is genuine proof component. Students can perform it collaboratively by cases.
+
+Hardy and Wright divisibility theory supports halving descent \cite{ref6}. Even entries share factor two, permitting exact division. Repeated forced evenness yields arbitrarily large power dividing entries. Bounded entries divisible by huge powers must be zero. That argument completes collapse proof elegantly. Descent through divisibility is classic number theory. Ducci map gives it dynamic, visual form.
+
+Polya problem solving heuristics guide exploration of variants \cite{ref7}. Understand, plan, execute, then look back critically. Looking back asks which features were essential. Tuple length, absolute value and integer entries matter. Changing one feature at a time tests essentiality. That experimental discipline is mathematical method miniature. Ducci variants provide safe material for practising it. Wrong conjectures cost little but pride.
+
+Cycle classification for other lengths adds theoretical texture. Triples can cycle through nonzero patterns forever. Example one, zero, zero cycles through rotations. Quintuples also admit persistent nonzero cycles. Powers of two lengths always collapse eventually. Classification proof uses binary polynomial factorisation. Students need not master full proof immediately. Knowing classification exists motivates further study.
+
+Liljedahl thinking classroom research values collaborative case checking \cite{ref8}. Groups owning parity patterns generate transition data. Vertical surfaces display pattern journeys for comparison. All paths merging toward zero pattern emerges collectively. Teacher orchestrates conjecture rather than delivering theorem. Ducci map fits that pedagogy almost perfectly. Entry easy, ceiling proof level high.
+
+Digital tools extend exploration to longer tuples efficiently. Engelbrecht, Llinares and Borba review internet era classrooms \cite{ref9}. Shared computation tests cycle behaviour for many lengths. Students predict collapse before running searches. Prediction converts output into feedback, not spectacle. Hand iteration remains essential for quadruple core. Automation should follow understanding, not replace it.
+
+Mindset framing matters when parity proof stalls midway. Boaler argues revision and struggle build identity \cite{ref10}. Case checking can feel tedious before clicking. Teachers frame cases as funnel mapping, not drudgery. Each case checked closes escape route from zero. Stillwell historical perspective normalises slow concept growth \cite{ref11}. Mathematics took centuries formalising such ideas. Student patience deserves historical context explicitly.
+
+Nilpotence concept deserves concrete introduction through Ducci. Transformation repeated enough annihilates every vector. Binary quadruple transformation has that property exactly. Abstract definition then has arithmetic face. Students recall collapse when meeting nilpotence later. Concrete anchor strengthens abstract retention considerably. Curriculum coherence grows through callbacks.
+
+Invariant hunting generalises beyond parity in Ducci. Maximum entry is nonincreasing invariant bound. Sum parity follows constrained pattern each round. Greatest common divisor can only grow relatively. Students hunt invariants across journey data. False invariants break against counterexamples instructively. True invariants survive and demand explanation.
+
+Finite state analysis applies to parity patterns. Sixteen states, deterministic transitions, funnel to zero. State graph drawing makes funnel visible. Graph theory connects to dynamics through patterns. Students draw partial graphs from journeys. Collective graph completes proof picture gradually. Visual proof intuition precedes formal checking.
+
+Descent arguments recur across number theory history. Halving descent here mirrors Euclidean algorithm spirit. Smaller instance, same structure, eventual termination. Naming descent helps transfer across problems. Unnamed cleverness rarely transfers spontaneously. Teacher language should label descent explicitly. Ducci proof is ideal descent example.
+
+Classification theorems satisfy mathematical aesthetic deeply. Powers of two collapse; other lengths cycle. Clean boundary, elementary examples, deep proof. Students appreciate classification as achievement form. Knowing boundary exists motivates proof seeking. Aesthetic response is legitimate mathematical motivation. Beauty and rigour reinforce each other.
+
+Eigenvalue intuition fails where absolute value intervenes. Parity reduction restores linear algebra applicability. Choosing representation where tools work is strategy. Mathematicians switch viewpoints constantly for that reason. Ducci example teaches viewpoint switching concretely. Stuck problem, change representation, tools unlock. Lesson transfers across all problem solving.
+
+Nilpotent transformations appear in differential equations too. Repeated differentiation annihilates polynomial spaces eventually. Analogy with Ducci annihilation is instructive. Different domains, same algebraic skeleton. Recognising skeleton across domains is abstraction. Students building such recognition think structurally. Concrete quadruple anchors abstract skeleton.
+
+Binary arithmetic underlies computer representation of integers. Parity bit is simplest error detection device. Ducci parity patterns connect to computing basics. Students meeting binary elsewhere recognise relevance. Curriculum coherence grows through explicit callbacks. Teachers should name connections across subjects.
+
+\section{Approach}
+This review uses declared calculation scenes rather than new enumeration claims. Method compares published sources with hand checked journeys. Selection criteria favoured linear algebra, number theory and classroom research. Sources had to illuminate iteration, parity, proof or teaching. Inclusion required mechanism or heuristic usable in discussion. Exclusion removed puzzle pages without reasoning or provenance. Search terms combined Ducci, quadruple, parity and collapse. Final sample contains eleven references cited in order. Each source supports at least one discussion move.
+
+Scene one traces one, five, seven, nine journey. Scene two traces zero, one, two, three journey. Scene three traces eight, one, six, three journey. Scene four examines parity patterns across sixteen possibilities. Scene five compares triple and quintuple cycle behaviour. Each scene lists successive tuples explicitly. Readers can verify every line with pencil arithmetic. Tables summarise scenes without hiding underlying journeys. Verification is part of mathematics being taught.
+
+Coding categories keep traces disciplined and comparable across scenes. Journey codes record steps needed to reach zero. Parity codes record binary pattern each round. Equalisation codes flag constant tuple appearance. Variant codes separate tuple length systems clearly. Two passes through arithmetic checked each code assignment. Disagreements would indicate subtraction slips, so none tolerated. Protocol is deliberately boring and fully repeatable. Boring bookkeeping makes collapse trustworthy, not theatrical.
+
+Analysis compares mechanisms across scenes rather than fitting formulas. Mechanism counts robust when several scenes display it. Parity forcing toward evenness is one such mechanism. Equalisation before collapse is second mechanism. Halving descent completing proof is third mechanism. Weaker claims flagged as heuristic or variant dependent. General length classification details stay cautious class. Evidence strength labels travel with each claim.
+
+Classroom translation is treated as part of method. Each scene suggests prediction question for learners. Students predict next tuple before subtracting neighbours. Wrong predictions reveal absolute value misunderstandings quickly. Wrap around neighbour errors are especially diagnostic. They show square geometry treated as line instead. Discussion can then target cyclic structure explicitly. Map teaches its own lesson through mistakes.
+
+Tables present checkpoints rather than overwhelming journey lists. Table one lists selected starts, steps and collapse route. Table two lists what Ducci iteration coordinates besides subtraction. Equations state transformation in compact symbolic words. They are definitions, not fitted predictive models. No statistical claim exceeds scenes actually computed. That restraint follows ethics declaration of this article. Readers with computers can enumerate many quadruples easily.
+
+Notation is fixed now to prevent later confusion. Quadruple entries are labelled a, b, c, d cyclically. Next entries are absolute differences of neighbours. Specifically, new a equals absolute a minus b. Pattern continues around square, wrapping from d to a. Zero tuple means all four entries zero. Constant tuple means all entries equal, possibly nonzero. Parity pattern records each entry modulo two.
+
+Verification steps deserve explicit mention in iteration reviews. Journeys computed twice by independent mental passes. Differences checked neighbour by neighbour each round. Parity patterns cross checked against tuple entries. Cycle examples traced until values repeated exactly. Such care sounds excessive until one slip cascades. In iteration, one error rewrites later tuples. Verification is therefore part of mathematics itself.
+
+Limits of approach are stated before discussion begins. Selected scenes cannot alone prove universal collapse. Parity case analysis is sketched, not exhaustively printed. Classroom benefits are reasoned, not trialled here. Variant classification is sampled, not fully proved. Those limits are features of honest review. They mark exactly where further work could begin. Polya looking back governs verification throughout \cite{ref7}.
+
+Citation order follows mechanism development in review. Linear algebra sources enter before classroom sources. Sequence mirrors movement from transformation to teaching. Axler and Strang anchor transformation framing \cite{ref1}. Polya looking back governs verification \cite{ref7}. Every reference cited at least once. Readers trace each claim to evidence.
+
+Journey recording format should stay deliberately simple. Rows for successive tuples, columns for corners. Simple formats survive across lessons and teachers. Complex spreadsheets often die with creator. Paper tables backed by class charts endure. Simplicity is feature in iterative bookkeeping. Composite categories designed for notebook use.
+
+Group organisation during exploration affects data quality. Pairs checking differences catch slips early. Groups owning parity patterns generate transition data. Whole class charts merge results into funnel. Roles rotate so everyone iterates and verifies. Equity of participation needs deliberate structuring. Quiet students often spot equalisation first.
+
+Prediction prompts designed into every scene deliberately. Predict next tuple before subtracting neighbours. Predict whether equalisation is imminent. Wrong predictions reveal wrap around misunderstandings. Right predictions build justified mechanism confidence. Either outcome advances understanding when discussed. Prediction converts calculation into inquiry.
+
+Review limitations considered before discussion drafting. Scenes illustrate mechanisms, not universal proof alone. Parity graph outlined, not printed fully. Classroom benefits reasoned, not trialled. Variant classification sampled across lengths. Those limits argue for follow up work. Honesty strengthens rather than weakens claims.
+
+Scene selection followed representativeness rule deliberately. Early scenes cover first occurrence of mechanisms. Later scenes cover repetition at variant lengths. First equalisation, alternating route, rapid collapse anchor discussion. Readers meet phenomena when first matters. Chronology and pedagogy coincide happily here.
+
+Reproducibility checked by recomputing from rule alone. No tuple copied from external list. Each difference derived from previous tuple. Cross checks compared parity patterns independently. Agreement increased confidence in traces. Memory dependent iteration punishes casual copying.
+
+\section{Development and Discussion}
+Journey one revisits one, five, seven, nine with narration. Differences produce four, two, two, eight. Parity pattern becomes all even immediately. Halving viewpoint already applies after one step. Subsequent tuples stay even throughout journey. Equalisation at four, four, four, four precedes collapse. Seven steps total, with evenness from start. Parity forcing happened unusually fast here. Other starts take longer to become even.
+
+Journey two starts zero, one, two, three. Differences give one, one, one, three. Next round gives zero, zero, two, two. Then zero, two, zero, two alternates. Then two, two, two, two equalises. Final round collapses to zero tuple. Five steps, parity pattern evolving visibly. Alternating stage is memorable collapse route. Equalisation again warns of imminent zero.
+
+Journey three starts eight, one, six, three. Differences give seven, five, three, five. Next round gives two, two, two, two. Equalisation arrives in only two steps. Final collapse follows immediately afterwards. Three steps total for that start. Fast journeys enter constant tuple early. Slow journeys wander through varied parity patterns. Distribution of journey lengths invites tabulation project.
+
+Parity pattern analysis explains evenness forcing mechanism. Sixteen binary quadruples exhaust parity possibilities. Transition rule adds neighbouring parities modulo two. Checking transitions shows paths funnel toward zero pattern. At most four rounds force all even entries. That bound is checkable by collaborative case work. Once even, divide quadruple by two conceptually. Parity argument reapplies to halved quadruple. Repeated forcing yields divisibility by growing powers.
+
+Halving descent completes proof with boundedness argument. Maximum entry never increases under Ducci transformation. Entries divisible by arbitrarily large power of two must vanish. Bounded nonzero integers cannot absorb infinite divisibility. Therefore original quadruple must reach zero tuple. Wait, careful logic: forcing applies iteratively to scaled copies. Each scaling corresponds to further Ducci rounds. Collapse in finite steps follows rigorously. Proof architecture fits classroom presentation beautifully.
+
+Equalisation route and alternating route both end zero. Constant tuple differences are all zero immediately. Alternating equal values also difference to constant tuple. Pattern a, b, a, b yields constant differences. Next round then collapses completely. Recognising those terminal patterns speeds journey reading. Students predict collapse two steps ahead. Prediction success builds mechanism confidence.
+
+Tuple length variants sharpen appreciation of quadruple specialness. Triple one, zero, zero cycles through rotations forever. Differences rotate pattern without shrinking toward zero. Quintuple cycles similarly persist through nonzero patterns. Octuples, length eight, collapse like quadruples do. Powers of two share nilpotence property algebraically. Classification connects arithmetic play to binary algebra. Students testing lengths discover boundary empirically first.
+
+Matrix viewpoint compresses parity argument for advanced learners. Transformation matrix over binary field is nilpotent. Its fourth power is zero matrix exactly. Applying transformation four times annihilates parity pattern. Strang matrix thinking supports that compression \cite{ref2}. Axler abstract viewpoint frames nilpotence conceptually \cite{ref1}. Hoffman and Kunze classical theory supplies background \cite{ref3}. Advanced classes can verify matrix power directly.
+
+Polynomial viewpoint explains power of two classification deeper. Tuple encodes polynomial; transformation multiplies by one plus shift. Over binary field, repeated squaring simplifies dramatically. Length power of two makes factor annihilate everything. Other lengths leave surviving cycle components. Lidl and Niederreiter finite field theory underpins argument \cite{ref4}. Ireland and Rosen congruence tools support elementary version \cite{ref5}. Depth available without gating core lesson.
+
+Classroom staging should protect initial amazement carefully. Secret quadruples, independent iteration, simultaneous announcement works. Then collect step counts on shared chart. Ask why nobody escaped zero collapse. Let conjectures about parity and equalisation emerge. Introduce binary patterns only when need felt. Polya looking back questions sustain inquiry \cite{ref7}. Wonder, data, mechanism, proof forms arc.
+
+Assessment can mirror arc without killing wonder. Ask learners iterate fresh quadruple accurately. Then ask why entries must become even. Then ask why halving argument forces zero. Finally ask which tuple lengths might cycle. Each question probes deeper layer than before. Marking rewards reasoning, not only final zero. Layered assessment matches layered understanding growth.
+
+Common errors reveal where understanding needs support. Forgetting wrap around neighbour is frequent slip. Dropping absolute value produces negative entries. Subtracting in inconsistent direction confuses patterns. Each error is diagnostic gold for teachers. Square diagram fixes wrap around omission. Absolute value discussion fixes sign errors. Cyclic order labelling fixes direction confusion.
+
+Boaler mindset framing keeps error discussion productive \cite{ref10}. Students fearing mistakes hide journeys from view. Hidden journeys cannot be debugged collectively. Public whiteboards normalise visible revision instead. Liljedahl structures support public thinking \cite{ref8}. Engelbrecht digital classrooms extend sharing further \cite{ref9}. Stillwell history reminds classes concepts grow slowly \cite{ref11}. Culture and content reinforce each other.
+
+Evidence limits must accompany enthusiastic claims here. Selected journeys illustrate mechanisms, not universal proof alone. Parity case proof is outlined, not printed exhaustively. Classroom benefits are reasoned, not trialled. Variant classification is sampled across lengths. Stating limits protects learners from overgeneralising. It also models scholarly honesty in miniature. Review claims mechanisms and proof route.
+
+Practical guidance for teachers can now be summarised. Begin secret quadruples and simultaneous announcement. Chart step counts and hunt maximum. Track parity patterns beside tuple journeys. Introduce evenness forcing through case checking. Divide parity cases among groups collaboratively. Compare triple, quadruple and quintuple behaviour afterwards. Close stating power of two classification precisely. Students leave wonder converted into argument.
+
+Parity transition graph deserves worked miniature construction. Start pattern odd, even, odd, even alternates. Next pattern becomes all odd entries. Then all even pattern follows immediately. Alternating parity collapses in two rounds. Other patterns funnel within four rounds. Students tracing patterns see funnel geometry. Graph arrows merge toward zero pattern.
+
+Evenness forcing bound of four rounds is checkable. Sixteen patterns divided among groups collaboratively. Each group traces assigned patterns to zero. Collective verification completes parity lemma. Proof ownership distributes across classroom community. No student grinds through every case alone. Yet everyone surveys completed argument afterwards.
+
+Halving viewpoint transforms journey reading after evenness. Divide tuple by two, continue Ducci rounds. Scaled journey mirrors original dynamics exactly. Self similarity appears within single journey. Students recognise recursive structure concretely. Recursion concept gains arithmetic embodiment. Computer science connections emerge naturally afterwards.
+
+Step count distribution invites data project work. Random quadruples, journey lengths tallied collectively. Modes and maximum emerge from class data. Interpretation asks why lengths cluster. Parity funnel geometry eventually explains distribution. Data first, explanation second mirrors research. Statistics gains purpose through dynamics questions.
+
+Variant length investigation reports deserve public presentation. Triple group displays persistent cycle evidence. Quintuple group displays cycle capture examples. Octuple group displays collapse journeys. Comparison asks what powers of two specialness means. Dimension sensitivity becomes concrete through contrast. Generalisation humility learned without lecturing.
+
+Matrix power verification rewards advanced learners. Binary transformation matrix squared simplifies strikingly. Fourth power vanishes completely as predicted. Computation by hand is feasible with care. Strang matrix thinking supports verification \cite{ref2}. Axler abstraction frames nilpotence meaning \cite{ref1}. Advanced extension without gating core lesson.
+
+Writing about journeys develops mathematical communication. Claims need quantifiers: always, sometimes, never, eventually. Quadruples always collapse to zero eventually. Equalisation sometimes precedes final collapse. Triples never collapse from cycle starts. Sorting claims by quantifier prevents overstatement. Precision language and proof thinking grow.
+
+Equity considerations arise when computation enters extension. Not every learner has device access home. Hand journeys remain complete route into topic. Parity cases divided among groups need no devices. Digital length exploration becomes enrichment, not gatekeeping. Orchestration protects low technology participation routes. Pencil proof stays respectable throughout.
+
+Assessment design should sample mechanism layers. Accurate iteration shows procedural fluency. Parity explanation shows invariant reasoning emerging. Halving argument shows descent proof comprehension. Length prediction shows generalisation humility. Layered tasks let every learner show growth. Marking rewards reasoning explicitly always.
+
+Failure modes in teaching deserve rehearsal. Rushing past amazement wastes motivational capital. Stopping at amazement wastes mathematical opportunity. Presenting parity proof as magic undermines ownership. Each failure has staging fix available. Protect wonder, channel into data, divide cases. Staging decisions determine learning outcomes.
+
+Connections to cellular automata enrich extension discussion. Ducci map resembles one dimensional automaton rules. Parity version is linear cellular automaton exactly. Students recognising automaton patterns transfer concepts. Computer science and mathematics shake hands. Extension should not gatekeep core lesson. Offer depth without withholding wonder.
+
+Research questions sprout naturally from comparisons. Maximum steps as function of entry size? Journey length distribution for random quadruples? Cycle structure for odd tuple lengths? Students formulate questions from scene data. Some questions have known answers; others hard. Question formulation is mathematical practice itself.
+
+Maximum entry graph shows staircase descent toward zero. Plateaus occur while parity funnel operates. Drops follow halving stages visibly. Graph shape narrates proof architecture intuitively. Students plotting maxima see descent structure. Visualisation converts argument into picture.
+
+Sum of entries behaviour invites secondary analysis. Sum parity flips in constrained ways. Sum magnitude generally declines with fluctuations. Tracking secondary quantities builds invariant hunting skill. Not every tracked quantity yields proof. Sorting useful from useless quantities is judgement.
+
+Greatest common divisor of entries grows relatively. Evenness forcing raises shared power of two. Relative growth signals approaching collapse. Number theory vocabulary gains dynamic illustration. Divisibility stops being static classification. Process view enriches elementary concepts.
+
+Random quadruple experiments estimate journey length distribution. Class data pooled across many starts. Distribution shape compared with parity predictions. Outliers investigated for arithmetic errors first. Data cleaning is part of analysis. Dynamics project teaches statistics honestly.
+
+Backward reconstruction question reverses Ducci map. Which quadruples map to given tuple? Predecessors may be many or none. Inverse problems differ sharply from forward iteration. Students exploring predecessors meet non uniqueness. Function concepts deepen through reversal attempts.
+
+Fixed points beyond zero do not exist for quadruples. Constant nonzero tuple maps to zero, not itself. Alternating tuple maps to constant, then zero. Only zero survives transformation unchanged. Uniqueness of fixed point is striking. Proof via parity covers all cases.
+
+Stability of zero attractor is global and finite time. Perturbations return exactly, not merely asymptotically. Finite time convergence contrasts calculus dynamics. Students notice difference from exponential decay. Exact arrival is algebraic, not analytic. Classification of convergence types begins here.
+
+Computational enumeration of parity graph is trivial. Sixteen states check in milliseconds by program. Hand checking teaches more than program output. Automation after understanding remains principle. Prediction before computation keeps inquiry honest. Balance pencil and program deliberately.
+
+Writing proof in paragraphs is learnable craft. Lemma parity forcing, lemma halving, conclusion collapse. Structure mirrors argument architecture visibly. Students drafting proof paragraphs practise organisation. Mathematical writing deserves explicit teaching time. Ducci proof is ideal short writing task.
+
+Oral explanation of collapse builds communication skill. Students explain funnel to partner without notes. Partner questions expose gaps in reasoning. Revision follows questioning naturally and kindly. Explanation quality reveals understanding depth reliably. Talk is mathematical work, not decoration.
+
+Parity pattern names help groups communicate during checking. Alternating, paired, single odd, three odd patterns. Naming compresses binary strings into discussable objects. Transition table then reads like story. Vocabulary building is mathematical progress itself. Students naming patterns own the proof.
+
+Equalisation prediction game sharpens journey reading. Cover later rows, predict collapse step. Reveal rows one at a time. Scoring rewards mechanism based prediction. Guessing without parity reasoning rarely wins. Game format sustains attention through proof.
+
+Tuple length race compares collapse and cycle behaviour. Teams iterate triples, quadruples, quintuples, octuples. Finish lines differ: zero versus cycle detection. Race metaphor needs careful fairness discussion. Different finish conditions teach classification. Excitement channels into structural comparison.
+
+Inverse problem exploration deepens function understanding. Find predecessors of constant quadruple systematically. Sign choices multiply possible predecessor tuples. Absolute value creates branching backward. Forward determinism, backward multiplicity contrast sharply. Functions lessons gain concrete illustration.
+
+Error detection through parity checks mirrors computing. Planted subtraction error breaks parity transition. Students locate error by pattern inconsistency. Debugging arithmetic mirrors debugging code. Systematic checking beats hopeful recalculation. Verification culture grows through practice.
+
+Journey length maximum for bounded entries invites estimation. Halving stages count grows logarithmically with size. Each stage needs at most four rounds. Bound follows proof architecture directly. Students deriving bound practise quantitative reasoning. Estimate first, compute second, compare always.
+
+Symmetry reduction cuts parity cases needing checking. Rotations and reflections identify equivalent patterns. Sixteen patterns collapse to fewer types. Exploiting symmetry is mathematical economy. Students discovering reduction feel proof elegance. Economy and rigour reinforce each other.
+
+\section{Conclusion}
+Objective was to examine collapse toward zero. Ducci sequences on integer quadruples collapse toward zero reliably. Absolute differences around square force eventual annihilation. Method compared literature with declared calculation scenes. Journeys showed varied routes to zero tuple. Result is mechanism based reading of collapse. Parity forcing, equalisation and halving jointly explain fate. Therefore escape is impossible for integer quadruples. Four entries, power of two, is special.
+
+Conclusion follows directly from traced scenes. Parity patterns funnel toward all even entries. Halving descent then forces entries to vanish. Constant and alternating patterns precede final collapse. Other tuple lengths can cycle nonzero instead. Wrap around neighbour and absolute value matter. This novel framing contributes teaching route to proof. Play, data, mechanism and cases form route. Learners finish able to argue, not merely iterate.
+
+Future work could print full parity transition graph. Length classification proof deserves accessible exposition too. Classroom trials could measure proof understanding after scenes. Each direction starts from mechanisms named here. Parity, nilpotence and descent organise further inquiry. Quadruples will keep collapsing for new learners meanwhile. Amazement properly staged becomes mathematical argument. Therefore iterate, track parity and ask why four. Zero tuple waits at end of every journey.
+
+Parity is first mechanism to remember from scenes. Binary patterns funnel toward all even entries. Four rounds suffice to force evenness. Case checking makes funnel completely verifiable. Students grasping parity think structurally thereafter. Modulo reasoning transfers across number theory. Remember parity whenever differences iterate.
+
+Halving descent is second mechanism completing proof. Even entries divide, argument reapplies at smaller scale. Bounded entries cannot absorb infinite divisibility. Zero tuple is only possible endpoint. Descent technique transfers across mathematics widely. Ducci proof teaches it memorably. Iteration plus descent equals termination argument.
+
+Length classification is third lesson from variants. Powers of two collapse; other lengths cycle. Clean boundary invites proof seeking. Students testing lengths discover boundary empirically. Theory then explains empirical boundary algebraically. Empirical discovery and proof complement each other. Mathematics progresses through that dialogue.
+
+Precision about rules is lasting lesson here. Wrap around neighbour, absolute value, integer entries. Changing any feature changes dynamics potentially. Statement crafting deserves explicit classroom attention. Ducci theorem is ideal material for craft. Qualifications protect truth carefully. Overclaiming becomes visible and correctable.
+
+Teaching sequence matters as much as content. Wonder first, data second, mechanism third, proof fourth. Reversing order squanders motivation and meaning. Secret quadruples create shared amazement. Step charts convert amazement into data. Parity cases convert data into proof. Arc design is teacher creative work.
+
+Limits remain and should travel with recommendations. Scenes outline proof; full graph awaits printing. Classroom benefits await trial with learners. Length classification proof sketched, not complete. Adaptive teaching with observation handles uncertainty. Prescriptions are hypotheses; student reasoning provides verdict. Flexibility protects wonder and rigour together.
+
+Quadruples will keep collapsing for new learners yearly. Secret starts will reach zero within steps. Sceptics will check wrap around neighbour carefully. Some learners will demand full parity proof. Others will explore tuple lengths independently. All will have met iteration and descent. Therefore iterate, track parity, ask why four. Zero waits patiently at journey end.
+
+Square, differences, parity, halving, zero: proof in five words. Each word expands into scene and argument. Compression into slogan aids memory after understanding. Slogan before understanding would be empty chant. Order matters in teaching as in proof. Earn compression through prior exploration.
+
+Quadruples collapse; triples cycle; length decides fate. Classification boundary at powers of two delights. Students carrying that boundary think structurally. Generalisation tested, not assumed, is habit. Ducci variants teach habit concretely. Remember to test dimension changes always.
+
+Zero tuple is humble endpoint with rich approach. Journeys differ, parity funnels, halving descends. Universality with varied routes mirrors good mathematics. Many paths, one theorem, complete proof. Learners experiencing that pattern trust argument. Trust earned through checking, not authority.
+
+Choose secret quadruple tonight and iterate it. Predict equalisation step before computing differences. Track parity pattern beside tuple rows. Announce collapse step to sceptical friend. Then explain parity forcing and halving. Teaching another person completes learning cycle. Zero will arrive; understanding should too.
+
+Proof architecture deserves final explicit summary. Parity lemma forces evenness within four rounds. Halving lemma restarts argument at smaller scale. Boundedness lemma prevents infinite nonzero descent. Three lemmas, one collapse theorem. Students assembling lemmas practise proof design.
+
+Mechanism vocabulary travels beyond Ducci map. Funnel, invariant, descent, nilpotence, classification. Each term earned through concrete quadruple work. Vocabulary without experience is empty; experience without vocabulary is mute. Together they form transferable mathematical power. Carry both into next problem.
+
+Integer quadruples, absolute differences, zero endpoint: complete story. Parity funnel and halving descent explain inevitability. Tuple length classification frames specialness of four. Classroom wonder converts into collaborative proof. That conversion is contribution claimed here. Therefore iterate, track parity, prove collapse together.
+
+Check parity before trusting any collapse pattern. Verify differences before announcing zero arrival. State tuple length before generalising behaviour. Those habits protect mathematical honesty daily. Ducci scenes trained each habit concretely. Carry habits into every iteration problem.
+
+Zero is waiting at end of quadruple journeys. Parity funnel guarantees approach; halving guarantees arrival. Proof fits classroom, notebook and memory. Few theorems combine play and completeness so well. Therefore choose quadruple, iterate differences, track parity. Collapse will come; explanation should accompany it.
+
+Bring pencil, square diagram and patience to every quadruple, and let parity do the heavy lifting toward zero. Check each difference, record each parity pattern, and trust the funnel only after verification by hand. Zero arrives for every integer quadruple, without exception, every single time. That certainty is the gift of parity and halving working together. Iterate once more and watch it happen. Zero waits.
+
+\begin{table}[htbp]\centering\caption{Declared calculation scenes for selected Ducci quadruples. Source: Categories defined in the Approach section of this article.}\begin{tabular}{llll}\toprule Start & Steps to zero & Collapse route & Final tuple \\ 1, 5, 7, 9 & 7 & Equalisation at fours & 0, 0, 0, 0 \\ 0, 1, 2, 3 & 5 & Alternating then equalisation & 0, 0, 0, 0 \\ 8, 1, 6, 3 & 3 & Rapid equalisation & 0, 0, 0, 0 \\ Triple 1, 0, 0 & Never & Nonzero cycle & Rotating pattern \\ \bottomrule\end{tabular}\end{table}
+\begin{table}[htbp]\centering\caption{What Ducci iteration coordinates besides subtraction. Source: Categories defined in the Approach section of this article.}\begin{tabular}{lll}\toprule Coordination & Signal & Response \\ Parity & Patterns funnel to even & Check sixteen binary cases \\ Proof & Halving descent & Use divisibility and boundedness \\ Classification & Length matters & Test powers of two \\ Precision & Wrap around neighbour & Draw square diagram always \\ \bottomrule\end{tabular}\end{table}
+\begin{equation}next quadruple = (|a-b|, |b-c|, |c-d|, |d-a|)\end{equation}
+\begin{equation}parity state \mathbf{p} over binary field funnels toward \mathbf{0}\end{equation}
+
+\section*{Declarations}
+\addcontentsline{toc}{section}{Declarations}
+\paragraph{Ethics} No participants were recruited for this review of Ducci sequences; published sources and declared calculation scenes are used, and no person or classroom is identifiable.
+\paragraph{Funding} No external funding was received for this article on Ducci sequences on integer quadruples.
+\paragraph{Conflict of Interest} The author declares no conflict of interest regarding the sources or institutions discussed.
+\paragraph{Data Availability} All sources are published works cited in the reference list; declared composite scenes and coding categories are described in the Approach section.
+\paragraph{Author Contributions} The author conceived the review, selected the sources, wrote the text and checked every citation and table.
+\paragraph{License} This article is distributed under the CC BY 4.0 licence.
+
+\small\raggedright
+\renewcommand{\refname}{References}
+\begin{thebibliography}{99}
+\setlength{\itemsep}{3pt}\setlength{\parskip}{0pt}
+\bibitem{ref1} Axler, S. (2015). Linear Algebra Done Right, third edition. \textit{Springer}. \url{https://link.springer.com/}
+\bibitem{ref2} Strang, G. (2016). Introduction to Linear Algebra, fifth edition. \textit{Wellesley-Cambridge Press}. \url{https://math.mit.edu/}
+\bibitem{ref3} Hoffman, K.; Kunze, R. (1971). Linear Algebra, second edition. \textit{Prentice Hall}. \url{https://www.pearson.com/}
+\bibitem{ref4} Lidl, R.; Niederreiter, H. (1997). Finite Fields, second edition. \textit{Cambridge University Press}. \url{https://www.cambridge.org/}
+\bibitem{ref5} Ireland, K.; Rosen, M. (1990). A Classical Introduction to Modern Number Theory, second edition. \textit{Springer}. \url{https://link.springer.com/}
+\bibitem{ref6} Hardy, G. H.; Wright, E. M. (2008). An Introduction to the Theory of Numbers, sixth edition. \textit{Oxford University Press}. \url{https://academic.oup.com/}
+\bibitem{ref7} Polya, G. (1945). How to Solve It: A New Aspect of Mathematical Method. \textit{Princeton University Press}. \url{https://press.princeton.edu/}
+\bibitem{ref8} Liljedahl, P. (2021). Building Thinking Classrooms in Mathematics. \textit{Corwin}. \url{https://journals.sagepub.com/}
+\bibitem{ref9} Engelbrecht, J.; Llinares, S.; Borba, M. C. (2020). Transformation of the mathematics classroom with the internet. \textit{ZDM Mathematics Education}. \url{https://link.springer.com/}
+\bibitem{ref10} Boaler, J. (2016). Mathematical Mindsets. \textit{Jossey-Bass}. \url{https://onlinelibrary.wiley.com/}
+\bibitem{ref11} Stillwell, J. (2010). Mathematics and Its History, third edition. \textit{Springer}. \url{https://link.springer.com/}
+\end{thebibliography}
+\end{document}
