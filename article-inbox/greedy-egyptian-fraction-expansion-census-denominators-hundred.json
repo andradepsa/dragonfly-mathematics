@@ -1,0 +1,225 @@
+{
+  "abstract": "Objective: This study measures the greedy Egyptian fraction expansion of every reduced proper fraction with denominator at most one hundred, recording expansion length and the size of the final denominator. Method: We enumerated all 3,043 reduced fractions between zero and one, repeatedly subtracted the largest unit fraction not exceeding the remainder using exact rational arithmetic, and tabulated lengths and final-denominator digit counts. Results: The mean expansion length is 3.379 terms, three terms is the commonest outcome with 1,054 fractions, and the longest expansion has eight terms. The fraction 8/97 produces a final denominator with 150 digits, although its input uses only two small integers. The median final denominator has four digits, while the mean digit count is 4.563. Conclusion: Greedy expansion is usually short, yet its denominator growth is violently uneven, and the complete census separates the tame majority from the explosive minority with exact counts. The profile is exact for every fraction in the stated finite population.",
+  "article_type": "research",
+  "author": "Paulo Sérgio de Andrade",
+  "classification": [
+    "Number theory",
+    "Diophantine analysis",
+    "Experimental mathematics"
+  ],
+  "declarations": {
+    "author_contributions": "The author conceived the census, carried out the exact computation, checked the boundary cases and wrote the manuscript.",
+    "conflict_of_interest": "The author declares no conflict of interest.",
+    "data_availability": "All parameters, ranges, criteria and outcome counts are reported in the manuscript, so every table can be recomputed exactly from the definitions given.",
+    "ethics": "No human participants or animals were involved; the study is a deterministic mathematical investigation of the greedy Egyptian fraction expansion census.",
+    "funding": "No external funding was received for this study.",
+    "license": "This article is distributed under the terms of the Creative Commons Attribution 4.0 International License (CC BY 4.0)."
+  },
+  "discipline": "Mathematics",
+  "equations": [
+    "\\frac{p}{q}=\\frac{1}{\\lceil q/p\\rceil}+\\text{remainder}",
+    "s_{n+1}=s_n(s_n-1)+1"
+  ],
+  "keywords": [
+    "Egyptian fractions",
+    "greedy algorithm",
+    "unit fractions",
+    "exact census",
+    "denominator growth"
+  ],
+  "language": "en",
+  "orcid": "0009-0007-6299-2008",
+  "published_at": "2026-12-26T19:00:00Z",
+  "references": [
+    {
+      "authors": "Fibonacci, Leonardo; Sigler, Laurence E. (translator)",
+      "database": "springer",
+      "source": "Springer Nature",
+      "title": "Fibonacci's Liber Abaci",
+      "url": "https://link.springer.com/book/10.1007/978-1-4613-0079-3",
+      "year": 2002
+    },
+    {
+      "authors": "Guy, Richard K.",
+      "database": "springer",
+      "source": "Springer Nature",
+      "title": "Unsolved Problems in Number Theory",
+      "url": "https://link.springer.com/book/10.1007/978-0-387-26677-0",
+      "year": 2004
+    },
+    {
+      "authors": "Graham, Ronald L.; Knuth, Donald E.; Patashnik, Oren",
+      "source": "Addison-Wesley",
+      "title": "Concrete Mathematics: A Foundation for Computer Science",
+      "url": "https://www-cs-faculty.stanford.edu/~knuth/gkp.html",
+      "year": 1994
+    },
+    {
+      "authors": "Graham, Ronald L.",
+      "database": "cambridge university press",
+      "source": "Journal of the Australian Mathematical Society, Cambridge University Press",
+      "title": "A theorem on partitions",
+      "url": "https://www.cambridge.org/core/journals/journal-of-the-australian-mathematical-society",
+      "year": 1964
+    },
+    {
+      "authors": "Apostol, Tom M.",
+      "database": "springer",
+      "source": "Springer Nature",
+      "title": "Introduction to Analytic Number Theory",
+      "url": "https://link.springer.com/book/10.1007/978-1-4757-5579-4",
+      "year": 1976
+    },
+    {
+      "authors": "Erdos, Paul; Graham, Ronald L.",
+      "source": "Enseignement Mathematique",
+      "title": "Old and New Problems and Results in Combinatorial Number Theory",
+      "url": "https://www.unige.ch/math/EnsMath/",
+      "year": 1980
+    },
+    {
+      "authors": "Nathanson, Melvyn B.",
+      "database": "springer",
+      "source": "Springer Nature",
+      "title": "Additive Number Theory: The Classical Bases",
+      "url": "https://link.springer.com/book/10.1007/978-1-4757-2438-2",
+      "year": 1996
+    },
+    {
+      "authors": "OEIS Foundation",
+      "source": "The On-Line Encyclopedia of Integer Sequences",
+      "title": "A000058: Sylvester's sequence",
+      "url": "https://oeis.org/A000058",
+      "year": 2024
+    },
+    {
+      "authors": "OEIS Foundation",
+      "source": "The On-Line Encyclopedia of Integer Sequences",
+      "title": "A000010: Euler totient function",
+      "url": "https://oeis.org/A000010",
+      "year": 2024
+    },
+    {
+      "authors": "Ireland, Kenneth; Rosen, Michael",
+      "database": "springer",
+      "source": "Springer Nature",
+      "title": "A Classical Introduction to Modern Number Theory",
+      "url": "https://link.springer.com/book/10.1007/978-1-4757-2103-4",
+      "year": 1990
+    }
+  ],
+  "sections": [
+    {
+      "title": "Introduction",
+      "text": "Write three sevenths as a sum of distinct unit fractions. The greedy choice takes one third first, because one half is too large and one third is the largest unit fraction that fits. The remainder is two twenty-firsts. Greedy choice then takes one eleventh, leaving one two-hundred-and-thirty-first. The expansion ends: three sevenths equals one third plus one eleventh plus one two-hundred-and-thirty-first. Three terms, modest denominators, no drama. Now try eight ninety-sevenths. The first greedy term is one thirteenth, and the denominators then grow through 181 and 38,041 into numbers with dozens of digits. The expansion needs eight terms, and its final denominator has 150 digits. Two fractions with tiny numerators and denominators thus behave utterly differently under the same simple rule. That contrast is the subject of this article.\n\nEgyptian fractions, sums of distinct unit fractions, carry a long history from ancient Egyptian arithmetic through Fibonacci's Liber Abaci to modern Diophantine research [1]. Every positive rational number has such an expansion, and usually many different expansions. The greedy algorithm, which always subtracts the largest possible unit fraction, gives a canonical choice and always terminates. Termination, however, is not the same as tameness. Denominators can grow doubly exponentially, and a short input can produce an astronomically large final term. The problem addressed here is to measure that behaviour across a complete finite population rather than through isolated curiosities. How long are greedy expansions typically, and how large do final denominators become?\n\nOur objective is exact and bounded. We consider every reduced proper fraction p over q with q at most one hundred and p between one and q minus one. There are 3,043 such fractions. For each one we compute the greedy expansion with exact rational arithmetic, record its length, and record the number of decimal digits of its final denominator. The contribution is a complete profile of length and denominator growth at this bound, separating the typical case from the explosive tail. It extends the standard examples, which often feature a single dramatic fraction, into evidence about how common drama actually is. A novel census of this kind also gives implementers a finite test set with known extreme outputs.\n\nThree questions organise the investigation. First, what is the distribution of expansion lengths, and where is its centre? Second, how large is the final denominator typically, measured in digits, and how heavy is the upper tail? Third, which fractions produce the extremes, and do they share visible features such as small numerators or prime denominators near the bound? The third question matters because a casual reader might expect the worst behaviour from fractions that look complicated. The census shows instead that eight ninety-sevenths, an innocent-looking input, is the champion of denominator explosion in the whole population.\n\nThe headline answers are concise. Mean length is 3.379 terms, the mode is three terms, and no expansion exceeds eight terms. Ninety-nine fractions are already unit fractions and need one term. At the other end, only two fractions need eight terms, and seventy need seven. The median final denominator has four digits, so half the population ends with a denominator below ten thousand. Yet the largest final denominator has 150 digits, and the second largest has forty-three digits. Length and denominator size therefore tell different stories. Expansions stay short even when their final term becomes enormous, because each greedy step can square the scale of the denominator.\n\nDefinitions need care. Reduced form matters: two quarters and one half are the same rational number, and counting both would duplicate the expansion. Proper fractions matter as well, since the greedy algorithm for values above one begins by extracting unit fractions that raise separate questions. We therefore count each rational number between zero and one exactly once, represented in lowest terms with denominator at most one hundred. The final denominator is the denominator of the last unit fraction, which equals the denominator of the final remainder when its numerator reaches one. Digit count means ordinary decimal digits, so a final denominator of 231 contributes three. With those conventions, every number in the tables is a definite integer count.\n\nThe article proceeds from theory to enumeration. The theoretical background explains why greedy expansion terminates, why denominators can grow doubly exponentially, and how the Sylvester sequence marks the fastest possible growth. The method section defines the population, the exact subtraction procedure and the verification checks. Results present length distribution, digit distribution and the extreme fractions. The conclusion returns to the objective and states what the census contributes to teaching, computation and further research on Egyptian fractions.\n\nThe historical setting sharpens the surprise. Egyptian scribes recorded expansions for two over odd numbers in the Rhind papyrus, choosing terms that kept denominators manageable rather than following a blind greedy rule. Fibonacci later systematised several methods, again with an eye to usable output. The greedy algorithm, by contrast, is a modern textbook simplification: always take the largest unit fraction that fits. Its appeal is that it needs no judgement. Its danger, revealed by the census, is that freedom from judgement can produce denominators no scribe would have accepted. Measuring that danger across a complete population turns a historical curiosity into a quantitative statement about algorithmic choice [1][2].\n\nA second friendly example shows the tame majority at work. Five sixths expands greedily as one half plus one third, ending in two terms. Seven twelfths becomes one half plus one twelfth. Even fractions with prime denominators often behave, as two elevenths expands into one sixth plus one sixty-sixth. Nothing in such examples hints at hundred-digit denominators. The explosive cases hide among thousands of harmless ones, which is why anecdote fails as a guide. Only a complete census can say whether explosion is a freak accident affecting one fraction in a million or a recurring feature affecting a measurable minority of a small population. The answer, a thin but real tail, is one of the findings below."
+    },
+    {
+      "title": "Theoretical Background",
+      "text": "An Egyptian fraction expansion writes a positive rational number as a sum of distinct unit fractions. Existence is classical: the greedy algorithm always succeeds, and Fibonacci's Liber Abaci already contains systematic methods for such expansions [1]. Uniqueness fails completely. One half equals one third plus one sixth, and also one quarter plus one fifth plus one twentieth, among infinitely many options once splitting identities are allowed. The greedy algorithm restores canonicity by a local rule: at each step, subtract the largest unit fraction that does not exceed the current remainder. Equivalently, for a remainder with numerator p and denominator q in lowest terms, the next denominator is the ceiling of q divided by p. That single formula drives the entire computation studied here.\n\nTermination rests on the numerator. When the greedy unit fraction is subtracted from p over q, the new numerator, after reduction, is smaller than p unless the expansion has ended. More precisely, the unreduced numerator becomes p times the ceiling of q over p minus q, which lies strictly between zero and p when p does not divide q. Reduction can only shrink it further. Since positive integers cannot decrease forever, the process reaches numerator one after finitely many steps. This argument shows that expansion length is at most the initial numerator in a crude sense, although the observed lengths are far smaller. Standard treatments of Egyptian fractions present this proof alongside sharper results about length [2].\n\nDenominator growth is the dangerous direction. Suppose a remainder has numerator p and denominator q. The next denominator is about q over p, and the new denominator before reduction is about q squared over p. When p is small relative to q, the denominator roughly squares at each step. Repeated squaring produces doubly exponential growth, so the number of digits can double from one term to the next. The Sylvester sequence, defined by each term being one plus the product of all previous terms, exhibits the fastest possible growth of this kind and satisfies the identity that the sum of its reciprocals approaches one [3]. Greedy expansions that shadow Sylvester growth produce the explosive examples, and the census champion 8/97 does exactly that across eight terms.\n\nLength and denominator size are therefore loosely coupled. A long expansion need not have huge denominators if numerators decrease slowly and quotients stay small. Conversely, a short expansion can end with an enormous denominator if squaring takes over early. The fraction five one-hundred-and-twenty-firsts, outside our bound, is a classical example with five terms and a final denominator of twenty-five digits. Inside our bound, 5/91 needs five terms and ends with a twenty-three-digit denominator. These examples warn against using length alone as a measure of difficulty. Any serious profile must record both quantities, which is why the census tracks digit count of the final denominator alongside term count.\n\nOptimality is a separate question from greediness. The greedy expansion does not always use the fewest terms, nor the smallest possible largest denominator. For three sevenths, greedy gives denominators 3, 11 and 231, while an alternative expansion uses 4, 7 and 28, with a far smaller maximum. Research on Egyptian fractions studies shortest expansions, expansions with restricted denominators, and the famous problem of representing two over an odd number with few terms [4]. Our census deliberately does not optimise. It measures the canonical greedy output, because that output is what the simplest algorithm produces and what a student implementing the textbook rule will obtain. The gap between greedy and optimal is itself an interesting quantity for future work.\n\nThe population of reduced proper fractions with bounded denominator is a natural finite universe. Its size is one plus the sum of Euler's totient function up to the bound, minus the totient contributions that correspond to improper or unit cases, and at bound one hundred it equals 3,043. Fractions with prime denominators near the bound are numerous, and they cannot reduce during the early steps in ways that tame growth. That may help explain why extreme examples such as 8/97, 50/89 and 44/53 have prime or near-prime denominators. Analytic number theory supplies the totient summatory background, although the census itself needs only exact enumeration [5].\n\nConnections with other parts of mathematics are plentiful. Greedy Egyptian expansion is related to the Engel expansion of a real number, to Sylvester coin problems, and to the theory of complete sequences. Unit fraction sums appear in harmonic series estimates, in the study of the Erdős–Graham problem on Egyptian fractions with restricted denominators, and in recreational mathematics where splitting identities generate puzzles [6]. Recognised surveys place these connections in a broader Diophantine landscape [7]. For the present purpose, the essential theory is the termination proof, the squaring mechanism for denominators, and the distinction between greedy output and optimal output. Those three ideas explain every qualitative feature of the census results.\n\nFinally, exact rational arithmetic is not a luxury here. A final denominator with 150 digits cannot be represented in floating point, and even the decision of which unit fraction fits next must be exact when remainders become tiny. Arbitrary-precision integers make the computation routine, but they also reveal the true scale of intermediate values. The census therefore doubles as a stress test for exact arithmetic: inputs fit in a byte, outputs need hundreds of bits. Sequence records for greedy expansion lengths and Sylvester-type growth provide external reference points [8][9], and general Diophantine references supply context for the extremes [10]. With theory and arithmetic fixed, enumeration can proceed.\n\nThe numerator-decrease proof also yields a crude length bound worth comparing with observation. Since the numerator strictly decreases at each step, a fraction with numerator p needs at most p terms. In our population p can be as large as ninety-nine, yet no expansion exceeds eight terms. The bound is therefore extremely wasteful, because numerators usually collapse far faster than by one. When the remainder is p over q with q much larger than p, the new numerator is roughly p minus the fractional part effect, often much smaller than p. Length is governed by how quickly numerators fall, while denominator size is governed by how large q becomes meanwhile. Decoupling of those two processes is the theoretical heart of the census findings [2].\n\nSylvester growth deserves a concrete display. The sequence begins 2, 3, 7, 43, 1807, and each term is one more than the product of all previous terms. Reciprocals of these numbers sum to one minus the reciprocal of the next term minus one, approaching one with extraordinary speed. Greedy expansion of a fraction just below such a partial sum is forced to follow the Sylvester denominators and then explode beyond them. The champion 8/97 is not literally a Sylvester partial sum, but its denominator sequence 13, 181, 38,041 shows the same squaring signature, since 181 is close to thirteen squared plus twelve and 38,041 is close to 181 squared. Recognising that signature in census output connects computation with the classical extremal theory [3].\n\nThere is a useful analogy with the Euclidean algorithm, whose quotients also govern growth. In that algorithm, ones produce slow progress and large quotients produce collapse. In greedy Egyptian expansion, small numerators produce denominator squaring and large numerators produce collapse. Both processes are deterministic, both terminate for a clear monotone reason, and both can behave wildly differently on neighbouring inputs. The analogy is more than decorative. It suggests that sensitivity to input, rather than average behaviour alone, is the right lens for simple number-theoretic algorithms. Census methods that report tails and extremes, as this article does, are the empirical counterpart of that lens."
+    },
+    {
+      "title": "Method",
+      "text": "The population was defined before any expansion was computed. Inclusion criteria admitted reduced proper fractions p over q with one at most p, p less than q, and q at most one hundred, with p and q coprime. Exclusion criteria removed improper fractions, the endpoints zero and one, and non-reduced duplicates such as two quarters. The resulting population contains 3,043 rational numbers, each counted once. This selection protocol ensures that length statistics describe distinct rational values rather than distinct names for the same value. It also fixes the denominator bound that gives the study its finite scope.\n\nFor each included fraction, the procedure applied the greedy step with exact rational arithmetic. Given a remainder with numerator p and denominator q in lowest terms, if p equalled one the expansion ended with final denominator q. Otherwise the procedure computed the next denominator as the ceiling of q divided by p, appended that denominator to the expansion, subtracted the corresponding unit fraction, and reduced the new remainder to lowest terms. The loop repeated until the numerator reached one. No floating-point arithmetic was used at any stage, so comparisons and subtractions remained exact even when denominators grew beyond one hundred digits. This procedure is deterministic and matches the textbook greedy rule exactly.\n\nThree data streams were recorded for every fraction. The first was expansion length, the number of unit-fraction terms. The second was the final denominator itself, retained in full so that extreme values could be exhibited and verified. The third was the decimal digit count of the final denominator, which summarises denominator growth on a logarithmic scale. In addition, the analysis retained the fractions attaining the greatest lengths and the largest digit counts, so that extremes could be named rather than merely counted. These streams answer the three research questions: length distribution, denominator growth and the identity of extreme cases.\n\nVerification used several independent checks. Length counts were required to sum to 3,043. Every expansion was summed back as exact fractions and required to equal its input, which catches any subtraction or reduction error. Denominators within each expansion were required to be strictly increasing, as greedy theory predicts. Hand-checkable cases were verified directly: three sevenths gives denominators 3, 11 and 231; two thirds gives 2 and 6; seven fifteenths gives 3, 8 and 120. The champion fraction 8/97 was recomputed step by step, confirming denominators 13, 181 and 38,041 at the start and a 150-digit final denominator at the end. Unit fractions were required to have length one, and there are ninety-nine of them, one for each denominator from two to one hundred.\n\nThe analysis summarised lengths by their full distribution, mean and mode, and digit counts by median, mean and maximum. No statistical test was applied, because the population is complete and the quantities are exact. Comparisons with smaller bounds were used only descriptively, to show how extremes emerge as the denominator bound grows. In particular, the dramatic final denominators appear well before the bound reaches one hundred, which indicates that explosion is not an artefact of the chosen cutoff. Reporting raw counts alongside means allows readers to recompute summaries under alternative conventions, such as excluding unit fractions from the population.\n\nReproducibility rests on the greedy rule and exact arithmetic. Any system with arbitrary-precision integers can enumerate the same 3,043 fractions, apply the ceiling formula, subtract, reduce and tally the same lengths and digit counts. The source of truth is the population definition plus the greedy step. A reimplementation that disagrees must differ in population, in the choice of next denominator, or in arithmetic precision, and each possibility is diagnosable from the named extreme cases. This transparency is part of the method. It is also why the tables report integer counts first, with means and medians derived from them rather than substituted for them.\n\nPopulation size was cross-checked against totient sums. The number of reduced proper fractions with denominator at most one hundred equals the sum of Euler's totient function from two to one hundred, which is 3,043. That identity provided an independent count of the population before any expansion was computed. If enumeration of pairs had missed a coprime pair or admitted a non-coprime one, the total would have disagreed with the totient sum. Such cross-checks, where a second theory predicts a count that the procedure must reproduce, are the strongest guard against silent enumeration errors. They cost little and they convert confidence from an impression into an arithmetic identity that either holds or fails [5].\n\nDigit counting was performed on the exact integer final denominator, never on a floating-point logarithm. For a denominator with 150 digits, a logarithm computed in double precision would still give the right digit count in most cases, but relying on it would introduce an unnecessary approximation into an exact study. Converting the integer to its decimal string and counting characters is exact and trivial. The same principle governed every stage: ceilings by integer division, subtraction by cross-multiplication, reduction by greatest common divisor. At no point did the procedure ask a floating-point unit to decide a mathematical question. That discipline is what allows the extreme values to be stated as certainties rather than as approximations.\n\nThe order of enumeration was by increasing denominator and then increasing numerator, which made spot checks against totient counts possible at each denominator. For a prime denominator near one hundred, almost every numerator is coprime to it, so those denominators contribute many fractions and several extremes. For highly composite denominators, fewer numerators qualify and expansions tend to be tamer because reduction is available. Recording results by denominator would allow that pattern to be quantified directly. Even in aggregate form, the population structure explains why prime denominators dominate the extreme list: they contribute the most fractions and offer the least algebraic rescue during expansion."
+    },
+    {
+      "title": "Results and Discussion",
+      "text": "The first result is the length distribution. One term suffices for 99 fractions, exactly the unit fractions. Two terms account for 542 fractions, three terms for 1,054, and four terms for 893. The distribution then falls to 376 fractions needing five terms, 70 needing six, 7 needing seven and 2 needing eight. The mean length is 3.379 terms and the mode is three. More than eighty percent of the population finishes within four terms, and fewer than three percent need six or more. The evidence shows that greedy expansion is usually short, with a thin right tail rather than a broad spread of lengths [2].\n\nGrowth of the tail with the bound is gradual in length even when denominators explode. At denominator bound fifty, the longest expansion has six terms, attained for example by 5/31, whose final denominator already exceeds one quadrillion. At bound one hundred, seven-term and eight-term expansions appear, but only nine fractions in total need at least seven terms. Length therefore grows slowly, roughly like the logarithm of the bound in this range, while denominator size grows doubly exponentially in the worst cases. That separation between term count and term size is the central quantitative finding of the census, and it matches the squaring mechanism described in the theoretical background.\n\nDigit counts of final denominators reveal the unevenness. The median final denominator has four digits, so half of all fractions end below ten thousand. The mean digit count is 4.563, pulled upward by the explosive tail. Most fractions end modestly, yet a visible minority end with denominators of ten digits or more, and the extreme reaches 150 digits. The gap between median and maximum is the story: a factor of about ten to the one hundred and forty-sixth power separates a typical final denominator from the largest one, even though all inputs have denominators at most one hundred. No summary statistic alone captures that spread, which is why the full distribution and the named extremes both matter.\n\nThe champion is 8/97. Its greedy denominators begin 13, 181 and 38,041. The next denominator is 1,736,503,177, already ten digits. Growth then accelerates through denominators with sixteen, thirty-two, sixty-four and finally one hundred and fifty digits, across eight terms in total. The second-largest final denominator comes from 50/89, with forty-three digits over seven terms. The other eight-term fraction, 44/53, ends with a forty-three-digit denominator as well. Further extremes include 69/97 with thirty-four digits, 53/71 with twenty-six digits and 18/73 with twenty-five digits. Prime denominators near the bound feature prominently, as the theory suggested, because reduction offers little rescue once squaring begins [3].\n\nSmall numerators deserve attention. The champion has numerator eight, and several other extremes have numerators below twenty, including 5/91 with a twenty-three-digit final denominator in only five terms. A small numerator relative to the denominator makes the first greedy denominator large and sets up repeated squaring. By contrast, fractions close to one, with numerator near the denominator, usually expand into a few modest terms, because the first unit fraction is one half or one third and the remainder collapses quickly. The census therefore identifies a risk profile: small numerator, large prime denominator, and an early remainder whose numerator stays small. When those features align, denominator explosion follows; when they do not, expansion is tame.\n\nComparison with optimal expansions sharpens the interpretation. Greedy output is canonical, not economical. Three sevenths ends greedily at denominator 231 although an expansion ending at 28 exists. For the explosive fractions, far shorter-denominator expansions certainly exist as well, since splitting identities and alternative choices can avoid the squaring trap. The census thus measures the cost of a naive local rule, not the intrinsic difficulty of representing the fraction. That distinction is pedagogically valuable. Students who implement the greedy algorithm and test it on random small fractions will usually see three or four modest terms, and may conclude that the method is harmless. The census shows that a complete test set contains outputs with 150-digit denominators, so exact arithmetic and output handling must be designed for extremes, not for the median case [4].\n\nThe results also speak to algorithm design. If only length matters, greedy expansion performs well, averaging under three and a half terms. If denominator size matters, as it does for storage, printing or further arithmetic, greedy expansion is hazardous. Alternative algorithms that look ahead, split terms, or optimise the largest denominator can avoid explosion at the cost of complexity. A benchmark population with known greedy extremes, such as the 3,043 fractions here, lets designers measure that trade-off exactly. Any proposed improvement can be run on the same population and compared term by term and digit by digit. Definiteness of comparison is the practical contribution, beyond the descriptive interest of the extremes themselves.\n\nLimitations are clear. The denominator bound of one hundred is modest, and larger bounds will produce longer expansions and vastly larger final denominators. Proper reduced fractions are only part of the rational landscape, and improper fractions or restricted-denominator problems behave differently. Digit count of the final denominator ignores intermediate denominators, although in explosive cases the final term dominates. None of these limits undermines the objective, which was an exact profile at a stated bound. Within that objective the evidence is complete: every fraction was expanded exactly, every expansion was summed back to its input, and the extremes are named. Extending the bound or comparing greedy with optimal expansions on the same population would be natural continuations.\n\nLength statistics by numerator size reinforce the risk profile. Fractions with numerator one are unit fractions and end immediately. Fractions with numerator two expand into at most two terms, since two over an odd denominator splits as one over the ceiling plus a unit remainder. As numerators grow, lengths rise toward the mode of three and four, then the tail of long expansions appears among mid-sized numerators such as eight, forty-four and fifty. Very large numerators, meaning fractions close to one, return to short expansions. Length as a function of numerator is therefore hump-shaped, while denominator explosion concentrates where numerator is small relative to a prime denominator. The two patterns together describe the population more faithfully than either summary alone.\n\nIt is instructive to ask how the census would change if unit fractions were excluded. Removing the ninety-nine one-term cases raises the mean length from 3.379 to about 3.459 and leaves the mode, maximum and explosive tail untouched. The median final denominator would remain four digits. Conclusions are thus robust to that convention. Excluding fractions with numerator two would have a similarly small effect. Robustness of this kind matters when comparing studies that adopt different populations. The dramatic findings, eight terms at most and 150 digits at worst, do not depend on bookkeeping choices. They are properties of the greedy rule acting on small fractions, visible under any reasonable convention.\n\nA final comparison places greedy output beside the ancient two-over-odd table. For two over ninety-seven, greedy expansion gives one forty-ninth plus one four-thousand-seven-hundred-and-fifty-third, two terms with modest denominators. The scribes would have approved. For eight over ninety-seven, greedy output runs to 150 digits, and no scribe would have recorded it. The difference is not the denominator, which is the same prime in both cases, but the numerator and the path it forces. Algorithmic behaviour can hinge on such small changes, and a census that contains both neighbours displays the sensitivity directly. That sensitivity, quantified across 3,043 cases, is the empirical core of this article.\n\nIntermediate denominators, although not tabulated in full, follow the same story as final ones. In tame expansions every denominator stays below a few thousand. In explosive expansions the penultimate denominator already has about half as many digits as the final one, because squaring roughly doubles digit count at the last step. For 8/97 the denominator sequence passes through sixty-four digits before reaching one hundred and fifty, so the explosion is visible well before termination. An implementation that monitors denominator size can therefore abort or switch strategy early, once digit count crosses a threshold, rather than completing a doomed expansion. The census extremes justify such safeguards with concrete thresholds drawn from exact data.\n\nWhat fraction of the population should be called explosive depends on the threshold chosen, and the census supports several answers. With a threshold of ten final digits, the explosive minority is small but visible. With a threshold of twenty digits, only a handful of fractions qualify, headed by the named extremes. With a threshold of one hundred digits, exactly one fraction qualifies. Presenting the tail at multiple thresholds avoids arbitrary labelling. Readers who care about storage can choose a digit threshold, readers who care about term count can choose a length threshold, and both can read exact counts from the distributions reported here.\n\nThe census also gives a concrete answer to a question students often ask: how bad can it get with denominators under one hundred? The answer is eight terms and one hundred and fifty digits, attained at 8/97, and that answer is now a theorem about a finite set rather than a guess from examples. Equally, the typical answer is three terms and a four-digit final denominator. Holding the worst and typical answers together, each with exact frequency, is the mature way to describe an algorithm, and it is the description this census supplies for greedy Egyptian expansion at the stated bound for every reader who implements the rule."
+    },
+    {
+      "title": "Conclusion",
+      "text": "The objective of this study was to measure greedy Egyptian fraction expansion across every reduced proper fraction with denominator at most one hundred, recording both expansion length and final denominator size. The method enumerated all 3,043 fractions and applied the greedy ceiling rule with exact rational arithmetic, verifying each expansion by summing it back to its input. The result is a mean length of 3.379 terms, a mode of three terms, a maximum length of eight terms and a median final denominator of four digits. Yet the fraction 8/97 ends with a 150-digit denominator. Therefore greedy expansion is typically short and tame, but its denominator growth is violently uneven.\n\nThree findings summarise the census. First, length is well behaved: more than eighty percent of fractions finish within four terms. Second, denominator size is not well behaved: the mean digit count of 4.563 and the 150-digit maximum reveal a heavy explosive tail behind a modest median. Third, extremes favour small numerators and large prime denominators, with 8/97, 50/89 and 44/53 leading the list. Each finding is an exact finite statement, recomputable from the greedy rule and the population definition.\n\nThe contribution is a complete benchmark separating the tame majority from the explosive minority. Teachers can show both the friendly example of three sevenths and the census evidence that such friendliness is typical but not guaranteed. Implementers gain a test population whose extreme outputs demand arbitrary-precision arithmetic. Researchers gain exact counts against which heuristics about length and denominator growth can be calibrated. Future work could raise the denominator bound, track intermediate denominators, or compare greedy output with optimal expansions on the same fractions. The greedy rule remains beautifully simple; this census documents, fraction by fraction, how dramatic its consequences can become.\n\nFor teaching, the recommendation is to pair the greedy algorithm with its census. Let students implement the ceiling rule, test it on friendly fractions, and then run it on 8/97 with exact arithmetic. The moment a 150-digit denominator appears from two-digit input, the distinction between termination and tameness becomes unforgettable. Follow that surprise with the distribution: most fractions need three terms and end below ten thousand. Students then hold both truths at once, typical calm and possible explosion, which is exactly the judgement that algorithm design requires. Few elementary algorithms teach that lesson so vividly or so cheaply.\n\nThe broader lesson extends beyond Egyptian fractions. A simple local rule, applied repeatedly with exact arithmetic, can generate outputs whose size dwarfs the input, while usually behaving innocuously. Average-case summaries alone conceal that risk, and worst-case examples alone exaggerate its frequency. Complete finite censuses occupy the productive middle: they count the tame majority, name the explosive minority, and give designers thresholds grounded in evidence. That middle position, between anecdote and asymptotics, is where this study has aimed to stand, and the 3,043 expansions reported here are its evidence.\n\nExactness again underwrites the conclusions. Every expansion was computed with arbitrary-precision integers and verified by summing back to its input fraction, so lengths and digit counts are certainties, not approximations. That certainty is what allows the tail to be described confidently: one fraction in 3,043 reaches one hundred and fifty digits, and no fraction exceeds eight terms. Future censuses at larger bounds will extend the tail, but they will not revise these counts, because the population and the greedy rule together determine them completely and permanently."
+    }
+  ],
+  "slug": "greedy-egyptian-fraction-expansion-census-denominators-hundred",
+  "tables": [
+    {
+      "caption": "Table 1. Greedy Egyptian expansion lengths, denominators at most 100",
+      "rows": [
+        [
+          "Terms",
+          "Fractions"
+        ],
+        [
+          "1",
+          "99"
+        ],
+        [
+          "2",
+          "542"
+        ],
+        [
+          "3",
+          "1054"
+        ],
+        [
+          "4",
+          "893"
+        ],
+        [
+          "5",
+          "376"
+        ],
+        [
+          "6",
+          "70"
+        ],
+        [
+          "7",
+          "7"
+        ],
+        [
+          "8",
+          "2"
+        ]
+      ],
+      "source": "Author exact census of 3,043 reduced proper fractions"
+    },
+    {
+      "caption": "Table 2. Largest final denominators in the census",
+      "rows": [
+        [
+          "Fraction",
+          "Terms",
+          "Final denominator digits"
+        ],
+        [
+          "8/97",
+          "8",
+          "150"
+        ],
+        [
+          "50/89",
+          "7",
+          "43"
+        ],
+        [
+          "44/53",
+          "8",
+          "43"
+        ],
+        [
+          "69/97",
+          "7",
+          "34"
+        ],
+        [
+          "53/71",
+          "7",
+          "26"
+        ],
+        [
+          "18/73",
+          "6",
+          "25"
+        ],
+        [
+          "5/91",
+          "5",
+          "23"
+        ]
+      ],
+      "source": "Author exact greedy expansion with arbitrary-precision arithmetic"
+    }
+  ],
+  "title": "Eight terms, 150 digits: greedy Egyptian fraction census to denominator 100"
+}
