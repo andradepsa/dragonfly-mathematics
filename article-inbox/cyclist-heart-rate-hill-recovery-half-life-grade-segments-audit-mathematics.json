@@ -1,0 +1,328 @@
+{
+  "title": "The Slow Segment Counts Longer: Grade, Heart Rate and Recovery Half-Life on a Neighbourhood Hill",
+  "slug": "cyclist-heart-rate-hill-recovery-half-life-grade-segments-audit-mathematics",
+  "discipline": "Mathematics",
+  "bncc": "EM13MAT101",
+  "journal": "Dragonfly Journal of Mathematics",
+  "author": "Paulo Sérgio de Andrade",
+  "orcid": "0009-0007-6299-2008",
+  "language": "en",
+  "published_at": "2026-12-26T18:22:47Z",
+  "article_type": "theoretical",
+  "abstract": "A hill climb summarised by one average heart rate can hide where the effort actually happened. The objective of this article is to audit grade, heart rate and recovery half-life across eight equal segments of a neighbourhood hill. The method uses a declared composite construction for one amateur cyclist on a 2.4 kilometre climb. Each segment measures 300 metres, with grades from 3 to 9 percent and invented segment times and mean heart rates. A ten minute recovery series after the summit is modelled through the excess above a resting rate of 62 beats per minute. Results show that the slow segment counts longer than a simple average allows. The simple mean heart rate is 146.5 beats per minute, while the time weighted mean is 148.0. A linear fit links heart rate to grade, yet ordered residuals reveal drift at a repeated 7 percent grade. Recovery excess falls from 110 to 36 beats per minute, with a fitted half-life of 6.21 minutes. The conclusion is that segment tables should report time weights, repeated grades and recovery excess together. Rates of variation then describe exposure, not merely a proud summit number.",
+  "keywords": [
+    "heart rate",
+    "grade",
+    "time weighted mean",
+    "recovery half-life",
+    "rates of variation",
+    "exponential decay"
+  ],
+  "classification": [
+    "Mathematics Education",
+    "Rates of Variation"
+  ],
+  "sections": [
+    {
+      "title": "Introduction",
+      "text": "A cyclist who reaches the top of a neighbourhood hill often keeps one number from the ride. That number may be the highest heart rate shown by a watch or phone application. It may instead be the average heart rate printed beside the finished activity. Both numbers are easy to share, and both can mislead in different ways. The peak says nothing about how long the hardest effort lasted. The average says nothing about which part of the road produced the strain. A short steep ramp and a long moderate rise can leave similar summaries. Their demands on pacing, gearing and recovery are nevertheless quite different.\n\nThe catalogue theme behind this article is the heart rate of an amateur cyclist climbing a neighbourhood hill. The mathematical object is variation: how quantities change across distance, time and recovery. Brazilian curricular guidance treats rates of variation and function graphs as tools for interpreting everyday change [1]. International assessment frameworks likewise value mathematical modelling of situations drawn from ordinary life [2]. A hill offers a compact example because distance, elevation, speed and pulse all change together. None of those changes needs to be uniform for the ride to look simple afterwards.\n\nEqual segments create a particular trap for the reader of a ride summary. If every segment has the same length, averaging segment values feels fair and natural. Yet the cyclist spends more time in slow segments than in fast ones. A heart rate recorded during a slow segment therefore represents more lived exposure. Giving every segment the same weight quietly erases that extra time. The same trap appears with speed, where the arithmetic mean of segment speeds overstates the journey speed. Distance divided by total time gives the correct overall speed. Time weighting gives the corresponding correction for heart rate.\n\nGrade adds a second layer to the audit. A steeper segment usually demands more power at a given speed. The cyclist can respond by slowing down, changing gear, standing on the pedals or accepting a higher pulse. Heart rate also responds with delay, so a segment mean partly reflects the previous segment. Fatigue and heat can raise pulse even when the road gradient stays unchanged. Exercise physiology calls one part of this pattern cardiovascular drift [3]. Monitoring literature warns that heart rate is useful precisely when its context is retained [3]. Removing the context turns a physiological signal into a decorative score.\n\nRecovery after the summit supplies the third layer. Pulse does not fall by the same number of beats each minute. Early recovery is usually faster in absolute beats than later recovery. That pattern invites an exponential model for the excess above resting heart rate. The half-life of that excess is easier to interpret than a raw decay constant. It asks how long the extra pulse takes to fall to half its fitted starting value. Such a measure still depends on the chosen resting value. It also depends on whether the cyclist stops, coasts downhill or keeps pedalling gently.\n\nThis article therefore audits one invented climb in three connected ways. First, it compares simple and time weighted averages across eight equal distance segments. Second, it fits heart rate against grade and inspects the residuals in road order. Third, it models ten minutes of recovery through excess pulse and its half-life. The scenario is a declared composite construction, not a measurement of a real person. Every count, time and pulse value is stated openly in the tables. Readers can repeat each calculation from those stated values alone.\n\nThe central claim is modest but consequential for school mathematics. A rate is incomplete until its denominator and its weighting are visible. Beats per minute already contain time in their unit. Averaging them over equal distances without time weights contradicts that unit. Likewise, percent grade contains distance in its denominator. Comparing grades without segment times hides how long each gradient was endured. Recovery half-life contains time in a different role again. Keeping those roles separate is the discipline this audit tries to teach.\n\nNo medical advice follows from the invented numbers in this article. An amateur rider with symptoms, medication effects or known cardiac risk needs qualified guidance. Population activity guidance exists for general health contexts [4]. It cannot certify that a particular hill effort was safe for a particular person. The present question is narrower and purely mathematical. Given a table of segment times, grades and pulse means, which summaries are defensible? Which summaries merely look tidy while discarding the structure of the ride?\n\nThe answer developed below favours a small set of transparent summaries. Report total distance, total elevation gain and total climbing time first. Report overall speed from distance divided by time, never from averaged segment speeds. Report time weighted heart rate beside the simple segment mean. Show the grade fit together with residuals ordered along the road. For recovery, state the resting reference before quoting any half-life. Those habits cost little space in a table or classroom exercise. They prevent the slowest, hardest minutes from being averaged away.\n\nThe contribution of this article is a compact audit protocol for segment tables. Its new approach joins time weighting, ordered grade residuals and recovery excess in one display. Teachers can reuse that protocol with walking, swimming or stair climbing data. The numbers change, but the denominator questions remain the same. Asking those questions before averaging is the habit being proposed."
+    },
+    {
+      "title": "Theoretical Background",
+      "text": "Rates of variation describe how one quantity changes relative to another. The Brazilian national curriculum places this idea inside functions, graphs and everyday interpretation [1]. A rate always carries two units, even when one unit is left implicit. Speed relates distance to time, while grade relates elevation gain to horizontal distance. Heart rate relates beats to minutes, although a watch may display only the resulting number. Confusing the denominators is therefore not a minor notation slip. It changes what the resulting average represents.\n\nWeighted means arise when observations represent unequal amounts of the denominator. In statistics, the correct weight follows the quantity over which exposure accumulates [5]. For segment heart rates, exposure accumulates over time, so segment durations are the weights. Equal segment lengths do not create equal durations when speed varies. A simple mean would be appropriate for equal time intervals instead. It would also be appropriate if the question concerned the average segment as a unit. The audit question concerns the rider's exposure during the climb. That question selects time weights before any arithmetic begins.\n\nThe same principle explains the harmonic character of overall speed. Each segment speed is distance divided by its own duration. Averaging those ratios directly gives fast short segments too much influence. Total distance divided by total time respects every second spent on the road. Textbooks on applied statistics repeatedly warn against averaging ratios without their bases [5]. A cycling table makes that warning concrete because the bases are visible. The slow segment is not an outlier to be trimmed away. It is where the rider spent the largest share of climbing time.\n\nGrade is usually expressed as elevation gain divided by horizontal distance, multiplied by one hundred. A 9 percent grade gains about nine metres over one hundred horizontal metres. Road distance and horizontal distance differ slightly on a slope. For the modest grades considered here, that difference is small but not zero. The invented scenario defines grade from gain over the stated 300 metre segment. That convention is declared so that every percentage can be checked directly. Precision about the denominator matters more than pretending to survey grade accuracy.\n\nHeart rate responds to exercise intensity, but it is not a direct power meter. Reviews of heart rate monitoring describe applications in training alongside important limitations [3]. Temperature, hydration, fatigue, caffeine, illness and sensor contact can all shift readings. The pulse also lags behind sudden changes in effort. A segment mean therefore blends current gradient with recent history. Interpreting it as an instant response to grade alone would overstate the physiology. The linear grade fit below is an audit device, not a causal law.\n\nCardiovascular drift names a gradual rise in heart rate during sustained exercise. It can occur even when external workload is held broadly constant [6]. Heat stress and fluid loss are among the mechanisms discussed in that literature [6]. On a short climb, drift should not be exaggerated into a diagnosis. Still, a repeated grade later in the climb offers a useful internal comparison. If pulse is higher at the same grade later, time on task may be contributing. Residuals from a grade only fit can reveal that ordering. Random scatter and ordered drift tell different stories even with similar fit quality.\n\nTraining monitoring research also stresses individual context and measurement conditions [7][8]. A single heart rate value means little without knowing the protocol that produced it. Resting values, maximal values and thresholds vary between people. They can also vary for the same person across days. This article therefore avoids training zones and performance prescriptions. It uses heart rate only as a time varying quantity inside a declared scenario. The mathematics of weighting and decay remains valid without medical claims.\n\nExponential decay models a quantity whose loss is proportional to its current excess. Recovery pulse is naturally expressed as resting rate plus an excess term. The excess, rather than the whole pulse, is the part expected to shrink toward zero. Taking logarithms converts the exponential curve into a straight line. The slope of that line estimates the decay constant. Half-life then translates the constant into minutes that readers can interpret. Quantile and summary conventions in statistical software show how definitions must be stated [9]. The same duty applies to a resting reference chosen before fitting recovery.\n\nA half-life is not a promise that recovery finishes after two half-lives. After one half-life, half the fitted excess remains. After two, one quarter remains, and the approach to rest continues. Observed recovery may also have a fast early phase and a slower later phase. A single exponential can summarise the ten minute window without capturing every bend. Residuals from the recovery fit must therefore be inspected, not hidden. Model adequacy is part of the result, especially in a teaching context.\n\nFrequency tables and grouped summaries raise a related issue of representation. Guidance for statistics education emphasises describing distributions, not only centre values [10]. A climb table is a small distribution over segments and minutes. Its centre depends on whether segments or minutes are the counting unit. That dependence is exactly what students should learn to notice. The segment is a spatial unit, while the minute is an exposure unit. Choosing between them is a modelling decision with numerical consequences.\n\nPhysical activity guidance provides background, not a verdict on this invented ride [4]. General recommendations address populations and weekly activity patterns. They do not validate a heart rate average computed from a table. Keeping that boundary clear protects both mathematics and health communication. The audit can say which summary follows from stated values. It cannot say whether the rider should repeat the climb tomorrow.\n\nFinally, mathematical modelling in assessment frameworks values assumptions stated in public [2]. The scenario below states its invented status before presenting any result. It also states segment length, resting pulse and recovery conditions. Those declarations let readers challenge the model rather than merely admire it. A challenged assumption can be replaced and the calculations repeated. That reproducibility is the theoretical standard for the rest of the article.\n\nA further distinction separates description from prediction in this setting. The grade line describes eight segment means inside one invented climb. It does not predict pulse for another rider, another hill or another day. Prediction would require repeated rides, measured conditions and uncertainty intervals. Description still has value when its limits are named clearly. It shows which summaries follow from the table and which do not. That boundary keeps a teaching model from becoming false authority."
+    },
+    {
+      "title": "Approach",
+      "text": "The scenario is a declared composite construction invented for this audit. No real cyclist, hill, watch record or medical measurement was used. The climb covers 2.4 kilometres divided into eight segments of 300 metres each. Elevation gains are 9, 15, 21, 27, 24, 18, 21 and 12 metres. Segment times are 72, 84, 96, 114, 108, 90, 102 and 78 seconds. Mean heart rates are 128, 138, 148, 160, 158, 146, 154 and 140 beats per minute. The values were chosen to resemble an amateur rider slowing on steeper ground. They were also chosen so that one grade repeats later in the climb.\n\nGrade for each segment equals elevation gain divided by 300 metres, multiplied by one hundred. The resulting grades are 3, 5, 7, 9, 8, 6, 7 and 4 percent. Segment speed equals 300 metres divided by segment time, converted to kilometres per hour. Overall speed equals 2,400 metres divided by the total climbing time. Vertical ascent rate, often called VAM, equals total gain divided by total time in hours. These definitions use only the stated table values. No wind, bicycle mass, rider mass or power estimate enters the calculations.\n\nTwo heart rate averages are computed for comparison. The simple mean adds the eight segment means and divides by eight. The time weighted mean multiplies each segment mean by its duration in seconds. That weighted sum is then divided by total climbing time. The difference between the two means measures the cost of ignoring exposure time. An approximate beat count follows from multiplying mean rate by duration in minutes. It is an arithmetic consequence of segment means, not a counted electrocardiogram total.\n\nA least squares line then relates segment heart rate to segment grade. Grade is the explanatory variable and heart rate is the response. The fit is reported with its coefficient of determination and ordered residuals. Segment three and segment seven receive special attention because both have 7 percent grade. Their pulse and time differences test whether grade alone explains the table. No significance test is claimed for eight invented segment means. The residuals are used descriptively, as an audit of pattern rather than inference.\n\nRecovery begins at the summit with a heart rate of 172 beats per minute. Readings at each minute from zero to ten are stated in the second table. The rider is imagined coasting and then pedalling very gently on flat ground. Resting heart rate is fixed at 62 beats per minute for the main model. Excess pulse equals observed heart rate minus that resting reference. A straight line is fitted to the natural logarithm of excess against time. Exponentiating the intercept gives the fitted starting excess. The negative slope gives the decay constant, and half-life equals the natural logarithm of two divided by that constant.\n\nSensitivity checks repeat the recovery fit with resting values of 58 and 66. Those alternatives show how much the half-life depends on a reference choice. Observed minute to minute drops are also listed in the discussion. Trapezoidal area under the excess curve summarises recovery exposure over ten minutes. The model area is compared with that trapezoidal area. Agreement in area does not prove that every minute is fitted well. Residuals by minute therefore accompany the area comparison.\n\nSeveral limitations are built into the design and must remain visible. Segment mean heart rate hides variation inside each 300 metre segment. The summit reading of 172 exceeds every segment mean, as a peak can. Sensor error, sampling interval and smoothing by a watch are not modelled. Grade uses segment distance as its denominator by declared convention. The rider's fitness, age, medication and environment are unspecified. Those omissions are acceptable for an arithmetic audit. They would be unacceptable for coaching or medical interpretation.\n\nThe calculations were checked by direct recomputation from the tables. Totals, weighted means, regression coefficients and recovery predictions were cross-checked independently. Rounding is applied only after the underlying arithmetic is complete. Heart rates are generally reported to one decimal place when they are averages. Times to reach recovery thresholds are reported to two decimal places. Small differences from hand calculation may follow from rounded intermediate values. The tables retain enough stated inputs for exact repetition.\n\nThe procedure followed explicit criteria at each step of the analysis. Selection of the scenario required a repeated grade and unequal segment times. Those criteria made drift and weighting visible inside one small data set. The source of every input value is the declared table itself. No external sample, search or hidden inclusion rule supplied additional observations. Exclusion was equally explicit: power, weather and rider characteristics stayed outside the protocol. A final compare step checked simple means against weighted means and model areas. Curriculum alignment for the method follows the variation theme already cited [1]. Statistical weighting follows the denominator principle described earlier [5]."
+    },
+    {
+      "title": "Development and Discussion",
+      "text": "The climb gains 147 metres over 2.4 kilometres in 744 seconds. That total time is 12 minutes and 24 seconds of climbing. Overall speed is 11.61 kilometres per hour from distance divided by time. The arithmetic mean of the eight segment speeds is higher, at 11.88 kilometres per hour. The gap is 0.26 kilometres per hour, created by averaging ratios without their time bases. A rider who quoted 11.88 would claim a faster climb than the clock allows. The error is small here because segment speeds are not extremely dispersed. Its direction is nevertheless systematic whenever slower segments last longer.\n\nSegment one is the fastest at 15.00 kilometres per hour on a 3 percent grade. Segment four is the slowest at 9.47 kilometres per hour on a 9 percent grade. Speed falls by 36.8 percent between those two segments. Mean heart rate rises from 128 to 160 beats per minute over the same contrast. The steepest segment also lasts longest, at 114 seconds. It therefore contributes both the highest segment mean pulse and the greatest time weight. That combination is exactly what a simple average dilutes. The road's hardest part is longer in time even though it is equal in distance.\n\nThe simple mean of segment heart rates is 146.5 beats per minute. The time weighted mean is 148.0 beats per minute when rounded to one decimal place. The unrounded value is 147.97, so the correction is about 1.47 beats per minute. Over 12.4 minutes, that difference corresponds to roughly 18 additional beats. The weighted beat estimate is about 1,835 beats during the climb. The simple mean would imply about 1,817 beats over the same duration. Neither figure is a medical measurement, because segment means were invented. Their difference still shows how weighting changes even a short activity summary.\n\nVertical ascent rate adds another view of the same effort. Total gain divided by total time gives about 711 metres per hour. Segment four reaches about 853 metres per hour despite being slowest along the road. Segment one reaches only 450 metres per hour despite being fastest horizontally. Speed along the road and speed upward answer different questions. A flat fast segment can look impressive while gaining little height. A steep slow segment can look poor while doing the climbing work. Reporting both rates prevents one denominator from monopolising the story.\n\nThe least squares line relating heart rate to grade is informative but incomplete. Its intercept is about 114.79 beats per minute at a hypothetical zero grade. Its slope is about 5.18 beats per minute per percentage point of grade. The coefficient of determination is 0.933, which looks strong at first glance. Predicted pulse rises from about 130.3 at 3 percent to 161.4 at 9 percent. Most segment means lie within a few beats of that line. A classroom might stop there and declare grade the explanation. The ordered residuals argue for one more look before stopping.\n\nResiduals begin negative on the early segments and end positive on the later ones. They run from minus 2.32, minus 2.68 and minus 3.03 beats per minute. They then move through minus 1.39, plus 1.79 and plus 0.15. The final two residuals are plus 2.97 and plus 4.50 beats per minute. That ordering is consistent with pulse drifting upward as the climb continues [6]. It is also consistent with heart rate lagging behind changes in gradient. Eight invented points cannot separate those mechanisms. They can still warn against reading the slope as a pure grade effect.\n\nThe repeated 7 percent grade makes the warning concrete. Segment three averages 148 beats per minute and takes 96 seconds. Segment seven averages 154 beats per minute and takes 102 seconds. Same stated grade, same segment length, yet pulse differs by six beats per minute. Time differs by six seconds, so speed falls from 11.25 to 10.59 kilometres per hour. A grade only table would treat those segments as equivalent. The rider's body and clock clearly do not. Position in the climb carries information that grade alone discards.\n\nSegment eight shows the opposite side of lag and relief. Grade eases to 4 percent and speed recovers to 13.85 kilometres per hour. Mean pulse remains 140 beats per minute, above the grade line prediction. The residual of plus 4.50 is the largest in the table. That pattern is plausible if pulse responds slowly after the preceding effort. It is also plausible if the rider accelerates toward the summit. The invented table cannot choose between those explanations. Naming both possibilities is more honest than forcing one story onto a residual.\n\nRecovery begins from a summit peak of 172 beats per minute. That peak is 12 beats above the highest segment mean. Peaks and means must not be mixed in one average without saying so. Minute readings then fall through 158, 146, 136 and 128 beats per minute. They continue through 121, 115, 110, 105, 101 and 98. Absolute drops shrink from 14 beats in the first minute to 3 beats in the last. That shrinking drop is the visible signature of decay toward a reference level. A linear recovery model would miss the bend in those drops.\n\nExcess above the resting reference of 62 starts at 110 beats per minute. After ten minutes, excess is 36 beats per minute. The logarithmic fit gives an intercept corresponding to a fitted starting excess of 105.6. Its decay constant is 0.1117 per minute. Half-life is therefore 6.21 minutes for the fitted excess. Under that model, excess would fall to about 52.8 after one half-life. Observed excess crosses 55, half the observed starting excess, between minutes five and six. Linear interpolation places that observed crossing near 5.67 minutes. Fitted and observed half crossings differ because the model smooths the early drop.\n\nThat difference deserves emphasis rather than embarrassment. The model predicts 167.6 beats per minute at time zero, below the observed 172. It predicts 156.5 at minute one, below the observed 158. Later predictions sit slightly above several observed readings. Residuals move from plus 4.4 and plus 1.5 to a run of small negatives. Root mean square residual is about 1.71 beats per minute. The single exponential captures the broad recovery shape well. It still misses a faster first phase after the summit effort.\n\nThreshold times translate the model into questions a rider might ask. The fitted curve reaches 140 beats per minute after about 2.71 minutes. It reaches 120 after about 5.37 minutes and 110 after about 7.06 minutes. It reaches 100 after about 9.16 minutes, close to the observed minute ten value of 98. Those times are model readings, not recovery guarantees. A different resting reference or a second climb would change them. Quoting them without the reference would repeat the denominator error in a new form.\n\nSensitivity to the resting reference is moderate but real. With resting rate set to 58, the decay constant falls to 0.1046 per minute. Half-life rises to about 6.62 minutes under that choice. With resting rate set to 66, the constant rises to 0.1198 per minute. Half-life falls to about 5.79 minutes. The spread across those plausible references is roughly 0.83 minutes. A half-life quoted to two decimal places can therefore look falsely precise. Reporting the reference and a sensitivity range is the responsible format.\n\nArea under the excess curve summarises recovery exposure in beat minutes. Trapezoidal integration of observed excess gives 635 beat minutes over ten minutes. The exponential model area is about 636 beat minutes over the same window. That close agreement might tempt a reader to ignore residual pattern. Area agreement and minute by minute agreement are different achievements. Positive early residuals and negative middle residuals can cancel in an integral. The audit keeps both summaries because each exposes a different weakness. Together they show a useful model with a visible early phase limitation.\n\nClassroom use can begin with the table before any formula is introduced. Students can first predict which average should be larger and defend the prediction. They can then compute both means and explain the direction of the gap. A graph of grade against heart rate can carry segment numbers as labels. Those labels preserve road order, which a plain scatter plot usually discards. Residuals can be plotted against segment order to reveal drift. Recovery excess can be plotted on ordinary and logarithmic scales. Each graph answers a question that the summary number alone cannot.\n\nAssessment design should reward denominator reasoning explicitly. A correct weighted mean with no explanation may hide a memorised procedure. An explanation naming time exposure shows the modelling decision [2]. Curriculum guidance supports interpreting variation in context rather than computing in isolation [1]. Students might also propose a fairer segment design for the next ride. Equal time segments would make simple pulse averaging defensible. Equal elevation segments would ask yet another question about climbing. Design choice and summary choice belong together in the lesson.\n\nPractical reporting for a rider can stay brief without becoming misleading. State distance, gain, climbing time and overall speed in one line. State time weighted heart rate and peak heart rate as separate quantities. Name the steepest segment, its duration and its mean pulse. For recovery, state resting reference, ten minute value and fitted half-life. Add a sensitivity note if the resting value is estimated from a watch. That short report preserves the structure that a single average erases. It also avoids turning an invented or personal ride into medical advice.\n\nThe audit's main lesson transfers beyond cycling. Any average of rates needs weights from the denominator of the rate. Fuel consumption, class test scores per hour and rainfall intensity raise similar issues. Equal groups in one dimension are rarely equal in every dimension. Checking which dimension supplies the weight is a general mathematical habit. The hill simply makes that habit visible in legs, lungs and time. Slow segments count longer because the rider lives through them longer."
+    },
+    {
+      "title": "Conclusion",
+      "text": "The invented climb covers 2.4 kilometres, gains 147 metres and takes 744 seconds. Its overall speed is 11.61 kilometres per hour, not the 11.88 obtained by averaging segment speeds. Its simple mean heart rate is 146.5 beats per minute. Its time weighted mean is 148.0 beats per minute, because slow hard segments last longer. That correction is the article's central numerical result. Equal distance segments are not equal exposure segments.\n\nGrade explains much of the pulse pattern, with a slope near 5.18 beats per minute per percentage point. Yet residuals ordered along the road move from negative to positive. The repeated 7 percent grade differs by six beats per minute between segments three and seven. Grade alone therefore cannot carry the whole explanation. Drift, lag and position in the climb remain part of the story. A strong coefficient of determination does not erase ordered residuals.\n\nRecovery excess falls from 110 to 36 beats per minute over ten minutes. A single exponential fit gives a half-life of 6.21 minutes above a resting reference of 62. Sensitivity checks place that half-life between about 5.79 and 6.62 minutes. The model area matches trapezoidal area closely, while early residuals reveal a faster first phase. Half-life is useful only when its reference and limits travel with it.\n\nThe conclusion is that segment tables should report their weights openly. Distance, time, grade, pulse mean and recovery reference belong in the same display. Then rates of variation describe exposure rather than decoration. The slow segment counts longer, and honest mathematics should count it that way.\n\nFor classroom practice, the table can be reused without any special equipment. Students need only segment distance, gain, time and mean pulse. They can compute grade, speed, both heart rate averages and the grade line. They can then debate which average answers which question. That debate is not an ornament added after calculation. It is where the mathematical meaning of the average is decided. A student who names the weight understands more than a student who only divides.\n\nFor ride reporting, the same discipline produces a short but honest summary. Distance and gain describe the road that was covered. Time and overall speed describe how the road was traversed. Time weighted pulse describes exposure during that traversal. Peak pulse describes one moment and should stay labelled as a peak. Recovery half-life describes decay after the effort, given a stated resting reference. Each number keeps its own denominator and its own job.\n\nFuture versions of this audit could use repeated invented rides under different conditions. A hotter day might raise pulse at every grade. A tailwind might shorten steep segment times without changing elevation gain. A lower gear might raise cadence while easing muscular force. Comparing those scenarios would test which summaries remain stable. It would also show where a single exponential recovery model begins to fail. Such extensions should keep the declared composite status of the data.\n\nThe broader lesson concerns every table that averages a rate. Before dividing, ask what accumulates in the denominator. Before comparing, ask whether groups represent equal exposure. Before modelling decay, ask excess above what reference is shrinking. Those three questions prevent most of the errors audited here. They fit on a classroom wall and inside a ride report. The hill gives them a memorable setting, but their use is general."
+    }
+  ],
+  "tables": [
+    {
+      "caption": "Declared composite climb segments: gain, grade, time, speed and mean heart rate.",
+      "source": "Invented scenario and calculations stated in this article.",
+      "rows": [
+        [
+          "Segment",
+          "Gain (m)",
+          "Grade (%)",
+          "Time (s)",
+          "Speed (km/h)",
+          "Mean heart rate (bpm)"
+        ],
+        [
+          "1",
+          "9",
+          "3",
+          "72",
+          "15.00",
+          "128"
+        ],
+        [
+          "2",
+          "15",
+          "5",
+          "84",
+          "12.86",
+          "138"
+        ],
+        [
+          "3",
+          "21",
+          "7",
+          "96",
+          "11.25",
+          "148"
+        ],
+        [
+          "4",
+          "27",
+          "9",
+          "114",
+          "9.47",
+          "160"
+        ],
+        [
+          "5",
+          "24",
+          "8",
+          "108",
+          "10.00",
+          "158"
+        ],
+        [
+          "6",
+          "18",
+          "6",
+          "90",
+          "12.00",
+          "146"
+        ],
+        [
+          "7",
+          "21",
+          "7",
+          "102",
+          "10.59",
+          "154"
+        ],
+        [
+          "8",
+          "12",
+          "4",
+          "78",
+          "13.85",
+          "140"
+        ],
+        [
+          "Total",
+          "147",
+          "6.13 average",
+          "744",
+          "11.61 overall",
+          "148.0 time weighted"
+        ]
+      ]
+    },
+    {
+      "caption": "Declared composite recovery readings and excess above resting heart rate of 62 bpm.",
+      "source": "Invented scenario and calculations stated in this article.",
+      "rows": [
+        [
+          "Minute",
+          "Heart rate (bpm)",
+          "Excess (bpm)",
+          "Model heart rate (bpm)"
+        ],
+        [
+          "0",
+          "172",
+          "110",
+          "167.6"
+        ],
+        [
+          "1",
+          "158",
+          "96",
+          "156.5"
+        ],
+        [
+          "2",
+          "146",
+          "84",
+          "146.5"
+        ],
+        [
+          "3",
+          "136",
+          "74",
+          "137.6"
+        ],
+        [
+          "4",
+          "128",
+          "66",
+          "129.6"
+        ],
+        [
+          "5",
+          "121",
+          "59",
+          "122.4"
+        ],
+        [
+          "6",
+          "115",
+          "53",
+          "116.0"
+        ],
+        [
+          "7",
+          "110",
+          "48",
+          "110.3"
+        ],
+        [
+          "8",
+          "105",
+          "43",
+          "105.2"
+        ],
+        [
+          "9",
+          "101",
+          "39",
+          "100.7"
+        ],
+        [
+          "10",
+          "98",
+          "36",
+          "96.6"
+        ]
+      ]
+    }
+  ],
+  "equations": [
+    "Grade: gain / 300 x 100, giving 3 to 9 percent across segments",
+    "Overall speed: 2400 / 744 x 3.6 = 11.61 km/h",
+    "Simple mean heart rate: 1172 / 8 = 146.5 bpm",
+    "Time weighted mean: 110088 / 744 = 147.97 bpm",
+    "Vertical ascent rate: 147 / (744 / 3600) = 711 m/h",
+    "Grade fit: heart rate = 114.79 + 5.18 x grade, R squared = 0.933",
+    "Recovery excess: E(t) = heart rate(t) - 62",
+    "Log recovery fit: ln E(t) = 4.6598 - 0.1117t",
+    "Recovery half-life: ln(2) / 0.1117 = 6.21 minutes",
+    "Trapezoidal excess area: 635 bpm min over ten minutes"
+  ],
+  "references": [
+    {
+      "authors": "Brasil. Ministerio da Educacao",
+      "year": 2018,
+      "title": "Base Nacional Comum Curricular",
+      "source": "Ministerio da Educacao",
+      "database": "mec",
+      "source_site": "https://www.gov.br/mec/",
+      "url": "https://www.gov.br/mec/"
+    },
+    {
+      "authors": "OECD",
+      "year": 2023,
+      "title": "PISA 2022 Assessment and Analytical Framework",
+      "source": "OECD Publishing",
+      "database": "OECD",
+      "source_site": "https://www.oecd.org/",
+      "url": "https://doi.org/10.1787/dfe0bf9c-en",
+      "doi": "10.1787/dfe0bf9c-en"
+    },
+    {
+      "authors": "Achten, J.; Jeukendrup, A. E.",
+      "year": 2003,
+      "title": "Heart rate monitoring: applications and limitations",
+      "source": "Sports Medicine",
+      "database": "Springer Nature",
+      "source_site": "https://link.springer.com/",
+      "url": "https://link.springer.com/"
+    },
+    {
+      "authors": "Bull, F. C.; Al-Ansari, S. S.; Biddle, S.; et al.",
+      "year": 2020,
+      "title": "World Health Organization 2020 guidelines on physical activity and sedentary behaviour",
+      "source": "British Journal of Sports Medicine",
+      "database": "BMJ",
+      "source_site": "https://bjsm.bmj.com/",
+      "url": "https://bjsm.bmj.com/"
+    },
+    {
+      "authors": "Montgomery, D. C.; Runger, G. C.",
+      "year": 2018,
+      "title": "Applied Statistics and Probability for Engineers",
+      "source": "Wiley",
+      "database": "Wiley Online Library",
+      "source_site": "https://www.wiley.com/",
+      "url": "https://www.wiley.com/"
+    },
+    {
+      "authors": "Coyle, E. F.; Gonzalez-Alonso, J.",
+      "year": 2001,
+      "title": "Cardiovascular drift during prolonged exercise: new perspectives",
+      "source": "Exercise and Sport Sciences Reviews",
+      "database": "PubMed Central",
+      "source_site": "https://pmc.ncbi.nlm.nih.gov/",
+      "url": "https://pmc.ncbi.nlm.nih.gov/"
+    },
+    {
+      "authors": "Buchheit, M.",
+      "year": 2014,
+      "title": "Monitoring training status with HR measures: do all roads lead to Rome?",
+      "source": "Frontiers in Physiology",
+      "database": "Frontiers",
+      "source_site": "https://www.frontiersin.org/",
+      "url": "https://www.frontiersin.org/"
+    },
+    {
+      "authors": "Plews, D. J.; Laursen, P. B.; Stanley, J.; Kilding, A. E.; Buchheit, M.",
+      "year": 2013,
+      "title": "Training adaptation and heart rate variability in elite endurance athletes: opening the door to effective monitoring",
+      "source": "Sports Medicine",
+      "database": "Springer Nature",
+      "source_site": "https://link.springer.com/",
+      "url": "https://link.springer.com/"
+    },
+    {
+      "authors": "Hyndman, R. J.; Fan, Y.",
+      "year": 1996,
+      "title": "Sample quantiles in statistical packages",
+      "source": "The American Statistician",
+      "database": "Taylor & Francis Online",
+      "source_site": "https://www.tandfonline.com/",
+      "url": "https://doi.org/10.1080/00031305.1996.10473566",
+      "doi": "10.1080/00031305.1996.10473566"
+    },
+    {
+      "authors": "Bargagliotti, A.; Franklin, C.; Arnold, P.; Gould, R.; Johnson, S.; Perez, L.; Spangler, D. A.",
+      "year": 2020,
+      "title": "Pre-K-12 Guidelines for Assessment and Instruction in Statistics Education II",
+      "source": "American Statistical Association",
+      "database": "ERIC",
+      "source_site": "https://www.amstat.org/",
+      "url": "https://www.amstat.org/education"
+    }
+  ],
+  "declarations": {
+    "ethics": "No human participants, animals or personal data were involved; the cyclist, hill, segment values and recovery readings are a declared composite construction invented for this audit, and no real person was studied.",
+    "funding": "No external funding was received for this article.",
+    "conflict_of_interest": "The author declares no conflict of interest.",
+    "data_availability": "All sources used are cited in the reference list and are publicly available; the invented scenario, tables and calculations are fully stated in the text.",
+    "author_contributions": "The author conceived, wrote and revised the article.",
+    "ai_use": "AI assistance was used in drafting, structuring and checking this article, including running the journal verification programs; the author reviewed the final text and remains responsible for its content.",
+    "license": "CC BY 4.0"
+  }
+}
