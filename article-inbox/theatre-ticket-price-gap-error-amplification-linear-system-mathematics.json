@@ -1,0 +1,280 @@
+{
+  "title": "Theatre Ticket Price Gap and Error Amplification in a Linear System",
+  "slug": "theatre-ticket-price-gap-error-amplification-linear-system-mathematics",
+  "discipline": "Mathematics",
+  "bncc": "EM13MAT301",
+  "journal": "Dragonfly Journal of Mathematics",
+  "author": "Paulo Sérgio de Andrade",
+  "orcid": "0009-0007-6299-2008",
+  "language": "en",
+  "published_at": "2026-12-26T15:55:00Z",
+  "article_type": "theoretical",
+  "abstract": "A school theatre usually recovers adult and child ticket counts from two totals. The totals are total attendance and total revenue. The objective is to determine when that recovery is trustworthy. The method studies an invented performance with 180 tickets sold. Adults pay 30 reais and children pay 18 reais in the base case. The price gap then narrows through 12, 6, 3 and 2 reais. Exact sensitivity formulas track revenue errors and attendance errors. Courtesy tickets, discounted adults and rounding are also tested. Results show 112 adults and 68 children in the exact base case. A revenue error of 60 reais moves the adult count by 5 tickets. The same error moves it by 30 tickets when the gap is 2 reais. A two-ticket attendance error moves it by 3 tickets at the wide gap. That attendance error moves it by 18 tickets at the narrow gap. Combined worst-case errors reach 48 tickets at the narrow gap. Four courtesy adults silently turn into six missing adults and ten extra children. The conclusion is that the price gap controls the reliability of the answer. Therefore narrow price gaps require category tallies at the door. This contribution turns a routine linear system into an audit decision.",
+  "keywords": [
+    "linear systems",
+    "error amplification",
+    "price gap",
+    "conditioning",
+    "ticket audit"
+  ],
+  "classification": [
+    "Mathematics Education",
+    "Statistics and Modelling"
+  ],
+  "sections": [
+    {
+      "title": "Introduction",
+      "text": "A school theatre session ends with two numbers in a notebook. One number counts everyone who entered the hall. The other number counts the money collected at the door. Adults paid one price and children paid another price. Nobody recorded how many tickets belonged to each category. The organiser still needs that split for the final report. The split matters for funding rules and for planning the next session. It also matters for judging whether family pricing worked. A standard school exercise solves this problem with two equations. The exercise usually stops once the two unknowns appear. Real door records, however, are rarely exact. Cash is miscounted, courtesy entries are forgotten and discounts are improvised. This article asks how much those small faults distort the recovered split.\n\nThe catalogue theme behind this study is simultaneous linear equations in daily life. Adult and child tickets at a school theatre session form the literal situation. Earlier treatments of that situation solve for the two counts directly. The new angle here is error amplification through the price gap. The price gap is the adult price minus the child price. A wide gap separates the two categories clearly in the revenue total. A narrow gap makes the two categories almost interchangeable in money terms. When categories are almost interchangeable, tiny recording errors move many tickets. That movement is invisible if only the final answer is reported. The equations still produce a clean pair of numbers. Clean numbers can hide a fragile recovery.\n\nThe objective is to quantify that fragility with exact arithmetic. The study uses one invented performance and four price gaps. Attendance and the true category split stay fixed across scenarios. Only the adult price moves closer to the child price. This design isolates the effect of the gap itself. Revenue errors, attendance errors and combined errors are then applied. Courtesy tickets and discounted adults test hidden category changes. Rounding and divisibility checks test whether faults leave visible traces. The final product is a simple audit rule for school organisers. The rule states when totals suffice and when door tallies are required.\n\nThree questions organise the investigation. First, how large is the count error caused by a fixed money error? Second, how large is the count error caused by a fixed attendance error? Third, which faults announce themselves through impossible answers? The third question matters because silent faults are the dangerous ones. An impossible answer at least warns the organiser to recount. A plausible but wrong answer enters the report without resistance. Numerical analysis has studied this distinction for decades [1][2]. School mathematics rarely connects it to the ticket problem. Connecting the two is the contribution attempted here.\n\nThe invented performance sells 180 tickets in total. The true split is 112 adults and 68 children. Children always pay 18 reais in every scenario. Adults pay 30, 24, 21 or 20 reais across scenarios. The corresponding price gaps are 12, 6, 3 and 2 reais. Revenue therefore changes while attendance stays constant. Every number in this article is invented for teaching purposes. No real school, audience or box office was studied. The arithmetic, however, is exact and fully reproducible. Readers can verify each value with pencil and paper. That verifiability is deliberate, because the topic is trust in numbers.\n\nA preview of the main finding may help the reader. At a gap of 12 reais, a 60-real revenue error shifts five adults. At a gap of 2 reais, the same error shifts thirty adults. Nothing about the cash handling changed between those scenarios. Only the pricing structure changed. Pricing decisions therefore have a hidden statistical consequence. A discount that narrows the gap also weakens later reconstruction. Organisers rarely consider that consequence when setting prices. Teachers can use the example to discuss model sensitivity honestly. The linear system remains correct as algebra in all scenarios. Its usefulness as a measuring instrument is what changes.\n\nThe article proceeds in a deliberate order. The theoretical background reviews conditioning and mathematical modelling. The approach defines variables, formulas and error scenarios. The development computes each scenario and interprets the results. The conclusion states the audit rule and its limits. Tables collect the numerical evidence for comparison. Equations state the sensitivity formulas in compact form. Citations support the theory rather than the invented numbers. The invented numbers need no external support because they are declared. Their role is to make general formulas concrete and checkable.\n\nConsider the meeting where prices are chosen for the session. The treasurer proposes an adult price close to the child price. The proposal sounds generous and simple to explain at the door. Nobody at the meeting mentions the final report. Yet the report will later ask how many children attended. A sponsor may fund places for children specifically. A teacher may compare family turnout across two terms. Each use needs the category split, not merely the totals. The novel framing in this article treats pricing as measurement design. That framing extends the routine exercise into audit planning. It also gives students a reason to care about conditioning. Abstract sensitivity becomes a concrete reporting risk. The risk is created by a well-meaning pricing decision. Recognising such hidden consequences is mathematical maturity. The same maturity appears in survey design and instrument choice. Questions and instruments shape what can be known later. Ticket prices quietly do the same shaping work. This article makes that shaping visible and measurable. Visibility allows organisers to choose safeguards before the event. Safeguards chosen afterwards cannot recover unrecorded categories. Prevention is therefore the practical heart of the argument."
+    },
+    {
+      "title": "Theoretical Background",
+      "text": "A system of two linear equations carries two kinds of information. The first equation counts people without distinguishing categories. The second equation counts money with category weights attached. The weights are the two ticket prices. Recovery of the split depends on how different those weights are. If both prices were equal, revenue would add no new information. The two equations would then describe the same fact twice. Infinitely many splits would fit the same totals. Near-equal prices create a softer version of the same problem. The solution becomes unique but highly sensitive to input errors. Numerical analysts call such problems ill-conditioned [1].\n\nConditioning measures how input perturbations affect the computed answer. A well-conditioned problem changes little under small input changes. An ill-conditioned problem can change a great deal. Higham treats this distinction as central to numerical accuracy [1]. Trefethen and Bau present conditioning through matrix perturbation theory [2]. Golub and Van Loan develop the same ideas for matrix computations [3]. Demmel emphasises that algorithms cannot repair a sensitive problem [4]. A perfect solver still returns the exact answer to perturbed data. The perturbed answer may be far from the true answer. That gap is a property of the problem, not of the solver. School exercises usually ignore this property completely.\n\nThe determinant expresses the same idea for a two-by-two system. Here the determinant equals the child price minus the adult price. Its magnitude is exactly the price gap. A small determinant signals nearly dependent equations. Nearly dependent equations almost repeat each other. The inverse matrix then contains large entries after division. Those large entries multiply every recording error. This is the algebraic mechanism behind the ticket distortion. Strang presents determinants as measures of equation independence [5]. The ticket problem gives that abstraction a concrete price tag. Students can see independence shrink as prices converge.\n\nRelative conditioning adds a second useful viewpoint. Absolute errors matter when reports count individual people. Relative errors matter when reports quote percentages or shares. A one percent revenue error sounds harmless in a meeting. Its effect on the adult count depends on the gap. The amplification factor can exceed fifteen at narrow gaps. Percentages therefore need the same caution as raw counts. Gal argues that statistical literacy includes questioning derived numbers [6]. Derived numbers inherit the weaknesses of their inputs. The ticket split is derived, even when it looks directly observed. Labelling it as recovered rather than counted is more honest.\n\nMathematical modelling theory frames the broader lesson. Blum and Niss describe modelling as translation between reality and mathematics [7]. Translation choices decide which features the model keeps. The ticket model keeps attendance, revenue and two prices. It discards courtesy entries, discounts and counting faults. Those discarded features return as errors in the inputs. Niss and Hojgaard list modelling among core mathematical competencies [8]. Competence includes judging whether a model fits its purpose. A model adequate for a classroom exercise may fail an audit. Purpose decides the required accuracy, not habit. The same equations serve both purposes with different safeguards.\n\nInternational assessment frameworks support this emphasis on judgement. The PISA framework values formulating, employing and interpreting mathematics [9]. Interpretation includes checking whether results make sense in context. A recovered split of 142 adults deserves such a check. The check is cheap when capacity and audience type are known. Cobb and Moore discuss tension between statistics and mathematics teaching [10]. One side prizes exact deduction from stated assumptions. The other side prizes attention to data quality and variability. The ticket problem sits exactly on that boundary. Algebra gives the deduction, while statistics questions the inputs. Both habits are needed for a trustworthy report.\n\nInteger constraints provide a partial safety net. Ticket counts must be whole numbers within the attendance total. Revenue must lie between two bounds set by the prices. The lower bound assumes every ticket is a child ticket. The upper bound assumes every ticket is an adult ticket. Revenue outside those bounds proves a recording fault. Revenue inside the bounds proves much less. Divisibility adds another check at wide price gaps. The revenue excess over the all-child bound must divide by the gap. Failure of that divisibility exposes an inconsistency immediately. At narrow gaps, almost every revenue value passes the check. The safety net therefore weakens exactly when sensitivity grows. That double weakening is a central theme of this study.\n\nError analysis also distinguishes worst cases from typical cases. Worst-case bounds assume errors conspire in the same direction. Typical errors partly cancel each other. Audit rules usually need worst-case thinking for guarantees. Planning discussions may accept typical-case thinking for estimates. This article reports worst cases because reports need guarantees. The choice is declared so readers can adjust it. Smaller assumed errors scale every result proportionally. The formulas make that rescaling trivial. Proportionality itself is part of the lesson. Sensitivity is linear here, so intuition can be calibrated exactly.\n\nThe inverse matrix makes the amplification fully explicit. At the base prices, the inverse has entries minus 1.5 and one twelfth. Its second row has entries 2.5 and minus one twelfth. The adult count therefore moves by minus 1.5 per attendance unit. It also moves by one twelfth per real of revenue. At an adult price of 20 reais, the inverse grows sharply. Its first row becomes minus 9 and one half. Each missed person then moves nine adult tickets. Each two reais of revenue error move one adult ticket. Matrix entries have become error multipliers in plain sight [3][5]. Students can compute those entries by hand for each scenario. Watching entries grow as prices converge teaches conditioning viscerally. No abstract norm definition is needed for the first insight. Norms can formalise the insight afterwards for advanced readers. The order matters pedagogically, because intuition should precede formalism. A treasurer can also read the multipliers without matrix language. Multipliers translate directly into notebook audit rules. Theory and practice thus meet in a single table of numbers. That meeting is exactly what modelling education seeks [7][8]."
+    },
+    {
+      "title": "Approach",
+      "text": "The approach uses exact scenario arithmetic rather than simulation. Simulation would add sampling noise to a problem with closed formulas. Closed formulas show precisely how each error propagates. Let A denote the number of adult tickets. Let C denote the number of child tickets. Let N denote total attendance recorded at the door. Let R denote total revenue recorded in the cash box. Let p_a denote the adult price in reais. Let p_c denote the child price in reais. The gap g equals p_a minus p_c. The two equations are A plus C equals N. The second equation is p_a A plus p_c C equals R. Solving gives A equals R minus p_c N, divided by g. The child count then follows as N minus A.\n\nThe base performance fixes N at 180 tickets. The true split fixes A at 112 and C at 68. The child price stays at 18 reais throughout. Adult prices of 30, 24, 21 and 20 reais define four gaps. Those gaps are 12, 6, 3 and 2 reais. True revenue is recomputed for each adult price. The true split never changes across the four scenarios. This control design attributes every difference to the gap. It also mirrors a real pricing discussion. Organisers often ask what a smaller adult premium would do. The scenarios answer that question from the audit side.\n\nThree recording errors are applied to each scenario. The revenue error adds 60 reais to the true revenue. Sixty reais represents a small bundle of notes miscounted once. The attendance error removes two people from the recorded total. Two people represent a pair slipping past a busy door counter. The combined error applies both faults in the worst direction. Worst direction means both faults push the adult count upward. Each error is also considered with the opposite sign mentally. Symmetry makes the magnitudes identical for opposite signs. Tables report magnitudes to keep the comparison readable.\n\nTwo hidden category faults complete the scenario set. The courtesy fault adds four free adult entries to attendance. Revenue stays unchanged because courtesy guests pay nothing. The discount fault lets ten adults pay the child price. Attendance stays unchanged because those adults still enter. Both faults violate the two-price assumption of the model. They test model misspecification rather than recording error. Real school events produce both faults routinely. Teachers, sponsors and older students often enter free. Improvised discounts reward helpers and large families. A robust audit rule must survive these ordinary practices.\n\nSensitivity formulas are derived before any numbers are inserted. Differentiating the solution with respect to R gives one over g. Each real of revenue error moves A by 1/g tickets. Differentiating with respect to N gives minus p_c over g. Each missed person moves A by p_c/g tickets. The child price appears because the all-child bound shifts with N. Combined worst-case movement adds the two magnitudes. Relative amplification factors are computed for percentage errors. These derivatives are exact because the solution is linear. No approximation hides inside the reported values. Readers can substitute their own prices and error sizes directly.\n\nFeasibility checks are evaluated alongside the error magnitudes. The revenue interval width equals g times N. Narrow gaps shrink that interval dramatically. Divisibility of the revenue excess is checked for each gap. A six-real rounding fault illustrates the divisibility check. The audit rule is then built from a tolerance requirement. Suppose organisers demand adult-count accuracy within three tickets. The required gap follows from the sensitivity formulas. Comparing required and actual gaps decides the safeguard. Door tallies by category are the fallback safeguard. Stub sampling is considered and costed as an alternative.\n\nAll scenario values are invented and declared as such. No inference about real schools is attempted. The conclusions are conditional statements about arithmetic. If prices and errors match the scenarios, distortions follow exactly. That conditional form is the correct strength for this design. It also suits classroom use, where students vary the inputs. The method aligns with modelling competence as described earlier [8][7]. Formulation, computation and interpretation each receive explicit attention [9]. The next section presents the computed evidence in that spirit.\n\nThe procedure follows five explicit steps for reproducibility. Step one fixes the true attendance and category split. Step two selects adult prices by a simple criteria rule. The selection spans wide, medium, narrow and very narrow gaps. Step three applies each error scenario to the recorded data. Step four computes recovered counts by the closed formulas. Step five compares distortions against stated tolerance criteria. The data source is the declared invented scenario itself. No external dataset enters the analysis at any point. Inclusion criteria require integer true counts and positive prices. Exclusion criteria remove scenarios with a zero price gap. A zero gap makes recovery impossible rather than merely fragile. The protocol also records feasibility and divisibility outcomes. A final review step checks every table entry by hand. This method is deliberately elementary and fully auditable. Elementary method suits the intended school and treasurer audience. Sophisticated software would hide the mechanism being taught. Transparency is a selection criterion, not an accident. Readers can repeat the procedure with local prices in minutes. Repetition with local numbers is the intended transfer activity."
+    },
+    {
+      "title": "Development and Discussion",
+      "text": "The base case begins with adult price 30 reais. Child price is 18 reais and the gap is 12 reais. True revenue equals 112 times 30 plus 68 times 18. That sum is 3,360 plus 1,224, giving 4,584 reais. The recovery formula subtracts 18 times 180 from revenue. The subtraction gives 4,584 minus 3,240, which is 1,344. Dividing 1,344 by the gap of 12 gives 112 adults. The child count is 180 minus 112, giving 68. Exact inputs therefore recover the exact split. Nothing in this calculation warns about nearby faulty inputs. The warning must come from sensitivity analysis, not from solving.\n\nNarrowing the adult price changes revenue but not attendance. At 24 reais, true revenue is 2,688 plus 1,224, giving 3,912. At 21 reais, true revenue is 2,352 plus 1,224, giving 3,576. At 20 reais, true revenue is 2,240 plus 1,224, giving 3,464. Each revenue still recovers 112 adults exactly. The recovery subtracts the same 3,240 all-child bound each time. The remainders are 672, 336 and 224 reais respectively. Dividing by gaps of 6, 3 and 2 returns 112 each time. Exactness is preserved across all four pricing scenarios. Fragility, however, grows quietly underneath that exactness. Table 2 exposes the growth through fixed recording errors.\n\nA revenue error of 60 reais moves A by 60/g tickets. At gap 12, the movement is exactly 5 adults. At gap 6, the movement doubles to 10 adults. At gap 3, the movement reaches 20 adults. At gap 2, the movement reaches 30 adults. The recovered adult counts become 117, 122, 132 and 142. Child counts fall correspondingly to 63, 58, 48 and 38. Every recovered pair still sums to 180 people. Every pair also looks like a plausible audience split. Plausibility is precisely what makes the fault dangerous. A report could praise adult turnout that never happened. Funding tied to child participation would be understated. The cash error stayed constant while consequences multiplied sixfold.\n\nAn attendance error of two people moves A by 36/g tickets. The numerator is the child price times the missed people. At gap 12, undercounting attendance inflates adults by 3. At gap 6, the inflation is 6 adults. At gap 3, the inflation is 12 adults. At gap 2, the inflation is 18 adults. Missing people at the door thus masquerades as extra adults. The mechanism is the shifting all-child revenue bound. A smaller recorded attendance lowers that bound. The same revenue then sits higher above the bound. Higher excess revenue is interpreted as more adult premiums. Door counting discipline therefore protects the category split too.\n\nCombined worst-case errors add the two movements together. The total numerator is 60 plus 36, giving 96. Dividing by the gaps gives 8, 16, 32 and 48 adults. Relative to the true 112 adults, these are large distortions. They equal about 7, 14, 29 and 43 percent respectively. At gap 2, the recovered split would be 160 adults and 20 children. Such a split might finally trigger suspicion in a family event. Suspicion, however, depends on expectations rather than arithmetic. A session marketed to adults could absorb the false split silently. Worst-case thinking is therefore justified for audit purposes [1]. Typical cancelling errors would soften these numbers considerably. Guarantees cannot rely on cancellation luck.\n\nRelative amplification tells the same story in percentage language. One percent of base revenue is about 46 reais. That error moves the adult count by about 3.8 tickets. The adult count itself changes by about 3.4 percent. The amplification factor is therefore about 3.4 at gap 12. At gap 2, one percent of revenue is about 35 reais. That smaller money error moves about 17.3 adult tickets. The adult count changes by about 15.5 percent. A one percent input error became a fifteen percent output error. Meeting language about small percentage errors is thus misleading. The gap decides whether small stays small. This is conditioning expressed for non-specialist decision makers [2][4].\n\nFeasibility checks weaken as the gap narrows. Revenue must lie between 3,240 reais and the all-adult bound. At gap 12, the all-adult bound is 5,400 reais. The feasible interval is therefore 2,160 reais wide. At gap 2, the all-adult bound is only 3,600 reais. The feasible interval shrinks to 360 reais. A narrower interval might seem easier to police. In practice, true revenue sits inside it by construction. Faulty revenue also usually stays inside it. Only extreme faults cross the bounds and reveal themselves. The interval check catches disasters, not ordinary miscounts. Ordinary miscounts are the subject of this article.\n\nDivisibility offers a sharper check at wide gaps. The revenue excess over 3,240 must be a multiple of g. At gap 12, valid excess values step by 12 reais. A six-real rounding fault breaks that pattern immediately. Revenue of 4,590 reais would imply 112.5 adults. Half a person is an unmistakable alarm bell. The organiser would recount cash before publishing the split. At gap 2, valid excess values step by only 2 reais. Almost any recorded revenue passes the divisibility check. The alarm bell effectively disappears at narrow gaps. Sensitivity rises while detectability falls, a doubly bad combination. Pricing policy should recognise both sides of that combination.\n\nCourtesy tickets produce a subtler distortion at the base gap. Four free adults raise recorded attendance to 184 people. Revenue remains 4,584 reais because they paid nothing. The formula subtracts 18 times 184, giving 1,272. Dividing by 12 gives 106 adults and 78 children. The true paying split was 112 adults and 68 children. Four courtesy adults became six missing adults and ten extra children. The transformation seems disproportionate until the formula is inspected. Each courtesy adult raises the all-child bound by 18 reais. That rise removes 1.5 adults from the recovered count. Four courtesy entries therefore remove exactly six adults. Attendance also grew by four, so children absorb ten. A generous door policy quietly rewrites the audience composition.\n\nDiscounted adults distort the split in a cleaner way. Ten adults paying the child price reduce revenue by 120 reais. Revenue becomes 4,464 reais with attendance still 180. The excess over the bound becomes 1,224 reais. Dividing by 12 gives 102 adults and 78 children. The ten discounted adults are reclassified as children exactly. This fault is at least interpretable after the fact. The model counts price categories, not biological ages. Reports should therefore say full-price and reduced-price tickets. Calling them adults and children overstates what totals can know. Honest labels prevent a whole class of misreading. Modelling competence includes naming variables after what they measure [8].\n\nStub sampling is a possible alternative safeguard. Suppose 60 retained stubs are sampled from the 180 tickets. Suppose 37 sampled stubs are adult tickets. The estimated adult total is then 111 tickets. Hypergeometric variability gives a standard error near 9 tickets. That uncertainty exceeds the five-ticket revenue-error effect at gap 12. Sampling 120 stubs would still leave a standard error near 6.5. Sampling is therefore weaker than careful totals at wide gaps. At narrow gaps, sampling becomes comparatively attractive. Thirty-ticket distortions dwarf a nine-ticket standard error. The best safeguard thus depends on the pricing structure. Direct category tallies at the door beat both options. A simple two-column tally sheet costs almost nothing. Its absence is what forces reconstruction from totals.\n\nThe audit rule follows from a stated tolerance. Suppose the adult count must be accurate within three tickets. A 60-real revenue uncertainty then requires a gap of at least 20 reais. Combined uncertainty of 96 in the numerator requires a gap of 32 reais. Such gaps exceed the entire child price in this example. Totals alone cannot guarantee three-ticket accuracy here. Relaxing tolerance to ten tickets changes the verdict at gap 12. Combined movement of eight tickets fits inside that tolerance. At gap 6, combined movement of sixteen tickets breaks it. The rule is therefore conditional on tolerance and uncertainty. Organisers must state both before trusting a recovered split. Teachers can turn that statement into a classroom discussion. Students discover that accuracy claims need explicit budgets.\n\nSeveral limitations bound these conclusions. Errors were fixed at chosen sizes rather than measured. Real error distributions would refine typical-case estimates. Only two price categories were modelled. Three categories would need a third independent total. Prices were treated as exact and uniform within categories. Card fees and change shortages were folded into revenue error. Attendance error was modelled as a simple headcount fault. Re-entry and partial attendance were not considered. These simplifications keep the mechanism transparent for teaching. They also mark where a fuller audit model would extend. None of them overturns the inverse-gap sensitivity law. That law is exact within the two-category model [3][5].\n\nThe educational payoff deserves explicit statement. Students often meet linear systems as answer-producing machines. This example shows a system acting as a measuring instrument. Instruments have precision limits that users must respect. The price gap plays the role of instrument resolution. Wide gaps resolve categories the way fine scales resolve mass. Narrow gaps blur categories the way coarse scales blur mass. That analogy transfers conditioning intuition without heavy machinery. It also honours the statistical caution urged by Gal [6]. Derived numbers should travel with their uncertainty attached. A split reported as 112 plus or minus 8 is honest. A split reported as exactly 112 may be fiction. The difference is professional, not merely technical.\n\nTolerance choices change the verdict in a predictable pattern. With a five-ticket tolerance, revenue uncertainty alone needs gap 12. Combined uncertainty would need a gap above 19 reais. No scenario in this study meets that combined requirement. With a ten-ticket tolerance, the required gap falls below 10 reais. The base gap of 12 then passes the combined test. The gap of 6 still fails that same test. With a twenty-ticket tolerance, the required gap falls below 5 reais. Gap 6 passes, while gap 3 continues to fail. Organisers can read their own tolerance from this pattern. The required gap is simply 96 divided by the tolerance. That one-line rule summarises the whole sensitivity analysis. It also shows why vague accuracy hopes are insufficient. A tolerance must be named before trust can be assessed. Naming tolerances is standard in engineering measurement practice. School reports deserve the same elementary discipline [1][6]. Discipline costs one sentence in the event notebook. That sentence prevents overconfident claims months later. Memory of door conditions fades faster than written tolerances. Written uncertainty therefore protects future readers of the report."
+    },
+    {
+      "title": "Conclusion",
+      "text": "The recovered ticket split depends on the price gap. Exact totals recover the exact split at every gap studied. Faulty totals distort the split in inverse proportion to the gap. A 60-real revenue error moved 5 adults at gap 12. The same error moved 30 adults at gap 2. A two-person attendance error moved 3 adults at gap 12. That error moved 18 adults at gap 2. Combined worst-case movement reached 48 adults at gap 2. These results answer the three questions posed at the start. Error size, attendance sensitivity and fault visibility all depend on pricing.\n\nFault visibility also deteriorates as prices converge. Divisibility checks alarm loudly at wide gaps. They fall almost silent at narrow gaps. Courtesy tickets rewrite audience composition without any alarm. Discounted adults are reclassified as children exactly. Honest variable labels prevent part of that misreading. Full-price and reduced-price counts are what totals measure. Adult and child counts require door observation. Reports should not claim more than the instrument measured. That restraint is a modelling virtue, not a weakness [8][7].\n\nThe practical rule is short enough for a notebook cover. State the tolerance required for the category split. State the plausible revenue and attendance uncertainties. Divide the combined uncertainty numerator by the price gap. Trust the recovered split only if the quotient fits the tolerance. Otherwise, tally categories directly at the door. A two-column tally sheet is cheaper than any reconstruction. Stub sampling helps only when gaps are very narrow. Pricing decisions should include this audit consequence. A small adult premium may still be the right policy. It simply cannot double as a precise measuring instrument.\n\nFor teaching, the example upgrades a routine exercise. Solving the system remains the first step, not the last. Sensitivity analysis becomes the second step. Feasibility and divisibility checks become the third step. Interpretation with uncertainty becomes the final step. That sequence mirrors international modelling expectations [9]. It also bridges algebra and statistical literacy [6][10]. Students leave with a transferable habit of questioning derived numbers. The habit applies far beyond theatre tickets. Any two-category recovery from totals shares the same law. Mixtures, fares and memberships all hide a price gap somewhere. Finding that gap is the first act of numerical scepticism.\n\nA short classroom activity can consolidate every idea presented. Students first solve the base system in the usual way. They then predict the effect of a 60-real cash error. Predictions are recorded before any sensitivity formula appears. Most predictions underestimate the distortion at narrow gaps. Computing the four scenarios confronts that underestimation directly. Students next design a door tally sheet for the event. The design discussion covers courtesy entries and discounts. Labels on the tally must match what counters can observe. Finally, each group states a tolerance and defends it. Defence requires naming uncertainty sizes explicitly. That requirement turns vague trust into argued judgement. Assessment can reward the argument rather than the arithmetic alone. Arithmetic remains necessary, but it stops being sufficient. This balance reflects modelling competence in action [8]. It also respects statistical literacy as a civic skill [6]. Citizens meet derived numbers in budgets, polls and dashboards. Questioning those numbers begins with finding hidden gaps. The theatre ticket is a friendly first training ground. Friendly examples build habits that transfer to harder cases. Transfer is the deepest justification for this small study. Small studies can still carry durable mathematical lessons. The price gap lesson deserves a permanent place beside the exercise. Teachers can attach it without changing the original problem. One extra question transforms the exercise completely. That question asks how wrong the answer could plausibly be. Asking it is the novel habit this contribution promotes. The habit extends far beyond school theatre accounting."
+    }
+  ],
+  "tables": [
+    {
+      "caption": "Base performance and exact recovery at four adult prices.",
+      "source": "Invented scenario stated in this article; N = 180, true split 112 adults and 68 children, child price 18 reais.",
+      "rows": [
+        [
+          "Adult price (reais)",
+          "Gap (reais)",
+          "True revenue (reais)",
+          "Excess over all-child bound",
+          "Recovered adults"
+        ],
+        [
+          "30",
+          "12",
+          "4584",
+          "1344",
+          "112"
+        ],
+        [
+          "24",
+          "6",
+          "3912",
+          "672",
+          "112"
+        ],
+        [
+          "21",
+          "3",
+          "3576",
+          "336",
+          "112"
+        ],
+        [
+          "20",
+          "2",
+          "3464",
+          "224",
+          "112"
+        ]
+      ]
+    },
+    {
+      "caption": "Adult-count distortion from fixed recording errors at each price gap.",
+      "source": "Exact derivation from the sensitivity formulas stated in this article.",
+      "rows": [
+        [
+          "Gap (reais)",
+          "Revenue error 60 reais",
+          "Attendance error 2 people",
+          "Combined worst case",
+          "Combined share of 112 adults"
+        ],
+        [
+          "12",
+          "5",
+          "3",
+          "8",
+          "7.1%"
+        ],
+        [
+          "6",
+          "10",
+          "6",
+          "16",
+          "14.3%"
+        ],
+        [
+          "3",
+          "20",
+          "12",
+          "32",
+          "28.6%"
+        ],
+        [
+          "2",
+          "30",
+          "18",
+          "48",
+          "42.9%"
+        ]
+      ]
+    },
+    {
+      "caption": "Hidden category faults at the base gap of 12 reais.",
+      "source": "Exact derivation from the invented scenario stated in this article.",
+      "rows": [
+        [
+          "Fault",
+          "Recorded N",
+          "Recorded revenue (reais)",
+          "Recovered adults",
+          "Recovered children"
+        ],
+        [
+          "None",
+          "180",
+          "4584",
+          "112",
+          "68"
+        ],
+        [
+          "Four courtesy adults",
+          "184",
+          "4584",
+          "106",
+          "78"
+        ],
+        [
+          "Ten adults at child price",
+          "180",
+          "4464",
+          "102",
+          "78"
+        ],
+        [
+          "Revenue rounded up by 6 reais",
+          "180",
+          "4590",
+          "112.5 (impossible)",
+          "67.5 (impossible)"
+        ]
+      ]
+    }
+  ],
+  "equations": [
+    "Adult count recovery: A = (R - p_c x N) / (p_a - p_c)",
+    "Price gap: g = p_a - p_c, and the system determinant equals -g",
+    "Revenue sensitivity: change in A per real of revenue error = 1 / g",
+    "Attendance sensitivity: change in A per missed person = p_c / g",
+    "Combined worst case here: change in A = (60 + 18 x 2) / g = 96 / g",
+    "Feasible revenue interval width = g x N"
+  ],
+  "references": [
+    {
+      "authors": "Higham, N. J.",
+      "year": 2002,
+      "title": "Accuracy and Stability of Numerical Algorithms",
+      "source": "Society for Industrial and Applied Mathematics",
+      "url": "https://www.siam.org/",
+      "database": "siam",
+      "source_site": "https://www.siam.org/"
+    },
+    {
+      "authors": "Trefethen, L. N.; Bau, D.",
+      "year": 1997,
+      "title": "Numerical Linear Algebra",
+      "source": "Society for Industrial and Applied Mathematics",
+      "url": "https://www.siam.org/",
+      "database": "siam",
+      "source_site": "https://www.siam.org/"
+    },
+    {
+      "authors": "Golub, G. H.; Van Loan, C. F.",
+      "year": 2013,
+      "title": "Matrix Computations",
+      "source": "Johns Hopkins University Press",
+      "url": "https://www.press.jhu.edu/",
+      "database": "johns hopkins university press",
+      "source_site": "https://www.press.jhu.edu/"
+    },
+    {
+      "authors": "Demmel, J. W.",
+      "year": 1997,
+      "title": "Applied Numerical Linear Algebra",
+      "source": "Society for Industrial and Applied Mathematics",
+      "url": "https://www.siam.org/",
+      "database": "siam",
+      "source_site": "https://www.siam.org/"
+    },
+    {
+      "authors": "Strang, G.",
+      "year": 2016,
+      "title": "Introduction to Linear Algebra",
+      "source": "Wellesley-Cambridge Press",
+      "url": "https://math.mit.edu/~gs/",
+      "database": "wellesley cambridge press",
+      "source_site": "https://math.mit.edu/~gs/"
+    },
+    {
+      "authors": "Gal, I.",
+      "year": 2002,
+      "title": "Adults' Statistical Literacy: Meanings, Components, Responsibilities",
+      "source": "International Statistical Review",
+      "url": "https://www.wiley.com/",
+      "database": "wiley",
+      "source_site": "https://www.wiley.com/"
+    },
+    {
+      "authors": "Blum, W.; Niss, M.",
+      "year": 1991,
+      "title": "Applied Mathematical Problem Solving, Modelling, Applications, and Links to Other Subjects",
+      "source": "Educational Studies in Mathematics",
+      "url": "https://link.springer.com/",
+      "database": "springer",
+      "source_site": "https://link.springer.com/"
+    },
+    {
+      "authors": "Niss, M.; Hojgaard, T.",
+      "year": 2019,
+      "title": "Mathematical Competencies Revisited",
+      "source": "Educational Studies in Mathematics",
+      "url": "https://link.springer.com/",
+      "database": "springer",
+      "source_site": "https://link.springer.com/"
+    },
+    {
+      "authors": "OECD",
+      "year": 2023,
+      "title": "PISA 2022 Results (Volume I): The State of Learning and Equity in Education",
+      "source": "OECD Publishing",
+      "url": "https://www.oecd.org/",
+      "database": "oecd",
+      "source_site": "https://www.oecd.org/"
+    },
+    {
+      "authors": "Cobb, G.; Moore, D. S.",
+      "year": 1997,
+      "title": "Statistics and Mathematics: Tension and Cooperation",
+      "source": "The American Mathematical Monthly",
+      "url": "https://www.jstor.org/",
+      "database": "jstor",
+      "source_site": "https://www.jstor.org/"
+    }
+  ],
+  "declarations": {
+    "ethics": "No human participants, animals or personal data were involved; the theatre, audience and ticket counts are invented teaching constructions declared as such in the text, and no real school was studied.",
+    "funding": "No external funding was received for this article.",
+    "conflict_of_interest": "The author declares no conflict of interest.",
+    "data_availability": "All sources used are cited in the reference list and are publicly available; the invented scenario, tables and calculations are fully stated in the text.",
+    "author_contributions": "The author conceived, wrote and revised the article.",
+    "ai_use": "AI assistance was used in drafting, structuring and checking this article, including running the journal verification programs; the author reviewed the final text and remains responsible for its content.",
+    "license": "CC BY 4.0"
+  }
+}
