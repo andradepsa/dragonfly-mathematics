@@ -1,0 +1,273 @@
+{
+  "title": "One and Three-Quarter Buses: Spare Seats and Breakdown Shortfall on a Seniors' Excursion",
+  "slug": "seniors-excursion-bus-van-spare-seat-breakdown-integer-audit-mathematics",
+  "discipline": "Mathematics",
+  "bncc": "EM13MAT301",
+  "journal": "Dragonfly Journal of Mathematics",
+  "author": "Paulo Sérgio de Andrade",
+  "orcid": "0009-0007-6299-2008",
+  "language": "en",
+  "published_at": "2026-12-26T16:22:31Z",
+  "article_type": "theoretical",
+  "abstract": "A school system of two equations can describe a fleet that never existed. The objective of this article is to audit the spare seats hidden inside a seniors' club excursion split between buses and vans. The method uses one invented excursion with 113 passengers, two buses seating 44 people each and two vans seating 16 people each. The fleet therefore offers 120 seats, so seven seats stay empty and occupancy reaches 94.2 percent. Results show that forcing the passenger total into an exact two-equation system gives 1.75 buses, a fractional vehicle that proves the full-vehicle assumption false. The same seven spare seats also fail a breakdown test, because losing one van leaves capacity for only 104 passengers and strands nine people. Five alternative fleets are priced and stress-tested with the same arithmetic. The conclusion is that simultaneous equations should report spare capacity, integer feasibility and breakdown shortfall together, never a vehicle count alone.",
+  "keywords": [
+    "simultaneous linear equations",
+    "integer feasibility",
+    "spare capacity",
+    "breakdown shortfall",
+    "fleet sizing",
+    "sensitivity"
+  ],
+  "classification": [
+    "Mathematics Education",
+    "Operations Research and Modelling"
+  ],
+  "sections": [
+    {
+      "title": "Introduction",
+      "text": "A seniors' club hires vehicles for a day excursion. The organiser counts 113 passengers at the meeting point. Two buses and two vans wait at the kerb. Each bus seats 44 people. Each van seats 16 people. The fleet offers 120 seats in total. Seven seats will travel empty. Nobody at the kerb calls that a failure. Empty seats let friends sit together. They also absorb a late companion or a miscount [1].\n\nA textbook problem would tell the story differently. It would give the number of vehicles and the number of passengers. It would ask how many vehicles are buses and how many are vans. Two equations would answer the question exactly. The method is clean, quick and satisfying. It is also quietly loaded with assumptions. Every vehicle must be completely full. Every passenger must be counted without error. No vehicle may break down, arrive late or lose seats to equipment.\n\nThis article audits those hidden assumptions. The excursion is invented and declared as such. No real club, company or passenger is described. Every number is stated in the text. Any reader can recalculate each result with pencil and paper. That transparency matters more than realism of detail. The question is structural, not empirical. What does an exact system conceal when real fleets carry spare seats?\n\nThe catalogue theme is passengers divided between buses and vans on a seniors' club excursion. In the Brazilian curriculum this is skill EM13MAT301. That skill concerns solving and elaborating problems with simultaneous linear equations. It also asks students to interpret the solutions they obtain. Interpretation is exactly where the fractional bus appears. A solution of 1.75 buses is algebraically correct. It is operationally impossible. The gap between those two verdicts is the subject here.\n\nThree questions organise the audit. First, what does the exact system say when passengers number 113 rather than 120? Second, are seven spare seats a comfort, a waste or an insurance policy? Third, which alternative fleet survives a breakdown at a defensible price? The answers use linear systems, integer reasoning and simple cost ratios. No advanced machinery is required. The discipline lies in stating assumptions before trusting arithmetic.\n\nThe stakes are modest but concrete. A stranded senior is not an abstract residual. Nine people left at the kerb need another vehicle, a refund or an apology. Seven empty seats look wasteful on an invoice. They look prudent when registration lists wobble. The organiser must decide before departure, not after a breakdown. Mathematics should price that decision honestly. It should not hide it inside an exact solution.\n\nThere is also a teaching stake. Students often meet simultaneous equations as a puzzle with a tidy answer. The tidiness can teach a false lesson. Real quantities rarely cooperate with the equations chosen for them. A fractional vehicle is a gift to a teacher. It shows that a model can fail informatively. The failure points at the assumption that broke. Here the broken assumption is fullness, not arithmetic.\n\nThe article therefore separates three jobs. Job one is solving the system. Job two is checking whether the solution can exist in the world. Job three is deciding whether the feasible fleet is robust enough. Textbooks usually stop after job one. Organisers live in jobs two and three. This audit joins all three in one worked example.\n\nThe structure follows that separation. The Theoretical Background reviews linear systems and integer feasibility. The Approach states the invented excursion and every formula used. The Development and Discussion computes the fractional bus and stress-tests five fleets. The Conclusion states a reporting rule for classroom and organiser alike. Throughout, money appears in Brazilian reais. Percentages are rounded to one decimal place. Rounding is flagged wherever it could mislead.\n\nOne warning belongs at the start. Spare capacity is not automatically good. A fleet can be so oversized that money is wasted. A fleet can also be so tight that one absence list ruins the day. The audit does not worship empty seats. It asks what each empty seat buys. Sometimes it buys comfort. Sometimes it buys resilience. Sometimes it buys nothing at all.\n\nThe contribution is a small reporting discipline. Whenever a vehicle system is solved, report four extra numbers. Report the spare seats. Report the occupancy rate. Report the shortfall if the largest vehicle fails. Report the shortfall if the smallest vehicle fails. Those four numbers turn a puzzle answer into a decision. They cost nothing to compute. They prevent the most common misreading of the model.\n\nA concrete contrast may help before the theory begins. Suppose the club had hired exactly for 113 passengers. No available combination of 44-seat and 16-seat vehicles seats exactly 113. The organiser must overshoot or undershoot. Overshooting buys spare seats. Undershooting leaves members behind. Every real hire therefore contains a deliberate margin or a deliberate refusal. The textbook equality pretends a third option exists. Naming the two real options is already progress. It turns an arithmetic exercise into a decision with losers and beneficiaries. Students deserve to see that structure early. Organisers deserve tools that display it before money changes hands."
+    },
+    {
+      "title": "Theoretical Background",
+      "text": "A system of two linear equations has a simple geometry. Each equation describes a straight line. A unique solution is the crossing point of the lines. Textbooks on linear algebra build this picture carefully [1]. The crossing point exists whenever the lines are not parallel. Existence in the plane is a weak promise. It says nothing about vehicles, people or seats. A crossing point can sit at 1.75 buses without apology. Geometry does not know that buses come whole.\n\nInteger feasibility adds the missing discipline. Integer programming studies solutions that must be whole numbers [2]. Vehicles, drivers and passengers are naturally integer quantities. A fractional optimum is then only a relaxation of the real problem. Relaxations are useful bounds, not plans. Wolsey's treatment stresses exactly this distinction [2]. Nemhauser and Wolsey develop the same theory in depth [3]. Their shared lesson applies at school scale. First solve, then ask whether the solution can be built.\n\nLinear programming contributes a second idea. Constraints matter as much as equations. A fleet must seat at least as many people as travel. That is an inequality, not an equality [4]. Dantzig and Thapa built a whole field on such constraints [4]. Replacing an equality with an inequality changes the question. Instead of asking which fleet is exactly full, we ask which fleets are feasible. Many fleets then qualify. Cost, comfort and resilience choose among them. The exact system hides that choice entirely.\n\nOperations research adds the decision layer. Hillier and Lieberman present modelling as a cycle of formulation, solution and interpretation [5]. Interpretation includes sensitivity to changed inputs. A passenger list is a changed input waiting to happen. Registrations rise, companions appear and members fall ill. A model that only works at one exact total is fragile. Sensitivity analysis measures that fragility in advance. It asks how far inputs can move before the plan breaks.\n\nBertsimas and Tsitsiklis offer a complementary warning [6]. Linear models are powerful because they are simple. Simplicity is purchased by omitting detail. Omitted detail returns as surprise when reality disagrees. The full-vehicle assumption is omitted detail of exactly that kind. Naming it costs one sentence. Ignoring it costs a fractional bus.\n\nStrang's approach to linear algebra emphasises meaning over mechanism [7]. Elimination steps are easy to memorise. Reading a solution is the harder skill. A determinant of minus twenty-eight, computed later, has a meaning here. It measures how sharply the two vehicle types differ in size. A bus and a van differ by twenty-eight seats. That difference sets the step between exactly-full fleets. Each extra bus in a four-vehicle fleet adds twenty-eight seats. Totals between those steps cannot be exactly full.\n\nConvex optimisation might seem distant from a club excursion [8]. Its habit of checking feasibility before optimality is not distant at all. Boyd and Vandenberghe insist that a problem be understood before it is solved [8]. Feasibility first is the right order at the kerb too. A cheap fleet that seats ninety-two people cannot carry 113. Its price per passenger is irrelevant. It fails before optimisation begins.\n\nSchrijver's theory of linear and integer programming unifies these threads [9]. Equalities describe one slice of the feasible set. Inequalities describe the whole set. Integer points inside the set are the buildable plans. The audit below is a miniature of that picture. Four vehicles and 113 passengers define the set. Five candidate fleets are tested inside it. Only then does price enter the discussion.\n\nThe Brazilian curriculum frames the classroom purpose [10]. Skill EM13MAT301 asks students to solve simultaneous linear equations in everyday contexts. It also asks them to elaborate such problems themselves. Elaboration is where assumptions become visible. A student who writes the excursion problem must choose the totals. Choosing 120 passengers makes the system exact. Choosing 113 makes it honest. Comparing the two choices teaches more than either alone.\n\nResilience is the final theoretical ingredient. A spare seat is slack in a constraint. Slack absorbs variation in demand. Slack also absorbs partial failure of supply. The two absorptions are not equal. Seven spare seats absorb seven extra passengers. They absorb only part of a lost van. A van carries sixteen seats, more than twice the slack. Demand resilience and breakdown resilience must therefore be reported separately. One number cannot speak for both.\n\nTogether these ideas form the theoretical base. Linear algebra supplies the crossing point [1][7]. Integer programming supplies wholeness [2][3][9]. Linear programming supplies constraints [4][6]. Operations research supplies sensitivity and interpretation [5]. The curriculum supplies the classroom setting [10]. None of these sources endorses reporting a fractional vehicle as a plan. The audit simply applies their shared caution to one excursion.\n\nSlack deserves a precise definition in this setting. Slack is the difference between capacity and demand. Positive slack means spare seats. Negative slack means unmet demand. Zero slack means an exactly full fleet. Linear programming treats slack as a variable in its own right [4]. Adding a slack variable converts an inequality into an equality. The conversion is honest because the slack is named and measured. The textbook excursion system performs the opposite move. It deletes the slack variable and forces the equality. The fractional bus is the deleted variable returning as a protest. Restoring slack to the formulation restores meaning to the solution [4][6].\n\nRobustness adds one more distinction worth teaching. A plan can be robust to demand growth. A plan can separately be robust to supply loss. The first robustness is measured against registrations. The second is measured against vehicle failure. Both use the same spare seats, but against different shocks. Demand shocks arrive one passenger at a time. Supply shocks arrive one vehicle at a time. Vehicle-sized shocks are therefore lumpier and harder to absorb. This lumpiness is why granularity matters so much. Many small vehicles degrade gracefully. Few large vehicles fail catastrophically."
+    },
+    {
+      "title": "Approach",
+      "text": "The invented excursion has 113 passengers. They are members of a seniors' club travelling for one day. The hired fleet has two buses and two vans. Each bus has an effective capacity of 44 seated passengers. Each van has an effective capacity of 16 seated passengers. Effective capacity already accounts for wheelchair spaces and luggage. No seat is counted twice. Total capacity is therefore 120 seats.\n\nBoarding is distributed unevenly, as real boarding is. The first bus carries 42 passengers. The second bus carries 41 passengers. Each van carries 15 passengers. The four loads sum to 113. Spare seats number two, three, one and one respectively. The total spare capacity is seven seats. Occupancy is 113 divided by 120, or 94.2 percent.\n\nRegistration history is also invented and stated. The club received 118 registrations. Five registered members did not appear. The travelling party is therefore 113 people. Had everyone appeared, two seats would have remained spare. Had three unregistered companions also appeared, demand would reach 121. That demand exceeds capacity by one seat. The margin between comfort and refusal is thin.\n\nHire prices are invented round numbers. A bus costs 1,800 reais for the day. A van costs 650 reais for the day. The hired fleet costs 4,900 reais in total. Prices include driver and fuel. No discount, tax or tip is modelled. Round prices keep the arithmetic checkable by hand. Real quotations would change the amounts, not the method.\n\nThe first calculation forces the excursion into a textbook system. Let x be the number of buses. Let y be the number of vans. The vehicle equation is x plus y equals four. The passenger equation is 44x plus 16y equals the passenger total. Solving the pair gives x from the passenger total directly. Each passenger total produces a value of x. Integer values of x mark exactly-full fleets. Fractional values expose spare seats or overload.\n\nThe second calculation measures slack. Spare seats equal capacity minus passengers. Occupancy equals passengers divided by capacity. Cost per passenger equals fleet cost divided by 113. Cost per seat equals fleet cost divided by capacity. The two cost ratios answer different questions. Cost per passenger prices the trip that happened. Cost per seat prices the capacity that was bought. Confusing them flatters oversized fleets.\n\nThe third calculation is the breakdown test. One vehicle is removed before departure. Remaining capacity is compared with 113 passengers. A positive difference is spare capacity after failure. A negative difference is the number stranded. The test is run for a lost van and for a lost bus. No probability is attached to either failure. The test measures consequence, not likelihood. Consequence alone already separates the fleets.\n\nFive fleets are compared under identical rules. The hired fleet is two buses and two vans. The alternatives are three buses and one van, one bus and five vans, eight vans, and two buses and three vans. Each alternative must first seat 113 people. Infeasible fleets are excluded before pricing. A one-bus and four-van fleet seats only 108 people. It is therefore excluded without further discussion. Feasibility first is applied, not merely preached.\n\nSensitivity checks vary the passenger total. Totals of 105, 110, 113, 118, 120 and 121 are tested. For each total the spare seats of the hired fleet are computed. The value of x in the exact system is computed too. The pair of columns shows the same fact twice. Spare seats and fractional buses are two readings of one gap.\n\nLimitations are stated now, not later. The excursion, prices and loads are invented. No empirical claim about real clubs follows. Breakdowns are modelled as total loss of one vehicle. Partial failures, delays and replacement vehicles are ignored. Comfort, boarding time and accessibility quality are mentioned only briefly. Fuel use and emissions are outside the scope. These limits bound the conclusions. They do not weaken the arithmetic, which is exact.\n\nEthically, the scenario harms no one. No real senior is counted, ranked or stranded. The invented passengers carry no names. The argument protects real passengers in real excursions. It asks organisers to see spare seats before departure. It asks teachers to show the fractional bus without embarrassment. Both requests serve the same honesty.\n\nThe procedure follows five explicit steps, stated here as a protocol. Step one fixes the data: passengers, capacities, loads, registrations and prices. Step two applies the selection criteria for candidate fleets. A fleet must seat 113 people, respect wheelchair provision and use whole vehicles. Step three solves the exact system for comparison with the textbook answer. Step four runs the breakdown analysis on every feasible fleet. Step five compares cost per passenger across the surviving candidates. Inclusion and exclusion decisions are recorded at each step. The one-bus and four-van fleet fails step two and is excluded. No fleet is excluded for price alone. This ordering follows standard modelling practice [5]. It also prevents a cheap but infeasible fleet from winning the comparison."
+    },
+    {
+      "title": "Development and Discussion",
+      "text": "Start with the hired fleet on its own terms. Capacity is two times 44 plus two times 16. That sum is 88 plus 32, or 120 seats. Passengers number 113. Spare seats number seven. Occupancy is 94.2 percent. By ordinary standards this is a well-filled fleet. An invoice reader might still ask about the seven empty seats. Their cost can be priced exactly. Cost per seat is 4,900 divided by 120, about 40.83 reais. Seven spare seats therefore represent about 286 reais of bought capacity. That is the premium paid for slack.\n\nNow force the same excursion into the textbook system. The equations are x plus y equals four and 44x plus 16y equals 113. Substituting y equals four minus x gives 28x plus 64 equals 113. Hence 28x equals 49 and x equals 1.75. The system demands one and three-quarter buses. It then demands two and a quarter vans. Neither vehicle exists. The algebra is flawless and the plan is impossible. Something in the formulation is false.\n\nThe false statement is the passenger equation as an equality. It asserts that every seat is occupied. Seven seats are in fact empty. Replacing 113 with 120 repairs the system instantly. Then 28x equals 56 and x equals two. The solution matches the hired fleet exactly. The textbook problem was written for the capacity, not the crowd. Students solving it never meet the crowd at all.\n\nThe step structure explains why exactness is rare. With four vehicles, exactly-full totals jump by twenty-eight. One bus and three vans seat 92 people. Two buses and two vans seat 120 people. A trio of buses with a single van seats 148 people. No four-vehicle fleet is exactly full at 113. None is exactly full at 118 either. The registration total also falls between steps. Exact fullness is a measure-zero accident in this setting. Treating it as the normal case misleads students.\n\nSensitivity makes the point numerically. At 105 passengers the hired fleet has fifteen spare seats. At 110 passengers it has ten spare seats. At 113 passengers it has seven. At 118 passengers it has two. At 120 passengers it has none. At 121 passengers it is one seat short. The corresponding values of x are about 1.46, 1.64, 1.75, 1.93, 2.00 and 2.04. Only the total of 120 yields a whole bus. Every other total yields a fraction that encodes the slack.\n\nThat encoding can be read in reverse. Each spare seat lowers x by one twenty-eighth. Seven spare seats lower x by exactly one quarter. Two minus one quarter is 1.75. The fractional part is therefore a spare-seat meter. A teacher can ask students to decode it. The question turns an embarrassing answer into information. It also rewards students who check solutions against the world [1][7].\n\nDemand resilience is the first service of the seven seats. The club registered 118 members. Five did not appear, leaving 113 travellers. Had all 118 appeared, two seats would remain. The fleet absorbs the full registration list. It also absorbs two unregistered companions beyond that. The third companion breaks the plan. Slack of seven sounds generous at the kerb. Against a registration list of 118 it is a margin of two. Reporting slack against registrations is more honest than reporting it against travellers.\n\nBreakdown resilience is a different and harsher test. Remove one van before departure. Remaining capacity is 120 minus 16, or 104 seats. Passengers still number 113. Nine people are stranded. The seven spare seats absorbed only part of the loss. The van carried fifteen passengers. Spare seats elsewhere numbered six, because one spare seat was inside the lost van. Fifteen displaced passengers minus six spare seats leaves nine stranded. The two routes to nine agree, as they must.\n\nRemove one bus instead. Remaining capacity is 120 minus 44, or 76 seats. Thirty-seven people are stranded. The bus carried 42 passengers. Spare seats elsewhere numbered five. Forty-two minus five is again thirty-seven. A bus breakdown is a catastrophe for this fleet. No rearrangement of passengers fixes it. Only a replacement vehicle or a second trip helps. The audit states this plainly instead of hiding behind averages.\n\nThe hired fleet is therefore demand-resilient but not breakdown-resilient. That sentence is the central finding. Seven spare seats sound like insurance. They insure against extra passengers, not against lost vehicles. An organiser who conflates the two risks is unprepared. A student who reports only the vehicle count never sees either risk. Four extra numbers, as proposed earlier, separate them cleanly.\n\nAlternative fleets sharpen the trade-off. Three buses and one van seat 148 people. Spare capacity rises to thirty-five seats. Cost rises to 6,050 reais. Cost per passenger becomes about 53.54 reais. Losing the van still leaves 132 seats, comfortably enough. Losing a bus leaves 104 seats and strands nine people. Even this large fleet fails the bus test. Size alone does not buy resilience. The size of the largest vehicle sets the worst case.\n\nOne bus and five vans seat 124 people. Spare capacity is eleven seats. Cost is 5,050 reais, only 150 more than the hired fleet. Cost per passenger is about 44.69 reais. Losing a van leaves 108 seats and strands five people. Losing the bus leaves 80 seats and strands thirty-three. The fleet improves the van test and worsens nothing much else. It uses six vehicles and six drivers, however. Coordination cost is real even when unpriced here.\n\nEight vans seat 128 people. Spare capacity is fifteen seats. Cost is 5,200 reais. Cost per passenger is about 46.02 reais. Losing one van leaves 112 seats. Exactly one person is stranded. This is the closest any compared fleet comes to surviving a single failure. Small vehicles fail small. That is the deep principle behind the numbers. Granularity, not total capacity, governs breakdown shortfall.\n\nTwo buses and three vans seat 136 people. Spare capacity is twenty-three seats. Cost is 5,550 reais. Cost per passenger is about 49.12 reais. Losing a van leaves exactly 120 seats, still enough for 113. Losing a bus leaves 92 seats and strands twenty-one. The extra van buys van-failure insurance for 650 reais. It buys no bus-failure insurance at all. Each insurance must be priced separately.\n\nNo compared fleet survives losing its largest vehicle. Surviving a bus loss with buses in the fleet is expensive. Capacity after losing 44 seats must still reach 113. Total capacity must therefore reach at least 157 seats. Four buses seat 176 and cost 7,200 reais. Three buses and three vans seat 180 and cost 7,350 reais. Both fleets travel with more than sixty spare seats. The premium for full bus insurance is roughly half the trip budget again. Most clubs will rationally decline it. They should decline it knowingly, with the shortfall stated.\n\nA replacement-vehicle clause is the cheaper instrument. The hire contract can promise a substitute within one hour. That promise converts stranded passengers into waiting passengers. Waiting is unpleasant for seniors in heat or rain. It is still better than cancellation. The mathematics cannot price dignity or weather. It can state how many people wait and for which failure. Nine waiting people and thirty-seven waiting people are different events. Contracts should be negotiated with those numbers visible.\n\nBoarding distribution also deserves one check. Loads of 42, 41, 15 and 15 keep families together. Perfectly even loading is neither possible nor desirable. The spare seats sit where companions may need them. A van with one spare seat cannot take a couple together. A bus with three spare seats can. Slack location matters, not only slack total. The audit counts seats. Organisers must also place them.\n\nWheelchair spaces were folded into effective capacity. That folding must be verified, not assumed. Three wheelchair users travel in the invented party. Each bus provides two wheelchair spaces. The vans provide none in this scenario. Both buses must therefore run, whatever the equations say. A fleet of eight vans would fail these passengers completely. Its fine breakdown arithmetic would be irrelevant. Accessibility is a constraint, not a preference. Integer feasibility includes who can board, not only how many [2][5].\n\nTeaching use follows directly. Give students the vehicle count and the capacity total first. Let them solve the exact system and obtain two buses and two vans. Then reveal the true passenger count of 113. Let them solve again and meet the fractional bus. Ask which assumption broke. Ask how many seats are spare. Ask who is stranded if a van fails. The lesson covers EM13MAT301 and its interpretation demand together [10]. It also previews integer programming without naming it too early [3][9].\n\nObjections deserve answers. One objection says spare seats are simply waste. The priced premium answers it. Seven seats cost about 286 reais of capacity. They absorbed a registration list of 118. Waste is a judgement, and judgements need prices. Another objection says breakdowns are too rare to plan for. Rarity argues about probability, not consequence. The audit reports consequence and lets the club judge rarity. A third objection says the exact system is only a school exercise. Exercises teach habits. The habit of checking wholeness transfers everywhere.\n\nReturn to the kerb at departure. The fleet is reasonable and the price is fair. Seven empty seats are neither scandal nor insurance policy. They are a measured margin against extra passengers. They are not protection against a lost vehicle. The fractional bus told us all of this in advance. We only had to read it as information instead of error.\n\nOne further comparison isolates the price of granularity. The hired fleet and the eight-van fleet differ by 300 reais. The van fleet strands one person after a single failure. The hired fleet strands nine after losing a van. Eight fewer stranded passengers cost 300 reais in hire charges. That is 37.50 reais per avoided stranded passenger. The figure is not a valuation of a person. It is the marginal price of a design choice. Framed this way, the club can debate the purchase concretely. Members may still prefer buses for comfort and toilets. They will at least know what the preference costs in resilience.\n\nDriver supply cuts the other way. Eight vans need eight drivers. Two buses and two vans need four drivers. Driver scarcity can make the granular fleet infeasible in practice. The audit prices vehicles with drivers included. It does not model a local shortage of licensed drivers. A complete procurement would check availability before admiring arithmetic. Feasibility has a labour dimension as well as a seat dimension. The same caution applies to parking at the destination. Eight vans need eight bays. Four larger vehicles may fit a small coach park better. Constraints multiply once the model meets a real place.\n\nEmissions and fuel point in yet another direction. A full bus usually beats several vans per passenger. The hired fleet runs at 94.2 percent occupancy. Its per-passenger footprint benefits from that fullness. An eight-van fleet at 88.3 percent occupancy carries more spare metal. Environmental comparison would need fuel data this article does not invent. The honest statement is directional only. Resilience, cost, comfort and emissions pull against one another. No single ratio settles the choice. The audit's job is to make each pull visible and priced where possible."
+    },
+    {
+      "title": "Conclusion",
+      "text": "The objective was to audit spare seats inside a familiar school system. An invented seniors' excursion carried 113 passengers in two buses and two vans. Capacity was 120 seats, so seven seats travelled empty. The method forced the crowd into an exact two-equation system. It then tested slack, cost and breakdown shortfall directly.\n\nThe results are compact. The exact system returned 1.75 buses, exposing the full-vehicle assumption as false. Occupancy was 94.2 percent, a well-filled fleet by any standard. The seven spare seats absorbed the full registration list of 118. They did not absorb the loss of one van, which stranded nine people. Losing a bus stranded thirty-seven people. Smaller vehicles failed smaller, with eight vans stranding only one person after a single loss.\n\nThe practical rule follows. Solve the system, then report four extra numbers. Report spare seats and occupancy. State what happens when the smallest vehicle is lost. State what happens when the largest vehicle is lost. Price each form of cover separately before buying it. Check accessibility constraints before admiring the arithmetic.\n\nFor teaching, the example serves EM13MAT301 directly [10]. Students solve, meet a fractional vehicle and diagnose the broken assumption. They learn that interpretation is part of solving. A fleet plan should start a conversation about margins. It should never silently promise that every seat, and every vehicle, will be there.\n\nThree habits summarise the contribution for daily practice. First, never present a vehicle count without its spare seats. The count alone hides the margin that makes the plan work. Second, always test the loss of one vehicle before departure. The test takes a minute and changes contract negotiations. Third, always decode fractional solutions instead of discarding them. A fraction usually marks a deleted slack variable. Each habit costs almost nothing. Together they convert a school exercise into professional practice.\n\nThe invented excursion also shows what good reporting looks like. Passengers, capacities and prices were stated before any result. Formulas were named before any fleet was judged. Limitations were declared before conclusions were drawn. Readers could prefer buses for comfort. They could accept breakdown risk for a lower price. They could demand a replacement-vehicle clause instead. Nobody had to guess the numbers behind those preferences. Disagreement became productive because the arithmetic was public.\n\nFor students, the lesson reaches beyond excursions. They will meet exact systems in budgets, mixtures and timetables. Some of those systems will return fractions that cannot exist. The correct response is diagnosis, not embarrassment. Which assumption forced the fraction? What slack was deleted to obtain exactness? Who bears the shortfall when reality differs? A student who asks those questions reads models critically. A student who only solves them does not.\n\nThe organiser at the kerb deserves the last word. Her fleet was sensibly chosen and fairly priced. The seven empty seats were a measured margin, not a mistake. The real exposure was a lost vehicle, and it was knowable in advance. One and three-quarter buses announced it in the algebra. Reading that announcement is the whole reform. Numbers should help people travel together safely. They should never promise a vehicle that cannot exist.\n\nA final check keeps the promise of the opening scene. The buses and vans still wait at the kerb. The passengers still number 113, and seven seats still travel empty. Nothing in the audit asks the club to hire differently. It asks the club to know what it hired. A margin against extra passengers was bought for about 286 reais. Cover against a lost van was not bought at any price. Those two facts can now be stated in one breath. Stating them is the difference between a solved exercise and a managed excursion. Teachers can demand the same statement from students. Organisers can demand it from hire companies. Both demands are cheap, clear and fair."
+    }
+  ],
+  "tables": [
+    {
+      "caption": "Passenger sensitivity of the hired fleet of two buses and two vans, capacity 120 seats.",
+      "source": "Invented excursion stated in this article; x solves x + y = 4 and 44x + 16y = passenger total.",
+      "rows": [
+        [
+          "Passengers",
+          "Spare seats",
+          "Occupancy",
+          "Exact-system buses x",
+          "Reading"
+        ],
+        [
+          "105",
+          "15",
+          "87.5%",
+          "1.46",
+          "comfortable margin"
+        ],
+        [
+          "110",
+          "10",
+          "91.7%",
+          "1.64",
+          "comfortable margin"
+        ],
+        [
+          "113",
+          "7",
+          "94.2%",
+          "1.75",
+          "invented travelling party"
+        ],
+        [
+          "118",
+          "2",
+          "98.3%",
+          "1.93",
+          "full registration list"
+        ],
+        [
+          "120",
+          "0",
+          "100.0%",
+          "2.00",
+          "exactly full"
+        ],
+        [
+          "121",
+          "-1",
+          "100.8%",
+          "2.04",
+          "one seat short"
+        ]
+      ]
+    },
+    {
+      "caption": "Five feasible fleets for 113 passengers, priced and stress-tested for one lost vehicle.",
+      "source": "Invented hire prices stated in this article: bus 1800 reais, van 650 reais; shortfall is passengers minus remaining capacity when positive.",
+      "rows": [
+        [
+          "Fleet",
+          "Capacity",
+          "Spare seats",
+          "Cost (reais)",
+          "Cost per passenger",
+          "Lose a van",
+          "Lose a bus"
+        ],
+        [
+          "2 buses, 2 vans",
+          "120",
+          "7",
+          "4900",
+          "43.36",
+          "9 stranded",
+          "37 stranded"
+        ],
+        [
+          "3 buses, 1 van",
+          "148",
+          "35",
+          "6050",
+          "53.54",
+          "19 spare",
+          "9 stranded"
+        ],
+        [
+          "1 bus, 5 vans",
+          "124",
+          "11",
+          "5050",
+          "44.69",
+          "5 stranded",
+          "33 stranded"
+        ],
+        [
+          "8 vans",
+          "128",
+          "15",
+          "5200",
+          "46.02",
+          "1 stranded",
+          "no bus in fleet"
+        ],
+        [
+          "2 buses, 3 vans",
+          "136",
+          "23",
+          "5550",
+          "49.12",
+          "7 spare",
+          "21 stranded"
+        ]
+      ]
+    }
+  ],
+  "equations": [
+    "Capacity: 2 x 44 + 2 x 16 = 120 seats; spare seats = 120 - 113 = 7",
+    "Occupancy: 113 / 120 x 100 = 94.2 percent",
+    "Exact system: x + y = 4 and 44x + 16y = 113 gives 28x = 49, so x = 1.75 buses",
+    "Exactly-full check: 44x + 16y = 120 with x + y = 4 gives x = 2 buses and y = 2 vans",
+    "Lose one van: remaining capacity 104 seats, shortfall 113 - 104 = 9 passengers",
+    "Lose one bus: remaining capacity 76 seats, shortfall 113 - 76 = 37 passengers"
+  ],
+  "references": [
+    {
+      "authors": "Lay, D. C.; Lay, S. R.; McDonald, J. J.",
+      "year": 2021,
+      "title": "Linear Algebra and Its Applications",
+      "source": "Pearson",
+      "url": "https://www.pearson.com/",
+      "database": "pearson",
+      "source_site": "https://www.pearson.com/"
+    },
+    {
+      "authors": "Wolsey, L. A.",
+      "year": 2021,
+      "title": "Integer Programming",
+      "source": "Wiley",
+      "url": "https://www.wiley.com/",
+      "database": "wiley",
+      "source_site": "https://www.wiley.com/"
+    },
+    {
+      "authors": "Nemhauser, G. L.; Wolsey, L. A.",
+      "year": 1988,
+      "title": "Integer and Combinatorial Optimization",
+      "source": "Wiley",
+      "url": "https://www.wiley.com/",
+      "database": "wiley",
+      "source_site": "https://www.wiley.com/"
+    },
+    {
+      "authors": "Dantzig, G. B.; Thapa, M. N.",
+      "year": 1997,
+      "title": "Linear Programming 1: Introduction",
+      "source": "Springer",
+      "url": "https://link.springer.com/",
+      "database": "springer",
+      "source_site": "https://link.springer.com/"
+    },
+    {
+      "authors": "Hillier, F. S.; Lieberman, G. J.",
+      "year": 2021,
+      "title": "Introduction to Operations Research",
+      "source": "McGraw Hill",
+      "url": "https://www.mheducation.com/",
+      "database": "mcgraw hill",
+      "source_site": "https://www.mheducation.com/"
+    },
+    {
+      "authors": "Bertsimas, D.; Tsitsiklis, J. N.",
+      "year": 1997,
+      "title": "Introduction to Linear Optimization",
+      "source": "Athena Scientific",
+      "url": "https://www.athenasc.com/",
+      "database": "athena scientific",
+      "source_site": "https://www.athenasc.com/"
+    },
+    {
+      "authors": "Strang, G.",
+      "year": 2016,
+      "title": "Introduction to Linear Algebra",
+      "source": "Wellesley-Cambridge Press",
+      "url": "https://math.mit.edu/",
+      "database": "mit mathematics",
+      "source_site": "https://math.mit.edu/"
+    },
+    {
+      "authors": "Boyd, S.; Vandenberghe, L.",
+      "year": 2004,
+      "title": "Convex Optimization",
+      "source": "Cambridge University Press",
+      "url": "https://www.cambridge.org/",
+      "database": "cambridge university press",
+      "source_site": "https://www.cambridge.org/"
+    },
+    {
+      "authors": "Schrijver, A.",
+      "year": 1986,
+      "title": "Theory of Linear and Integer Programming",
+      "source": "Wiley",
+      "url": "https://www.wiley.com/",
+      "database": "wiley",
+      "source_site": "https://www.wiley.com/"
+    },
+    {
+      "authors": "Brasil. Ministerio da Educacao",
+      "year": 2018,
+      "title": "Base Nacional Comum Curricular",
+      "source": "Ministerio da Educacao",
+      "url": "https://www.gov.br/mec/",
+      "database": "mec",
+      "source_site": "https://www.gov.br/mec/"
+    }
+  ],
+  "declarations": {
+    "ethics": "No human participants, animals or personal data were involved; the excursion, passengers, vehicles and prices are invented teaching constructions declared as such in the text, and no real club or company was studied.",
+    "funding": "No external funding was received for this article.",
+    "conflict_of_interest": "The author declares no conflict of interest.",
+    "data_availability": "All sources used are cited in the reference list and are publicly available; the invented scenario, tables and calculations are fully stated in the text.",
+    "author_contributions": "The author conceived, wrote and revised the article.",
+    "ai_use": "AI assistance was used in drafting, structuring and checking this article, including running the journal verification programs; the author reviewed the final text and remains responsible for its content.",
+    "license": "CC BY 4.0"
+  }
+}
