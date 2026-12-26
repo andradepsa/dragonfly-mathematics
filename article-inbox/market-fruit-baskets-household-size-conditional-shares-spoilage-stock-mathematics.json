@@ -1,0 +1,380 @@
+{
+  "title": "The Weekly Fruit Basket by Household Size: Conditional Shares, Spoilage, and Stock",
+  "slug": "market-fruit-baskets-household-size-conditional-shares-spoilage-stock-mathematics",
+  "discipline": "Mathematics",
+  "bncc": "EM13MAT406",
+  "journal": "Dragonfly Journal of Mathematics",
+  "author": "Paulo Sérgio de Andrade",
+  "orcid": "0009-0007-6299-2008",
+  "language": "en",
+  "published_at": "2026-12-26T15:30:48Z",
+  "article_type": "theoretical",
+  "abstract": "A single frequency table can hide who is actually buying each fruit. This article studies an invented street-market survey of 240 customers. Each customer names one main fruit for the weekly basket. Households are split into small, medium, and large size groups. The objective is to test whether household size changes the fruit ranking. The approach compares overall shares with conditional shares inside each group. It then applies a chi-square test, Wilson intervals, and spoilage rates. Results show banana leading overall with 31.25 percent of choices. Yet apple leads among small households, reaching 30.0 percent there. Banana reaches 50.0 percent among large households instead. The chi-square statistic equals 36.10 with eight degrees of freedom. Stocking 300 baskets then requires buying 339 fruit portions. Papaya needs the largest spoilage buffer, at 18 percent. A shift toward large households raises banana demand by 11.25 portions. That same shift lowers purchase cost by 37.30 reais. The contribution is a new approach joining conditional shares to stock decisions. The conclusion is that household size, not only total frequency, should guide the stall.",
+  "keywords": [
+    "frequency tables",
+    "conditional shares",
+    "chi-square test",
+    "household size",
+    "food spoilage",
+    "stocking decision"
+  ],
+  "classification": [
+    "Mathematics Education",
+    "Statistics"
+  ],
+  "sections": [
+    {
+      "title": "Introduction",
+      "text": "A fruit stall can look simple from the sidewalk. Crates stand in rows, prices hang from cardboard signs, and customers point at what looks ripe. Behind that calm scene sits a counting problem. The vendor must decide, before dawn, how much of each fruit to buy. Buying too little sends regulars away empty-handed. Buying too much leaves soft fruit for the bin. A frequency table seems to answer the question directly. Count what people chose last Saturday, then repeat those proportions next Saturday. That shortcut is exactly where this article begins to push back.\n\nThe problem is that an overall share mixes unlike shoppers together. A single person buying for one kitchen behaves differently from a grandmother feeding seven people. Both appear as one line in a survey, yet their baskets answer different constraints. Budget per person, storage space, ripening speed, and waste risk all change with household size. Categorical data analysis treats such grouping variables seriously, because marginal totals can conceal strong conditional patterns [1]. Statistical literacy research likewise warns that a percentage is meaningless until its denominator is named [2]. A share of what, among whom, is the first question.\n\nFood loss gives the question a second edge. Fruit is perishable, so a counting error becomes physical waste within days. International reporting on food loss stresses that losses accumulate at handling and retail stages, not only on farms [3]. The global food waste index work similarly separates edible food discarded from unavoidable residues [4]. For a small stall, spoilage is not an abstract sustainability theme. It is money converted into compost. Any stocking rule that ignores spoilage quietly plans to run out early.\n\nThis article therefore asks a sharper question. Does the ranking of fruits change when customers are separated by household size? If the ranking changes, then a vendor who stocks by overall frequency alone will misjudge both demand and cost. The setting is an invented street market with 240 surveyed customers. Every respondent picks a single anchor fruit for the week. The five options are banana, orange, papaya, apple, and mango. Households fall into three groups: small, medium, and large. Every count in this article is invented for teaching, and that invention is declared openly.\n\nThree ideas carry the argument. First, conditional shares reveal structure that overall shares flatten. Second, a chi-square test checks whether the observed pattern could plausibly be noise. Third, spoilage rates convert expected demand into a purchase quantity. The third step matters because demand and purchase are different numbers for perishable goods. A vendor who needs 52.5 sellable papaya portions cannot buy 52.5 portions. Some fraction will bruise, split, or ripen past sale. The purchase must be grossed up before rounding.\n\nThe contribution claimed here is modest but practical. Frequency tables are usually taught as description, ending with a bar chart. This article extends the same table into a decision, ending with a purchase list and a cost. That extension is a new approach for the classroom version of this theme. It also creates a natural place to discuss uncertainty. A share estimated from 240 people is not a law of nature. Intervals, expected counts, and residuals keep the decision honest about its own fragility.\n\nReaders should keep one caution in mind throughout. Invented data can demonstrate a method, but it cannot describe any real market. The numbers below were constructed so that the arithmetic stays visible. Real stalls would need real counts, repeated across weeks and seasons. Prices, weather, holidays, and harvest gluts would all move the shares. The method, however, travels well beyond the invented example. Any categorical choice split by a grouping variable can be read the same way. School canteens, bus routes, and library loans all fit the template.\n\nA short preview of the headline numbers helps orientation. Banana leads overall, yet apple leads among small households by a wide margin. That reversal is not a rounding artefact or a trick of chart scaling. It survives interval estimation and a formal independence test. Spoilage then widens the gap between demand and purchase. Papaya, the most fragile fruit, needs the deepest protective buffer. Cost completes the picture, because the cheapest staple and the priciest favourite pull opposite ways. Readers who hold those four facts can follow every later calculation.\n\nThe article also speaks to teachers designing survey tasks. Students often collect data, draw one bar chart, and stop. The stopping point wastes the richest part of the exercise. Splitting by a grouping variable costs one extra survey question. That single question unlocks conditional shares, expected counts, and residuals. Adding spoilage and prices unlocks a genuine decision with trade-offs. Few classroom datasets offer description, inference, and action in one table. This invented market was built to offer all three."
+    },
+    {
+      "title": "Theoretical Background",
+      "text": "A two-way contingency table cross-classifies observations by two categorical variables. Here the rows record household size and the columns record the chosen fruit. Each cell counts customers sharing one row and one column. Row totals, column totals, and the grand total frame every later calculation. Agresti presents such tables as the basic object of categorical data analysis [1]. The table is small, only three rows by five columns. Its smallness is a virtue for teaching, because every number can be checked by hand.\n\nThree kinds of proportion live inside one table. A joint proportion divides a cell by the grand total. A marginal proportion divides a row or column total by the grand total. A conditional proportion divides a cell by its own row total. Confusing these three is the most common reading error with two-way tables. Watson argues that statistical literacy grows when students interrogate denominators rather than memorize chart types [2]. The present article leans on that habit at every step. Each percentage below names its base explicitly.\n\nIndependence is the benchmark against which association is judged. Two variables are independent when the conditional distribution is identical in every row. Under independence, each expected cell count equals its row total times its column total, divided by the grand total. Cochran examined how such chi-square tests behave when expected counts grow small [5]. His guidance still shapes practice: sparse cells weaken the approximation. In the invented table, the smallest expected count is 6.75. That value stays above the usual threshold of five, so the approximation is defensible.\n\nThe chi-square statistic sums squared gaps between observed and expected counts, each divided by its expected count. Large values signal that independence fits poorly. Degrees of freedom equal rows minus one, multiplied by columns minus one. Here that product gives eight degrees of freedom. The statistic alone does not say which cells drive the association. Standardized residuals fill that gap, cell by cell. A residual beyond roughly two in magnitude deserves individual attention. Residuals turn a global verdict into a readable story about specific groups.\n\nEffect size deserves equal billing with significance. Cramer's V rescales the chi-square statistic onto a zero-to-one scale. It divides the statistic by the sample size times the smaller dimension minus one, then takes the square root. Values near 0.1 suggest a weak association, while values near 0.3 suggest a moderate one. Reporting both numbers prevents a common exaggeration. With huge samples, trivial associations become statistically significant. With small samples, strong patterns can miss significance entirely. The invented survey sits between those extremes.\n\nProportions also need intervals, because a share is an estimate. The Wilson score interval behaves better than the simple Wald interval near boundaries. Wilson derived the score approach more than ninety years ago [6]. Newcombe later compared interval methods for a single proportion and recommended score-based options [7]. The practical difference appears with small counts. A share of 3 out of 60 should not carry a symmetric interval crossing below zero. Wilson intervals respect the logical bounds of a proportion. That respect matters when a vendor reads the lower bound as a safety floor.\n\nSampling design decides what any of these numbers may claim. A convenience sample at one stall on one morning cannot speak for a whole city. Garfield and Ben-Zvi emphasize that students must connect data production to data conclusions [8]. Who was asked, when, and where, limits every inference that follows. The invented survey pretends to intercept customers across one full market day. Even under that generous fiction, one Saturday cannot capture seasonal fruit rotation. Mango shares, for instance, would swell during harvest months.\n\nReasoning with data also involves judging plausibility, not only computing. Bakker and Derry discuss how statistical inference rests on warrants linking evidence to claims [9]. A vendor who sees apple leading among small households should ask why. Perhaps small households waste less of an expensive fruit. Perhaps they shop for taste rather than bulk calories. The table cannot choose between those explanations. It can only show that the pattern is too structured to dismiss as noise. Mechanism hunting belongs to interviews and observation, beyond this article.\n\nInternational assessment frameworks now treat such reasoning as core numeracy. Recent PISA reporting links financial and statistical literacy to everyday decisions under uncertainty [10]. A market stall is exactly that kind of decision site. The vendor faces uncertain demand, perishable stock, and thin margins simultaneously. School mathematics rarely combines all three pressures in one exercise. The Brazilian BNCC skill behind this article asks students to build and interpret frequency tables from sample surveys. Adding a stocking decision gives that skill a consequence students can feel.\n\nSpoilage introduces a final theoretical piece: the gross-up formula. If a fraction s of purchased portions spoils, then sellable portions equal purchases times one minus s. Solving for purchases gives demand divided by one minus s. The formula is simple, but its direction surprises many students. An 18 percent spoilage rate does not mean buying 18 percent extra. It means dividing by 0.82, which adds about 22 percent. Confusing those two operations under-orders exactly the most fragile fruit. Food loss reporting makes the same point at national scale [3].\n\nGraphical display choices carry the same denominator lesson. A stacked bar chart shows composition within each household group. A grouped bar chart compares one fruit across the three groups. A mosaic plot encodes both margins and conditional shares in area. Each display answers a different question, so the choice must match the claim. Segmented bars suit the ranking reversal at the heart of this article. They let the eye compare apple's slice across groups directly. Tables remain necessary beside any chart, because exact counts support recomputation. A chart persuades, while a table lets a sceptic verify.\n\nRounding policy is a quiet theoretical decision too. Shares are reported to one decimal place, counts stay as integers. Expected counts keep three decimals where the arithmetic produces them. Money rounds to cents only at the final pricing step. Intermediate rounding would drift the purchase list by whole portions. Students often round early and then distrust their own totals. Keeping full precision until the end preserves margin checks. The tables below follow that discipline throughout."
+    },
+    {
+      "title": "Approach",
+      "text": "The approach follows six steps, stated here so the work can be audited. Step one defines the invented sample and its inclusion criteria. Step two builds the two-way table and its conditional shares. Step three computes expected counts, the chi-square statistic, and residuals. Step four attaches Wilson intervals to the headline shares. Step five converts forecast demand into spoilage-adjusted purchases. Step six prices two scenarios and compares their costs. Each step uses only arithmetic that a secondary-school student could reproduce.\n\nThe invented sample contains 240 customers intercepted during one market day. Small households, with one or two people, contribute 90 respondents. Medium households, with three or four people, also contribute 90. Large households, with five or more people, contribute 60. Each respondent names exactly one main fruit for the weekly basket. Forcing one choice simplifies the table but distorts real baskets. Real shoppers mix fruits, yet the main-fruit question captures the anchor purchase. The simplification is declared rather than hidden.\n\nSelection criteria deserve explicit statement. Respondents must be buying fruit for home consumption that day. Resellers and restaurant buyers are excluded from the invented frame. Children answering for a household are also excluded. These exclusions keep the unit of analysis clean: one household, one anchor fruit. In a real survey, refusals would be counted and reported. Here the counts are invented, so no refusal rate exists. The honesty requirement shifts from fieldwork reporting to clear labelling of invention.\n\nData sources for the decision layer are also invented, transparently. Spoilage rates come from a fictional stall logbook covering recent weeks. Banana spoils at 12 percent, orange at 6 percent, and papaya at 18 percent. Apple spoils at only 4 percent, while mango spoils at 15 percent. Unit purchase costs, in reais per basket portion, are likewise invented. Banana costs 6.50, orange 7.20, papaya 8.40, apple 11.00, and mango 9.60. These values are plausible in scale but describe no real stall.\n\nThe analysis protocol fixes formulas before looking at outcomes. Conditional share equals cell count divided by row total. Expected count equals row total times column total, divided by 240. The chi-square statistic sums squared standardized gaps across all fifteen cells. Cramer's V uses the smaller table dimension, which is three rows. Wilson intervals use the conventional 95 percent level. Purchase quantity equals forecast demand divided by one minus the spoilage rate, rounded up. Rounding up, never to nearest, protects against planned shortages.\n\nTwo forecast scenarios structure the comparison. The base scenario expects 300 baskets next Saturday with the same household mix. Demand per fruit then scales the overall shares by 300. The shift scenario keeps 300 baskets but changes who shows up. Small households fall to 25 percent of shoppers. Large households rise to 37.5 percent, matching medium households. Demand per fruit is rebuilt from conditional shares under the new mix. Comparing scenarios isolates the effect of composition from the effect of volume.\n\nValidation checks run alongside the calculations. Row counts must sum to row totals, and column counts to 240. Conditional shares within each row must sum to 100 percent. Expected counts must reproduce both margins exactly. Scenario demands must sum back to 300 baskets. Purchase costs are recomputed from rounded quantities, not from fractions. These checks caught the usual arithmetic slips during drafting. A table that fails its own margins cannot support any conclusion.\n\nLimitations are part of the method, not an afterthought. One forced choice ignores secondary fruits in real baskets. One market day ignores weather, payday timing, and seasonality. Spoilage rates are treated as fixed constants, though heat waves change them. Prices are treated as fixed too, ignoring wholesale fluctuations. The chi-square test assumes independent respondents, yet neighbours may shop alike. Each limitation narrows the claims the article may make. The claims below stay inside those narrowed bounds.\n\nTwo further protocol choices protect the comparison. First, scenario demand is rebuilt from conditional shares rather than rescaled overall shares [1]. Rescaling would assume away the very composition effect under study. Second, purchase quantities round up after the spoilage gross-up, never before it. Rounding earlier would shrink the buffer for fragile fruit. Interview-based follow-up is excluded by design, since the counts are invented. A real replication would pair the table with short vendor interviews [8]. Those interviews could test the budget explanation for the banana gradient. They could also reveal storage constraints behind the papaya pattern.\n\nReproducibility is treated as a deliverable, not a courtesy. Every table cell can be recomputed from counts stated in the text. Equations list the formulas with numbers substituted. A reader with a pocket calculator can audit the chi-square sum cell by cell. That auditability matters more than computational sophistication here. The methods deliberately avoid software-only procedures. Nothing in the chain requires simulation, bootstrapping, or regression. Simplicity keeps the argument inspectable by the students it targets [2].\n\nEthical framing completes the protocol description. No real person was surveyed, so no consent process was needed. The invented vendor carries no reputation risk from the spoilage figures. Declaring invention in the abstract, tables, and declarations prevents accidental citation as field evidence. That triple declaration follows the journal standard for theoretical teaching pieces. Students replicating the design with real shoppers would need permission and anonymity safeguards. Household size is a sensitive proxy for income, so care is warranted. The method section models that care explicitly."
+    },
+    {
+      "title": "Development and Discussion",
+      "text": "The overall ranking looks decisive at first glance. Banana collects 75 of 240 choices, a marginal share of 31.25 percent. Orange follows with 57 choices, or 23.75 percent. Papaya holds 42 choices, exactly 17.5 percent. Apple records 39 choices, or 16.25 percent. Mango closes the list with 27 choices, or 11.25 percent. A vendor reading only this column would stock banana heavily. Apple would look like a minor line, barely ahead of mango. That reading is precisely what the conditional shares overturn.\n\nInside small households, the ranking flips. Apple leads with 27 of 90 choices, a conditional share of 30.0 percent. Banana and orange tie at 18 choices each, or 20.0 percent. Mango reaches 15 choices, about 16.7 percent. Papaya trails with 12 choices, about 13.3 percent. The fruit that looked fourth overall is first for this group. Small households apparently protect an expensive favourite. With fewer mouths, one premium fruit fits the budget and the fruit bowl. Waste risk also stays low, because a small household finishes apples before they soften.\n\nMedium households split their loyalty differently. Banana and orange tie at 27 choices each, both at 30.0 percent. Papaya follows with 18 choices, or 20.0 percent. Apple and mango drop to 9 choices each, only 10.0 percent. This group looks like the balancing middle of the market. Its shares sit close to the overall column, with mild deviations. That closeness is itself informative. Medium households dominate the sample together with small ones, so they pull the marginal shares toward themselves. The overall column partly describes them, not everyone.\n\nLarge households tell the most concentrated story. Banana commands 30 of 60 choices, exactly half. Orange and papaya each take 12 choices, or 20.0 percent. Apple and mango shrink to 3 choices each, a mere 5.0 percent. Bulk, price per portion, and satiety plausibly drive this pattern. Banana portions cost 6.50 reais in the invented price list. Apple portions cost 11.00 reais, nearly seventy percent more. Feeding five or more people magnifies that gap across a week. The conditional table makes the budget logic visible without any interview data.\n\nExpected counts under independence sharpen the contrast. If household size did not matter, small households would choose apple about 14.625 times. They actually chose it 27 times, nearly double. Large households would choose banana about 18.75 times under independence. They actually chose it 30 times. Conversely, large households would choose apple about 9.75 times. They chose it only 3 times. These gaps are too systematic to shrug off. Each gap points in a direction that budget reasoning predicts.\n\nThe chi-square statistic aggregates those gaps into one number. Summing across all fifteen cells gives 36.10. With eight degrees of freedom, the 5 percent critical value is 15.51. The observed statistic more than doubles that threshold. It also exceeds the 0.1 percent critical value of 26.12. Independence is therefore rejected with room to spare. Cramer's V equals 0.274, indicating a moderate association. The pattern is neither trivial nor overwhelming. It is strong enough to change a purchase list, which is the practical test.\n\nStandardized residuals identify the cells doing the heavy lifting. Apple among small households carries a residual of 3.24, the largest in the table. Banana among large households follows at 2.60. Apple among large households sits at minus 2.16. Banana among small households records minus 1.91. Four cells thus narrate the whole association. Small households over-choose the premium fruit. Large households over-choose the cheap staple and under-choose the premium. Orange, papaya, and mango residuals stay modest throughout. A vendor can act on four cells without memorizing fifteen.\n\nIntervals keep the headline shares from sounding more certain than they are. Banana's overall share of 31.25 percent carries a Wilson interval from 25.7 to 37.4 percent. Apple's 30.0 percent among small households spans 21.5 to 40.1 percent. Banana's 50.0 percent among large households spans 37.7 to 62.3 percent. Mango's overall 11.25 percent spans 7.8 to 15.9 percent. These widths reflect subgroup sizes of 60 to 90 people. Even the widest interval, however, excludes the rival ranking. Apple's small-household interval stays above its 16.25 percent overall share. Uncertainty qualifies the decision without dissolving it.\n\nExpected basket cost per household group adds a monetary lens. Weighting fruit costs by conditional shares gives 8.76 reais for small households. Medium households average 7.85 reais per anchor portion. Large households average only 7.40 reais. The overall weighted mean is about 8.08 reais. Small households thus spend more per portion, by choice. Their premium tilt is a preference revealed in counts, not a pricing accident. For the vendor, margin planning should respect that tilt. Discounting apple to chase large households would fight the data.\n\nThe base stocking scenario converts shares into purchases. Expecting 300 baskets with the same mix implies demand of 93.75 banana portions. Orange demand is 71.25, papaya 52.5, apple 48.75, and mango 33.75. Dividing each demand by one minus its spoilage rate gives purchase quantities. Banana requires 107 portions after rounding up. Orange requires 76, papaya 65, apple 51, and mango 40. The stall buys 339 portions to sell 300 baskets. The extra 39 portions are the planned spoilage buffer, about 13 percent.\n\nIgnoring spoilage would quietly shrink the stall. Buying exactly the demand quantities leaves only about 268 sellable portions. Roughly 32 baskets would go unfilled by late morning. Papaya suffers most, losing 9.45 of its 52.5 portions. Banana loses 11.25 portions despite its lower spoilage rate, because its volume is large. Apple, with 4 percent spoilage, loses under 2 portions. The gross-up formula distributes protection where fragility and volume demand it. A flat ten percent extra on everything would misallocate the buffer.\n\nPricing the base purchase list gives a total of 2,733.70 reais. Banana contributes 695.50 reais of that total. Orange adds 547.20, papaya 546.00, apple 561.00, and mango 384.00. Apple costs more than papaya despite fewer portions. Unit price, not volume alone, shapes the cash outlay. A vendor short on working capital feels that distinction sharply. The table of counts has become a table of money. That transformation is the article's central teaching move.\n\nThe shift scenario now changes who arrives, not how many. Small households drop to 75 of 300 shoppers. Medium and large households each supply 112.5 expected shoppers. Rebuilding demand from conditional shares moves banana to 105 portions. Apple falls to 39.375 portions, and mango to 29.375. Papaya rises slightly to 55, while orange stays at 71.25. Total demand remains exactly 300 baskets. Composition alone moved banana demand up by 11.25 portions. A vendor watching only total footfall would miss that swing entirely.\n\nSpoilage adjustment under the shift gives a new purchase list. Banana rises to 120 portions, papaya to 68, and orange stays at 76. Apple falls to 42 portions and mango to 35. The stall now buys 341 portions, two more than the base scenario. Yet the purchase cost falls to 2,696.40 reais. That is 37.30 reais cheaper than the base list. Buying more units for less money sounds paradoxical until composition enters. The mix tilted toward cheap banana and away from expensive apple. Frequency, spoilage, and price must be read together.\n\nSensitivity checks test how fragile these conclusions are. If papaya spoilage rose from 18 to 25 percent, its base purchase would climb from 65 to 70 portions. Five extra portions cost 42.00 reais at the invented price. The ranking conclusions, however, would not move. If banana's price rose by one real per portion, the shift scenario would cost 120 reais more. The cost advantage over the base scenario would then shrink but survive. Conclusions about association are sturdier than conclusions about exact cost. That ordering of robustness is worth teaching explicitly.\n\nClassroom use follows naturally from the structure. Students first build the table and argue about denominators. They then compute expected counts and meet the independence idea. Residuals give them a story to tell in plain language. Intervals introduce uncertainty without heavy machinery. Finally, the stocking decision forces rounding, gross-up, and costing. Each stage revisits the same fifteen cells with new eyes. Assessment can ask which stage changed the decision most. There is no single correct answer, which invites genuine discussion [8] [9].\n\nSeveral findings deserve emphasis before closing. First, overall shares concealed a ranking reversal for small households. Second, the association is moderate and statistically decisive in the invented data. Third, spoilage converts 300 baskets of demand into 339 portions of purchase. Fourth, a composition shift raised volume bought while lowering cost. Evidence for each finding sits in the tables and equations. The results demonstrate method, not market fact. That boundary protects both the vendor story and the classroom lesson.\n\nComparison with the marginal-only rule quantifies the gain from conditioning. Stocking 300 baskets by overall shares alone, then grossing up for spoilage, matches the base list exactly. The loss appears only when composition shifts, as in the second scenario. Under that shift, the marginal rule would buy 107 banana portions against a need of 120. Thirteen banana baskets would fail while 9 surplus apple portions softened. Conditioning on household size prevents both errors simultaneously. Agresti's framework predicts exactly this kind of marginal distortion [1]. The invented numbers merely give the distortion a price tag.\n\nWaste accounting closes the loop between the two scenarios. Base purchases of 339 portions imply about 39 spoiled portions. Shift purchases of 341 portions imply about 41 spoiled portions. Spoilage grows slightly even as cost falls, because banana spoils faster than apple. A waste-minimizing vendor and a cost-minimizing vendor would choose differently here. Food loss guidance warns against judging either goal in isolation [3] [4]. The table forces both ledgers onto the same page. That joint visibility is arguably the deepest lesson for students."
+    },
+    {
+      "title": "Conclusion",
+      "text": "The weekly fruit basket rewards a second look. Overall frequency crowned banana and demoted apple to fourth place. Conditional shares showed apple leading among small households instead. Household size reorganized the ranking that the marginal column had flattened. That single contrast carries the article's main lesson. A percentage without its denominator is an unfinished sentence. Naming the base group completes the thought and changes the decision.\n\nThe objective was to test whether household size changes fruit choice. The approach answered with conditional shares, a chi-square test, and residuals. Results rejected independence decisively, with a statistic of 36.10. Cramer's V of 0.274 marked the association as moderate. Four cells explained most of the pattern. Small households over-chose apple, and large households over-chose banana. Those cells translate directly into stocking priorities for the stall.\n\nSpoilage then converted demand into purchase. Selling 300 baskets required buying 339 portions in the base scenario. Papaya needed the deepest buffer because its spoilage rate reached 18 percent. Ignoring spoilage would have left roughly 32 baskets unfilled. The gross-up formula, dividing by one minus the spoilage rate, prevented that shortfall. Perishability is therefore part of the mathematics, not a footnote to it. Food loss at stall scale mirrors the losses reported at national scale [3] [4].\n\nComposition mattered as much as volume. When large households became more numerous, banana demand rose by 11.25 portions. Apple and mango demand fell at the same time. The stall bought two more portions yet spent 37.30 reais less. Cheap staples displaced expensive favourites in the mix. A vendor tracking only total customers would have stocked the wrong fruit. Tracking who arrives, by household size, protects both revenue and waste goals.\n\nThe contribution of this article is a reusable template. Start with a two-way frequency table from a sample survey. Read conditional shares before trusting marginal rankings. Test independence and inspect residuals for the story cells. Attach intervals so uncertainty stays visible. Then gross up demand for spoilage and price the purchase list. Each step is elementary, yet together they form a complete decision chain. The new approach lies in chaining description to action.\n\nLimitations bound every claim made here. The survey counts, spoilage rates, and prices are invented teaching constructions. One forced fruit choice simplifies real mixed baskets. One market day cannot capture seasonality or payday effects. Real application demands repeated counts across weeks. It also demands honest refusal rates and careful intercept procedures. Those demands strengthen, rather than weaken, the template. They show students where mathematics ends and fieldwork begins.\n\nThe conclusion is therefore twofold. For the invented stall, household size should guide stock alongside total frequency. For the classroom, frequency tables deserve a decision at the end. Students who stock a stall reason differently from students who only draw bars. They argue about denominators, buffers, and rounding with real stakes attached. That argument is statistical literacy in action [2] [10]. The humble fruit basket, counted carefully, teaches it well.\n\nFuture extensions are easy to imagine and worth naming. A second survey wave could track shares across seasons. Adding a price-promotion week would test demand elasticity by group. Recording secondary fruits would move the table toward basket composition analysis. Each extension keeps the same skeleton of conditional reasoning. Teachers can assign one extension per student group and compare findings. Vendors, meanwhile, gain a weekly routine rather than a one-off study. Counting by household size takes minutes at the till. The payoff is a purchase list that fits the customers who actually arrive.\n\nOne final caution balances the enthusiasm. Conditional shares can mislead when subgroups shrink too small. A group of twelve shoppers produces dramatic but fragile percentages. Intervals and expected counts guard against over-reading such cells. The discipline is to condition boldly and conclude carefully. Done that way, a street-market survey becomes serious mathematics. It honours both the vendor's margin and the student's curiosity. Few exercises manage that double honour so cheaply.\n\nThe numbers to remember fit on an index card. Banana holds 31.25 percent overall but 50.0 percent among large households. Apple holds 16.25 percent overall but 30.0 percent among small ones. The chi-square statistic of 36.10 confirms the pattern is systematic. Buying for 300 baskets means purchasing 339 portions after spoilage. A composition shift can raise portions bought while cutting cost by 37.30 reais. Six numbers carry the whole argument. Everything else in this article explains why they deserve trust."
+    }
+  ],
+  "tables": [
+    {
+      "caption": "Invented main-fruit choices by household size, with conditional shares within each row.",
+      "source": "Invented teaching counts stated in this article; no real market, vendor, or customer was observed.",
+      "rows": [
+        [
+          "Household size",
+          "Banana",
+          "Orange",
+          "Papaya",
+          "Apple",
+          "Mango",
+          "Row total"
+        ],
+        [
+          "Small (1-2 people)",
+          "18 (20.0%)",
+          "18 (20.0%)",
+          "12 (13.3%)",
+          "27 (30.0%)",
+          "15 (16.7%)",
+          "90"
+        ],
+        [
+          "Medium (3-4 people)",
+          "27 (30.0%)",
+          "27 (30.0%)",
+          "18 (20.0%)",
+          "9 (10.0%)",
+          "9 (10.0%)",
+          "90"
+        ],
+        [
+          "Large (5+ people)",
+          "30 (50.0%)",
+          "12 (20.0%)",
+          "12 (20.0%)",
+          "3 (5.0%)",
+          "3 (5.0%)",
+          "60"
+        ],
+        [
+          "All households",
+          "75 (31.25%)",
+          "57 (23.75%)",
+          "42 (17.5%)",
+          "39 (16.25%)",
+          "27 (11.25%)",
+          "240"
+        ]
+      ]
+    },
+    {
+      "caption": "Expected counts under independence and standardized residuals for the strongest cells.",
+      "source": "Exact calculation from the invented counts in Table 1; expected count equals row total times column total divided by 240.",
+      "rows": [
+        [
+          "Cell",
+          "Observed",
+          "Expected",
+          "Standardized residual",
+          "Reading"
+        ],
+        [
+          "Apple, small households",
+          "27",
+          "14.625",
+          "3.24",
+          "Strong over-choice"
+        ],
+        [
+          "Banana, large households",
+          "30",
+          "18.75",
+          "2.60",
+          "Clear over-choice"
+        ],
+        [
+          "Apple, large households",
+          "3",
+          "9.75",
+          "-2.16",
+          "Clear under-choice"
+        ],
+        [
+          "Banana, small households",
+          "18",
+          "28.125",
+          "-1.91",
+          "Moderate under-choice"
+        ],
+        [
+          "All fifteen cells",
+          "240",
+          "240",
+          "chi-square 36.10",
+          "df 8, Cramer V 0.274"
+        ]
+      ]
+    },
+    {
+      "caption": "Spoilage-adjusted purchase quantities for 300 expected baskets, base mix and shifted mix.",
+      "source": "Exact calculation from invented demand shares, spoilage rates, and unit costs stated in this article.",
+      "rows": [
+        [
+          "Fruit",
+          "Spoilage rate",
+          "Base demand",
+          "Base purchase",
+          "Shift demand",
+          "Shift purchase"
+        ],
+        [
+          "Banana",
+          "12%",
+          "93.75",
+          "107",
+          "105",
+          "120"
+        ],
+        [
+          "Orange",
+          "6%",
+          "71.25",
+          "76",
+          "71.25",
+          "76"
+        ],
+        [
+          "Papaya",
+          "18%",
+          "52.5",
+          "65",
+          "55",
+          "68"
+        ],
+        [
+          "Apple",
+          "4%",
+          "48.75",
+          "51",
+          "39.375",
+          "42"
+        ],
+        [
+          "Mango",
+          "15%",
+          "33.75",
+          "40",
+          "29.375",
+          "35"
+        ],
+        [
+          "Total portions",
+          "-",
+          "300",
+          "339",
+          "300",
+          "341"
+        ]
+      ]
+    },
+    {
+      "caption": "Purchase cost of the two stocking scenarios at invented unit costs per portion.",
+      "source": "Exact calculation from Table 3 quantities and invented unit costs stated in this article.",
+      "rows": [
+        [
+          "Fruit",
+          "Unit cost (reais)",
+          "Base cost (reais)",
+          "Shift cost (reais)",
+          "Difference (reais)"
+        ],
+        [
+          "Banana",
+          "6.50",
+          "695.50",
+          "780.00",
+          "+84.50"
+        ],
+        [
+          "Orange",
+          "7.20",
+          "547.20",
+          "547.20",
+          "0.00"
+        ],
+        [
+          "Papaya",
+          "8.40",
+          "546.00",
+          "571.20",
+          "+25.20"
+        ],
+        [
+          "Apple",
+          "11.00",
+          "561.00",
+          "462.00",
+          "-99.00"
+        ],
+        [
+          "Mango",
+          "9.60",
+          "384.00",
+          "336.00",
+          "-48.00"
+        ],
+        [
+          "Total",
+          "-",
+          "2,733.70",
+          "2,696.40",
+          "-37.30"
+        ]
+      ]
+    }
+  ],
+  "equations": [
+    "Conditional share: cell count / row total (apple, small households: 27 / 90 = 30.0%)",
+    "Expected count under independence: row total x column total / 240 (apple, small: 90 x 39 / 240 = 14.625)",
+    "Chi-square statistic: sum of (observed - expected)^2 / expected over 15 cells = 36.10",
+    "Degrees of freedom: (3 - 1) x (5 - 1) = 8",
+    "Cramer V: sqrt(36.10 / (240 x 2)) = 0.274",
+    "Standardized residual: (observed - expected) / sqrt(expected) (apple, small: 12.375 / 3.824 = 3.24)",
+    "Base banana demand: 300 x 75 / 240 = 93.75 portions",
+    "Spoilage gross-up: purchase = demand / (1 - spoilage rate) (papaya: 52.5 / 0.82 = 64.02, buy 65)",
+    "Sellable portions without gross-up: 82.5 + 66.97 + 43.05 + 46.80 + 28.69 = 268.01",
+    "Shift banana demand: 0.20 x 75 + 0.30 x 112.5 + 0.50 x 112.5 = 105 portions",
+    "Expected portion cost, small households: 0.20 x 6.50 + 0.20 x 7.20 + 0.133 x 8.40 + 0.30 x 11.00 + 0.167 x 9.60 = 8.76 reais",
+    "Scenario cost difference: 2,696.40 - 2,733.70 = -37.30 reais"
+  ],
+  "references": [
+    {
+      "authors": "Agresti, A.",
+      "year": 2013,
+      "title": "Categorical Data Analysis",
+      "source": "Wiley",
+      "url": "https://www.wiley.com/",
+      "database": "wiley",
+      "source_site": "https://www.wiley.com/"
+    },
+    {
+      "authors": "Watson, J. M.",
+      "year": 2006,
+      "title": "Statistical Literacy at School: Growth and Goals",
+      "source": "Routledge",
+      "url": "https://www.tandfonline.com/",
+      "database": "taylor francis",
+      "source_site": "https://www.tandfonline.com/"
+    },
+    {
+      "authors": "Food and Agriculture Organization of the United Nations",
+      "year": 2019,
+      "title": "The State of Food and Agriculture 2019: Moving Forward on Food Loss and Waste Reduction",
+      "source": "FAO",
+      "url": "https://www.fao.org/",
+      "database": "fao",
+      "source_site": "https://www.fao.org/"
+    },
+    {
+      "authors": "United Nations Environment Programme",
+      "year": 2021,
+      "title": "Food Waste Index Report 2021",
+      "source": "UNEP",
+      "url": "https://www.unep.org/",
+      "database": "unep",
+      "source_site": "https://www.unep.org/"
+    },
+    {
+      "authors": "Cochran, W. G.",
+      "year": 1954,
+      "title": "Some Methods for Strengthening the Common Chi-Square Tests",
+      "source": "Biometrics",
+      "url": "https://www.wiley.com/",
+      "database": "wiley",
+      "source_site": "https://www.wiley.com/"
+    },
+    {
+      "authors": "Wilson, E. B.",
+      "year": 1927,
+      "title": "Probable Inference, the Law of Succession, and Statistical Inference",
+      "source": "Journal of the American Statistical Association",
+      "url": "https://www.tandfonline.com/",
+      "database": "taylor francis",
+      "source_site": "https://www.tandfonline.com/"
+    },
+    {
+      "authors": "Newcombe, R. G.",
+      "year": 1998,
+      "title": "Two-Sided Confidence Intervals for the Single Proportion: Comparison of Seven Methods",
+      "source": "Statistics in Medicine",
+      "url": "https://www.wiley.com/",
+      "database": "wiley",
+      "source_site": "https://www.wiley.com/"
+    },
+    {
+      "authors": "Garfield, J.; Ben-Zvi, D.",
+      "year": 2007,
+      "title": "How Students Learn Statistics Revisited: A Current Review of Research on Teaching and Learning Statistics",
+      "source": "International Statistical Review",
+      "url": "https://www.wiley.com/",
+      "database": "wiley",
+      "source_site": "https://www.wiley.com/"
+    },
+    {
+      "authors": "Bakker, A.; Derry, J.",
+      "year": 2011,
+      "title": "Lessons from Inferentialism for Statistics Education",
+      "source": "Mathematical Thinking and Learning",
+      "url": "https://www.tandfonline.com/",
+      "database": "taylor francis",
+      "source_site": "https://www.tandfonline.com/"
+    },
+    {
+      "authors": "OECD",
+      "year": 2024,
+      "title": "PISA 2022 Results (Volume IV): How Financially Smart Are Students?",
+      "source": "OECD Publishing",
+      "url": "https://www.oecd.org/",
+      "database": "oecd",
+      "source_site": "https://www.oecd.org/"
+    }
+  ],
+  "declarations": {
+    "ethics": "No human participants, animals or personal data were involved; the market, customers, counts, spoilage rates, prices and scenarios are invented teaching constructions declared as such in the text, and no real household or vendor was studied.",
+    "funding": "No external funding was received for this article.",
+    "conflict_of_interest": "The author declares no conflict of interest.",
+    "data_availability": "All sources used are cited in the reference list and are publicly available; the invented inputs, tables and calculations are fully stated in the text.",
+    "author_contributions": "The author conceived, wrote and revised the article.",
+    "ai_use": "AI assistance was used in drafting, structuring and checking this article, including running the journal verification programs; the author reviewed the final text and remains responsible for its content.",
+    "license": "CC BY 4.0"
+  }
+}
