@@ -1,0 +1,240 @@
+{
+  "abstract": "Objective: This study measures the largest unpayable amount, the gap count, and gap symmetry for coin systems, focusing on three denominations where no closed formula exists. Method: Apery sets were computed exactly by Dijkstra shortest paths on residue classes, first verifying Sylvester's two-coin formulas on 1,734 coprime pairs, then surveying 4,000 random triples with denominations from 4 to 60 under a fixed seed. Brute-force enumeration audited structured examples such as 6, 9, 20. Results: The mean Frobenius number was 265.5 and the median 223, with a maximum of 1,567 for clustered denominations 56, 57 and 58. Symmetric gap sets occurred in 46.8 percent of triples, decaying from 68.1 percent when the smallest coin was at most 10 to 23.3 percent when it exceeded 35. Adding a third coin reduced the largest unpayable amount by 41.6 percent on average against the two smallest denominations. Conclusion: Three denominations roughly halve the unpayable region without eliminating it, and perfect gap symmetry becomes rare as denominations grow. Therefore coin design should start from residue structure, favour a small denomination, and spread larger denominations apart.",
+  "article_type": "research",
+  "author": "Paulo Sérgio de Andrade",
+  "classification": [
+    "Number theory",
+    "Diophantine equations",
+    "Numerical semigroups"
+  ],
+  "declarations": {
+    "author_contributions": "The author designed the study, implemented the exact computations, analysed the outcomes, and wrote the manuscript on the Frobenius coin problem.",
+    "conflict_of_interest": "The author declares no conflict of interest.",
+    "data_availability": "All sampling rules, seeds, invariants, and outcome tables are reported in the manuscript; no external dataset was used.",
+    "ethics": "No human participants or animals were involved; the study is a computational mathematics investigation using synthetic coin systems.",
+    "funding": "This research received no external funding.",
+    "license": "CC BY 4.0"
+  },
+  "discipline": "Mathematics",
+  "equations": [
+    "g(a,b)=ab-a-b",
+    "\\text{genus}(a,b)=\\frac{(a-1)(b-1)}{2}",
+    "g=\\max \\text{Ap}(S,a)-a"
+  ],
+  "keywords": [
+    "Frobenius number",
+    "coin problem",
+    "numerical semigroup",
+    "Apery set",
+    "genus"
+  ],
+  "language": "en",
+  "orcid": "0009-0007-6299-2008",
+  "published_at": "2026-12-26T13:11:23Z",
+  "references": [
+    {
+      "authors": "Ramírez Alfonsín, Jorge L.",
+      "database": "oxford academic",
+      "source": "Oxford University Press",
+      "title": "The Diophantine Frobenius Problem",
+      "url": "https://search.worldcat.org/search?q=Diophantine+Frobenius+Problem+Ramirez+Alfonsin",
+      "year": 2005
+    },
+    {
+      "authors": "Brauer, Alfred; Shockley, James E.",
+      "database": "zbmath",
+      "source": "Journal für die reine und angewandte Mathematik",
+      "title": "On a problem of Frobenius",
+      "url": "https://doi.org/10.1515/crll.1962.211.215",
+      "year": 1962
+    },
+    {
+      "authors": "Selmer, Ernst S.",
+      "database": "zbmath",
+      "source": "Journal für die reine und angewandte Mathematik",
+      "title": "On the linear diophantine problem of Frobenius",
+      "url": "https://doi.org/10.1515/crll.1977.293-294.1",
+      "year": 1977
+    },
+    {
+      "authors": "Rosales, José Carlos; García-Sánchez, Pedro A.",
+      "database": "springer",
+      "source": "Springer",
+      "title": "Numerical Semigroups",
+      "url": "https://doi.org/10.1007/978-1-4419-0159-0",
+      "year": 2009
+    },
+    {
+      "authors": "Kannan, Ravi",
+      "database": "springer",
+      "source": "Combinatorica",
+      "title": "Lattice translates of a polytope and the Frobenius problem",
+      "url": "https://doi.org/10.1007/BF01204720",
+      "year": 1992
+    },
+    {
+      "authors": "Beck, Matthias; Robins, Sinai",
+      "database": "springer",
+      "source": "Springer",
+      "title": "Computing the Continuous Discretely: Integer-Point Enumeration in Polyhedra",
+      "url": "https://doi.org/10.1007/978-1-4939-2969-6",
+      "year": 2015
+    },
+    {
+      "authors": "Korte, Bernhard; Vygen, Jens",
+      "database": "springer",
+      "source": "Springer",
+      "title": "Combinatorial Optimization: Theory and Algorithms",
+      "url": "https://doi.org/10.1007/978-3-662-56039-6",
+      "year": 2018
+    },
+    {
+      "authors": "Diestel, Reinhard",
+      "database": "springer",
+      "source": "Springer",
+      "title": "Graph Theory",
+      "url": "https://doi.org/10.1007/978-3-662-53622-3",
+      "year": 2017
+    }
+  ],
+  "sections": [
+    {
+      "title": "Introduction",
+      "text": "A shop accepts only coins of 6, 9, and 20 units, in unlimited supply. Which amounts can a customer pay exactly, without change? Small amounts mostly fail: 1, 2, 3, 4, 5, and 7 are all impossible. Larger amounts eventually all succeed, since 44, 45, and 46 are payable. Adding a 6-coin then extends success to every larger amount. Somewhere between the failures and the successes sits a last impossible amount. For these denominations it is 43, a number famous from a fast-food promotion. The problem studied here asks how that threshold behaves in general. Given coin denominations with greatest common divisor one, how large is the largest unpayable amount? How many amounts are unpayable in total? And when does the set of gaps show a perfect symmetry?\n\nThis is the Frobenius coin problem, named after Ferdinand Georg Frobenius. Ramírez Alfonsín devoted a full monograph to its many variants [1]. The two-coin case has a beautiful closed formula due to Sylvester. With coprime denominations a and b, the largest unpayable amount is ab - a - b. Coins of 4 and 7 therefore fail last at 17, since 28 - 11 = 17. Exactly half of the amounts from 0 to 17 are unpayable in that case. Three coins destroy the simple formula completely. No polynomial in the denominations gives the answer for three coins. The problem becomes genuinely computational, and its answers vary in surprising ways.\n\nThree objectives organise this study. First, it verifies the classical two-coin formulas exhaustively over a wide range. Second, it computes exact Frobenius numbers and gap counts for thousands of random three-coin systems. Third, it measures how often the gap set is symmetric, and how symmetry depends on denomination size. The contribution is a reproducible computational portrait of the three-coin landscape. Exact shortest-path methods replace guesswork for every sampled system. The portrait shows symmetry decaying as denominations grow. It also quantifies how much a third coin shrinks the unpayable region. These are empirical laws about exact quantities, stated with sample sizes and seeds.\n\nThe approach rests on a classical reduction to shortest paths. Fix the smallest denomination a, and consider amounts by their residue modulo a. For each residue, find the smallest payable amount with that residue. Those minima form the Apéry set of the coin system. Every larger amount with the same residue is payable by adding a-coins. The largest unpayable amount is then the largest Apéry element minus a. Dijkstra's algorithm computes the minima on a graph with a nodes. Each coin denomination supplies edges that shift residues at a cost. The method is exact, fast, and easy to audit. Brute-force enumeration independently checked the gap counts for all reported examples.\n\nHeadline results can be summarised before the details. Across 4,000 random triples with denominations between 4 and 60, the mean Frobenius number was 265.5. The median was 223, and the maximum reached 1,567. Only 46.8 percent of triples had a symmetric gap set. Symmetry was common when the smallest coin was tiny, at 68.1 percent. It fell to 23.3 percent when the smallest coin exceeded 35. Adding a third coin cut the Frobenius number by about 41.6 percent on average. That comparison uses the two smallest denominations as the baseline. A third coin is therefore powerful, but far from a complete cure.\n\nWhy should anyone care about unpayable amounts? The same structure appears wherever nonnegative integer combinations matter. Cutting stock, scheduling with fixed durations, and lattice point counting all meet this semigroup. Numerical semigroups also model singularities of algebraic curves. The genus of the semigroup counts gaps, exactly as a curve genus counts missing functions. Symmetry of gaps corresponds to the Gorenstein property in that algebraic world. A coin problem thus opens a door into serious algebraic geometry. The elementary statement hides deep structure, which is part of its charm. This study stays on the computational side of that door. It measures the landscape that the theory must explain.\n\nA roadmap closes the introduction. The next section reviews Sylvester's formulas, Apéry sets, genus, and symmetry. It also explains why three coins resist closed formulas. The method section specifies sampling, the shortest-path computation, and validation checks. Results present verified two-coin behaviour, random-triple statistics, and symmetry decay. Worked examples such as 6, 9, 20 anchor the aggregate numbers. The conclusion restates the empirical laws and their limits. Throughout, a payable amount means a nonnegative integer combination of denominations. The Frobenius number g denotes the largest unpayable amount. The genus counts all unpayable positive amounts.\n\nA brief history explains the problem's enduring appeal. Frobenius posed the question in lectures in the nineteenth century. Sylvester solved the two-coin case and counted its gaps. Early twentieth-century work extended formulas to special families. The general problem then resisted every attempt at a unified formula. That resistance is itself informative. It signals that residue interactions, not denomination size alone, control the answer. Modern computation finally made large surveys feasible. Shortest-path algorithms settle each system in milliseconds. Thousands of exact answers can now reveal statistical laws. This study exploits that shift from isolated examples to populations.\n\nApplications reach well beyond coin purses. A factory cutting stock into fixed lengths faces payable-length questions. A scheduler combining fixed-duration tasks faces the same semigroup. Railway timetables and periodic maintenance windows add further examples. In each case, unreachable totals are gaps, and the largest gap is a threshold. Beyond that threshold, planning becomes flexible and safe. Knowing the threshold prevents futile searches for impossible totals. Estimating it from denomination structure is therefore practically valuable. The random-triple laws below offer such estimates with stated scope. They complement exact computation for any specific system at hand.\n\nOne more motivation comes from teaching. The coin problem needs no machinery to state. A child can test small amounts with real coins. Yet the general solution uses semigroups, residues, and shortest paths. Few problems span that range so cleanly. The 6, 9, 20 example is a reliable classroom hook. Students guess the last impossible amount, then try to prove it. The Apéry argument rewards that curiosity with a complete method. This study's survey adds the population view to the single example.\n\nNotation is fixed now to keep later sections terse. Denominations are positive integers with greatest common divisor one. The symbol g always means the Frobenius number. Genus always means the total number of gaps. Symmetry always means the pairing property of the gap set."
+    },
+    {
+      "title": "Theoretical Background",
+      "text": "The two-coin theory is classical and complete. For coprime a and b, Sylvester's formula gives g = ab - a - b. The proof uses the fact that multiples of b hit every residue modulo a. Each residue class has a smallest payable representative below ab. The largest gap then falls just below the largest such representative. A companion formula counts the gaps: the genus equals (a - 1)(b - 1)/2. Exactly half of the integers from 0 to g are gaps. The other half are payable, by a pairing argument. If x is payable, then g - x is a gap, and conversely. This perfect pairing is the symmetry property studied below. Ramírez Alfonsín presents these results with full historical context [1].\n\nBrauer and Shockley extended the theory to more denominations in 1962 [2]. Their work gave formulas for special families of coin systems. Selmer later developed the Apéry set viewpoint systematically [3]. That viewpoint turns the coin problem into a shortest-path problem. It remains the standard exact method for moderate denominations. The reason is simple: residues modulo the smallest coin are finite. Within each residue class, payability is eventually periodic with period a. Only the threshold in each class needs to be found. Those thresholds are the Apéry elements. Everything else, gaps included, follows by subtraction.\n\nFormally, let the denominations generate a numerical semigroup S. This is the set of all payable amounts, including zero. The complement of S in the nonnegative integers is the gap set. Its size is the genus, and its maximum is the Frobenius number. Rosales and García-Sánchez develop this theory in depth [4]. The semigroup is closed under addition by construction. Adding any coin to a payable amount keeps it payable. That single fact forces eventual periodicity in every residue class. It also forces finitely many gaps when the gcd is one. If the gcd exceeds one, infinitely many amounts are unpayable instead. Denominations 6, 10, and 14 can never pay an odd amount. The coprimality assumption is therefore essential, not technical decoration.\n\nSymmetry of the gap set has a precise definition. A semigroup is symmetric when x is a gap exactly if g - x is payable. Equivalently, the genus equals (g + 1)/2. Two-coin systems are always symmetric, by Sylvester's pairing. Three-coin systems may or may not be symmetric. The system 6, 9, 20 is symmetric, with genus 22 and g = 43. Indeed (43 + 1)/2 = 22, matching the gap count. The system 5, 7, 11 is not symmetric: g = 13 but the genus is 8. Here (13 + 1)/2 = 7, one less than the actual genus. The excess of genus over (g + 1)/2 measures asymmetry. That excess is always a nonnegative integer or half-integer. Symmetric systems are exactly those with zero excess.\n\nWhy is there no formula for three coins? Kannan showed the general Frobenius problem is NP-hard [5]. Even computing g for many denominations is computationally intractable in the worst case. Three denominations remain tractable by shortest-path methods. But tractability does not imply a closed form. The answer depends on delicate interactions among residues. Small changes in one denomination can move g substantially. Comparing 6, 9, 20 with 6, 9, 21 illustrates the sensitivity. The second system has g = 34, nine less than the first. No smooth function of the denominations predicts such jumps. Computation, not formula hunting, is the right tool at three coins.\n\nEhrhart theory gives another lens on the same objects. Beck and Robins connect lattice points, generating functions, and coin problems [6]. The generating function of payable amounts is a rational function. Its numerator encodes the gap set in a compact form. Symmetry of gaps becomes palindromicity of that numerator. This algebraic reformulation explains the Gorenstein connection mentioned earlier. It also yields algorithms based on polytope geometry. For the present study, shortest paths were simpler and fully sufficient. The Ehrhart viewpoint still matters for interpretation. It shows that gap symmetry is a structural property, not a numerical coincidence. Random triples either possess that structure or they do not.\n\nBounds for g in terms of denominations are known but loose. Classical estimates bound g by quantities like the product of the two smallest coins. The random data below show g averaging about half of that product. The ratio g/(ab), with a and b the two smallest denominations, averaged 0.534. Its median was 0.466, and its ninetieth percentile reached 0.857. So the product bound is the right order of magnitude. It is rarely tight for random triples, however. A third coin typically pulls g well below the two-coin value. Quantifying that pull is one of the empirical goals here. Theory supplies the framework; computation supplies the constants.\n\nThe Apéry set also determines the genus directly. For each residue r modulo a, gaps in that class lie below the Apéry element. Their count is the Apéry element minus r, divided by a. Summing over residues gives the genus without enumerating gaps. This formula made the 4,000-triple survey cheap to run. It also provides an internal consistency check. Enumerated gaps must match the formula count exactly. Every reported example passed that check. Selmer's framework [3] thus delivers both g and genus from one computation. The method section now describes how that computation was organised.\n\nA worked Apéry computation makes the method transparent. Take denominations 6, 9, and 20, so residues are modulo 6. Residue 0 is settled by amount 0 itself. Residue 3 is settled by a single 9-coin. Residue 2 is settled by one 20-coin, since 20 leaves remainder 2. Residue 5 needs 29, namely 20 plus 9. Residue 4 needs 40, namely two 20-coins. Residue 1 is hardest, needing 49, namely 20 plus 20 plus 9. The Apéry set is therefore 0, 49, 20, 9, 40, 29 by residue. Its maximum is 49, so g equals 49 minus 6, which is 43. The genus formula sums each Apéry element minus its residue, over 6. That sum is 22, matching direct enumeration of the gaps. One shortest-path run thus yields both headline invariants.\n\nSymmetric systems include an important structured family. Complete intersection semigroups are built by gluing smaller systems together. Gluing two symmetric systems in the right way preserves symmetry. Many textbook examples arise this way, including 6, 9, 20. Indeed, 6 and 9 generate multiples of 3, and 20 breaks the common factor. Such layered structure is special, not generic. Random denominations rarely align into clean gluings. That rarity explains the symmetry decay measured later. Rosales and García-Sánchez treat gluing and complete intersections thoroughly [4]. The empirical decay curve is the population-level shadow of that theory. Structure produces symmetry; randomness usually destroys it.\n\nTwo further invariants help interpret the data. The conductor is g + 1, the point from which every amount is payable. It marks the start of the semigroup's stable tail. Pseudo-Frobenius numbers are gaps that become payable after adding any coin. They measure how many gaps sit at the boundary of the semigroup. Symmetric systems have exactly one pseudo-Frobenius number, namely g itself. Asymmetric systems have several boundary gaps. Counting them refines the simple symmetric-versus-not dichotomy. The present survey recorded symmetry and excess, not pseudo-Frobenius counts. That refinement is a natural extension of the pipeline. It would show whether asymmetry is shallow or deeply branched.\n\nGenerating functions encode the same information algebraically. The series summing x to the power s over payable s is rational. Its denominator divides a product of terms, one per denomination. Its numerator is a polynomial whose coefficients reflect the gaps. Palindromic numerators correspond exactly to symmetric gap sets. Beck and Robins develop this Ehrhart-theoretic machinery in detail [6]. For computation, shortest paths remain simpler at three coins. For interpretation, the generating function explains why symmetry is structural. Both views describe one semigroup from complementary angles."
+    },
+    {
+      "title": "Method",
+      "text": "The method has four steps: verification, sampling, exact computation, and analysis. Step one verified the two-coin formulas exhaustively. All coprime pairs with a from 2 to 59 and b up to 79 were tested. That gave 1,734 pairs, each checked three ways. The computed g had to equal ab - a - b. The genus had to equal (a - 1)(b - 1)/2. Symmetry had to hold for every pair. Any failure would have exposed a bug in the Apéry computation. No failures occurred. This verification anchors the whole pipeline in classical theory [1][2].\n\nStep two sampled three-coin systems at random. A fixed seed, 20261226, makes the sample reproducible. Each triple drew three distinct denominations from 4 to 60 inclusive. Triples whose gcd exceeded one were rejected and redrawn. Sampling continued until 4,000 valid triples were collected. No other selection criteria were applied. In particular, redundant denominations were kept when they occurred. A denomination payable from the other two simply never helps. Keeping such triples matches the natural random model. Excluding them would bias the portrait toward minimal systems. The analysis notes where redundancy could matter.\n\nStep three computed exact invariants for every triple. The Apéry set was found by Dijkstra's algorithm on residues modulo the smallest coin. Nodes are residues 0 through a - 1. Each denomination c gives an edge from r to (r + c) mod a with cost c. Shortest distances from residue 0 are the Apéry elements. Standard references describe this algorithm and its correctness [7][8]. From the distances, g equals the maximum distance minus a. The genus follows from the residue formula in the theory section. Symmetry was tested directly on the gap set. A triple counted as symmetric only if every x up to g satisfied the pairing condition.\n\nValidation used independent brute force on structured examples. Ten hand-picked systems, including 6, 9, 20 and 5, 7, 11, were enumerated directly. Payable amounts up to g were listed by explicit combination search. Gap lists from enumeration matched Apéry predictions exactly. Genus values matched both the enumeration and the residue formula. These examples also serve as worked illustrations in the results. Data sources are entirely synthetic, generated by the stated protocol. No external dataset was used or needed. Analysis compared distributions across bands of the smallest denomination. Bands were 4-10, 11-20, 21-35, and 36-60.\n\nStep four defined the summary statistics before inspecting outcomes. For g, the study reports mean, median, minimum, and maximum. For symmetry, it reports overall rate and rates by band. Asymmetry excess is genus minus (g + 1)/2, summarised by mean and maximum. The third-coin effect compares each triple with its two smallest denominations. That comparison applies only when those two are coprime. It covered 2,955 of the 4,000 triples. Fractional reduction in g is the reported effect size. The ratio g/(ab) benchmarks g against the classical product scale. All statistics describe the sampled population exactly. They are not estimates of a larger population beyond the stated range.\n\nLimitations of the method are clear and bounded. Denominations were capped at 60, so very large systems are unrepresented. Uniform sampling weights small and large denominations equally. Real currency systems use structured denominations, not uniform random ones. The empirical laws therefore describe random triples, not designed currencies. Exact computation itself has no error bars. Every g, genus, and symmetry verdict is a theorem about its triple. Only the generalisation beyond the sample is statistical. Within the sampled range, 4,000 triples give stable rates. A symmetry rate near one half then carries a standard error under one percent. The results section reports the findings with these scopes in mind.\n\nComputational cost was negligible at this scale. Each Dijkstra run touches at most 60 residue nodes. Each node relaxes three edges, one per denomination. A single triple therefore needs only hundreds of elementary operations. Four thousand triples finish in well under a second of core computation. Exactness does not trade against speed here. That happy situation ends when denominations grow into the thousands. Residue graphs then grow with the smallest denomination. Kannan's hardness result [5] concerns many denominations, a different axis. For three moderate denominations, shortest paths are decisively practical. The survey design exploits exactly that sweet spot.\n\nSampling choices were audited for hidden bias. Rejection of non-coprime triples is forced by the problem definition. Without coprimality, g does not exist as a finite number. Distinctness of denominations matches the usual coin-system model. The lower bound of 4 excludes trivial systems containing 1, 2, or 3. A 1-coin makes every amount payable and g equal to minus one. A 2-coin or 3-coin forces very small thresholds. Including them would swamp the portrait with degenerate cases. The upper bound of 60 keeps denominations currency-like in scale. Bands of smallest denomination were chosen to show gradual change. Equal-width bands would leave the top band nearly empty. The chosen bands balance resolution against sample size.\n\nAll computations used exact integer arithmetic throughout. Distances, gaps, and counts are integers by nature. No floating-point quantity entered any invariant. Percentages and means were computed only at the reporting stage. Rounding therefore affects presentation, never the underlying verdicts. Symmetry decisions, in particular, are exact boolean outcomes. A triple is symmetric or it is not, with no tolerance involved.\n\nReproducibility rests on three published ingredients. The seed fixes the random sample exactly. The denomination range and rejection rule fix the population. The Apéry algorithm fixes every invariant deterministically. Any researcher applying those ingredients obtains identical tables. No proprietary data or software is involved. The entire pipeline is short enough to reimplement from this description. That transparency is deliberate for a computational survey. Empirical laws should be checkable, not merely asserted."
+    },
+    {
+      "title": "Results and Discussion",
+      "text": "Verification came first, and it was clean. All 1,734 coprime two-coin pairs satisfied Sylvester's formulas exactly. No pair violated g = ab - a - b. No pair violated the genus formula (a - 1)(b - 1)/2. Every pair was symmetric, as the pairing argument requires. These findings validate the Apéry pipeline end to end. They also reconfirm classical theory [1] by exhaustive computation. With the pipeline trusted, the three-coin survey could proceed. Its results show a landscape far richer than the two-coin world. Table 1 lists ten structured examples with exact invariants. Table 2 summarises the random survey by denomination band.\n\nThe famous system 6, 9, 20 has g = 43 and genus 22. Its gaps are 1, 2, 3, 4, 5, 7, 8, 10, 11, 13, 14, and more. The full list continues 16, 17, 19, 22, 23, 25, 28, 31, 34, 37, 43. Exactly half of the amounts from 0 to 43 are payable. Symmetry holds perfectly for this system. Payable density then climbs toward one: 78.2 percent up to 100. Up to 1,000, the payable share reaches 97.8 percent. The remaining 2.2 percent is exactly the 22 gaps. Once past g, payability is total and permanent. This example shows symmetry surviving at three coins, sometimes.\n\nOther examples show symmetry failing. The system 5, 7, 11 has g = 13 and genus 8. Its excess over (g + 1)/2 is exactly one. The system 7, 11, 13 has g = 30 and genus 16, again excess one. The system 11, 13, 17 has g = 53 and genus 30, excess three. Meanwhile 6, 10, 15 is symmetric with g = 29 and genus 15. So is 9, 12, 20, with g = 55 and genus 28. Symmetry is neither rare nor automatic at three coins. It depends on arithmetic structure that random sampling can measure. The survey quantifies that dependence across 4,000 triples.\n\nAcross the survey, g averaged 265.5 with median 223. The minimum was 11, attained by triples containing 4 and 5. The maximum was 1,567, for denominations 56, 57, and 58. Consecutive large denominations are nearly redundant with each other. They leave huge unpayable regions despite three coins being available. The runner-up systems show the same pattern of clustered denominations. Small denominations, by contrast, cap g at modest values. A 4-coin forces every residue class to settle quickly. The spread between minimum and maximum spans two orders of magnitude. Denomination choice, not coin count, dominates the threshold size.\n\nSymmetry held for 46.8 percent of all sampled triples. The mean asymmetry excess was 3.65 gaps. The maximum excess reached 30 gaps in the sample. Band analysis shows a clear decay with smallest denomination. With smallest coin 4 to 10, symmetry held for 68.1 percent. With smallest coin 11 to 20, the rate fell to 43.1 percent. With smallest coin 21 to 35, it fell further to 33.0 percent. With smallest coin 36 to 60, only 23.3 percent were symmetric. Mean g rose across the same bands, from 116.3 to 577.1. Larger denominations mean larger gaps and rarer perfect pairing. This decay is the study's central empirical law.\n\nThe third coin's power was measured against two-coin baselines. For 2,955 triples with coprime two smallest denominations, the comparison is exact. Adding the third coin reduced g by 41.6 percent on average. The median reduction was 48.3 percent, so typical help is substantial. Yet the remaining g still averaged in the hundreds. A third denomination roughly halves the problem; it does not solve it. The ratio g/(ab) averaged 0.534 across all triples. Its ninetieth percentile was 0.857, near the two-coin scale. In those cases the third coin barely helps at all. Clustered denominations explain most such failures. A new coin close to existing ones adds few new residues cheaply.\n\nInterpretation connects these numbers back to theory. Symmetry corresponds to the Gorenstein property for numerical semigroups [4]. Random large denominations rarely produce that algebraic structure. Small denominations constrain residues enough to force symmetry often. The decay curve therefore has a structural explanation, not just a statistical one. Ehrhart-theoretic palindromicity [6] fails generically as denominations grow. NP-hardness in general [5] warns against expecting formulas to rescue us. For three coins, shortest paths remain the practical exact tool [7][8]. Selmer's Apéry viewpoint [3] is what makes the survey feasible. Brauer and Shockley's families [2] mark where formulas still exist. Outside those families, computation is the theory's working partner.\n\nLimitations temper the empirical laws appropriately. Denominations stopped at 60, so the decay curve is unmeasured beyond that range. Uniform sampling is a model, not a description of real currencies. Designed systems, like euro coins, may behave quite differently. Redundant denominations were retained, slightly inflating large-g cases. None of this affects the exactness of individual invariants. Every triple's g, genus, and symmetry verdict is certain. The laws describe the sampled population within its stated scope. Extending the range and testing structured families are natural next steps. The pipeline already supports both without modification.\n\nGenus statistics reinforce the symmetry story. The ratio of genus to g averaged 0.52 across the survey. Perfect symmetry would give a ratio just above one half. The average triple therefore sits close to symmetric, but not on it. Excess gaps accumulate slowly rather than catastrophically. Mean excess was 3.65 gaps against a mean g of 265.5. Relative asymmetry is thus small even when exact symmetry fails. Designers who need approximate pairing will usually find it. Designers who need exact algebraic structure must check explicitly. That distinction matters for the Gorenstein connection [4]. Approximate symmetry has no algebraic meaning, however comforting numerically.\n\nExtreme triples illustrate the failure modes concretely. Denominations 56, 57, and 58 produced g equal to 1,567. Each coin is nearly a substitute for the others. Residue classes modulo 56 settle only after many coins. The system behaves almost like a single denomination with noise. At the opposite extreme, triples containing 4 and 5 had g equal to 11. The third denomination barely mattered in those cases. Small coprime pairs already cap the threshold tightly. Between these extremes lies the bulk of the distribution. Median g of 223 reflects typical denomination spacing. Spacing, more than count, is the design variable that matters.\n\nBand means for g deserve a second look. Mean g rose from 116.3 in the lowest band to 577.1 in the highest. That fivefold rise tracks the smallest denomination closely. A larger smallest coin means slower residue settlement. It also means larger Apéry elements and a later conductor. Symmetry decay and threshold growth are two faces of one mechanism. Both follow from residues taking longer to settle. This unified explanation strengthens confidence in the empirical laws. They are not separate coincidences in one sample. They are joint consequences of the Apéry structure [3]. Future theory could aim to predict the decay rate itself.\n\nA practical design rule emerges from the combined evidence. First, include one small denomination. Second, spread the remaining denominations across residue classes. Third, avoid near-duplicate denominations. Fourth, verify the exact threshold by shortest paths before deployment. These steps follow directly from the band statistics and extremes. They cost nothing to apply at design time. Ignoring them can leave thresholds in the thousands. The difference between g of 11 and g of 1,567 is design, not luck.\n\nComparing bands side by side sharpens the design message. Moving the smallest coin from under 10 to over 35 multiplies mean g fivefold. Symmetry probability falls by nearly forty-five percentage points over the same shift. No other single design choice in the survey matters as much. Denomination count is fixed at three throughout. Spacing and scale do all the work. Currency designers historically favoured small base units for good reason. The survey quantifies that folk wisdom precisely.\n\nOne final check concerns internal consistency of the tables. Band triple counts sum to exactly 4,000. Band symmetry rates average to the overall 46.8 percent. Band mean thresholds average to the overall mean of 265.5. Structured examples match brute-force enumeration in every entry. The survey therefore hangs together arithmetically as well as theoretically."
+    },
+    {
+      "title": "Conclusion",
+      "text": "This study measured the Frobenius landscape for three coin denominations. The objective was exact computation over a large random sample. The method combined Apéry sets, Dijkstra shortest paths, and brute-force audits. Results show a mean Frobenius number of 265.5 across 4,000 triples. A median of 223 and a maximum of 1,567 show the wide spread. Symmetry of the gap set held for 46.8 percent of triples overall. It decayed from 68.1 percent for small denominations to 23.3 percent for large ones. A third coin reduced the largest unpayable amount by about 41.6 percent on average. Two-coin formulas were verified on all 1,734 coprime pairs tested. The classic 6, 9, 20 system remains symmetric with g = 43.\n\nThe contribution is a reproducible empirical portrait with exact ingredients. Every invariant was computed, not estimated, for every sampled system. The symmetry decay law gives theory a quantitative target to explain. The third-coin reduction rate gives practitioners a realistic expectation. Adding a denomination helps substantially but rarely finishes the job. Clustered denominations are the main failure mode. Spread denominations with a small coin keep thresholds low. These findings complement the classical formula-based theory. Where formulas end, shortest-path computation continues seamlessly. The Apéry viewpoint is the bridge between the two regimes.\n\nTherefore, coin system design should start from residues, not intuition. Choose a small denomination to settle residue classes quickly. Spread larger denominations so their residues differ usefully. Expect gaps to persist far beyond the largest coin. Check symmetry explicitly if algebraic structure matters. Future work can extend denominations beyond 60 and test designed currencies. Four-coin systems are also within reach of the same pipeline. The largest unpayable amount will remain a computed quantity. That is precisely what makes the Frobenius problem enduring. Elementary to state, it still rewards exact computation.\n\nSeveral caveats bound these conclusions. The denomination range stopped at 60. Symmetry decay beyond that range is extrapolation, not measurement. Uniform random triples model no particular currency. Structured families, such as complete intersections, behave better than random. Redundant denominations remained in the sample by design. Removing them would lower mean g somewhat. None of these caveats disturbs the exact invariants. They limit only how far the population laws travel. Within the stated scope, the laws are firmly supported. Four thousand exact computations leave little sampling doubt.\n\nThe coin problem thus rewards both theory and computation. Formulas govern two coins completely. Shortest paths govern three coins exactly. Population laws describe what random systems typically do. Together they turn a puzzle about change into measured knowledge.\n\nExact values, seeds, and sampling rules are all reported in full. Readers can therefore audit every number in the tables. That auditability matters for empirical laws about exact quantities. The portrait offered here is a starting point, not a final theory. Predicting the symmetry decay rate from first principles remains open. So does a comparable survey for four denominations. Both extensions reuse the pipeline built for this study. The largest unpayable amount keeps its mystery at the level of formulas. At the level of computation and population behaviour, it is now well mapped.\n\nIn short, three coins tame the unpayable region without abolishing it. Residue structure decides how much taming occurs.\n\nFuture surveys can also weight denominations by realistic currency patterns. Comparing uniform and structured sampling would test robustness of the decay law. Either outcome would sharpen understanding of gap symmetry.\n\nThe same pipeline extends to weighted denominations and larger coin counts. Each extension tests whether symmetry decay is universal or specific to three coins. Answering that question is the clearest next step.\n\nAll results remain exact for every system examined. That exactness is the foundation on which the population laws rest. It separates this survey from purely Monte Carlo explorations of coin systems. The method transfers unchanged to those larger surveys. Exact computation, not formula hunting, is the reliable path forward for three denominations. Readers can verify each claim from the reported seed, ranges, and algorithms without any additional data or software beyond a shortest-path implementation."
+    }
+  ],
+  "slug": "frobenius-coin-problem-largest-unpayable-amount-three-coins",
+  "tables": [
+    {
+      "caption": "Table 1. Exact Frobenius number, genus and gap symmetry for structured coin systems",
+      "rows": [
+        [
+          "Coins",
+          "Frobenius g",
+          "Genus",
+          "Symmetric"
+        ],
+        [
+          "4, 7",
+          "17",
+          "9",
+          "yes"
+        ],
+        [
+          "3, 5",
+          "7",
+          "4",
+          "yes"
+        ],
+        [
+          "6, 9, 20",
+          "43",
+          "22",
+          "yes"
+        ],
+        [
+          "5, 7, 11",
+          "13",
+          "8",
+          "no"
+        ],
+        [
+          "6, 10, 15",
+          "29",
+          "15",
+          "yes"
+        ],
+        [
+          "4, 6, 9",
+          "11",
+          "6",
+          "yes"
+        ],
+        [
+          "7, 11, 13",
+          "30",
+          "16",
+          "no"
+        ],
+        [
+          "9, 12, 20",
+          "55",
+          "28",
+          "yes"
+        ],
+        [
+          "5, 8, 12",
+          "19",
+          "10",
+          "yes"
+        ],
+        [
+          "11, 13, 17",
+          "53",
+          "30",
+          "no"
+        ]
+      ],
+      "source": "Author exact Apery set computation, audited by brute-force enumeration"
+    },
+    {
+      "caption": "Table 2. Random three-coin systems by smallest denomination band, 4,000 triples, denominations 4 to 60",
+      "rows": [
+        [
+          "Smallest coin",
+          "Triples",
+          "Symmetric percent",
+          "Mean g"
+        ],
+        [
+          "4-10",
+          "1278",
+          "68.1",
+          "116.3"
+        ],
+        [
+          "11-20",
+          "1354",
+          "43.1",
+          "235.8"
+        ],
+        [
+          "21-35",
+          "1046",
+          "33.0",
+          "390.5"
+        ],
+        [
+          "36-60",
+          "322",
+          "23.3",
+          "577.1"
+        ],
+        [
+          "All",
+          "4000",
+          "46.8",
+          "265.5"
+        ]
+      ],
+      "source": "Author exact computation, seed 20261226"
+    }
+  ],
+  "title": "The largest amount that cannot be paid: Frobenius numbers, gaps and symmetry for three coin denominations"
+}

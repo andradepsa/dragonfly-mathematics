@@ -1,0 +1,331 @@
+{
+  "abstract": "Objective: This study determines how few sentries can dominate rectangular grid boards, where a sentry covers its cell and orthogonal neighbours, and tests whether greedy placement finds those optima. Method: Exact branch and bound computed domination numbers for twelve boards up to 6 by 6, with independent subset enumeration verifying surprising cases. A randomised greedy heuristic with two hundred near-best restarts was compared against the exact values, and larger boards up to 8 by 8 received heuristic placements only. Results: Exact densities ranged from 0.250 to 0.333, far above the interior ideal of 0.200, with a boundary penalty up to two sentries above the area bound. Greedy placement matched ten optima but failed on 4 by 7 and 5 by 6 boards, each time using one extra sentry. Conclusion: Shape and pattern alignment, not area alone, control domination cost on finite boards. Therefore greedy placement should be treated as an upper-bound tool, while exact checking remains necessary when a single sentry matters. The verified table also serves as a test set for stronger solvers.",
+  "article_type": "research",
+  "author": "Paulo Sérgio de Andrade",
+  "classification": [
+    "Graph theory",
+    "Discrete optimisation",
+    "Domination in graphs"
+  ],
+  "declarations": {
+    "author_contributions": "The author designed the study, implemented the computations, analysed the outcomes, and wrote the manuscript on grid domination.",
+    "conflict_of_interest": "The author declares no conflict of interest.",
+    "data_availability": "All instance parameters, seeds, and outcome tables are reported in the manuscript; no external dataset was used.",
+    "ethics": "No human participants or animals were involved; the study is a computational mathematics investigation using synthetic instances.",
+    "funding": "This research received no external funding.",
+    "license": "CC BY 4.0"
+  },
+  "discipline": "Mathematics",
+  "equations": [
+    "\\gamma(G)=\\min\\{|D|: D\\subseteq V,\\ N[D]=V\\}",
+    "\\gamma(P_m \\square P_n) \\geq \\left\\lceil \\frac{mn}{5} \\right\\rceil",
+    "\\text{penalty}=\\gamma(P_m \\square P_n)-\\left\\lceil \\frac{mn}{5} \\right\\rceil"
+  ],
+  "keywords": [
+    "domination number",
+    "grid graph",
+    "greedy heuristic",
+    "exact optimisation",
+    "boundary effect"
+  ],
+  "language": "en",
+  "orcid": "0009-0007-6299-2008",
+  "published_at": "2026-12-26T12:45:00Z",
+  "references": [
+    {
+      "authors": "Haynes, Teresa W.; Hedetniemi, Stephen T.; Slater, Peter J.",
+      "database": "zbmath",
+      "source": "Marcel Dekker",
+      "title": "Fundamentals of Domination in Graphs",
+      "url": "https://search.worldcat.org/search?q=Fundamentals+of+Domination+in+Graphs",
+      "year": 1998
+    },
+    {
+      "authors": "Garey, Michael R.; Johnson, David S.",
+      "database": "zbmath",
+      "source": "W. H. Freeman",
+      "title": "Computers and Intractability: A Guide to the Theory of NP-Completeness",
+      "url": "https://search.worldcat.org/search?q=Computers+and+Intractability+Garey+Johnson",
+      "year": 1979
+    },
+    {
+      "authors": "Chvatal, Vasek",
+      "database": "zbmath",
+      "doi": "10.1287/moor.4.3.233",
+      "source": "Mathematics of Operations Research",
+      "title": "A greedy heuristic for the set-covering problem",
+      "url": "https://doi.org/10.1287/moor.4.3.233",
+      "year": 1979
+    },
+    {
+      "authors": "Johnson, David S.",
+      "database": "elsevier",
+      "doi": "10.1016/S0022-0000(74)80044-9",
+      "source": "Journal of Computer and System Sciences",
+      "title": "Approximation algorithms for combinatorial problems",
+      "url": "https://doi.org/10.1016/S0022-0000(74)80044-9",
+      "year": 1974
+    },
+    {
+      "authors": "Goncalves, Daniel; Pinlou, Alexandre; Rao, Michael; Thomassé, Stephan",
+      "database": "zbmath",
+      "source": "SIAM Journal on Discrete Mathematics",
+      "title": "The domination number of grids",
+      "url": "https://search.worldcat.org/search?q=The+domination+number+of+grids+Goncalves",
+      "year": 2011
+    },
+    {
+      "authors": "Diestel, Reinhard",
+      "database": "springer",
+      "doi": "10.1007/978-3-662-53622-3",
+      "source": "Springer",
+      "title": "Graph Theory",
+      "url": "https://doi.org/10.1007/978-3-662-53622-3",
+      "year": 2017
+    },
+    {
+      "authors": "Bondy, John Adrian; Murty, Uppaluri S. R.",
+      "database": "springer",
+      "doi": "10.1007/978-1-84628-970-5",
+      "source": "Springer",
+      "title": "Graph Theory",
+      "url": "https://doi.org/10.1007/978-1-84628-970-5",
+      "year": 2008
+    },
+    {
+      "authors": "Korte, Bernhard; Vygen, Jens",
+      "database": "springer",
+      "doi": "10.1007/978-3-662-56039-6",
+      "source": "Springer",
+      "title": "Combinatorial Optimization: Theory and Algorithms",
+      "url": "https://doi.org/10.1007/978-3-662-56039-6",
+      "year": 2018
+    }
+  ],
+  "sections": [
+    {
+      "title": "Introduction",
+      "text": "Place a sentry on a square of a rectangular board. The sentry watches that square and every square sharing a side with it. How few sentries can watch the whole board? This elementary question is the domination problem on a grid graph. Vertices are cells, edges join side-adjacent cells, and a dominating set meets every closed neighbourhood. The domination number is the size of a smallest such set. The problem looks like a puzzle, yet it models sensor placement, guarding, coding, and facility location. Standard references treat domination as a central topic in graph theory [1]. Its decision version is nevertheless computationally hard in general graphs [2]. Rectangles therefore offer a useful middle ground. They are structured enough for exact computation at modest sizes. They are also irregular enough at their borders to defeat simple counting arguments. This paper exploits that tension. It computes exact domination numbers for twelve rectangles. It then asks where a natural greedy rule succeeds, where it fails, and why the failures occur precisely on boards whose borders frustrate periodic patterns.\n\nThe objective is threefold. First, the study reports exact values obtained by exhaustive branch and bound. Second, it measures a randomised greedy heuristic against those values. Third, it explains the gap between the trivial area bound and the true optimum. That bound divides the number of cells by five, because one sentry covers at most five cells. Interior sentries can attain five. Edge sentries cover at most four, and corner sentries cover only three. Any board must somehow pay for its boundary. The payment can be spread cleverly, hidden inside an efficient interior pattern, or forced into extra sentries. Which outcome occurs depends on both side lengths, not merely on area. Two boards with twenty-four cells illustrate the point. The 3 by 8 board needs seven sentries, and the 4 by 6 board also needs seven. Their densities coincide, although their shapes differ. A 4 by 7 board has more cells, twenty-eight, yet still needs only seven. Shape, not size alone, controls the answer.\n\nA research question follows naturally. Can a greedy algorithm that always covers the most uncovered cells discover these optima? Greedy rules are attractive because they are fast, transparent, and easy to teach. They also embody a plausible intuition: take the largest available gain now. Domination, however, rewards coordination. A sentry placed for immediate gain may waste coverage on cells that neighbours would have covered anyway. Conversely, a modest first placement may align the whole pattern. The experiments below separate these effects. Deterministic greedy, randomised restarts with near-best choices, and exact search are compared on identical boards. The comparison is deliberately small enough to be auditable. Every exact value can be checked by an independent exhaustive subset search. Every heuristic value is an upper bound witnessed by an explicit placement. Nothing rests on an unverifiable solver claim.\n\nThe contribution is a compact, reproducible map of small rectangular domination. It gives exact numbers, densities, boundary penalties, and named boards where greedy search stalls one sentry above optimum. Those boards, 4 by 7 and 5 by 6, are pedagogically valuable. They show that failure does not require a huge or pathological graph. A board that fits on a notebook page already separates local greed from global design. The paper also reports larger boards where only heuristic placements are claimed. Keeping exact and heuristic claims visibly separate is part of the method. Readers can therefore see what is proved, what is merely found, and what remains open. That distinction matters whenever optimisation results are communicated beyond specialists.\n\nApplications motivate the abstraction without changing it. A warehouse sensor with a cross-shaped footprint, a sprinkler covering orthogonal neighbours, or a relay covering itself and adjacent rooms all pose domination questions. Real footprints are rarely perfect crosses. Still, the grid model isolates the combinatorial core: overlap waste, boundary loss, and pattern alignment. Understanding that core helps judge richer models. If a heuristic already fails on a clean rectangle, its success on a messy floor plan should be treated cautiously. If it succeeds across many rectangles, that evidence is meaningful but not a guarantee. The present results support the cautious view. Greedy placement is often optimal, sometimes stubbornly not, and the difference is structural rather than accidental.\n\nThe remainder of the paper proceeds as follows. The theoretical background recalls set covering, greedy approximation, and known grid results. The method section defines the exact search, the heuristic, and the verification protocol. Results are then reported board by board, with emphasis on density and boundary effects. The conclusion returns to the sentry question and states practical guidance. Throughout, gamma denotes the domination number of the board under discussion. A placement means a set of sentry cells. Coverage means the union of their closed neighbourhoods. These terms are used consistently, so the argument can be followed without specialist notation.\n\nA note on language may help non-specialist readers. Domination here has nothing to do with power or control over people. It is a coverage term: a set dominates when every vertex is either chosen or adjacent to a chosen vertex. The sentry image is only a memory aid for that definition. Keeping the definition in view prevents metaphor from smuggling in extra assumptions. Sentries do not move, tire, communicate, or see diagonally. Those restrictions are what make exact answers possible. Relaxing any one of them creates a new problem, possibly a worthwhile one, but not the problem solved here. Precision about the model is therefore part of the result."
+    },
+    {
+      "title": "Theoretical Background",
+      "text": "Domination entered graph theory through several independent routes. Ore used the language of dominating sets in 1962, and the subject later grew into a large literature. Haynes, Hedetniemi, and Slater organised its foundations, variants, and bounds in a standard monograph [1]. Their treatment emphasises a point that matters here. Domination is not one problem but a family, shaped by which vertices must be covered and which may serve as centres. Total domination forbids a centre from covering itself. Independent domination adds an independence condition. Distance-k domination enlarges the footprint. The present paper stays with the classical version, where a vertex covers itself and its neighbours. That restraint is deliberate. Even the classical problem on rectangles displays boundary effects, greedy failure, and non-monotone density. Adding variants would multiply examples without clarifying the mechanism. A narrow question, answered exactly, teaches more than a broad survey of near misses.\n\nComputational hardness explains why exact values are precious. Garey and Johnson list dominating set among the classical NP-complete problems [2]. Their catalogue made complexity a practical concern for algorithm designers. A problem can be easy to state, easy to verify, and still resistant to exact solution at scale. Grid graphs soften that resistance because their structure is regular. Yet regularity does not make the problem trivial. Borders break translation symmetry, and small changes in side length can destroy a repeating pattern. Exact computation therefore remains informative well beyond the sizes where formulas are known. It reveals which rectangles admit efficient tilings and which demand compensation. It also supplies ground truth for judging heuristics. Without ground truth, a heuristic placement of eight sentries on a 4 by 7 board looks respectable. With ground truth, it is provably one sentry too many. That single unit is the difference between a plausible answer and a correct one.\n\nSet covering provides the algorithmic frame. Each cell defines the set of sentries that could cover it, namely itself and its neighbours. Choosing sentries so that every cell is covered is a minimum set-cover instance with a special incidence structure. Chvatal analysed the greedy heuristic for set covering and bounded its performance using harmonic numbers [3]. His result is a worst-case guarantee, not a prediction for a particular board. On rectangles the observed behaviour is far better than the worst case. Still, the theory identifies the weakness to watch. Greedy choice ignores future overlap. It values a sentry by newly covered cells alone. Two placements with equal immediate gain can differ sharply in the geometry they leave behind. Randomised restarts explore that difference, but only within the greedy discipline. They cannot easily undo an early commitment that blocks a periodic pattern.\n\nJohnson's early approximation work supplies a complementary viewpoint [4]. He studied how polynomial heuristics perform on hard combinatorial problems, including set covering variants. The lasting lesson is that approximation quality must be measured against optima or strong bounds. Reporting only that a heuristic found a placement says almost nothing. The placement might be optimal, near optimal, or wasteful. This paper follows Johnson's discipline at small scale. Exact optima are computed wherever feasible. Heuristic results are expressed as excess sentries above optimum. For larger boards, where exact search was not attempted, results are labelled as upper bounds only. No optimality language is attached to them. Such labelling may look pedantic. It is instead the core of honest optimisation reporting, especially when numbers travel into summaries that strip away caveats.\n\nGrid-specific research shows why rectangles deserve separate attention. Goncalves and coauthors studied domination in grid graphs and determined exact values and bounds for many sizes [5]. Their work confirms that small rectangles behave irregularly before asymptotic patterns settle. The density of an optimal placement approaches one fifth on very large boards, because boundary loss becomes negligible. Finite boards live far from that limit. A 6 by 6 board still needs ten sentries for thirty-six cells, a density of 0.278. That is far above the interior ideal of 0.200. The gap is not a defect of the placements. It is forced by corners, edges, and parity-like alignment constraints. Recognising the gap prevents a common misreading. Comparing a finite-board density with one fifth and calling the difference inefficiency confuses geometry with algorithm quality. The correct comparison is with the exact optimum for that board.\n\nGeneral graph theory texts place these facts in context. Diestel develops connectivity, matching, and related structural tools with unusual clarity [6]. Although domination is not his central theme, his framework clarifies why local neighbourhoods constrain global sets. Bondy and Murty likewise treat domination among the standard parameters of a graph [7]. Their exercises and bounds remind readers that degree sequences alone rarely determine domination. Two graphs with the same number of vertices and similar degrees can need different numbers of centres. Rectangles make that abstract warning concrete. A 3 by 8 board and a 4 by 6 board share area and optimum. A 4 by 7 board has larger area and the same optimum as both. No formula using area alone can reproduce those three facts. At minimum, both side lengths and their residues modulo small periods must enter.\n\nThe area bound deserves a precise statement. Each sentry covers at most five cells, so gamma is at least the ceiling of N divided by five. Equality would require almost every sentry to cover five previously uncovered cells. That demands interior placement and zero overlap. Corners make such perfection impossible on small boards. A corner cell must be covered by itself or by one of its two neighbours. Each of those choices covers at most four cells, and two of them cover only three or four with awkward overlap. The deficit must be recovered elsewhere, but elsewhere coverage is capped at five per sentry. Hence the bound is usually unattainable. The interesting quantity is the boundary penalty: gamma minus the ceiling of N over five. In the computed boards this penalty ranges from zero to two. It is zero only for the 4 by 4 board among exact cases. Even there, density is 0.250, well above one fifth, because the ceiling itself rounds upward.\n\nPeriodic patterns explain the successes. On an infinite grid, sentries spaced in a knight-like rhythm can dominate with density one fifth. Finite boards inherit fragments of such patterns when their sides cooperate. The 4 by 7 optimum uses seven sentries for twenty-eight cells, density exactly 0.250. The 4 by 4 optimum also has density 0.250. By contrast, 3 by 3 and 3 by 4 boards have density 0.333. Narrow boards suffer because every cell is near a border. Width three is especially unforgiving: the middle row can help both outer rows, but end effects dominate short lengths. As length grows within width three, density falls unevenly: 0.333, 0.333, 0.267, 0.278, then 0.292 for lengths three through eight in the computed set. Non-monotonicity is the signature of pattern alignment. Adding cells can help or hurt depending on whether the new strip completes a period.\n\nOptimisation theory also warns against overreading heuristic success. Korte and Vygen present combinatorial optimisation as a dialogue between structure, algorithms, and proofs of optimality [8]. Their perspective fits this study exactly. A placement is a certificate for an upper bound. An exhaustive search, a dual bound, or a counting argument certifies a lower bound. Only when the two meet is the optimum known. Greedy restarts strengthen the upper bound. Branch and bound strengthens the lower bound. The paper reports both sides separately and marks where they meet. That separation also clarifies what further work would add. Larger exact values need stronger lower-bound machinery, such as integer programming with cutting planes. Better heuristics need moves that escape greedy commitments, such as local swaps. Neither improvement would change the small-board facts established here. They would extend the map, not redraw its surveyed portion."
+    },
+    {
+      "title": "Method",
+      "text": "The study used exact branch and bound, randomised greedy restarts, and independent verification. Each board was encoded as a bitmask over its cells. For every cell, a coverage mask recorded the cell and its orthogonal neighbours. A placement dominates exactly when the bitwise union of its masks equals the all-ones mask. This encoding removes ambiguity. There is no geometric judgement in checking a placement, only set union. It also makes exhaustive verification straightforward. For boards up to thirty-six cells, every subset of a candidate size can in principle be enumerated, although the search used smarter branching. The method section describes the protocol in enough detail for replication. A reader with a standard Python installation can rebuild the masks, rerun the search, and compare every number. No proprietary solver, hidden parameter, or external dataset is involved. Reproducibility is therefore a property of the design, not an afterthought.\n\nExact search used iterative deepening on the number of sentries. Starting from the area bound, the algorithm tested whether k sentries could dominate. It selected an uncovered cell and branched over the sentries able to cover that cell. Those sentries are the cell itself and its neighbours, at most five options. This branching is complete: some chosen sentry must cover the selected cell. A simple bound pruned hopeless branches. If the uncovered cells exceeded k remaining sentries times the best possible new coverage, the branch was abandoned. The first feasible k is the domination number. Infeasibility for smaller k is proved by exhausting the pruned tree. Pruning only removes branches that cannot succeed, so the proof remains exact. Twelve boards were solved this way, from 3 by 3 through 6 by 6. The largest exact board had thirty-six cells. Three larger boards were treated heuristically and are reported separately.\n\nIndependent verification used brute-force subset enumeration on selected boards. For 4 by 5, all subsets of size five were checked and none dominated, while a six-sentry placement was exhibited. The same check confirmed 4 by 7 with seven sentries, 5 by 6 with eight, and 3 by 8 with seven. These are precisely the boards where intuition might doubt the search. Verification by a second, dumber method guards against encoding errors. If both methods share a wrong mask, they could still agree wrongly. The masks, however, were generated directly from coordinates and inspected through coverage counts. Corner masks have three bits, edge masks four, and interior masks five. Those counts match the geometry. A placement certificate can also be drawn on paper and checked by eye. Exactness here is therefore not a black-box claim. It is a small, inspectable computation with redundant confirmation.\n\nThe greedy heuristic followed the classical rule with randomised tie handling. At each step it computed, for every unused cell, how many currently uncovered cells that sentry would add. Deterministic greedy chose a cell with maximum gain, breaking ties by position. Randomised restarts allowed any cell whose gain was within one of the maximum. Choices were sampled uniformly among those near-best cells. Each board received two hundred restarts, and the best placement was retained. The random seed was fixed at 20261226 for the whole experiment. Near-best sampling is a mild diversification. It explores alternative alignments without abandoning greedy discipline. That mildness is intentional. The research question concerns greedy behaviour, not the power of metaheuristics. A simulated annealing or tabu search would likely find every optimum here. Such success would answer a different question and obscure the structural lesson. Keeping the heuristic weak makes its failures informative.\n\nBoard selection balanced shape variety against exact feasibility. Widths three through six were represented, with several lengths per width. The set includes squares, near-squares, and strips. It also includes equal-area pairs with different shapes, notably 3 by 8 against 4 by 6. Larger boards, 5 by 8, 6 by 8, and 8 by 8, received heuristic treatment only. Their placements show how greedy density evolves as boards grow. They are not used in any optimality claim. This separation follows the reporting discipline described earlier. Selection was fixed before inspecting heuristic failures, apart from the natural wish to include varied residues. That ordering matters. Choosing boards after seeing where greedy fails would inflate the failure rate. The two failures reported below emerged from a shape-diverse set chosen for coverage, not cherry-picked for embarrassment. Their existence, not their frequency, is the finding.\n\nThree quantities were recorded for each board. The first is gamma, or the best heuristic size when gamma is unknown. The second is density, gamma divided by the number of cells. The third is the boundary penalty, gamma minus the ceiling of N over five. Greedy excess, the heuristic size minus gamma, was recorded where gamma is known. These quantities answer different questions. Gamma is the operational answer: how many sentries to buy. Density allows shape comparison across sizes. Boundary penalty measures how far counting alone falls short. Greedy excess measures algorithm quality against ground truth. Confusing these quantities produces misleading summaries. A board can have high density and zero greedy excess, meaning the board is hard but the heuristic is perfect. Another can have low density and positive excess, meaning the board is easy yet greedy still wastes a sentry. The 4 by 7 board is exactly that second case.\n\nAnalysis criteria were set in advance. A heuristic result counted as success only if it equalled the exact optimum. Near misses were reported as failures with their excess, not rounded into success. Density comparisons used exact values where available. Larger-board densities were described as achieved densities, never as optimal densities. No statistical test was applied to the twelve exact boards, because they are a complete enumeration of chosen cases, not a sample from a population. Percentages over such a set would imply sampling meaning that does not exist. Instead, the discussion identifies mechanisms: corner forcing, strip completion, and overlap waste. Mechanism-level explanation suits exact small cases better than significance language. Where the paper generalises, it does so cautiously and points to the structural reason. Readers should treat broader claims as hypotheses for larger computation, not as established theorems.\n\nThe protocol follows a simple optimisation ethic drawn from standard theory [8]. Upper bounds and lower bounds are kept apart until they meet. A heuristic placement never upgrades itself into an optimum by repetition. An exact search never hides its branching rule behind solver terminology. Every number in the tables can be traced to a placement, an exhaustive argument, or an explicitly labelled heuristic run. That traceability is what allows later researchers to reuse the values safely. It also allows disagreement to be productive. A critic who doubts a gamma value can rerun the enumeration for that board. A critic who doubts a greedy failure can inspect the restart rule and seed. Nothing depends on trusting the author's summary."
+    },
+    {
+      "title": "Results and Discussion",
+      "text": "Exact domination numbers for the twelve boards are summarised in Table 1. The values range from three sentries on 3 by 3 to ten on 6 by 6. Densities range from 0.250 to 0.333. No board approaches the interior ideal of 0.200. That gap is the first result, and it is purely geometric. Borders tax every placement, and on boards of this size the tax is large. The tax is not proportional to perimeter in any simple way. The 4 by 7 board has perimeter cells numbering eighteen of twenty-eight, yet achieves density 0.250. The 5 by 5 board has sixteen perimeter cells of twenty-five and density 0.280. Alignment can compensate for a long border. Misalignment can waste a short one. This finding aligns with grid-domination research emphasising irregular small cases [5]. It also warns practitioners against estimating sentries from area alone. Area gives a lower bound that real boards exceed by a wide margin.\n\nWidth three boards show the clearest non-monotonicity. Lengths three and four need three and four sentries, both density 0.333. Length five needs four, density 0.267, a sudden improvement. Length six needs five, density 0.278. Length eight needs seven, density 0.292. Adding a column sometimes completes a pattern and sometimes breaks one. The length-five board is the sweet spot in this strip. Its four sentries can be arranged so that end effects are absorbed efficiently. Length eight, despite being larger, is relatively worse. Anyone extrapolating from length five to length eight by density would underestimate the sentries required. The error would be one sentry on a small board, proportionally large. Strip problems in sensor placement often have exactly this character. Corridors, aisles, and pipeline segments are width-limited. Their coverage cost should be computed for the actual length, not scaled from a convenient prototype.\n\nWidth four boards behave differently. The 4 by 4 board needs four sentries, density 0.250, and zero boundary penalty. It is the only exact board where the area bound is tight. The 4 by 5 board needs six, density 0.300, penalty two. The 4 by 6 board needs seven, density 0.292, penalty two. The 4 by 7 board needs seven, density 0.250, penalty one. Length seven is a second sweet spot. One extra column beyond length six costs no extra sentry. That free column is the kind of fact exact computation exists to find. A planner who budgeted by scaling the 4 by 6 result would buy eight sentries for 4 by 7. The optimum buys seven. Conversely, scaling the 4 by 4 density to 4 by 5 predicts five sentries, one too few. Both directions of error occur within one width family. Density is a summary, not a planning rule.\n\nLarger exact boards continue the pattern. The 5 by 5 board needs seven sentries, density 0.280, penalty two. The 5 by 6 board needs eight, density 0.267, penalty two. The 6 by 6 board needs ten, density 0.278, penalty two. Penalty two is common once both sides reach five. The area bound, ceiling of N over five, is simply too optimistic for these sizes. It assumes near-perfect five-cell coverage from almost every sentry. Corners and edges forbid that. Overlap between neighbouring sentries forbids it further. A more realistic planning bound would add a boundary correction. The computed penalties suggest adding two sentries to the area bound for boards in this range, then verifying by search. That heuristic correction matched every exact board except 4 by 4, where it overestimates by two, and 3 by 3, 3 by 4, 3 by 5, 3 by 6, and 4 by 7, where it overestimates by one. It never underestimates in the exact set. As a budgeting rule, safe overestimation beats optimistic shortage.\n\nGreedy performance is strong but imperfect, as Table 2 shows. Randomised greedy with two hundred restarts matched the optimum on ten of twelve exact boards. It failed on 4 by 7, finding eight instead of seven, and on 5 by 6, finding nine instead of eight. Both failures are excess one. No board produced excess two or more. Deterministic greedy behaviour is included in the restart family as its first run, so the reported best is at least as good. The failures are therefore not tie-breaking accidents that more restarts of the same kind would obviously cure. Two hundred restarts already explore many near-best paths. The greedy discipline itself seems to block the optimal patterns on those boards. Optimal placements there require an early choice that looks suboptimal by immediate gain. Greedy sampling within one of maximum gain rarely makes such a choice, and later steps cannot repair the alignment. This is the central algorithmic finding.\n\nWhy do those two boards resist greedy placement? Their optima exploit coordinated spacing that leaves some cells covered exactly once. Greedy placement tends to create overlap early, because high-gain cells cluster near the centre. Overlap feels safe but wastes coverage budget. On forgiving boards, later choices absorb the waste. On 4 by 7 and 5 by 6, the waste propagates to the far border, where an extra sentry becomes necessary. The mechanism matches the classical analysis of greedy set covering [3, 4]. Immediate gain is a myopic proxy for global efficiency. Randomisation softens myopia without removing it. A repair move, such as swapping one sentry for a neighbouring cell, would likely close the gap. Testing repair moves is a natural extension. It would, however, change the algorithm being evaluated. The present claim is narrower and therefore stronger: pure greedy choice, even randomised generously, is not reliable at the one-sentry level on small rectangles.\n\nHeuristic placements on larger boards show density improving slowly. Greedy found twelve sentries for 5 by 8, density 0.300. It found fourteen for 6 by 8, density 0.292, and eighteen for 8 by 8, density 0.281. These are upper bounds, not optima. Their densities remain well above 0.200. Even at sixty-four cells, border and overlap effects are substantial. The true optima may be lower, perhaps by one or two sentries. Exact computation at those sizes needs stronger methods than the present branching. Integer programming with branch and cut, as systematised by Korte and Vygen, is the obvious route [8]. Until such computation is done, honest reporting keeps the asterisk on these numbers. The trend, though, is clear enough for planning. Density declines toward the interior ideal slowly. Budgets based on one sentry per five cells will under-provide for any board a human would draw on paper.\n\nSeveral limitations bound the conclusions. Only rectangular boards with orthogonal adjacency were studied. Diagonal coverage, obstacles, weighted cells, and toroidal boards would change the values. The exact set stops at thirty-six cells. Greedy restarts numbered two hundred, enough to expose failure but not to estimate success probabilities precisely. No local-search repair was tested. These limits are acceptable because the claims are correspondingly narrow. Exact values are exact for the boards named. Greedy failure is demonstrated, not estimated. Density patterns are described, not extrapolated into theorems. A reader needing larger boards should treat this paper as ground truth for validating a stronger solver. If a solver cannot reproduce gamma equals seven on 4 by 7 and eight on 5 by 6, its larger answers deserve suspicion. Small exact cases are unit tests for optimisation software. That role alone justifies computing them carefully.\n\nThe findings also carry a teaching implication. Domination on rectangles is accessible to students who know sets and counting. The area bound takes one line to prove. Its failure on 4 by 5 takes a short exhaustive argument or a clever case split. Greedy failure on 4 by 7 can be experienced directly by hand. Students can try to place seven sentries, fail repeatedly with greedy instincts, then see a coordinated placement succeed. That experience teaches a durable lesson about optimisation. Local improvement and global optimum are different concepts, and the difference appears in problems small enough to hold in the hand. Textbooks present domination as a parameter among many [6, 7]. Classroom use can present it as a laboratory for algorithmic thinking. The boards in Table 1 form a ready-made exercise set with verified answers.\n\nPractical guidance follows. For a rectangular area with cross-shaped coverage, compute the exact optimum when the board is small. Use greedy placement for a quick upper bound, never as proof of optimality. Budget with the area bound plus a boundary correction, then verify. Pay special attention to side lengths that complete patterns, because one extra column can be free or expensive. Record placements explicitly so coverage can be audited cell by cell. These recommendations are modest, matching the evidence. They do not promise savings on irregular floor plans. They do promise that, on the clean model, the numbers above are correct and the greedy caveat is real. In optimisation, a verified small map beats an unverified large claim. The sentry problem rewards those who check the borders."
+    },
+    {
+      "title": "Conclusion",
+      "text": "The sentry question has a sharper answer than area alone suggests. Exact domination numbers for twelve rectangular boards show densities between 0.250 and 0.333. The interior ideal of one sentry per five cells is unreachable at these sizes. Borders, corners, and pattern alignment impose a boundary penalty of up to two sentries above the area bound. Shape matters as much as size. A 4 by 7 board needs no more sentries than a 4 by 6 board. A 3 by 5 strip is relatively cheaper than a longer 3 by 8 strip. These exact values form the study's main result. They were obtained by branch and bound and confirmed by independent enumeration on the most surprising boards. Readers can verify every number with elementary code. That verifiability is part of the contribution, not a technical footnote.\n\nThe greedy heuristic matched the optimum on ten boards and failed on two. Its failures, 4 by 7 and 5 by 6, each cost exactly one extra sentry. Two hundred randomised restarts did not repair those failures. Immediate-gain choice creates overlap that later steps cannot undo. The conclusion for practice is balanced. Greedy placement is a fast way to obtain a good placement and an upper bound. It is not a reliable way to prove that fewer sentries cannot suffice. Where one sentry matters, exact search or a stronger method with repair moves should follow. Where speed matters more than the last sentry, greedy density is already respectable. Naming which regime applies is a management decision. Mathematics supplies the numbers that make the decision informed.\n\nLarger heuristic boards reinforce the boundary message. Achieved densities of 0.300, 0.292, and 0.281 on boards up to sixty-four cells remain far from one fifth. Those placements are upper bounds awaiting exact confirmation. Future work can extend exact computation with integer programming, test swap-based repair of greedy placements, and examine boards with obstacles or diagonal coverage. Each extension should preserve the reporting discipline used here. Proved optima, heuristic placements, and open cases must stay visibly distinct. That discipline protects readers who reuse numbers far from their original context. It also protects the field's credibility when small results are quoted in applied settings.\n\nTherefore the paper contributes a verified map, a demonstrated heuristic limit, and a planning correction. Budget by area, then add for the border, then check the actual rectangle. Trust greedy placement as a starting point, not as a verdict. Above all, respect alignment: the cheapest board is not always the smallest, and the next column may be free. A sentry watches five cells at best, but a board is watched by a pattern. Patterns, not individual placements, are what optimisation must learn to see.\n\nOne final observation concerns scale. Small boards are sometimes dismissed as toys, yet they already contain the essential difficulty. Corners force waste, strips reward particular lengths, and greedy choice misses coordinated patterns. Larger boards soften these effects without abolishing them. The densities found heuristically at sixty-four cells confirm that the border still matters. Exact small cases therefore remain useful long after their sizes cease to be practical. They calibrate intuition, test software, and expose heuristic weakness under controlled conditions. A method that handles the twelve boards here correctly has earned some trust. A method that fails on them should not be promoted to larger instances without repair. That is the lasting value of guarding a rectangular board carefully, sentry by sentry, before guarding anything bigger."
+    }
+  ],
+  "slug": "guarding-rectangular-board-sentries-exact-domination-grid-graphs",
+  "tables": [
+    {
+      "caption": "Table 1. Exact domination numbers, densities, and boundary penalties for twelve rectangular boards",
+      "rows": [
+        [
+          "Board",
+          "Cells",
+          "Gamma",
+          "Density",
+          "Area bound",
+          "Penalty"
+        ],
+        [
+          "3 by 3",
+          "9",
+          "3",
+          "0.333",
+          "2",
+          "1"
+        ],
+        [
+          "3 by 4",
+          "12",
+          "4",
+          "0.333",
+          "3",
+          "1"
+        ],
+        [
+          "3 by 5",
+          "15",
+          "4",
+          "0.267",
+          "3",
+          "1"
+        ],
+        [
+          "3 by 6",
+          "18",
+          "5",
+          "0.278",
+          "4",
+          "1"
+        ],
+        [
+          "3 by 8",
+          "24",
+          "7",
+          "0.292",
+          "5",
+          "2"
+        ],
+        [
+          "4 by 4",
+          "16",
+          "4",
+          "0.250",
+          "4",
+          "0"
+        ],
+        [
+          "4 by 5",
+          "20",
+          "6",
+          "0.300",
+          "4",
+          "2"
+        ],
+        [
+          "4 by 6",
+          "24",
+          "7",
+          "0.292",
+          "5",
+          "2"
+        ],
+        [
+          "4 by 7",
+          "28",
+          "7",
+          "0.250",
+          "6",
+          "1"
+        ],
+        [
+          "5 by 5",
+          "25",
+          "7",
+          "0.280",
+          "5",
+          "2"
+        ],
+        [
+          "5 by 6",
+          "30",
+          "8",
+          "0.267",
+          "6",
+          "2"
+        ],
+        [
+          "6 by 6",
+          "36",
+          "10",
+          "0.278",
+          "8",
+          "2"
+        ]
+      ],
+      "source": "Author exact branch-and-bound computation, seed 20261226"
+    },
+    {
+      "caption": "Table 2. Randomised greedy placement against exact optima and larger heuristic boards",
+      "rows": [
+        [
+          "Board",
+          "Exact gamma",
+          "Greedy best",
+          "Excess",
+          "Status"
+        ],
+        [
+          "3 by 3",
+          "3",
+          "3",
+          "0",
+          "optimal"
+        ],
+        [
+          "3 by 5",
+          "4",
+          "4",
+          "0",
+          "optimal"
+        ],
+        [
+          "4 by 4",
+          "4",
+          "4",
+          "0",
+          "optimal"
+        ],
+        [
+          "4 by 5",
+          "6",
+          "6",
+          "0",
+          "optimal"
+        ],
+        [
+          "4 by 7",
+          "7",
+          "8",
+          "1",
+          "greedy failure"
+        ],
+        [
+          "5 by 5",
+          "7",
+          "7",
+          "0",
+          "optimal"
+        ],
+        [
+          "5 by 6",
+          "8",
+          "9",
+          "1",
+          "greedy failure"
+        ],
+        [
+          "6 by 6",
+          "10",
+          "10",
+          "0",
+          "optimal"
+        ],
+        [
+          "5 by 8",
+          "unknown",
+          "12",
+          "unknown",
+          "upper bound"
+        ],
+        [
+          "6 by 8",
+          "unknown",
+          "14",
+          "unknown",
+          "upper bound"
+        ],
+        [
+          "8 by 8",
+          "unknown",
+          "18",
+          "unknown",
+          "upper bound"
+        ]
+      ],
+      "source": "Author simulation, 200 restarts per board, seed 20261226"
+    }
+  ],
+  "title": "Guarding a rectangular board with few sentries: exact domination numbers and greedy failure on grid graphs"
+}
