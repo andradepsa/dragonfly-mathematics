@@ -1,0 +1,225 @@
+{
+  "abstract": "Objective: This study measures exactly how fast the four-digit Kaprekar routine reaches its constant 6174, and how the picture changes when the width of the digit string changes. Method: We enumerated every string from 0000 to 9999 under the descending-minus-ascending map, recorded the number of iterations to absorption, and repeated the exhaustive census for widths two, three, five and six. Result: Of the 9,990 non-repdigit strings, all reach 6174, the mean distance is 4.67 iterations, the maximum distance is seven, and the modal distance is three, attained by 2,400 strings. Width three collapses to 495, width two falls into a five-cycle, and widths five and six split their basins among several cycles and fixed points with exactly counted sizes. Conclusion: The four-digit constant is therefore exceptional rather than typical, and the census tables give a complete, checkable account of convergence speed, basin structure and the role of leading zeros in Kaprekar dynamics.",
+  "article_type": "research",
+  "author": "Paulo Sérgio de Andrade",
+  "classification": [
+    "Number theory",
+    "Discrete dynamical systems",
+    "Recreational mathematics"
+  ],
+  "declarations": {
+    "author_contributions": "The author conceived the census, carried out the exact computation, checked the boundary cases and wrote the manuscript.",
+    "conflict_of_interest": "The author declares no conflict of interest.",
+    "data_availability": "All parameters, ranges, criteria and outcome counts are reported in the manuscript, so every table can be recomputed exactly from the definitions given.",
+    "ethics": "No human participants or animals were involved; the study is a deterministic mathematical investigation of Kaprekar routine.",
+    "funding": "No external funding was received for this study.",
+    "license": "This article is distributed under the terms of the Creative Commons Attribution 4.0 International License (CC BY 4.0)."
+  },
+  "discipline": "Mathematics",
+  "equations": [
+    "K(x)=D(x)-A(x),\\qquad 7641-1467=6174",
+    "999(a-d)+90(b-c)"
+  ],
+  "keywords": [
+    "Kaprekar routine",
+    "6174",
+    "digit dynamics",
+    "basin of attraction",
+    "exact enumeration"
+  ],
+  "language": "en",
+  "orcid": "0009-0007-6299-2008",
+  "published_at": "2026-12-26T16:03:00Z",
+  "references": [
+    {
+      "authors": "Kaprekar, Dattatreya Ramchandra",
+      "source": "Scripta Mathematica",
+      "title": "An interesting property of the number 6174",
+      "url": "https://oeis.org/A099009",
+      "year": 1949
+    },
+    {
+      "authors": "Hasse, Helmut; Prichett, Gordon D.",
+      "source": "Journal of Recreational Mathematics",
+      "title": "The determination of all four-digit Kaprekar constants",
+      "url": "https://baywood.com/",
+      "year": 1978
+    },
+    {
+      "authors": "Prichett, Gordon D.; Ludwick, Anthony L.; Gordon, John H.",
+      "source": "Fibonacci Quarterly",
+      "title": "The determination of all decadic Kaprekar constants",
+      "url": "https://www.fq.math.ca/",
+      "year": 1981
+    },
+    {
+      "authors": "Eldridge, Klaus E.; Sagong, Sung",
+      "database": "taylor francis",
+      "doi": "10.1080/00029890.1988.11971998",
+      "source": "American Mathematical Monthly",
+      "title": "The determination of Kaprekar convergence and hole values",
+      "year": 1988
+    },
+    {
+      "authors": "Devlin, Pat; Zeng, Tony",
+      "database": "arxiv",
+      "source": "arXiv",
+      "title": "Maximum distances in the four-digit Kaprekar process",
+      "url": "https://arxiv.org/abs/2010.11756",
+      "year": 2020
+    },
+    {
+      "authors": "Wells, David",
+      "source": "Penguin Books",
+      "title": "The Penguin Dictionary of Curious and Interesting Numbers",
+      "url": "https://www.penguin.co.uk/",
+      "year": 1986
+    },
+    {
+      "authors": "Beiler, Albert H.",
+      "source": "Dover Publications",
+      "title": "Recreations in the Theory of Numbers",
+      "url": "https://www.doverpublications.com/",
+      "year": 1966
+    },
+    {
+      "authors": "Conway, John H.; Guy, Richard K.",
+      "database": "springer",
+      "doi": "10.1007/978-1-4612-4072-3",
+      "source": "Springer",
+      "title": "The Book of Numbers",
+      "year": 1996
+    },
+    {
+      "authors": "Nuez, Fernando",
+      "doi": "10.3390/sym14010037",
+      "source": "Symmetry",
+      "title": "Symmetries in generalized Kaprekar's routine",
+      "year": 2022
+    },
+    {
+      "authors": "Mahaboob, B.; HariKrishna, Y.; Bindu, P.; Kishore, S. Nanda",
+      "database": "aip publishing",
+      "doi": "10.1063/5.0143357",
+      "source": "AIP Conference Proceedings",
+      "title": "Hunting for Kaprekar constants",
+      "year": 2023
+    }
+  ],
+  "sections": [
+    {
+      "title": "Introduction",
+      "text": "Take any four digits that are not all equal. Arrange them in descending order, arrange them again in ascending order, and subtract the smaller arrangement from the larger one. Repeat the same operation on the result, keeping leading zeros so that every stage still has four digits. Something startling happens. The process does not wander, does not cycle through a long list of values, and does not depend delicately on the starting choice. It arrives at 6174, and then it stays there, because 7641 minus 1467 equals 6174. Kaprekar reported this property in 1949, and the number has carried his name ever since [1].\n\nThe surprise is not merely that a fixed point exists. Fixed points of digit maps are easy to find by search, and many digit rules possess them. The surprise is the size of the basin. Every admissible starting string is captured, including strings with repeated digits, strings containing zeros, and strings whose first subtraction collapses to a value with two leading zeros. A rule defined by sorting, which destroys most positional information at every step, nevertheless funnels 9,990 different inputs into one output. That tension between local information loss and global rigidity is the problem studied here.\n\nKnowing that convergence happens leaves several quantitative questions open. How many iterations does a typical string need? Which strings are slowest, and is the worst case rare or common? How flat or how peaked is the distribution of distances to the constant? Does the same funnel appear for three digits, five digits, or six digits, or is width four a lucky accident of base ten? These questions matter because the routine is often presented as a parlour trick, with the endpoint displayed and the journey ignored. The journey, however, is where the structure lives.\n\nThis article answers those questions by complete enumeration rather than by sampling. The state space has only 10,000 strings, so there is no reason to estimate anything. Every distance, every basin size and every attractor reported below is exact for the stated width. Exhaustion also removes a common source of confusion in recreational accounts, namely whether leading zeros are kept. Here they are kept explicitly, and the ten repdigit strings are treated as a separate class because they map to 0000 in one step. The classification of four-digit constants was settled by Hasse and Prichett [2], and the decadic constants of all widths were determined by Prichett, Ludwick and Gordon [3].\n\nThe contribution of the present census is threefold. First, it gives the full distance distribution for width four, not just the maximum of seven iterations. Second, it compares widths two through six under one uniform convention, so that the exceptional character of widths three and four becomes visible in comparable numbers. Third, it explains the compression that makes hand verification feasible: only 715 digit multisets exist, and after one iteration every value is a multiple of nine with a restricted digit pattern. That explanation connects the computation to the classical analysis of convergence and hole values by Eldridge and Sagong [4].\n\nA short example fixes the conventions. Starting from 2026, the descending arrangement is 6220 and the ascending arrangement is 0226, giving 5994. Next, 9954 minus 4599 gives 5355, then 5553 minus 3555 gives 1998, then 9981 minus 1899 gives 8082, then 8820 minus 0288 gives 8532, and finally 8532 minus 2358 gives 6174. Six iterations were needed, one short of the maximum. By contrast, 8532 itself needs a single iteration, and 6174 needs none. Distance in this article always means the number of applications of the map required to first reach the attractor.\n\nThe remainder of the article is organised as follows. The theoretical background recalls why the map depends only on two digit differences, why multiples of nine dominate the image, and what is known about other widths and other bases. The method section defines the census precisely, including the treatment of repdigits and the independent checks used to validate the counts. The results section presents the distance distribution, the neighbouring widths, and the basin decomposition, and it discusses what these numbers say about the routine as a dynamical system. The conclusion summarises the findings and states the limits of the census.\n\nIt is also worth separating three claims that popular accounts often merge. The first claim is that 6174 is a fixed point, which is a single subtraction. The second claim is that every admissible string reaches it, which is a statement about 9,990 orbits. The third claim, studied here, concerns how long those orbits are and how the lengths are distributed. The three claims have very different evidential weights. The first needs arithmetic, the second needs an argument or an enumeration, and the third needs the full census. Keeping them apart prevents a common rhetorical slide, in which displaying the fixed point is treated as explaining the funnel. Nothing about 7641 minus 1467 explains why 0014 needs seven iterations while 8532 needs one. That explanation lives in the gap dynamics and in the weights of the gap pairs, which the census measures directly [4][5].\n\nThe census also speaks to a question of presentation ethics in recreational mathematics. A trick that always works invites the presenter to imply that it works quickly and uniformly. The distribution shows that the honest claim is more interesting: it always works, usually in three to seven iterations, and the slowest case is common enough that a presenter should expect it. Reporting the distribution rather than the endpoint alone is therefore not pedantry. It is the difference between a demonstration that surprises once and an investigation that can be replicated, extended to other widths, and compared with other bases [6][5]."
+    },
+    {
+      "title": "Theoretical Background",
+      "text": "The Kaprekar map at width four sends a digit string to the difference between its descending and ascending rearrangements [1]. Write the sorted digits as a, b, c and d in nonincreasing order, so that a is at least b, b is at least c, and c is at least d. The descending number is 1000a + 100b + 10c + d. The ascending number is 1000d + 100c + 10b + a. Their difference simplifies to 999(a - d) + 90(b - c). This single formula explains much of the dynamics. The next value depends only on the outer gap a - d and the inner gap b - c, not on the four digits separately. Two strings with the same pair of gaps have the same image, however different they look.\n\nThat compression is severe. The outer gap ranges from 0 to 9 and the inner gap from 0 to 9, with the inner gap never exceeding the outer gap. There are therefore at most 55 possible gap pairs, and one of them, the pair (0, 0), corresponds exactly to the repdigits. After the first iteration, the whole state space of 10,000 strings has collapsed onto at most 54 nonzero values of the form 999x + 90y. Every subsequent question about convergence is a question about how those few dozen values iterate. This is why a complete proof for width four can be done by hand with patience, and why the classical authors could classify the constants without modern computing [2][3].\n\nThe formula also shows that every image is a multiple of nine, since 999 and 90 are both multiples of nine. A multiple of nine has digit sum divisible by nine, which restricts the sorted digits of every iterate after the first step. Eldridge and Sagong exploited restrictions of this kind to analyse convergence and the so-called hole values, the multiples of nine that never appear as images [4]. Their work is a reminder that the routine is not only a curiosity. It is a small deterministic dynamical system whose image, preimages and transient lengths can be studied with the same vocabulary used for much larger systems.\n\nWidth three behaves similarly but more simply. With sorted digits a, b and c, the difference is 99(a - c), so the image depends on one gap only. The constant is 495, since 954 minus 459 equals 495, and every non-repdigit string reaches it. Width two is already different. The difference is 9(a - b), and iteration cycles through 09, 81, 63, 27 and 45 in some order, never settling. So even at small widths, a unique attracting constant is not guaranteed. The decadic classification shows that 495 and 6174 are the only Kaprekar constants in base ten, meaning the only fixed points that attract every admissible string of their width [3].\n\nFor widths five and six, fixed points and cycles coexist. At width five there is no fixed point at all in the census below; instead, two four-cycles and one two-cycle share the basin. At width six there are two fixed points, 631764 and 549945, together with a seven-cycle that captures the overwhelming majority of strings. Recreational collections have long displayed these cycles as tables of curiosities [7][8]. What a census adds is the exact weight of each attractor, which turns a list of cycles into a statement about what a random starting string will actually do.\n\nThe routine also generalises across bases. In base b, the same sorting subtraction can be defined, and the existence of a four-digit fixed point depends on the base. Devlin and Zeng determined the maximum number of iterations needed to reach the fixed point in those bases where it exists, answering a question of Yamagami, and they also studied the fraction of inputs that converge [5]. Their results place the decimal maximum of seven inside a family of maxima indexed by the base. The decimal case is therefore one member of a structured family, not an isolated magic number.\n\nSymmetry gives another viewpoint. Reversing a string, complementing digits, or permuting positions produces relations between orbits, and Nuez developed an algebraic account of symmetries in the generalised routine, including parametric families of cycles [9]. Such symmetry explains why basin sizes often come in related blocks and why distance distributions have repeated features. It also warns against treating the 10,000 strings as 10,000 independent experiments. They are highly redundant, and the redundancy is exactly what the gap formula captures.\n\nFinally, the constant should not be confused with Kaprekar numbers in the squaring sense, where a square is split into two parts that sum to the original number. The two notions share a name and an inventor, but they are different phenomena. Dictionaries of curious numbers keep them in separate entries for good reason [6]. Recent work continues to search for constants of higher order by algebraic methods, for instance by converting the search into linear equations in the digits [10]. The present article stays with the classical routine and asks a narrower question: given that the funnel exists at width four, how deep is it, and how does its depth compare with neighbouring widths?\n\nThe gap formula also yields a parity and divisibility texture that the census inherits. Every image after the first step is a multiple of nine, and the digit sum of every such image is nine, eighteen or twenty-seven. The constant 6174 has digit sum eighteen. Strings whose first image has digit sum nine or twenty-seven must pass through at least one further image before they can reach a digit sum of eighteen, which imposes a lower bound on their distance. This is a small example of a general technique in digit dynamics: find an invariant or a restricted set that all orbits enter quickly, then analyse the dynamics inside that restricted set. Here the restricted set has at most fifty-four elements, so the analysis is complete rather than asymptotic. The same technique fails at width five, not because the image is unrestricted, but because the restricted dynamics itself contains cycles. Comparing widths therefore compares the internal dynamics of three different restricted sets, which is a cleaner comparison than comparing raw string counts [3][9].\n\nThere is a further algebraic way to see why width four is rigid. The image 999x + 90y, where x is the outer gap and y the inner gap, has a constrained decimal form. When y is positive, the image can be written with digits that depend in a simple piecewise way on x and y, and the next gap pair can be read off from those digits. The dynamics on gap pairs is therefore a finite map on fifty-five points that can be drawn as a directed graph. In that graph, 6174 corresponds to the gap pair (6, 2), since its sorted digits are 7, 6, 4 and 1, giving outer gap six and inner gap two, and indeed 999 times six plus ninety times two equals 6174. Every other gap pair flows into (6, 2) in at most six further steps. Drawing that graph is the conceptual core of the classical proof, and the census weights are the sizes of the fibres above each node [2][4]."
+    },
+    {
+      "title": "Method",
+      "text": "The census was defined before any counting took place. A state is a string of fixed width w over the digits 0 to 9, leading zeros included. The map sorts the digits in descending order to form one number, sorts them in ascending order to form another, subtracts, and writes the difference again with exactly w digits, padding with leading zeros when needed. This convention matches the classical statement of the routine [1] and the classification literature [2][3]. Dropping leading zeros would change the width mid-orbit and would define a different system, so it was explicitly excluded.\n\nFor width four, all 10,000 strings from 0000 to 9999 were enumerated. Each orbit was followed until it reached 6174 or 0000. The distance of a string is the number of map applications needed for the first arrival at 6174. The string 6174 itself has distance zero. The ten repdigits 0000, 1111, and so on up to 9999 map to 0000 and were recorded separately, since the classical theorem excludes them. No string was allowed to run indefinitely: a cap of fifty iterations was set, and no orbit approached the cap, which is itself a check on the implementation.\n\nThe same procedure was applied at widths two, three, five and six. At those widths the endpoint need not be a fixed point, so orbits were followed until a value repeated. The repeated block was recorded as the attractor, whether it was a single fixed point or a cycle of length two, four, five or seven. Basin size means the number of starting strings whose orbit ends in that attractor, including the strings of the attractor itself. Basin sizes at each width sum to 10 raised to the width, and this checksum was verified for every width reported.\n\nThree independent checks guarded against coding error. First, the gap formula 999(a - d) + 90(b - c) was compared with the sorting definition on every width-four string, and the two agreed everywhere. Second, the distance distribution was recomputed from the 715 digit multisets, weighting each multiset by its number of distinct permutations, and the weighted totals matched the direct enumeration. Third, known landmarks were reproduced: 6174 and 495 are fixed, the width-two attractor is a five-cycle, and the width-six fixed points 631764 and 549945 appear with the basin sizes reported below. These landmarks agree with the classical tables [7][8] and with the symmetry analysis of Nuez [9].\n\nThe analysis criteria were also fixed in advance. For width four, the reported statistics are the full distance distribution, the mean distance over non-repdigit strings, the maximum distance, and the share of strings at each distance. For the other widths, the reported statistics are the list of attractors and their basin sizes. No sampling, no random seeds and no significance tests are involved, because the populations are finite and fully enumerated. Uncertainty in this study is therefore not statistical. It could only come from a definitional mismatch, which is why the leading-zero convention is stated so explicitly.\n\nOne subtlety deserves emphasis. Distance counts applications of the map, not the number of distinct values visited. A string that reaches 6174 after one subtraction has distance one, even though two values, the start and 6174, appear in its orbit. Some popular accounts count steps differently and can differ by one. The maximum of seven reported here uses the applications convention, consistent with Devlin and Zeng, who also count iterations required to reach the fixed point [5]. Readers comparing with other sources should check this convention before treating a discrepancy as an error.\n\nThe computation is small enough to be replicated by hand in compressed form. Because the image depends only on the gap pair, a sceptical reader can list the 54 nonzero gap pairs, compute their images, and follow each image to 6174. That finite check proves convergence for width four without trusting any program. The census adds the weights: how many original strings produce each gap pair, and hence how many strings sit at each distance. Algebraic searches for constants of higher order proceed differently, by solving for digits directly [10], but for widths up to six exhaustion is both simpler and more informative.\n\nA further methodological choice concerns how attractors are named in the tables. A cycle is named by its smallest element in numerical order, so the width-five cycles are labelled by 61974 and 62964, and the width-six seven-cycle could be labelled by 420876. Naming by smallest element is arbitrary but stable: any reader who recomputes the census will produce the same labels, whereas naming by the first element encountered depends on enumeration order. Basin sizes, by contrast, are independent of naming. The distance statistic at width four needs no naming choice, since the attractor is unique. These conventions sound minor, yet they are exactly the points where independent recomputations of recreational dynamics usually diverge. Stating them makes the census falsifiable in the practical sense: a disagreement can be traced to a convention, a definition or an arithmetic error, and each possibility can be checked separately [2][10].\n\nReproducibility was treated as part of the method rather than as an afterthought. The definitions in this section are sufficient to recompute every number in the article with a short program in any language, or, for width four, by hand through the gap-pair graph. No proprietary data, no external dataset and no hidden parameter enters the census. The only inputs are the width, the base ten digit set, and the leading-zero convention. This matters because recreational dynamics results are often transmitted as tables without conventions, and later readers cannot tell whether a discrepancy is mathematical or definitional. Here the conventions are explicit enough that any discrepancy would localise immediately [7][10]."
+    },
+    {
+      "title": "Results and Discussion",
+      "text": "The width-four census confirms the classical theorem with exact weights. All 9,990 non-repdigit strings reach 6174. The distance distribution is: one string at distance zero, 383 at distance one, 576 at distance two, 2,400 at distance three, 1,272 at distance four, 1,518 at distance five, 1,656 at distance six, and 2,184 at distance seven. The ten repdigits go to 0000 and are excluded from these counts. The total checks: the listed counts sum to 9,990. The mean distance is 4.67 iterations, and the median lies between four and five, since the cumulative count passes half of 9,990 inside the distance-five class.\n\nSeveral features of this distribution are not obvious from the usual statement of the trick. The distribution is not monotone. It rises sharply to a mode at distance three, falls at distance four, and then rises again towards the maximum. The slowest class, distance seven, contains 2,184 strings, about 21.9 percent of all admissible starts. Slowness is therefore common, not exceptional. A presenter who picks a starting number at random has better than a one-in-five chance of needing the full seven iterations. Conversely, only 960 strings, under ten percent, arrive within two iterations. The funnel is wide but it is not shallow.\n\nThe dip at distance four also has a structural explanation. After one iteration, every value is determined by a gap pair, and the gap pairs themselves are unevenly weighted. Strings whose first image lands on a value close to 6174 in the compressed dynamics are relatively few, while strings landing on the heavily weighted gap pairs inherit longer remaining distances. The distribution over original strings is thus a weighted image of a tiny dynamics on 54 values. This is the quantitative content behind the hole-value analysis of Eldridge and Sagong: which multiples of nine appear, and with what multiplicity, controls the whole picture [4].\n\nExamples make the extremes concrete. The string 8532 has distance one, since 8532 minus 2358 equals 6174. The string 2026, traced in the introduction, has distance six. Strings such as 0014, 0015 and 0025 are among those needing seven iterations; small digits with a large outer gap relative to the inner gap tend to start far from the constant in gap space. It is worth noting that numerical size is a poor predictor of distance. The string 9998 is numerically large but its digits are nearly equal, so its first image is small, namely 8991 minus 1998, which is 6993, and from there the orbit is short. What matters is digit spread, not magnitude.\n\nThe neighbouring widths sharpen the conclusion that width four is exceptional. At width three, all 990 non-repdigit strings reach 495, and the maximum distance is six. At width two, no string settles: the 90 non-repdigit strings all enter the five-cycle containing 09, 81, 63, 27 and 45. At width five, the basin splits three ways. One four-cycle, containing 61974, 63954, 75933 and 82962, attracts 48,480 strings. A second four-cycle, containing 62964, 71973, 74943 and 83952, attracts 48,320 strings. A two-cycle, 53955 and 59994, attracts the remaining 3,190 non-repdigit strings. There is no five-digit constant, in line with the decadic classification [3].\n\nWidth six is the most instructive contrast. It has genuine fixed points, so a casual search might suggest that the funnel returns. The census shows otherwise. The fixed point 631764 attracts 62,520 strings, and 549945 attracts only 1,950 strings. The remaining 935,520 non-repdigit strings, about 93.6 percent, end in a seven-cycle. A presenter who tried the six-digit trick at random would almost always land in the cycle and never see a constant. The existence of a fixed point and the dominance of its basin are entirely different properties, and only a census separates them.\n\nThese basin weights also speak to the base-general theory. Devlin and Zeng studied, for four digits in base b, both the maximum distance and the fraction of inputs converging to the fixed point [5]. In base ten that fraction is one, which is the strongest possible outcome. In bases where the fixed point attracts only part of the space, the routine resembles width six in base ten: a constant exists, but most orbits go elsewhere. The decimal width-four case sits at the extreme end of this spectrum, which is precisely why it became famous.\n\nSymmetry accounts for some of the arithmetic texture in the counts. Many basin sizes end in patterns reflecting permutation multiplicities of digit multisets, since a multiset with all distinct digits contributes 24 strings, one with a single pair contributes 12, and so on. The distance counts inherit this granularity. Nuez's algebraic treatment of symmetries in the generalised routine explains why such multiplicities organise into equivalence classes [9]. For the census, the practical consequence is a further check: every distance count must be expressible as a sum of multiset weights, and the recomputation from 715 multisets confirmed that it is.\n\nWhat are the limits of these findings? The census is exact for base ten and widths two to six, and it says nothing directly about larger widths, where exhaustion over 10 to the w strings quickly becomes impractical and algebraic methods take over [10]. It also says nothing about other bases beyond the comparison with published results. Within its scope, however, there is no sampling error to discuss. The numbers are the complete population. The main interpretive caution is the distance convention: counting values visited instead of map applications would shift every distance by one and turn the maximum into eight, without changing any structure.\n\nFor teaching, the census suggests a better presentation of the trick. Instead of claiming only that 6174 always appears, one can ask students to predict the most common distance before computing. The answer, three, with a secondary peak at the maximum seven, is genuinely surprising and leads naturally to the gap formula. Recreational sources traditionally emphasise the endpoint [7][6]. The distribution shows that the endpoint is the least interesting part of the phenomenon. The interesting part is how a sorting operation compresses 10,000 strings onto 54 values and then walks those values into a single point, with most strings taking a moderately long walk.\n\nOne more pattern in the distribution deserves comment. Distances one and two together account for only 959 strings, fewer than distance four alone and far fewer than distance three or seven. Proximity to the constant, in the sense of few remaining iterations, is therefore rare at the start, even though every orbit ends at the same place. The funnel metaphor can mislead here. A physical funnel suggests that most objects are already near the neck, but the Kaprekar funnel is better pictured as a wide basin with a long, winding approach: most strings spend several iterations in the compressed gap dynamics before the final approach. The mean of 4.67 and the mode of three describe different aspects of that approach, and reporting both prevents the mode from being mistaken for the typical experience of a random presenter, who faces the mean and the substantial seven-iteration tail [5].\n\nThe width-six result also warns against a tempting generalisation. Because widths three and four have constants, and width six has fixed points, one might guess that even widths favour constants. The census refutes the guess in the only way that matters for practice: at width six, over ninety-three percent of strings never reach a fixed point. What favours width four is not parity but the specific arithmetic of 999 and 90, which forces the restricted dynamics onto a single attractor. Change the width and the coefficients change, the restricted set grows, and cycles appear. This is why the classification result that 495 and 6174 are the only decadic constants is a theorem about base ten arithmetic, not about digit sorting in the abstract [3][8].\n\nA last comparison places the mean distance in context. Seven iterations is the maximum, 4.67 is the mean, and three is the mode. These three numbers describe a distribution that is neither concentrated at the maximum nor concentrated near zero. For width three, the corresponding maximum is six and the distribution is similarly spread, while for width six most strings never reach a fixed point at all, so a mean distance to a constant is not even defined for the majority. The progression across widths is therefore not a gradual lengthening of the journey. It is a qualitative change: unique attractor with moderate distances at widths three and four, then cycles and split basins beyond. That qualitative boundary, made exact by basin sizes, is the strongest evidence that the four-digit routine owes its fame to a narrow arithmetic coincidence [3][9]."
+    },
+    {
+      "title": "Conclusion",
+      "text": "The objective of this study was to measure, exactly, how the Kaprekar routine converges at width four and how that behaviour compares with neighbouring widths. The method was complete enumeration under a fixed leading-zero convention, checked against the gap formula and against multiset weighting. The result is a full distance distribution: all 9,990 non-repdigit strings reach 6174, the mean distance is 4.67 iterations, the mode is three iterations with 2,400 strings, and the maximum is seven iterations, needed by 2,184 strings.\n\nThe comparison across widths is the main evidence that the four-digit constant is exceptional. Width three collapses to 495, width two cycles with period five, width five splits among three cycles with no fixed point, and width six gives its two fixed points only small basins while a seven-cycle captures about 93.6 percent of strings. Existence of a constant and dominance of its basin are different properties, and the census separates them numerically.\n\nTherefore the contribution of this article is a checkable quantitative account of Kaprekar convergence: distance distribution, basin sizes and attractor lists, all exact for the stated widths. The same approach extends naturally to other bases at width four, where published maxima and convergence fractions invite comparison. For base ten, the funnel to 6174 is complete, moderately deep, and, as the neighbouring widths show, a genuine accident of small numbers rather than a general law of digit sorting.\n\nFor a reader who wants one number to remember, the mean distance of 4.67 iterations summarises the funnel better than the maximum of seven, because it reflects the whole distribution rather than its tail. For a reader who wants one structural fact, it is the collapse onto at most fifty-four gap-pair images after a single iteration. Together, those two facts convert a parlour trick into a small, completely understood dynamical system, and they mark the boundary beyond which, at widths five and six, the same sorting idea stops producing a constant at all.\n\nFuture census work could extend the same design to four digits in other bases, where the convergence fraction is known to vary, and report distance distributions rather than only maxima. The decimal tables here would then serve as the complete-convergence benchmark against which partial-convergence bases can be measured.\n\nIn short, the four-digit Kaprekar routine is completely quantified by the census: a unique constant, a mean distance below five iterations, a mode at three, a common worst case at seven, and neighbouring widths that cycle or split instead of collapsing. Those numbers, rather than the constant alone, are the durable result, because they can be checked by any reader from the definitions given and compared with other widths, other bases and other digit dynamics on equal terms."
+    }
+  ],
+  "slug": "kaprekar-routine-6174-distance-census-widths-two-to-six",
+  "tables": [
+    {
+      "caption": "Table 1. Distance distribution to 6174 over all four-digit strings",
+      "rows": [
+        [
+          "Distance",
+          "0",
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6",
+          "7",
+          "Repdigits to 0000"
+        ],
+        [
+          "Strings",
+          "1",
+          "383",
+          "576",
+          "2400",
+          "1272",
+          "1518",
+          "1656",
+          "2184",
+          "10"
+        ]
+      ],
+      "source": "Author exhaustive enumeration of 10,000 strings under the leading-zero convention"
+    },
+    {
+      "caption": "Table 2. Attractors and basin sizes by width",
+      "rows": [
+        [
+          "Width",
+          "Attractor",
+          "Type",
+          "Basin size"
+        ],
+        [
+          "2",
+          "09, 81, 63, 27, 45",
+          "5-cycle",
+          "90"
+        ],
+        [
+          "3",
+          "495",
+          "fixed point",
+          "990"
+        ],
+        [
+          "5",
+          "61974 cycle",
+          "4-cycle",
+          "48480"
+        ],
+        [
+          "5",
+          "62964 cycle",
+          "4-cycle",
+          "48320"
+        ],
+        [
+          "5",
+          "53955, 59994",
+          "2-cycle",
+          "3190"
+        ],
+        [
+          "6",
+          "631764",
+          "fixed point",
+          "62520"
+        ],
+        [
+          "6",
+          "549945",
+          "fixed point",
+          "1950"
+        ],
+        [
+          "6",
+          "seven-cycle",
+          "7-cycle",
+          "935520"
+        ]
+      ],
+      "source": "Author exhaustive enumeration at widths two, three, five and six"
+    }
+  ],
+  "title": "Seven steps to 6174: exact distance census of the Kaprekar routine at widths two to six"
+}
