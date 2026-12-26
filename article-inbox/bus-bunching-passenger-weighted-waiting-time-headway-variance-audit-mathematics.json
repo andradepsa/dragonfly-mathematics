@@ -1,0 +1,284 @@
+{
+  "title": "Two Buses Together, Nobody Served: Bus Bunching, Passenger-Weighted Waiting Time and Headway Variance",
+  "slug": "bus-bunching-passenger-weighted-waiting-time-headway-variance-audit-mathematics",
+  "discipline": "Mathematics",
+  "bncc": "EM13MAT101",
+  "journal": "Dragonfly Journal of Mathematics",
+  "author": "Paulo Sérgio de Andrade",
+  "orcid": "0009-0007-6299-2008",
+  "language": "en",
+  "published_at": "2026-12-26T18:40:18Z",
+  "article_type": "theoretical",
+  "abstract": "Two buses can arrive together, leave a long empty gap behind them, and still satisfy a timetable that promises one bus every ten minutes. The objective of this article is to audit bus bunching through passenger-weighted waiting time, headway variance and the gap between vehicle averages and passenger experience. The method is a declared composite model, not a field measurement, comparing regular ten-minute headways with alternating two-minute and eighteen-minute headways at one stop. Both patterns supply six buses per hour and the same mean headway, while passengers are assumed to arrive uniformly at two people per minute. The results show that expected waiting rises from 5.0 to 8.2 minutes, an increase of 64 percent, although the operator average does not change. Ninety percent of passengers fall into the long gaps, the median wait rises from five to eight minutes, and forty percent wait more than ten minutes. A short holding action can recover part of the loss, but its net value depends on how many people are already on board. The conclusion is that an honest service audit must report headway variance and passenger-weighted waiting beside mean frequency, because bunching transfers time from passengers to a reassuring average. This contribution gives schools, operators and passengers a transparent calculation that can be checked with arrival timestamps alone.",
+  "keywords": [
+    "bus bunching",
+    "passenger-weighted waiting",
+    "headway variance",
+    "length-biased sampling",
+    "holding control",
+    "service audit"
+  ],
+  "classification": [
+    "Mathematics Education",
+    "Transport Statistics"
+  ],
+  "sections": [
+    {
+      "title": "Introduction",
+      "text": "A passenger reaches the stop just after two buses have left together. The timetable on the pole promises a bus every ten minutes, so the wait should feel bounded and predictable. Instead, the next vehicle appears eighteen minutes later, crowded with everyone who accumulated during the empty interval. Behind it, almost immediately, comes another bus with far fewer people waiting to board. Nothing in the hourly vehicle count looks wrong, because six buses still passed during the hour. The problem is the order and spacing of those buses, not their total number. This article examines that problem with elementary mathematics and an explicit audit model. It asks how a correct mean headway can coexist with a much worse passenger experience [1].\n\nThe question matters because public transport is usually reported through operator-centred averages. Frequency, scheduled headway and vehicles per hour are easy to count from a roster or a vehicle log. Waiting, however, is experienced by people who arrive during gaps, and long gaps collect more people than short gaps. A two-minute gap and an eighteen-minute gap therefore do not contain equal numbers of passengers. Treating them as equal observations is the central statistical error examined here. School mathematics already contains the tools needed to expose it, including rates, weighted means, graphs of variation and proportional reasoning. The curricular alignment is EM13MAT101, which concerns variation of quantities, function graphs and rates of change [1].\n\nInternational assessment frameworks likewise treat mathematical literacy as modelling a situation, interpreting quantities and judging whether a representation fits its purpose [2]. A mean headway is a good representation of vehicle supply, but it is a poor representation of waiting when spacing is irregular. The distinction is not a complaint about averages in general. It is a question about which population is being averaged, vehicles or passengers, and which weights each observation receives. Once that distinction is made, the arithmetic is short and the conclusion is difficult to escape. Long gaps are over-represented in passenger experience precisely because more passengers are present to experience them. This is a form of length-biased sampling, familiar in renewal theory and queueing.\n\nBus bunching is the familiar name for vehicles travelling in pairs or platoons instead of maintaining even spacing. Research on headway-based control treats bunching as a dynamic instability rather than a mere timetable nuisance [3]. A late bus meets more waiting passengers, spends longer at stops and falls further behind. The following bus meets fewer passengers, dwells for less time and catches up with its leader. Small disturbances can therefore grow unless control actions restore spacing. Self-coordinating schemes try to prevent that growth by adjusting speed or holding time before pairs form [4]. The present audit does not test a control system in the field, and it invents no observations. It isolates the waiting-time arithmetic that any control claim must eventually improve.\n\nThe contribution of this article is a transparent passenger-weighted audit that separates three quantities often confused in service reports. The first quantity is mean headway, calculated over gaps between vehicles. The second is the gap experienced by a randomly chosen passenger, calculated with passenger weights. The third is expected waiting time, which also depends on where inside a gap the passenger arrives. These quantities coincide in a perfectly regular service, which is why the confusion survives unnoticed. They separate sharply under bunching, even when frequency is unchanged. Showing the separation with checkable numbers is the novel emphasis here, rather than proposing a new vehicle-control algorithm. The model is deliberately small enough for a classroom, a passenger association or an operator analyst to reproduce.\n\nA declared composite scenario is used throughout, with one stop, six buses per hour and alternating short and long gaps after bunching. Passengers arrive uniformly at two per minute, giving one hundred and twenty arrivals in the modelled hour. No real route, city, operator or passenger is described, and no measured delay is claimed. The honesty of the construction matters because the conclusion is mathematical, not empirical. If the stated gaps and arrival pattern held, then the waiting consequences would follow by calculation. Whether a particular route has those gaps is a separate empirical question requiring timestamps. Keeping those two claims apart prevents a tidy model from masquerading as field evidence. It also makes the audit reusable when real timestamps become available.\n\nThe article proceeds from theory to calculation and then to the limits of intervention. The theoretical background explains length-biased sampling, headway variance and the feedback loop behind bunching. The approach states every assumption, defines the comparison patterns and lists the audit indicators. The development calculates expected waits, medians, upper percentiles, passenger shares and excess passenger-minutes. It then examines holding an early bus, including the delay imposed on people already travelling. That second calculation prevents a one-sided recommendation in favour of ever longer holds. The conclusion returns to reporting practice, where the cheapest improvement may be publishing the right denominator and weights."
+    },
+    {
+      "title": "Theoretical Background",
+      "text": "A headway is the time between successive vehicle arrivals at a defined point, here a single bus stop. If six buses pass in an hour with gaps of ten minutes, the mean headway is ten minutes. If the gaps alternate between two and eighteen minutes, the mean is still ten minutes. The vehicle supply over the hour is identical in count and in average spacing. Yet the two patterns feel completely different to someone arriving without consulting a live prediction. The reason is that waiting depends on the distribution of gaps, not only on its first moment. Variance, often treated as a secondary detail, becomes a primary determinant of passenger time. This is the theoretical opening through which the whole audit passes.\n\nRenewal theory gives the standard formula for a passenger who arrives at a random moment in a repeating gap pattern. A randomly chosen instant is more likely to fall inside a long gap than inside a short one. The probability of landing in a particular gap is proportional to its length, not to its count among gaps. Conditional on landing in a gap of length H, uniform arrival gives an expected remaining wait of H divided by two. Combining those two facts produces expected waiting equal to the mean squared headway divided by twice the mean headway. Stochastic-process treatments of renewal reward and residual life contain this length-biasing argument in general form [5]. The formula is simple, but its weighting step is where intuition often fails.\n\nThe same result can be written with the coefficient of variation, which is the standard deviation divided by the mean. Expected waiting equals half the mean headway multiplied by one plus the squared coefficient of variation. Regular service has zero variation, so expected waiting is exactly half the headway. Irregular service adds a penalty proportional to squared relative variation, so moderate irregularity already matters. Doubling relative variation quadruples that penalty term, which explains why severe bunching feels disproportionate. Queueing applications have long used such moment relationships to connect variability with delay [6]. The formula also warns against judging a route by frequency alone when reliability is deteriorating. Two services with equal frequency can impose very different waiting burdens.\n\nLength-biased sampling appears in many settings besides transport, including inspection, survival and network measurement. An observer who samples a moment in time over-samples long intervals, just as a passenger over-samples long gaps. The passenger-weighted mean gap in the bunched pattern will therefore exceed the vehicle-weighted mean gap. In the model below, passengers experience an average gap of 16.4 minutes although vehicles average ten minutes. That number surprises readers who expect the experienced gap to equal the timetable interval. It is not a paradox once weights are stated, because ninety percent of passengers arrive during eighteen-minute gaps. The short gaps are numerous as vehicle events but small as containers of passenger time. Naming the sampling unit resolves the apparent contradiction.\n\nBunching also has a mechanical feedback explanation that pure waiting formulas do not capture. When a bus is delayed, more passengers accumulate at downstream stops, boarding takes longer and delay grows. The next bus finds emptier stops, boards quickly and closes the distance to the delayed leader. Headway-based control research models this instability and designs actions that restore spacing before pairs lock together [3]. Holding, speed adjustment and stop skipping are possible responses, each with costs for different passenger groups. Self-coordinating routes use simple local rules so that buses resist bunching without constant central instruction [4]. The audit here sits before those design choices, measuring the harm that control is meant to reduce. Without that measurement, an operator cannot tell whether an intervention helped passengers or merely tidied vehicle traces.\n\nPassenger time is not valued only through its mean, because uncertainty itself changes behaviour and welfare. People leave earlier, miss connections, stand in heat or rain and lose trust in published frequencies. Transport appraisal research distinguishes waiting time from in-vehicle time and often weights waiting more heavily [7]. Crowding adds a further burden when the bus after a long gap carries the accumulated load [8]. In the composite model, the long-gap bus meets thirty-six boarding passengers at the stop, against four for its follower. That imbalance affects dwell time, comfort, the chance of being left behind and the perceived fairness of the service. A mean waiting figure alone would hide the crowded vehicle and the nearly empty follower. The audit therefore reports shares, percentiles and loads beside the mean.\n\nStatistics education gives a parallel lesson about representations, denominators and the population behind a summary number. Guidelines for teaching statistics emphasise formulating questions, considering variability and interpreting results in context [9]. A headway table is an ideal context because the same data support two correct but different averages. Students can calculate the vehicle mean, then weight each gap by arriving passengers and obtain another mean. The conflict between the answers forces a discussion about what question each average answers. That discussion is mathematical literacy in action, not a decorative real-world story. It also aligns with interpreting variation and rates in everyday quantities under EM13MAT101 [1]. The classroom value survives even if a local route is more regular than the composite pattern.\n\nDynamic holding research adds the necessary warning that restoring spacing is not free. Holding an early bus delays its onboard passengers and may affect transfers, crew schedules and downstream stops [10]. The benefit accrues mainly to people waiting downstream, who receive a more regular sequence of arrivals. A fair calculation must therefore place waiting savings and onboard delay in the same passenger-minute ledger. It must also state whose minutes are counted and over what horizon the benefit persists. The development section performs that ledger for several holding times under explicit load assumptions. Its result is intentionally modest, because a model that always recommends more holding would be suspect. Good mathematics should reveal trade-offs, including points where a plausible intervention stops paying.\n\nThree theoretical claims organise the rest of the article and can each be checked independently. First, expected waiting under uniform arrivals is governed by the second moment of headway, not only by its mean. Second, passengers sample gaps with length weights, so long gaps dominate experience out of proportion to their count. Third, bunching is self-reinforcing through dwell time, while corrective holding transfers delay between passenger groups. The first two claims are exact inside the stated model and require no field data. The third is a mechanism supported by transport research, used here to interpret rather than to fabricate observations [3][4]. Keeping exact calculation separate from mechanism keeps the argument honest. The approach section now fixes the numerical scenario in which those claims are audited."
+    },
+    {
+      "title": "Approach",
+      "text": "The method is a deterministic audit of a declared composite scenario, designed for reproducibility rather than realism in every detail. One stop is observed for one modelled hour, with six buses passing in each compared pattern. The regular pattern has six gaps of ten minutes, representing the timetable promise kept exactly. The bunched pattern alternates gaps of two and eighteen minutes, three times within the hour. Both patterns have a mean headway of ten minutes and a frequency of six buses per hour. Any waiting difference therefore comes from spacing alone, not from supplying fewer vehicles. That controlled comparison is the core design choice of the article. It mirrors the operator claim that frequency was maintained, then tests what passengers received.\n\nPassengers arrive uniformly at two people per minute throughout the modelled hour, giving one hundred and twenty arrivals. Uniform arrival means that a passenger is equally likely to appear at any moment, independent of the timetable. This assumption suits a frequent service where many people walk to the stop without timing their arrival. It is less suitable for an infrequent rural service, where passengers consult schedules and arrive shortly before departure. The limitation is stated now and revisited in the discussion, rather than hidden inside the formula. No passenger abandons the stop, chooses another route or is refused boarding in the base calculation. Those behaviours would change loads and waits, and they require empirical information the model does not invent. The base case isolates spacing so that its effect can be seen cleanly.\n\nThe analysis follows five explicit steps, each using only the stated gaps and arrival rate. First, mean headway, variance and coefficient of variation are calculated for the regular and bunched patterns. Second, expected waiting is derived from the mean squared headway and checked by direct passenger counting. Third, the distribution of waiting is summarised through the median, the ninetieth percentile and threshold shares. Fourth, excess waiting is converted into passenger-minutes per hour and per four-hour peak. Fifth, holding the early bus is evaluated in a ledger that counts waiting savings against onboard delay. Criteria for judging an intervention are stated before its numbers appear. A hold is worthwhile in this ledger only when total passenger-minutes fall, not when vehicle spacing merely looks neater.\n\nDirect counting provides an independent check on the renewal formula and makes the weighting visible. In each eighteen-minute gap, thirty-six passengers arrive and wait nine minutes on average. In each two-minute gap, four passengers arrive and wait one minute on average. Across three gaps of each kind, total waiting is nine hundred and eighty-four passenger-minutes. Dividing by one hundred and twenty passengers gives the expected wait of 8.2 minutes. The regular pattern gives twenty passengers per gap, an average wait of five minutes and six hundred passenger-minutes. The difference is three hundred and eighty-four passenger-minutes in a single hour at a single stop. Arithmetic that can be checked two ways is less likely to hide a weighting error.\n\nSelection of indicators follows the passenger question rather than the convenience of vehicle data. Mean headway is retained because operators publish it and because the comparison must show it unchanged. Headway variance and coefficient of variation are added because they drive the waiting penalty in the formula. Passenger-weighted gap, expected wait, median wait and ninetieth percentile describe what arrivals actually encounter. Shares waiting more than five and more than ten minutes translate the distribution into service promises. Boarding load by gap shows the crowding imbalance that feeds further bunching. Excess passenger-minutes convert the harm into a quantity that can be compared with intervention costs. Together these indicators prevent a single average from carrying more meaning than it can bear.\n\nSources are used for theory, curricular alignment and interpretation, not as disguised measurements of the composite stop. The national curriculum supplies the school-mathematics framing of variation, rates and graphical interpretation [1]. International assessment material supports the modelling and interpretation stance taken toward a familiar quantity [2]. Transport and stochastic-process references ground the bunching mechanism, residual-life formula and holding trade-off [3][5][10]. No source is cited for the invented gaps, arrival rate or onboard load, because those are declared assumptions. That separation follows the declaration that the scenario is a construction for audit. A reader who prefers other gaps can substitute them into the same equations and tables. The method travels even when the illustrative numbers are replaced.\n\nSensitivity checks vary one assumption at a time so that conclusions are not tied to a single dramatic pattern. Milder bunching with gaps of six and fourteen minutes is compared with severe bunching of one and nineteen minutes. Arrival rate is doubled and halved in reasoning to show which results scale and which remain unchanged. Onboard load during holding is varied to find the break-even point for each holding time. These checks are algebraic, not simulated, so every value can be verified from the equations. No random simulation is reported, because randomness would add sampling noise without adding insight here. Exclusion of transfers, traffic signals and downstream stops is deliberate and declared. The discussion states how those exclusions could change a real operational decision."
+    },
+    {
+      "title": "Development and Discussion",
+      "text": "The first result is that the operator average and the passenger average tell opposite stories about change. Mean headway stays at ten minutes in both patterns, and frequency stays at six buses per hour. Headway variance, however, rises from zero to sixty-four square minutes in the bunched pattern. The standard deviation becomes eight minutes, giving a coefficient of variation of 0.80. Expected waiting rises from 5.0 to 8.2 minutes, an increase of 3.2 minutes or sixty-four percent. A report containing only frequency would record no deterioration at all. A passenger report would record a service that feels substantially worse. The evidence shows that the choice of indicator is itself a finding, not a formatting detail [3][5].\n\nThe passenger-weighted gap explains where the extra waiting comes from. Vehicles experience gaps averaging ten minutes, because three short and three long gaps balance arithmetically. Passengers experience gaps averaging 16.4 minutes, because most passengers arrive during the long gaps. Ninety percent of the one hundred and twenty passengers fall into eighteen-minute gaps. Only ten percent enjoy the two-minute gap that makes the vehicle average look acceptable. This imbalance is the length-biasing effect stated in the theoretical background. It also explains why passengers and operators can argue honestly from the same timestamps. Each side is averaging over a different population, and only one population waits at the stop.\n\nDistribution measures sharpen the picture beyond the expected value. In regular service, waiting is uniform between zero and ten minutes, with a median of five minutes. In bunched service, the median wait rises to eight minutes, close to the mean of 8.2 minutes. The ninetieth percentile rises from nine minutes to sixteen minutes, so the worst-served tenth waits very long. Forty percent of passengers wait more than ten minutes, although the promised headway itself is ten minutes. Sixty-five percent wait more than five minutes, compared with fifty percent under regular spacing. These threshold shares are easy to communicate on a poster or in a service contract. They also resist the comforting reply that a few unlucky people skewed the average.\n\nExcess waiting converts the distribution into a resource that can be compared across stops and hours. The bunched pattern imposes three hundred and eighty-four extra passenger-minutes in one hour at one stop. That equals 6.4 passenger-hours lost per clock hour, without any reduction in vehicles supplied. Over a four-hour peak with the same pattern, the excess reaches one thousand five hundred and thirty-six passenger-minutes. In passenger-hours, the four-hour loss is 25.6 hours of human time at a single stop. The calculation does not assign a money value, because valuation would require a declared local assumption. Even without money, the quantity is large enough to compare with the cost of supervision or control. Time saved for passengers is a real output of a transport system.\n\nSensitivity to the severity of bunching follows the squared-variation penalty exactly. Mild bunching with gaps of six and fourteen minutes gives an expected wait of 5.8 minutes. That is still a sixteen percent increase over regular service, from a pattern many reports would call acceptable. Severe bunching with gaps of one and nineteen minutes gives an expected wait of 9.05 minutes. The increase over regular service is then eighty-one percent, again with unchanged frequency. The relationship is convex, so each additional minute of spacing imbalance costs more than the previous one. Early correction is therefore cheaper in passenger time than late correction after pairs have formed. This convexity is a strong argument for monitoring variance continuously rather than after complaints accumulate [4].\n\nArrival rate changes the scale of harm but not the average wait in the base model. If four passengers arrive per minute instead of two, expected waiting remains 8.2 minutes under uniform arrivals. Total excess waiting doubles, however, because twice as many people endure the same long gaps. Boarding loads also double, strengthening the dwell-time feedback that produces further bunching. Conversely, a quiet stop with one arrival per minute suffers the same average wait but half the passenger-minutes. Prioritising control by passenger-minutes therefore directs attention to busy stops and busy hours. That priority is defensible when the objective is reducing total human delay. It should still be checked against equity, because quiet stops may serve people with fewer alternatives.\n\nThe load imbalance between paired buses is as striking as the waiting imbalance. The bus ending an eighteen-minute gap meets thirty-six boarding passengers at the modelled stop. Its follower, arriving two minutes later, meets only four boarding passengers there. The first bus dwells longer, feels crowded and may leave people behind if capacity is tight. The second bus travels comparatively empty and catches up, preserving the pair. Crowding research shows that such imbalance is a welfare cost beyond clock time [8]. Passengers also perceive unfairness when an empty bus follows a packed one they could not board. An audit that reports only waiting minutes understates this part of the harm. Load by vehicle should therefore accompany headway statistics in any serious bunching report.\n\nHolding the early bus is the standard corrective idea, and the ledger shows why its dose matters. Holding for one minute changes the gaps to three and seventeen minutes and reduces expected waiting to 7.45 minutes. Waiting savings total ninety passenger-minutes per hour, against seventy-five passenger-minutes of onboard delay if twenty-five people are aboard each held bus. The net gain is fifteen passenger-minutes per hour, positive but small. Holding for two minutes gives gaps of four and sixteen minutes and expected waiting of 6.8 minutes. Savings rise to one hundred and sixty-eight passenger-minutes, onboard delay to one hundred and fifty, and net gain to eighteen. The best hold in this ledger is therefore short, not the full restoration of even spacing.\n\nLonger holds continue to help waiting passengers while quietly taxing people already on board. A four-minute hold produces gaps of six and fourteen minutes and expected waiting of 5.8 minutes. Waiting savings reach two hundred and eighty-eight passenger-minutes, but onboard delay reaches three hundred. The net result is a loss of twelve passenger-minutes per hour under the stated load. Restoring perfect ten-minute spacing with an eight-minute hold saves three hundred and eighty-four waiting minutes. It costs six hundred onboard passenger-minutes, for a net loss of two hundred and sixteen. Dynamic holding research reaches the same qualitative lesson through control models [10]. Spacing regularity is an intermediate objective, not a licence to delay a full bus indefinitely.\n\nBreak-even loads make the holding decision transparent for an operator with real counts. A two-minute hold remains worthwhile in this ledger while average onboard load stays below twenty-eight passengers. Above that load, onboard delay exceeds the waiting saving at this stop. A four-minute hold breaks even at twenty-four onboard passengers, a stricter threshold. These thresholds count only waiting at the modelled stop, so downstream waiting benefits would raise them. They also ignore missed transfers, which would lower the acceptable hold for connecting passengers. The honest output is therefore a threshold to test with data, not a universal instruction. That is precisely the kind of result an audit should hand to decision makers.\n\nThe uniform-arrival assumption is the main limit on applying the exact numbers to a real route. Where headways are long, passengers consult timetables and time their arrival, reducing random waiting. Where real-time predictions are trusted, some passengers delay leaving home or choose another departure. Those behaviours can soften the penalty, although prediction errors during bunching can also mislead. Conversely, passengers with fixed work start times may add buffer time that never appears as waiting at the stop. That hidden buffer is a real cost of unreliability, and it can exceed the measured platform wait. Waiting-time valuation research warns that reliability and waiting are not interchangeable with in-vehicle minutes [7]. The model should therefore be read as a spacing audit, not as a complete welfare measure.\n\nA practical audit protocol follows directly from the calculations and needs only arrival timestamps plus boarding counts. For each stop and hour, report mean headway, headway standard deviation and coefficient of variation. Report passenger-weighted expected waiting using the second-moment formula, with the arrival assumption stated. Report the share of passengers in gaps longer than the promised headway, and the share waiting beyond it. Report boarding load for the bus ending each long gap and for its follower. Flag hours where coefficient of variation exceeds a declared threshold, such as 0.40, for operational review. That threshold corresponds to a sixteen percent waiting penalty before any other harm is counted. Publishing the protocol matters as much as publishing the numbers, because definitions decide what managers see.\n\nClassroom use of the audit is straightforward and mathematically rich without requiring transport expertise. Students can plot cumulative passenger arrivals against time and mark vehicle arrivals on the same axes. The area between arrival and boarding represents waiting, making passenger-minutes visible as geometry. A second graph can compare the vehicle-weighted and passenger-weighted gap distributions side by side. Discussion then turns to representation, fairness and the meaning of an average in context [9]. The activity fits variation, rates and function graphs under EM13MAT101 while using a situation students may know [1]. It also teaches that a correct calculation can still answer the wrong question. That lesson transfers far beyond buses, to surveys, health queues and school services.\n\nSeveral extensions would be needed before using this audit to judge an actual operator. Real timestamps must replace composite gaps, with missing vehicle records and cancelled trips handled explicitly. Arrival patterns should be estimated by time of day, because school and work peaks are not uniform. Downstream stops, transfers, capacity refusals and passenger abandonment should enter the ledger. Control actions should be evaluated over the whole route, not at one stop in isolation. Equity analysis should ask which neighbourhoods and income groups absorb the longest gaps. None of those extensions weakens the central identity linking variance to waiting. They determine how large the effect is in a place, and who bears it. The composite model supplies the measuring instrument; field data must supply the verdict."
+    },
+    {
+      "title": "Conclusion",
+      "text": "The objective of this article was to audit bus bunching through passenger-weighted waiting time, headway variance and the distance between vehicle averages and passenger experience. The method compared regular ten-minute headways with alternating two-minute and eighteen-minute headways in a declared composite model. Both patterns supplied six buses per hour, so frequency and mean headway could not explain any difference. Passengers arrived uniformly at two per minute, and every number followed from stated gaps and that arrival rate. The results show expected waiting rising from 5.0 to 8.2 minutes, a sixty-four percent increase. The conclusion is that bunching can seriously harm passengers while an operator average reports no change.\n\nThe mechanism is length-biased sampling, and naming it removes the apparent paradox. Ninety percent of passengers arrived during long gaps, so the passenger-weighted gap reached 16.4 minutes. The median wait rose from five to eight minutes, and forty percent waited more than ten minutes. Excess waiting totalled three hundred and eighty-four passenger-minutes in one hour at one stop. Those results follow from the second moment of headway, not from supplying fewer buses. Headway variance is therefore a passenger outcome, not a technical footnote for schedulers. Reporting it beside mean frequency would make the harm visible before complaints accumulate.\n\nHolding an early bus helped only within limits, which keeps the recommendation honest. A two-minute hold produced the best net gain in the stated ledger, eighteen passenger-minutes per hour. Longer holds kept reducing waiting but delayed onboard passengers by more than the saving. Perfect spacing was the worst option in that ledger when twenty-five people were already aboard. The contribution is thus not a slogan in favour of holding, but a threshold calculation. Operators should compare waiting savings with onboard delay using real loads and downstream benefits. Passengers already travelling count in the same minutes as passengers still waiting.\n\nThe audit protocol is ready to apply wherever arrival timestamps and boarding counts exist. Report mean headway with its standard deviation and coefficient of variation for each stop and hour. Report passenger-weighted waiting, threshold shares and load imbalance between paired buses. State the arrival assumption, the counting population and the treatment of cancelled trips. Those declarations let passengers, schools and operators check the same arithmetic from the same data. Mathematical literacy then becomes a public control on service claims, as curricular and assessment frameworks intend [1][2]. A timetable promise should be judged by the waiting it produces, not only by vehicles supplied.\n\nTherefore, the honest headline for a bunched service is not that buses came every ten minutes on average. The honest headline is that passengers waited 8.2 minutes on average, most of them in eighteen-minute gaps. That sentence contains the denominator, the weights and the people whom the vehicle average hides. It also points to the remedy, which is restoring spacing early and in measured doses. Future work with real timestamps can test how large the penalty is on particular routes. The mathematics needed for that test is already in hand and fits on one page. Counting passengers, not only buses, is what makes the service visible.\n\nA final caution concerns the difference between proving an identity and judging a city. This article proves that, under uniform arrivals, headway variance raises passenger-weighted waiting even when frequency is unchanged. It does not prove that any particular route bunches in the pattern modelled here, nor that holding is wise on that route. Those judgements need timestamps, loads, transfer patterns and the voices of passengers who absorb the longest gaps. Keeping the proof and the judgement apart protects both, because the identity remains true while local evidence decides the remedy [5]. An operator who publishes variance and passenger-weighted waiting invites that evidence into the open. That invitation, repeated stop by stop and hour by hour, is how a reassuring average becomes an accountable service."
+    }
+  ],
+  "tables": [
+    {
+      "caption": "Declared composite headway patterns, waiting distribution and passenger burden at one stop.",
+      "source": "Invented scenario and calculations stated in this article.",
+      "rows": [
+        [
+          "Pattern",
+          "Gaps (min)",
+          "Mean headway",
+          "SD (min)",
+          "Expected wait",
+          "Median wait",
+          "90th percentile",
+          "Wait over 10 min (%)"
+        ],
+        [
+          "Regular",
+          "10, 10, 10, 10, 10, 10",
+          "10.0",
+          "0.0",
+          "5.0",
+          "5.0",
+          "9.0",
+          "0"
+        ],
+        [
+          "Mild bunching",
+          "6, 14 repeated",
+          "10.0",
+          "4.0",
+          "5.8",
+          "5.0",
+          "12.0",
+          "20"
+        ],
+        [
+          "Bunched",
+          "2, 18 repeated",
+          "10.0",
+          "8.0",
+          "8.2",
+          "8.0",
+          "16.0",
+          "40"
+        ],
+        [
+          "Severe bunching",
+          "1, 19 repeated",
+          "10.0",
+          "9.0",
+          "9.05",
+          "9.0",
+          "17.0",
+          "45"
+        ]
+      ]
+    },
+    {
+      "caption": "Holding the early bus: waiting savings against onboard delay with twenty-five passengers aboard each held bus.",
+      "source": "Invented scenario and calculations stated in this article.",
+      "rows": [
+        [
+          "Hold (min)",
+          "Resulting gaps",
+          "Expected wait",
+          "Waiting saving",
+          "Onboard delay",
+          "Net gain"
+        ],
+        [
+          "0",
+          "2 and 18",
+          "8.20",
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "1",
+          "3 and 17",
+          "7.45",
+          "90",
+          "75",
+          "15"
+        ],
+        [
+          "2",
+          "4 and 16",
+          "6.80",
+          "168",
+          "150",
+          "18"
+        ],
+        [
+          "3",
+          "5 and 15",
+          "6.25",
+          "234",
+          "225",
+          "9"
+        ],
+        [
+          "4",
+          "6 and 14",
+          "5.80",
+          "288",
+          "300",
+          "-12"
+        ],
+        [
+          "8",
+          "10 and 10",
+          "5.00",
+          "384",
+          "600",
+          "-216"
+        ]
+      ]
+    }
+  ],
+  "equations": [
+    "Expected waiting: E[W] = E[H^2] / (2 E[H])",
+    "Bunched pattern: E[H^2] = (2^2 + 18^2) / 2 = 164, so E[W] = 164 / 20 = 8.2 minutes",
+    "Regular pattern: E[W] = 100 / 20 = 5.0 minutes",
+    "Variation form: E[W] = (E[H] / 2) x (1 + CV^2) = 5 x (1 + 0.64) = 8.2 minutes",
+    "Passenger-weighted gap: E[H^2] / E[H] = 164 / 10 = 16.4 minutes",
+    "Direct count: (3 x 36 x 9 + 3 x 4 x 1) / 120 = 984 / 120 = 8.2 minutes",
+    "Excess waiting: 120 x (8.2 - 5.0) = 384 passenger-minutes per hour",
+    "Two-minute hold net gain: 168 - 150 = 18 passenger-minutes per hour"
+  ],
+  "references": [
+    {
+      "authors": "Brasil. Ministerio da Educacao",
+      "year": 2018,
+      "title": "Base Nacional Comum Curricular",
+      "source": "Ministerio da Educacao",
+      "database": "mec",
+      "source_site": "https://www.gov.br/mec/",
+      "url": "https://www.gov.br/mec/"
+    },
+    {
+      "authors": "OECD",
+      "year": 2023,
+      "title": "PISA 2022 Assessment and Analytical Framework",
+      "source": "OECD Publishing",
+      "database": "OECD",
+      "source_site": "https://www.oecd.org/",
+      "url": "https://doi.org/10.1787/dfe0bf9c-en",
+      "doi": "10.1787/dfe0bf9c-en"
+    },
+    {
+      "authors": "Daganzo, C. F.",
+      "year": 2009,
+      "title": "A headway-based approach to eliminate bus bunching: Systematic analysis and comparisons",
+      "source": "Transportation Research Part B",
+      "database": "elsevier",
+      "source_site": "https://www.sciencedirect.com/",
+      "url": "https://doi.org/10.1016/j.trb.2008.06.001",
+      "doi": "10.1016/j.trb.2008.06.001"
+    },
+    {
+      "authors": "Bartholdi, J. J.; Eisenstein, D. D.",
+      "year": 2012,
+      "title": "A self-coordinating bus route to resist bus bunching",
+      "source": "Transportation Research Part B",
+      "database": "elsevier",
+      "source_site": "https://www.sciencedirect.com/",
+      "url": "https://doi.org/10.1016/j.trb.2011.10.001",
+      "doi": "10.1016/j.trb.2011.10.001"
+    },
+    {
+      "authors": "Ross, S. M.",
+      "year": 2014,
+      "title": "Introduction to Probability Models",
+      "source": "Academic Press",
+      "database": "elsevier",
+      "source_site": "https://www.elsevier.com/",
+      "url": "https://www.elsevier.com/"
+    },
+    {
+      "authors": "Newell, G. F.",
+      "year": 1982,
+      "title": "Applications of Queueing Theory",
+      "source": "Chapman and Hall",
+      "database": "taylor francis",
+      "source_site": "https://www.tandfonline.com/",
+      "url": "https://www.tandfonline.com/"
+    },
+    {
+      "authors": "Wardman, M.",
+      "year": 2004,
+      "title": "Public transport values of time",
+      "source": "Transport Policy",
+      "database": "elsevier",
+      "source_site": "https://www.sciencedirect.com/",
+      "url": "https://doi.org/10.1016/j.tranpol.2003.07.001",
+      "doi": "10.1016/j.tranpol.2003.07.001"
+    },
+    {
+      "authors": "Tirachini, A.; Hensher, D. A.; Rose, J. M.",
+      "year": 2013,
+      "title": "Crowding in public transport systems: Effects on users, operation and implications for the estimation of demand",
+      "source": "Transportation Research Part A",
+      "database": "elsevier",
+      "source_site": "https://www.sciencedirect.com/",
+      "url": "https://doi.org/10.1016/j.tra.2013.08.003",
+      "doi": "10.1016/j.tra.2013.08.003"
+    },
+    {
+      "authors": "Bargagliotti, A.; Franklin, C.; Arnold, P.; Gould, R.; Johnson, S.; Perez, L.; Spangler, D. A.",
+      "year": 2020,
+      "title": "Pre-K-12 Guidelines for Assessment and Instruction in Statistics Education II",
+      "source": "American Statistical Association",
+      "database": "ERIC",
+      "source_site": "https://www.amstat.org/",
+      "url": "https://www.amstat.org/education"
+    },
+    {
+      "authors": "Xuan, Y.; Argote, J.; Daganzo, C. F.",
+      "year": 2011,
+      "title": "Dynamic bus holding strategies for schedule reliability: Optimal linear control and performance analysis",
+      "source": "Transportation Research Record",
+      "database": "sage journals",
+      "source_site": "https://journals.sagepub.com/",
+      "url": "https://doi.org/10.3141/2216-11",
+      "doi": "10.3141/2216-11"
+    }
+  ],
+  "declarations": {
+    "ethics": "No human participants, animals or personal data were involved; the stop, buses, gaps, passengers and loads are a declared composite construction invented for this audit, and no real person or operator was studied.",
+    "funding": "No external funding was received for this article.",
+    "conflict_of_interest": "The author declares no conflict of interest.",
+    "data_availability": "All sources used are cited in the reference list and are publicly available; the invented scenario, tables and calculations are fully stated in the text.",
+    "author_contributions": "The author conceived, wrote and revised the article.",
+    "ai_use": "AI assistance was used in drafting, structuring and checking this article, including running the journal verification programs; the author reviewed the final text and remains responsible for its content.",
+    "license": "CC BY 4.0"
+  }
+}
