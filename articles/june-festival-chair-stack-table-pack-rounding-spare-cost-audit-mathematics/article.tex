@@ -1,0 +1,243 @@
+% Dragonfly article - professional LaTeX, compiled to article.pdf.
+% Journal: Dragonfly Journal of Mathematics (no author name in the paper; ORCID only).
+% Dragonfly code: Dragonfly-tDiAJf0pUoY5
+% Published: 26 December 2026, 16:36 UTC (GMT) (2026-12-26T16:36:02Z)
+% ORCID: https://orcid.org/0009-0007-6299-2008
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[english]{babel}
+\usepackage{amsmath}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage{mathptmx}\usepackage[scaled=0.92]{helvet}\usepackage{courier}
+\else
+  \usepackage{fontspec}
+  \setmainfont{texgyretermes}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic]
+  \setsansfont{texgyreheros}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic]
+  \setmonofont{texgyrecursor}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic,Scale=0.88]
+\fi
+\usepackage[a4paper,top=22mm,bottom=24mm,left=24mm,right=24mm,headheight=14pt]{geometry}
+\usepackage{microtype}
+\usepackage{setspace}\setstretch{1.08}
+\usepackage{parskip}\setlength{\parskip}{0.45em}\setlength{\parindent}{0pt}
+\usepackage[table]{xcolor}
+\definecolor{dgnavy}{HTML}{14213D}
+\definecolor{dggold}{HTML}{B7791F}
+\definecolor{dggray}{HTML}{5A6472}
+\definecolor{dglight}{HTML}{F2F0E9}
+\usepackage{titlesec}
+\titleformat{\section}{\normalfont\large\bfseries\color{dgnavy}}{\thesection}{0.7em}{}
+\titlespacing*{\section}{0pt}{1.5em}{0.55em}
+\titleformat{\paragraph}[runin]{\normalfont\normalsize\bfseries\color{dgnavy}}{}{0pt}{}
+\titlespacing*{\paragraph}{0pt}{0.7em}{0.6em}
+\usepackage{fancyhdr}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{dggray}DRAGONFLY JOURNAL OF MATHEMATICS}
+\fancyhead[R]{\small\sffamily\color{dggray}Theoretical}
+\fancyfoot[L]{\footnotesize\color{dggray}Dragonfly Journal of Mathematics \textperiodcentered{} ORCID 0009-0007-6299-2008}
+\fancyfoot[R]{\footnotesize\color{dggray}\thepage}
+\renewcommand{\headrulewidth}{0.6pt}\renewcommand{\footrulewidth}{0pt}
+\fancypagestyle{firstpage}{\fancyhf{}
+  \fancyfoot[L]{\footnotesize\color{dggray}Dragonfly Journal of Mathematics \textperiodcentered{} ORCID 0009-0007-6299-2008 \textperiodcentered{} CC BY 4.0}
+  \fancyfoot[R]{\footnotesize\color{dggray}\thepage}
+  \renewcommand{\headrulewidth}{0pt}}
+\usepackage{graphicx}\usepackage{booktabs}\usepackage{tabularx}\usepackage{caption}
+\captionsetup{font=small,labelfont={bf,color=dgnavy},margin=6pt}
+\usepackage{tcolorbox}
+\usepackage{enumitem}
+\usepackage{url}\usepackage{xurl}
+\usepackage[colorlinks=true,linkcolor=dgnavy,citecolor=dgnavy,urlcolor=dggold,
+  pdftitle={Stacks, Packs and Spare Seats: Rounding a Chair and Table Rental},pdfauthor={Dragonfly Journal of Mathematics},
+  pdfsubject={Dragonfly Journal of Mathematics},pdfkeywords={simultaneous linear equations, pack rounding, spare capacity, bottleneck capacity, scenario analysis, rental audit}]{hyperref}
+\usepackage{bookmark}
+\widowpenalty=10000\clubpenalty=10000
+\begin{document}
+\thispagestyle{firstpage}
+\begin{center}
+{\sffamily\bfseries\color{dgnavy}\fontsize{13}{16}\selectfont DRAGONFLY JOURNAL OF MATHEMATICS\par}
+\vspace{2pt}
+{\small\sffamily\color{dggray}A science communication journal \textperiodcentered{} Theoretical\par}
+\vspace{6pt}
+{\color{dggold}\rule{\linewidth}{1.6pt}\par}
+\vspace{14pt}
+{\LARGE\bfseries\color{dgnavy}Stacks, Packs and Spare Seats: Rounding a Chair and Table Rental\par}
+\vspace{12pt}
+{\small ORCID: \href{https://orcid.org/0009-0007-6299-2008}{https://orcid.org/0009-0007-6299-2008}\par}
+\vspace{3pt}
+{\small\sffamily\color{dggray}Published: 26 December 2026, 16:36 UTC (GMT)\par}
+\vspace{3pt}{\small\color{dggray}BNCC EM13MAT301 · Mathematics Education, Operations and Optimisation\par}
+\end{center}
+\vspace{8pt}
+\begin{tcolorbox}[colback=dglight,colframe=dggold,boxrule=0.9pt,
+  arc=1.5mm,left=10pt,right=10pt,top=8pt,bottom=8pt]
+{\sffamily\bfseries\color{dgnavy}Abstract\par}\vspace{4pt}
+Stacks, packs and spare seats decide whether a chair and table rental works on the night. The objective of this article is to audit rounding in an invented June festival order for 240 expected guests. The method first recovers 240 chairs and 30 tables from a simultaneous linear system. It then applies supplier rounding, with chairs in stacks of ten and tables in packs of four. Five policies are compared under attendance of 216, 240 and 264 guests, plus eight broken chairs. Results show that pack rounding alone costs 2480 units and adds no usable seat. Two extra chair stacks raise cost to 2580 units and capacity to 256 seats. That policy still leaves eight guests unseated if 264 people arrive. Full high cover costs 2790 units, seats 270 people, but needs more floor space. The conclusion is that rounding, spare seats, breakage cover and table capacity must be audited together. A rental total can look generous while the smaller of chairs and table places quietly limits every guest.
+\par\vspace{7pt}
+{\small\textbf{Keywords:} simultaneous linear equations, pack rounding, spare capacity, bottleneck capacity, scenario analysis, rental audit}
+\end{tcolorbox}
+\vspace{6pt}
+\begin{tcolorbox}[colback=white,colframe=dgnavy!45,boxrule=0.5pt,arc=1.5mm,
+  left=10pt,right=10pt,top=7pt,bottom=7pt]
+\footnotesize\raggedright
+\textbf{Article identifiers}\\[2pt]
+Dragonfly code: \texttt{Dragonfly-tDiAJf0pUoY5} (\url{https://andradepsa.github.io/dragonfly-mathematics/articles/june-festival-chair-stack-table-pack-rounding-spare-cost-audit-mathematics/})\\[3pt]
+\textbf{Published:} 26 December 2026, 16:36 UTC (GMT)\\[3pt]
+\textbf{How to cite:} Stacks, Packs and Spare Seats: Rounding a Chair and Table Rental. Dragonfly Journal of Mathematics. Published 26 December 2026, 16:36 UTC (GMT). \texttt{Dragonfly-tDiAJf0pUoY5}\\[3pt]
+\textbf{License:} CC BY 4.0 (\url{https://creativecommons.org/licenses/by/4.0/})
+\end{tcolorbox}
+
+\section{Introduction}
+A neighbourhood association is planning a June festival. The hall is booked, the food stalls are listed, and the band has confirmed. One practical problem remains on the organiser's desk. How many chairs and tables should be rented for the evening? The expected attendance is 240 guests. Each table seats eight people. A first calculation therefore looks almost too easy. The festival needs 240 chairs and exactly 30 tables. Nothing in that sentence mentions stacks, packs, breakage or spare seats. Yet those four details decide whether the order works.
+
+The supplier does not deliver loose chairs one by one. Chairs arrive in stacks of ten. Tables arrive in packs of four. A stack costs 50 monetary units. A table pack costs 160 monetary units. Those pack prices match unit prices of five per chair and forty per table. The matching prices hide an important difference. A buyer can request 30 tables in words. The delivery, however, must contain a whole number of four-table packs. Seven packs give only 28 tables. Eight packs give 32 tables. Rounding is therefore not a clerical afterthought. It changes cost, storage, floor space and usable capacity.
+
+An old invoice adds a second layer to the problem. It records 270 rented items in total. It also records a total charge of 2400 monetary units. The invoice does not state how many items were chairs. It does not state how many items were tables either. With unit prices known, those two totals form a simultaneous linear system. Solving that system recovers the original order. Linear systems are a standard way to turn two aggregate facts into two unknown quantities \cite{ref1}. The recovered order is 240 chairs and 30 tables. That answer is exact, elegant and incomplete.
+
+The incompleteness is the subject of this article. Exact arithmetic answers one question very well. It tells the association what fits the expected crowd. It does not tell the association what happens when attendance differs. It does not say whether spare tables help without spare chairs. It does not price the jump from 30 tables to the next pack boundary. It does not ask whether broken chairs should be replaced from a reserve. A festival order needs those answers before the truck arrives.
+
+This article therefore asks a precise question. When does rounding a chair and table rental create real spare capacity, and when does it only create extra cost? The question matters because capacity is governed by a minimum. Guests need both a chair and a place at a table. Two extra tables provide sixteen table places. Those places seat nobody if every chair is already taken. Conversely, twenty spare chairs seat nobody extra if every table place is full. Spare items and spare seats are different quantities. Confusing them is the central error examined here.
+
+The contribution of the article is a small, fully checkable audit framework. It joins a school-level linear system to pack rounding and scenario analysis. Every number in the invented scenario is stated openly. Every policy can be recomputed with pencil, paper and a pocket calculator. The framework is novel in its combination rather than in its individual formulas. It extends the usual simultaneous-equations exercise beyond the exact solution. It also gives organisers a practical language for negotiating with a supplier. They can ask whether loose tables are available. They can ask whether one extra chair stack is cheaper than a table pack. They can decide, in advance, which attendance risk they are willing to carry.
+
+Three attendance scenarios structure the audit. The low scenario has 216 guests, ten percent below expectation. The central scenario has the expected 240 guests. The high scenario has 264 guests, ten percent above expectation. These are planning scenarios, not forecasts from real data. A separate stress test removes eight chairs as broken or unsafe. Eight chairs are about 3.3 percent of the central chair order. The stress test is deliberately modest. It represents a few cracked legs and one wobbling stack, not a disaster.
+
+Five ordering policies are compared. Policy A is the exact unit order of 240 chairs and 30 tables. Policy B accepts pack rounding and receives 240 chairs and 32 tables. Policy C adds two chair stacks to Policy B. Policy D buys full cover for the high scenario. Policy E adds spare chairs while keeping exactly 30 tables. Each policy is judged by cost, capacity, shortfall and floor space. No policy wins on every criterion. That tension is precisely why the audit is useful.
+
+The remaining sections develop the argument in order. The theoretical background explains linear systems, integer rounding, capacity minima and safety stock. The approach states the invented data, the formulas and the comparison criteria. The development section solves the system and audits all five policies. It also examines breakage, floor space, expected shortfall and negotiation options. The conclusion returns to the opening question. Its answer is short enough to write on the rental form. Round chairs and tables together, or the smaller side will decide.
+
+\section{Theoretical Background}
+A simultaneous linear system links unknown quantities through several exact relations. In the festival problem, the unknowns are chairs and tables. One relation counts items. The other relation counts money. Each relation is linear because every chair contributes the same amount. Every table also contributes the same amount within its category. Elementary treatments of linear algebra present such systems through elimination, substitution and matrix form \cite{ref2}. Elimination is the most transparent method here. It shows exactly how the price difference between a table and a chair identifies the number of tables.
+
+The structure can be written with two symbols. Let x be the number of chairs. Let y be the number of tables. The item equation is x plus y equals 270. The cost equation is 5x plus 40y equals 2400. A solution must satisfy both equations at the same time. Satisfying only one equation is not enough. For example, 260 chairs and 10 tables also total 270 items. Their cost, however, is only 1700 units. The pair fails the money equation. Likewise, many pairs can cost 2400 units without totalling 270 items. Intersection of the two conditions is what makes the answer unique.
+
+Uniqueness depends on the equations carrying different information. If a table cost the same as a chair, money would add nothing. The two equations would then be proportional in the relevant sense. Here, a table costs eight times as much as a chair. That price contrast separates the categories. Operations research texts treat this kind of model as a first step toward optimisation \cite{ref3}. First, the feasible quantities are described. Then, alternatives can be compared under an objective and constraints. The festival audit follows that sequence, although its objective is deliberately plural. Cost matters, but so do shortfall, space and resilience.
+
+Real orders also obey integrality. A supplier cannot deliver 30.4 tables in this scenario. A guest cannot use four tenths of a chair. Integer restrictions turn smooth equations into stepped decisions. The ceiling function captures the smallest whole number of packs that meets a requirement. If 30 tables are required and packs contain four, the pack count is the ceiling of 30 divided by 4. That ceiling is eight packs. Delivered tables are then eight times four, namely 32. The two extra tables are rounding surplus. They are real objects, but they are not automatically usable seats.
+
+Rounding surplus appears in many inventory and lot-sizing problems. Goods are produced or shipped in batches rather than single units. Batching can reduce handling cost and simplify transport. It can also force buyers to hold more than they need. Inventory theory studies this tension between ordering convenience and excess stock \cite{ref4}. The festival case is a one-night version of the same tension. Extra tables must be unloaded, stored, possibly opened and later returned. If they remain folded, they still occupy space near a wall. Their benefit depends entirely on whether matching chairs exist.
+
+Capacity in this setting is a bottleneck quantity. A seated guest consumes one chair and one table place. The number of guests who can sit is therefore the smaller of two numbers. The first number is usable chairs. The second number is eight times the number of opened tables. This minimum rule is simple, but it defeats additive intuition. Adding items to the larger side does not raise capacity. Adding items to the smaller side raises capacity only until the other side becomes limiting. Bottleneck reasoning is central to operations analysis because system output is set by the constraining resource \cite{ref5}.
+
+Uncertainty adds a further layer. Expected attendance is a planning value, not a promise. Weather, competing events and word of mouth can move the crowd. Scenario analysis handles that uncertainty without pretending to know a probability distribution. The organiser tests a low, central and high attendance. Each policy is then scored in every scenario. A policy that is perfect centrally may fail badly in the high case. A policy that covers the high case may waste money and space in the low case. The comparison makes the trade-off explicit before money is committed.
+
+Safety stock is the inventory name for a deliberate buffer. A buffer protects service when demand or supply differs from plan. Its size should reflect the cost of shortage and the cost of holding spare units \cite{ref4}. Festival chairs are unusual safety stock because the event lasts one evening. Unused chairs cannot be sold later to recover their rental cost. Their entire value lies in avoiding a visible failure. That makes the decision partly social. An unseated guest at a community festival is not merely a lost sale. The guest may be an elderly neighbour who then leaves early.
+
+Breakage is a supply-side uncertainty rather than a demand-side one. A chair can arrive cracked, unstable or missing a foot pad. Safety requires removing it from use. The relevant chair count is therefore delivered chairs minus unusable chairs. A reserve stack can absorb that loss. Tables can also fail, although the stress test here removes only chairs. That asymmetry is stated openly as a modelling choice. A fuller audit could test one broken table as well. One missing table removes eight places at once, so table failure is lumpier.
+
+Floor space imposes a physical constraint that money cannot always relax. Each opened table needs room for chairs, knees, serving movement and aisles. In this article, one opened table zone is assumed to need six square metres. The hall provides 210 square metres for seating. Thirty tables need 180 square metres. Thirty-two tables need 192 square metres. Thirty-six tables need 216 square metres and exceed the hall. A policy can therefore be affordable and still impossible. Constraint checking must precede purchase, not follow delivery.
+
+\section{Approach}
+The method is an audit of an invented but fully specified rental decision. No real association, supplier or festival was observed. All prices, pack sizes and attendance scenarios are teaching constructions. The article does not claim that real suppliers use these exact prices. It claims that, given these stated inputs, the arithmetic and comparisons follow. Readers can replace the inputs with local quotations. The formulas and audit sequence remain usable.
+
+The first step recovers the baseline order from the invoice totals. The unknowns are chairs x and tables y. The equations are x plus y equals 270 and 5x plus 40y equals 2400. Elimination proceeds by multiplying the item equation by five. That gives 5x plus 5y equals 1350. Subtracting this from the cost equation leaves 35y equals 1050. Hence y equals 30 tables. Substitution then gives x equals 240 chairs. The solution is checked in both original equations. The item total is 270, and the cost is 1200 plus 1200, namely 2400.
+
+The second step states the supplier rounding rules. Chairs are delivered only in stacks of ten, at 50 units per stack. Tables are delivered only in packs of four, at 160 units per pack. Policy A is a benchmark in which exact unit delivery is allowed. Policies B, C and D obey both pack rules. Policy E is a negotiated benchmark with spare chair stacks but exact tables. Including benchmarks that may require negotiation is deliberate. They reveal the price of the pack constraint itself. Supply chain analysis often compares constrained and unconstrained alternatives for exactly this reason \cite{ref6}.
+
+The third step defines capacity before any policy is praised or criticised. Capacity equals the minimum of usable chairs and eight times opened tables. All delivered tables are assumed openable unless floor space forbids it. Delivered chairs are usable except in the breakage stress test. Shortfall in a scenario equals attendance minus capacity when that difference is positive. Otherwise, shortfall is zero. Surplus capacity equals capacity minus attendance when positive. These definitions prevent spare items from being counted twice.
+
+The fourth step fixes the attendance scenarios. Low attendance is 216 guests. Central attendance is 240 guests. High attendance is 264 guests. The low and high values are exactly ten percent below and above the centre. Required tables are 27, 30 and 33 respectively. Required chairs equal attendance in each scenario. The scenarios are symmetric in guests but not in pack consequences. Moving from 240 to 264 guests needs 24 more chairs and three more tables. Chair stacks and table packs round those needs differently. Symmetry in demand does not imply symmetry in supply.
+
+The fifth step defines the five policies precisely. Policy A orders 240 chairs and 30 tables for 2400 units. Policy B orders 24 chair stacks and eight table packs. It receives 240 chairs and 32 tables for 2480 units. Policy C orders 26 chair stacks and eight table packs. It receives 260 chairs and 32 tables for 2580 units. Policy D orders 27 chair stacks and nine table packs. It receives 270 chairs and 36 tables for 2790 units. Policy E orders 260 chairs and exactly 30 tables for 2500 units.
+
+The sixth step applies three tests to every policy. The first test is scenario shortfall at 216, 240 and 264 guests. The second test removes eight chairs and recomputes central capacity. The third test checks floor space at six square metres per opened table. The seating zone offers 210 square metres in total. A policy that needs more than 210 square metres is marked infeasible as drawn. It might become feasible with a different layout or an outdoor area. Such changes would be new assumptions, not silent corrections.
+
+The seventh step computes cost ratios. Cost per expected guest divides policy cost by 240. Cost per seat of capacity divides policy cost by capacity. The two ratios answer different questions. The first spreads cost over the crowd the organiser expects. The second spreads cost over the maximum crowd the order can seat. A spare policy can look expensive by the first ratio. It can look efficient by the second ratio. Reporting both ratios avoids a one-sided verdict. Optimisation models likewise require the objective to be named before a solution is called best \cite{ref7}. Constraint language from linear programming also helps name each limit \cite{ref8}.
+
+The eighth step adds an illustrative expected-shortfall calculation. Low attendance receives probability one quarter. Central attendance receives probability one half. High attendance receives probability one quarter. Expected attendance is then 54 plus 120 plus 66, namely 240. Expected shortfall weights each scenario shortfall by its probability. These probabilities are not estimated from data. They are a transparent weighting device for comparing policies. Any reader who dislikes them can substitute other weights. The scenario table still stands without the weights.
+
+Curricular alignment is stated separately from the mathematical sources. The simultaneous-equations core aligns with the Brazilian national curriculum code EM13MAT301. That code concerns solving and elaborating problems with simultaneous linear equations in everyday contexts \cite{ref9}. The pack rounding and scenario layers extend the same everyday problem. They do not replace the linear-system core. Students still solve for the two unknowns first. Interpretation begins after the exact solution is secured.
+
+\section{Development and Discussion}
+The linear system gives the baseline immediately. Multiplying x plus y equals 270 by five gives 5x plus 5y equals 1350. Subtracting from 5x plus 40y equals 2400 leaves 35y equals 1050. Division by 35 gives y equals 30. Substitution into the item equation gives x equals 240. The check is exact. Chairs cost 240 times five, which is 1200 units. Tables cost 30 times forty, which is another 1200 units. The invoice total of 2400 units is recovered without remainder. Half the money buys chairs and half buys tables, although chairs are eight times as numerous.
+
+That equal money split is a useful warning. Counting items alone would suggest chairs dominate the order. Counting money shows tables carry equal financial weight. Rounding tables therefore hurts the budget more than rounding chairs. One extra table pack costs 160 units. One extra chair stack costs 50 units. The table pack costs 3.2 times the chair stack. Yet a table pack without chairs adds no seats. Expensive rounding can thus be useless rounding. The audit now follows that insight policy by policy \cite{ref3}.
+
+Policy A is the exact benchmark. It delivers 240 chairs and 30 tables. Table places equal eight times 30, namely 240. Capacity is the minimum of 240 and 240, so capacity is 240. Cost is 2400 units, or ten units per expected guest. At low attendance, surplus capacity is 24 seats. At central attendance, surplus and shortfall are both zero. At high attendance, shortfall is 24 guests. Policy A is perfectly fitted to the central scenario. It has no resilience at all. Eight broken chairs reduce capacity to 232. Eight expected guests then have table places but no chairs.
+
+Policy B accepts the supplier pack rules without adding chairs. Twenty-four chair stacks deliver exactly 240 chairs. Eight table packs deliver 32 tables. Table places rise to 256. Capacity remains the minimum of 240 chairs and 256 places. Capacity is therefore still 240. Cost rises to 1200 plus 1280, namely 2480 units. The pack premium is 80 units. That premium is 3.3 percent of the exact benchmark cost. It buys two tables, sixteen table places and zero additional seats. This is the clearest result in the audit. Rounding one side of a bottleneck does not create capacity.
+
+Policy B is not entirely pointless, however. The two spare tables could replace a damaged table. They could hold raffle prizes, serving dishes or a first-aid point. They could also allow wider spacing if the hall layout permits. Those uses may have real value. They should not be described as seating capacity. Honest labelling matters when volunteers plan the room \cite{ref6}. If the plan assumes 256 seats, sixteen guests will be disappointed. If the plan assumes 240 seats plus two utility tables, expectations match reality. The same delivery can be sensible or misleading depending on the label.
+
+Policy C completes the rounding by adding two chair stacks. It delivers 260 chairs and 32 tables. Table places remain 256. Capacity becomes the minimum of 260 and 256, namely 256. Cost is 1300 plus 1280, which equals 2580 units. The premium over Policy A is 180 units, or 7.5 percent. The premium over Policy B is only 100 units. Those 100 units unlock sixteen real seats. Cost per expected guest rises to 10.75 units. Cost per seat of capacity is 2580 divided by 256, about 10.08 units. By the capacity ratio, Policy C is nearly as efficient as the exact benchmark.
+
+Scenario results sharpen the comparison. At 216 guests, Policy C has forty surplus seats. At 240 guests, it has sixteen surplus seats. At 264 guests, it still has a shortfall of eight guests. Policy C therefore absorbs a moderate surprise but not the full high scenario. It covers attendance up to 256, which is 6.7 percent above expectation. The high scenario is ten percent above expectation. The remaining gap is eight people, exactly one table of guests. That neat number should not hide the human meaning \cite{ref4}. Eight neighbours would need standing room, borrowed chairs or a second seating turn.
+
+Breakage results favour Policy C even more strongly. Removing eight chairs leaves 252 usable chairs. Table places are 256. Capacity becomes 252, still twelve above central attendance. Policy C can lose twenty chairs before capacity falls to 240. It can lose four chairs before capacity falls below 256. The first four losses consume the chair surplus over table places. Later losses consume real seats one by one. This two-stage buffer is easy to explain to volunteers. The first spare chairs protect the table capacity. Additional spare chairs then protect the expected crowd.
+
+Policy D is the full-cover option for 264 guests. Twenty-seven chair stacks deliver 270 chairs. Nine table packs deliver 36 tables. Table places equal 288. Capacity is the minimum of 270 and 288, namely 270. Cost is 1350 plus 1440, which equals 2790 units. The premium over Policy A is 390 units, or 16.2 percent. At high attendance, surplus capacity is six seats. At central attendance, surplus capacity is thirty seats. At low attendance, surplus capacity is fifty-four seats. Policy D is the only policy with no shortfall in any attendance scenario.
+
+Policy D nevertheless fails the floor-space test as drawn. Thirty-six opened tables need 216 square metres. The hall seating area is 210 square metres. The excess is six square metres, exactly one table zone. Opening only 35 tables would need 210 square metres. Thirty-five tables provide 280 places, still above 270 chairs. Capacity would remain 270 if one table stayed folded. That adjustment is feasible arithmetically. It requires storage for the folded table and a layout that truly achieves six square metres per zone. Aisles, stage sightlines and wheelchair turning space may break the assumption. Policy D is therefore conditionally feasible, not automatically feasible.
+
+Cost ratios also caution against automatic full cover. Policy D costs 11.63 units per expected guest. Its cost per seat of capacity is 2790 divided by 270, about 10.33 units. The capacity ratio equals Policy B and exceeds Policy C. Extra cover is bought at the pack boundary, where chairs and tables jump together. Moving from Policy C to Policy D costs another 210 units. Capacity rises by fourteen seats, from 256 to 270. The marginal cost is fifteen units per added seat. That is well above the benchmark average of ten units per seat. Marginal analysis exposes what averages conceal \cite{ref10}.
+
+Policy E tests the opposite asymmetry. It orders 260 chairs but exactly 30 tables. Table places remain 240. Capacity is the minimum of 260 and 240, namely 240. Cost is 1300 plus 1200, which equals 2500 units. The premium over Policy A is 100 units, or 4.2 percent. Policy E adds no capacity for extra guests. It does, however, absorb breakage perfectly at central attendance. Removing eight chairs leaves 252 chairs, still above 240 places. Capacity remains 240. Policy E is breakage insurance, not attendance insurance. Naming the insured risk correctly is essential.
+
+Comparing Policies B and E is instructive. Policy B costs 2480 units and protects against a damaged table. Policy E costs 2500 units and protects against damaged chairs. Neither raises capacity above 240. Their premiums differ by only twenty units. The right choice depends on which failure is more likely or more disruptive. One broken table removes eight places at once. Eight broken chairs remove eight seats gradually. A spare table can be opened quickly if space exists. Spare chairs can be carried in one by one. Operational details, absent from the equations, decide between them \cite{ref5}.
+
+Expected shortfall summarises the attendance risk under the declared weights. Policies A, B and E each have expected shortfall of six guests. The calculation is one quarter of zero, plus one half of zero, plus one quarter of twenty-four. Policy C has expected shortfall of two guests. Its only shortfall is eight guests in the high scenario, weighted by one quarter. Policy D has expected shortfall of zero. Moving from Policy B to Policy C costs 100 units. Expected shortfall falls by four guests. The implied price is twenty-five units per expected unseated guest avoided. If the high scenario occurs, sixteen shortfalls are avoided. The price per avoided shortfall in that scenario is 6.25 units.
+
+Moving from Policy C to Policy D looks much dearer by the same measure. The extra cost is 210 units. Expected shortfall falls by two guests, from two to zero. The implied price is 105 units per expected unseated guest avoided. That figure does not prove Policy D is wrong. It proves that full cover needs a strong justification. Perhaps the festival is a fundraiser where seated guests buy meals. Perhaps many guests are elderly and cannot stand. Perhaps a second seating turn is impossible. Any of those facts could justify the premium. Without them, Policy C is the balanced choice.
+
+Negotiation can change the feasible set more cheaply than buying Policy D. Suppose the supplier allows loose tables at forty units each. Policy A becomes directly available at 2400 units. Suppose the supplier allows one loose table plus seven packs. That also gives thirty tables, if pricing is per table. Suppose unopened packs can be returned free. Policy B then risks only transport and handling for spare tables. Suppose chair stacks can be split at six units per loose chair. Ten loose chairs would cost sixty units instead of fifty for a stack. Even then, matching chairs to spare tables may be worthwhile. Each negotiation targets a named constraint \cite{ref8}.
+
+Sensitivity to table size is also worth checking. If tables seat ten rather than eight, thirty tables provide 300 places. Chairs then limit capacity across all policies considered. Spare tables become even less useful for seating. If tables seat six, thirty tables provide only 180 places. The baseline order would fail badly despite solving the invoice system. That contrast shows why the seating assumption must be verified physically. A supplier may call a table an eight-person table. Place settings, serving bowls and elbow room may make six comfortable. The audit is only as good as the capacity definition fed into it \cite{ref2}.
+
+Sensitivity to attendance growth is stepped, not smooth. Capacity 240 covers every crowd up to 240. Capacity 256 covers every crowd up to 256. There is no policy in the set covering exactly 248 or 252 at lower cost. Pack boundaries create cliffs in the cost-capacity frontier. Policy C jumps from 240 to 256 seats for 100 extra units. Policy D jumps from 256 to 270 seats for 210 extra units. Decision makers should see the frontier, not just a single recommended order \cite{ref7}. The frontier shows which capacities are cheap and which are dear.
+
+The results also correct a common spreadsheet error. A spreadsheet might total delivered items and divide by guests. Policy B delivers 272 items for 240 expected guests. That ratio looks like a comfortable surplus. It mixes chairs and tables as if they were substitutes. They are complements, not substitutes. A guest needs one of each kind of provision. Complementarity is the mathematical heart of the problem. Whenever inputs must be used together, the minimum rule replaces the sum. Recipes, kits, uniforms and seating all share this structure \cite{ref10}.
+
+For teaching, the audit offers a natural sequence of questions. First, solve the simultaneous system. Second, apply the ceiling function to each pack size. Third, compute capacity with the minimum rule. Fourth, test scenarios and breakage. Fifth, price the marginal seat. Sixth, state a recommendation with its value judgement. Each step uses modest arithmetic. Together, they model a complete decision. Students learn that an exact answer can still be an incomplete plan. That lesson transfers far beyond festival furniture.
+
+\section{Conclusion}
+Stacks, packs and spare seats must be audited together. The objective was to test rounding in a chair and table rental for 240 expected guests. The method recovered 240 chairs and 30 tables from a simultaneous linear system. It then applied stacks of ten chairs and packs of four tables. Five policies were compared at attendance of 216, 240 and 264 guests. Eight broken chairs provided an additional stress test. The results are clear enough to guide an order form.
+
+Pack rounding alone costs 2480 units and adds no usable seat. Two extra tables provide sixteen table places without matching chairs. Adding two chair stacks raises cost to 2580 units. Capacity then rises to 256 seats. Even then, a crowd of 264 leaves eight people without seats. Full high cover costs 2790 units and seats 270 people. It also needs more floor space than the hall provides as drawn. Spare chairs without spare tables protect against breakage, not extra attendance.
+
+The conclusion is therefore conditional, not automatic. Choose Policy C when moderate surprise and breakage are the main risks. Choose Policy D only when seating every high-scenario guest justifies the premium. Negotiate loose tables or loose chairs before accepting pack waste. State simultaneous capacity, accessible places and floor space on the rental form. A rental total can look generous while the smaller side limits every guest. Rounding chairs and tables together turns spare items into spare seats.
+
+A practical checklist follows from the audit. First, write expected attendance and the high scenario on the same page. Second, state seats per table after measuring a real place setting. Third, convert chairs and tables into stacks and packs with ceilings. Fourth, compute capacity as a minimum, never as an item total. Fifth, remove a plausible number of broken chairs and recompute. Sixth, check floor space, aisles and accessible places before paying. Seventh, price the marginal seat at each pack boundary. Eighth, record which risk the chosen spare policy actually insures. That sequence turns a rental quotation into a decision document. Volunteers can then explain the order without improvising on delivery day.
+
+The teaching value of the problem lies in that sequence. Students begin with simultaneous linear equations and an exact solution. They then meet integer rounding, bottleneck capacity and scenario shortfall. Each new idea changes the recommendation in a visible way. Policy B looks larger than Policy A yet seats nobody extra. Policy C costs more and genuinely raises capacity to 256. Policy E protects the central crowd against breakage only. Comparing those outcomes teaches interpretation, not just manipulation. A correct equation can still support a wrong purchase. Checking what the answer means is part of solving the problem.
+
+The limits of the audit should remain explicit. Prices, pack sizes and attendance scenarios are invented teaching values. Delivery fees, deposits, labour and damage charges are excluded. Accessible seating, pram space and chair quality need local specification. Turnover during the evening is not counted as simultaneous capacity. Real organisers should replace every assumption with venue and supplier facts. The formulas will still organise those facts. Ceilings will still govern packs. The minimum will still govern seats. Marginal cost will still expose expensive boundaries. That transferability is the article's main contribution to everyday quantitative reasoning.
+
+Neighbourhood festivals are small events with visible failures. One unseated guest is noticed by family, friends and volunteers. A modest spare policy can prevent that embarrassment at known cost. An oversized order can waste scarce community money just as visibly. The balanced order is neither the cheapest nor the largest. It is the order whose rounding, spare seats and breakage cover match a stated risk. For the invented numbers here, that order is 260 chairs and 32 tables. It costs 2580 units and seats 256 guests simultaneously. If 264 guests must all sit, buy full cover or negotiate loose items. Either way, decide calmly before the delivery truck arrives.
+
+\begin{table}[htbp]\centering\small\setlength{\tabcolsep}{4pt}\caption{Five rental policies by delivery, cost and simultaneous seating capacity. Source: Invented festival scenario stated in this article.}\begin{tabularx}{\linewidth}{>{\hsize=1.153\hsize\raggedright\arraybackslash}X>{\hsize=0.969\hsize\raggedright\arraybackslash}X>{\hsize=0.969\hsize\raggedright\arraybackslash}X>{\hsize=0.969\hsize\raggedright\arraybackslash}X>{\hsize=0.969\hsize\raggedright\arraybackslash}X>{\hsize=0.969\hsize\raggedright\arraybackslash}X}\toprule Policy & Chairs & Tables & Cost & Table places & Capacity \\ A exact unit & 240 & 30 & 2400 & 240 & 240 \\ B pack-rounded & 240 & 32 & 2480 & 256 & 240 \\ C packs plus chair stacks & 260 & 32 & 2580 & 256 & 256 \\ D full high cover & 270 & 36 & 2790 & 288 & 270 \\ E spare chairs only & 260 & 30 & 2500 & 240 & 240 \\ \bottomrule\end{tabularx}\end{table}
+\begin{table}[htbp]\centering\small\setlength{\tabcolsep}{4pt}\caption{Shortfall by attendance scenario and capacity after eight broken chairs. Source: Invented scenarios stated in this article.}\begin{tabularx}{\linewidth}{>{\hsize=1.080\hsize\raggedright\arraybackslash}X>{\hsize=0.907\hsize\raggedright\arraybackslash}X>{\hsize=0.907\hsize\raggedright\arraybackslash}X>{\hsize=0.907\hsize\raggedright\arraybackslash}X>{\hsize=1.198\hsize\raggedright\arraybackslash}X}\toprule Policy & Shortfall at 216 & Shortfall at 240 & Shortfall at 264 & Capacity with 8 broken chairs \\ A exact unit & 0 & 0 & 24 & 232 \\ B pack-rounded & 0 & 0 & 24 & 232 \\ C packs plus chair stacks & 0 & 0 & 8 & 252 \\ D full high cover & 0 & 0 & 0 & 262 \\ E spare chairs only & 0 & 0 & 24 & 240 \\ \bottomrule\end{tabularx}\end{table}
+\begin{equation}Item equation: x + y = 270\end{equation}
+\begin{equation}Cost equation: 5x + 40y = 2400\end{equation}
+\begin{equation}Elimination: 35y = 1050, so y = 30 and x = 240\end{equation}
+\begin{equation}Table packs required: ceiling(30 / 4) = 8 packs = 32 tables\end{equation}
+\begin{equation}Capacity: minimum(usable chairs, 8 x tables)\end{equation}
+\begin{equation}Policy B capacity: minimum(240, 256) = 240 seats\end{equation}
+\begin{equation}Policy C capacity: minimum(260, 256) = 256 seats\end{equation}
+\begin{equation}Pack premium: 80 / 2400 x 100 = 3.3 percent\end{equation}
+\begin{equation}Expected shortfall, Policy C: 0.25 x 8 = 2 guests\end{equation}
+
+\section*{Declarations}
+\addcontentsline{toc}{section}{Declarations}
+\paragraph{Ethics} No human participants, animals or personal data were involved; the association, supplier, prices, pack sizes and attendance scenarios are invented teaching constructions declared as such in the text, and no real festival or supplier was studied.
+\paragraph{Funding} No external funding was received for this article.
+\paragraph{Conflict of Interest} The author declares no conflict of interest.
+\paragraph{Data Availability} All sources used are cited in the reference list and are publicly available; the invented scenario, tables and calculations are fully stated in the text.
+\paragraph{Author Contributions} The author conceived, wrote and revised the article.
+\paragraph{License} CC BY 4.0
+
+\small\raggedright
+\renewcommand{\refname}{References}
+\begin{thebibliography}{99}
+\setlength{\itemsep}{3pt}\setlength{\parskip}{0pt}
+\bibitem{ref1} Lay, D. C.; Lay, S. R.; McDonald, J. J. (2021). Linear Algebra and Its Applications. \textit{Pearson}. \url{https://www.pearson.com/}
+\bibitem{ref2} Anton, H.; Kaul, A. (2019). Elementary Linear Algebra. \textit{Wiley}. \url{https://www.wiley.com/}
+\bibitem{ref3} Taha, H. A. (2017). Operations Research: An Introduction. \textit{Pearson}. \url{https://www.pearson.com/}
+\bibitem{ref4} Silver, E. A.; Pyke, D. F.; Thomas, D. J. (2017). Inventory and Production Management in Supply Chains. \textit{Taylor \& Francis}. \url{https://www.tandfonline.com/}
+\bibitem{ref5} Hillier, F. S.; Lieberman, G. J. (2021). Introduction to Operations Research. \textit{McGraw Hill}. \url{https://www.mheducation.com/}
+\bibitem{ref6} Chopra, S. (2019). Supply Chain Management: Strategy, Planning, and Operation. \textit{Pearson}. \url{https://www.pearson.com/}
+\bibitem{ref7} Bertsimas, D.; Tsitsiklis, J. N. (1997). Introduction to Linear Optimization. \textit{Athena Scientific}. \url{https://www.athenasc.com/}
+\bibitem{ref8} Vanderbei, R. J. (2020). Linear Programming: Foundations and Extensions. \textit{Springer}. \url{https://link.springer.com/}
+\bibitem{ref9} Brasil. Ministerio da Educacao (2018). Base Nacional Comum Curricular. \textit{Ministerio da Educacao}. \url{https://www.gov.br/mec/}
+\bibitem{ref10} Winston, W. L. (2004). Operations Research: Applications and Algorithms. \textit{Cengage}. \url{https://www.cengage.com/}
+\end{thebibliography}
+\end{document}
