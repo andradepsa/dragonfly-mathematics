@@ -1,0 +1,299 @@
+{
+  "title": "Plaza Basketball Two-Point and Three-Point Baskets: Integer Solutions and Ambiguity",
+  "slug": "plaza-basketball-two-three-point-baskets-integer-solutions-ambiguity-mathematics",
+  "discipline": "Mathematics",
+  "bncc": "EM13MAT301",
+  "journal": "Dragonfly Journal of Mathematics",
+  "author": "Paulo Sérgio de Andrade",
+  "orcid": "0009-0007-6299-2008",
+  "language": "en",
+  "published_at": "2026-12-26T15:53:59Z",
+  "article_type": "theoretical",
+  "abstract": "A plaza basketball scoreboard can hide more arithmetic than it reveals. The objective is to determine when two-point and three-point baskets can be recovered from a final score. The method treats made two-point baskets and made three-point baskets as integer unknowns. It compares three invented tournament games under three information levels. Results show that total points alone leave fifteen possible basket pairs for an 87-point game. Adding the total number of made baskets makes the solution unique. That game then contains twenty-seven two-point baskets and eleven three-point baskets. Hidden free throws reopen the ambiguity, because each free throw replaces one three-point basket in the reconstruction. Twelve hidden free throws make the same record impossible under the stated basket count. The conclusion is that a score becomes evidence only when its counting rules are recorded. This contribution offers a new approach for teaching simultaneous equations through feasibility, parity, exchange moves, and scorekeeper audit checks.",
+  "keywords": [
+    "simultaneous equations",
+    "integer solutions",
+    "basketball scoring",
+    "ambiguity",
+    "mathematical modelling"
+  ],
+  "classification": [
+    "Mathematics Education",
+    "Algebra and Modelling"
+  ],
+  "sections": [
+    {
+      "title": "Introduction",
+      "text": "A neighbourhood plaza tournament ends with a number on a small scoreboard. Spectators remember the final score long after individual plays have faded. They may also remember that one team shot boldly from long range. Memory, however, is not the same as a recoverable record. This article asks what a final basketball score can prove. It also asks what that score merely suggests without proving. The distinction matters in classrooms, local leagues, and informal disputes. A confident reconstruction can be arithmetically neat and still be unjustified.\n\nThe problem is deliberately narrow, and that narrowness is its strength. Only made two-point baskets and made three-point baskets enter the base model. Free throws are first excluded, then introduced as a hidden complication. The question is whether totals determine the two unknown counts. Sometimes they do, and sometimes many integer pairs fit perfectly. That contrast turns a routine simultaneous-equations exercise into an audit problem. Students must decide not only how to solve, but whether solving is licensed.\n\nBasketball analytics usually begins with richer event data than a final score. Shot location, possession outcome, and defensive position can all be modelled [1]. A plaza scorekeeper may record none of those details. The mathematical issue therefore precedes any sophisticated performance model. Before estimating skill, one must know which counts the record identifies. Identification is a logical property, not a matter of sporting intuition. The present analysis isolates that property in its simplest scoring form.\n\nThree invented games supply the numerical laboratory for the argument. Game A ends with 87 points from 38 made baskets. Game B ends with 64 points from 29 made baskets. Game C ends with 102 points from 44 made baskets. Every team, score, and basket count here is a teaching construction. No real tournament, player, or scorekeeper was observed. The invented status is stated openly so that no false empirical claim enters.\n\nA first glance may suggest that 87 points already reveal the shooting mix. That impression is false when basket count is unknown. Fifteen different pairs of two-point and three-point baskets produce 87 points. One extreme uses no two-point baskets and twenty-nine three-point baskets. Another extreme uses forty-two two-point baskets and one three-point basket. Both extremes satisfy the points equation exactly. Sporting plausibility may reject them, but arithmetic alone cannot.\n\nAdding made baskets changes the logical situation completely. Two totals now give two independent linear equations for two unknowns. The solution becomes unique whenever the record is feasible. For Game A, the unique pair is twenty-seven and eleven. Those counts produce 54 points from two-point baskets. They also produce 33 points from three-point baskets. The sum returns the recorded 87 points without remainder.\n\nUniqueness still depends on an assumption that is easy to forget. The base reconstruction assumes that free throws contributed no points. If free throws are hidden inside the final score, uniqueness collapses again. Each hidden free-throw point shifts the reconstructed basket mix by one step. Eleven hidden free throws would leave no three-point baskets at all. Twelve hidden free throws would make the stated record impossible. A scorekeeper who omits free throws therefore changes the mathematics, not merely the archive.\n\nMathematical modelling requires such assumptions to be made visible and testable [2]. International assessment likewise values formulation and interpretation, not calculation alone [3]. The plaza scoreboard offers a compact setting for both demands. Learners formulate variables, solve a system, and then interrogate its warrant. They also meet parity, bounds, integer feasibility, and sensitivity to recording error. This contribution extends a familiar textbook task into a lesson about evidence. Its new approach is to treat ambiguity itself as the main object of study.\n\nThe argument proceeds through theory, method, and worked discussion. Theoretical background explains linear systems, Diophantine restrictions, and identification. The approach defines variables, feasibility bounds, exchange moves, and audit checks. Development then reconstructs the three games and stresses every assumption. Sensitivity cases cover hidden free throws and one-unit recording errors. The conclusion returns to scorekeeping practice and classroom use. Throughout, exact arithmetic is separated from plausible sporting storytelling.\n\nA scoreboard compresses a whole afternoon into two totals. Compression is useful for spectators who only need the winner. It is dangerous for anyone reconstructing how points were produced. The same compression appears in school reports and public statistics. Averages hide distributions, and totals hide their components. Basketball scoring makes that general lesson unusually concrete. Two basket values are enough to create genuine non-uniqueness. One extra recorded total is enough to remove it.\n\nThe plaza setting matters because records there are often fragile. A volunteer may keep score on paper between conversations. Another volunteer may photograph only the final board. Later, nobody can say whether free throws were counted separately. The mathematics then inherits the weakness of the archive. Better equations cannot repair missing columns after the event. Prevention at recording time is cheaper than reconstruction afterwards. That practical moral motivates the audit checklist developed below.\n\nStudents often meet simultaneous equations as a purely mechanical routine. They eliminate a variable, substitute back, and box the answer. The routine rarely asks whether the data determine an answer. It also rarely asks whether the answer could describe reality. Negative baskets expose the second omission immediately. Multiple feasible pairs expose the first omission just as clearly. Both checks belong inside competent algebraic work [4].\n\nThe central claim can be stated without any sporting expertise. Points alone determine a family, not a basket mix. Points with made baskets determine one mix under stated assumptions. Hidden free throws turn that mix back into a family. Impossible totals reveal inconsistency rather than a strange team. These four statements organise everything that follows. Each one is proved by elementary algebra and integer constraints."
+    },
+    {
+      "title": "Theoretical Background",
+      "text": "Let x denote the number of made two-point baskets. Let y denote the number of made three-point baskets. Both variables must be nonnegative integers in any real game. The points equation is 2x plus 3y equals T. Here T denotes total points from field baskets in the base model. The basket equation is x plus y equals B. Here B denotes the total number of made field baskets.\n\nTwo equations in two unknowns usually suggest one intersection point. The coefficient matrix has rows one-one and two-three. Its determinant equals three minus two, hence one. A determinant of one has a useful integer consequence. Integer totals then produce integer solutions automatically. No fractional basket can arise from the algebra itself. Feasibility can still fail through negative reconstructed counts.\n\nSolving the system gives two compact reconstruction formulas. Subtracting twice the basket equation from the points equation isolates y. The result is y equals T minus 2B. Substitution then gives x equals 3B minus T. These formulas expose the meaning of each total. Every basket contributes a baseline of two points. Each three-point basket adds exactly one extra point beyond that baseline.\n\nThe baseline interpretation is pedagogically valuable because it explains the algebra. Start by imagining that every made basket scored two points. That imaginary total is 2B points. The excess of the real total over 2B counts three-point baskets. Each such basket explains one excess point, never more. Conversely, 3B imagines that every basket scored three points. The shortfall from that ceiling counts two-point baskets.\n\nFeasibility requires both reconstructed counts to be nonnegative. The condition y nonnegative means T is at least 2B. The condition x nonnegative means T is at most 3B. Thus average points per made basket must lie between two and three. An average outside that interval proves a recording or modelling error. It cannot describe made two-point and three-point baskets alone. This simple interval check should precede any detailed reconstruction.\n\nRemoving the basket total leaves one Diophantine equation in two unknowns. The equation 2x plus 3y equals T can have many solutions. Nonnegativity and integrality restrict them to a finite lattice segment. Successive solutions follow a rigid exchange pattern. Increasing x by three and decreasing y by two preserves points. Three two-point baskets and two three-point baskets both yield six points. That exchange move generates the whole ambiguity family.\n\nParity supplies another necessary condition for the points-only problem. Since 2x is even, T and 3y share the same parity. Therefore T and y have the same parity as each other. For an odd total, the number of three-point baskets is odd. For an even total, that number is even. Parity halves the candidate values before bounds are even applied. It does not, by itself, select a unique pair.\n\nCompetence in mathematics includes representing, reasoning, and validating beyond routine procedures [4]. Statistical literacy similarly asks what a number can legitimately support [5]. A final score is a summary statistic with a hidden generating process. Treating it as complete evidence confuses summary with record. The equations make the missing information visible in algebraic form. They also show exactly which extra total restores identification.\n\nBasketball research often models possessions as stochastic processes with spatial detail [6]. Defensive skill can likewise be characterised through court geometry [7]. Those richer models assume event records far beyond a plaza scoreboard. Their sophistication does not rescue an unidentified aggregate. If two basket mixes generate the same observed total, data alone cannot separate them. Prior beliefs about shooting style may rank the mixes. Ranking by plausibility, however, is not the same as proof.\n\nIdentification language clarifies the three information levels studied here. Points alone identify only a family of feasible integer pairs. Points plus made baskets identify one pair, subject to assumptions. Points plus baskets plus hidden free throws identify a shifted family. Each level answers a different question with different certainty. Confusing those levels produces false precision in reports and lessons. Naming the level is therefore part of stating the result.\n\nThe exchange move also explains why ambiguity grows with scoring volume. Larger totals admit more six-point exchanges between basket types. Roughly one solution appears for every six points of total. Boundary effects and parity adjust that rough count slightly. A low-scoring game may occasionally have a unique points-only solution. High-scoring games almost never do without extra information. Scale thus weakens, rather than strengthens, reconstruction from points alone.\n\nThe determinant being one deserves a moment of attention. Many textbook systems produce fractional solutions from integer data. Here the geometry of scoring prevents that outcome. Basket count and point total differ by exactly the three-point count. That difference is visibly an integer before any solving begins. Likewise, triple basket count minus points counts two-point baskets. The formulas are therefore interpretations, not algebraic accidents.\n\nGraphically, each equation describes a line in the count plane. The basket line falls with slope negative one. The points line falls with slope negative two thirds. Their intersection is the unique reconstructed pair. Nonnegativity restricts attention to the first quadrant. Integrality restricts attention to lattice points inside it. Points alone leave every lattice point on one sloping line.\n\nThe exchange move is the lattice step along the points line. Moving three units right and two units down preserves points. No smaller positive integer step preserves the same total. That minimality explains why solutions are evenly spaced. It also explains why basket count changes by exactly one. Each exchange trades three makes for two makes. Scoring efficiency per make rises as three-point share rises.\n\nBounds can sometimes restore uniqueness without a basket total. Suppose a short game cannot contain more than twenty makes. That external cap would cut the Game A family sharply. Pairs with basket totals above twenty would be excluded. Several pairs would still remain within the cap. A tighter cap might leave exactly one survivor. The surviving uniqueness would depend on the cap, not points alone.\n\nBayesian language offers another way to describe the same caution. A prior distribution over basket mixes can weight feasible pairs. The points total then updates those prior weights. Posterior probability may concentrate on plausible interior pairs. That concentration still reflects assumptions imported from outside. Shot-selection research shows how strongly context shapes choices [1]. Honest reporting should separate prior belief from recorded evidence."
+    },
+    {
+      "title": "Approach",
+      "text": "The method uses three invented games with contrasting scoring profiles. Game A records 87 points and 38 made baskets. Game B records 64 points and 29 made baskets. Game C records 102 points and 44 made baskets. The values were chosen for transparent arithmetic and varied averages. They are not measurements from any observed competition. All conclusions concern the stated constructions and the general formulas.\n\nStep one defines variables and writes both governing equations. Step two checks the feasibility interval from 2B to 3B. Step three applies the reconstruction formulas for x and y. Step four verifies the pair in both original equations. Step five removes the basket total and enumerates ambiguity. Step six introduces hidden free throws and recording errors. This protocol separates solving, checking, and stress-testing into distinct acts.\n\nEnumeration of points-only solutions follows the exchange move systematically. A starting feasible pair is found from parity and bounds. Repeated exchanges then generate every other feasible pair. Each exchange adds three two-point baskets and removes two three-point baskets. The reverse exchange moves in the opposite direction. Enumeration stops when either count would become negative. Completeness follows because every solution differs by whole exchanges.\n\nFree throws enter through an additional nonnegative integer variable f. The extended points equation becomes 2x plus 3y plus f equals T. The basket equation still counts only made field baskets. For fixed T and B, each admissible f gives one pair. Increasing f by one decreases y by one. It simultaneously increases x by one to preserve basket count. Admissibility ends when y would fall below zero.\n\nRecording-error analysis perturbs one recorded total at a time. A one-basket overcount changes both reconstructed counts in opposite directions. A one-point overcount changes them by one each, oppositely signed. These sensitivities follow directly from the reconstruction formulas. They show which scorekeeper errors are most damaging. They also reveal when an error creates an impossible record. Impossible records are useful because they announce their own inconsistency.\n\nProblem solving includes monitoring whether a plan still fits the situation [8]. Word problems can mislead when solvers ignore realistic constraints [9]. The present protocol therefore treats constraints as data, not decoration. Nonnegativity, integrality, parity, and scoring rules all carry information. A pair that solves an equation but violates a constraint is rejected. That rejection is a mathematical result, not a failure of method.\n\nComparison across games uses shares as well as raw counts. Three-point basket share divides y by total made baskets B. Three-point point share divides 3y by total points T. The second share always exceeds the first when both types occur. Each three-point basket carries extra scoring weight. Reporting both shares prevents a common interpretive slip. Basket mix and point contribution are related, but they are not identical.\n\nNo attempt data are invented, and none are needed for identification. Made baskets alone cannot reveal shooting percentages or shot quality. A team may make eleven three-point baskets from twelve attempts. It may instead make eleven from forty attempts. Both histories share the same made-basket reconstruction. Efficiency claims would require attempts, locations, and defensive context. The analysis therefore refuses conclusions that its variables cannot support.\n\nAudit criteria are stated before results are interpreted. A valid record must satisfy both equations with nonnegative integers. A complete record must state whether free throws are included. A transparent report must name its information level explicitly. A classroom answer must show verification, not only a final pair. These criteria convert arithmetic into accountable scorekeeping practice. They also give students a checklist for judging reconstructions.\n\nEnumeration was checked by direct substitution for every listed pair. Each pair was tested against the points equation first. Basket totals were then computed independently from the pair. Endpoint pairs were checked for nonnegativity and parity. Interior pairs were checked against the exchange spacing. This double checking guards against off-by-one enumeration errors. Small integer problems reward such elementary verification habits.\n\nShare calculations use exact fractions before decimal rounding. Game A three-point basket share is eleven thirty-eighths. Its three-point point share is thirty-three eighty-sevenths. Percentages in the discussion round those fractions to one decimal. Rounding never feeds back into any reconstruction step. Counts remain integers throughout the logical argument. Decimals serve comparison only, never identification.\n\nSensitivity analysis varies one input while holding others fixed. That isolation attributes each change to a single cause. Basket overcount, point overcount, and hidden free throws differ. Their effects have different signs and magnitudes. Comparing them tells scorekeepers where care matters most. It also tells teachers which error to simulate first. A single simulated error can reveal the whole formula structure.\n\nThe audit criteria were applied to the invented records themselves. Each base record satisfies both equations with nonnegative integers. Each record states that free throws are initially excluded. Each result names the information level supporting it. Verification accompanies every reconstructed pair in the discussion. The constructions therefore model the practice they recommend. Method and message remain consistent throughout the article."
+    },
+    {
+      "title": "Development and Discussion",
+      "text": "Game A reconstructs uniquely under the base assumptions. Here T equals 87 and B equals 38. The three-point count is 87 minus 76, giving eleven. The two-point count is 114 minus 87, giving twenty-seven. Verification gives 54 plus 33 equals 87 points. Basket verification gives twenty-seven plus eleven equals 38. The result is exact, integral, and feasible.\n\nGame B gives a quieter scoring profile under the same method. Here T equals 64 and B equals 29. The three-point count is 64 minus 58, giving six. The two-point count is 87 minus 64, giving twenty-three. Verification gives 46 plus 18 equals 64 points. Basket verification gives twenty-three plus six equals 29. Fewer long-range baskets explain the lower average per make.\n\nGame C is the highest-scoring construction in the set. Here T equals 102 and B equals 44. The three-point count is 102 minus 88, giving fourteen. The two-point count is 132 minus 102, giving thirty. Verification gives 60 plus 42 equals 102 points. Basket verification gives thirty plus fourteen equals 44. Volume and long-range share rise together in this case.\n\nAcross the three games, totals reach 253 points and 111 baskets. Combined two-point baskets number eighty, contributing 160 points. Combined three-point baskets number thirty-one, contributing 93 points. The combined check gives 160 plus 93 equals 253. Three-point baskets form 27.9 percent of all makes. They nevertheless supply 36.8 percent of all points. That gap quantifies the extra weight of long-range success.\n\nIndividual shares sharpen the comparison between the invented games. In Game A, three-point baskets are 28.9 percent of makes. They supply 37.9 percent of the 87 points. In Game B, the corresponding shares are 20.7 and 28.1 percent. In Game C, they rise to 31.8 and 41.2 percent. The ordering by basket share matches ordering by point share. Magnitudes differ because each three-point make carries one extra point.\n\nAverage points per made basket summarises each profile in one number. Game A averages about 2.289 points per make. Game B averages about 2.207 points per make. Game C averages about 2.318 points per make. Each average lies strictly between two and three. Each therefore passes the feasibility interval check. The excess over two equals the three-point share of makes.\n\nRemoving basket totals destroys uniqueness in every game studied. Game A then admits fifteen feasible integer pairs. They run from zero and twenty-nine to forty-two and one. Basket totals across that family run from 29 to 43. Game B admits eleven pairs under points alone. Game C admits eighteen pairs under the same restriction. Higher scoring brings more exchange steps and wider ambiguity.\n\nThe fifteen Game A pairs deserve explicit inspection. Successive pairs add three two-point baskets each step. They simultaneously subtract two three-point baskets each step. Points remain fixed because six points replace six points. Basket count rises by one at every exchange step. The reconstructed pair sits inside the family, not at an endpoint. Nothing in the points total marks that interior position as special.\n\nParity explains the spacing of the Game A family. The total 87 is odd, so y must be odd. Feasible y values descend from twenty-nine to one by twos. Corresponding x values ascend from zero to forty-two by threes. Fifteen odd values of y produce fifteen feasible pairs. A solver who ignores parity may test impossible candidates. A solver who uses parity still faces genuine ambiguity.\n\nSporting plausibility can narrow the family without proving a member. A plaza team rarely makes twenty-nine three-point baskets and nothing else. It also rarely makes forty-two two-point baskets in one short game. Realistic ranges for basket volume would exclude both extremes. Such ranges are external assumptions, however, and must be declared. Modern basketball modelling makes its assumptions explicit for this reason [10]. Hidden plausibility judgements are where false certainty usually enters.\n\nHidden free throws produce a second, subtler ambiguity family. Suppose Game A truly included f free-throw points. Field-basket points would then equal 87 minus f. With 38 field baskets, y would equal eleven minus f. Correspondingly, x would equal twenty-seven plus f. Each free throw replaces one reconstructed three-point basket. It also adds one reconstructed two-point basket to preserve makes.\n\nThat shift remains feasible only for f from zero to eleven. At f equals eleven, the reconstruction gives thirty-eight and zero. Every made field basket would then be a two-point basket. At f equals twelve, y would become negative one. The record would contradict its own stated basket count. Impossibility is therefore diagnostic information for the scorekeeper. It signals that at least one recorded total or assumption is wrong.\n\nA plausible free-throw range still leaves several reconstructions open. If f lay between four and eight inclusive, five pairs remain. Three-point baskets would number from seven down to three. Two-point baskets would number from thirty-one to thirty-five. Reporting one pair from that range would overstate knowledge. Reporting the family states exactly what the record supports. Interval honesty is preferable to decorative precision.\n\nRecording errors propagate through the formulas in predictable ways. Overcounting baskets by one decreases y by one. The same error increases x by two. Overcounting points by one increases y by one. That error decreases x by one instead. Basket-count errors are therefore more distorting than point errors. Scorekeepers should recount makes with particular care after fast sequences.\n\nBoundary proximity determines whether errors announce themselves. Game B has only six reconstructed three-point baskets. A seven-basket overcount would drive y below zero. Smaller errors would pass silently into a wrong reconstruction. Game C has fourteen three-point baskets and more slack. Its record tolerates larger basket overcounts before impossibility appears. Robustness thus depends on distance from the feasibility boundary.\n\nAttempts remain entirely unidentified by made-basket totals. Spatial shot models use locations to evaluate attempt quality [11]. A final score contains no location or attempt information. Eleven made three-point baskets could reflect excellent shooting. They could equally reflect persistent low-percentage attempts. The reconstruction cannot distinguish efficiency from volume. Any coaching conclusion needs attempt data beyond the scoreboard.\n\nClassroom use can exploit each information level in sequence. Learners first solve the two-equation system for Game A. They then delete the basket total and enumerate alternatives. Next they hide free throws inside the same final score. Finally they design a score sheet that prevents ambiguity. That sequence teaches solving, proving non-uniqueness, and improving records. It also aligns simultaneous equations with critical reading of summaries [12].\n\nA minimal audit-ready score sheet needs only four columns. Columns record two-point makes, three-point makes, and free-throw points. A fourth column checks the computed total against the scoreboard. Basket count can be derived, but recording it adds redundancy. Redundancy is valuable because inconsistent totals expose mistakes immediately. The checksum relation is 2x plus 3y plus f equals T. One line of arithmetic protects the whole archive.\n\nThe findings also warn against overreading historical plaza results. Old reports often preserve final scores without basket details. Reconstructing shooting style from those scores is generally unjustified. At most, parity and bounds restrict the possible mixes. Claims about long-range reliance need contemporary play records. Mathematical restraint protects local sporting history from invented detail. Absence of evidence should remain visible in the retelling.\n\nGame B illustrates how a modest three-point count behaves. Six three-point baskets contribute eighteen of sixty-four points. Twenty-three two-point baskets contribute the remaining forty-six points. The team profile leans toward interior or mid-range scoring. That description concerns made baskets only, not attempts. A low make share could accompany many missed long shots. Coaching interpretation would need the missing attempt record [10].\n\nGame C shows the opposite profile at higher volume. Fourteen three-point baskets contribute forty-two points. Thirty two-point baskets contribute sixty further points. Long-range makes supply over two fifths of scoring. Such a profile would interest any opposing coach. Yet attempt counts could still overturn an efficiency judgement. Volume of makes is not accuracy, however striking it looks.\n\nComparing Games B and C exposes two separate differences. Game C has fifteen more made baskets than Game B. It also has eight more three-point baskets. Total points differ by thirty-eight between the games. Fifteen extra makes explain at least thirty points. Eight extra three-point makes explain eight further points. Decomposition separates volume effects from mix effects cleanly.\n\nA similar decomposition compares Game A with Game B. Game A has nine more made baskets overall. It has five more three-point baskets than Game B. The point gap is twenty-three points in total. Nine extra makes contribute a baseline of eighteen points. Five extra three-point makes add five further points. Baseline-plus-excess reasoning works for differences as well as totals.\n\nThe points-only families differ in width for a clear reason. Game C scores 102 points, admitting eighteen exchange positions. Game B scores 64 points, admitting eleven positions. Width grows roughly with total divided by six. Boundary parity shifts the exact count by at most one. Bigger spectacles therefore leave weaker retrospective evidence. That counterintuitive result is worth stating to students explicitly.\n\nEndpoint pairs also reveal what points alone cannot exclude. Game C could arise from thirty-four three-point baskets alone. It could equally arise from fifty-one two-point baskets alone. Neither extreme resembles ordinary plaza basketball. Both satisfy the points equation with nonnegative integers. Rejecting them requires knowledge beyond the final score. The rejection may be sensible, but it is not deduction.\n\nFree-throw ambiguity has a different geometry from exchange ambiguity. Exchange moves change basket count while preserving points. Free-throw shifts preserve basket count while changing field points. The first family spreads across many basket totals. The second family stays at one basket total. Both families are one-dimensional integer sequences. Their directions in the count plane are visibly different.\n\nThat geometric contrast helps students classify missing information. Missing basket count leaves movement along the points line. Missing free-throw count leaves movement along the basket line. Each missing total frees exactly one direction of variation. Recording both totals pins the intersection point. Recording neither total leaves a two-dimensional region. Information accounting becomes geometry rather than slogans.\n\nError sensitivity can be read from the same picture. A basket overcount shifts the basket line outward. The intersection slides two steps in one coordinate. A point overcount shifts the points line instead. Its intersection slides only one step per coordinate. Steeper consequences follow from the basket-line shift. Scorekeeping attention should follow that mathematical asymmetry.\n\nHistorical caution extends beyond plaza tournaments to published summaries. Newspapers may report scores without basket-type breakdowns. Later writers may infer styles from those bare totals. The present families show how weak such inference is. Parity and bounds are usually the strongest available claims. Anything stronger needs contemporary records or declared assumptions. Restraint preserves credibility when archives are thin.\n\nThe classroom sequence can end with students auditing each other. One group designs a score sheet for a fictional game. Another group tries to reconstruct ambiguous records from it. Missing columns become visible through failed reconstruction attempts. Students then revise the sheet until reconstruction succeeds. Design, attack, and revision teach identification experientially. That cycle mirrors good modelling practice in miniature [2]."
+    },
+    {
+      "title": "Conclusion",
+      "text": "The plaza scoreboard example now yields a clear general lesson. The objective was to determine when two-point and three-point baskets can be recovered. The method treated both basket counts as integer unknowns. It compared three invented tournament games under three information levels. Results show that total points alone leave fifteen possible pairs. That ambiguity concerns the 87-point game without a basket count. Adding made baskets makes the reconstruction unique and verifiable.\n\nThe unique Game A pair contains twenty-seven two-point baskets. It also contains eleven three-point baskets. Those baskets produce 54 and 33 points respectively. Hidden free throws reopen ambiguity in a controlled way. Each free throw replaces one three-point basket in reconstruction. Twelve hidden free throws make the stated record impossible. Counting rules therefore belong inside every reported result.\n\nFeasibility, parity, and exchange moves explain the whole structure. Average points per make must lie between two and three. Odd totals require an odd number of three-point baskets. Six-point exchanges generate every points-only alternative systematically. Basket-count errors distort reconstruction more than point errors. Attempts and efficiency remain unidentified by made baskets alone. Each limitation follows from the equations, not from opinion.\n\nThe conclusion is that a score becomes evidence only with its rules. Scorekeepers should record basket types and free throws separately. A checksum should verify the final total before publication. Teachers should ask whether reconstruction is licensed before solving. Students should report families when uniqueness is unavailable. This contribution offers a new approach to simultaneous equations. It teaches exact solving together with intellectual honesty about ambiguity.\n\nThree invented games carried the whole argument without empirical pretence. Game A showed uniqueness once baskets joined points. Game B showed a quieter mix with six long-range makes. Game C showed volume and long-range share rising together. Combined totals verified cleanly across all three constructions. Shares separated basket mix from point contribution throughout. Every number remained traceable to stated invented inputs.\n\nThe broader lesson concerns summaries in everyday quantitative life. A total rarely announces how its components were counted. Asking for the counting rule is a mathematical act. It can prevent false precision in sport, school, and administration. Simultaneous equations then become tools for judging evidence. That judgement is the real contribution of this plaza example. Exact answers matter most when their warrant is equally exact.\n\nPractical recommendations follow directly from the reconstruction formulas. Record two-point makes in their own column every game. Record three-point makes beside them, never merged into points. Record free-throw points separately from field-basket points. Check the checksum before players leave the plaza. Photograph the completed sheet rather than only the scoreboard. Those five habits cost almost nothing to maintain. They preserve exactly the information future reconstruction requires.\n\nTeachers can reuse the same numbers across several lessons. A first lesson solves the simultaneous system directly. A second lesson enumerates the points-only ambiguity family. A third lesson hides free throws and tests feasibility. A fourth lesson simulates scorekeeper errors and audits records. Each lesson revisits familiar numbers with a sharper question. Repetition of context supports progression of reasoning. Students learn that harder questions need not mean bigger numbers.\n\nOne final caution concerns confidence after successful verification. A checksum can pass while both totals share one mistake. Independent recounting by a second volunteer reduces that risk. Statistical literacy includes asking who produced each number [5]. Provenance is part of data quality, even on a plaza. A named scorekeeper and a dated sheet strengthen trust. Small administrative details protect large later conclusions from doubt.\n\nFuture plaza records could also include attempts by basket type. Attempts would support accuracy rates for each scoring zone. Locations would support still richer spatial analysis of shooting. Those additions should not obscure the basic identification lesson. Made-basket counts come first in any dependable archive. Fancy analysis built on ambiguous totals remains ambiguous. Order of recording matters as much as sophistication afterwards."
+    }
+  ],
+  "tables": [
+    {
+      "caption": "Invented plaza games reconstructed from points and made baskets.",
+      "source": "Invented teaching games stated in this article; counts follow y = T - 2B and x = 3B - T.",
+      "rows": [
+        [
+          "Game",
+          "Points T",
+          "Baskets B",
+          "Two-point x",
+          "Three-point y",
+          "Points per make"
+        ],
+        [
+          "A",
+          "87",
+          "38",
+          "27",
+          "11",
+          "2.289"
+        ],
+        [
+          "B",
+          "64",
+          "29",
+          "23",
+          "6",
+          "2.207"
+        ],
+        [
+          "C",
+          "102",
+          "44",
+          "30",
+          "14",
+          "2.318"
+        ],
+        [
+          "Total",
+          "253",
+          "111",
+          "80",
+          "31",
+          "2.279"
+        ]
+      ]
+    },
+    {
+      "caption": "Ambiguity when only total points are known.",
+      "source": "Exact enumeration of nonnegative integer solutions of 2x + 3y = T stated in this article.",
+      "rows": [
+        [
+          "Game",
+          "Points only",
+          "Feasible pairs",
+          "First pair (x, y)",
+          "Last pair (x, y)"
+        ],
+        [
+          "A",
+          "87",
+          "15",
+          "(0, 29)",
+          "(42, 1)"
+        ],
+        [
+          "B",
+          "64",
+          "11",
+          "(2, 20)",
+          "(32, 0)"
+        ],
+        [
+          "C",
+          "102",
+          "18",
+          "(0, 34)",
+          "(51, 0)"
+        ]
+      ]
+    },
+    {
+      "caption": "Hidden free throws in Game A with 87 points and 38 field baskets.",
+      "source": "Exact calculation from y = 11 - f and x = 27 + f stated in this article.",
+      "rows": [
+        [
+          "Free throws f",
+          "Two-point x",
+          "Three-point y",
+          "Status"
+        ],
+        [
+          "0",
+          "27",
+          "11",
+          "Feasible"
+        ],
+        [
+          "4",
+          "31",
+          "7",
+          "Feasible"
+        ],
+        [
+          "8",
+          "35",
+          "3",
+          "Feasible"
+        ],
+        [
+          "11",
+          "38",
+          "0",
+          "Boundary"
+        ],
+        [
+          "12",
+          "39",
+          "-1",
+          "Impossible"
+        ]
+      ]
+    }
+  ],
+  "equations": [
+    "Points equation: 2x + 3y = T",
+    "Basket equation: x + y = B",
+    "Reconstruction: y = T - 2B and x = 3B - T",
+    "Feasibility interval: 2B <= T <= 3B",
+    "Exchange move: (x, y) -> (x + 3, y - 2) preserves 2x + 3y",
+    "Game A: y = 87 - 76 = 11 and x = 114 - 87 = 27",
+    "Hidden free throws: 2x + 3y + f = T, with y = 11 - f in Game A",
+    "Scorekeeper checksum: 2x + 3y + f = T"
+  ],
+  "references": [
+    {
+      "authors": "Skinner, B.",
+      "year": 2012,
+      "title": "The Problem of Shot Selection in Basketball",
+      "source": "PLOS ONE",
+      "url": "https://journals.plos.org/",
+      "database": "plos one",
+      "source_site": "https://journals.plos.org/"
+    },
+    {
+      "authors": "Blum, W.; Niss, M.",
+      "year": 1991,
+      "title": "Applied Mathematical Problem Solving, Modelling, Applications, and Links to Other Subjects",
+      "source": "Educational Studies in Mathematics",
+      "url": "https://link.springer.com/",
+      "database": "springer",
+      "source_site": "https://link.springer.com/"
+    },
+    {
+      "authors": "OECD",
+      "year": 2023,
+      "title": "PISA 2022 Results (Volume I): The State of Learning and Equity in Education",
+      "source": "OECD Publishing",
+      "url": "https://www.oecd.org/",
+      "database": "oecd",
+      "source_site": "https://www.oecd.org/"
+    },
+    {
+      "authors": "Niss, M.; Hojgaard, T.",
+      "year": 2019,
+      "title": "Mathematical Competencies Revisited",
+      "source": "Educational Studies in Mathematics",
+      "url": "https://link.springer.com/",
+      "database": "springer",
+      "source_site": "https://link.springer.com/"
+    },
+    {
+      "authors": "Gal, I.",
+      "year": 2002,
+      "title": "Adults' Statistical Literacy: Meanings, Components, Responsibilities",
+      "source": "International Statistical Review",
+      "url": "https://www.wiley.com/",
+      "database": "wiley",
+      "source_site": "https://www.wiley.com/"
+    },
+    {
+      "authors": "Cervone, D.; D'Amour, A.; Bornn, L.; Goldsberry, K.",
+      "year": 2016,
+      "title": "A Multiresolution Stochastic Process Model for Predicting Basketball Possession Outcomes",
+      "source": "Journal of the American Statistical Association",
+      "url": "https://www.tandfonline.com/",
+      "database": "taylor francis",
+      "source_site": "https://www.tandfonline.com/"
+    },
+    {
+      "authors": "Franks, A.; Miller, A.; Bornn, L.; Goldsberry, K.",
+      "year": 2015,
+      "title": "Characterizing the Spatial Structure of Defensive Skill in Professional Basketball",
+      "source": "The Annals of Applied Statistics",
+      "url": "https://projecteuclid.org/",
+      "database": "project euclid",
+      "source_site": "https://projecteuclid.org/"
+    },
+    {
+      "authors": "Schoenfeld, A. H.",
+      "year": 1985,
+      "title": "Mathematical Problem Solving",
+      "source": "Academic Press",
+      "url": "https://www.sciencedirect.com/",
+      "database": "elsevier",
+      "source_site": "https://www.sciencedirect.com/"
+    },
+    {
+      "authors": "Verschaffel, L.; Greer, B.; De Corte, E.",
+      "year": 2000,
+      "title": "Making Sense of Word Problems",
+      "source": "Swets and Zeitlinger",
+      "url": "https://www.tandfonline.com/",
+      "database": "taylor francis",
+      "source_site": "https://www.tandfonline.com/"
+    },
+    {
+      "authors": "Terner, Z.; Franks, A.",
+      "year": 2021,
+      "title": "Modeling Player and Team Performance in Basketball",
+      "source": "Annual Review of Statistics and Its Application",
+      "url": "https://www.annualreviews.org/",
+      "database": "annual reviews",
+      "source_site": "https://www.annualreviews.org/"
+    },
+    {
+      "authors": "Miller, A. C.; Bornn, L.; Adams, R. P.; Goldsberry, K.",
+      "year": 2014,
+      "title": "Factorized Point Process Intensities: A Spatial Analysis of Professional Basketball",
+      "source": "arXiv",
+      "url": "https://arxiv.org/",
+      "database": "arxiv",
+      "source_site": "https://arxiv.org/"
+    },
+    {
+      "authors": "Watson, J. M.",
+      "year": 2006,
+      "title": "Statistical Literacy at School: Growth and Goals",
+      "source": "Lawrence Erlbaum Associates",
+      "url": "https://www.tandfonline.com/",
+      "database": "taylor francis",
+      "source_site": "https://www.tandfonline.com/"
+    }
+  ],
+  "declarations": {
+    "ethics": "No human participants, animals or personal data were involved; the plaza tournament, teams, scores and basket counts are invented teaching constructions declared as such in the text, and no real game or scorekeeper was studied.",
+    "funding": "No external funding was received for this article.",
+    "conflict_of_interest": "The author declares no conflict of interest.",
+    "data_availability": "All sources used are cited in the reference list and are publicly available; the invented inputs, tables and calculations are fully stated in the text.",
+    "author_contributions": "The author conceived, wrote and revised the article.",
+    "ai_use": "AI assistance was used in drafting, structuring and checking this article, including running the journal verification programs; the author reviewed the final text and remains responsible for its content.",
+    "license": "CC BY 4.0"
+  }
+}
