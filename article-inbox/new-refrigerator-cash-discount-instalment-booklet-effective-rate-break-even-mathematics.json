@@ -1,0 +1,335 @@
+{
+  "title": "A New Refrigerator in Cash or in the Instalment Booklet: The Hidden Effective Rate and the Break-Even Point",
+  "slug": "new-refrigerator-cash-discount-instalment-booklet-effective-rate-break-even-mathematics",
+  "discipline": "Mathematics",
+  "bncc": "EM13MAT203",
+  "journal": "Dragonfly Journal of Mathematics",
+  "author": "Paulo Sérgio de Andrade",
+  "orcid": "0009-0007-6299-2008",
+  "language": "en",
+  "published_at": "2026-12-26T15:40:36Z",
+  "article_type": "theoretical",
+  "abstract": "A refrigerator tag can show two prices for the same appliance. This article studies an invented store offer for one new refrigerator. The list price is 3,000 reais, with a 10 percent cash discount. Cash payment therefore costs 2,700 reais on the purchase day. The instalment booklet instead charges twelve monthly payments of 275 reais. The objective is to reveal the effective interest rate hidden between those prices. The approach discounts the instalments, solves for the monthly rate, and tests break-even points. Results show a booklet total of 3,300 reais, exactly 600 reais above the cash price. That gap equals 22.22 percent of the cash price, not a simple annual rate. The effective rate is 3.23 percent per month, or 46.5 percent per year. At a savings yield of 0.8 percent monthly, instalments have present value 3,134.62 reais. Cash still wins by 434.62 reais in present-value terms. Saving 275 reais monthly reaches the cash price only in the tenth month. The contribution is a new approach joining effective rate, liquidity, and waiting cost. The conclusion is that the booklet sells time and preserved reserves, never a cheaper refrigerator.",
+  "keywords": [
+    "compound interest",
+    "effective rate",
+    "instalment booklet",
+    "present value",
+    "break-even point",
+    "financial literacy"
+  ],
+  "classification": [
+    "Mathematics Education",
+    "Financial Mathematics"
+  ],
+  "sections": [
+    {
+      "title": "Introduction",
+      "text": "A refrigerator rarely fails on a convenient day. It hums, weakens, and then stops cooling food that a family cannot afford to lose. The replacement decision arrives under time pressure, often inside a bright store. A salesperson points at two numbers on the same tag. One number rewards immediate payment with a cash discount. The other number divides the purchase into monthly instalments in a payment booklet. Both numbers describe the same cold box, yet they do not describe the same financial contract. That difference is the problem examined here.\n\nThe invented offer is deliberately plain. The list price is 3,000 reais. Paying in cash gives a 10 percent discount, so the buyer pays 2,700 reais at once. Paying through the booklet means twelve monthly payments of 275 reais. The first payment falls due thirty days after delivery. No down payment is charged in this invented contract. The booklet total is therefore 3,300 reais. A quick subtraction already shows a 600-real gap. The harder question is what monthly interest rate that gap represents.\n\nThat question matters because percentages invite a classic error. Dividing 600 by 2,700 gives 22.22 percent over the whole year. Many buyers then read that figure as the annual interest rate. The reading is wrong, because the debt shrinks with every payment. Interest is charged on a falling balance, not on the original amount all year. Financial literacy research repeatedly finds compound growth to be a weak point for households [1] [2]. A refrigerator tag is exactly where that weakness becomes expensive. The instalment looks small while the rate stays invisible.\n\nInternational assessment work treats this kind of decision as core numeracy. Recent PISA reporting links financial literacy to choices under uncertainty and delayed payment [1]. The Brazilian BNCC skill behind this article asks students to use spreadsheets, budgets, and simple and compound interest. A store booklet gives those tools a concrete object. Every row of the spreadsheet answers a question a buyer actually faces. How much is still owed? How much of this payment is interest? What would settling early save? Those questions turn arithmetic into protection.\n\nThis article asks three linked questions. First, what effective monthly rate converts 2,700 reais today into twelve payments of 275 reais? Second, at what savings yield would the two options break even? Third, what does waiting and saving first cost a household whose old refrigerator is failing? The third question keeps the analysis honest. Cash is cheaper in present value, but cash may not exist in the drawer. Liquidity, the money available without panic, is a real constraint. Mathematics should price that constraint rather than pretend it away.\n\nThree ideas carry the argument. The first is present value, which translates future payments into today's reais. The second is the effective rate, which annualizes a monthly rate by compounding. The third is the break-even point, where two strategies cost exactly the same. Together they form a small decision kit. The kit fits on one spreadsheet page and needs no advanced software. It also exposes how longer terms can lower the monthly payment while raising the total. That trade-off is the booklet's main selling trick.\n\nReaders should keep one caution in mind throughout. Every price, yield, income, and energy figure here is invented for teaching. No real store, brand, or household was observed. The invented numbers were chosen so the arithmetic stays visible and checkable. Real contracts add fees, insurance, late charges, and credit conditions. Those additions would change the effective rate, usually upward. The method, however, travels unchanged to any real tag. Replace the numbers, keep the equations, and the hidden rate appears.\n\nA short preview of the headline numbers helps orientation. The booklet costs 600 reais more than cash in nominal terms. Its effective rate is 3.23 percent per month. Compounded over twelve months, that rate becomes 46.5 percent per year. A savings account yielding 0.8 percent monthly does not close the gap. Instalments still cost 434.62 reais more in present value. Saving first takes ten monthly deposits of 275 reais. During those ten months, the old refrigerator keeps wasting energy. Each fact will be derived, not merely asserted, below.\n\nThe contribution claimed here is modest but practical. Textbook interest exercises usually start from a stated rate and compute a payment. This article runs the calculation backwards, from payment to hidden rate. That reversal is a new approach for the classroom version of this theme. It mirrors what a careful buyer must do in the store. The tag states prices and payments, never the rate. Recovering the rate is therefore the mathematically honest move. It also creates a natural place to discuss reserves and waiting costs."
+    },
+    {
+      "title": "Theoretical Background",
+      "text": "Compound interest grows a balance by a fixed proportion each period. After one month at rate i, a debt of P becomes P times one plus i. After n months without payments, it becomes P times one plus i raised to n. The exponent is what separates compound from simple interest. Simple interest adds the same amount every month. Compound interest adds interest on interest already accumulated. Lusardi and Mitchell show that many adults underestimate this acceleration [2]. Underestimation is precisely what makes a booklet look harmless.\n\nAn annuity is a sequence of equal payments at equal intervals. Twelve payments of 275 reais form an ordinary annuity when each falls at month end. Its present value discounts every payment back to the purchase day. The first payment is divided by one plus i. The twelfth payment is divided by one plus i raised to twelve. Summing that geometric progression gives a compact formula. Present value equals the payment times one minus one plus i to the minus n, all divided by i. That single expression governs the whole article [3].\n\nThe effective rate is the rate that makes present value equal the cash price. It is found by solving the annuity equation for i. No elementary formula isolates i when n is twelve. A spreadsheet goal-seek, or patient trial, finds it numerically. The solution here is 3.2309 percent per month. Checking is easy: discounting twelve payments of 275 at that rate returns 2,700.00 reais. The check matters more than the search method. Any reader can verify the rate with the annuity formula alone.\n\nAnnualizing a monthly rate requires compounding, not multiplication. Multiplying 3.23 percent by twelve gives about 38.8 percent. That product understates the true annual burden. Compounding one plus 0.032309 to the twelfth power gives 46.5 percent. The gap between 38.8 and 46.5 is interest on interest within the year. Consumer credit disclosure rules exist largely to force this distinction [4]. A buyer comparing offers needs the effective annual figure. Monthly figures flatter every contract equally and therefore mislead.\n\nPresent value also supplies the fair comparison between cash and credit. Money kept in savings earns a yield while instalments are paid. Discounting instalments at that yield prices the credit option in today's reais. If the discounted total exceeds the cash price, cash is financially cheaper. If it falls below, credit is cheaper despite a higher nominal total. The discount rate is thus a personal parameter, not a universal constant. It reflects what the buyer's money would otherwise earn. That dependence is a feature, because households genuinely differ.\n\nThe break-even yield is the discount rate where both options tie. By construction, that yield equals the contract's effective rate. Here the tie occurs at 3.23 percent per month. A household earning more than that on its reserves could profit from the booklet. Almost no safe savings account pays such a yield. The break-even framing converts an abstract rate into a decision rule. Compare your yield with 3.23 percent monthly [5]. Below it, pay cash if cash exists. Above it, the booklet becomes the cheaper instrument.\n\nLiquidity adds a second theoretical layer beyond pure cost. An emergency reserve protects against job loss, illness, and broken appliances. Spending the reserve on a refrigerator converts safety into cold storage. Behavioural research shows households value accessible buffers beyond their yield [6]. That value is real even when it resists exact pricing. The analysis below therefore reports reserve levels beside present values. A decision can be financially dearer and still rationally chosen. Naming the premium paid for liquidity keeps that choice deliberate.\n\nWaiting is the third strategy, and it also has a price. Saving 275 reais monthly accumulates toward the cash price. Meanwhile the old refrigerator consumes extra electricity and risks food loss. Energy economics treats efficiency gaps as a stream of avoidable costs [7]. The waiting cost is that stream summed over the saving period. Comparing strategies without waiting cost biases the answer toward patience. Comparing without liquidity biases it toward cash. A complete framework prices all three strategies on the same page.\n\nInflation quietly reshapes every nominal figure in the contract. A payment of 275 reais in month twelve buys less than today. The real rate removes inflation from the nominal rate. With invented inflation of 0.4 percent monthly, the real rate is about 2.82 percent monthly. That adjustment softens, but does not erase, the booklet's burden. Discounting instalments at inflation alone gives a present value near 3,215.78 reais. Even in purchasing-power terms, credit costs about 515.78 reais extra. Inflation is not a rescue for the buyer here.\n\nAmortization tables reveal how each payment splits. Early payments carry more interest because the balance is largest. In month one, interest absorbs 87.23 of the 275 reais. Only 187.77 reais reduce the debt itself. By month twelve, interest shrinks to 8.61 reais. Almost the whole final payment is principal. This front-loading explains why early settlement saves less than intuition suggests. It also explains why the nominal gap overstates the annual rate. The balance was never owed in full for the whole year.\n\nEarly settlement is the mirror image of the annuity formula. After k payments, the remaining debt equals the present value of the rest. Settling after six payments therefore costs 1,478.39 reais, not 1,650. The difference of 171.61 reais is interest that will never accrue. Consumer protection frameworks commonly guarantee such proportional reduction [4]. Buyers who receive a windfall mid-contract should ask for this figure. Paying the nominal remainder would donate unearned interest to the store. The formula protects against that quiet donation.\n\nDiscount rates also encode patience in a precise numerical form. A high discount rate declares that future reais matter little today. A low discount rate treats future obligations almost like present ones. The booklet implicitly assumes the buyer discounts at 3.23 percent monthly. Most households, asked directly, would reject that impatience. Revealing the implicit rate confronts buyers with their own signature. That confrontation is educational even when the purchase proceeds. Consent given with the rate visible is genuinely informed consent.\n\nSpreadsheet modelling ties the theory into an auditable tool. Each row holds balance, interest, principal, and payment columns. Changing the rate, term, or payment updates every consequence instantly. Modelling research in mathematics education stresses this what-if power [8]. Students can test a 24-month booklet in seconds. They watch the monthly payment fall while the total climbs. That visible tension teaches more than a definition of compound interest. The BNCC spreadsheet skill is exercised exactly as intended [9]."
+    },
+    {
+      "title": "Approach",
+      "text": "The approach follows six steps, stated here so the work can be audited. Step one fixes the invented offer and its contract assumptions. Step two computes nominal totals and the simple percentage gap. Step three solves the annuity equation for the effective monthly rate. Step four discounts instalments at an invented savings yield. Step five prices waiting, reserves, and early settlement. Step six varies the term to expose the monthly-payment illusion. Each step uses only arithmetic a secondary-school student could reproduce.\n\nThe invented household earns 4,200 reais per month. Its emergency reserve holds 5,000 reais in a savings account. That account yields 0.8 percent per month in the invented scenario. The old refrigerator consumes 65 kilowatt-hours monthly. The new model consumes 38 kilowatt-hours monthly. Electricity costs an invented 0.95 reais per kilowatt-hour. These figures are plausible in scale but describe no real family. Their role is to make trade-offs computable, not to report field data.\n\nContract assumptions deserve explicit statement. The cash price is 2,700 reais, paid on the purchase day. The booklet charges twelve payments of 275 reais. The first payment falls due exactly one month after delivery. No down payment, fee, insurance, or tax is added. Delivery and installation are included in both options equally. Late payment penalties are excluded from the base contract. A sensitivity note later prices one invented late fee separately. Exclusions are declared rather than buried in fine print.\n\nThe analysis protocol fixes formulas before computing outcomes. Nominal total equals payment times number of payments. Present value uses the ordinary annuity formula stated in the theory section. The effective rate solves present value equals 2,700 reais. Effective annual rate equals one plus the monthly rate, raised to twelve, minus one. Savings accumulation uses the future value of a monthly deposit series. Early settlement equals the present value of remaining payments at the contract rate. Rounding to cents happens only when reporting final figures.\n\nSolving for the effective rate uses bracketed trial, shown transparently. At 1 percent monthly, twelve payments discount to 3,095.15 reais. At 2 percent monthly, they discount to 2,908.22 reais. At 3 percent monthly, they discount to 2,737.35 reais. The target 2,700 lies just beyond the 3 percent trial. Refining between 3.2 and 3.3 percent brackets the solution tightly. The refined rate is 3.2309 percent per month. Students with a spreadsheet goal-seek reach the same value directly.\n\nThree strategies structure the comparison. Strategy A pays 2,700 reais in cash immediately. Strategy B signs the twelve-payment booklet immediately. Strategy C saves 275 reais monthly and buys in cash later. Strategy C assumes the cash price stays frozen while saving. That assumption favours waiting and is flagged as generous. Energy waste during waiting is charged against strategy C. Reserve levels after purchase are reported for strategies A and B. Cost, liquidity, and delay thus appear side by side.\n\nTerm variation forms a separate comparison table. The store is imagined offering five booklet lengths. Six payments of 495 reais total 2,970 reais. Ten payments of 320 reais total 3,200 reais. Twelve payments of 275 reais total 3,300 reais. Eighteen payments of 200 reais total 3,600 reais. Twenty-four payments of 165 reais total 3,960 reais. Each plan is solved for its own effective rate. The pattern across terms is itself a result worth reporting.\n\nValidation checks run alongside the calculations. Discounting at the solved rate must return exactly 2,700 reais. Amortization principal parts must sum to 2,700 reais. The final balance after twelve payments must reach zero. Savings accumulation is recomputed deposit by deposit. Present values at several yields must fall as yield rises. These checks caught the usual rounding slips during drafting. A rate that fails its own check cannot support any conclusion.\n\nLimitations are part of the method, not an afterthought. Invented yields and prices cannot describe any real store or bank. The frozen cash price during saving ignores inflation and promotions. Food spoilage risk from the failing refrigerator is mentioned, not priced. Credit approval, income proof, and debt limits are outside the model. Tax treatment of savings yield is simplified away. Each limitation narrows the claims the article may make. The claims below stay inside those narrowed bounds.\n\nTwo further protocol choices protect the comparison. First, all strategies deliver the same refrigerator with the same warranty. Differences therefore reflect financing and timing, never product quality. Second, monthly budget shares are reported beside totals. A payment of 275 reais absorbs 6.55 percent of invented monthly income. The cash price absorbs 64.29 percent of one month's income. Those shares translate abstract totals into household pressure. Research on household finance emphasizes such budget-share framing [10]. A cheap contract that breaks the monthly budget is not cheap.\n\nA short audit trail accompanies every figure in the tables. Inputs are listed once, with units, before any formula uses them. Intermediate values keep full precision until final reporting. Each table caption names whether its numbers are invented or calculated. That labelling prevents a calculated value from masquerading as observed data. It also prevents an invented input from masquerading as a market fact. Students replicating the design must maintain the same separation. Honest labelling is part of the mathematics, not decoration around it.\n\nReproducibility is treated as a deliverable, not a courtesy. Every table cell can be recomputed from inputs stated in the text. Equations list formulas with numbers substituted. A reader with a pocket calculator can audit the annuity values. That auditability matters more than computational sophistication here. Nothing in the chain requires simulation or regression. Simplicity keeps the argument inspectable by the students it targets [8]. Ethical framing completes the protocol: invention is declared in abstract, tables, and declarations."
+    },
+    {
+      "title": "Development and Discussion",
+      "text": "The nominal comparison is the easiest and the most misleading. Cash costs 2,700 reais today. The booklet costs 3,300 reais spread over a year. The nominal gap is exactly 600 reais. Relative to the cash price, that gap is 22.22 percent. Relative to the list price, the booklet total is 10 percent higher. Both percentages are arithmetically correct. Neither is the interest rate. Treating 22.22 percent as an annual rate ignores the falling balance. The error understates the true burden by more than half.\n\nSolving the annuity equation gives the hidden rate. Twelve payments of 275 reais have present value 2,700 at 3.2309 percent monthly. Rounded for reporting, the effective rate is 3.23 percent per month. Compounded annually, it becomes 46.5 percent per year. That figure is the honest price of the booklet's time. It dwarfs the invented savings yield of 0.8 percent monthly. Borrowing at 3.23 while earning 0.8 is a losing spread. The spread, about 2.43 points monthly, drives every later result.\n\nThe amortization table shows where the 600 reais go. Month one charges 87.23 reais of interest on the full balance. Month six charges 54.88 reais on a balance near 1,699 reais. Month twelve charges only 8.61 reais. Interest parts sum to exactly 600 reais across the year. Principal parts sum to the 2,700 reais financed. The buyer never owes 2,700 for twelve full months. Average balance is far below the starting balance. That is why the effective rate exceeds the naive percentage.\n\nDiscounting at the savings yield prices the booklet fairly. Discounting at that yield values the twelve payments at 3,134.62 reais today. Cash costs 2,700 reais in the same today's-reais units. The present-value premium for credit is 434.62 reais. Time value forgives 165.38 reais of the nominal gap. The remaining premium is the true extra cost of paying later. A household with cash available pays that premium for liquidity alone. Whether liquidity is worth 434.62 reais is the real decision.\n\nA balance simulation makes the same point concretely. Imagine keeping 2,700 reais invested at 0.8 percent monthly. Withdraw 275 reais each month to pay the booklet. After ten withdrawals, only 72.80 reais remain. The eleventh withdrawal drives the balance negative by 201.62 reais. The twelfth leaves a shortfall of 478.23 reais in future-value terms. The invested cash cannot fund the booklet it was meant to cover. That failure is the present-value premium wearing work clothes.\n\nBreak-even analysis states the decision rule cleanly. Instalments break even only if reserves earn 3.23 percent monthly. At 1 percent monthly yield, present value is 3,095.15 reais. At 2 percent, it falls to 2,908.22 reais. At 3 percent, it reaches 2,737.35 reais, still above cash. Only beyond 3.23 percent does credit become cheaper. Safe savings yields live far below that threshold in the scenario. The booklet therefore cannot be justified as an investment arbitrage. Its justification, if any, must come from liquidity or necessity.\n\nThe break-even cash price tells the story from the other side. At 0.8 percent yield, any cash price below 3,134.62 reais beats the booklet. The actual cash price of 2,700 sits comfortably below that line. Even a cash price of 3,000 reais, with no discount at all, would win. Its margin would be 134.62 reais in present value. The advertised 10 percent discount is thus not what makes cash win. Cash wins because the booklet rate is high. The discount merely widens an already clear victory.\n\nLiquidity accounting now complicates the verdict responsibly. Paying cash cuts the 5,000-real reserve to 2,300 reais. That remainder covers 0.55 months of invented income. Signing the booklet preserves the full 5,000 reais initially. In exchange, it commits 275 reais monthly for a year. That commitment absorbs 6.55 percent of monthly income. A job loss in month three would meet a full reserve but a standing debt. A job loss after cash payment meets a thin reserve and no debt. Neither position dominates in every future.\n\nPricing the liquidity premium helps the household choose deliberately. Preserving an extra 2,700 reais of reserve for a year costs 434.62 reais in present value. That is roughly 16.1 percent of the preserved amount. Insurance against emergencies is rarely free, and this is its price tag. A household with stable income may refuse that price. A household with volatile income may gladly pay it. Mathematics cannot make that value judgment. It can, and should, state the premium exactly.\n\nWaiting and saving first is the third strategy. Depositing 275 reais monthly at 0.8 percent accumulates steadily. After nine deposits, the fund holds 2,555.70 reais. The tenth deposit lifts it to 2,851.14 reais. The cash price of 2,700 is therefore reached in month ten. The surplus above the price is 151.14 reais if the price stays frozen. Total deposits equal 2,750 reais over those ten months. Interest contributes the remaining 101.14 reais of the fund.\n\nWaiting, however, keeps the old refrigerator running. It consumes 27 kilowatt-hours monthly more than the new model. At 0.95 reais per kilowatt-hour, the waste is 25.65 reais monthly. Ten months of waiting waste 256.50 reais of electricity. That waste exceeds the 151.14-real savings surplus. Food spoilage risk during those months is additional and unpriced. A single spoiled weekly shop could erase the remaining margin. Patience is not free when the appliance is actively failing.\n\nComparing waiting with the booklet sharpens the trade-off. The booklet delivers cold storage immediately for a 434.62-real present-value premium. Waiting delivers it ten months later after 256.50 reais of energy waste. Waiting also risks a total breakdown and emergency purchase. Emergency purchases rarely enjoy cash discounts or calm comparison. The booklet premium buys immediacy plus reserve preservation together. Seen that way, 434.62 reais purchases two distinct goods. Unbundling them is the article's central teaching move.\n\nTerm variation exposes the monthly-payment illusion. Six payments of 495 reais carry a 2.79 percent monthly rate. Ten payments of 320 reais carry 3.21 percent monthly. Twelve payments of 275 reais carry 3.23 percent monthly. Eighteen payments of 200 reais carry 3.22 percent monthly. Twenty-four payments of 165 reais carry 3.32 percent monthly. The rate barely moves across terms. What moves is the total: 2,970 up to 3,960 reais. Smaller payments simply rent money for longer.\n\nThe 24-month plan deserves individual attention. Its payment, 165 reais, looks gentle beside 275 reais. Its total, 3,960 reais, exceeds the cash price by 1,260 reais. That excess is 46.67 percent of the cash price in nominal terms. The refrigerator may need repairs before the booklet ends. Paying for an appliance already replaced is a common household trap. Term stretching converts a one-year decision into a two-year obligation. The spreadsheet makes that conversion impossible to ignore.\n\nEarly settlement offers an escape hatch mid-contract. After six payments, remaining nominal debt is 1,650 reais. Its present value at the contract rate is 1,478.39 reais. Settling then saves 171.61 reais of unearned interest. After nine payments, settlement costs 774.43 reais against 825 nominal. The saving shrinks to 50.57 reais as the end approaches. A windfall is therefore best applied early in the contract. Asking the store for the settlement figure is essential. Paying the nominal remainder would overpay by design.\n\nSensitivity checks test how fragile these conclusions are. If the cash discount shrank to 5 percent, cash would cost 2,850 reais. The booklet rate against that price would fall near 2.4 percent monthly. Cash would still win at 0.8 percent yield, by about 284.62 reais. If savings yield doubled to 1.6 percent, present value would fall near 2,977 reais. Cash would still win by roughly 277 reais. Only extreme parameter changes overturn the ranking. Conclusions about direction are sturdier than conclusions about exact amounts.\n\nOne invented late fee illustrates contract risk. Suppose a single payment arrives late and draws a 2 percent fine. The fine on 275 reais is 5.50 reais, before any late interest. Twelve punctual payments are assumed in every calculation above. Real households miss payments during exactly the emergencies reserves guard against. That correlation raises the booklet's true expected cost. It also strengthens the case for preserving some reserve. Risk, like liquidity, belongs inside the decision frame [6] [10].\n\nClassroom use follows naturally from the structure. Students first compute nominal totals and meet the percentage trap. They then solve for the hidden rate with goal-seek or trials. Amortization rows give them a story to tell in plain language. Break-even analysis converts the rate into a decision rule. Finally, waiting cost and reserves force genuine argument. Assessment can ask which strategy each student defends and why. There is no single correct answer, which invites discussion [1] [8].\n\nA worked spreadsheet row shows students exactly what to type. Column A holds the month number from zero to twelve. Column B holds the opening balance, starting at 2,700 reais. Column C multiplies that balance by 0.032309 to get interest. Column D subtracts interest from 275 to get principal repaid. Column E subtracts principal from the opening balance. Copying those formulas down twelve rows rebuilds the amortization table. Changing the rate cell instantly reprices every row. That single editable cell is where goal-seek hunts for 3.2309 percent.\n\nComparing the booklet with a cheaper credit line is also instructive. Suppose a cooperative lends the 2,700 reais at 1.5 percent monthly. Twelve equal payments would then be about 247.54 reais each. The total repaid would be near 2,970.43 reais. Against the booklet total of 3,300 reais, the saving approaches 329.57 reais. The refrigerator, delivery, and warranty stay identical in both routes. Only the lender changes, yet the household keeps a meaningful sum. Shopping for credit separately from the appliance is therefore rational.\n\nSeveral findings deserve emphasis before closing. First, the naive 22.22 percent understates a 46.5 percent effective annual rate. Second, cash beats the booklet by 434.62 reais in present value. Third, waiting ten months wastes 256.50 reais of electricity. Fourth, longer terms lower payments while raising totals sharply. Evidence for each finding sits in the tables and equations. The results demonstrate method, not any real store's pricing. That boundary protects both the household story and the classroom lesson."
+    },
+    {
+      "title": "Conclusion",
+      "text": "The refrigerator tag rewards a second look. Cash at 2,700 reais and twelve payments of 275 reais are not two prices for one thing. They are a price and a loan wearing the same cardboard. The objective was to reveal the effective rate hidden between them. The approach discounted instalments, solved the annuity equation, and tested break-even points. Results priced that loan at 3.23 percent monthly, or 46.5 percent yearly. Naming the rate changes the conversation in the store.\n\nThe conclusion follows from the break-even rule. At a savings yield of 0.8 percent monthly, instalments cost 3,134.62 reais in present value. Cash therefore wins by 434.62 reais whenever cash genuinely exists. Only a yield above 3.23 percent monthly would reverse that ranking. No safe reserve account in the scenario approaches that yield. The booklet sells time and preserved reserves, never a cheaper refrigerator. Buyers should know which of those goods they are purchasing.\n\nLiquidity remains the honourable reason to sign anyway. Paying cash halves the invented emergency reserve to 2,300 reais. The booklet preserves 5,000 reais while committing 6.55 percent of monthly income. That preservation costs 434.62 reais in present value. For a household with volatile income, the premium may be worth paying. For a household with stable income, it is money donated to the store. Mathematics states the premium; the family judges its worth.\n\nWaiting is the third honest option, with its own price. Saving 275 reais monthly reaches the cash price in month ten. Meanwhile the old refrigerator wastes 256.50 reais of electricity. Spoilage risk rides along unpriced through those ten months. Patience beats the booklet on financing cost alone. It loses on immediacy, energy, and breakdown risk. A complete decision weighs all three strategies, not two.\n\nThe contribution of this article is a reusable template. Start from the cash price and the payment schedule on any tag. Solve the annuity equation backwards for the hidden effective rate. Annualize by compounding, never by multiplying. Discount instalments at your own savings yield. Then price liquidity, waiting, and early settlement explicitly. Each step is elementary, yet together they form a complete decision chain. The new approach lies in chaining rate recovery to household constraints.\n\nLimitations bound every claim made here. Prices, yields, income, and energy figures are invented teaching constructions. Real contracts add fees, insurance, and late charges that raise the rate. The frozen cash price during saving is a generous assumption. Food spoilage and credit approval sit outside the model. Real application demands reading the actual contract line by line. Those demands strengthen, rather than weaken, the template. They show students where mathematics ends and consumer vigilance begins.\n\nTerm stretching deserves a final warning. Twenty-four payments of 165 reais feel gentler than twelve of 275. They total 3,960 reais against a 2,700-real cash price. The effective rate stays near 3.32 percent monthly throughout. Smaller payments rent money longer; they never make it cheaper. Early settlement, by contrast, genuinely saves unearned interest. After six payments it saves 171.61 reais against the nominal remainder. Knowing both facts protects the buyer at signing and afterwards.\n\nThe numbers to remember fit on an index card. Cash costs 2,700 reais; the booklet totals 3,300 reais. The hidden rate is 3.23 percent monthly, 46.5 percent yearly. At 0.8 percent yield, credit costs 434.62 reais extra in present value. Saving first takes ten deposits and wastes 256.50 reais of energy. Six numbers carry the whole argument. Everything else in this article explains why they deserve trust.\n\nFor the classroom, the booklet is a gift of a problem. It begins with a tag every student has seen in a store window. It ends with a defended decision under uncertainty and constraint. Students who recover a hidden rate reason differently from students who only compute payments. They argue about reserves, waiting, and risk with real stakes attached. That argument is financial literacy in action [1] [2]. The humble refrigerator, priced carefully, teaches it well.\n\nOne habit summarises the whole method for everyday use. Never compare a cash price with a monthly payment directly. Convert both options into the same units first. Either discount the payments into today's reais, or solve for the hidden rate. Then ask what liquidity and waiting would each cost. Three conversions and two questions fit on a phone calculator. They also fit comfortably inside a single ordinary classroom period at school. Few habits protect a household budget so cheaply or so reliably.\n\nFuture extensions are easy to imagine and worth naming. A second tag could add a down payment and insurance fee. Students could then watch the effective rate climb above 3.23 percent. Another extension could model irregular income and missed payments. Each extension keeps the same skeleton of present-value reasoning. Teachers can assign one extension per group and compare findings. Households, meanwhile, gain a routine rather than a one-off calculation. Every future tag can be interrogated the same way, in minutes, before signing anything."
+    }
+  ],
+  "tables": [
+    {
+      "caption": "Invented refrigerator offer: cash price against the twelve-payment instalment booklet.",
+      "source": "Invented teaching offer stated in this article; no real store, brand, or household was observed.",
+      "rows": [
+        [
+          "Option",
+          "Payment pattern",
+          "Nominal total (reais)",
+          "Gap over cash (reais)",
+          "Effective rate"
+        ],
+        [
+          "Cash with 10% discount",
+          "2,700 at purchase",
+          "2,700",
+          "0",
+          "-"
+        ],
+        [
+          "Instalment booklet",
+          "12 x 275 monthly",
+          "3,300",
+          "600",
+          "3.23% monthly"
+        ],
+        [
+          "Booklet annualized",
+          "12 x 275 monthly",
+          "3,300",
+          "600",
+          "46.5% yearly"
+        ],
+        [
+          "Present value at 0.8% yield",
+          "12 x 275 discounted",
+          "3,134.62",
+          "434.62",
+          "break-even 3.23%"
+        ]
+      ]
+    },
+    {
+      "caption": "Amortization of the invented booklet at 3.2309 percent monthly, selected months.",
+      "source": "Exact calculation from the invented cash price and payment stated in this article.",
+      "rows": [
+        [
+          "Month",
+          "Interest part (reais)",
+          "Principal part (reais)",
+          "Balance after payment (reais)"
+        ],
+        [
+          "1",
+          "87.23",
+          "187.77",
+          "2,512.23"
+        ],
+        [
+          "3",
+          "74.91",
+          "200.09",
+          "2,118.31"
+        ],
+        [
+          "6",
+          "54.88",
+          "220.12",
+          "1,478.39"
+        ],
+        [
+          "9",
+          "32.84",
+          "242.16",
+          "774.43"
+        ],
+        [
+          "12",
+          "8.61",
+          "266.39",
+          "0.00"
+        ],
+        [
+          "Total",
+          "600.00",
+          "2,700.00",
+          "-"
+        ]
+      ]
+    },
+    {
+      "caption": "Five invented booklet terms for the same 2,700-real cash price.",
+      "source": "Exact calculation from invented payments stated in this article; each rate solves the annuity equation.",
+      "rows": [
+        [
+          "Term",
+          "Monthly payment (reais)",
+          "Nominal total (reais)",
+          "Effective monthly rate",
+          "Effective annual rate"
+        ],
+        [
+          "6 months",
+          "495",
+          "2,970",
+          "2.79%",
+          "39.2%"
+        ],
+        [
+          "10 months",
+          "320",
+          "3,200",
+          "3.21%",
+          "46.2%"
+        ],
+        [
+          "12 months",
+          "275",
+          "3,300",
+          "3.23%",
+          "46.5%"
+        ],
+        [
+          "18 months",
+          "200",
+          "3,600",
+          "3.22%",
+          "46.3%"
+        ],
+        [
+          "24 months",
+          "165",
+          "3,960",
+          "3.32%",
+          "48.0%"
+        ]
+      ]
+    },
+    {
+      "caption": "Three strategies compared: cash now, booklet now, and saving first.",
+      "source": "Exact calculation from invented income, reserve, yield, and energy figures stated in this article.",
+      "rows": [
+        [
+          "Strategy",
+          "Refrigerator arrives",
+          "Financing cost (reais)",
+          "Reserve after purchase (reais)",
+          "Main risk"
+        ],
+        [
+          "Cash now",
+          "Immediately",
+          "0",
+          "2,300",
+          "Thin emergency reserve"
+        ],
+        [
+          "Booklet now",
+          "Immediately",
+          "434.62 present value",
+          "5,000",
+          "Year of committed payments"
+        ],
+        [
+          "Save 275 monthly",
+          "Month 10",
+          "256.50 energy waste",
+          "5,000 plus 151.14 surplus",
+          "Breakdown while waiting"
+        ]
+      ]
+    }
+  ],
+  "equations": [
+    "Cash price: 3,000 x (1 - 0.10) = 2,700 reais",
+    "Booklet nominal total: 12 x 275 = 3,300 reais; gap = 3,300 - 2,700 = 600 reais",
+    "Naive percentage: 600 / 2,700 = 22.22% over the year (not the interest rate)",
+    "Annuity present value: PV = 275 x (1 - (1 + i)^-12) / i = 2,700 gives i = 3.2309% monthly",
+    "Effective annual rate: (1.032309)^12 - 1 = 46.5% per year",
+    "Present value at 0.8% yield: 275 x (1 - 1.008^-12) / 0.008 = 3,134.62 reais",
+    "Present-value premium: 3,134.62 - 2,700 = 434.62 reais",
+    "Month 1 interest: 2,700 x 0.032309 = 87.23 reais; principal = 275 - 87.23 = 187.77 reais",
+    "Early settlement after 6 payments: 275 x (1 - 1.032309^-6) / 0.032309 = 1,478.39 reais",
+    "Saving fund after 10 deposits: 275 x ((1.008^10 - 1) / 0.008) = 2,851.14 reais",
+    "Waiting energy waste: (65 - 38) x 0.95 x 10 = 256.50 reais",
+    "Budget share of payment: 275 / 4,200 = 6.55% of monthly income"
+  ],
+  "references": [
+    {
+      "authors": "OECD",
+      "year": 2024,
+      "title": "PISA 2022 Results (Volume IV): How Financially Smart Are Students?",
+      "source": "OECD Publishing",
+      "url": "https://www.oecd.org/",
+      "database": "oecd",
+      "source_site": "https://www.oecd.org/"
+    },
+    {
+      "authors": "Lusardi, A.; Mitchell, O. S.",
+      "year": 2014,
+      "title": "The Economic Importance of Financial Literacy: Theory and Evidence",
+      "source": "Journal of Economic Literature",
+      "url": "https://www.jstor.org/",
+      "database": "jstor",
+      "source_site": "https://www.jstor.org/"
+    },
+    {
+      "authors": "Ross, S. A.; Westerfield, R. W.; Jordan, B. D.",
+      "year": 2022,
+      "title": "Fundamentals of Corporate Finance",
+      "source": "McGraw Hill",
+      "url": "https://www.tandfonline.com/",
+      "database": "taylor francis",
+      "source_site": "https://www.tandfonline.com/"
+    },
+    {
+      "authors": "World Bank",
+      "year": 2017,
+      "title": "Good Practices for Financial Consumer Protection",
+      "source": "World Bank",
+      "url": "https://www.worldbank.org/",
+      "database": "world bank",
+      "source_site": "https://www.worldbank.org/"
+    },
+    {
+      "authors": "Atkinson, A.; Messy, F.",
+      "year": 2012,
+      "title": "Measuring Financial Literacy: Results of the OECD Pilot Study",
+      "source": "OECD Publishing",
+      "url": "https://www.oecd.org/",
+      "database": "oecd",
+      "source_site": "https://www.oecd.org/"
+    },
+    {
+      "authors": "Thaler, R. H.",
+      "year": 1999,
+      "title": "Mental Accounting Matters",
+      "source": "Journal of Behavioral Decision Making",
+      "url": "https://www.wiley.com/",
+      "database": "wiley",
+      "source_site": "https://www.wiley.com/"
+    },
+    {
+      "authors": "International Energy Agency",
+      "year": 2023,
+      "title": "Energy Efficiency 2023",
+      "source": "IEA",
+      "url": "https://www.oecd.org/",
+      "database": "oecd",
+      "source_site": "https://www.oecd.org/"
+    },
+    {
+      "authors": "Blum, W.; Niss, M.",
+      "year": 1991,
+      "title": "Applied Mathematical Problem Solving, Modelling, Applications, and Links to Other Subjects",
+      "source": "Educational Studies in Mathematics",
+      "url": "https://link.springer.com/",
+      "database": "springer",
+      "source_site": "https://link.springer.com/"
+    },
+    {
+      "authors": "Kaiser, T.; Lusardi, A.; Menkhoff, L.; Urban, C.",
+      "year": 2022,
+      "title": "Financial Education Affects Financial Knowledge and Downstream Behaviors",
+      "source": "Journal of Financial Economics",
+      "url": "https://www.sciencedirect.com/",
+      "database": "elsevier",
+      "source_site": "https://www.sciencedirect.com/"
+    },
+    {
+      "authors": "Hastings, J. S.; Madrian, B. C.; Skimmyhorn, W. L.",
+      "year": 2013,
+      "title": "Financial Literacy, Financial Education, and Economic Outcomes",
+      "source": "Annual Review of Economics",
+      "url": "https://www.annualreviews.org/",
+      "database": "annual reviews",
+      "source_site": "https://www.annualreviews.org/"
+    }
+  ],
+  "declarations": {
+    "ethics": "No human participants, animals or personal data were involved; the store offer, household, income, reserve, yield, energy figures and scenarios are invented teaching constructions declared as such in the text, and no real household or store was studied.",
+    "funding": "No external funding was received for this article.",
+    "conflict_of_interest": "The author declares no conflict of interest.",
+    "data_availability": "All sources used are cited in the reference list and are publicly available; the invented inputs, tables and calculations are fully stated in the text.",
+    "author_contributions": "The author conceived, wrote and revised the article.",
+    "ai_use": "AI assistance was used in drafting, structuring and checking this article, including running the journal verification programs; the author reviewed the final text and remains responsible for its content.",
+    "license": "CC BY 4.0"
+  }
+}
