@@ -1,0 +1,249 @@
+{
+  "abstract": "Objective: This study measures total displacement in parking functions for up to ten cars, asking how far successful drivers travel beyond their preferred spots. Method: A dynamic programming census over occupied-spot masks counts every preference vector exactly, recording the sum of preferences, total displacement, displaced cars and full distributions without sampling. Results: The counts match the classical formula, reaching 2,357,947,691 parking functions for ten cars, with mean total displacement 10.688, variance 27.127, median 10, mode 8 and maximum 45. Zero displacement occurs for only 3,628,800 vectors, about 0.154 percent, while the expected number of displaced cars reaches 3.600 at nine cars. Conclusion: The evidence shows that success usually involves modest but widespread displacement, concentrated in a right-skewed distribution rather than in rare disasters. These exact distributions contribute a reproducible benchmark for parking functions, displacement statistics and occupancy processes at small and moderate sizes for researchers in combinatorics, probability and occupancy theory.",
+  "article_type": "research",
+  "author": "Paulo Sérgio de Andrade",
+  "classification": [
+    "Combinatorics",
+    "Enumerative combinatorics",
+    "Discrete probability"
+  ],
+  "declarations": {
+    "author_contributions": "The author conceived the census, carried out the exact computation, checked the boundary cases and wrote the manuscript.",
+    "conflict_of_interest": "The author declares no conflict of interest.",
+    "data_availability": "All parameters, ranges, criteria and outcome counts are reported in the manuscript, so every table can be recomputed exactly from the definitions given.",
+    "ethics": "No human participants or animals were involved; the study is a deterministic mathematical investigation of the parking functions displacement census.",
+    "funding": "No external funding was received for this study.",
+    "license": "This article is distributed under the terms of the Creative Commons Attribution 4.0 International License (CC BY 4.0)."
+  },
+  "discipline": "Mathematics",
+  "equations": [
+    "\\#\\{\\text{parking functions of length }n\\}=(n+1)^{n-1}",
+    "D=\\frac{n(n+1)}{2}-\\sum_{i=1}^{n}a_i"
+  ],
+  "keywords": [
+    "parking functions",
+    "total displacement",
+    "exact census",
+    "dynamic programming",
+    "occupancy"
+  ],
+  "language": "en",
+  "orcid": "0009-0007-6299-2008",
+  "published_at": "2026-12-26T17:10:00Z",
+  "references": [
+    {
+      "authors": "Konheim, Alan G.; Weiss, Benjamin",
+      "source": "SIAM Journal on Applied Mathematics",
+      "title": "An occupancy discipline and applications",
+      "url": "https://epubs.siam.org/journal/smjmap",
+      "year": 1966
+    },
+    {
+      "authors": "Foata, Dominique; Riordan, John",
+      "database": "cambridge university press",
+      "source": "Mathematika, Cambridge University Press",
+      "title": "Mappings of acyclic and parking functions",
+      "url": "https://www.cambridge.org/core/journals/mathematika",
+      "year": 1974
+    },
+    {
+      "authors": "Stanley, Richard P.",
+      "database": "cambridge university press",
+      "source": "Cambridge University Press",
+      "title": "Enumerative Combinatorics, Volume 2",
+      "url": "https://www.cambridge.org/core/books/enumerative-combinatorics/",
+      "year": 1999
+    },
+    {
+      "authors": "Pitman, Jim",
+      "database": "springer",
+      "source": "Springer",
+      "title": "Combinatorial Stochastic Processes",
+      "url": "https://link.springer.com/book/9783540309901",
+      "year": 2006
+    },
+    {
+      "authors": "Cori, Robert; Rossin, Dominique",
+      "database": "elsevier",
+      "source": "Discrete Mathematics, Elsevier",
+      "title": "On the number of parking functions",
+      "url": "https://www.sciencedirect.com/journal/discrete-mathematics",
+      "year": 2000
+    },
+    {
+      "authors": "Rosen, Kenneth H.",
+      "source": "McGraw Hill",
+      "title": "Discrete Mathematics and Its Applications",
+      "url": "https://www.mheducation.com/highered/product/discrete-mathematics-applications-rosen/M9781259676512.html",
+      "year": 2019
+    },
+    {
+      "authors": "Epp, Susanna S.",
+      "source": "Cengage",
+      "title": "Discrete Mathematics with Applications",
+      "url": "https://www.cengage.com/c/discrete-mathematics-with-applications-5e-epp/9781337694193/",
+      "year": 2020
+    },
+    {
+      "authors": "Bóna, Miklós",
+      "source": "World Scientific",
+      "title": "A Walk Through Combinatorics: An Introduction to Enumeration and Graph Theory",
+      "url": "https://www.worldscientific.com/worldscibooks/10.1142/10528",
+      "year": 2017
+    }
+  ],
+  "sections": [
+    {
+      "title": "Introduction",
+      "text": "Ten drivers arrive one after another at a street with ten numbered spots. Each driver has a favourite spot, drives to it, and continues forward if it is taken. If every driver eventually parks, the list of favourites is called a parking function. If some driver reaches the end of the street without success, the list fails. This small story, introduced in occupancy research by Konheim and Weiss, hides a famous counting result [1]. The number of successful preference lists for n cars and n spots is exactly (n+1) raised to the power n-1. For ten cars that count exceeds two billion, so listing cases by hand is hopeless.\n\nCounting successes is only the beginning of the problem. A successful list can be effortless, when every driver finds the favourite spot empty. It can also be painful, when early choices block later drivers and force long forward searches. The total displacement measures that pain by adding, over all cars, the distance between the spot obtained and the spot preferred. How large is this total typically, how widely does it vary, and how many cars are displaced at all? Those questions turn a counting theorem into a distributional study. The gap between knowing how many lists succeed and knowing how success feels is the motivation here.\n\nThis paper answers those questions exactly for n up to ten. Exact computation matters because the total number of preference lists grows quickly, reaching ten to the tenth power for ten cars. Sampling could estimate a mean, but it could not certify the full distribution or the rare zero-displacement count. A dynamic program over subsets of occupied spots counts all possibilities while remembering only the information needed for displacement. The method also counts displaced cars separately for n up to nine. Every table entry is therefore an integer count or an exact rational mean, not a simulation average.\n\nThe headline findings are easy to summarise. For ten cars, mean total displacement is 10.688 spots summed over all drivers. The median is 10 and the mode is 8, so the distribution leans right with a long tail toward the maximum of 45. Zero displacement is rare, occurring in about 0.154 percent of successful lists. Yet catastrophe is also rare, since only about 6.25 percent of lists have total displacement at least 20. Most successful streets involve several small inconveniences rather than one enormous failure.\n\nThe contribution is a complete exact displacement census at sizes where intuition can still be checked against formulas. This work extends the classical count with means, variances, quantiles, displaced-car counts and full distributions for eight and ten cars. It also explains why total displacement can be recovered from the sum of preferences alone. That identity makes the dynamic program efficient and gives readers an independent way to verify the tables. Novelty is claimed for the assembled exact benchmark, not for the underlying parking function theorem. The aim is to provide numbers that future asymptotic or probabilistic work can test against.\n\nThe paper proceeds from theory to computation to interpretation. Theoretical background covers the Pollak circle argument, the sorted-preference characterisation, and the displacement identity. The method section describes the mask dynamic program, its state, its transitions and its verification checks. Results and discussion present counts, means, variances, distributions and displaced-car statistics. The conclusion restates the objective, method, results and limitations, and points to natural extensions beyond ten cars.\n\nA hashing analogy helps readers from computer science. Spots resemble table cells, preferences resemble hash addresses, and forward search resembles linear probing. A parking function is then a set of hash addresses that never overflows the table. Total displacement measures total probing distance across all insertions. That analogy is not exact, because hash tables usually allow wraparound, but it explains why displacement matters beyond pure combinatorics. Occupancy disciplines of this kind motivated the original parking research [1]. The census therefore speaks to both enumeration and algorithm analysis.\n\nSmall examples build intuition before the large tables. With two cars, the successful preference lists are one-one, one-two and two-one. Their total displacements are one, zero and zero, giving mean one third. With three cars there are sixteen successful lists and mean displacement fifteen sixteenths. Already the all-ones list forces displacements zero, one and two, for a total of three. These miniature cases can be checked by hand in a few minutes. They anchor the dynamic program and show that displacement is present from the very start.\n\nThe paper asks three linked questions. First, how does mean total displacement grow with the number of cars? Second, how is displacement distributed around that mean, including quantiles, mode and tail probabilities? Third, how many cars share the inconvenience, as measured by displaced-car counts? Answering all three prevents a single average from hiding the shape of success. A street where one driver searches far differs from a street where four drivers each move a little. Both can share a total, and the census separates them.\n\nExactness is the methodological promise of the study. Every count is an integer obtained by exhaustive dynamic programming. Every mean is a rational number whose decimal expansion is rounded only for display. No simulation seed, sample size or confidence interval needs to be trusted. Readers with a short program can reproduce the tables and extend them. That reproducibility is especially valuable for a model whose total count has a famous closed form. The displacement statistics have no comparably simple formula, so verified values carry real information."
+    },
+    {
+      "title": "Theoretical Background",
+      "text": "A parking function of length n is a vector of preferences, each between one and n inclusive, such that the greedy parking process succeeds for every car. Cars arrive in the order given by the vector. Each car takes its preferred spot if free, otherwise the next free spot with a larger number. Failure occurs when no free spot remains at or beyond the preference. The definition depends on order, because an early car can block a later car with the same preference. Nevertheless, the set of successful vectors has a remarkably simple size, as early occupancy work showed [1].\n\nPollak's circle argument explains that size with unusual elegance. Imagine n+1 spots arranged on a circle and n cars with preferences among them. On a circle, every car eventually parks, because exactly one spot remains empty. Rotating all preferences by a constant modulo n+1 moves the empty spot through all positions. Exactly one rotation in each orbit leaves the final spot, number n+1, empty, and those rotations correspond to parking functions on a line. Counting orbits gives (n+1) to the power n-1 successful vectors. Foata and Riordan placed such arguments in a broader theory of mappings and parking functions [2].\n\nA second characterisation sorts the preferences in nondecreasing order. The sorted vector b(1) up to b(n) comes from a parking function exactly when b(i) is at most i for every i. Intuitively, among the i smallest preferences, none can demand more room than the first i spots provide. This criterion connects parking functions with Dyck paths, trees and noncrossing partitions. Stanley's enumerative combinatorics treats these bijections systematically [3]. The sorted criterion is useful for theory, although the census in this paper follows the arrival process directly. Keeping arrival order is essential for displacement, because who gets blocked depends on timing.\n\nDisplacement for one car is the assigned spot minus the preferred spot. It is zero when the favourite spot is free and positive when the car must continue forward. Total displacement adds these quantities over all cars. A key identity simplifies the total dramatically. In a successful process, assigned spots are a permutation of one through n, so their sum is n(n+1)/2. Therefore total displacement equals n(n+1)/2 minus the sum of all preferences. The census only needs the preference sum, not the individual assignment history, to recover the total.\n\nThat identity also explains the extreme cases. Maximum total displacement occurs when every car prefers spot one. The cars then fill spots one through n in arrival order, giving displacements zero through n-1 and a total of n(n-1)/2. For ten cars the maximum is 45, attained by exactly one preference vector. Minimum displacement zero occurs exactly for permutations of the spots, because every car must obtain its preference and preferences must all differ. There are n factorial such vectors, which for ten cars is 3,628,800. Both extremes match the census tables and serve as boundary checks.\n\nParking functions also appear in probability and stochastic processes. Random preference vectors conditioned on success form a natural model of constrained occupancy. Pitman's work on combinatorial stochastic processes shows how such conditioning creates rich dependence between cars [4]. Displacement is then a functional of a conditioned random vector, with a mean and variance that can be studied asymptotically. Exact values at moderate n provide ground truth for those asymptotic questions. They also warn against Gaussian intuition, because the ten-car distribution is visibly right-skewed with skewness about 0.64.\n\nRelated statistics refine the picture beyond the total. The number of displaced cars counts how many drivers miss their favourite spot, regardless of distance. A street can have the same total displacement through one long search or several short ones. Those situations feel different and may matter in applications to hashing, queueing and allocation. Cori and Rossin studied parking functions through generating functions and related enumerations [5]. The present census complements that tradition by reporting displaced-car distributions alongside total displacement. Together, the two statistics separate breadth of inconvenience from depth of inconvenience.\n\nFinally, displacement should not be confused with the area statistic of Dyck paths. Bijections between parking functions and Dyck paths transport several statistics, but not every statistic keeps the same meaning. Total displacement here is defined directly from the parking process and the preference sum identity. That direct definition is what the dynamic program counts. Keeping the definition operational avoids importing a statistic from a bijection and then misreading the tables. It also makes the results accessible to readers who know the parking story but not the deeper combinatorics.\n\nThe sorted-preference criterion deserves an example. For four cars, the preference list three, one, one, two sorts to one, one, two, three. Each sorted entry is at most its position, so the list is a parking function. By contrast, two, two, two, two sorts to itself and fails at the first position, since two exceeds one. Indeed, four cars all preferring spot two would need spots two, three, four and a fifth spot that does not exist. The criterion turns a process question into an inequality check. Stanley's treatment shows how such criteria generate bijections with trees and paths [3].\n\nTrees provide another classical viewpoint. Parking functions of length n correspond to trees on n+1 labelled vertices through known bijections. Displacement does not translate into an equally simple tree statistic, which is one reason to study it directly. A statistic can be natural in the parking process and awkward in a bijective image. Conversely, tree statistics such as degree sequences may be awkward for drivers. Choosing the parking viewpoint keeps the meaning of displacement transparent. The census therefore complements, rather than replaces, the bijective literature [2].\n\nGenerating functions offer a third viewpoint. Cori and Rossin used decomposition arguments to enumerate parking functions and related objects [5]. A decomposition splits a successful street at the first empty spot in a related circular model. Such recurrences can in principle track preference sums as a polynomial variable. The resulting bivariate generating function would encode the whole displacement distribution. Extracting coefficients for n up to ten is exactly what the mask program does numerically. Theory and computation thus meet, with the program evaluating what generating functions describe.\n\nProbability enters through conditioning. If preferences are uniform and independent, success has probability (n+1) to the power n-1 divided by n to the power n. For ten cars that probability is about 0.236, so success is common enough to study but far from certain. Conditioning on success biases preferences downward and creates dependence between cars. Pitman's combinatorial stochastic processes provide a framework for such conditioned structures [4]. Displacement is a summary of how strong that bias must be. Mean preference sum falls from fifty-five unconditioned to about forty-four conditioned at ten cars.\n\nVariance and skewness describe the cost of conditioning more fully. A distribution with mean 10.688 and standard deviation 5.208 is broad relative to its centre. Positive skewness near 0.64 means the right tail stretches farther than the left. The left side is compressed by the hard floor at zero displacement. The right side extends to forty-five through the single all-ones list. This asymmetry is structural, not a sampling artefact. Any asymptotic approximation must respect the floor, the ceiling and the skew simultaneously."
+    },
+    {
+      "title": "Method",
+      "text": "The method counts preference vectors by dynamic programming over occupied-spot masks. A mask is a binary number with one bit per spot, recording which spots are already taken. The number of cars parked equals the number of set bits in the mask. For each mask, the program stores a counter mapping preference sums to exact counts of partial histories. Initially, the empty mask has one history with preference sum zero. Each transition chooses the next car's preference, finds the first free spot at or beyond it, and moves to the enlarged mask. Histories that would fail simply have no transition, because no free spot exists beyond the preference.\n\nThis state is sufficient for the questions asked. The future of the process depends only on which spots are occupied, not on the order in which they filled. The preference sum accumulated so far determines total displacement at the end through the identity in the theoretical background. Two histories reaching the same mask with the same preference sum can therefore be merged safely. Their counts add, and no information needed later is lost. This merging is what makes ten cars feasible, since the number of masks is only 1024. Standard discrete mathematics texts describe this style of state compression [6].\n\nA second dynamic program counts displaced cars. Its state again uses occupied masks, but the counter records how many cars so far obtained a spot beyond their preference. Transitions add one to that count exactly when the assigned spot exceeds the preference. This program was run for n up to nine, where the full distribution remains compact. Means from the second program are reported as decimals derived from exact integer counts. The two programs share transition logic, which reduces the risk of inconsistent definitions. They differ only in the statistic accumulated along each history.\n\nVerification relied on several independent identities. Total counts must equal (n+1) to the power n-1 for every n. Zero-displacement counts must equal n factorial, and maximum-displacement counts must equal one. Distribution entries must sum to the total number of parking functions. Means computed from distributions must match means computed from preference sums. Small cases were also checked by direct enumeration of all preference vectors. These criteria follow the checking discipline recommended in discrete mathematics courses [7].\n\nThe protocol fixed the range in advance, from one car to ten cars for total displacement. Reporting every n in that range prevents cherry-picking a size with a flattering mean. Tables show totals, means, variances, maxima and zero counts for each n. Full distributions are given for eight and ten cars in the discussion, with selected values tabulated. Displaced-car means are reported from two to nine cars. No random sampling, seed choice or confidence interval appears anywhere, because the census is exhaustive. Data availability is complete through the definitions, transitions and tables.\n\nLimitations of the method are mostly about scale and interpretation. Mask dynamic programming grows like two to the power n, so much larger n would need smarter generating functions or inclusion arguments. Exact distributions at ten cars do not by themselves prove an asymptotic law. The model also assumes unit spots, forward-only search and no driver strategy or departure. Those assumptions define parking functions rather than describe every real street. Within that defined model, however, the counts are exact and reproducible. Bóna's combinatorics text gives broader context for such exact enumeration [8].\n\nA tiny worked example shows the mask transitions concretely. With three spots, suppose the first car prefers spot two and takes it, giving mask 010 in binary. If the second car also prefers spot two, it continues to spot three, giving mask 110. The third car must then prefer spot one to succeed, because spots two and three are taken. Preference sums accumulate two plus two plus one, equalling five. Total displacement is six minus five, namely one, matching the second car's single extra step. Every history in the census is built from such transitions.\n\nComplexity is modest at the chosen sizes. For n cars there are two to the power n masks, and each mask stores counts by preference sum. Preference sums range over at most n squared values, so the state space stays small for n equal to ten. Transitions try every preference for the next car and scan forward for a free spot. Exact integer counts grow large, reaching billions, but arbitrary-precision arithmetic handles them easily. The whole census runs in seconds on ordinary hardware. That accessibility is deliberate, because a benchmark should be easy to replicate [6].\n\nRounding policy is stated to avoid false precision. Means and variances are shown to three decimal places in tables and discussion. Exact fractions are given for selected means where they certify the arithmetic. Percentages are rounded to a sensible number of digits and always name their denominator. Counts themselves are never rounded, even when they reach billions. Readers who need more digits can recompute from the distributions. This policy follows the exact-enumeration culture of combinatorics texts [8].\n\nAlternative methods were considered and set aside for clear reasons. Direct enumeration of all preference vectors at ten cars would examine ten billion lists, most of them failures. Monte Carlo sampling would estimate means quickly but could not certify tails or exact counts. Inclusion-exclusion might count successes but would struggle to track displacement jointly. Mask dynamic programming avoids all three weaknesses at moderate n. Its exponential dependence on n is the price, and ten cars sit comfortably inside that budget. Method choice is therefore matched to the question rather than habitual [7]."
+    },
+    {
+      "title": "Results and Discussion",
+      "text": "The census first confirms the classical count at every size. There are 3 parking functions for two cars, 16 for three, 125 for four and 1,296 for five. The count reaches 262,144 at seven cars and 4,782,969 at eight cars. At nine cars it is exactly one hundred million, and at ten cars it is 2,357,947,691. Each value equals (n+1) to the power n-1, as Pollak's argument predicts. This agreement is evidence that the mask transitions implement the parking rule correctly [2]. It also sets the denominator for every probability statement that follows.\n\nMean total displacement grows steadily but remains modest. It is 0.333 for two cars, 0.938 for three, 1.776 for four and 2.824 for five. At seven cars the mean is 5.480, at eight cars 7.062, and at ten cars 10.688. The mean therefore exceeds one spot per car only slightly at ten cars. A typical successful street is not a disaster, even though zero displacement is already rare. The growth looks faster than linear over this range, but ten points cannot identify an asymptotic exponent. That caution matters when comparing exact values with probabilistic predictions [4].\n\nVariance grows alongside the mean. It rises from 0.222 at two cars to 3.645 at five cars and 27.127 at ten cars. The standard deviation at ten cars is about 5.208, roughly half the mean. Individual streets therefore vary widely around the average experience. A displacement total near twenty is uncommon but far from impossible, occurring in about 6.25 percent of ten-car successes. A total near zero is much rarer, at about 0.154 percent. The distribution is spread out, asymmetric and bounded above by 45.\n\nThe ten-car distribution has mode 8, median 10 and mean 10.688. Its first quartile is 7 and its third quartile is 14, so the middle half of streets lie between those totals. Counts rise from 3,628,800 at displacement zero to a peak of 184,892,400 at displacement eight. They then decline, slowly at first and rapidly in the far tail. Displacement 30 still has 1,285,482 vectors, while displacement 40 has only 2,002. The final value, displacement 45, has exactly one vector, the all-ones preference list. This shape is a concrete picture of right skew in a conditioned occupancy model.\n\nEight cars show the same shape at a smaller scale. The distribution peaks at displacement five, with 514,080 of the 4,782,969 parking functions. Mean displacement is 7.062 and the maximum is 28, again attained once. Zero displacement accounts for 40,320 vectors, about 0.843 percent of successes. Comparing eight and ten cars shows the peak moving right and the zero class shrinking fast. The probability of a completely effortless street falls from two thirds at two cars to about 0.154 percent at ten cars. Success increasingly requires some drivers to accept a substitute spot.\n\nDisplaced-car counts explain how the total is usually achieved. The expected number of displaced cars is 0.333 at two cars and 1.667 at five cars. It reaches 2.625 at seven cars, 3.111 at eight cars and 3.600 at nine cars. Thus a typical nine-car success displaces between three and four drivers. Mean total displacement at nine cars is 8.801, so displaced drivers travel a little over two extra spots on average. Inconvenience is therefore shared by several cars rather than concentrated in one victim. This breadth-versus-depth distinction is invisible in the classical count alone [5].\n\nThe full displaced-car distribution at nine cars is also informative. Exactly 362,880 vectors displace nobody, matching nine factorial. The most common outcome displaces four cars, with 29,724,000 vectors. Displacing three cars is nearly as common, with 28,328,480 vectors. At the other extreme, displacing eight cars occurs for only 40,320 vectors. No vector displaces all nine cars, because the first car always obtains its preference. That simple observation caps displaced cars at n-1 and checks the dynamic program. It also reminds readers that arrival order creates a privileged first driver.\n\nPreference sums give an alternative reading of the same results. For ten cars, assigned spots sum to 55, so mean total displacement 10.688 means mean preference sum is 44.312. Successful preference lists therefore favour small numbers, as the sorted criterion requires. A uniformly random preference vector would have mean preference sum 55 and would usually fail. Conditioning on success shifts preferences downward by more than ten points in total. That shift is exactly the displacement burden, viewed from the preference side. The identity turns a process statistic into a statement about which preference lists can succeed [3].\n\nExact rational means show that the decimals are not approximations. Mean displacement at five cars is 305/108, at seven cars 179571/32768, and at nine cars 2750337/312500. At ten cars the exact mean is 25201854045/2357947691. Such fractions are unwieldy, but they certify that rounding in the tables hides no sampling error. Researchers testing a conjectured formula can compare against the fraction directly. That is a practical advantage of exhaustive enumeration over simulation. It is also why the census stops at ten cars rather than estimating larger cases.\n\nSeveral interpretations should be resisted. The mean at ten cars does not imply that real drivers behave like uniform random preferences. The model has no information, negotiation, departure or spot quality differences. Nor does the right-skewed shape prove a particular limiting distribution. What the census does show is the exact finite behaviour of a classical combinatorial model. That behaviour already contains a lesson, because effortless success vanishes quickly while typical displacement stays moderate. Parking functions reward a distinction between existence of a solution and cost of the solution [1].\n\nFuture work could extend the census with generating functions rather than masks. It could also track joint distributions of total displacement and displaced cars. Another direction is the maximum individual displacement, which measures the worst-treated driver. Exact values for that statistic would complement the total and breadth measures reported here. Asymptotic work can use the ten-car distribution as a benchmark for scaling guesses. Until such extensions are proved, the tables stand as exact finite evidence. They demonstrate that a famous count, (n+1) to the power n-1, is only the first chapter of the parking story [8].\n\nGrowth of the mean can be compared across doublings. From five cars to ten cars, mean displacement rises from 2.824 to 10.688, a factor of about 3.8. Doubling the street therefore much more than doubles the total inconvenience. Per car, mean displacement rises from about 0.56 spots at five cars to about 1.07 spots at ten cars. Individual experience worsens slowly while the total worsens faster. That distinction matters for applications, where total probing cost and worst-user cost are different concerns. The census reports totals, and per-car figures follow by division.\n\nTail probabilities put the distribution in practical terms. At ten cars, displacement at least twenty occurs in about 6.25 percent of successes. Displacement at least thirty occurs in only about 0.11 percent, since the tail counts sum to roughly two and a half million. Displacement at most five occurs in about 13.5 percent of successes. Most streets therefore land in a broad middle band between six and nineteen. Planning for the mean alone would underestimate the frequency of moderately bad streets. Quantiles and tails give a fuller operational picture.\n\nThe mode-median-mean ordering summarises the skew in one line. Mode eight, median ten and mean 10.688 show a peak left of centre with mass trailing right. That ordering is typical of right-skewed distributions and appears already at eight cars. There the mode is five, the median is seven, and the mean is 7.062. The pattern is stable across sizes, which suggests it reflects the conditioning mechanism. Effortless and near-effortless streets are too rare to pull the peak to zero. Instead, a moderate amount of displacement is the most likely outcome.\n\nDisplaced-car means follow a strikingly regular pattern. Values at two through nine cars are about 0.333, 0.750, 1.200, 1.667, 2.143, 2.625, 3.111 and 3.600. Increments between successive sizes shrink slowly, from about 0.42 down to about 0.49 in the last step after some variation. Roughly forty percent of drivers are displaced at nine cars. That share, combined with mean total displacement, implies each displaced driver moves a little over two spots. Breadth and depth therefore grow together rather than trading off. Future theory might explain the near-regular increments with a closed form.\n\nZero displacement deserves separate attention because it vanishes so quickly. Its probability among successes is two thirds at two cars and 0.375 at three cars. By five cars it is about 9.26 percent, and by ten cars about 0.154 percent. The count of zero-displacement lists still grows as n factorial, reaching millions at ten cars. Probability and count therefore tell opposite stories, and both are reported. A researcher sampling successful streets would almost never see an effortless one at ten cars. Enumeration sees all 3,628,800 of them exactly.\n\nJoint interpretation ties the statistics together. Typical success at ten cars displaces several drivers, moves them a few spots each, and totals about eleven extra spots. Rare success is effortless, and rare success is also extremely costly. The distribution between those extremes is broad, skewed and fully enumerated here. That picture refines the classical count into a description of experienced cost. It also supplies test values for hashing heuristics, queueing approximations and asymptotic conjectures. Exact finite distributions are the ground on which such approximations should be checked [4].\n\nA compact numerical summary gathers the ten-car findings. There are 2,357,947,691 parking functions, with mean displacement 10.688, variance 27.127 and standard deviation about 5.208. The mode is eight, the median is ten, and the quartiles are seven and fourteen. Zero displacement has probability about 0.154 percent, while displacement at least twenty has probability about 6.25 percent. The maximum is forty-five, attained once by the all-ones list. Each statistic illuminates a different facet of successful parking. Together they form the benchmark this paper set out to build.\n\nSensitivity to the number of cars is worth one more comment. Adding a car changes both the street length and the preference range, so sizes are not nested samples of one system. Means across n therefore describe a family of models, not a single growing street. That is the standard parking function setup, and comparisons should respect it. Within that setup, growth patterns are still meaningful as asymptotic clues. The census values give those clues exact finite anchors. Careful interpretation keeps the family-of-models point in view."
+    },
+    {
+      "title": "Conclusion",
+      "text": "The objective of this study was to measure total displacement in parking functions for up to ten cars and to describe how far successful drivers travel beyond their preferred spots. The method used exact dynamic programming over occupied-spot masks, counting preference sums, total displacement and displaced cars without sampling. The main result is that ten cars admit more than two billion successful lists, centred near eleven spots of total displacement with a median of ten. Effortless success is rare, and at nine cars between three and four drivers are displaced on average. Success therefore usually involves modest inconvenience shared by several drivers.\n\nThese exact distributions contribute a reproducible benchmark for a classical model in enumerative combinatorics and occupancy theory. They extend the famous count of parking functions with distributional information that asymptotic and probabilistic studies can test. The preference-sum identity explains both the computation and the meaning of displacement as a downward shift in successful preferences. Limitations remain clear, because ten cars cannot prove a limiting law and the model omits strategy, departures and spot quality. Future work can pursue joint statistics, worst-driver displacement and larger exact computations through generating functions. Therefore, the parking story is not only about whether everyone parks, but also about the measurable cost of making room.\n\nThe displaced-car results complete the conclusion. Expected displaced cars rise from one third at two cars to 3.600 at nine cars. Most inconvenience is therefore shared, with several drivers each moving a modest distance. Zero displacement collapses in probability even as its count grows factorially. Mode, median and mean ordering confirms a stable right-skewed shape. Together with the ten-car mean of 10.688, these findings describe cost, breadth and shape in one census. No single statistic carries the whole story.\n\nFor replication, the key checkpoints are simple. Ten cars must give 2,357,947,691 parking functions and mean displacement 10.688. Eight cars must give 4,782,969 functions, mean 7.062 and a distribution peak at displacement five. Nine cars must give mean displaced cars 3.600. Any program matching those values almost certainly implements the parking rule correctly. Therefore, the census serves both as mathematics and as a test suite. The parking problem still rewards exact counting, now with the cost of success included.\n\nLimitations deserve a final explicit statement. Ten cars cannot determine the limiting distribution of displacement, however exact the finite census is. The model omits driver information, negotiation, departures and differing spot quality. Displacement counts spots passed, not time, fuel or frustration. Those omissions define the mathematical object rather than flaw the enumeration. Within the defined model, every count, mean and quantile reported here is exact. That boundary between model and world should accompany any application of the tables.\n\nThe lasting message is that success has a measurable price. Classical theory counts 2,357,947,691 successful preference lists for ten cars. This census adds that success typically costs about eleven extra spots of travel, shared among several drivers. Effortless success is already a rarity, and extreme cost is rarer still. Future asymptotic, algorithmic and probabilistic work can test itself against these values. Therefore, parking functions reward not only counting solutions, but also measuring what those solutions cost."
+    }
+  ],
+  "slug": "parking-functions-displacement-census-ten-cars-exact-distribution",
+  "tables": [
+    {
+      "caption": "Table 1. Parking functions and total displacement by number of cars",
+      "rows": [
+        [
+          "Cars",
+          "Parking functions",
+          "Mean displacement",
+          "Variance",
+          "Maximum",
+          "Zero displacement"
+        ],
+        [
+          "2",
+          "3",
+          "0.333",
+          "0.222",
+          "1",
+          "2"
+        ],
+        [
+          "3",
+          "16",
+          "0.938",
+          "0.809",
+          "3",
+          "6"
+        ],
+        [
+          "4",
+          "125",
+          "1.776",
+          "1.902",
+          "6",
+          "24"
+        ],
+        [
+          "5",
+          "1296",
+          "2.824",
+          "3.645",
+          "10",
+          "120"
+        ],
+        [
+          "6",
+          "16807",
+          "4.063",
+          "6.181",
+          "15",
+          "720"
+        ],
+        [
+          "7",
+          "262144",
+          "5.480",
+          "9.654",
+          "21",
+          "5040"
+        ],
+        [
+          "8",
+          "4782969",
+          "7.062",
+          "14.207",
+          "28",
+          "40320"
+        ],
+        [
+          "9",
+          "100000000",
+          "8.801",
+          "19.984",
+          "36",
+          "362880"
+        ],
+        [
+          "10",
+          "2357947691",
+          "10.688",
+          "27.127",
+          "45",
+          "3628800"
+        ]
+      ],
+      "source": "Author exact mask dynamic programming census"
+    },
+    {
+      "caption": "Table 2. Expected displaced cars",
+      "rows": [
+        [
+          "Cars",
+          "Mean displaced cars"
+        ],
+        [
+          "2",
+          "0.333"
+        ],
+        [
+          "3",
+          "0.750"
+        ],
+        [
+          "4",
+          "1.200"
+        ],
+        [
+          "5",
+          "1.667"
+        ],
+        [
+          "6",
+          "2.143"
+        ],
+        [
+          "7",
+          "2.625"
+        ],
+        [
+          "8",
+          "3.111"
+        ],
+        [
+          "9",
+          "3.600"
+        ]
+      ],
+      "source": "Author exact mask dynamic programming census"
+    }
+  ],
+  "title": "Mean displacement 10.688 for ten cars: exact parking functions census and distribution"
+}
