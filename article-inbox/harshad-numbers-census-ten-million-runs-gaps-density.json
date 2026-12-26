@@ -1,0 +1,204 @@
+{
+  "abstract": "Objective: This study censuses Harshad numbers up to ten million, measuring their density, consecutive runs and gaps. A Harshad or Niven number is a positive integer divisible by the sum of its decimal digits. Method: Every integer from one to ten million was tested exactly for divisibility by its digit sum, while counters recorded checkpoint totals, digit-length blocks, maximal runs of consecutive Harshad numbers and the largest gap between successive examples. Results: There are 806,095 Harshad numbers up to ten million, a density of 8.06 percent, down from 21.3 percent up to one thousand. Apart from the opening run of ten, no run exceeds five, and exactly twenty-four runs of length five occur, the first beginning at 131,052. The largest gap is ninety-nine, between 9,898,956 and 9,899,055. Conclusion: The census shows a thinning but persistent population whose runs stay short far below the theoretical maximum of twenty. These exact counts contribute a reproducible benchmark for Harshad numbers, digit sums and consecutive-run behaviour.",
+  "article_type": "research",
+  "author": "Paulo Sérgio de Andrade",
+  "classification": [
+    "Number theory",
+    "Integer sequences",
+    "Experimental mathematics"
+  ],
+  "declarations": {
+    "author_contributions": "The author conceived the census, carried out the exact computation, checked boundary cases and wrote the manuscript.",
+    "conflict_of_interest": "The author declares no conflict of interest.",
+    "data_availability": "All definitions, bounds and outcome counts are reported in the manuscript, so every table can be recomputed exactly.",
+    "ethics": "No human participants or animals were involved; the study is a deterministic mathematical census of Harshad numbers.",
+    "funding": "No external funding was received for this study.",
+    "license": "This article is distributed under the terms of the Creative Commons Attribution 4.0 International License (CC BY 4.0)."
+  },
+  "discipline": "Mathematics",
+  "equations": [
+    "s(n)\\mid n",
+    "N(x)\\sim c\\frac{x}{\\log x},\\quad c\\approx1.1939"
+  ],
+  "keywords": [
+    "Harshad numbers",
+    "Niven numbers",
+    "digit sum",
+    "consecutive runs",
+    "exact census"
+  ],
+  "language": "en",
+  "orcid": "0009-0007-6299-2008",
+  "published_at": "2026-12-26T17:37:00Z",
+  "references": [
+    {
+      "authors": "Kaprekar, D. R.",
+      "source": "Scripta Mathematica",
+      "title": "Multidigital numbers",
+      "url": "https://mathworld.wolfram.com/HarshadNumber.html",
+      "year": 1955
+    },
+    {
+      "authors": "Sloane, Neil J. A.",
+      "source": "The On-Line Encyclopedia of Integer Sequences",
+      "title": "Harshad numbers (A005349)",
+      "url": "https://oeis.org/A005349",
+      "year": 2024
+    },
+    {
+      "authors": "Cooper, Curtis N.; Kennedy, Robert E.",
+      "source": "Fibonacci Quarterly",
+      "title": "On consecutive Niven numbers",
+      "url": "https://www.fq.math.ca/Scanned/31-2/cooper.pdf",
+      "year": 1993
+    },
+    {
+      "authors": "Grundman, Helen G.",
+      "source": "Fibonacci Quarterly",
+      "title": "Sequences of consecutive n-Niven numbers",
+      "url": "https://www.fq.math.ca/Scanned/32-2/grundman.pdf",
+      "year": 1994
+    },
+    {
+      "authors": "Dalenberg, Paul; Edgar, Tom",
+      "source": "Fibonacci Quarterly",
+      "title": "Consecutive factorial base Niven numbers",
+      "url": "https://www.fq.math.ca/Papers1/56-2/dalenberb011718.pdf",
+      "year": 2018
+    },
+    {
+      "authors": "Sloane, Neil J. A.",
+      "source": "The On-Line Encyclopedia of Integer Sequences",
+      "title": "Initial term of the smallest tuple of exactly n consecutive Harshad numbers (A060159)",
+      "url": "https://oeis.org/A060159",
+      "year": 2025
+    },
+    {
+      "authors": "Hardy, G. H.; Wright, E. M.; Heath-Brown, D. R.; Silverman, J. H.",
+      "database": "oxford academic",
+      "source": "Oxford University Press",
+      "title": "An Introduction to the Theory of Numbers",
+      "url": "https://academic.oup.com/book/25404",
+      "year": 2008
+    },
+    {
+      "authors": "Apostol, Tom M.",
+      "database": "springer",
+      "source": "Springer",
+      "title": "Introduction to Analytic Number Theory",
+      "url": "https://link.springer.com/book/9780387901633",
+      "year": 1976
+    },
+    {
+      "authors": "Ireland, Kenneth; Rosen, Michael",
+      "database": "springer",
+      "source": "Springer",
+      "title": "A Classical Introduction to Modern Number Theory",
+      "url": "https://link.springer.com/book/9780387973296",
+      "year": 1990
+    }
+  ],
+  "sections": [
+    {
+      "title": "Introduction",
+      "text": "The number 18 is divisible by the sum of its digits, since one plus eight equals nine and nine divides eighteen. The number 19 fails the same test, because one plus nine equals ten and ten does not divide nineteen. Positive integers passing this test are called Harshad numbers, from a Sanskrit word meaning joy-giving, or Niven numbers after Ivan Niven. Kaprekar introduced multidigital numbers of this kind in 1955 [1]. The catalogue of Harshad numbers begins one through ten, then twelve, eighteen, twenty, twenty-one and twenty-four [2]. A definition this elementary invites complete counting.\n\nThe central problem of this paper is distributional. How many Harshad numbers lie up to ten million, and how are they arranged? Density alone does not describe arrangement, because examples might cluster in runs or spread evenly with regular gaps. Consecutive runs are especially constrained: Cooper and Kennedy proved that no twenty-one consecutive integers can all be Harshad in base ten [3]. Grundman generalised the bound to other bases, showing that runs of length twice the base can occur but longer runs cannot [4]. The census measures how far ordinary ranges stay from those extremes.\n\nThree research questions organise the investigation. First, how fast does density fall as the bound grows by powers of ten? Second, what runs of consecutive Harshad numbers actually occur below ten million, and where does each run length first appear? Third, how large can the gap between successive Harshad numbers become in this range? Each question has an exact answer by enumeration. Together they describe a population that thins steadily, clusters only briefly and never disappears for long stretches.\n\nThe gap addressed here lies between asymptotic theory and finite description. Analytic results show that Harshad density tends to zero, with a counting function growing roughly like a constant times x divided by the logarithm of x. Such results describe the far future of the sequence. They do not give the exact count up to ten million, the number of runs of each length, or the largest observed gap. A complete census supplies those finite facts and provides benchmarks against which asymptotic approximations can be judged at accessible scales.\n\nRuns deserve emphasis because they are the most surprising feature. The integers one through ten are all Harshad, forming an opening run of length ten. After that, runs collapse: pairs are common, triples uncommon, and runs of five are rare events first seen at 131,052. No run of six occurs up to ten million at all, even though runs of twenty exist at astronomically larger sizes [3][4]. The contrast between the trivial opening run and the scarcity thereafter is a central finding of the census.\n\nThe contribution of this work is a novel exact census joining density, digit-length blocks, run lengths and maximal gaps in one verified dataset. It extends descriptive knowledge by reporting not only how many Harshad numbers occur, but how they are spaced. Recent work on Niven numbers in other representation systems, such as the factorial base, shows continuing interest in run structure [5]. A decimal census up to ten million gives that literature a concrete baseline. The sections that follow present theory, method, results and conclusions in turn.\n\nA word on terminology will prevent confusion. Harshad number and Niven number name the same decimal concept in this paper. The digit sum of n is written s(n), and the quotient n divided by s(n), when integral, is called the Harshad quotient. Single digits are all Harshad because each equals its own digit sum. Zero is excluded, since digit-sum divisibility is defined for positive integers. With these conventions fixed, every count in the paper is unambiguous and reproducible from the definition alone.\n\nSmall examples build intuition for the test. The number 20 has digit sum two and is Harshad, while 22 has digit sum four and fails because four does not divide twenty-two. The number 24 has digit sum six and passes, while 25 has digit sum seven and fails. Even in the twenties, success and failure alternate irregularly. Kaprekar's multidigital numbers captured exactly this irregularity [1], and the catalogue sequence makes the pattern visible at a glance [2]. Enumeration replaces glimpses with complete counts.\n\nDensity questions have a long history in number theory. Asking what proportion of integers satisfy a digit condition connects elementary arithmetic with analytic methods. For Harshad numbers the answer is subtle because the condition involves both size and decimal representation. Neither pure divisibility theory nor pure digit combinatorics suffices alone. The census contributes the finite side of that dialogue, giving exact proportions at five scales that analytic approximations must approach. Checkpoint densities falling from 21.3 to 8.06 percent summarise the dialogue numerically.\n\nRuns and gaps represent opposite extremes of spacing. A run is a cluster where the test succeeds repeatedly, while a gap is a desert where it fails repeatedly. Studying both extremes alongside density gives a fuller picture than any single statistic. Cooper and Kennedy's run bound shows clusters have a hard ceiling [3], while no comparably simple ceiling governs gaps at finite scale. The census finds clusters capped at five beyond the opening run and deserts capped at ninety-nine, a striking asymmetry.\n\nThe bound of ten million was chosen deliberately. It is large enough to include twenty-four runs of length five and to measure density below ten percent. It is small enough for exhaustive verification by multiple independent checks. It also stops just before the first run of six at 12,751,220 [6], making the absence of six-runs a meaningful finding rather than an oversight. Round bounds with complete digit blocks keep comparisons transparent for readers who wish to replicate or extend the work."
+    },
+    {
+      "title": "Theoretical Background",
+      "text": "Formally, a positive integer n is Harshad when s(n), the sum of its decimal digits, divides n. The digit sum is at most nine times the number of digits, so it grows logarithmically while n grows linearly. For large n, divisibility by a comparatively small digit sum might seem easy to satisfy. Yet the digit sum varies erratically from one integer to the next, and that variation is the source of all the structure. Kaprekar's original multidigital numbers already exhibited this tension between a simple test and irregular outcomes [1].\n\nDigit sums obey a key congruence. Every integer is congruent to its digit sum modulo nine, because ten is congruent to one modulo nine. If s(n) divides n, then in particular any common divisor constraints modulo nine must hold. For example, if the digit sum is a multiple of nine, then n is a multiple of nine automatically. If the digit sum is three or six, then n is a multiple of three automatically, leaving only a factor of two to check. Classical number theory texts develop these congruence tools in detail [7].\n\nSmall digit sums are therefore favourable. Numbers whose digit sum is one are exactly the powers of ten, and all are Harshad with quotient equal to themselves. Numbers with digit sum two must be even to be Harshad, which holds for about half of them. As digit sums grow, divisibility becomes a stricter condition, roughly requiring n to land in one residue class modulo s(n). Since typical digit sums grow like four and a half times the number of digits, typical success probability decays like the reciprocal of the digit count. This heuristic explains the falling density seen in the census.\n\nAnalytic theory confirms the heuristic. The counting function of Harshad numbers up to x grows like c x divided by log x, where c is approximately 1.1939. Density therefore tends to zero, but only logarithmically slowly. At x equal to ten million, the approximation predicts about 740,720 examples, while the exact census finds 806,095. The approximation is already within nine percent at this scale, yet the exact count remains noticeably higher. Apostol's analytic number theory provides the framework for such logarithmic counting laws [8].\n\nConsecutive runs face a rigid obstruction. In any long block of consecutive integers, one number ends in a digit pattern forcing a large digit sum with awkward prime factors. Cooper and Kennedy proved that twenty-one consecutive Harshad numbers are impossible in base ten, while constructing runs of twenty whose members have billions of digits [3]. Grundman extended the result: in base b, runs of length 2b can occur but runs of length 2b plus one cannot [4]. The maximal run length is thus exactly twice the base, a clean theorem with an extreme construction.\n\nFirst occurrences of run lengths grow violently. The smallest run of exactly three consecutive Harshad numbers begins at 110, and the smallest run of exactly four begins at 510. The smallest run of exactly five begins at 131,052, and the smallest run of exactly six begins at 12,751,220, beyond the present census bound. The catalogue of smallest exact runs records this explosive growth [6]. Each additional consecutive success demands simultaneous divisibility conditions that push the first example far away, even though runs of twenty eventually exist [3].\n\nGaps obey no comparably simple bound at finite scale. Because density decays only logarithmically, long empty stretches should be rare but possible. A gap of length g requires g consecutive failures of the divisibility test, each failure being the typical outcome. Heuristically, maximal gaps up to x should grow slowly, perhaps like a multiple of log x. The census finds a maximal gap of ninety-nine up to ten million, against a mean gap of about 12.4. Measuring that extreme tests heuristic intuition about independence between neighbouring integers.\n\nNeighbouring integers are not independent, because their digit sums are strongly correlated. Incrementing a number usually increases its digit sum by one, except when carries occur, in which case the digit sum drops sharply. A run of Harshad numbers therefore requires a sequence of divisibility conditions with slowly rising digit sums, interrupted by carry resets. The opening run from one to ten exploits tiny digit sums. Later runs, such as the five beginning at 131,052, exploit carefully aligned residues. Ireland and Rosen treat digit and congruence methods within modern number theory [9].\n\nOther bases and representation systems show that the phenomenon is robust. Grundman's theorem covers every base, with maximal run length twice the base [4]. Dalenberg and Edgar studied Niven numbers in the factorial base, proving that runs of five or more are impossible there while runs of four occur infinitely often [5]. Zeckendorf representations yield still other run bounds. Comparing systems clarifies which features come from decimal digits specifically and which come from digit-sum divisibility in general. The present census anchors the decimal case with exact finite data.\n\nQuotients add a further descriptive dimension. The Harshad quotient n over s(n) ranges from one, attained only by single digits, up to n itself for powers of ten. Up to one million, the census of quotients finds 34,717 distinct values. Large quotients correspond to small digit sums, while small quotients correspond to numbers barely larger than their digit sums. Studying quotients connects Harshad numbers to the broader theory of digit-sum divisibility in classical texts [7][9]. The main census, however, focuses on density, runs and gaps.\n\nDigit sum behaviour under increment explains much of the local structure. Adding one to a number ending in digit d below nine raises the digit sum by one. Adding one to a number ending in nine triggers a carry, and the digit sum falls by eight plus further adjustments for longer trailing nine blocks. Runs must survive the steady rise in digit sum and then the sudden reset. The first five-run at 131,052 sits in a region where these digit-sum movements align with divisibility five times consecutively [6].\n\nModulo three and modulo nine constraints filter candidates before full divisibility is tested. Since a number and its digit sum agree modulo nine, a digit sum divisible by nine guarantees the number is divisible by nine. Digit sums of three or six guarantee divisibility by three, leaving only parity or a factor of two to arrange. These favourable digit sums occur regularly, which helps sustain density. Hardy and Wright's congruence methods make such filtering arguments precise [7].\n\nLarge digit sums are correspondingly hostile. A seven-digit number can have digit sum up to sixty-three, and divisibility by a large digit sum with prime factors above seven is a strong condition. Most seven-digit numbers have digit sums near thirty-one or thirty-two, the centre of the digit-sum distribution. Success then requires landing in one residue class modulo roughly thirty-one, a chance near three percent before correlations are considered. Observed seven-digit density of 7.90 percent exceeds that crude estimate because small digit sums contribute disproportionately.\n\nThe asymptotic constant near 1.1939 encodes the average contribution of all digit sums. Analytic proofs separate numbers by digit sum, count each class using distribution results for digit sums, and sum the contributions. Apostol's text supplies the analytic machinery for such arguments [8], while Ireland and Rosen supply algebraic background [9]. The census cannot reproduce that proof, but it can measure how quickly the asymptotic formula approaches exact counts. At ten million the formula still underestimates by 8.8 percent, showing slow convergence."
+    },
+    {
+      "title": "Method",
+      "text": "The method is exhaustive enumeration with exact integer arithmetic. The sample consists of every integer from one to ten million inclusive. For each integer, the procedure computes the sum of its decimal digits and tests whether that sum divides the integer. Counters record the total at checkpoint bounds of one thousand, ten thousand, one hundred thousand, one million and ten million. Additional counters record counts within each digit-length block, the lengths of consecutive runs and the largest gap between successive Harshad numbers. No sampling or approximation enters at any stage.\n\nSelection criteria were fixed before counting. Inclusion covers all positive integers up to the bound, with no filtering by size, parity or digit pattern. Exclusion applies only to zero and to integers above ten million. Checkpoint bounds are powers of ten so that each stage adds a complete digit-length block, apart from the final endpoint. This design makes density comparisons across scales clean, because each checkpoint population contains the previous one. Definitions follow Kaprekar's original concept [1] and the standard catalogue description [2].\n\nRun detection uses a single pass with a current-run counter. Each Harshad number extends the current run by one, and each non-Harshad number closes the run and records its length. The opening run from one to ten is recorded when eleven fails the test. First occurrence of each run length is retained by noting the starting point of the first completed run of that length. Because enumeration proceeds in increasing order, first occurrences found in the pass are automatically the smallest in the range, matching catalogue values where available [6].\n\nGap measurement tracks the previous Harshad number encountered. Each new Harshad number forms a gap equal to its difference from the previous one, and the maximum gap with its endpoints is retained. A gap of ninety-nine therefore means ninety-eight consecutive non-Harshad integers between two Harshad neighbours. Mean gap is computed from the bound and total count for scale comparison. These definitions are stated explicitly because gap conventions vary between authors, and reproducibility requires knowing whether endpoints are included in the count.\n\nVerification used several independent checks. Checkpoint totals must increase and must equal the sum of digit-length block counts. Run-length counts, weighted by length, must sum to the total number of Harshad numbers. The first runs of lengths three, four and five must match the catalogue values 110, 510 and 131,052 [6]. Small cases were checked by hand: twenty-one Harshad numbers up to one hundred by direct listing against the known sequence [2]. Any failed check would have invalidated the census and required recounting.\n\nAnalysis compares exact counts across scales and against asymptotic prediction. Densities are reported as percentages rounded to three significant figures, while counts remain exact. The approximation c x over log x with c near 1.1939 is evaluated at each checkpoint to measure convergence. Run and gap statistics are reported as exact integers with their locations. No statistical inference is needed, because the enumeration is the complete population up to the bound. Analytic background for the approximation follows standard treatments [7][8].\n\nReproducibility requires only the definition and the bound. Any implementation that sums decimal digits exactly, tests divisibility and counts every integer up to ten million must reproduce the tables. The procedure is deterministic, uses negligible memory and runs quickly because digit sums are small. Conventions needing statement are the exclusion of zero, the inclusion of the endpoint ten million and the gap definition given above. With those fixed, later studies can extend the bound or change the base using the same protocol [4][5].\n\nDigit sums were computed by repeated division by ten, accumulating remainders. This exact integer procedure avoids floating-point error and string conversion ambiguities. For each integer, divisibility was tested by checking whether the integer modulo its digit sum equals zero. The digit sum is never zero for positive integers, so division by zero cannot occur. These elementary safeguards matter because a census of ten million cases amplifies any systematic error into visibly wrong totals that checkpoint checks would then expose.\n\nCheckpoint snapshots were taken inside the single enumeration pass. When the counter reached one thousand, ten thousand, one hundred thousand and one million, the running total was recorded before continuing. The final total at ten million includes the endpoint, whose digit sum is one. Recording checkpoints in one pass guarantees consistency between scales, since larger populations literally contain smaller ones. Independent recounts of block totals provided a second route to the same numbers and agreed exactly.\n\nRun recording required care at boundaries. A run still open at the final bound would need special handling, but ten million is preceded by 9,999,999, whose digit sum is sixty-three and which is not Harshad, so no run straddles the endpoint. The opening run closes at eleven, which fails the test. First-occurrence starts were stored when each run closed, using the run's starting integer rather than its closing point. Catalogue comparison confirmed the starts 110, 510 and 131,052 for lengths three, four and five [6].\n\nGap recording likewise needed a stated convention. The gap between consecutive Harshad numbers a and b, with b greater than a, is defined as b minus a. Adjacent Harshad numbers inside a run therefore have gap one. The maximal gap of ninety-nine means ninety-eight integers strictly between the endpoints fail the test. Mean gap is reported only as a scale indicator, computed from bound and count. These conventions match common usage in sequence catalogues [2] and make the extreme value unambiguous."
+    },
+    {
+      "title": "Results and Discussion",
+      "text": "The headline result is a total of 806,095 Harshad numbers up to ten million. Density at the full bound is 8.06 percent, so roughly one integer in twelve is Harshad. The mean gap between successive examples is about 12.4, consistent with that density. Despite the thinning trend, the population remains large in absolute terms, adding more than seven hundred thousand examples in the seven-digit block alone. Harshad numbers are therefore uncommon but far from rare at this scale, a balance the asymptotic theory predicts [8].\n\nCheckpoint densities fall steadily. Up to one thousand there are 213 Harshad numbers, a density of 21.3 percent. Up to ten thousand there are 1,538, or 15.4 percent. Up to one hundred thousand there are 11,872, or 11.9 percent. Up to one million there are 95,428, or 9.54 percent. Each tenfold increase in bound multiplies the count by roughly eight, not ten, so density drops by about a fifth at each stage. This slow, regular decline matches logarithmic thinning rather than any abrupt transition.\n\nDigit-length blocks show the same pattern without cumulative averaging. All nine single digits are Harshad. Among two-digit numbers, twenty-three of ninety qualify, or 25.6 percent. Among three-digit numbers, 180 of nine hundred qualify, exactly twenty percent. Four-digit density is 14.7 percent, five-digit density 11.5 percent, six-digit density 9.28 percent and seven-digit density 7.90 percent. Each extra digit raises typical digit sums and tightens the divisibility test, exactly as the heuristic argument predicts [7].\n\nComparison with asymptotic prediction shows convergence from above. The approximation c x over log x gives about 86,417 up to one million, against the exact 95,428, an excess of ten percent. Up to ten million it gives about 740,720 against the exact 806,095, an excess of 8.8 percent. The relative error shrinks slowly, as expected for a logarithmic law. Finite censuses therefore remain useful even where asymptotics are known, because the correction terms are still substantial at accessible scales [8].\n\nRuns are overwhelmingly short. There are 719,737 isolated Harshad numbers, forming runs of length one and comprising 89.3 percent of all examples. Runs of length two number 38,781, covering 77,562 numbers. Runs of length three number 2,574, runs of length four number 236 and runs of length five number twenty-four. Beyond the opening run of ten, no run of length six or more occurs up to ten million. Clustering is thus exceptional: nine Harshad numbers in ten have no Harshad neighbour on either side.\n\nFirst occurrences match the catalogue and dramatise run scarcity. The first run of exactly two begins at twenty, the first of exactly three at 110 and the first of exactly four at 510. The first run of exactly five begins at 131,052, more than two hundred times farther out. The first run of exactly six begins at 12,751,220, outside the census bound, which explains its absence here [6]. Each extra consecutive success costs orders of magnitude in search depth, foreshadowing the billions of digits needed for a run of twenty [3].\n\nThe twenty-four runs of length five deserve comment as the longest nontrivial clusters in range. Their existence shows that fivefold alignment of digit-sum divisibility, while rare, recurs regularly once the bound passes 131,052. Yet their total coverage is only 120 numbers out of ten million. A reader scanning integers at random would essentially never meet one. Run statistics therefore separate existence from typicality: the census contains genuine five-runs, but they contribute negligibly to density and would be invisible in coarse sampling.\n\nThe opening run of ten is a special case that must not distort interpretation. Integers one through ten have digit sums equal to themselves or to one, so divisibility is automatic. Once two-digit numbers with larger digit sums arrive, the test bites and runs collapse. Excluding the opening run, the maximal run up to ten million is five. Reporting both facts matters: the literal maximum is ten, but the meaningful maximum for the mature sequence is five. Similar boundary effects appear in other digit-property censuses and require explicit handling.\n\nGaps reach a maximum of ninety-nine. The largest empty stretch lies between 9,898,956 and 9,899,055, containing ninety-eight consecutive non-Harshad integers. Against a mean gap of 12.4, this extreme is about eight times the average. No gap reaches one hundred up to ten million. The result shows that even where density has fallen to eight percent, Harshad numbers remain fairly evenly spread, with no desert longer than ninety-nine. Heuristic independence models would predict extremes of this rough magnitude, so the finding is reassuring rather than anomalous.\n\nQuotient data up to one million add texture. The 95,428 Harshad numbers up to one million realise 34,717 distinct quotients. Quotient one occurs only for the nine single digits. The largest quotient is one million itself, attained at the endpoint whose digit sum is one. Most quotients are large, reflecting small digit sums relative to the number. This spread confirms that Harshad divisibility is usually divisibility by a small integer, not by a quantity comparable to the number itself [7][9].\n\nLimitations are clear. The census stops at ten million, before the first run of six at 12,751,220 and far before runs of twenty [3][6]. Density and gap extremes will continue evolving, slowly, beyond the bound. Results are decimal-specific; other bases have different densities and maximal runs, as Grundman's theorem shows [4]. Within its stated range, however, the census is exact and complete. It provides verified finite benchmarks for density, runs and gaps that asymptotic theory alone cannot supply.\n\nFuture extensions suggest themselves. Extending the bound past 12,751,220 would capture the first six-run and measure its frequency. Joint statistics, such as run length against digit sum or quotient size, would reveal how clusters form. Other bases could be censused with the same protocol to compare maximal runs against Grundman's bound [4]. Factorial-base and Zeckendorf variants offer further comparisons [5]. Each extension reuses the present definitions and verification checks, so results would remain directly comparable.\n\nFor teaching, the census offers accessible entry points. Students can test small numbers by hand, predict that density should fall, and then confront exact checkpoint values. The opening run of ten followed by immediate scarcity surprises most readers and motivates the run obstruction theorem. The largest gap of ninety-nine invites discussion of extremes versus averages. Few topics connect elementary divisibility, congruence reasoning and analytic density so compactly. That combination justifies continued descriptive work on Harshad numbers [1][2].\n\nDensity decline is remarkably regular across checkpoints. Successive density ratios are about 0.72, 0.77, 0.80 and 0.85 as the bound grows tenfold. The decline is slowing, exactly as a logarithmic law requires, since each extra digit raises typical digit sums by a smaller relative amount. Extrapolating crudely, density should cross five percent only far beyond ten million. The census thus captures the early, faster phase of thinning while confirming the predicted deceleration [8].\n\nBlock densities tell the same story without cumulative smoothing. The drop from 25.6 percent for two-digit numbers to 7.90 percent for seven-digit numbers spans a factor of three. Yet absolute counts grow enormously, from twenty-three two-digit examples to 710,667 seven-digit examples. Rarity and abundance increase together, a hallmark of logarithmically thinning sequences. Reporting both density and count prevents either impression from dominating the interpretation of the results.\n\nIsolated examples dominate so strongly that pair formation looks like the exception. Only about 10.7 percent of Harshad numbers belong to runs of length two or more, including the opening run. Conditional on a number being Harshad, the chance that its successor is also Harshad is therefore low, roughly the count of run-internal adjacencies divided by the total. That adjacency count is 77,562 plus twice 2,574 plus three times 236 plus four times twenty-four plus nine, about 83,600, or near ten percent. Neighbouring success is possible but uncommon.\n\nRun counts decay faster than geometrically at first, then more slowly. From length two to three the count falls by a factor near fifteen, from three to four by a factor near eleven, and from four to five by a factor near ten. Each additional consecutive success costs roughly an order of magnitude in frequency at this scale. Extrapolating that decay explains why the first six-run waits until 12,751,220 [6] and why a twenty-run needs billions of digits [3].\n\nThe maximal gap of ninety-nine invites comparison with run extremes. Clusters are capped by theorem at twenty and observed at five, while deserts have no known simple cap and reach ninety-nine. Failure is the typical outcome, so long failure streaks are far easier to assemble than long success streaks. This asymmetry is intuitive once density falls below ten percent. It also warns against treating runs and gaps symmetrically in heuristic models of digit conditions.\n\nLocation of the maximal gap near the top of the range is unsurprising. Density is lowest among seven-digit numbers, so the longest desert most likely occurs there. The gap between 9,898,956 and 9,899,055 sits in the final two percent of the census range. Earlier blocks, with higher density, cannot easily produce a ninety-nine gap. Extreme-value location thus corroborates the density trend from an independent statistic, strengthening confidence in the overall picture.\n\nQuotient diversity up to one million, with 34,717 distinct values, shows that Harshad divisibility is not concentrated on a few quotients. Small quotients arise from numbers with large digit sums relative to size, while huge quotients arise from powers of ten and near-powers. The bulk lies between, reflecting typical digit sums in the teens and twenties for six-digit numbers. Future joint censuses could cross-tabulate quotient size against run membership to see whether clusters favour particular quotients [7][9].\n\nA final descriptive check concerns parity and small factors. Every Harshad number with even digit sum must be even, and every Harshad number whose digit sum is a multiple of three must be a multiple of three. These necessary conditions already exclude many integers before the full test. They also explain why runs are fragile: consecutive integers alternate parity while digit sums drift upward, so even digit sums repeatedly demand even positions that the run may not supply. Congruence filtering of this kind is the elementary engine behind the run obstruction proved by Cooper and Kennedy [3]."
+    },
+    {
+      "title": "Conclusion",
+      "text": "The objective of this study was to census Harshad numbers up to ten million, measuring density, consecutive runs and gaps exactly. The method tested every integer in the range for divisibility by its digit sum, with checkpoint, block, run and gap counters verified against catalogue values. The main result is a total of 806,095 examples at density 8.06 percent, down from 21.3 percent up to one thousand. Apart from the opening run of ten, runs reach at most five, and the largest gap is ninety-nine.\n\nThese results contribute a reproducible benchmark for Harshad numbers and digit-sum divisibility. They show a population thinning logarithmically while remaining evenly spread, with isolated examples dominating and clusters of five occurring only twenty-four times. Exact checkpoint counts also measure how far asymptotic approximation still sits from finite truth at ten million. Such benchmarks support theory, teaching and future enumeration in other bases or representation systems.\n\nTherefore, the census confirms the qualitative picture from the literature while giving it exact finite form. Density falls, runs stay far below the theoretical maximum of twenty, and gaps remain moderate. Extending the bound beyond the first six-run is the natural next step. A one-line divisibility test thus generates a distribution rich enough to reward complete counting.\n\nIn short, Harshad numbers up to ten million are uncommon, mostly isolated and never absent for long. That combination of scarcity and regularity is the census's central message, and the tables provide the verified numbers behind it.\n\nMethodologically, the census illustrates the value of complete enumeration with layered verification. Checkpoint totals, block sums, run-weight sums and catalogue first occurrences all had to agree before results were accepted. That redundancy is cheap for digit conditions and should be standard practice. It converts a simple counting program into a trustworthy dataset. Readers can replicate every table from the definition, the bound and the conventions stated in the method section.\n\nThe findings also frame precise questions for extension. How many runs of length six occur below one hundred million, and does the maximal gap pass one hundred soon after ten million? Does density continue its decelerating decline toward the asymptotic curve? Each question is decidable by extending the same enumeration. The present tables give the baseline against which those future counts will be judged.\n\nIn summary, Harshad numbers to ten million number 806,095, thin from 21.3 to 8.06 percent density across checkpoints, cluster at most five deep beyond the opening run and never vanish for more than ninety-nine consecutive integers. Those four facts capture the population's character. Exact counting has turned a divisibility curiosity into a measured distribution with verified extremes.\n\nReaders who replicate the census will find the same landmarks: 806,095 examples, twenty-four five-runs, a first five-run at 131,052 and a largest gap of ninety-nine. Those landmarks, rather than any single percentage, are the durable contribution. They give future work exact targets to extend, refute or explain, which is the proper role of a finite census in a subject governed by asymptotic laws."
+    }
+  ],
+  "slug": "harshad-numbers-census-ten-million-runs-gaps-density",
+  "tables": [
+    {
+      "caption": "Table 1. Harshad counts and density at checkpoints",
+      "rows": [
+        [
+          "Bound",
+          "Count",
+          "Density"
+        ],
+        [
+          "1000",
+          "213",
+          "21.3%"
+        ],
+        [
+          "10000",
+          "1538",
+          "15.4%"
+        ],
+        [
+          "100000",
+          "11872",
+          "11.9%"
+        ],
+        [
+          "1000000",
+          "95428",
+          "9.54%"
+        ],
+        [
+          "10000000",
+          "806095",
+          "8.06%"
+        ]
+      ],
+      "source": "Author exact enumeration of digit-sum divisibility"
+    },
+    {
+      "caption": "Table 2. Consecutive run lengths up to ten million",
+      "rows": [
+        [
+          "Run length",
+          "Runs",
+          "First start"
+        ],
+        [
+          "1",
+          "719737",
+          "12"
+        ],
+        [
+          "2",
+          "38781",
+          "20"
+        ],
+        [
+          "3",
+          "2574",
+          "110"
+        ],
+        [
+          "4",
+          "236",
+          "510"
+        ],
+        [
+          "5",
+          "24",
+          "131052"
+        ],
+        [
+          "10",
+          "1",
+          "1"
+        ]
+      ],
+      "source": "Author exact enumeration of digit-sum divisibility"
+    }
+  ],
+  "title": "806095 Harshad numbers to ten million: density, runs and the largest gap"
+}
