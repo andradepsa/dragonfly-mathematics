@@ -1,0 +1,26 @@
+# refunil TOP17 — workflow da disciplina. Preparado pela geral3, NAO ligado ainda.
+# Para ligar: copiar para .github/workflows/refunil-publicados.yml NESTE repo da disciplina.
+# Ao commitar esse arquivo, roda UMA rodada: refunila ate 1000 publicados, um por um,
+# com o programa unico da central (program/refunil_publicados.py). SEM LOOP.
+# Para repetir depois: botao Run workflow (Actions) = 1 autorizacao por rodada.
+name: refunil-publicados (Literature)
+
+on:
+  workflow_dispatch:
+    inputs:
+      limite:
+        description: "maximo de publicados refunilados nesta rodada"
+        required: false
+        type: number
+        default: 1000
+  push:
+    paths:
+      - ".github/workflows/refunil-publicados.yml"
+
+jobs:
+  refunil:
+    uses: andradepsa/dragonfly/.github/workflows/refunil-publicados.yml@main
+    with:
+      limite: ${{ fromJSON(github.event.inputs.limite || '1000') }}
+    permissions:
+      contents: write
