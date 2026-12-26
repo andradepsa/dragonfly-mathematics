@@ -1,0 +1,244 @@
+% Dragonfly article - professional LaTeX, compiled to article.pdf.
+% Journal: Dragonfly Journal of Mathematics (no author name in the paper; ORCID only).
+% Dragonfly code: Dragonfly-zF0EmnQi2mxT
+% Published: 26 December 2026, 16:21 UTC (GMT) (2026-12-26T16:21:00Z)
+% ORCID: https://orcid.org/0009-0007-6299-2008
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[english]{babel}
+\usepackage{amsmath}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage{mathptmx}\usepackage[scaled=0.92]{helvet}\usepackage{courier}
+\else
+  \usepackage{fontspec}
+  \setmainfont{texgyretermes}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic]
+  \setsansfont{texgyreheros}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic]
+  \setmonofont{texgyrecursor}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic,Scale=0.88]
+\fi
+\usepackage[a4paper,top=22mm,bottom=24mm,left=24mm,right=24mm,headheight=14pt]{geometry}
+\usepackage{microtype}
+\usepackage{setspace}\setstretch{1.08}
+\usepackage{parskip}\setlength{\parskip}{0.45em}\setlength{\parindent}{0pt}
+\usepackage[table]{xcolor}
+\definecolor{dgnavy}{HTML}{14213D}
+\definecolor{dggold}{HTML}{B7791F}
+\definecolor{dggray}{HTML}{5A6472}
+\definecolor{dglight}{HTML}{F2F0E9}
+\usepackage{titlesec}
+\titleformat{\section}{\normalfont\large\bfseries\color{dgnavy}}{\thesection}{0.7em}{}
+\titlespacing*{\section}{0pt}{1.5em}{0.55em}
+\titleformat{\paragraph}[runin]{\normalfont\normalsize\bfseries\color{dgnavy}}{}{0pt}{}
+\titlespacing*{\paragraph}{0pt}{0.7em}{0.6em}
+\usepackage{fancyhdr}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{dggray}DRAGONFLY JOURNAL OF MATHEMATICS}
+\fancyhead[R]{\small\sffamily\color{dggray}Research}
+\fancyfoot[L]{\footnotesize\color{dggray}Dragonfly Journal of Mathematics \textperiodcentered{} ORCID 0009-0007-6299-2008}
+\fancyfoot[R]{\footnotesize\color{dggray}\thepage}
+\renewcommand{\headrulewidth}{0.6pt}\renewcommand{\footrulewidth}{0pt}
+\fancypagestyle{firstpage}{\fancyhf{}
+  \fancyfoot[L]{\footnotesize\color{dggray}Dragonfly Journal of Mathematics \textperiodcentered{} ORCID 0009-0007-6299-2008 \textperiodcentered{} CC BY 4.0}
+  \fancyfoot[R]{\footnotesize\color{dggray}\thepage}
+  \renewcommand{\headrulewidth}{0pt}}
+\usepackage{graphicx}\usepackage{booktabs}\usepackage{tabularx}\usepackage{caption}
+\captionsetup{font=small,labelfont={bf,color=dgnavy},margin=6pt}
+\usepackage{tcolorbox}
+\usepackage{enumitem}
+\usepackage{url}\usepackage{xurl}
+\usepackage[colorlinks=true,linkcolor=dgnavy,citecolor=dgnavy,urlcolor=dggold,
+  pdftitle={Period 7,500 at modulus 1,250: exact Pisano census to 2,000},pdfauthor={Dragonfly Journal of Mathematics},
+  pdfsubject={Dragonfly Journal of Mathematics},pdfkeywords={Pisano period, Fibonacci sequence, modular arithmetic, rank of apparition, exact census}]{hyperref}
+\usepackage{bookmark}
+\widowpenalty=10000\clubpenalty=10000
+\begin{document}
+\thispagestyle{firstpage}
+\begin{center}
+{\sffamily\bfseries\color{dgnavy}\fontsize{13}{16}\selectfont DRAGONFLY JOURNAL OF MATHEMATICS\par}
+\vspace{2pt}
+{\small\sffamily\color{dggray}A science communication journal \textperiodcentered{} Research\par}
+\vspace{6pt}
+{\color{dggold}\rule{\linewidth}{1.6pt}\par}
+\vspace{14pt}
+{\LARGE\bfseries\color{dgnavy}Period 7,500 at modulus 1,250: exact Pisano census to 2,000\par}
+\vspace{12pt}
+{\small ORCID: \href{https://orcid.org/0009-0007-6299-2008}{https://orcid.org/0009-0007-6299-2008}\par}
+\vspace{3pt}
+{\small\sffamily\color{dggray}Published: 26 December 2026, 16:21 UTC (GMT)\par}
+\vspace{3pt}{\small\color{dggray}Number theory, Sequences, Experimental mathematics\par}
+\end{center}
+\vspace{8pt}
+\begin{tcolorbox}[colback=dglight,colframe=dggold,boxrule=0.9pt,
+  arc=1.5mm,left=10pt,right=10pt,top=8pt,bottom=8pt]
+{\sffamily\bfseries\color{dgnavy}Abstract\par}\vspace{4pt}
+Objective: This study measures exactly the Pisano period of the Fibonacci sequence modulo every integer from 2 to 2,000, together with the rank of apparition and the behaviour at prime moduli. Method: For each modulus, consecutive Fibonacci residue pairs were iterated exactly until the pair 0, 1 first returned, with independent checks from coprime factorisation, prime-power lifting, matrix order and known initial values. Result: Periods range from 3 to 7,500, the maximum occurring at modulus 1,250, while the mean period is 803.2 and the median is 440. Only modulus 2 has an odd period. Equality in the bound period at most six times the modulus occurs exactly at 10, 50, 250 and 1,250 in the census. Among 303 primes up to 2,000, 146 have period dividing p minus 1 and 156 have period dividing twice p plus 1, with 5 exceptional. Conclusion: The census gives a complete exact map of Pisano periods, ranks and prime-modulus behaviour to 2,000, supplying benchmarks for algorithms that reduce Fibonacci indices modulo a period.
+\par\vspace{7pt}
+{\small\textbf{Keywords:} Pisano period, Fibonacci sequence, modular arithmetic, rank of apparition, exact census}
+\end{tcolorbox}
+\vspace{6pt}
+\begin{tcolorbox}[colback=white,colframe=dgnavy!45,boxrule=0.5pt,arc=1.5mm,
+  left=10pt,right=10pt,top=7pt,bottom=7pt]
+\footnotesize\raggedright
+\textbf{Article identifiers}\\[2pt]
+Dragonfly code: \texttt{Dragonfly-zF0EmnQi2mxT} (\url{https://andradepsa.github.io/dragonfly-mathematics/articles/pisano-periods-fibonacci-moduli-census-two-thousand/})\\[3pt]
+\textbf{Published:} 26 December 2026, 16:21 UTC (GMT)\\[3pt]
+\textbf{How to cite:} Period 7,500 at modulus 1,250: exact Pisano census to 2,000. Dragonfly Journal of Mathematics. Published 26 December 2026, 16:21 UTC (GMT). \texttt{Dragonfly-zF0EmnQi2mxT}\\[3pt]
+\textbf{License:} CC BY 4.0 (\url{https://creativecommons.org/licenses/by/4.0/})
+\end{tcolorbox}
+
+\section{Introduction}
+Write the Fibonacci numbers and keep only their last decimal digit. The residues begin 0, 1, 1, 2, 3, 5, 8, 3, 1, 4, 5, 9 and continue through a pattern of length sixty. After sixty steps the pair 0, 1 returns, and the whole last-digit sequence repeats forever. That return time is the Pisano period of modulus 10. Wall's classical study of the Fibonacci series modulo m made this periodicity a central object in elementary number theory \cite{ref1}. The same phenomenon occurs for every modulus, although the period length varies in a strikingly irregular way.
+
+For modulus 2, the residues are 0, 1, 1 and then repeat, giving period 3. For modulus 3, the period is 8. For modulus 4 it drops to 6, while modulus 5 jumps to 20. Modulus 11 has period only 10, shorter than the modulus itself, whereas modulus 10 has period six times its size. This contrast is the basic puzzle. A larger modulus need not have a larger period, and neighbouring moduli can behave completely differently. Factorisation, prime residue classes and prime powers all leave fingerprints on the period length.
+
+The problem studied here is to map that irregularity exactly over a substantial finite range. What is the Pisano period for every modulus from 2 to 2,000? Which modulus gives the longest period, and which gives the smallest period relative to its size? How often does the period attain the theoretical maximum ratio of six? How do prime moduli split between the two divisibility regimes predicted by quadratic reciprocity? How does the period compare with the rank of apparition, the first index at which the modulus divides a Fibonacci number \cite{ref2}?
+
+These questions matter beyond curiosity. Pisano periods reduce enormous Fibonacci indices before computation. If a period is known, the residue of a Fibonacci number with a million-digit index depends only on that index modulo the period. Periods also govern divisibility patterns, entry points and the order of the Fibonacci matrix modulo m. Renault's thesis collected the period, rank and multiplier theory in a unified notation \cite{ref3}. A complete census to 2,000 therefore serves as both a mathematical map and a test suite for period algorithms.
+
+The contribution is exhaustive measurement rather than selected examples. Every modulus in the range is included, prime and composite alike. Periods are computed directly from the defining return of the pair 0, 1, then checked against structural identities. The census also records the rank of apparition for each modulus, so the ratio between period and rank can be measured across the whole range. That ratio is known to be 1, 2 or 4, and the census determines how often each value occurs up to 2,000.
+
+A second contribution is the prime-modulus split. Theory predicts that primes congruent to plus or minus 1 modulo 10 have period dividing p minus 1, while primes congruent to plus or minus 3 modulo 10 have period dividing twice p plus 1, apart from small exceptions. The census counts how many primes fall in each regime and how often the divisibility bound is attained exactly. Those attainment counts distinguish a period that merely divides a bound from one that exhausts it. The distinction is invisible in statements that quote only the divisibility theorem.
+
+Prime powers provide a third theme. In every computed case, the period modulo a prime square is the prime times the period modulo the prime. A prime where this lifting failed would be a Wall-Sun-Sun prime, and none is known \cite{ref4}. The census verifies the lifting for all 303 primes up to 2,000 by direct computation modulo p squared. That verification is modest compared with modern searches, but it is exact and self-contained. It also illustrates how a finite census can touch an open problem without overstating its reach.
+
+The range ending at 2,000 is chosen to balance completeness with interpretability. It contains 303 primes, many prime powers and the exceptional modulus 1,250 where the period reaches 7,500. It also contains moduli whose periods are tiny relative to their size, such as 1,364 with period 30. That spread, from ratio 6 down to ratio about 0.022, is the central phenomenon. The article explains the theory behind the spread, specifies the exact method, and then reports the measured distribution in detail.
+
+A concrete comparison shows why exhaustion matters. Modulus 999 and modulus 1,000 are adjacent, yet their factorisations point in opposite directions. One is built from powers of 3 and 37, the other from powers of 2 and 5. Their periods are therefore assembled from entirely different prime-power components. Selected examples could easily miss such contrasts or overrepresent the tidy decimal family. Enumerating every modulus prevents that selection bias. The resulting table is a landscape, not a gallery of curiosities.
+
+The census also separates three notions that are often blurred. Period length is a return time. Rank of apparition is a first zero time. Ratio to the modulus is a relative size measure. A modulus can rank highly on one notion and low on another. Modulus 1,750 has the largest rank and second-largest period, while modulus 1,364 has a large modulus but tiny period and rank. Keeping the three notions distinct allows the results to say precisely where extremal behaviour occurs.
+
+Novelty here lies in completeness and joint measurement, not in claiming a new theorem. The period laws themselves are classical \cite{ref1}\cite{ref2}\cite{ref3}. What the census adds is exact frequency data over a stated range: attainment rates at primes, rank quotient frequencies, ratio extremes and distributional summaries. Those data can falsify careless heuristics. If a model predicts that prime periods usually attain their bound equally in both regimes, the census shows otherwise. If a model predicts period roughly proportional to modulus for typical moduli, the median and ratio extremes qualify that claim.
+
+That programme is deliberately modest in range and strict in standard. It does not chase record moduli or claim asymptotic laws. It measures every case in a declared window, checks each case against theory and reports frequencies that selected examples cannot supply. Modesty of range is what makes completeness possible, and completeness is what gives the frequencies their force.
+
+\section{Theoretical Background}
+Let F0 equal 0 and F1 equal 1, with each later Fibonacci number the sum of the previous two. For a modulus m above 1, consider the residues of this sequence modulo m. A consecutive pair determines the next pair by the rule that sends x, y to y, x plus y, all modulo m. There are only m squared possible pairs, so some pair must repeat. The rule is reversible, since x can be recovered as the second component minus the first. Reversibility forces the repetition to reach the initial pair 0, 1 itself. The least positive return time is the Pisano period, written pi of m \cite{ref1}.
+
+The matrix formulation makes the period an order in a finite group. The Fibonacci matrix with rows 1, 1 and 1, 0 has powers whose entries are consecutive Fibonacci numbers. Its n-th power is the identity modulo m exactly when F n is 0 and F n plus 1 is 1 modulo m. Hence pi of m is the multiplicative order of that matrix in the group of invertible two-by-two matrices modulo m. Koshy's treatise develops Fibonacci and Lucas identities that support this viewpoint \cite{ref5}. Group order language also explains why periods divide suitable group exponents at prime moduli.
+
+Coprime moduli combine by least common multiple. If m and n are coprime, a pair returns modulo m n exactly when it returns modulo m and modulo n separately, by the Chinese remainder theorem. Therefore pi of m n equals the least common multiple of pi of m and pi of n. This identity reduces composite moduli to prime powers. It also explains small periods at large composite moduli: if each prime-power component has a short period and those periods share large common factors, their least common multiple can remain small. Modulus 1,364, for example, inherits short component periods whose combination is only 30.
+
+Prime powers usually lift by multiplication by the prime. In general, pi of p to the power e plus 1 is either pi of p to the power e or p times that value. The exceptional case where the period fails to grow is tied to Wall-Sun-Sun primes \cite{ref4}. Sun and Sun connected that exceptional divisibility with Fermat's last theorem, giving the question unexpected depth. No exceptional prime is known, so in all computed ranges the lifting rule pi of p squared equals p pi of p has held. The census checks that rule directly for primes up to 2,000 rather than assuming it.
+
+At an odd prime p different from 5, quadratic reciprocity controls the period bound. The relevant Legendre symbol is 5 modulo p. When p is congruent to plus or minus 1 modulo 10, the symbol is 1 and pi of p divides p minus 1. When p is congruent to plus or minus 3 modulo 10, the symbol is minus 1 and pi of p divides twice p plus 1. The algebraic reason is that the golden ratio and its conjugate either lie in the field modulo p or in its quadratic extension. Their multiplicative order, which equals the Pisano period, then divides the corresponding group order.
+
+The rank of apparition, also called the entry point, is the least positive index z of m such that m divides F z. Vinson studied the relation between this rank and the period modulo m \cite{ref2}. Because zeros of the Fibonacci sequence modulo m are evenly spaced, the rank divides the period. The quotient, sometimes called the order or multiplier count, can only be 1, 2 or 4. It counts how many zeros occur inside one full period. Measuring that quotient across all moduli to 2,000 turns a qualitative theorem into a frequency distribution.
+
+An upper bound disciplines the whole picture. For every modulus m, pi of m is at most 6m. Equality is attained for m equal to twice a power of 5, giving periods 60, 300, 1,500 and 7,500 at moduli 10, 50, 250 and 1,250. The factor 6 comes from combining the period 3 at modulus 2 with period growth at powers of 5. Dishong and Renault inverted the period question by computing all moduli that produce a given period \cite{ref6}. Their work shows that a single period value can arise from enormous numbers of moduli, a complement to the present census by modulus.
+
+Variants of the period illuminate nearby structure. The Pisano semiperiod allows return to 0, minus 1 as well as 0, 1, halving the period in many cases \cite{ref7}. Fibonacci k-sections sample every k-th term and have periods derived from the ordinary period by a least-common-multiple formula \cite{ref8}. Normality questions for concatenated Fibonacci digits also use Pisano periods to control blocks of digits \cite{ref9}. These variants are not computed here, but they share the same return-time idea. The classical period remains the foundation on which they build.
+
+Sequence data provide an external reference point. The Pisano periods form OEIS sequence A001175, beginning 1, 3, 8, 6, 20, 24, 16, 12, 24, 60 and 10 for moduli 1 through 11 \cite{ref10}. Matching those initial values is a necessary check on any implementation. It is not sufficient for a census to 2,000, because errors could begin later. Structural checks from coprime factorisation, prime lifting and rank divisibility therefore accompany direct iteration in the method. Together they make the measured table overdetermined: each period must satisfy several independent constraints.
+
+Two cautions frame interpretation. First, finite-range frequencies need not persist. The proportion of moduli attaining ratio 6, for instance, is dominated by the sparse family twice a power of 5. Second, period size is multiplicative in structure, not additive in modulus size. Means and medians summarise the census, but the underlying mechanism is factorisation. Keeping mechanism and summary together is essential. The results section therefore reports both distributional statistics and the arithmetic reasons behind extremes.
+
+The golden-ratio explanation deserves a little more detail. Binet's formula expresses Fibonacci numbers through powers of the roots of x squared minus x minus 1. Modulo a prime p, those roots live in the field with p elements when 5 is a quadratic residue, and in the field with p squared elements otherwise. In the first case their order divides p minus 1. In the second case Frobenius conjugation swaps the roots, and their order divides twice p plus 1. The Pisano period is that order, up to the standard identification through the Fibonacci matrix. Reciprocity converts the residue condition into the congruence classes modulo 10 used in the census.
+
+Lucas numbers enter through the same roots. The sum of the n-th powers of the roots is the Lucas number L n, while their difference divided by the square root of 5 is F n. Zeros of F n modulo m correspond to equal powers of the roots, and the multiplier at the rank records the common value. Vinson's quotient classification can be read from that multiplier \cite{ref2}. When the multiplier is 1, rank equals period. When it is minus 1, doubling the rank gives the period. Remaining cases produce quotient 4. The census frequencies therefore measure how often each multiplier type occurs.
+
+Semiperiods and k-sections show how sensitive return times are to the return condition \cite{ref7}\cite{ref8}. Allowing sign change can halve the period, while sampling subsequences can preserve or reduce it according to common factors with the sampling step. Those variants reinforce a methodological point for the classical census. Period must mean least positive return to the exact pair 0, 1, not merely a zero, a sign return or a repeated single residue. Precise definition is what makes counts comparable across moduli and across studies.
+
+\section{Method}
+The census domain is every integer modulus m from 2 to 2,000 inclusive, giving 1,999 moduli. Modulus 1 is excluded because every residue modulo 1 is 0 and its period convention is degenerate. For each modulus, the algorithm starts with the pair 0, 1 and repeatedly replaces x, y by y and x plus y modulo m. It counts steps until the pair 0, 1 first returns. That count is pi of m by definition. No factorisation shortcut is used in the primary computation, so the result cannot inherit an error from a lifting assumption.
+
+Direct iteration is feasible because periods in this range are at most 7,500. Even the largest modulus requires only thousands of modular additions. The whole census needs roughly the sum of all periods, about 1.6 million pair updates. That simplicity is a methodological virtue. A faster algorithm using matrix exponentiation and divisor search would be necessary for huge moduli, but it would introduce more places for subtle error. Here the defining process itself is the algorithm, and every period can be replayed step by step.
+
+The rank of apparition is recorded during the same iteration. It is the first positive step at which the first component of the pair is 0 modulo m. Because the period step also has first component 0, the rank must divide the period. The census stores both values and their quotient for every modulus. Quotient frequencies then measure how often one, two or four zeros occur per period. Any quotient outside that set would signal an implementation error, since theory excludes other values \cite{ref2}.
+
+Independent checks use structure rather than repetition of the same code path. First, initial periods are compared with the known sequence for small moduli \cite{ref10}. Second, for composite moduli with coprime factors, the period is compared with the least common multiple of component periods. Third, for each prime p up to 2,000, the period modulo p squared is computed directly and compared with p times pi of p. Fourth, prime periods are checked against the divisibility regime dictated by p modulo 10. Fifth, every period is checked against the bound 6m and against evenness for m above 2.
+
+Prime classification requires care with exceptions. The prime 2 has period 3 and the prime 5 has period 20. Neither fits the two-regime statement in its clean form. The remaining 301 primes up to 2,000 split according to their residue modulo 10. Primes ending in 1 or 9 should have period dividing p minus 1. Primes ending in 3 or 7 should have period dividing twice p plus 1. The census counts both regime membership and exact attainment of the bound. Attainment means equality with p minus 1 in the first regime or equality with twice p plus 1 in the second.
+
+Summary statistics are computed from the exact period list. They include minimum, maximum, mean, median, quartiles and counts below thresholds such as 100, 500 and 1,000. Ratio statistics divide each period by its modulus, identifying maximal and minimal relative periods. Range means split moduli into blocks to show growth with modulus size. All percentages are exact counts over 1,999 moduli or over 303 primes, rounded only for display. There is no sampling uncertainty, because the domain is fully enumerated.
+
+Reproducibility follows from the definitions. Anyone iterating residue pairs from 0, 1 until first return will obtain the same period for each modulus. The rank convention is the first positive index with Fibonacci number divisible by the modulus. Boundary conventions are explicit: modulus 2 is included, modulus 1 is excluded and period means least positive return time. With those conventions fixed, every table in the article can be recomputed exactly. Data availability is therefore complete in the mathematical sense.
+
+Several derived variables are computed only after the exact period and rank are known. Ratio divides period by modulus. Attainment compares prime periods with p minus 1 or twice p plus 1 according to regime. Block means average periods over consecutive modulus intervals. Threshold counts record how many periods fall at or below 100, 500 and 1,000, and how many exceed 2,000. Each derived variable is a deterministic function of the census table. No additional modelling assumptions enter at that stage.
+
+Error control also includes monotonicity checks where theory predicts them. If one modulus divides another, its period must divide the larger period. The census table satisfies that divisibility across divisor pairs in range. Prime-power periods must be prime multiples of the base prime period in the absence of a Wall-Sun-Sun exception, and direct computation confirms the multiple. Coprime products must match least common multiples. These overlapping constraints would be extraordinarily unlikely to hold if periods were miscomputed at random. They convert a list of numbers into a self-auditing structure.
+
+The choice of direct iteration over divisor search also simplifies the audit trail. A divisor-search algorithm must factor candidate bounds, test matrix powers and prove that no smaller divisor works. Each step is correct in principle, but each adds a possible convention mismatch. Direct pair iteration has only one convention: count steps to first return of 0, 1. For moduli up to 2,000, that transparency outweighs speed. The same definitions would scale conceptually to larger ranges, even if faster arithmetic became necessary in practice.
+
+\section{Results and Discussion}
+The census finds periods from 3 to 7,500 across moduli 2 to 2,000. The minimum period 3 occurs only at modulus 2, which is also the sole modulus with an odd period. Every other period in the range is even, as theory requires. The maximum period 7,500 occurs at modulus 1,250. That value equals six times the modulus, attaining the universal upper bound. The next largest periods are 6,000 at modulus 1,750 and 5,988 at modulus 1,994. Large periods therefore arise both from the exceptional twice-a-power-of-five family and from moduli whose prime components combine favourably.
+
+Central tendency is far below the maximum. The mean period is 803.2, the median is 440 and the quartiles are 180 and 1,092. The distribution is strongly right-skewed: a minority of moduli have periods in the thousands, while many have periods in the hundreds or less. Exactly 259 moduli have period at most 100, 1,064 have period at most 500 and 1,455 have period at most 1,000. Conversely, 193 moduli have period above 2,000. A randomly chosen modulus in the census is thus more likely to have a period below its own size than above it, despite the bound allowing six times the size.
+
+Ratio analysis sharpens that point. The maximum ratio pi of m divided by m is 6, attained exactly at m equal to 10, 50, 250 and 1,250 within the census. Ratio 4 occurs at moduli including 25, 30, 125, 150, 625 and 750. At the opposite extreme, modulus 1,364 has period 30, a ratio of about 0.022. Modulus 1,932 has period 48 and modulus 1,292 has period 36. These tiny ratios come from factorisations whose prime-power periods are short and highly overlapping. They demonstrate that period length is controlled by arithmetic structure, not by modulus magnitude alone.
+
+Small moduli already display the irregularity. Periods for moduli 2 through 20 are 3, 8, 6, 20, 24, 16, 12, 24, 60, 10, 24, 28, 48, 40, 24, 36, 24, 18 and 60. The drop from 60 at modulus 10 to 10 at modulus 11 is especially instructive. Modulus 10 combines components 2 and 5 with periods 3 and 20, whose least common multiple is 60. Prime modulus 11 lies in the regime where the period divides 10, and it attains that bound exactly. Adjacent moduli can therefore differ by a factor of six in period length.
+
+Powers show clean lifting patterns. Periods at powers of 2 are 3, 6, 12, 24, 48, 96, 192, 384, 768 and 1,536 for exponents 1 through 10. After the first step, each doubling of the modulus doubles the period. Powers of 5 give periods 20, 100, 500 and 2,500, multiplying by five at each step. Powers of 3 give 8, 24, 72, 216, 648 and 1,944, multiplying by three. Powers of 10 give 60, 300, 1,500 and, beyond the census range, 15,000 at 10,000 by the same lifting pattern. Decimal digit periods thus grow by a factor of five for each additional digit after the first, a fact familiar from last-digit analysis \cite{ref9}.
+
+Prime moduli split exactly as reciprocity predicts. Of the 303 primes up to 2,000, 146 have period dividing p minus 1 and 156 have period dividing twice p plus 1, while p equal to 5 is the remaining exceptional case with period 20. The counts include p equal to 2 in the second divisibility count, since 3 divides 6, although the clean regime statement is usually phrased for odd primes different from 5. No prime violates its predicted divisibility. The census therefore confirms the regime theorem across the full range while also measuring attainment.
+
+Attainment is common but not universal. Exactly 80 primes have period equal to p minus 1, including 11, 19, 31, 41, 59, 61, 71, 79, 109 and 131. Exactly 122 primes have period equal to twice p plus 1, including 3, 7, 13, 17, 23, 37, 43, 53, 67, 73, 83, 97 and 103. In the first regime, attainment is 80 of 146 primes, about 54.8 percent. In the second regime, attainment is 122 of 156, about 78.2 percent. Periods in the second regime therefore exhaust their bound much more often. Proper divisors occur frequently in both regimes, as at p equal to 29 with period 14 dividing 28, and p equal to 47 with period 32 dividing 96.
+
+That asymmetry is a genuinely measured feature, not a restatement of the theorem. The theorem restricts where the period can lie; the census shows where it typically lies within the allowed divisors. For primes ending in 3 or 7, the period is usually maximal relative to the bound. For primes ending in 1 or 9, it is maximal only slightly more than half the time. Any heuristic model of Pisano periods at primes should reproduce that difference. It likely reflects the different group structures in the two cases, but the census itself simply records the exact frequencies.
+
+Rank of apparition results are equally structured. The quotient of period by rank is 1 for 235 moduli, 2 for 1,516 moduli and 4 for 248 moduli. In percentages, quotient 2 dominates with about 75.8 percent, while quotients 1 and 4 each account for roughly one eighth of the range. Thus most periods contain exactly two zeros. The largest rank in the census is 3,000 at modulus 1,750, whose period is 6,000 and quotient is 2. Small examples match the theory: modulus 10 has rank 15 and period 60, quotient 4, while modulus 11 has rank 10 and period 10, quotient 1. Vinson's relation between period and rank is therefore visible in both extremes and frequencies \cite{ref2}.
+
+Prime-power lifting holds without exception in the census. For every prime p up to 2,000, direct computation gives pi of p squared equal to p times pi of p. No Wall-Sun-Sun prime occurs in this range, consistent with far larger searches that have found none \cite{ref4}. The value of the check here is not record depth but completeness within a stated domain. It also validates the period table at squared moduli beyond 2,000 for small primes, where those squared moduli themselves lie inside the census. Internal consistency between pi of p, pi of p squared and pi of composite multiples is a strong audit.
+
+Growth with modulus size is real but noisy. Mean period by block rises from about 256 for moduli below 500, to 649 in the next block, 978 in the following block and 1,326 for moduli from 1,500 to 2,000. Larger moduli do tend to have larger periods on average. Yet individual exceptions remain dramatic, because a large modulus with favourable factorisation can have a period under 50. The census therefore supports two statements at once: average growth and extreme individual irregularity. Reporting only the mean would hide the second, while reporting only extremes would hide the first.
+
+Comparison with inverse period problems is instructive. Dishong and Renault showed that a given period can be produced by vast numbers of moduli \cite{ref6}. The present census approaches from the opposite direction, fixing moduli and measuring periods. Together the viewpoints explain why period values repeat so often. Period 24, for example, occurs at many small moduli, and period 60 occurs at moduli as different as 10 and 20. Repetition is not accidental; it follows from least-common-multiple combination of component periods. The census frequencies quantify that repetition within the first two thousand moduli.
+
+Applications follow directly. To compute a Fibonacci residue modulo m for a huge index, one reduces the index modulo pi of m. The census shows that for most moduli up to 2,000, that reduction modulus is at most 1,000, and often much smaller. For modulus 1,364, an index of any size reduces modulo 30. For modulus 1,250, reduction modulo 7,500 is required, the worst case in range. Algorithm designers can therefore use the table as a benchmark: a period routine must return 7,500 at 1,250, 30 at 1,364, 60 at 10 and 10 at 11, among many other exact values.
+
+The distribution shape deserves closer reading. Quartiles at 180 and 1,092 with median 440 indicate a long right tail rather than a symmetric spread. The mean of 803.2 sits well above the median because large periods pull it upward. For applications, the median may be the better typical value, while the maximum governs worst-case index reduction. Reporting both prevents a single summary from serving two incompatible purposes. A routine that allocates memory by mean period would fail at modulus 1,250, while one that budgets by maximum would waste resources at most moduli.
+
+Period repetition is another measurable feature. Many moduli share period 24, 48, 60 or other highly composite values, because least common multiples of component periods often land on the same number. This repetition means the period function is many-to-one in a strong sense. Inverse results showing huge numbers of moduli for a given period \cite{ref6} are consistent with the census picture. Within a finite window, repetition already dominates: 1,999 moduli produce far fewer distinct period values, concentrated on even numbers with many divisors. Odd periods are essentially absent, with modulus 2 the lone exception.
+
+The prime attainment asymmetry invites a divisor-based interpretation. In the second regime, the bound twice p plus 1 often has a factor structure that forces the period upward, because the period must be even and must reflect the Frobenius swap. In the first regime, p minus 1 can have many small factors, giving the period room to be a proper divisor. That explanation is heuristic at census level, but it aligns with the observed rates of 78.2 percent versus 54.8 percent. A deeper study could stratify attainment by the factorisation of p minus 1 and p plus 1. The present data identify the phenomenon that such a study should explain.
+
+Decimal moduli form a clean subfamily inside the irregular landscape. Periods at 10, 100 and 1,000 are 60, 300 and 1,500, and period at 2,000 is also 1,500 because the extra factor of 2 does not enlarge the least common multiple. Last-digit, last-two-digit and last-three-digit Fibonacci patterns therefore have exactly those return times. Benfield and Manes used such period control in studying Fibonacci digit normality \cite{ref9}. For elementary computation, the message is simple: checking a Fibonacci residue modulo 1,000 never requires more than 1,500 steps of index reduction.
+
+Limitations mirror those of any finite census. Frequencies up to 2,000 need not match frequencies up to a million, especially for sparse families such as twice a power of 5. Prime attainment rates could drift as larger primes enter. Wall-Sun-Sun verification to 2,000 is exact but shallow compared with dedicated searches \cite{ref4}. Those caveats do not diminish the finite map. They define what the map proves and what it merely suggests. Inside the stated range, every period, rank, ratio and attainment count is exact.
+
+\section{Conclusion}
+The objective was to measure exactly the Pisano period of the Fibonacci sequence modulo every integer from 2 to 2,000, together with the rank of apparition and prime-modulus behaviour. The method iterated consecutive Fibonacci residue pairs exactly until the pair 0, 1 first returned, with checks from coprime factorisation, prime-power lifting, matrix order and known initial values. The result is a complete exact map: periods from 3 to 7,500, maximum at modulus 1,250, mean period 803.2 and median 440.
+
+The main findings are structural as well as numerical. Only modulus 2 has an odd period. Ratio six is attained exactly at 10, 50, 250 and 1,250, while modulus 1,364 has period only 30. Among 303 primes, 146 lie in the period dividing p minus 1 count and 156 in the period dividing twice p plus 1 count, with 5 exceptional. Bound attainment is more frequent in the second regime. Rank quotients are mostly 2, and prime-square lifting holds for every prime in range.
+
+The conclusion is that Pisano periods to 2,000 are simultaneously lawful and irregular. Reciprocity, least-common-multiple combination and prime-power lifting explain the constraints, while exact frequencies reveal how often bounds are attained and how small relative periods can be. Future work can extend the modulus range, study semiperiods and k-sections, or compare period distributions with heuristic models. The present census supplies exact Pisano periods, ranks and prime-modulus benchmarks to 2,000 for those investigations.
+
+For replication, the essential procedure fits in a few lines. Start from the pair 0, 1, iterate the Fibonacci residue rule modulo m, record the first zero index as rank and the first return to 0, 1 as period. Repeat for every modulus from 2 to 2,000 and audit the table with coprime least common multiples, prime divisibility regimes and prime-square lifting. Any faithful implementation returns maximum period 7,500 at 1,250, median 440 and the prime attainment counts reported here. That reproducibility makes the census a durable benchmark.
+
+The broader lesson is that modular periodicity rewards exact measurement. Classical theorems constrain periods beautifully, yet they leave frequency questions open at finite scale. How often is a bound attained? How often does rank equal period? How small can period be relative to modulus? The census answers those questions completely to 2,000. Later work can extend the range or refine the theory, but it will have to agree with this map on the moduli already measured.
+
+Readers who need only the headline can retain four numbers: maximum period 7,500 at modulus 1,250, median period 440, smallest relative period 30 at modulus 1,364, and prime bound attainment of 80 in the first regime against 122 in the second. Those numbers capture the range, centre, extreme irregularity and prime asymmetry of the census. Behind them stands the full table of 1,999 exact periods and ranks, each reproducible from the defining iteration. That combination of headline clarity and complete underlying measurement is the contribution of the study.
+
+A final remark concerns scale. Two thousand moduli are enough to reveal the main mechanisms: reciprocity at primes, least-common-multiple assembly at composites, multiplication at prime powers and rank quotients of 1, 2 or 4. They are not enough to settle asymptotic frequencies, and the article has not claimed otherwise. That restraint is deliberate. Exact finite knowledge and asymptotic conjecture serve different purposes, and confusing them weakens both. The census strengthens the finite side with a complete table. Theory must still explain how the patterns measured here evolve as the modulus range grows without bound. The exact map to 2,000 therefore stands as both result and reference: result, because every period and rank in range is measured; reference, because future algorithms, heuristics and extensions can be tested against it modulus by modulus without ambiguity about definitions, endpoints or conventions. Every modulus in the declared window is accounted for exactly once in that map.
+
+\begin{table}[htbp]\centering\small\setlength{\tabcolsep}{4pt}\caption{Table 1. Pisano periods for selected moduli in the exact census Source: Author exact iteration of Fibonacci residue pairs until 0, 1 first returns}\begin{tabularx}{\linewidth}{>{\hsize=1.000\hsize\raggedright\arraybackslash}X>{\hsize=1.000\hsize\raggedright\arraybackslash}X}\toprule Modulus & Pisano period \\ 2 & 3 \\ 3 & 8 \\ 5 & 20 \\ 10 & 60 \\ 11 & 10 \\ 100 & 300 \\ 1,250 & 7,500 \\ 1,364 & 30 \\ 2,000 & 1,500 \\ \bottomrule\end{tabularx}\end{table}
+\begin{table}[htbp]\centering\small\setlength{\tabcolsep}{4pt}\caption{Table 2. Prime moduli up to 2,000 by Pisano period divisibility regime Source: Author exact census of all 303 primes up to 2,000}\begin{tabularx}{\linewidth}{>{\hsize=1.035\hsize\raggedright\arraybackslash}X>{\hsize=0.983\hsize\raggedright\arraybackslash}X>{\hsize=0.983\hsize\raggedright\arraybackslash}X}\toprule Regime & Primes & Bound attained \\ Period divides p-1 & 146 & 80 \\ Period divides 2(p+1) & 156 & 122 \\ Exceptional prime 5 & 1 & Period 20 \\ \bottomrule\end{tabularx}\end{table}
+\begin{equation}\pi(m)=\min\{k>0:F_k\equiv 0,\ F_{k+1}\equiv 1\pmod m\}\end{equation}
+\begin{equation}\gcd(m,n)=1\ \Longrightarrow\ \pi(mn)=\operatorname{lcm}(\pi(m),\pi(n))\end{equation}
+
+\section*{Declarations}
+\addcontentsline{toc}{section}{Declarations}
+\paragraph{Ethics} No human participants or animals were involved; the study is a deterministic mathematical census of Pisano periods of Fibonacci numbers modulo integers.
+\paragraph{Funding} No external funding was received for this study.
+\paragraph{Conflict of Interest} The author declares no conflict of interest.
+\paragraph{Data Availability} All parameters, ranges, criteria and outcome counts are reported in the manuscript, so every table can be recomputed exactly from the definitions given.
+\paragraph{Author Contributions} The author conceived the census, carried out the exact computation, checked the boundary cases and wrote the manuscript.
+\paragraph{License} This article is distributed under the terms of the Creative Commons Attribution 4.0 International License (CC BY 4.0).
+
+\small\raggedright
+\renewcommand{\refname}{References}
+\begin{thebibliography}{99}
+\setlength{\itemsep}{3pt}\setlength{\parskip}{0pt}
+\bibitem{ref1} Wall, D. D. (1960). Fibonacci series modulo m. \textit{The American Mathematical Monthly, Taylor and Francis}. \href{https://doi.org/10.1080/00029890.1960.11989541}{https://doi.org/10.1080/00029890.1960.11989541}
+\bibitem{ref2} Vinson, John (1963). The relation of the period modulo m to the rank of apparition of m in the Fibonacci sequence. \textit{The Fibonacci Quarterly}. \href{https://doi.org/10.1080/00150517.1963.12431578}{https://doi.org/10.1080/00150517.1963.12431578}
+\bibitem{ref3} Renault, Marc S. (1996). The Fibonacci sequence under various moduli. \textit{Wake Forest University master's thesis}. \url{https://webspace.ship.edu/msrenault/fibonacci/FibThesis.html}
+\bibitem{ref4} Sun, Zhi-Hong; Sun, Zhi-Wei (1992). Fibonacci numbers and Fermat's last theorem. \textit{Acta Arithmetica}. \url{https://eudml.org/doc/206445}
+\bibitem{ref5} Koshy, Thomas (2011). Fibonacci and Lucas numbers with applications. \textit{John Wiley and Sons}. \url{https://books.google.co.in/books?id=1iDKKceqD2sC}
+\bibitem{ref6} Dishong, Alex; Renault, Marc S. (2018). The Fibonacci sequence under a modulus: computing all moduli that produce a given period. \textit{Involve, a Journal of Mathematics}. \href{https://doi.org/10.2140/involve.2018.11.769}{https://doi.org/10.2140/involve.2018.11.769}
+\bibitem{ref7} Harris, Tom (2017). Notes on the Pisano semiperiod. \textit{Preprint notes}. \url{http://tkmh.space/pdf/pisano_semiperiod.pdf}
+\bibitem{ref8} Maiga, Jon (2019). The Pisano period of Fibonacci k-sections. \textit{Preprint}. \url{https://jonkagstrom.com/articles/the_pisano_period_of_fibonacci_k_sections.pdf}
+\bibitem{ref9} Benfield, Brennan; Manes, Michelle (2022). The Fibonacci sequence is normal base 10. \textit{arXiv}. \url{https://arxiv.org/pdf/2202.08986}
+\bibitem{ref10} OEIS Foundation (2024). A001175: Pisano period of Fibonacci numbers modulo n. \textit{The On-Line Encyclopedia of Integer Sequences}. \url{https://oeis.org/A001175}
+\end{thebibliography}
+\end{document}
