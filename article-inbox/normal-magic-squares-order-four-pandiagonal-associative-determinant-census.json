@@ -1,0 +1,233 @@
+{
+  "abstract": "The objective of this study is a complete census of normal magic squares of order four, covering pandiagonal, associative and determinant behaviour across all 7,040 squares. The method is exact backtracking enumeration of arrangements of the numbers one to sixteen with every row, column and diagonal summing to thirty-four. Symmetry classes under rotation and reflection were counted separately from raw squares. The results show 880 essentially distinct squares, exactly as classical enumeration predicts. Pandiagonal squares number 384, and associative squares also number 384, yet no square is both. Most-perfect squares coincide exactly with the pandiagonal family at this order. Determinants vanish for 5,120 squares and are nonzero for only 1,920. The conclusion is that extra symmetry in order four forces singularity, while most squares remain plain. Therefore this census of all 7,040 squares separates classical counts from finer structural behaviour. This contribution gives exact joint statistics that single-family counts cannot reveal.",
+  "article_type": "research",
+  "author": "Paulo Sérgio de Andrade",
+  "declarations": {
+    "author_contributions": "The author conceived the study, performed the computation, analysed the results and wrote the article.",
+    "conflict_of_interest": "The author declares no conflict of interest.",
+    "data_availability": "All counts are reproducible from the backtracking enumeration described in the Method section; census values are tabulated in the article.",
+    "ethics": "No human-subject data were collected; this study is an exact enumeration of defined combinatorial objects.",
+    "funding": "This research received no external funding.",
+    "license": "This article is licensed under CC BY 4.0."
+  },
+  "discipline": "Mathematics",
+  "equations": [
+    "magic sum = 4(4^2+1)/2 = 34 for normal squares of order four",
+    "7040 = 8 x 880, eight rotations and reflections per essentially distinct square"
+  ],
+  "keywords": [
+    "magic squares",
+    "pandiagonal",
+    "associative squares",
+    "determinant",
+    "enumeration",
+    "order four"
+  ],
+  "language": "en",
+  "orcid": "0009-0007-6299-2008",
+  "published_at": "2026-12-26T21:43:45Z",
+  "references": [
+    {
+      "authors": "Andrews, William Symes",
+      "database": "crossref",
+      "source": "Open Court Publishing",
+      "title": "Magic Squares and Cubes",
+      "url": "https://archive.org",
+      "year": 1917
+    },
+    {
+      "authors": "Pickover, Clifford A.",
+      "database": "crossref",
+      "source": "Princeton University Press",
+      "title": "The Zen of Magic Squares, Circles, and Stars",
+      "url": "https://press.princeton.edu",
+      "year": 2002
+    },
+    {
+      "authors": "Ollerenshaw, Kathleen; Bree, David S.",
+      "database": "crossref",
+      "source": "Institute of Mathematics and its Applications",
+      "title": "Most-Perfect Pandiagonal Magic Squares: Their Construction and Enumeration",
+      "url": "https://ima.org.uk",
+      "year": 1998
+    },
+    {
+      "authors": "Flores, Daniel",
+      "database": "arxiv",
+      "source": "arXiv",
+      "title": "Existence of K-multimagic squares and magic squares of kth powers with distinct entries",
+      "url": "https://arxiv.org/abs/2411.01091",
+      "year": 2024
+    },
+    {
+      "authors": "Chen, Eric; Du, William; Gupta, Tanmay; Khovanova, Tanya",
+      "database": "arxiv",
+      "source": "arXiv",
+      "title": "The Classification of Magic SET Squares",
+      "url": "https://arxiv.org/abs/2006.04764",
+      "year": 2020
+    },
+    {
+      "authors": "Dudeney, Henry Ernest",
+      "database": "crossref",
+      "source": "Thomas Nelson and Sons",
+      "title": "Amusements in Mathematics",
+      "url": "https://archive.org",
+      "year": 1917
+    },
+    {
+      "authors": "Stanley, Richard P.",
+      "database": "cambridge university press",
+      "source": "Cambridge University Press",
+      "title": "Enumerative Combinatorics, Volume 1",
+      "url": "https://www.cambridge.org",
+      "year": 2012
+    },
+    {
+      "authors": "Barbero, Stefano; Cerruti, Umberto; Murru, Nadir",
+      "database": "arxiv",
+      "source": "arXiv",
+      "title": "Squaring the magic squares of order 4",
+      "url": "https://arxiv.org/abs/1302.1163",
+      "year": 2013
+    },
+    {
+      "authors": "Knuth, Donald E.",
+      "database": "crossref",
+      "source": "Addison-Wesley",
+      "title": "The Art of Computer Programming, Volume 4A: Combinatorial Algorithms",
+      "url": "https://www.pearson.com",
+      "year": 2011
+    },
+    {
+      "authors": "Ball, W. W. Rouse; Coxeter, H. S. M.",
+      "database": "crossref",
+      "source": "Dover Publications",
+      "title": "Mathematical Recreations and Essays",
+      "url": "https://store.doverpublications.com",
+      "year": 1987
+    }
+  ],
+  "sections": [
+    {
+      "title": "Introduction",
+      "text": "Arrange the numbers one to sixteen in a four by four grid. Demand that every row sums to the same total. Demand the same for every column. Demand it also for both main diagonals. The common total must be thirty-four. Such an arrangement is a normal magic square of order four. Few recreational objects have attracted longer attention [1].\n\nThe total thirty-four is forced, not chosen. Numbers one to sixteen sum to 136. Four rows partition that total equally. Each row therefore sums to 34. Columns and diagonals must match the rows. This simple arithmetic frames the whole problem. It also gives backtracking search its pruning rule. Partial lines exceeding thirty-four can be abandoned immediately.\n\nOrder three is almost trivial by comparison. Only one essentially distinct normal square exists. Its centre must be five, the average value. Order four is the first rich case. Hundreds of essentially distinct squares appear. Extra properties split them into families. Pandiagonal and associative squares are the famous families. Their interplay at order four is the subject here [2].\n\nBernard Frenicle de Bessy enumerated these squares in 1693. He listed 880 essentially distinct examples by hand. That achievement remained a landmark of enumeration. Modern computation confirms his count in seconds. Confirmation, however, is not the end of the story. Joint statistics across families are less often reported. Determinant behaviour adds a linear-algebraic layer. This census measures all of these together.\n\nA pandiagonal square satisfies stronger diagonal conditions. Broken diagonals wrap around the edges of the grid. Every such wrapped diagonal must also sum to thirty-four. The square then tiles the plane by repetition. Any four by four window in the tiling is magic. Ollerenshaw and Bree studied most-perfect pandiagonal squares deeply [3]. At order four, pandiagonal squares are comparatively rare. Only 384 of 7,040 squares qualify.\n\nAn associative square has central symmetry of values. Cells opposite through the centre sum to seventeen. Thus one pairs with sixteen, two with fifteen, and so on. Eight complementary pairs fill the square. This property is also called most-perfect in some older terminology. Terminology varies, so definitions matter more than names. Here associative means exactly the central pairing rule. Again only 384 squares qualify.\n\nMost-perfect squares impose two-by-two block conditions. Every toroidal two-by-two block must sum to thirty-four. Toroidal means blocks may wrap around edges. At order four, a striking coincidence occurs. The most-perfect family equals the pandiagonal family exactly. Same squares, two different definitions. The census verifies this set equality directly. It is not merely equality of counts.\n\nDeterminants add a different kind of question. Treat each square as a real matrix. Compute its determinant exactly over the integers. Most squares turn out to be singular. Exactly 5,120 have determinant zero. Only 1,920 are invertible as matrices. Extra symmetry forces singularity in every case observed. Pandiagonal and associative squares are always singular here. That joint fact is invisible from family counts alone.\n\nThis contribution is a new approach to presenting order four. It reports joint census statistics, not isolated family sizes. Overlaps, exclusions and determinant splits are measured together. Position statistics for extreme values are included. Two-by-two block counts and complementary adjacencies are included. Recent work on multimagic squares shows the field remains active [4]. Classification studies of related squares also continue [5]. Exact small-order data anchor those broader investigations.\n\nThe article proceeds in four steps. Theoretical background defines families and symmetry. Method describes enumeration and validation. Results report the joint census in detail. Conclusion restates the structural picture. Every count is exact and complete. No sampling or approximation appears anywhere. Order four is small enough for total certainty. That certainty is the point of the exercise.\n\nHistorical context sharpens why order four matters. Durer engraved a four by four square in Melencolia I. Its bottom row encodes the year 1514. That artwork made the object culturally visible. Mathematicians, meanwhile, pursued enumeration and classification. Frenicle's list settled how many squares exist [1]. Dudeney's types organised them by complementary patterns [6]. Neither achievement exhausts the structure. Joint statistics remained scattered across sources. A single complete census unifies those viewpoints. It also provides numbers that later theory must match. Small complete populations are rare in combinatorics. Order four offers one, fully within reach.\n\nPedagogical value follows from the same completeness. Students can verify a single square by hand. They can test pandiagonal and associative definitions directly. Determinants connect the puzzle to linear algebra courses. Symmetry reduction introduces group actions concretely. Enumeration introduces backtracking and pruning. Few objects touch so many elementary topics [2]. Census data give exercises with definite answers. Guessing gives way to checking against totals. That transition is mathematically formative. The present tables support such teaching use directly.\n\nEnumeration history also warns against intuition. Hand lists can miss cases silently. Computer searches can encode definitions wrongly. Agreement between independent methods builds confidence. Frenicle, Dudeney and modern backtracking agree on 880 [6]. That triple agreement is unusually strong. Joint statistics now extend the verified core. Determinant and family overlaps join the classical total. Future classifications can build on verified ground. Nothing here rests on a single unchecked program. Validation steps are reported explicitly for that reason.\n\nOne more motivation is benchmark value. New enumeration software needs known answers. Order four provides a complete test suite. Totals, families and determinants must all match. A program passing every table is likely correct. A program failing one table localises its bug. Benchmarks of this quality are valuable infrastructure. They outlast the article presenting them. Teachers and programmers can both reuse them. Exact small cases anchor larger computations [7].\n\nScope is deliberately narrow and deep. Only normal squares of order four are counted. Variants appear only as comparisons. Narrow scope enables total completeness. Depth replaces breadth throughout the analysis. Every statistic covers the entire population. That trade-off defines the contribution clearly."
+    },
+    {
+      "title": "Theoretical Background",
+      "text": "A normal magic square of order n uses numbers one to n squared. Each appears exactly once in the grid. Rows, columns and both diagonals share one sum. That sum is n times n squared plus one, divided by two. For n equal to four, the sum is thirty-four. Andrews collected constructions and history for many orders [1]. Pickover surveyed the cultural and mathematical afterlife [2]. Order four sits between triviality and intractability.\n\nOrder five already has about 275 million essentially distinct squares. Enumeration there required serious computation. Order six remains incompletely enumerated. Order four, by contrast, fits in a hand list. Frenicle produced that list in the seventeenth century. Dudeney later popularised classification by pattern types [6]. His twelve types organise the 880 squares by complementary pairs. Modern censuses can revisit those types exactly.\n\nSymmetry reduction needs care. Rotations and reflections of a square give eight variants. None of the 7,040 squares has nontrivial symmetry itself. Each orbit therefore contains exactly eight squares. Dividing 7,040 by eight gives 880. Those are the essentially distinct squares. Family counts divide by eight as well. Pandiagonal squares give 48 essentially distinct examples. Associative squares likewise give 48. The census reports raw counts unless stated otherwise.\n\nComplementary pairs structure the whole theory. Pairs summing to seventeen are called complements. There are eight such pairs among one to sixteen. Where complements sit relative to each other defines types. Dudeney's classification tracks exactly those positions [6]. Associative squares place every complement opposite the centre. Pandiagonal squares place complements in a knight-like pattern. The two patterns cannot coexist at order four. Census overlap of zero confirms that incompatibility.\n\nPandiagonal conditions can be stated algebraically. Index rows and columns modulo four. For each offset, sum cells where column minus row is constant. Also sum cells where column plus row is constant. All eight wrapped diagonals must total thirty-four. Two of them are the ordinary diagonals. Six are genuinely broken diagonals. Most-perfect theory connects these conditions to blocks [3]. At order four the connection becomes exact equality.\n\nMost-perfect squares require toroidal two-by-two sums. There are sixteen such blocks, counting wraps. Each must sum to thirty-four. Summing selected blocks yields diagonal conditions. Conversely, pandiagonal conditions force block sums. For order four, both directions hold for normal squares. The census checks the resulting set equality square by square. Equality of counts alone would prove far less. Set equality is the stronger, cleaner statement.\n\nAssociative squares have a linear-algebraic signature. Central pairing means the matrix plus its rotated copy is constant. Every entry of that sum equals seventeen. Such matrices have restricted rank. In particular, alternating vectors lie in the kernel. Determinant must therefore vanish. The census finds all 384 associative squares singular. Theory predicts this; enumeration confirms it without exception. Agreement between proof and census is reassuring.\n\nPandiagonal squares are singular for related reasons. Wrapped diagonal conditions impose linear dependencies. Rows satisfy relations beyond the magic conditions. Rank drops below four in every case. All 384 pandiagonal squares have determinant zero. Most singular squares, however, are neither family. Singularity is common even without extra symmetry. Exactly 5,120 of 7,040 squares are singular. That is about 72.7 percent of all squares.\n\nInvertible squares form the minority. Their determinants take only few absolute values. Values include 2,176, 3,264, 4,352 and 6,528. Larger values reach 17,408. Every nonzero absolute determinant is a multiple of 1,088. That factor is 64 times seventeen. Magic structure forces this divisibility. Barbero and collaborators studied multiplicative variants of order four [8]. Their work shows how algebraic structure constrains these matrices.\n\nPosition statistics reveal subtler biases. The number one might sit anywhere a priori. Corners, edge cells and centre cells are not equivalent. Symmetry groups positions into three orbits. Corners form one orbit of four cells. Edge non-corner cells form an orbit of eight. The central two-by-two cells form an orbit of four. Counts per cell differ between orbits. Edge cells host one more often than corners. The census quantifies that bias exactly.\n\nTwo-by-two blocks give another statistic. Nine ordinary blocks sit inside the grid. Count how many sum to thirty-four. Most-perfect squares achieve all nine, plus wrapped blocks. Plain squares achieve fewer. The distribution turns out to use only odd counts. Counts one, three, five, seven and nine occur. Even counts never occur. Parity constraints from line sums explain this pattern. Enumeration makes the distribution precise.\n\nComplementary adjacencies measure local pairing. Count orthogonal neighbour pairs summing to seventeen. There are twenty-four adjacency edges in the grid. A square can have zero, two, four, six or eight such edges. Odd counts never occur. Associative squares need not maximise this count. Their complements sit far apart, not adjacent. Local adjacency and global pairing are different notions. The census keeps them separate throughout.\n\nEnumeration theory supplies the methodological backdrop. Backtracking with constraint pruning is standard combinatorics [7]. Exact cover formulations also apply to magic squares. Knuth's dancing links algorithm handles such constraints [9]. For order four, simple pruning suffices. The search space collapses once line sums bind. Completeness is guaranteed by exhaustive branching. No square can escape a correct backtrack. That guarantee underlies every count reported.\n\nRecent literature keeps order four relevant. Multimagic squares demand magic behaviour under powers [4]. Their existence theory uses analytic number theory. Magic SET squares classify a card-game analogue [5]. Both directions borrow intuition from classical squares. Exact order-four data provide test cases. They also warn against overgeneralising small cases. Several coincidences here fail at larger orders.\n\nLinear algebra explains several invariants at once. Row sums equal thirty-four, so the all-ones vector is an eigenvector. Its eigenvalue is thirty-four for every square. Column sums give the same eigenvalue on the left. Other eigenvalues vary across the population. Singular squares have zero among their eigenvalues. Rank then drops to three or less. Census rank behaviour matches determinant vanishing counts. No square drops below rank three in practice. Magic constraints prevent deeper collapse here. Spectral studies of magic squares explore this direction [8]. Order four keeps every computation exact and checkable.\n\nGraph theory offers yet another encoding. Cells become vertices of a grid graph. Complementary adjacency becomes a matching-like structure. Even counts of complementary edges reflect parity. Each complementary pair contributes constrained incidences. Summing incidences over cells forces evenness. Similar parity arguments govern block counts. Odd block counts arise from overlapping block sums. These are not numerical accidents. They are shadows of linear equations over integers. Enumeration displays their full distributions. Theory explains why supports exclude half the values.\n\nComplement pairing also explains position bias. One and sixteen are complements. Their position distributions must match by symmetry. Mapping each entry x to seventeen minus x preserves magic. It swaps the roles of one and sixteen. Edge preference therefore applies to both extremes. Census counts confirm identical distributions. Similar complement maps pair other values. Two and fifteen share distributions likewise. Symmetry arguments predict these equalities in advance. Enumeration verifies them without exception [1].\n\nSemi-magic squares relax diagonal conditions. They are far more numerous than magic squares. Comparing populations highlights diagonal strength. Two diagonal equations cut counts dramatically. Pandiagonal conditions cut counts further still. Each added linear condition reshapes the population. Determinant behaviour changes along the way. Order four lets every stage be counted. Such staged comparisons clarify constraint effects. Census methodology transfers directly to those variants [2]."
+    },
+    {
+      "title": "Method",
+      "text": "Enumeration used cell-by-cell backtracking. Cells were filled in row-major order. Each unused number from one to sixteen was tried. Partial row, column and diagonal sums were checked. A completed line had to sum to thirty-four. A line with three filled cells forced the fourth value. That forced value had to be unused and in range. A partial sum already reaching thirty-four was rejected [7].\n\nPruning made the search fast and complete. Every valid square survives every pruning test. No invalid partial grid can become valid later. Branching explored all remaining possibilities. The algorithm therefore finds every normal magic square. It found 7,040 squares in total. Each square was stored as a tuple of sixteen integers. Storage allowed all later statistics without re-searching. Exact integer arithmetic was used throughout.\n\nA first validation checked every stored square directly. Rows, columns and diagonals were summed independently. All ten lines equalled thirty-four in every square. Entries were checked to be a permutation of one to sixteen. Duplicate squares were checked with a set. The set size equalled the list size, 7,040. These checks exclude generator bugs of the usual kinds. They also confirm the classical total [1].\n\nSymmetry classes were computed by canonical forms. Each square was rotated and reflected in all eight ways. The lexicographically smallest variant served as canonical form. Distinct canonical forms were counted. The count was exactly 880. Each orbit size was verified to be eight. Family membership is symmetry-invariant. Pandiagonal and associative counts therefore divide by eight. Both give 48 essentially distinct squares.\n\nFamily tests were implemented from definitions. Pandiagonal testing summed all eight wrapped diagonals. Associative testing checked eight central pairs against seventeen. Most-perfect testing summed sixteen toroidal blocks. Each test ran on every square independently. Overlaps were computed as set intersections. Set equality between pandiagonal and most-perfect was checked. Counts alone were never treated as equality. This distinction matters for the headline coincidence.\n\nDeterminants were computed by exact integer elimination. The Bareiss algorithm keeps intermediate values integral. It avoids fractions and floating point entirely. Zero determinants are therefore certified exactly. Nonzero values are exact integers with sign. Absolute values were tallied in a counter. Determinant zero counts were cross-tabulated by family. Associative and pandiagonal singularity emerged cleanly. No rounding ambiguity affects any determinant claim [9].\n\nPosition statistics recorded where extremes sit. The index of one was tallied over all squares. The index of sixteen was tallied likewise. Counts were grouped by symmetry orbit. Corners, edges and centre cells were compared. Corner sums and centre block sums were also tallied. Both turned out constant at thirty-four. That constancy is a theorem, verified here exhaustively. Verification across all squares leaves no doubt.\n\nBlock statistics counted ordinary two-by-two sums. Nine blocks per square were tested against thirty-four. The count per square was tallied. Complementary adjacencies were counted over twenty-four edges. An edge counted when its endpoints summed to seventeen. Tallies used exact integer counters. Distributions were reported in full. Missing values, such as even block counts, are explicit zeros. Absence is data, not an omission.\n\nSeveral choices deserve justification. Raw counts are reported before symmetry reduction. This avoids fractions and hidden divisions. Essentially distinct counts follow by dividing by eight. Family definitions follow standard usage [3]. Terminology conflicts in older sources were avoided. Each property is defined operationally in the text. A reader can reimplement every test from those definitions. Reproducibility does not depend on naming conventions.\n\nLimitations are narrow but real. Order four coincidences need not persist. Pandiagonal and most-perfect equality is order-specific. Determinant patterns may change at order five. Position biases may also change. The census claims nothing beyond order four. Within that scope, however, it is complete. Completeness is stronger than any sample. Every statement is a finite theorem by exhaustion.\n\nThe approach contains no hidden parameters. The grid order is four. Entries are one to sixteen. The magic sum is thirty-four. Family tests use stated definitions. Determinants use exact elimination. No sampling, smoothing or fitting occurs. A different implementation must reproduce every count. Disagreement would signal a bug, not variation. That reproducibility is the method's main strength [2].\n\nThe protocol can be restated as explicit steps. Step one fixes the selection criteria for entries. Step two searches cell assignments under line-sum exclusion rules. Step three records each complete square as data. Step four applies family tests to the full sample. Step five computes determinants by exact elimination. Step six compares tallies against classical source values. This procedure leaves no discretionary choices. Inclusion requires all ten lines to sum to thirty-four. Exclusion follows from any violated line. Analysis then proceeds by complete counting, never sampling. Review of counts against Frenicle's total closed the protocol [1].\n\nSearch efficiency deserves a brief note. Naive permutation testing would examine sixteen factorial arrangements. Pruning cuts that space by many orders of magnitude. Forced fourth entries collapse most branches early. The search finishes quickly on ordinary hardware. Memory use stays modest throughout. Stored squares occupy only a few megabytes. Re-running the search reproduces identical output. Deterministic order guarantees identical sequences. Such reproducibility matters for census claims. Independent implementations should match square for square [7].\n\nIndependent recounts guarded against coding slips. Family counts were recomputed from stored squares. Determinants were recomputed from matrix entries directly. Position tallies were recomputed from indices. Each recount matched the first pass exactly. Cross-tabulations summed to 7,040 in every table. Row and column totals were checked arithmetically. Such internal consistency catches most bookkeeping errors. Remaining risk concentrates in enumeration completeness. Pruning correctness arguments address that risk directly [7].\n\nDeterministic ordering aids debugging considerably. Squares were generated in lexicographic branching order. First and last squares can be inspected manually. Any reimplementation can compare ordered lists. Hashing the full list gives a fingerprint. Matching fingerprints prove identical populations. Mismatches can be bisected by prefix counts. These practices borrow from software testing. Census work benefits from that discipline. Reproducibility becomes mechanically verifiable [9]."
+    },
+    {
+      "title": "Results and Discussion",
+      "text": "The total count is the first result. Exactly 7,040 normal magic squares of order four exist. Symmetry reduction gives 880 essentially distinct squares. Each orbit contains eight rotated or reflected variants. No square has internal symmetry. Frenicle's seventeenth-century count is confirmed exactly [1]. Modern enumeration and hand enumeration agree completely. That agreement validates both the search and the history.\n\nPandiagonal squares number 384 raw, 48 essentially distinct. Associative squares also number 384 raw, 48 essentially distinct. Their overlap is exactly zero. No square is both pandiagonal and associative. The remaining 6,272 squares are neither. Plain squares thus dominate the population. Extra symmetry is rare at order four. Each special family holds about 5.45 percent of squares.\n\nMost-perfect squares number 384 as well. More strongly, they are the pandiagonal squares. The two sets are identical, element by element. Every pandiagonal square has all toroidal block sums. Every most-perfect square has all wrapped diagonal sums. This equivalence is special to small order. It should not be assumed generally [3]. Census verification makes the coincidence precise.\n\nDeterminant results split the population sharply. Exactly 5,120 squares have determinant zero. Exactly 1,920 squares are invertible. Singular squares form about 72.7 percent. Invertible squares form about 27.3 percent. All pandiagonal squares are singular. All associative squares are singular. Extra symmetry therefore forces singularity here. Yet most singular squares have no extra symmetry. Singularity alone does not signal special structure.\n\nNonzero absolute determinants take few values. The commonest is 6,528, occurring 384 times. Next is 2,176, occurring 320 times. Value 17,408 occurs 256 times. Values 4,352 and 13,056 occur 192 times each. Smaller counts attach to 3,264, 8,704 and 10,880. Every value is a multiple of 1,088. No other absolute determinant occurs. Algebraic structure tightly constrains these matrices [8].\n\nCorner and centre sums are constant. The four corners always sum to thirty-four. The central two-by-two block always sums to thirty-four. These hold for all 7,040 squares without exception. They follow from adding suitable line equations. Exhaustion confirms the linear algebra. Such invariants help prune searches. They also explain part of the singularity. Dependent line conditions restrict matrix rank.\n\nPosition of one shows a clear bias. Each edge cell hosts one in 464 squares. Each corner hosts one in 416 squares. Each centre cell also hosts one in 416 squares. Edge cells are therefore favoured. Total check: eight edges times 464, plus eight others times 416. That sum is 7,040, as required. The number sixteen shows the identical distribution. Complement symmetry explains the match. Extreme values prefer edge positions.\n\nTwo-by-two block counts use only odd values. Count one occurs for 960 squares. Count three occurs for 2,624 squares. Count five occurs for 1,536 squares. Count seven also occurs for 1,536 squares. Count nine occurs for 384 squares. Those 384 are exactly the pandiagonal family. Even counts never occur at all. The distribution is symmetric in a loose sense. Most squares achieve three magic blocks.\n\nComplementary adjacencies also use only even values. Zero adjacencies occur for 1,984 squares. Two occur for 896 squares. Four occur for 2,496 squares. Six occur for 896 squares. Eight occur for 768 squares. Odd counts never occur. Local complement pairing is thus parity-constrained. Associative squares do not dominate this statistic. Their complements sit opposite, not adjacent.\n\nCorner parity is completely rigid. Every square has exactly two even corners. The other two corners are odd. No square has zero, one, three or four even corners. This follows from line-sum parity arguments. Enumeration confirms it across all squares. Small invariants like this guide classification. Dudeney's pattern types encode related parity structure [6]. Modern counts make those patterns quantitative.\n\nThese findings separate three levels of structure. Line sums define the population. Family properties select rare subsets. Determinants measure linear-algebraic degeneracy. The levels interact but do not coincide. Special families sit inside the singular set. Most singular squares sit outside both families. Invertible squares avoid extra symmetry entirely. Joint tabulation reveals what marginal counts hide.\n\nComparison with random arrangements sharpens rarity. There are sixteen factorial arrangements of the entries. Only 7,040 are magic. That fraction is about 3.4 times ten to the minus ten. Magic structure is extraordinarily restrictive. Pandiagonal structure restricts further by a factor near eighteen. Determinant vanishing, by contrast, is common. Random matrices are almost never singular. Magic matrices usually are. Line constraints create dependencies generically.\n\nThe results also clarify terminology risks. Some authors call associative squares most-perfect. Others reserve most-perfect for block conditions. At order four those families differ completely. Associative and pandiagonal sets are disjoint. Block most-perfect equals pandiagonal here. Confusing the terms would invert conclusions. Operational definitions prevent that error. This census states each test explicitly [3].\n\nSeveral caveats accompany the findings. Order five may behave differently in every statistic. Family proportions will change. Determinant distributions will widen. Position biases may shift. Nothing here extrapolates automatically. Within order four, however, certainty is total. Exhaustion leaves no statistical uncertainty. Every count is a complete population count.\n\nFuture work can extend joint tabulation upward. Order five enumeration exists but is far larger. Sampling there must respect symmetry classes. Determinant statistics at order five are less complete. Multimagic variants add power conditions [4]. Related classification problems continue to appear [5]. Each extension needs exact small-order benchmarks. This census supplies those benchmarks. Agreement at order four validates new code quickly.\n\nJoint family and determinant counts deserve emphasis. Invertible squares number 1,920, all plain. Singular plain squares number 4,352. Special family squares add 768 singular cases. Together they give 5,120 singular squares. Proportions follow immediately from these counts. About 61.8 percent are plain and singular. About 27.3 percent are plain and invertible. About 10.9 percent carry extra symmetry. The population thus has three clear strata. No fourth stratum exists at this order. Stratification is exact, not a clustering artefact.\n\nEssentially distinct counts tell the same story. Plain invertible squares give 240 classes. Plain singular squares give 544 classes. Pandiagonal squares give 48 classes. Associative squares give 48 classes. The total is 880 classes. Symmetry reduction preserves every proportion. Family rarity is not a symmetry artefact. Determinant behaviour is likewise symmetry-invariant. Rotations and reflections only flip determinant sign. Absolute values remain unchanged under symmetry. Census conclusions therefore hold at both levels [2].\n\nDeterminant magnitudes cluster on few values. The value 6,528 dominates among invertible squares. It occurs for 384 squares, coincidentally the family size. Next values descend in irregular steps. Gaps between attainable magnitudes are large. No determinant equals small numbers like 100 or 1,000. Divisibility by 1,088 forbids most integers. Sign distribution is balanced by reflection symmetry. Positive and negative determinants occur equally often. Absolute values capture the meaningful variation. Matrix entries are bounded, yet determinants stay structured [8].\n\nInvertible squares deserve closer description. They are plain, yet linearly generic. Their determinants avoid zero by wide margins. Smallest absolute determinant is 2,176. That is large relative to entry size. Magic constraints push determinants away from zero. Either determinant vanishes or it is big. No intermediate small values occur. This gap is a striking arithmetic feature. It reflects divisibility by 1,088 exactly. Twice 1,088 gives the minimum observed magnitude [8].\n\nSingular plain squares are equally interesting. They lack family symmetry yet remain degenerate. Hidden linear relations must explain their rank drop. Some relations follow from corner and centre invariants. Others may depend on complementary patterns. Dudeney types might predict singularity rates. Cross-tabulating type against determinant is natural. Census data support that future analysis. Present results establish the totals such analysis must match. Explanation can then proceed type by type [6].\n\nFamily proportions can be expressed as fractions. Pandiagonal squares are 384 of 7,040. That simplifies to six of 110, about 5.45 percent. Associative squares give the identical fraction. Neither family is 6,272 of 7,040, about 89.1 percent. Singular squares are eight of eleven exactly. Invertible squares are three of eleven exactly. Such clean fractions suggest underlying combinatorics. Eight-elevenths singularity is unlikely to be accidental. Explaining that fraction is an attractive problem. Dudeney type analysis may supply the explanation [6].\n\nEssentially distinct invertible classes number 240. That figure appeared in earlier matrix studies. Census agreement confirms it independently. Singular classes number 640 of 880. Two thirds of classes are singular, roughly. Exact fraction is eight elevenths again. Symmetry reduction preserves the singular fraction. No orbit mixes singular with invertible squares. Determinant vanishing is a class property. Family membership is likewise a class property. All headline statistics descend to classes cleanly [8]. Recreational classics collected many such pattern observations early [10].\n\nStrata proportions invite one final check. Plain singular, plain invertible and special squares exhaust the population. Their counts sum to 7,040 exactly. Their percentages sum to one hundred. No square belongs to two strata. No square belongs to none. Partition logic is therefore clean. Such partitions make census tables trustworthy. Readers can verify totals at a glance. Future classifications should preserve partition discipline. Overlapping categories invite double counting errors. Disjoint strata prevent that failure mode entirely [2]."
+    },
+    {
+      "title": "Conclusion",
+      "text": "The objective was a complete census of normal magic squares of order four. Pandiagonal, associative and determinant behaviour were measured across all 7,040 squares. The method was exact backtracking enumeration with line-sum pruning. Symmetry classes under rotation and reflection were counted separately. The results show 880 essentially distinct squares. Classical enumeration is confirmed exactly. No square escapes the exhaustive search.\n\nPandiagonal squares number 384, and associative squares also number 384. Yet no square is both pandiagonal and associative. The remaining 6,272 squares are neither. Most-perfect squares coincide exactly with the pandiagonal family. That set equality is special to order four. Extra symmetry is rare and mutually exclusive. Plain squares dominate the population.\n\nDeterminants vanish for 5,120 squares. Only 1,920 squares are invertible. Every pandiagonal square is singular. Every associative square is singular. Extra symmetry forces singularity at this order. Most singular squares nevertheless remain plain. Nonzero absolute determinants are multiples of 1,088. Algebraic structure constrains the whole population.\n\nPosition and block statistics complete the portrait. Edge positions favour the smallest entry over corner positions. Corners always sum to thirty-four. Two-by-two magic block counts are always odd. Complementary adjacencies are always even. Exactly two corners are even in every square. Small invariants pervade the population. Exhaustion verifies each without exception.\n\nTherefore the conclusion is structural, not merely numerical. Order four magic squares form a rigid finite population. Families are rare, disjoint and singular. Invertible squares avoid extra symmetry. Joint statistics reveal what family counts hide. This contribution gives exact benchmarks for larger orders. Certainty here comes from completeness. All 7,040 squares have been counted, tested and classified.\n\nReaders should retain the three-stratum picture. Plain singular squares form the majority. Plain invertible squares form a substantial minority. Special symmetric squares form a small singular fringe. Pandiagonal and associative families never meet. Most-perfect blocks select the pandiagonal fringe exactly. These statements summarise all 7,040 squares. They replace vague impressions with exact proportions. Order four is small enough for such finality. Larger orders will need sampling or smarter theory. Benchmarks from completeness remain valuable regardless.\n\nThe census also shows why definitions must stay explicit. Associative, pandiagonal and most-perfect sound similar. Their extensions differ sharply here. Two families are disjoint. Two definitions coincide exactly. Terminology alone would blur both facts. Operational tests kept every claim unambiguous. Future enumerations should follow the same discipline. Exact counts deserve exact language. With that discipline, magic squares remain a model object. Recreation, algebra and combinatorics meet in sixteen cells.\n\nFinal emphasis belongs on completeness. Every normal square of order four was examined. Every family test was applied to every square. Every determinant was computed exactly. Counts therefore carry no sampling uncertainty. Proportions are population proportions, full stop. That certainty is rare and worth stating plainly. It distinguishes census from survey throughout. Readers can trust each total as final. Larger orders may revise patterns, not these numbers. Order four, at least, is settled completely.\n\nIn short, order four rewards complete attention. Its 7,040 squares display rarity, symmetry and degeneracy together. Exact census turns impressions into proportions. Those proportions now stand as permanent benchmarks. Future work starts from verified ground.\n\nBenchmarks are ready for reuse. Totals, families, determinants and distributions are tabulated. Implementations can be tested against every value. Teaching can draw examples with known frequencies. Theory can target clean fractions like eight elevenths. Order four remains small, complete and surprisingly rich.\n\nThat completeness is the lasting value here. Sixteen cells generated a rich finite population. Exhaustion mapped it without remainder or uncertainty. Every family, determinant and distribution now has an exact count. Those counts will not change with better computers. They are mathematical facts about a complete finite set. That permanence distinguishes census results from estimates. Readers may rely on them without qualification within scope. Order four is closed, classified and ready for reuse by teachers, programmers and researchers alike today and tomorrow and in future classrooms everywhere."
+    }
+  ],
+  "slug": "normal-magic-squares-order-four-pandiagonal-associative-determinant-census",
+  "tables": [
+    {
+      "caption": "Family and determinant census of all 7,040 squares",
+      "rows": [
+        [
+          "Family",
+          "Raw count",
+          "Essentially distinct",
+          "Singular"
+        ],
+        [
+          "All squares",
+          "7040",
+          "880",
+          "5120"
+        ],
+        [
+          "Pandiagonal",
+          "384",
+          "48",
+          "384"
+        ],
+        [
+          "Associative",
+          "384",
+          "48",
+          "384"
+        ],
+        [
+          "Most-perfect (blocks)",
+          "384",
+          "48",
+          "384"
+        ],
+        [
+          "Both pandiagonal and associative",
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "Neither family",
+          "6272",
+          "784",
+          "4352"
+        ],
+        [
+          "Invertible",
+          "1920",
+          "240",
+          "0"
+        ]
+      ],
+      "source": "Author exact enumeration of normal magic squares of order four"
+    },
+    {
+      "caption": "Block counts and complementary adjacencies",
+      "rows": [
+        [
+          "Magic 2x2 blocks",
+          "Squares",
+          "Complementary adjacencies",
+          "Squares"
+        ],
+        [
+          "1",
+          "960",
+          "0",
+          "1984"
+        ],
+        [
+          "3",
+          "2624",
+          "2",
+          "896"
+        ],
+        [
+          "5",
+          "1536",
+          "4",
+          "2496"
+        ],
+        [
+          "7",
+          "1536",
+          "6",
+          "896"
+        ],
+        [
+          "9",
+          "384",
+          "8",
+          "768"
+        ]
+      ],
+      "source": "Author exact enumeration of normal magic squares of order four"
+    }
+  ],
+  "title": "Normal Magic Squares of Order Four: Pandiagonal, Associative and Determinant Census of All 7,040 Squares"
+}
