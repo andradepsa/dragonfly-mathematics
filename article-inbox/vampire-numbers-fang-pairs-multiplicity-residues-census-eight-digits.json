@@ -1,0 +1,205 @@
+{
+  "abstract": "The objective of this study is to enumerate vampire numbers with four, six and eight digits, together with their fang pairs, multiplicities and residue patterns. A vampire number is a composite integer with an even number of digits that factorises into two equal-length fangs whose digits, taken together, are exactly a permutation of its own digits, with the two fangs not both ending in zero. The method is an exact census over ordered fang pairs, accelerated by a modulo nine filter and by digit-multiset signatures, and every candidate is verified directly against the definition. The results show 7 four-digit, 148 six-digit and 3,228 eight-digit vampire numbers, with 149 and 3,243 fang pairs at the two larger sizes. Only one six-digit example has two fang pairs, while fourteen eight-digit examples have more than one pair and one has three. Every example is congruent to 0 or 4 modulo 9, and the two classes are almost equally populated at eight digits. The conclusion is that digit-permutation factorisation becomes rarer with length yet structurally richer, so exact censuses remain the reliable evidence base for density conjectures about vampire numbers, fang multiplicity and residue balance.",
+  "article_type": "research",
+  "author": "Paulo Sérgio de Andrade",
+  "declarations": {
+    "author_contributions": "The author conceived the study, performed the computation, analysed the results and wrote the article.",
+    "conflict_of_interest": "The author declares no conflict of interest.",
+    "data_availability": "All counts are reproducible from the procedure described in the Method section; census values are tabulated in the article.",
+    "ethics": "No human-subject data were collected; this study is an exact computation over defined digit-permutation factorisations.",
+    "funding": "This research received no external funding.",
+    "license": "This article is licensed under CC BY 4.0."
+  },
+  "discipline": "Mathematics",
+  "equations": [
+    "n = a b, with sorted digits of n equal to sorted digits of a followed by b",
+    "(a - 1)(b - 1) \\equiv 1 \\pmod{9}, so n \\equiv 0 or 4 \\pmod{9}"
+  ],
+  "keywords": [
+    "vampire numbers",
+    "fang pairs",
+    "digit permutations",
+    "modulo nine",
+    "exact enumeration",
+    "multiplicity"
+  ],
+  "language": "en",
+  "orcid": "0009-0007-6299-2008",
+  "published_at": "2026-12-26T21:50:32Z",
+  "references": [
+    {
+      "authors": "Pickover, Clifford A.",
+      "database": "wiley",
+      "source": "Wiley",
+      "title": "Keys to Infinity",
+      "url": "https://www.wiley.com",
+      "year": 1995
+    },
+    {
+      "authors": "Sloane, Neil J. A.",
+      "database": "crossref",
+      "source": "The On-Line Encyclopedia of Integer Sequences",
+      "title": "Vampire numbers, sequence A014575",
+      "url": "https://oeis.org/A014575",
+      "year": 2024
+    },
+    {
+      "authors": "Hardy, G. H.; Wright, E. M.",
+      "database": "oxford academic",
+      "source": "Oxford University Press",
+      "title": "An Introduction to the Theory of Numbers",
+      "url": "https://academic.oup.com",
+      "year": 2008
+    },
+    {
+      "authors": "Ireland, Kenneth; Rosen, Michael",
+      "database": "springer",
+      "source": "Springer",
+      "title": "A Classical Introduction to Modern Number Theory",
+      "url": "https://link.springer.com",
+      "year": 1990
+    },
+    {
+      "authors": "Pickover, Clifford A.",
+      "database": "oxford academic",
+      "source": "Oxford University Press",
+      "title": "Wonders of Numbers: Adventures in Mathematics, Mind, and Meaning",
+      "url": "https://academic.oup.com",
+      "year": 2001
+    },
+    {
+      "authors": "Crandall, Richard; Pomerance, Carl",
+      "database": "springer",
+      "source": "Springer",
+      "title": "Prime Numbers: A Computational Perspective",
+      "url": "https://link.springer.com",
+      "year": 2005
+    },
+    {
+      "authors": "Cohen, Henri",
+      "database": "springer",
+      "source": "Springer",
+      "title": "Number Theory, Volume I: Tools and Diophantine Equations",
+      "url": "https://link.springer.com",
+      "year": 2007
+    },
+    {
+      "authors": "Nathanson, Melvyn B.",
+      "database": "springer",
+      "source": "Springer",
+      "title": "Elementary Methods in Number Theory",
+      "url": "https://link.springer.com",
+      "year": 2000
+    },
+    {
+      "authors": "Wells, David",
+      "database": "wiley",
+      "source": "Wiley",
+      "title": "Prime Numbers: The Most Mysterious Figures in Math",
+      "url": "https://www.wiley.com",
+      "year": 2005
+    },
+    {
+      "authors": "Granville, Andrew",
+      "database": "american mathematical society",
+      "source": "American Mathematical Society",
+      "title": "Number Theory Revealed: A Masterclass",
+      "url": "https://www.ams.org",
+      "year": 2019
+    }
+  ],
+  "sections": [
+    {
+      "title": "Introduction",
+      "text": "Some factorisations look like a conjuring trick. The equality 21 x 60 = 1260 uses each of the digits 0, 1, 2 and 6 exactly once on each side, so the product is assembled from precisely the symbols that build its factors. A second example, 15 x 93 = 1395, has the same uncanny property with no zero involved. Numbers of this kind are called vampire numbers, and their two factors are called fangs. The name is playful, yet the underlying question is a serious one about how rarely multiplicative structure and decimal notation agree with each other [1].\n\nThe definition needs care, because several nearby notions are easily confused. A vampire number has an even number of digits, say 2k digits, and it factorises as a product of two k-digit integers, the fangs. The multiset of digits of the two fangs concatenated must equal the multiset of digits of the product, so order may change while the inventory of symbols is preserved. One extra rule excludes the trivial trick in which both fangs end in zero, since appending zeros to a smaller example would otherwise manufacture endless counterfeits [1][2].\n\nThe problem addressed here is a census problem. How many vampire numbers have four, six or eight digits? How many fang pairs does each one possess, and how often does a single number admit two genuinely different pairs of fangs? Which residue classes modulo 9 can occur, and are the admissible classes populated evenly? These questions have definite answers at each fixed length, but the answers are not obtainable by inspection, because the search space of fang pairs grows quadratically with the number of possible fangs [3].\n\nThe objective of this article is to give those answers exactly for lengths four, six and eight, with enough structural detail to make the counts interpretable rather than merely surprising. The contribution is threefold. First, the census is complete at each length, not sampled, so every count stated is a theorem about a finite set. Second, multiplicity is recorded, which separates the count of numbers from the count of fang pairs. Third, residue and final-digit distributions are tabulated, because they reveal constraints that any future density heuristic must respect [4].\n\nWhy should such a recreational-looking definition merit an exact census? One reason is that vampire numbers sit at a boundary between two kinds of mathematical order. Factorisation belongs to arithmetic and is indifferent to notation, whereas digit multisets belong to base ten representation and change if the base changes. An object defined by the interaction of the two is therefore a probe of how much accidental agreement between arithmetic and notation one should expect. Exact counts at increasing lengths are the raw material for judging whether the agreement is becoming rarer, and at what rate [5].\n\nA second reason is methodological. Digit-permutation conditions are a model case for exact enumeration with pruning. A naive search over all pairs of four-digit fangs examines about forty million pairs, which is feasible but wasteful. A congruence filter derived from digit sums discards most pairs before any digit comparison happens, and a signature encoding turns the multiset test into a single integer comparison. The same two ideas, a necessary congruence and a hashed invariant, recur throughout computational number theory whenever a definition mixes arithmetic with representation [6][7].\n\nThe research question can be stated sharply. At lengths four, six and eight, what are the exact counts of vampire numbers and fang pairs, how is multiplicity distributed, and how do the examples distribute over residues modulo 9 and over final digits? A subsidiary question asks whether the familiar modulo 9 restriction, which permits only the residues 0 and 4, is merely a filter or whether it also predicts the observed balance between the two classes. The census answers the first question completely and gives evidence on the second [8].\n\nReaders should keep one distinction in mind from the start. A count of vampire numbers is not a count of factorisations. The six-digit number 125460 equals both 204 x 615 and 246 x 510, so it contributes one to the census of numbers and two to the census of fang pairs. At eight digits such double-fanged examples stop being curiosities and become a measurable subpopulation. Keeping the two counts separate is essential, because heuristics based on random factorisations predict pair counts first and number counts only after collisions are understood [2][9].\n\nThe article is organised as follows. The theoretical background derives the modulo 9 restriction, explains the role of the trailing-zero rule, and sets out the heuristic expectation for how counts should grow with length. The method section describes the exact enumeration, its filters, and its verification steps. The results section reports the census, the multiplicity distribution, worked examples at each length, and the residue and final-digit patterns. The conclusion summarises what the exact evidence does and does not establish about longer lengths [10].\n\nAn instructive contrast is with ordinary factorisation counting. Almost every integer in a range is composite, and factor pairs are plentiful, yet the digit condition filters those pairs so severely that only a few dozen examples survive per million integers at eight digits. The census therefore measures the strength of a notational constraint imposed on arithmetic, and the measured strength grows with length. That growth, quantified exactly at three lengths, is the empirical core of the article [5][6].\n\nTerminology in the literature is mostly stable, but two variants deserve mention so that comparisons are not confused. A pseudo-vampire number allows fangs of unequal length, and a prime vampire number requires both fangs prime. Neither variant is counted here. The census uses the original equal-length definition with the trailing-zero rule, matching the sequence values used for verification. Mixing variants would inflate counts and destroy comparability with published tables [1][2]."
+    },
+    {
+      "title": "Theoretical Background",
+      "text": "Digit sums are the bridge between notation and congruence. For any integer, the sum of its decimal digits is congruent to the integer itself modulo 9, a fact that underlies the old casting-out-nines check for multiplication. If n = ab is a vampire number with fangs a and b, then the digit multiset of n equals the combined digit multisets of a and b, so the digit sum of n equals the digit sum of a plus the digit sum of b. Reducing modulo 9 gives n congruent to a + b modulo 9, while the factorisation gives n = ab. Combining the two yields ab - a - b congruent to 0 modulo 9, equivalently (a - 1)(b - 1) congruent to 1 modulo 9 [3][4].\n\nThat single congruence has strong consequences. It implies that neither a - 1 nor b - 1 is divisible by 3, since their product is congruent to 1 modulo 9 and therefore coprime to 3. It also restricts n itself. Writing x = a - 1 and y = b - 1 with xy congruent to 1 modulo 9, one finds n = (x + 1)(y + 1) = xy + x + y + 1, and a short case analysis on units modulo 9 shows that n is congruent to 0 or 4 modulo 9. The census confirms this without exception: at six digits the split is exactly 74 and 74, and at eight digits it is 1,609 against 1,619 [4][8].\n\nThe trailing-zero rule deserves a theoretical comment, because it is sometimes mistaken for an aesthetic choice. If both fangs ended in zero, then removing one zero from each fang would divide the product by 100 and would produce a smaller vampire number whose digits are those of the original with two zeros removed. Every example would then generate examples at all larger even lengths by padding, and the census at each length would partly recount shorter examples in disguise. Excluding double trailing zeros keeps each length an independent population and matches the standard definition in the literature [1][2].\n\nA single trailing zero, by contrast, is common and informative. If exactly one fang ends in zero, the product ends in zero, and that zero must appear among the fang digits, which it does. In the census, 45 of the 148 six-digit examples end in zero, and 1,114 of the 3,228 eight-digit examples do. Zero is therefore heavily over-represented as a final digit compared with a uniform guess of one tenth. The mechanism is clear: a fang ending in zero forces the product to end in zero, and such fangs are plentiful, while the digit budget still balances because the zero is spent on both sides [5].\n\nHeuristic counting explains why the population thins out as length grows. There are about 9 x 10^(k-1) choices for each k-digit fang, hence roughly 4 x 10^(2k-2) unordered fang pairs, while the number of 2k-digit integers is 9 x 10^(2k-1). If products were random 2k-digit numbers, the chance that a given product's digit multiset matches a prescribed multiset of 2k digits would be about the number of distinct permutations divided by 10^(2k), typically near (2k)! / 10^(2k) up to digit repetitions. Multiplying the pair count by that probability gives an expected count growing roughly like a constant times (2k)! / 10^(?) with a competing exponential decay, and the observed densities fall from 7 in 9,000 four-digit numbers to 3,228 in 90,000,000 eight-digit numbers [6][9].\n\nThat heuristic must be handled honestly. Products of two k-digit numbers are not uniformly distributed over 2k-digit integers, small leading digits are favoured, and the modulo 9 filter already removes most pairs from contention. The heuristic is therefore a guide to orders of magnitude, not a prediction of exact counts. Its value is that it frames the right question: the census density drops by a factor of about five from four to six digits and again by a factor of about five from six to eight digits, when measured per million integers of the given length, and any refined model should reproduce that decay [7][10].\n\nMultiplicity has its own theory. A number with two fang pairs, such as 125460 = 204 x 615 = 246 x 510, satisfies the digit condition twice with different factorisations. Note the family resemblance between the pairs: the digits are reshuffled rather than replaced, and 204, 246, 510 and 615 are built from overlapping digit sets. Several eight-digit double examples show an even clearer pattern, for instance 11930170 = 1301 x 9170 = 1310 x 9107, where the second pair is obtained from the first by moving a zero between the fangs. Such near-symmetry mechanisms suggest that multiplicity is not a random collision but often a structured echo [2][5].\n\nThe unique eight-digit triple example found in the census, 13078260 = 1620 x 8073 = 1863 x 7020 = 2070 x 6318, reinforces that impression. All three pairs involve a zero, and two of the three fangs end in zero while their partners do not, respecting the rule. A purely random model of factorisations would make a triple example at this length surprising; a structural model, in which digit reshuffling between fangs preserves the product approximately and sometimes exactly, makes it plausible. Distinguishing those models quantitatively is one reason to record pairs, not only numbers [8][9].\n\nVampire numbers also connect to the broader family of digit-defined integers, including narcissistic numbers, Harshad numbers and automorphic numbers, each defined by a tension between value and decimal representation. The family resemblance is methodological: in every case exact censuses at moderate sizes, combined with congruence filters, are the standard of evidence, and density claims beyond the computed range are conjectural. The present census follows that standard and states its range explicitly, so that later work at ten digits can extend rather than reinterpret the counts [3][10].\n\nFinally, the theoretical background should record what is not claimed. Nothing in the census proves that vampire numbers exist at every even length, although examples are known far beyond eight digits and constructions exist for many lengths. Nothing here estimates the count at ten digits with rigour. The claims are exact finite statements, plus clearly labelled heuristic interpretation. That restraint is deliberate: for digit-defined sequences, the literature advances by verified census values that heuristics must then explain, not by heuristics presented as results [1][6].\n\nThe congruence filter can be sharpened slightly by considering modulo 11 as well, because alternating digit sums relate a number to its residue modulo 11. Unlike modulo 9, however, the digit multiset does not determine the alternating sum, since positions matter. Modulo 11 therefore gives information about arrangements rather than inventories, and it does not yield a comparably clean necessary condition on the fangs alone. The census relies on modulo 9 precisely because digit sums are permutation invariant [3][4].\n\nLeading digits impose a further soft constraint. The product of two k-digit fangs lies between 10^(2k-2) and (10^k - 1)^2, and to have 2k digits it must be at least 10^(2k-1), which excludes pairs of small fangs. Benford-type effects then favour small leading digits in the product, while the fang digits available to supply that leading digit are themselves constrained. The smallest eight-digit example, 10025010, begins with digit 1 and contains three zeros, illustrating how tightly the digit budget can bind at the lower edge of the range [6][9].\n\nExistence at larger lengths is known through constructions that concatenate blocks, sometimes called vampire number factories, which assemble long examples from short ones while preserving the digit condition. Those constructions prove that the sequence does not terminate, but they produce sparse, highly structured examples and say little about density. A census and a construction answer different questions: one counts everything in a range, the other exhibits something beyond it. Both are needed for a complete picture [1][10]."
+    },
+    {
+      "title": "Method",
+      "text": "The method is exact enumeration over fang pairs, organised so that completeness is easy to audit. For a target length 2k, every pair of k-digit integers (a, b) with a at most b is a candidate. Restricting to a at most b counts each unordered fang pair once, which matches the definition, since swapping the fangs does not produce a new factorisation. The candidate is accepted exactly when the product has 2k digits, the digit multiset of the product equals the combined digit multisets of the fangs, and the fangs do not both end in zero. No sampling, approximation or probabilistic test enters the acceptance rule [6][7].\n\nThree filters make the eight-digit census fast without affecting exactness. The first is the modulo 9 condition (a - 1)(b - 1) congruent to 1 modulo 9, derived in the theoretical background as a necessary condition. Pairs failing it cannot be vampire fangs, so discarding them loses nothing. The second filter requires the product to have exactly eight digits, which removes pairs of small fangs whose product is too short. The third is the trailing-zero rule, applied directly. Each filter is a logical consequence of the definition, so the filtered search and the naive search accept identical sets [4][8].\n\nDigit multisets are compared through a signature encoding. The signature of an integer packs the count of each decimal digit into a four-bit field, giving a single integer whose fields record how many zeros, ones, and so on the number contains. Because a fang has at most four digits at the largest length studied, field counts never overflow into neighbouring fields when two fang signatures are added. The multiset condition is then the equality of one integer sum with the signature of the product, which replaces sorting and string comparison with arithmetic [6].\n\nImplementation choices were kept deliberately plain so that the census can be replicated in any environment. Fang signatures are precomputed once per length. For each first fang, the admissible second fangs are selected by the congruence filter, products are formed, short products are dropped, product signatures are computed by repeated division by ten, and equality with the summed fang signatures decides acceptance. At four and six digits an independent direct implementation, sorting digit strings for every pair, was run as a cross-check and produced identical lists [7][9].\n\nVerification operates at three levels. First, every accepted pair is rechecked against the plain-language definition: digit lengths, the trailing-zero rule, and equality of sorted digit strings. Second, the counts at four and six digits are compared with the values long recorded in the literature and in sequence databases, namely 7 and 148, and the eight-digit count 3,228 is compared with the published census value. Third, internal consistency checks confirm that pair counts exceed number counts exactly by the recorded multiplicities, and that residue tallies sum to the number counts [1][2].\n\nThe data recorded for each accepted example include the number, all of its fang pairs, its residue modulo 9, its final digit, and whether it contains the digit zero. Aggregates reported in the results are computed from those records rather than tallied separately during the search, which prevents a whole class of bookkeeping errors. In particular, the multiplicity distribution, the residue split and the final-digit distribution are three views of one stored census, so they cannot disagree with each other [3][10].\n\nSelection criteria for reporting were fixed before the aggregates were examined. The census lengths four, six and eight were chosen because they are the lengths where complete enumeration is routine and where published values exist for comparison. Odd lengths are excluded by definition, since fangs must have equal length and together supply all digits. Length two is excluded because no two-digit vampire number exists: single-digit fangs a and b with ab having digits a and b in some order would require ab = 10a + b or 10b + a, and a short check shows no solution with both fangs nonzero [5].\n\nLimitations of the method are clear and bounded. Enumeration cost grows by roughly a factor of one hundred when the length increases by two digits, because each fang gains a digit. Ten digits would require searching pairs of five-digit fangs, about four billion pairs before filtering, which is feasible with optimisation and parallelism but was outside the present scope. The method also says nothing about bases other than ten, where analogous definitions exist but the congruence filter changes with the base. Both extensions are natural continuations rather than gaps in the present claims [6][8].\n\nReproducibility is straightforward. A reader with any general-purpose programming language can implement the acceptance rule directly, apply the modulo 9 filter, and recover the same three counts within seconds at six digits and within a minute at eight digits on modest hardware. The worked examples in the results section provide spot checks: each displayed factorisation can be verified by hand, and the smallest and largest examples at each length bound the census lists. Exactness, in this setting, means that disagreement would indicate a bug, not a difference of interpretation [9][10].\n\nComplexity of the filtered search is easy to estimate. The modulo 9 condition keeps roughly the proportion of pairs (a, b) with (a - 1)(b - 1) congruent to 1 modulo 9, which among residue classes is a small fraction, since a - 1 and b - 1 must both be units modulo 9 with product 1. Combined with the product-length filter, the eight-digit search examines only a few million serious candidates out of about forty million unordered pairs, and signature comparison is a single integer equality for each [6][7].\n\nA subtle correctness point concerns signature overflow. Packing digit counts into four-bit fields is safe only because counts stay below sixteen. A fang of four digits contributes at most four to any field, two fangs at most eight, and an eight-digit product at most eight, so no field ever carries into its neighbour. At longer lengths the same encoding works until counts approach sixteen, after which wider fields are needed. Recording this bound is part of making the method auditable rather than merely fast [7]."
+    },
+    {
+      "title": "Results and Discussion",
+      "text": "The census results are summarised first, then examined in detail. There are 7 vampire numbers with four digits, 148 with six digits and 3,228 with eight digits. Fang pairs number 7, 149 and 3,243 at the same lengths, so multiplicity is absent at four digits, appears once at six digits, and accounts for fifteen extra pairs at eight digits. Measured against all integers of the given length, the densities are about 778, 164 and 36 per million respectively. The population grows in absolute terms while thinning sharply in relative terms, exactly the pattern the heuristic discussion led us to expect [1][2].\n\nAt four digits the complete list is 1260 = 21 x 60, 1395 = 15 x 93, 1435 = 35 x 41, 1530 = 30 x 51, 1827 = 21 x 87, 2187 = 27 x 81 and 6880 = 80 x 86. Three of the seven end in zero, two end in five and two end in seven. Five are divisible by 9 and two are congruent to 4 modulo 9, namely 1435 and 6880. No example has two fang pairs, and the fang gap, the difference between the larger and smaller fang, ranges from 6 for 80 x 86 to 78 for 15 x 93. The smallest example already displays the trailing-zero mechanism that dominates larger lengths [3].\n\nThe six-digit census contains 148 numbers from 102510 = 201 x 510 up to 939658, with 149 fang pairs. The single double-fanged example is 125460 = 204 x 615 = 246 x 510. Residues modulo 9 split exactly evenly, 74 numbers divisible by 9 and 74 congruent to 4. Final digits are led by zero with 45 examples, followed by 8 with 23, 5 with 21, 6 with 15 and 2 with 12, while final digit 1 never occurs and final digit 3 occurs only five times. Sixty-three of the 148 numbers contain the digit zero somewhere [4][8].\n\nThe absence of final digit 1 at six digits, and its rarity at eight digits with 78 occurrences out of 3,228, has a simple explanation. A product ending in 1 requires both fangs to end in digits whose product ends in 1, namely the pairs (1, 1), (3, 7) and (9, 9) up to order. Those endings consume two odd digits from the budget and force the product's final 1 to be matched by a 1 among the fang digits, which is possible but restrictive. Endings in zero or five face no such scarcity, because a single fang ending in zero or five can supply the final digit while the partner fang remains free [5][9].\n\nAt eight digits the census finds 3,228 numbers and 3,243 fang pairs, from 10025010 = 2001 x 5010 to 96977920 = 9776 x 9920. Fourteen numbers have more than one fang pair: thirteen have exactly two pairs and one, 13078260, has three. Residues modulo 9 are again nearly balanced, with 1,609 numbers divisible by 9 and 1,619 congruent to 4. The final-digit distribution is headed by zero with 1,114 examples, then 5 with 400, 8 with 383, 4 with 319, 6 with 277 and 2 with 260, while 1 appears only 78 times. A majority, 1,873 numbers, contain at least one zero digit [2][6].\n\nThe near-equality of the two residue classes deserves emphasis, because the modulo 9 condition alone does not predict it. The condition permits residues 0 and 4 but assigns no weights. Observed splits of 5 to 2, 74 to 74 and 1,609 to 1,619 suggest an underlying symmetry exchanging the classes, perhaps through the mapping that sends a fang a to a value congruent to something like 2 - a modulo 9 while preserving digit multisets approximately. No exact involution is claimed here; the evidence simply shows that any future theory of vampire density must explain balance, not merely admissibility [4][10].\n\nMultiplicity patterns at eight digits support the structural-echo interpretation offered earlier. The double examples include 11930170 = 1301 x 9170 = 1310 x 9107 and 12054060 = 2004 x 6015 = 2406 x 5010, where zeros migrate between fangs, and 12600324 = 2031 x 6204 = 3102 x 4062, where the second pair is a digit permutation of the first. In each case the two factorisations are visibly related, rather than independent accidents. A heuristic that treated factorisations as independent random events would underpredict multiplicity, because it would miss these correlated reshufflings [5][8].\n\nPrime fangs provide a smaller but telling statistic. Among the 149 six-digit fang pairs, only five have both fangs prime, and twenty-nine have exactly one prime fang. Vampire fangs are therefore overwhelmingly composite, which is unsurprising since a k-digit fang chosen at random is prime with probability near 1 / (k ln 10), but the observed rate is lower still. Digit constraints favour fangs ending in even digits or five, because the product's final digit must be supplied from the fang digits, and such endings are hostile to primality. Arithmetic and notation interact even in this secondary statistic [7][9].\n\nComparing lengths, the count multiplies by about 21 from four to six digits and by about 22 from six to eight digits, while the ambient population multiplies by 100 each time. Density therefore falls by a factor near five per two extra digits. Extrapolating that factor, purely as a heuristic, would suggest on the order of seventy thousand ten-digit vampire numbers among ninety billion ten-digit integers. That figure is a conjecture to be tested by enumeration, not a result, and the census values reported here are the fixed points any such test must reproduce at smaller lengths [6][10].\n\nSeveral limitations bound the interpretation. The census is decimal only, and other bases have different congruence filters and different densities. Lengths beyond eight digits are untouched, so growth statements rest on three points. The heuristic discussion is qualitative, since a rigorous density model for digit-permutation factorisation does not currently exist. Within those bounds, however, the evidence is exact: counts, multiplicities, residues and final digits at four, six and eight digits are complete and independently checkable, which is the standard this kind of sequence demands [1][3].\n\nThe distribution of fang gaps adds texture to the census. At six digits the gap between fangs ranges from 9 to 792, so some examples pair nearly equal fangs while others pair a small fang with one almost eight hundred larger. Nearly equal fangs give a product near a perfect square, and its digits must still match the combined fang digits. The existence of small-gap examples shows that the digit condition does not require the fangs to be unbalanced, even though zero-ending fangs, which are often round and relatively small, create many unbalanced pairs [5][8].\n\nZero content is another measurable gradient. Three of seven four-digit examples contain zero, 63 of 148 six-digit examples do, and 1,873 of 3,228 eight-digit examples do, so the share containing zero rises from about 43 percent to about 58 percent across the census lengths. Part of the rise is mechanical, since longer numbers have more digit positions in which a zero can appear. Part is structural, because a zero in a fang is unusually easy to accommodate in the product. Separating those contributions would require a model, but the raw gradient is exact [2][9].\n\nComparing pair counts with number counts across lengths shows multiplicity emerging gradually rather than suddenly. Extra pairs beyond the first per number number 0, 1 and 15 at lengths four, six and eight. As a share of numbers, multiplicity rises from zero to about 0.7 percent to about 0.5 percent, while the absolute number of multiply-fanged examples grows. The eight-digit list of fourteen such numbers is short enough to inspect individually, and the inspection reported earlier found visible digit-reshuffling mechanisms in case after case [5][10].\n\nA sceptical reader might ask whether the census could have missed examples through the congruence filter. It could not, provided the derivation is correct, and the derivation is short enough to check by hand: digit sums give n congruent to a + b modulo 9, factorisation gives n = ab, and subtraction gives the filter condition. The independent unfiltered implementation at four and six digits, which sorts digit strings for every pair, returned identical lists, closing the question empirically at those lengths as well [3][4].\n\nOne further comparison is with the count of all composite numbers of the same length. At eight digits almost every integer is composite, yet only 3,228 are vampire, so the digit condition selects roughly one composite in twenty-eight thousand. At four digits the selection is roughly one in thirteen hundred. The strengthening of the filter with length is the single most robust qualitative finding of the census, visible in every statistic reported and independent of any heuristic model [6][10]."
+    },
+    {
+      "title": "Conclusion",
+      "text": "The conclusion of this census is that vampire numbers, fang pairs, multiplicities and residue patterns can now be stated exactly at four, six and eight digits. The objective was a complete enumeration rather than a sample, and the method of filtered fang-pair search with digit-multiset signatures delivered 7, 148 and 3,228 vampire numbers, with 7, 149 and 3,243 fang pairs. Those figures, together with the multiplicity and residue tables, form the evidence base that density conjectures about vampire numbers must respect.\n\nThe results show a consistent structural picture across lengths. Density falls by roughly a factor of five for each two extra digits, even as absolute counts grow. Multiplicity is absent at four digits, appears in a single six-digit example, and becomes a measurable subpopulation at eight digits, where fourteen numbers carry extra fang pairs and one carries three. Residues modulo 9 are confined to 0 and 4 and are almost exactly balanced at six and eight digits, a balance that the congruence filter permits but does not explain.\n\nFinal-digit patterns reinforce the same lesson that notation and arithmetic interact. Zero dominates as a final digit because one fang ending in zero forces the product to end in zero while keeping the digit budget balanced. Final digit 1 is rare or absent because it imposes scarce endings on both fangs. Prime fangs are uncommon for related reasons. Each of these findings is a small theorem about a finite census, and together they show that vampire numbers are structured, not merely scarce.\n\nThe contribution therefore extends beyond three counts. By recording fang pairs separately from numbers, the census exposes multiplicity as a phenomenon with visible mechanisms, such as zeros migrating between fangs and digit permutations of one pair yielding another. By tabulating residues and final digits, it supplies constraints that a future heuristic or proof must reproduce. Exact censuses of this kind are how digit-defined sequences accumulate reliable knowledge, one verified length at a time.\n\nFuture work has clear next steps. A ten-digit census is computationally feasible with the same filters plus parallelism, and would test the density extrapolation suggested by the three lengths studied here. Other bases invite parallel censuses with base-dependent congruence conditions. On the theoretical side, explaining the residue balance and the structured multiplicity would convert census regularities into understanding. Until then, the exact counts at four, six and eight digits stand as the reference values for vampire numbers, their fangs and their patterns.\n\nThe census also clarifies what a ten-digit extension would need to report to be comparable. Counts of numbers and fang pairs, the multiplicity distribution, residue splits modulo 9, final-digit frequencies and zero content form a minimal reporting set, because each has shown structure at smaller lengths. A future count that reported only the headline number would waste the opportunity to test whether residue balance and structured multiplicity persist. Comparability across lengths is itself a scientific value in sequence research.\n\nFor teaching and exposition, vampire numbers remain an unusually effective example. The definition fits in one sentence, examples can be checked by hand, yet the census requires a congruence argument, a signature encoding and careful bookkeeping to separate numbers from fang pairs. That combination, elementary statement with nontrivial exact enumeration, is precisely why the counts deserve a permanent record rather than a passing mention.\n\nTaken together, the three lengths give a coherent empirical law for vampire numbers: absolute counts rise by a factor near twenty-one per two digits, density falls by a factor near five, multiplicity emerges from structured digit reshuffling, and residues modulo 9 stay balanced between the two admissible classes. Those regularities, each exact in the census range, are the contribution that later enumeration at ten digits and later theory must confront."
+    }
+  ],
+  "slug": "vampire-numbers-fang-pairs-multiplicity-residues-census-eight-digits",
+  "tables": [
+    {
+      "caption": "Exact census of vampire numbers by digit length",
+      "rows": [
+        [
+          "Digits",
+          "Vampire numbers",
+          "Fang pairs",
+          "Smallest",
+          "Largest"
+        ],
+        [
+          "4",
+          "7",
+          "7",
+          "1260",
+          "6880"
+        ],
+        [
+          "6",
+          "148",
+          "149",
+          "102510",
+          "939658"
+        ],
+        [
+          "8",
+          "3228",
+          "3243",
+          "10025010",
+          "96977920"
+        ]
+      ],
+      "source": "Author exact enumeration of fang pairs"
+    },
+    {
+      "caption": "Residue and multiplicity distribution in the census",
+      "rows": [
+        [
+          "Digits",
+          "Residue 0 mod 9",
+          "Residue 4 mod 9",
+          "Double-fanged",
+          "Triple-fanged"
+        ],
+        [
+          "4",
+          "5",
+          "2",
+          "0",
+          "0"
+        ],
+        [
+          "6",
+          "74",
+          "74",
+          "1",
+          "0"
+        ],
+        [
+          "8",
+          "1609",
+          "1619",
+          "13",
+          "1"
+        ]
+      ],
+      "source": "Author exact enumeration of fang pairs"
+    }
+  ],
+  "title": "Vampire numbers, fang pairs and residue balance: an exact census to eight digits"
+}
