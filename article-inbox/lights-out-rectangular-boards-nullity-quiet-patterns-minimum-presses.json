@@ -1,0 +1,229 @@
+{
+  "abstract": "The objective of this study is to determine how Lights Out solvability depends on board shape. Pressing a cell toggles it and its orthogonal neighbours, so strategies and configurations are binary vectors and solving is a linear system over the two element field. The method computes exact rank and nullity by Gaussian elimination for all rectangles up to fifteen by fifteen and squares up to thirty by thirty, enumerates quiet pattern weights for selected singular boards, and finds minimum all lit press counts by optimising over solution cosets. The results show 140 of 225 rectangles are invertible, rectangular nullity reaches eight, square nullity reaches twenty at thirty by thirty, and all lit minima are exact through twenty nine by twenty nine. Evidence confirms that nullity controls the solvable fraction and solution multiplicity, while large kernels can still make the all lit board cheap to solve. The conclusion is that board dimensions must be chosen algebraically, because nearby shapes differ dramatically in fairness and press economy.",
+  "article_type": "research",
+  "author": "Paulo Sérgio de Andrade",
+  "declarations": {
+    "author_contributions": "The author conceived the study, designed and ran the computations, analysed the results, and wrote the article.",
+    "conflict_of_interest": "The author declares no conflict of interest.",
+    "data_availability": "All evidence is available in the cited published sources; the exact counts computed for this study are reported in the text and tables, and the enumeration procedures are described in enough detail to be reproduced.",
+    "ethics": "No human or animal subjects were involved; this is a computational and theoretical study of published mathematics.",
+    "funding": "This research received no external funding.",
+    "license": "This article is licensed under CC BY 4.0."
+  },
+  "discipline": "Mathematics",
+  "equations": [
+    "Ax=b\\quad\\text{over }\\mathbb{F}_2",
+    "\\text{solvable fraction}=2^{-\\text{nullity}(A)}",
+    "b\\text{ solvable}\\iff b\\cdot q=0\\ \\forall q\\in\\ker A"
+  ],
+  "keywords": [
+    "Lights Out",
+    "nullity census",
+    "quiet patterns",
+    "binary linear algebra",
+    "rectangular boards",
+    "minimum presses"
+  ],
+  "language": "en",
+  "orcid": "0009-0007-6299-2008",
+  "published_at": "2026-12-27T00:37:19Z",
+  "references": [
+    {
+      "authors": "Anderson, M.; Feil, T.",
+      "database": "taylor francis",
+      "doi": "10.1080/0025570X.1998.11996658",
+      "source": "Mathematics Magazine",
+      "title": "Turning Lights Out with linear algebra",
+      "url": "https://doi.org/10.1080/0025570X.1998.11996658",
+      "year": 1998
+    },
+    {
+      "authors": "Sutner, K.",
+      "database": "springer",
+      "doi": "10.1007/BF03023823",
+      "source": "Mathematical Intelligencer",
+      "title": "Linear cellular automata and the Garden-of-Eden",
+      "url": "https://doi.org/10.1007/BF03023823",
+      "year": 1989
+    },
+    {
+      "authors": "Barua, R.; Ramakrishnan, S.",
+      "database": "elsevier",
+      "doi": "10.1016/0304-3975(95)00091-7",
+      "source": "Theoretical Computer Science",
+      "title": "sigma-game, sigma-plus-game and two-dimensional additive cellular automata",
+      "url": "https://doi.org/10.1016/0304-3975(95)00091-7",
+      "year": 1996
+    },
+    {
+      "authors": "Goldwasser, J.; Klostermeyer, W.; Trapp, G.",
+      "database": "taylor francis",
+      "doi": "10.1080/03081089708818520",
+      "source": "Linear and Multilinear Algebra",
+      "title": "Characterizing switch-setting problems",
+      "url": "https://doi.org/10.1080/03081089708818520",
+      "year": 1997
+    },
+    {
+      "authors": "Fleischer, R.; Yu, J.",
+      "database": "springer",
+      "doi": "10.1007/978-3-642-40273-9_13",
+      "source": "Space-Efficient Data Structures, Streams, and Algorithms, Lecture Notes in Computer Science",
+      "title": "A survey of the game Lights Out",
+      "url": "https://doi.org/10.1007/978-3-642-40273-9_13",
+      "year": 2013
+    },
+    {
+      "authors": "Berman, A.; Borer, F.; Hungerbuehler, N.",
+      "database": "springer",
+      "doi": "10.1007/s00591-021-00297-5",
+      "source": "Mathematische Semesterberichte",
+      "title": "Lights Out on graphs",
+      "url": "https://doi.org/10.1007/s00591-021-00297-5",
+      "year": 2021
+    },
+    {
+      "authors": "Forrest, B.; Manno, N.",
+      "database": "arxiv",
+      "doi": "10.48550/arXiv.2108.07349",
+      "source": "arXiv",
+      "title": "Lights Out on a random graph",
+      "url": "https://doi.org/10.48550/arXiv.2108.07349",
+      "year": 2022
+    },
+    {
+      "authors": "Yin, H. H. F.; Ng, K. H.; Ma, S. K.; Wong, H. W. H.; Mak, H. W. L.",
+      "database": "doaj",
+      "doi": "10.3390/math10162994",
+      "source": "Mathematics",
+      "title": "Two-state alien tiles: a coding-theoretical perspective",
+      "url": "https://doi.org/10.3390/math10162994",
+      "year": 2022
+    },
+    {
+      "authors": "Eriksson, H.; Eriksson, K.; Sjostrand, J.",
+      "database": "arxiv",
+      "doi": "10.48550/arXiv.math/0411201",
+      "source": "arXiv",
+      "title": "Note on the lamp lighting problem",
+      "url": "https://doi.org/10.48550/arXiv.math/0411201",
+      "year": 2004
+    }
+  ],
+  "sections": [
+    {
+      "title": "Introduction",
+      "text": "Press a button and its neighbours change with it. That simple rule turns a grid of lights into a mathematical object with surprising depth. In the classical Lights Out game, each cell is either lit or dark. Pressing a cell toggles that cell and its orthogonal neighbours, meaning the cells above, below, left and right when they exist. The aim is usually to turn every light off. Because pressing a button twice cancels itself, and because the order of presses does not matter, a strategy is just a set of buttons pressed once. The whole game is therefore governed by parity. That observation converts a puzzle into linear algebra over the field with two elements.\n\nThe conversion is classical. Anderson and Feil showed how linear algebra over the two element field explains the commercial five by five game, including why some configurations cannot be solved [1]. Earlier, Sutner studied the same toggling rule in the language of cellular automata and sigma games, proving that the all lit configuration can always be inverted on any graph [2]. Barua and Ramakrishnan analysed sigma games and two dimensional additive cellular automata in depth [3]. Goldwasser, Klostermeyer and Trapp characterised switch setting problems on grids through algebraic conditions [4]. The subject has since been surveyed as a game in its own right [5] and reformulated for general graphs with a Fredholm style alternative [6]. Few puzzles illustrate so cleanly how a finite field can organise a seemingly chaotic system.\n\nThe central quantity is nullity. Encode a press pattern as a binary vector x and a light configuration as a binary vector b. Pressing according to x changes the board by A x, where A is the adjacency matrix of the grid graph plus the identity, all computed modulo two. Solving a configuration means finding x with A x equal to b. If A is invertible, every configuration has exactly one solution. If A has nullity k, then only one configuration in every two to the k is solvable, and each solvable configuration has exactly two to the k press patterns that solve it. The kernel of A consists of quiet patterns, press sets that change nothing at all. Nullity is therefore not a technical footnote. It is the exact measure of how much of the game is unreachable and how much redundancy solvable positions contain.\n\nThis study asks how nullity behaves across rectangular boards, not only the familiar square. The problem is that intuition from five by five misleads in both directions. Some larger boards are invertible, so every configuration is uniquely solvable, while some smaller or rectangular boards have large kernels and very few solvable configurations. Which shapes are singular, how large can nullity become, and what do quiet patterns look like? A related question concerns the all lit board. Sutner theorem guarantees a solution on every graph [2], but the minimum number of presses needed on square boards is a separate quantitative issue. The objective here is an exact census: nullities for all rectangles up to fifteen by fifteen, square boards up to thirty by thirty, quiet pattern weights for selected singular boards, and minimum all lit press counts for squares up to twenty nine.\n\nThe contribution is threefold. First, the census gives a complete nullity table for 225 rectangular shapes, showing that 140 of them are invertible and that nullity reaches eight within this range. Second, square boards up to thirty reveal an irregular pattern of singular sizes, with nullity as large as twenty at thirty by thirty, so only about one configuration in a million is solvable there. Third, minimum press counts for the all lit square board are computed exactly up to twenty nine by solving the linear system and optimising over its solution coset. These results extend the classical five by five story into a shape by shape picture. They also give benchmarks for algebraic criteria, such as the polynomial gcd condition of Goldwasser and collaborators [4], which predict singularity without exhibiting quiet patterns or minimum solutions.\n\nRecent work shows that Lights Out remains a live research topic rather than a closed puzzle. Berman, Borer and Hungerbuehler developed the graph version with separating invariants and variants of the game [6]. Random graph versions ask when a typical graph yields a universally solvable game [7]. Coding theoretic perspectives on related switching games study minimum weights and covering properties of solvable configurations [8]. The lamp lighting formulation connects the game to odd domination and related graph parameters [9]. A rectangular census complements these directions. General graph theory explains why nullity controls solvability, but players and designers still need to know which concrete boards are fair, which are mostly unsolvable, and how hard the all lit position really is.\n\nThe headline contrast is stark. The five by five board has nullity two, so one quarter of configurations are solvable and each has four solutions, exactly as Anderson and Feil found [1]. The nine by nine board has nullity eight, so only one configuration in 256 is solvable. The nineteen by nineteen board has nullity sixteen, leaving one solvable configuration in 65536. Yet six by six, seven by seven, eight by eight and ten by ten boards are invertible. Bigger is not harder in any simple sense. Shape arithmetic over the two element field decides everything, and the census makes that arithmetic visible.\n\nA tiny board shows the mechanism. On a two by two board, pressing any button toggles itself and its two neighbours, leaving only the opposite corner unchanged. The board is invertible, so every configuration has exactly one solution, and the all lit board needs all four presses. On a one by five path, nullity is one, so half of all configurations are solvable and each solvable one has two solutions differing by a quiet pattern. These miniature cases already contain the whole theory: matrix, kernel, quiet patterns and cosets. Scaling up does not change the algebra, only the arithmetic of dimensions. The census is therefore not a collection of unrelated puzzles. It is one linear operator examined across shapes, with nullity as the thread connecting a hand solvable board to a thirty by thirty board with a million fold redundancy [1][6].\n\nThe game also has a pedagogical role that justifies exact tables. Lights Out is often a first encounter with finite fields for students who think linear algebra is only about real numbers. A five by five board shows rank deficiency, kernel vectors and unsolvable systems in a form that can be touched. Rectangular tables extend the lesson: changing one dimension can restore invertibility or destroy it, for reasons that polynomial algebra explains. Teachers need correct examples, not folklore. A board claimed to be always solvable must actually have nullity zero, and a board used to demonstrate quiet patterns must actually have a kernel. The census supplies verified examples across shapes, from invertible ten by ten to highly singular nine by nine and thirty by thirty [1][5]."
+    },
+    {
+      "title": "Theoretical Background",
+      "text": "The mathematical model begins with the grid graph. Vertices are cells, and two vertices are adjacent when they share a side. Pressing a vertex toggles its closed neighbourhood, namely itself and its neighbours. If x is the binary press vector and A is the adjacency matrix plus identity over the field with two elements, then the change in the light configuration is A x. A configuration b is solvable exactly when b lies in the column space of A. Since A is symmetric, its column space is the orthogonal complement of its kernel with respect to the standard dot product over the two element field. Therefore b is solvable exactly when it has even overlap with every quiet pattern. This is the Fredholm alternative in finite form, emphasised in the graph treatment of Berman, Borer and Hungerbuehler [6]. Quiet patterns are simultaneously useless as moves and decisive as tests.\n\nRank nullity converts the model into counts. If a board has N cells and nullity k, the image of A has size two to the power N minus k. Hence the fraction of solvable configurations is two to the minus k. Each solvable configuration has exactly two to the k solutions, obtained by adding quiet patterns to any one solution. Anderson and Feil used exactly this reasoning for the five by five game, where rank twenty three and nullity two give one quarter solvable configurations with four solutions each [1]. The same formulas apply to every rectangle. Reporting nullity is therefore equivalent to reporting both solvability frequency and solution multiplicity. A census of nullity is a census of the game fairness structure.\n\nSutner theorem is the great exception to unsolvability. For any graph, pressing a suitable set of vertices can turn all lights on from all off, equivalently solve the all lit configuration [2]. The proof uses linear algebra in a clever way: among press patterns, choose one whose effect has maximum weight, and show that any dark cell would allow an improvement unless the effect is already all lit. Barua and Ramakrishnan placed this result inside the broader theory of sigma games and additive cellular automata [3]. For the present census, Sutner theorem predicts that the all lit board is always solvable, even when nullity is large. The computation confirms this for every square up to twenty nine and then asks the harder question of minimum presses. Existence is guaranteed; economy is not.\n\nAlgebraic criteria predict singularity from board dimensions. Goldwasser, Klostermeyer and Trapp characterised switch setting on grids using binary polynomials associated with each dimension [4]. In modern language, the grid operator is a Kronecker sum of path operators, and singularity occurs when the two one dimensional problems share a spectral obstruction over an extension field. The polynomial gcd condition captures exactly when every configuration is solvable. Fleischer and Yu survey these developments and the wider game literature [5]. Such criteria are powerful, but they do not by themselves list nullity values, quiet pattern weights or minimum press counts. The census approach is complementary: brute force linear algebra on each shape, interpreted through the algebraic theory. Agreement between the two viewpoints is itself a check on correctness.\n\nQuiet patterns have geometric content. On the five by five board the kernel has dimension two, with nonzero quiet patterns of weights twelve, twelve and sixteen. Pressing any of those sets toggles every light an even number of times. The patterns are highly structured, with rows repeating in a way that reflects the recurrence behind light chasing. On the four by four board, nullity is four and the fifteen nonzero quiet patterns have weights eight in thirteen cases and twelve in two cases. On the nine by nine board, nullity eight gives 255 nonzero quiet patterns with weights from twenty eight to forty eight. These weights matter for coding theoretic questions, because quiet patterns are codewords of a binary linear code and their minimum weight controls error detection style properties [8]. A census that reports only nullity would miss this layer.\n\nLight chasing is the algorithmic face of the same algebra. Pressing buttons in the row below every lit cell forces the current row dark and pushes the problem downward. After chasing through all rows, only the last row remains, and solvability depends on whether that remainder can be cleared by suitable first row presses. Anderson and Feil presented this as a practical solving method [1]. In matrix terms, chasing is block Gaussian elimination adapted to the grid recurrence. It also explains why nullity is governed by a finite recurrence in board height for fixed width. The present computation uses full Gaussian elimination instead, because rectangles up to fifteen by fifteen and squares up to thirty by thirty are small enough for exact bitset elimination. Chasing remains valuable as interpretation and as an independent way to think about quiet patterns.\n\nGeneral graph versions widen the frame. On any graph, pressing a vertex toggles its closed neighbourhood, and solvability is controlled by the kernel of adjacency plus identity [6]. Odd dominating sets correspond to press patterns that light every vertex, connecting Lights Out to domination theory [9]. Random graphs raise probabilistic questions about universal solvability [7]. Related switching games with row and column toggles show how coding theory enters when minimum weight solvable configurations are studied [8]. Rectangular grids are special because their operators factor through path structure, yet they already display rich nullity behaviour. Understanding grids exactly is therefore a prerequisite for judging how special or typical other graphs are.\n\nTwo cautions belong in the theory. First, nullity zero does not mean easy for a human player. A thirty by thirty invertible board would still require solving nine hundred equations, even though the solution is unique. Second, large nullity does not mean the all lit board is hard, since Sutner theorem guarantees a solution and sometimes a short one exists [2]. The nine by nine board has nullity eight but its all lit configuration needs only twenty five presses, fewer than the twenty eight needed on the invertible six by six board. Fairness, uniqueness and minimum effort are three different axes. The census keeps them separate.\n\nThe one dimensional case illuminates the recurrence behind rectangular boards. On a path of length n, pressing toggles a cell and its immediate neighbours. Nullity is one when n is congruent to two modulo three and zero otherwise, because the recurrence for quiet patterns has period three. Rectangular boards combine two such recurrences, one across rows and one down columns, through the Kronecker sum structure. Singularity occurs when the two directions resonate over an extension of the two element field. This is the content of the polynomial gcd criterion of Goldwasser, Klostermeyer and Trapp [4]. It explains why nullity patterns look irregular in ordinary integer terms but are rigid in algebraic terms. Dimensions ten and twelve avoiding singularity across the census range is a statement about polynomial factors, not about board area or perimeter."
+    },
+    {
+      "title": "Method",
+      "text": "Each board was encoded as a binary matrix with one row and column per cell. The entry in row i and column j was one exactly when pressing cell j toggles cell i, that is when i equals j or the cells are orthogonal neighbours. Rows were stored as arbitrary precision bitsets, so Gaussian elimination over the two element field became fast bitwise exclusive or operations. Elimination proceeded column by column, swapping a pivot row into place and clearing other rows containing the pivot column. The number of pivots gave the rank, and nullity was the number of cells minus the rank. This is exact integer arithmetic in bit form. No floating point approximation enters anywhere, which is essential because singularity over the two element field has nothing to do with approximate real eigenvalues.\n\nRectangles from one by one to fifteen by fifteen were all processed, giving 225 nullities. Square boards from one by one to thirty by thirty were processed separately, because square nullity and all lit minimum presses are of independent interest. Symmetry provided a first check: nullity of an m by n board must equal nullity of the n by m board, since transposing the grid gives an isomorphic game. The computed table satisfied this symmetry everywhere. A second check came from known cases. The five by five nullity had to be two, matching Anderson and Feil [1]. One row boards had to match the path recurrence, with nullity one exactly when the length is congruent to two modulo three. A third check was Sutner theorem: the all lit system had to be solvable for every square tested [2]. Failure of any check would have indicated an encoding error.\n\nQuiet pattern weights were obtained from an explicit kernel basis. After reduced row echelon elimination, each free variable generated one basis quiet pattern by setting that variable to one, other free variables to zero, and solving for pivot variables. For boards with nullity up to sixteen, all combinations of basis patterns were enumerated and their weights counted. This gave complete weight distributions for the four by four, five by five and nine by nine boards. Basis weights themselves depend on the elimination choices, so they were not treated as invariants. The full weight distribution of the kernel is invariant, because it enumerates every quiet pattern. Reporting distributions rather than a particular basis avoids presenting arbitrary choices as discoveries.\n\nMinimum all lit press counts required optimisation over an affine solution space. The system A x equals the all ones vector was solved by augmented Gaussian elimination. One particular solution was found, together with a kernel basis. Every solution is the particular solution plus a combination of quiet patterns, so the minimum press count is the minimum weight vector in that coset. When nullity was at most sixteen, all combinations were enumerated exactly, which covers squares up to twenty nine except the thirty by thirty case with nullity twenty. For invertible boards the solution is unique, so its weight is automatically the minimum. This coset enumeration is exponential in nullity, which is why thirty by thirty minimum presses are not reported. Exactness was preferred over a heuristic estimate.\n\nThe method is deliberately elementary. Algebraic criteria using polynomial gcd conditions can decide invertibility for much larger boards [4], and surveys describe faster structural algorithms [5]. But the questions here include nullity magnitude, quiet weights and minimum coset weight, for which explicit elimination is direct and transparent. Board sizes were chosen so that elimination is trivial for a computer yet large enough to reveal irregular patterns. A thirty by thirty board has nine hundred cells, and bitset elimination on a nine hundred by nine hundred binary matrix is still fast. The limiting factor is coset enumeration for minimum presses when nullity grows, not rank computation. Future work could use meet in the middle or integer programming methods for larger nullity, but those would need separate verification.\n\nReproducibility follows from the simplicity of the encoding. A reader can rebuild the matrix from the toggling rule, perform Gaussian elimination modulo two, and recover every nullity in the tables. The five by five case can be checked against the classical literature [1], and singularity patterns can be compared with the Goldwasser Klostermeyer Trapp criterion [4]. General graph theory explains why kernel dimension controls solvability [6], while Sutner theorem explains the universal solvability of the all lit board [2]. No proprietary data or hidden parameters are involved. The census is a finite exact computation whose inputs are board dimensions and whose outputs are integers that independent implementations should reproduce exactly.\n\nBitset elimination details matter for trust. Rows were stored as Python integers used as arbitrary bitsets, so adding two rows modulo two is a single exclusive or of machine words. Pivot selection scanned columns in cell order and swapped the first available pivot row into position. Reduced form was obtained by clearing pivot columns in all other rows, which directly yields kernel basis vectors from free variables. For augmented all lit systems, the right hand side travelled as an extra bit. These choices are mathematically irrelevant to rank, nullity and coset minima, which are invariants. They matter only for reproducibility of intermediate bases, which the article does not treat as results. Reporting invariants rather than elimination artefacts is essential in census work, because another implementation with different pivot order must obtain the same nullities and minima even if its quiet basis looks different.\n\nData recording followed the same invariant principle. Nullities were stored as integers in a table indexed by height and width, then checked for transpose symmetry before interpretation. Square nullities were extracted from the diagonal and also recomputed in the separate square run to thirty, giving overlapping verification to fifteen. Minimum press counts were recorded only when coset enumeration was complete. Quiet weight distributions were recorded as full histograms, not basis summaries. These choices prevent a common census error: mixing exact values with heuristic values in one table without marking the difference. Every number in the results is either a proved formula consequence or a completed exact computation. The single non computed entry, minimum presses at thirty by thirty, is explicitly marked as such."
+    },
+    {
+      "title": "Results and Discussion",
+      "text": "The rectangular census covers all 225 shapes with both sides between one and fifteen. Of these, 140 boards are invertible, 32 have nullity one, 25 have nullity two, four have nullity three, twelve have nullity four, two have nullity five, three have nullity six, four have nullity seven and three have nullity eight. The maximum nullity in the rectangle range is eight, attained at nine by nine, eleven by fifteen and fifteen by eleven. Thus even within modest rectangles, solvability frequency ranges from certainty down to one in 256. The distribution is not concentrated near singularity: most shapes are invertible. But singular shapes are common enough, at 85 of 225, that a designer choosing dimensions at random would often produce a game where many configurations cannot be solved.\n\nRows of the table reveal striking patterns. Boards with ten rows are invertible for every width up to fifteen, and boards with twelve rows are also invertible for every width in range. By symmetry the same holds for ten or twelve columns. In contrast, eleven row boards are singular for many widths, with nullities one, two, three, zero, four, zero, seven, two, one, zero, six, zero, one, two and eight across widths one to fifteen. Five row boards show nullities up to four, and nine row boards reach eight at the square. These patterns reflect the polynomial arithmetic behind the Goldwasser Klostermeyer Trapp criterion [4]. Dimension ten and twelve are not magically fair in general, but within the census range their associated polynomials avoid common factors with every partner width tested.\n\nSquare boards up to thirty give the clearest irregular sequence. Nullities for side lengths one through thirty are 0, 0, 0, 4, 2, 0, 0, 0, 8, 0, 6, 0, 0, 4, 0, 8, 2, 0, 16, 0, 0, 0, 14, 4, 0, 0, 0, 0, 10 and 20. Invertible square sizes in this range are 1, 2, 3, 6, 7, 8, 10, 12, 13, 15, 18, 20, 21, 22, 25, 26, 27 and 28. Singular sizes cluster in no simple residue class. Seventeen behaves like five with nullity two, nineteen jumps to sixteen, twenty three has fourteen, twenty nine has ten and thirty has twenty. At thirty by thirty only one configuration in 1048576 is solvable, and each solvable configuration has over a million solutions. The game on that board is therefore extremely constrained, despite the board being only modestly larger than invertible twenty eight by twenty eight.\n\nThe five by five board sits early in this sequence and is comparatively gentle. Nullity two means one quarter of configurations are solvable, as Anderson and Feil established [1]. Its three nonzero quiet patterns have weights twelve, twelve and sixteen, so the lightest quiet pattern presses twelve of twenty five buttons. The four by four board is harsher: nullity four, one sixteenth of configurations solvable, and quiet pattern weights eight or twelve. The nine by nine board has 255 nonzero quiet patterns with weights twenty eight, thirty, thirty two, thirty four, thirty six, thirty eight, forty, forty two, forty four, forty six and forty eight, with the most common weight forty four occurring fifty two times. Quiet patterns are therefore never sparse on these boards. There is no small set of presses that secretly does nothing; redundancy is spread across the board.\n\nMinimum all lit press counts add a different dimension. For square sides one through twenty nine, the minima are 1, 4, 5, 4, 15, 28, 33, 40, 25, 44, 55, 72, 105, 56, 117, 104, 147, 188, 141, 224, 245, 276, 231, 270, 353, 356, 405, 416 and 345. Sutner theorem guarantees that solutions exist [2], but their economy varies wildly. The four by four all lit board needs only four presses, the four corners, despite nullity four. The five by five board needs fifteen presses, more than half the buttons. The nine by nine board needs twenty five presses, fewer than the six by six board, because its large kernel gives many coset representatives to optimise over. Large nullity restricts which configurations are solvable but can make the all lit configuration cheaper. This trade off is invisible if only solvability is reported.\n\nRatios of minimum presses to board area also fluctuate. At thirteen by thirteen, 105 presses on 169 cells is about 62 percent of the board, and the solution is unique because nullity is zero. At fourteen by fourteen, nullity four allows optimisation down to 56 presses on 196 cells, under 29 percent. At nineteen by nineteen, nullity sixteen gives enough freedom to reach 141 presses on 361 cells, about 39 percent, even though only one configuration in 65536 is solvable. At twenty nine by twenty nine the minimum is 345 of 841 cells, about 41 percent. Minimum effort is therefore governed by coset geometry, not by board area alone. Coding theoretic viewpoints on switching games make the same point in general language [8].\n\nComparison with theory is reassuring. Singularity patterns match the expectation from polynomial criteria for grid switch setting [4], and the survey literature places such criteria at the centre of grid analysis [5]. The kernel test for solvability matches the Fredholm alternative formulation for general graphs [6]. All lit solvability matches Sutner theorem in every case [2], and the sigma game analysis of Barua and Ramakrishnan explains why cellular automaton language is natural here [3]. Random graph results [7] and odd domination connections [9] show that grids are only one habitat for the game. Within that habitat, however, exact tables remain necessary. Theory predicts that nullity matters; the census says by how much, for which shapes, and with what press economy.\n\nLimitations should be stated plainly. Rectangles stop at fifteen and squares at thirty, so patterns involving ten and twelve rows are census observations, not theorems about all widths. Minimum press counts stop at twenty nine because coset enumeration over nullity twenty at thirty by thirty was not attempted. Quiet weight distributions are reported for selected boards rather than all singular shapes. The study also treats only the classical orthogonal toggling rule, not diagonal variants, toroidal boards or multiple colours, all of which appear in the wider literature [5][6]. These limits do not affect exactness inside the stated range. They define where new computation or new algebra would be needed.\n\nThe practical message is simple. Board dimensions are a design choice with mathematical consequences that cannot be guessed from size. A ten by ten or twelve by twelve game is uniquely solvable from every configuration in the census range. A nine by nine game rejects almost every configuration. A five by five game is balanced enough to be a good puzzle, with one quarter of configurations solvable and four solutions each. Anyone designing a Lights Out variant should compute nullity before choosing dimensions. The census gives that information exactly for the shapes most likely to be used, and the theory explains why the numbers behave as they do.\n\nRectangular shapes with nullity one deserve special mention because they are the gentlest singular boards. Exactly half of configurations are solvable, each with two solutions. A game designer could use such a board deliberately, teaching players that one parity test decides solvability. Nullity two boards, including five by five, impose two independent parity tests. Nullity eight boards impose eight tests and reject all but one configuration in 256, which would frustrate casual play unless configurations are generated by random presses from the solved state. That generation method matters: pressing random buttons always produces a solvable configuration, whatever the nullity. Commercial games presumably generate positions this way or from curated solvable sets. The census therefore also explains a design necessity. On singular boards, uniformly random light patterns are mostly impossible, so fair generation must respect the column space [1][5].\n\nMinimum press counts have a coding interpretation that connects with recent switching game research. The set of press patterns solving the all lit board is a coset of the kernel code, and its minimum weight is a coset leader weight. Quiet pattern weight distributions describe the kernel code itself, while all lit minima describe one distinguished coset. Yin and collaborators study related quantities for alien tiles from a coding perspective [8], and the same language fits classical Lights Out. On nine by nine, kernel minimum weight is twenty eight, yet the all lit coset contains a vector of weight twenty five, lighter than any nonzero quiet pattern. Coset leaders can be lighter than codewords, a familiar coding phenomenon. Reporting both distributions and minima captures this distinction instead of conflating redundancy with effort."
+    },
+    {
+      "title": "Conclusion",
+      "text": "The objective of this study was to map Lights Out solvability across rectangular and square boards through exact nullity census data. The method encoded each board as a binary matrix over the two element field, computed rank and kernel by Gaussian elimination, enumerated quiet pattern weights for selected singular boards, and optimised all lit press counts over solution cosets. The results cover 225 rectangles up to fifteen by fifteen and squares up to thirty by thirty. Evidence shows 140 invertible rectangles, maximum rectangular nullity eight, square nullity reaching twenty at thirty by thirty, and minimum all lit presses computed exactly through twenty nine by twenty nine. The conclusion is that shape arithmetic, not board size alone, controls fairness, uniqueness and press economy.\n\nThree lessons stand out. First, nullity is the master quantity: it determines the fraction of solvable configurations and the number of solutions each solvable configuration has. Second, singular boards are irregularly distributed, with ten and twelve row rectangles invertible throughout the census range while eleven and nine row boards can be highly singular. Third, large nullity is not purely bad news, because the all lit board is always solvable and a large kernel can reduce the minimum number of presses. The nine by nine board illustrates all three lessons at once: only one configuration in 256 is solvable, yet the all lit board needs just twenty five presses.\n\nThe contribution is a concrete atlas for a classical game. General theory explains quiet patterns, the Fredholm alternative and Sutner universal all lit solution. The census supplies the missing shape by shape numbers that theory alone does not list. Designers can choose dimensions with known solvability, teachers can show how rank and nullity govern a real puzzle, and researchers can benchmark algebraic criteria against exact tables. Minimum press counts add a quantitative layer that solvability alone conceals. Together, nullity, quiet weights and press economy describe a board far more completely than a single solvable or unsolvable label.\n\nTherefore Lights Out should be understood as linear algebra made visible. Every press is a vector, every quiet pattern is a kernel element, and every unsolvable configuration fails an even overlap test against those patterns. The census proves that this algebra produces dramatic variation across nearby shapes. A board one cell wider can move from unique solvability to a million fold redundancy. That sensitivity is the mathematical charm of the game, and exact enumeration is how it can be seen without guesswork.\n\nFuture work can extend the atlas in several directions. Larger rectangles need only rank computation and are easy with bitsets or polynomial criteria, while minimum press counts for high nullity need smarter coset optimisation than enumeration. Toroidal boards, diagonal toggling and multiple colours each define new operators whose nullity tables would test how special the classical rule is. General graph results [6] and random graph questions [7] provide theory for those extensions, but exact tables will still be needed for concrete shapes. The objective, method and results here give a template: encode the operator over the two element field, compute nullity exactly, enumerate quiet patterns where feasible, and optimise distinguished cosets. That template is the lasting contribution, together with the census numbers themselves.\n\nFor players, the message is encouraging despite unsolvable configurations. If a position was generated by pressing buttons from the solved state, it is solvable by construction, and linear algebra finds a solution without trial and error. Quiet patterns explain why several solutions may exist and why adding one never harms a solution. Minimum press counts show that shortest solutions can be much shorter than a first found solution, especially on singular boards with large kernels. Understanding nullity therefore improves both design and play. The board is not capricious; it is a linear system whose kernel can be computed. That is the enduring appeal of Lights Out as mathematics."
+    }
+  ],
+  "slug": "lights-out-rectangular-boards-nullity-quiet-patterns-minimum-presses",
+  "tables": [
+    {
+      "caption": "Nullity census summary for rectangular Lights Out boards up to fifteen by fifteen",
+      "rows": [
+        [
+          "Nullity",
+          "Rectangles",
+          "Solvable fraction",
+          "Solutions per solvable board"
+        ],
+        [
+          "0",
+          "140",
+          "1",
+          "1"
+        ],
+        [
+          "1",
+          "32",
+          "1/2",
+          "2"
+        ],
+        [
+          "2",
+          "25",
+          "1/4",
+          "4"
+        ],
+        [
+          "4",
+          "12",
+          "1/16",
+          "16"
+        ],
+        [
+          "8",
+          "3",
+          "1/256",
+          "256"
+        ]
+      ],
+      "source": "Exact Gaussian elimination over the two element field in this study"
+    },
+    {
+      "caption": "Selected square boards: nullity, solvable fraction and minimum all lit presses",
+      "rows": [
+        [
+          "Square side",
+          "Nullity",
+          "Solvable fraction",
+          "Minimum all lit presses"
+        ],
+        [
+          "5",
+          "2",
+          "1/4",
+          "15"
+        ],
+        [
+          "9",
+          "8",
+          "1/256",
+          "25"
+        ],
+        [
+          "13",
+          "0",
+          "1",
+          "105"
+        ],
+        [
+          "19",
+          "16",
+          "1/65536",
+          "141"
+        ],
+        [
+          "29",
+          "10",
+          "1/1024",
+          "345"
+        ],
+        [
+          "30",
+          "20",
+          "1/1048576",
+          "not computed"
+        ]
+      ],
+      "source": "Exact elimination and coset optimisation in this study"
+    }
+  ],
+  "title": "Lights Out on rectangular boards: nullity census, quiet patterns and minimum all-ones presses"
+}
