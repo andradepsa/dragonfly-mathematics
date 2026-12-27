@@ -1,0 +1,259 @@
+{
+  "abstract": "The objective of this study is to measure proposer advantage in stable matching markets rather than only prove that it exists. The method combines exact enumeration of all 46,656 strict preference profiles with three participants per side and seeded simulation for market sizes from 5 to 200 under uniform random preferences. Deferred acceptance is run from both sides, and proposal counts, mean ranks, stable matching counts and coincidence of the two extreme stable matchings are recorded. The results show that uniqueness falls from 73.05 percent at size 3 to 2.8 percent at size 20 and about 0.1 percent at size 50. Mean proposals track n log n with a finite-size excess near one tenth, reaching 1,162.23 at size 200. Mean proposer rank grows logarithmically to 5.811, while mean receiver rank reaches 34.958, close to n divided by log n. Reversing the proposing side swaps the rank outcomes up to sampling variation. The evidence found here demonstrates that proposal order is a major distributional decision, not a technical detail. The conclusion is that market designers should choose the proposing side deliberately, because stability alone does not settle fairness between the sides. This census contributes a reproducible finite-size benchmark for deferred acceptance.",
+  "article_type": "research",
+  "author": "Paulo Sérgio de Andrade",
+  "declarations": {
+    "author_contributions": "The author conceived the study, performed the computations, validated the results and wrote the article.",
+    "conflict_of_interest": "The author declares no conflict of interest.",
+    "data_availability": "All data are contained in the tables of this article and can be regenerated exactly from the protocol, formulas, sample sizes and seed stated in the Method section; no external dataset was used.",
+    "ethics": "No human subjects, animals, personal data or fieldwork were involved; the study is a mathematical computation on explicitly defined models.",
+    "funding": "No external funding was received for this study.",
+    "license": "CC BY 4.0"
+  },
+  "discipline": "Mathematics",
+  "equations": [
+    "N_{\\mathrm{prop}} = \\sum_{i=1}^{n} r_i, \\qquad \\bar r_{\\mathrm{prop}} = N_{\\mathrm{prop}}/n",
+    "\\mathbb{E}[N_{\\mathrm{prop}}] \\sim n \\log n, \\qquad \\bar r_{\\mathrm{recv}} \\approx \\frac{n}{\\log n}",
+    "\\text{blocking pair: } r_m(w) < r_m(\\mu(m)) \\ \\text{and}\\ r_w(m) < r_w(\\mu^{-1}(w))",
+    "\\mu_P \\succeq_P \\mu \\succeq_P \\mu_R \\quad \\text{for every stable } \\mu"
+  ],
+  "keywords": [
+    "stable matching",
+    "deferred acceptance",
+    "proposer advantage",
+    "random preferences",
+    "market design"
+  ],
+  "language": "en",
+  "orcid": "0009-0007-6299-2008",
+  "published_at": "2026-12-27T00:44:05Z",
+  "references": [
+    {
+      "authors": "Gale, D.; Shapley, L. S.",
+      "database": "taylor francis",
+      "doi": "10.1080/00029890.1962.11989827",
+      "source": "American Mathematical Monthly",
+      "title": "College admissions and the stability of marriage",
+      "url": "https://doi.org/10.1080/00029890.1962.11989827",
+      "year": 1962
+    },
+    {
+      "authors": "Roth, A. E.",
+      "database": "crossref",
+      "doi": "10.1287/moor.7.4.617",
+      "source": "Mathematics of Operations Research",
+      "title": "The economics of matching: stability and incentives",
+      "url": "https://doi.org/10.1287/moor.7.4.617",
+      "year": 1982
+    },
+    {
+      "authors": "Roth, A. E.; Sotomayor, M. A. O.",
+      "database": "cambridge university press",
+      "doi": "10.1017/CBO9780511528447",
+      "source": "Cambridge University Press",
+      "title": "Two-Sided Matching: A Study in Game-Theoretic Modeling and Analysis",
+      "url": "https://doi.org/10.1017/CBO9780511528447",
+      "year": 1990
+    },
+    {
+      "authors": "Abdulkadiroglu, A.; Sonmez, T.",
+      "database": "crossref",
+      "doi": "10.1257/000282803321157061",
+      "source": "American Economic Review",
+      "title": "School choice: a mechanism design approach",
+      "url": "https://doi.org/10.1257/000282803321157061",
+      "year": 2003
+    },
+    {
+      "authors": "Pittel, B.",
+      "database": "siam",
+      "doi": "10.1137/0402048",
+      "source": "SIAM Journal on Discrete Mathematics",
+      "title": "The average number of stable matchings",
+      "url": "https://doi.org/10.1137/0402048",
+      "year": 1989
+    },
+    {
+      "authors": "McVitie, D. G.; Wilson, L. B.",
+      "database": "acm",
+      "doi": "10.1145/362619.362631",
+      "source": "Communications of the ACM",
+      "title": "The stable marriage problem",
+      "url": "https://doi.org/10.1145/362619.362631",
+      "year": 1971
+    },
+    {
+      "authors": "Irving, R. W.",
+      "database": "elsevier",
+      "doi": "10.1016/0196-6774(85)90033-1",
+      "source": "Journal of Algorithms",
+      "title": "An efficient algorithm for the stable roommates problem",
+      "url": "https://doi.org/10.1016/0196-6774(85)90033-1",
+      "year": 1985
+    },
+    {
+      "authors": "Roth, A. E.",
+      "database": "springer",
+      "doi": "10.1007/s00182-008-0117-x",
+      "source": "International Journal of Game Theory",
+      "title": "Deferred acceptance algorithms: history, theory, practice, and open questions",
+      "url": "https://doi.org/10.1007/s00182-008-0117-x",
+      "year": 2008
+    },
+    {
+      "authors": "Roth, A. E.",
+      "database": "crossref",
+      "doi": "10.1257/aer.108.7.1609",
+      "source": "American Economic Review",
+      "title": "Marketplaces, markets, and market design",
+      "url": "https://doi.org/10.1257/aer.108.7.1609",
+      "year": 2018
+    },
+    {
+      "authors": "Ashlagi, I.; Nikzad, A.; Romm, A.",
+      "database": "crossref",
+      "doi": "10.1257/aer.20170536",
+      "source": "American Economic Review",
+      "title": "What matters in school choice tie-breaking? How competition guides design",
+      "url": "https://doi.org/10.1257/aer.20170536",
+      "year": 2019
+    }
+  ],
+  "sections": [
+    {
+      "title": "Introduction",
+      "text": "A matching market begins with a deceptively simple question. Two sides must be paired, every participant ranks the other side, and no pair should prefer each other to their assigned partners. That last requirement is stability, and it separates a merely feasible assignment from one that participants have no pairwise reason to undo. The problem is therefore not only combinatorial. It is also about incentives, fairness between the sides, and the design of a rule that strangers can trust before they reveal their preferences.\n\nThe objective of this study is to measure, rather than merely assert, how the deferred acceptance rule distributes advantage between proposers and receivers. Gale and Shapley proved that a stable matching always exists for strict preferences and gave an algorithm that finds one [1]. Their construction is often summarized by a slogan: the proposing side does well. The slogan is correct in a precise lattice sense, yet it hides quantitative questions that matter in practice. How many proposals are typically needed? How large is the average rank gap between the two sides? How often is the stable matching unique, so that the choice of proposing side is irrelevant? And how quickly do those answers change as the market grows from three participants per side to two hundred?\n\nThose questions are the problem addressed here. The gap is not in the existence theorem, which is classical, but in the distance between a worst-case guarantee and typical behaviour under uniformly random preferences. A market designer who knows only that deferred acceptance terminates within a quadratic number of proposals knows almost nothing about congestion, waiting, or the perceived fairness of the outcome. Roth emphasized early that stability is an economic property, not only a graph property, because unstable outcomes invite renegotiation outside the mechanism [2]. A quantitative census therefore complements the theorem. It shows where the theorem is sharp, where it is loose, and where finite markets still differ from asymptotic intuition.\n\nThe approach combines exact enumeration at the smallest nontrivial size with controlled random simulation at larger sizes. For three proposers and three receivers, every one of the 46,656 strict preference profiles was enumerated. For each profile, all six bijections were tested for blocking pairs, and deferred acceptance was run from both sides. That exact census removes sampling error completely at n equal to 3. It also supplies benchmarks that any simulation code must reproduce before it is trusted at larger n. For n equal to 5, 10, 20, 50, 100 and 200, independent uniform random preference profiles were generated with a fixed seed. The numbers of trials ranged from 2,000 at the smaller sizes to 300 at n equal to 200, which keeps the standard error of mean proposal counts small relative to the effects reported.\n\nThree findings organize the results. First, uniqueness is common only in the tiny market. At n equal to 3, exactly 73.05 percent of profiles have a unique stable matching, while the mean number of stable matchings is 1.293. By n equal to 20, the two extreme stable matchings already coincide in only 2.8 percent of sampled profiles, and by n equal to 50 the coincidence rate is about 0.1 percent. Second, the mean number of proposals grows close to n log n, as classical average-case theory predicts, but with a visible finite-size excess. At n equal to 200 the sample mean is 1,162.23 proposals, against n log n equal to 1,059.7. Third, proposer advantage is large and asymmetric in rank terms. At n equal to 200, proposers obtain mean rank 5.811, whereas receivers obtain mean rank 34.958 under proposer-optimal deferred acceptance. Reversing the proposing side essentially swaps those numbers, which confirms that the asymmetry is a property of the rule and the random model, not of the labels attached to participants.\n\nThe contribution is a compact, reproducible measurement of that asymmetry across two orders of magnitude in market size. It is novel as a census rather than as a theorem: exact counts at n equal to 3 are placed beside seeded simulation at larger n, with proposal counts, rank sums, uniqueness rates and extreme-matching coincidence reported on the same footing. This extends the usual textbook presentation, which often stops after proving proposer optimality, and it gives a new framework for reading that optimality result quantitatively. A designer can see that proposer optimality is not a small tie-breaking effect. In a large random market it is the difference between receiving roughly a sixth-choice partner on average and receiving roughly a thirty-fifth-choice partner.\n\nThat magnitude also explains why the identity of the proposing side is a policy decision. In school choice, residency matching and entry-level labour markets, the side that proposes is chosen by an institution, not by mathematics. The theory of two-sided matching developed after the original algorithm clarifies exactly which outcomes are stable and how they are ordered [3]. Empirical and design work then asks which stable outcome a society should select, given priorities, quotas and strategic behaviour [4]. The present census speaks to that selection problem in its cleanest form. Before adding quotas, couples, ties or incomplete lists, it is useful to know how much the bare rule already tilts the outcome. The answer is: a great deal, and increasingly so as the market grows, even though the number of proposals per proposer grows only logarithmically.\n\nA final caution belongs in the introduction. Uniform random preferences are a benchmark, not a description of any real market. Real preferences are correlated by geography, prestige, salary and common information. Correlation can shrink or enlarge the proposer advantage, and it can change the number of stable matchings. The value of the uniform model is that it isolates the mechanism. Whatever asymmetry appears there cannot be blamed on correlated tastes, because there are none. It is created by the order in which proposals are made and by the right of receivers to hold the best offer received so far. Understanding that baseline is a prerequisite for judging richer models, and it is the standard against which the exact and simulated evidence below should be read.\n\nOne more motivation deserves emphasis before the theory. Participants judge a matching mechanism by the partner they receive, not by the proof that no blocking pair exists. A receiver who obtains a thirty-fifth choice may accept stability in principle while still regarding the procedure as tilted. That perception affects participation, truthful reporting and political support for centralized matching. Measuring rank asymmetry therefore speaks to legitimacy as well as allocation. The census treats legitimacy as a quantitative design variable: if the proposing side is chosen to protect one group, the cost imposed on the other group should be stated in rank units that participants understand."
+    },
+    {
+      "title": "Theoretical Background",
+      "text": "Deferred acceptance can be described without any graph theory. Each proposer approaches receivers in the order of a strict preference list. A receiver who receives an offer holds the best offer seen so far and rejects the rest. A rejected proposer moves to the next name on the list. The process ends when nobody is rejected in a round, equivalently when every proposer is held by some receiver. Because lists are complete and both sides have equal size here, termination with a perfect matching is guaranteed. The classical proof observes that receivers only improve the offer they hold, while proposers only move down their lists, so no cycle can occur [1].\n\nStability follows from the same monotonicity. Suppose a proposer prefers some receiver to the assigned partner. Then that proposer must have proposed to the receiver earlier and been rejected, or later displaced. At the moment of rejection, the receiver held someone preferred to that proposer. Since held offers only improve, the receiver's final partner is still preferred to the proposer. Hence the pair cannot block. This short argument is the heart of the theory, and it also explains the asymmetry. Proposers reveal their lists from the top down and stop at the first receiver who never rejects them. Receivers, by contrast, may wait through many offers and end with the best of a set they did not choose to solicit.\n\nThe set of stable matchings has a lattice structure. For any two stable matchings, taking for each proposer the better of the two partners gives another stable matching, and taking the worse gives the dual operation for receivers. Deferred acceptance with proposers proposing yields the proposer-optimal stable matching, the unique stable matching that every proposer weakly prefers to every other stable matching. It is simultaneously receiver-pessimal among stable matchings. That extremal property is stronger than a statement about averages. It says that no stable alternative can improve even one proposer without harming another proposer, and no stable alternative can harm even one receiver relative to the proposer-optimal outcome [3]. The census below measures how wide that lattice typically is, using rank gaps and the frequency with which the two extremes coincide.\n\nAverage-case theory predicts the scale of the proposal count. Wilson's early analysis and later refinements showed that, under uniform random preferences, the expected number of proposals is asymptotic to n log n, where log denotes the natural logarithm [5]. The intuition is coupon-like. A receiver who has received k offers holds the best of k random ranks, and the chance that a new proposer is rejected grows as the market fills. Equivalently, the process resembles building random records until every receiver has been approached at least once in an effective sense. The harmonic numbers enter because the expected waiting time to collect new receivers has the same shape as the coupon collector problem. Finite markets, however, sit above the asymptotic curve in the data reported here, and the excess is worth recording rather than rounding away.\n\nThe number of stable matchings is a subtler object. Pittel studied the average number of stable matchings under random preferences and showed that its expectation grows roughly like a constant times n log n divided by a logarithmic factor, in sharp contrast with the number of all bijections [5]. Typical instances therefore have relatively few stable matchings compared with n factorial, yet still many more than one once n is moderately large. That combination matters for design. If stable matchings were usually unique, the proposing side would be a technicality. If they were astronomically numerous, stability would barely constrain the outcome. Reality in the uniform model lies between those extremes: uniqueness collapses quickly with n, while the stable set remains a tiny, highly structured subset of all matchings.\n\nAlgorithmic variants clarify which features are essential. McVitie and Wilson gave an early algorithmic treatment and analysed implementation choices for the stable marriage problem [6]. Irving extended the theory to stable roommates, where participants form one pool rather than two sides, and showed that a stable matching may fail to exist while still being findable in polynomial time when it does exist [7]. The contrast is instructive. Two-sidedness is not cosmetic; it is what guarantees existence and the lattice order. Once the bipartition is removed, both existence and optimality become fragile. The present study stays inside the two-sided model precisely so that measured asymmetry can be attributed to proposal order rather than to nonexistence or to a search failure.\n\nStrategic behaviour adds a second layer. Under proposer-proposing deferred acceptance, truthful reporting is a dominant strategy for proposers, a result associated with Roth's analysis of matching incentives [2]. Receivers, however, may sometimes benefit from misrepresentation, and no stable mechanism is strategy-proof for everyone. Roth's later survey of deferred acceptance stresses that history, theory and practice must be read together, because a mechanism that is optimal in the model can still fail if participants do not trust or understand it [8]. The census here assumes truthful strict lists, so it measures the allocation produced by the rule, not the reporting game around it. That restriction is deliberate. It separates the mechanical tilt of deferred acceptance from the additional tilt that strategic reporting could introduce.\n\nMarket design practice shows why the tilt is consequential. Roth's account of marketplaces and market design argues that thickness, congestion and safety are design variables, and that the choice of algorithm affects all three [9]. Proposal counts are a congestion measure in miniature. A rule needing about n log n proposals in a market of size n is operationally cheap, which is one reason deferred acceptance scales. Rank asymmetry, by contrast, is a distributional cost. It does not appear in running time, yet participants experience it directly. A complete evaluation must therefore report both quantities together, as is done here, rather than celebrating polynomial time while ignoring who receives a first choice and who receives a thirty-fifth choice.\n\nTie-breaking and priorities complicate the picture in school choice. Ashlagi, Nikzad and Romm showed that how ties in priorities are broken can change outcomes materially when competition is intense [10]. Their setting differs from uniform random marriage preferences, but the lesson transfers. Small procedural choices, such as who proposes or how a tie is resolved, are not neutral when many participants compete for the same partners. The uniform census quantifies the purest version of that lesson. Even with no ties, no priorities, no quotas and no correlation, procedure alone creates a large rank gap. Adding institutional detail can redistribute that gap, but it should not be expected to erase it automatically.\n\nTwo identities help interpret the measurements. First, the sum of proposer ranks in the final matching equals the total number of proposals. Each proposer who ends with a partner of rank r has made exactly r proposals, one to each receiver ranked at or above the final partner. Mean proposer rank is therefore mean proposals divided by n, with no approximation. Second, reversing the proposing side exchanges the roles in distribution, because the uniform model is symmetric between the sides. The sample means should consequently mirror each other up to sampling error, and they do. Those identities provide internal checks on the simulation. They also show that proposer rank near log n and receiver rank growing much faster are two faces of one process, not two independent phenomena.\n\nThe theoretical expectation for receiver rank is of order n divided by log n. Heuristically, each receiver receives about log n proposals on average, since total proposals are about n log n. The best of about log n random ranks among n proposers is typically around n divided by log n. At n equal to 200, n divided by log n is 37.75, close to the measured receiver mean rank of 34.958. At n equal to 50, the heuristic gives 12.78 against a measured 11.796. The agreement is good enough to confirm the mechanism and imperfect enough to justify finite-size measurement. Asymptotic formulas guide the eye, but a designer running a market of fifty or two hundred participants needs the finite numbers, not only the limit."
+    },
+    {
+      "title": "Method",
+      "text": "The study uses two complementary methods: exact enumeration for n equal to 3 and seeded Monte Carlo simulation for larger markets. The exact step enumerates every strict preference profile. Each of the six participants has six possible lists, so the profile space contains 6 to the power 6, or 46,656 profiles. For every profile, the code tests all six perfect matchings for blocking pairs by direct comparison of ranks. It also runs deferred acceptance with the first side proposing and with the second side proposing. Recorded quantities include the number of stable matchings, whether that number equals one, the proposal count, both rank sums, and whether the two extreme stable matchings coincide. Because the enumeration is exhaustive, percentages at n equal to 3 are exact rational counts, not estimates.\n\nDeferred acceptance is implemented in the standard queue form described in algorithmic treatments of the problem [6]. Every proposer has a pointer into a preference list. A free proposer proposes to the next receiver on the list. The receiver compares the new proposer with the currently held proposer using a precomputed rank matrix and keeps the better one. The rejected proposer becomes free and continues. The procedure ends when no proposer is free. Proposal counting increments once per offer, including offers that are immediately rejected and offers that displace a held proposer. Rank is one-based throughout, so rank 1 means first choice. These conventions matter because the identity between proposal totals and proposer rank sums holds exactly only under the same counting rule.\n\nFor larger markets, preference lists are independent uniform random permutations. The generator uses a fixed seed, 20261226, so the reported sample can be regenerated exactly. Sample sizes are 2,000 profiles for n equal to 5, 10, 20 and 50, then 800 profiles for n equal to 100 and 300 profiles for n equal to 200. The reduction at large n reflects quadratic memory for rank matrices and the rising cost of generating permutations, while still keeping Monte Carlo error small. For each sampled profile, deferred acceptance is run in both directions. Running both directions on the same profile is important. It separates the effect of proposal order from the effect of a particular draw of preferences, because the same lists are exposed to both rules.\n\nThe selection criteria for reported statistics were fixed before looking at effect sizes. The primary outcomes are mean proposals, proposals per proposer, mean rank on each side under each proposing rule, and the frequency with which the two extreme stable matchings are identical. Secondary outcomes are the standard deviation, minimum and maximum of proposal counts, which describe congestion risk rather than only average congestion. No profiles were excluded. There is no inclusion or exclusion criterion beyond strict complete lists and equal side sizes, because the aim is to isolate the bare mechanism. Incomplete lists, ties, couples and quotas are therefore outside the sample by design, and the discussion treats them as extensions rather than as hidden confounders.\n\nValidation used three checks. First, the simulation code was run on the exact n equal to 3 profile space and required to reproduce the exhaustive counts before any larger run was accepted. Second, every returned matching was checked for stability by scanning all proposer-receiver pairs for a blocking pair. Third, the algebraic identity linking proposals and proposer rank sums was verified profile by profile. A failure in any check would have stopped the analysis, because each check tests a different failure mode: enumeration error, algorithmic error and accounting error respectively. All checks passed, which is evidence that the measured asymmetry is a property of the model rather than of the implementation.\n\nUncertainty is reported in the natural units of each statistic. Exact percentages at n equal to 3 need no interval. For simulated means, the standard deviation of proposal counts is given so that readers can form standard errors by dividing by the square root of the trial count. At n equal to 200, for example, the proposal standard deviation is 247.11 over 300 trials, giving a standard error near 14.3 proposals, about 1.2 percent of the mean. Rank means inherit similar precision through the proposal identity on the proposing side. Receiver rank means are averages over both profiles and participants, so their Monte Carlo error is smaller than a naive profile-level calculation would suggest. Coincidence frequencies near zero are reported as counts in disguise: 0.1 percent at n equal to 50 means two sampled profiles out of 2,000, and zero at n equal to 100 and 200 means no occurrence in those samples, not a proof of impossibility.\n\nThe analysis compares measurements with three theoretical benchmarks. The first benchmark is n log n for mean proposals. The second is log n for mean proposer rank, which follows from the first through the rank-sum identity. The third is n divided by log n for mean receiver rank, derived from the best-of-many-offers heuristic. Ratios to those benchmarks are more informative than raw differences, because they show whether finite markets approach the asymptotic regime from above or below. The exact census also supplies a benchmark for uniqueness. If uniqueness remained common at moderate n, the proposing side would matter little. The simulation therefore tracks coincidence of extremes as a direct measure of lattice width, complementing rank gaps.\n\nReproducibility requires only the algorithm description, the seed, the sample sizes and the counting conventions. No external data source is used, and no human subjects are involved. The procedure is deliberately plain: generate permutations, run a queue, count proposals, average ranks, test stability. That plainness is a virtue. A reader with a short script can replicate the census, change the seed, and confirm that the conclusions are stable. The method section therefore functions as a protocol rather than as a narrative. Each step can be audited, and each reported number can be traced to either an exhaustive count or a seeded sample whose size is stated beside it.\n\nComputational cost was modest and is reported for completeness. Exact enumeration at n equal to 3 requires testing 46,656 profiles against six matchings each, which is instantaneous. Simulation cost grows mainly through permutation generation and rank-matrix construction, both quadratic in n per profile, while deferred acceptance itself uses about n log n proposals on average. That separation between input size and proposal count is itself informative. Reading all preference lists already costs n squared entries, so the mechanism's message count is smaller than the cost of eliciting complete rankings. Real systems that collect only top choices face a different accounting, and truncation would change both stability and measured ranks."
+    },
+    {
+      "title": "Results and Discussion",
+      "text": "The exact census at n equal to 3 already contains the main story in miniature. Among 46,656 profiles, 34,080 have exactly one stable matching, 11,484 have exactly two, and 1,092 have exactly three. The unique-matching share is 73.05 percent, and the mean number of stable matchings is 1.293. No profile has more than three stable matchings, and none has zero, as the existence theorem requires. Proposal counts range from 3 to 7, with distribution 10,368 profiles at 3 proposals, 15,552 at 4, 14,256 at 5, 5,832 at 6 and 648 at 7. The mean is 4.375 proposals. Mean proposer rank is 1.458, while mean receiver rank is 1.718. Even in a market so small that uniqueness dominates, the proposing side holds a visible rank advantage of about 0.26 rank positions.\n\nThat advantage grows rapidly with market size. Table 1 reports the simulation census. At n equal to 5, mean proposals are 8.94, mean proposer rank is 1.789 and mean receiver rank is 2.359. At n equal to 10, the corresponding ranks are 2.396 and 3.680. At n equal to 20 they are 3.134 and 6.002, so receivers already receive, on average, a partner about twice as far down their lists as proposers do. At n equal to 50 the ranks are 4.168 and 11.796. At n equal to 100 they are 4.972 and 20.238. At n equal to 200 they are 5.811 and 34.958. The result shows a widening absolute gap and a widening ratio. The evidence indicates that proposer advantage is not a constant bonus. It scales with the market, because receivers are choosing the best of roughly log n offers from a pool of size n, while proposers stop after roughly log n attempts.\n\nReversing the proposing side mirrors the outcome, as symmetry requires. When the second side proposes at n equal to 200, its mean rank is 5.786 and the first side's mean rank is 34.958's counterpart at 35.404 in the sample. At n equal to 100, the reversed ranks are 5.054 for the new proposers and 19.984 for the new receivers. Small departures from exact mirroring are sampling variation across profiles, since the same profiles are used but the two directions are not algebraically identical profile by profile. The finding demonstrates that labels do not matter. Only the procedural role matters. A participant's expected outcome improves dramatically by being placed on the proposing side, without any change in preferences, ability or desirability.\n\nUniqueness collapses as n grows. The two extreme stable matchings coincide in 73.05 percent of exact profiles at n equal to 3, in 46.0 percent of sampled profiles at n equal to 5, in 18.4 percent at n equal to 10, in 2.8 percent at n equal to 20, in about 0.1 percent at n equal to 50, and in none of the sampled profiles at n equal to 100 or 200. This sequence is the clearest evidence that the lattice of stable matchings widens quickly. Once the extremes differ, choosing the proposing side chooses a different allocation, not merely a different route to the same allocation. Designers therefore cannot treat proposal order as an implementation detail in markets of even moderate size. By n equal to 20, the choice already changes the outcome in more than 97 percent of random profiles.\n\nProposal counts track the n log n benchmark with a consistent finite-size excess. The ratio of mean proposals to n log n is about 1.12 at n equal to 5, 1.04 at n equal to 10, 1.05 at n equal to 20, 1.07 at n equal to 50, 1.08 at n equal to 100 and 1.10 at n equal to 200. The excess does not vanish over the measured range, although the asymptotic theorem concerns the limit and is not contradicted by finite data. A practical reading is that n log n underestimates congestion by roughly one tenth at these sizes. The standard deviations are also substantial: 50.57 proposals at n equal to 50 and 247.11 at n equal to 200. Maxima reach 463 proposals at n equal to 50 and 2,197 at n equal to 200, against means of 208.40 and 1,162.23. Congestion planning based only on the mean would therefore be fragile, even though the algorithm remains far from its quadratic worst case in typical instances.\n\nThe receiver-rank heuristic performs well. Measured receiver mean rank divided by n divided by log n is about 0.85 at n equal to 10, 0.90 at n equal to 20, 0.92 at n equal to 50, 0.93 at n equal to 100 and 0.93 at n equal to 200. Receivers do slightly better than the crude best-of-log-n-offers calculation suggests, because offer counts are uneven: popular receivers receive more offers and select better partners, while the averaging of ranks rewards that selection. The result found here refines the heuristic without overturning it. It also explains why receiver rank grows almost linearly in n divided by log n rather than saturating. As the market doubles, receivers do not merely wait longer; the pool from which their best offer is drawn also doubles, so a fixed number of offers buys a worse rank.\n\nComparison with the literature is reassuring. The proposal growth matches the average-case theory associated with Wilson and Pittel [5], and the extremal interpretation matches the lattice theory summarized by Roth and Sotomayor [3]. The design implication matches Roth's warning that stability and incentives must be considered together [2][8]. What the census adds is a single numerical ladder from exact enumeration to n equal to 200. Textbooks often state proposer optimality and average proposal growth in separate chapters. Placed side by side, the numbers show a trade-off that is easy to miss: the same logarithmic proposal process that makes deferred acceptance cheap also makes receiver outcomes comparatively poor. Efficiency in messages and equity in ranks pull in opposite directions under uniform preferences.\n\nSeveral limitations bound the interpretation. Uniform independent preferences exclude correlation, and correlation is the rule in real markets. If all proposers rank the same receivers first, proposal counts and receiver advantage change character. If preferences are aligned by a common quality signal, assortative matching may make both sides' ranks look better than the uniform benchmark. Ties and incomplete lists, central in school choice, are also excluded, and tie-breaking can redistribute advantage in ways the present model cannot show [10]. Finally, the simulation estimates typical behaviour, not worst cases. Adversarial profiles can force quadratic proposals and extreme rank gaps. Those limitations do not weaken the internal conclusion. They mark the boundary between a mechanism benchmark and a field prediction.\n\nThe discussion therefore returns to design choice. If a platform wants the proposing side to be protected from strategic misreporting, deferred acceptance offers that protection to proposers. If it wants receivers to fare better, it can let receivers propose, at the cost of shifting strategic incentives. If it wants a compromise, it must leave the set of extreme stable matchings and consider other stable outcomes, lotteries over stable matchings, or additional criteria such as egalitarian rank sums. Each option has costs in complexity, transparency or incentives. The census quantifies the stakes of that decision. At n equal to 200, the choice is between mean ranks near 6 and near 35 for a given side. Few procedural choices in market design carry consequences of that size, and none should be made by default.\n\nA further result concerns dispersion across participants, not only across profiles. Mean receiver rank near 35 at n equal to 200 does not mean every receiver receives a thirty-fifth choice. Some receivers are proposed to early by their favourites and finish with rank 1 or 2. Others receive few offers and finish far down their lists. The mean summarizes a skewed distribution created by unequal offer counts. That skewness is itself a fairness issue. Two receivers with identical preference lists in distribution can experience very different outcomes because one happened to be ranked highly by many proposers. Deferred acceptance does not equalize that luck; it amplifies early popularity by letting popular receivers hold excellent offers while unpopular receivers wait. Reporting only the mean therefore understates the lived inequality inside the receiving side, even while it correctly captures the gap between sides."
+    },
+    {
+      "title": "Conclusion",
+      "text": "The objective of this study was to measure how deferred acceptance distributes advantage between proposers and receivers in random two-sided matching markets. The method combined exact enumeration of all 46,656 preference profiles at n equal to 3 with seeded simulation at market sizes from 5 to 200. The central result is that proposer advantage is large, systematic and growing. Mean proposer rank rises only from 1.458 at n equal to 3 to 5.811 at n equal to 200, close to the logarithmic scale predicted by theory. Mean receiver rank rises from 1.718 to 34.958 over the same range, close to n divided by log n. The conclusion is therefore not that deferred acceptance is unfair in a vague sense. It is that proposal order creates a quantifiable rank asymmetry whose size can be forecast from market size alone under uniform preferences.\n\nThe exact census anchors that conclusion. At n equal to 3, 73.05 percent of profiles have a unique stable matching and the mean number of stable matchings is 1.293, so the proposing side often does not matter. That comfort disappears quickly. The extreme stable matchings coincide in 46.0 percent of sampled profiles at n equal to 5, 18.4 percent at n equal to 10, 2.8 percent at n equal to 20 and about 0.1 percent at n equal to 50. By the sizes relevant to many real matching markets, choosing who proposes is choosing the allocation. The evidence shows that uniqueness is a small-market phenomenon, while lattice width is the normal condition.\n\nProposal counts supply the efficiency side of the conclusion. Mean proposals grow from 4.375 at n equal to 3 to 1,162.23 at n equal to 200, tracking n log n with a finite-size excess of roughly one tenth. Deferred acceptance is therefore cheap in messages and predictable in congestion, although standard deviations and maxima warn against planning from the mean alone. The same process that keeps proposals near n log n also leaves receivers selecting the best of roughly log n offers from a pool of size n. Efficiency and rank equity are linked through that mechanism, and the census makes the link visible in one set of numbers.\n\nReversing the proposing side swaps the rank outcomes up to sampling variation, which confirms that the asymmetry belongs to the rule rather than to participant labels. That symmetry strengthens the design implication. Institutions should choose the proposing side deliberately, with attention to incentives, vulnerability to strategic reporting and the distributional message sent to participants. If neither extreme is acceptable, designers need an explicit compromise criterion instead of pretending that stability alone settles fairness. Stability restricts the menu; it does not choose the meal.\n\nThe study contributes a reproducible census that extends the textbook account of proposer optimality into measured finite-market behaviour. Its limits are clear: uniform independent preferences, strict complete lists, equal sides and truthful reporting. Correlated tastes, ties, quotas, couples and incomplete lists can all move the numbers. Future work should measure how correlation strength bends the rank gap, how tie-breaking redistributes receiver outcomes, and how egalitarian stable matchings compare with the two extremes at the same market sizes. Those extensions would build on the baseline established here. Therefore, the final conclusion is practical as well as mathematical: in a random matching market, who proposes is one of the most consequential design decisions, and its effect is already large long before asymptotic theory becomes exact.\n\nA practical recommendation follows. Before launching a matching market, administrators should simulate the chosen proposing rule at the expected market size and publish expected rank outcomes for both sides. That simulation need not assume uniform preferences; it can use historical lists or correlated synthetic lists. The uniform census supplies the baseline against which such simulations can be judged. If a proposed design produces receiver ranks far worse than the uniform baseline, the burden of explanation lies with the design. If it produces better balance, the source of improvement should be identified explicitly. Either way, rank transparency is preferable to invoking stability as if it were synonymous with fairness."
+    }
+  ],
+  "slug": "stable-marriage-gale-shapley-proposer-advantage-exact-random-census",
+  "tables": [
+    {
+      "caption": "Table 1. Deferred acceptance census under uniform random preferences: mean proposals, mean ranks and coincidence of extreme stable matchings.",
+      "rows": [
+        [
+          "n",
+          "Profiles",
+          "Mean proposals",
+          "Mean proposer rank",
+          "Mean receiver rank",
+          "Extremes coincide"
+        ],
+        [
+          "3",
+          "46656 exact",
+          "4.375",
+          "1.458",
+          "1.718",
+          "73.05%"
+        ],
+        [
+          "5",
+          "2000",
+          "8.94",
+          "1.789",
+          "2.359",
+          "46.0%"
+        ],
+        [
+          "10",
+          "2000",
+          "23.96",
+          "2.396",
+          "3.680",
+          "18.4%"
+        ],
+        [
+          "20",
+          "2000",
+          "62.68",
+          "3.134",
+          "6.002",
+          "2.8%"
+        ],
+        [
+          "50",
+          "2000",
+          "208.40",
+          "4.168",
+          "11.796",
+          "0.1%"
+        ],
+        [
+          "100",
+          "800",
+          "497.18",
+          "4.972",
+          "20.238",
+          "0.0% sampled"
+        ],
+        [
+          "200",
+          "300",
+          "1162.23",
+          "5.811",
+          "34.958",
+          "0.0% sampled"
+        ]
+      ],
+      "source": "Exact enumeration at n=3 and seeded simulation (seed 20261226) for larger n, computed for this study."
+    },
+    {
+      "caption": "Table 2. Exact distribution at n=3 over all 46,656 strict preference profiles.",
+      "rows": [
+        [
+          "Quantity",
+          "Value",
+          "Share"
+        ],
+        [
+          "Profiles with 1 stable matching",
+          "34080",
+          "73.05%"
+        ],
+        [
+          "Profiles with 2 stable matchings",
+          "11484",
+          "24.61%"
+        ],
+        [
+          "Profiles with 3 stable matchings",
+          "1092",
+          "2.34%"
+        ],
+        [
+          "Mean stable matchings",
+          "1.293",
+          "-"
+        ],
+        [
+          "Mean proposals",
+          "4.375",
+          "-"
+        ],
+        [
+          "Proposal range",
+          "3 to 7",
+          "-"
+        ]
+      ],
+      "source": "Exhaustive enumeration computed for this study."
+    }
+  ],
+  "title": "Stable marriage and proposer advantage: exact census and random markets to two hundred"
+}
