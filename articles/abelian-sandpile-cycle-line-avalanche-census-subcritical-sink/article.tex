@@ -1,0 +1,231 @@
+% Dragonfly article - professional LaTeX, compiled to article.pdf.
+% Journal: Dragonfly Journal of Mathematics (no author name in the paper; ORCID only).
+% Dragonfly code: Dragonfly-0J7WkRKWwEz9
+% Published: 26 December 2026, 22:40 UTC (GMT) (2026-12-26T22:40:27Z)
+% ORCID: https://orcid.org/0009-0007-6299-2008
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[english]{babel}
+\usepackage{amsmath}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage{mathptmx}\usepackage[scaled=0.92]{helvet}\usepackage{courier}
+\else
+  \usepackage{fontspec}
+  \setmainfont{texgyretermes}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic]
+  \setsansfont{texgyreheros}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic]
+  \setmonofont{texgyrecursor}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic,Scale=0.88]
+\fi
+\usepackage[a4paper,top=22mm,bottom=24mm,left=24mm,right=24mm,headheight=14pt]{geometry}
+\usepackage{microtype}
+\usepackage{setspace}\setstretch{1.08}
+\usepackage{parskip}\setlength{\parskip}{0.45em}\setlength{\parindent}{0pt}
+\usepackage[table]{xcolor}
+\definecolor{dgnavy}{HTML}{14213D}
+\definecolor{dggold}{HTML}{B7791F}
+\definecolor{dggray}{HTML}{5A6472}
+\definecolor{dglight}{HTML}{F2F0E9}
+\usepackage{titlesec}
+\titleformat{\section}{\normalfont\large\bfseries\color{dgnavy}}{\thesection}{0.7em}{}
+\titlespacing*{\section}{0pt}{1.5em}{0.55em}
+\titleformat{\paragraph}[runin]{\normalfont\normalsize\bfseries\color{dgnavy}}{}{0pt}{}
+\titlespacing*{\paragraph}{0pt}{0.7em}{0.6em}
+\usepackage{fancyhdr}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{dggray}DRAGONFLY JOURNAL OF MATHEMATICS}
+\fancyhead[R]{\small\sffamily\color{dggray}Research}
+\fancyfoot[L]{\footnotesize\color{dggray}Dragonfly Journal of Mathematics \textperiodcentered{} ORCID 0009-0007-6299-2008}
+\fancyfoot[R]{\footnotesize\color{dggray}\thepage}
+\renewcommand{\headrulewidth}{0.6pt}\renewcommand{\footrulewidth}{0pt}
+\fancypagestyle{firstpage}{\fancyhf{}
+  \fancyfoot[L]{\footnotesize\color{dggray}Dragonfly Journal of Mathematics \textperiodcentered{} ORCID 0009-0007-6299-2008 \textperiodcentered{} CC BY 4.0}
+  \fancyfoot[R]{\footnotesize\color{dggray}\thepage}
+  \renewcommand{\headrulewidth}{0pt}}
+\usepackage{graphicx}\usepackage{booktabs}\usepackage{tabularx}\usepackage{caption}
+\captionsetup{font=small,labelfont={bf,color=dgnavy},margin=6pt}
+\usepackage{tcolorbox}
+\usepackage{enumitem}
+\usepackage{url}\usepackage{xurl}
+\usepackage[colorlinks=true,linkcolor=dgnavy,citecolor=dgnavy,urlcolor=dggold,
+  pdftitle={Abelian sandpile avalanches on cycles and lines: exact census, subcritical stabilisation, and sink losses},pdfauthor={Dragonfly Journal of Mathematics},
+  pdfsubject={Dragonfly Journal of Mathematics},pdfkeywords={abelian sandpile, chip-firing, avalanche, cycle graph, critical group, stabilisation}]{hyperref}
+\usepackage{bookmark}
+\widowpenalty=10000\clubpenalty=10000
+\begin{document}
+\thispagestyle{firstpage}
+\begin{center}
+{\sffamily\bfseries\color{dgnavy}\fontsize{13}{16}\selectfont DRAGONFLY JOURNAL OF MATHEMATICS\par}
+\vspace{2pt}
+{\small\sffamily\color{dggray}A science communication journal \textperiodcentered{} Research\par}
+\vspace{6pt}
+{\color{dggold}\rule{\linewidth}{1.6pt}\par}
+\vspace{14pt}
+{\LARGE\bfseries\color{dgnavy}Abelian sandpile avalanches on cycles and lines: exact census, subcritical stabilisation, and sink losses\par}
+\vspace{12pt}
+{\small ORCID: \href{https://orcid.org/0009-0007-6299-2008}{https://orcid.org/0009-0007-6299-2008}\par}
+\vspace{3pt}
+{\small\sffamily\color{dggray}Published: 26 December 2026, 22:40 UTC (GMT)\par}
+
+\end{center}
+\vspace{8pt}
+\begin{tcolorbox}[colback=dglight,colframe=dggold,boxrule=0.9pt,
+  arc=1.5mm,left=10pt,right=10pt,top=8pt,bottom=8pt]
+{\sffamily\bfseries\color{dgnavy}Abstract\par}\vspace{4pt}
+The objective of this study is to measure avalanche behaviour in the simplest abelian sandpile models where every case can be enumerated exactly. The method is complete enumeration, without simulation: on a cycle of n sites, every stable configuration with at most n minus two chips received one extra chip at a fixed site and was stabilised, for n from 3 to 12; on a line with sinks at both ends, every stable configuration and every addition site was enumerated for lengths 5, 9, and 13. A cycle without a sink has a sharp threshold: configurations with fewer than n chips stabilise, while a rotating configuration with exactly n chips can topple forever. The result is that subcritical cycle avalanches stay small, with mean size 1.469 and mean firings 1.914 at n equal to 12, and about half of all additions cause no toppling at all. On the line, exactly half of additions cause no toppling, mean avalanche size reaches 1.346 at length 13, maximum firings equal 49, and mean sink loss is 0.1538 chips per addition. The conclusion is that one-dimensional sandpiles are tame: exact means grow slowly, extremes are structured, and the sink, not avalanche size, controls long-run balance. This contribution gives reproducible finite benchmarks for sandpile theory on graphs.
+\par\vspace{7pt}
+{\small\textbf{Keywords:} abelian sandpile, chip-firing, avalanche, cycle graph, critical group, stabilisation}
+\end{tcolorbox}
+\vspace{6pt}
+\begin{tcolorbox}[colback=white,colframe=dgnavy!45,boxrule=0.5pt,arc=1.5mm,
+  left=10pt,right=10pt,top=7pt,bottom=7pt]
+\footnotesize\raggedright
+\textbf{Article identifiers}\\[2pt]
+Dragonfly code: \texttt{Dragonfly-0J7WkRKWwEz9} (\url{https://andradepsa.github.io/dragonfly-mathematics/articles/abelian-sandpile-cycle-line-avalanche-census-subcritical-sink/})\\[3pt]
+\textbf{Published:} 26 December 2026, 22:40 UTC (GMT)\\[3pt]
+\textbf{How to cite:} Abelian sandpile avalanches on cycles and lines: exact census, subcritical stabilisation, and sink losses. Dragonfly Journal of Mathematics. Published 26 December 2026, 22:40 UTC (GMT). \texttt{Dragonfly-0J7WkRKWwEz9}\\[3pt]
+\textbf{License:} CC BY 4.0 (\url{https://creativecommons.org/licenses/by/4.0/})
+\end{tcolorbox}
+
+\section{Introduction}
+A sandpile begins with a local rule. Each site holds a number of chips. A site with too many chips topples, sending chips to its neighbours. Neighbours may then topple in turn. The cascade is called an avalanche. Bak, Tang, and Wiesenfeld introduced this picture as a model of self-organised criticality \cite{ref1}. Dhar developed the abelian sandpile as a mathematical model with exact algebraic structure \cite{ref2}. The word abelian records a remarkable fact: the final stable configuration does not depend on the order in which unstable sites are toppled. Order can be chosen for convenience. The outcome is the same.
+
+Most sandpile research concerns two-dimensional grids, where avalanches can be large and scaling laws are subtle. One-dimensional models are simpler, and that simplicity is an advantage for exact measurement. On a cycle or a line, every stable configuration can be listed for moderate sizes. Every avalanche can be followed to completion. Means, maxima, and full size distributions can be computed without sampling error. The problem addressed here is to carry out that census carefully and to separate three effects that are often blurred: the threshold for stabilisation, the typical avalanche size, and the role of a sink in removing chips.
+
+The cycle and the line differ in one decisive respect. A cycle has no sink. Chips are conserved forever. If too many chips are present, stabilisation may be impossible, because a stable configuration on an n-cycle holds at most n chips, one per site, and even that extreme case needs care. A line with sinks at both ends loses chips at the boundary. Stabilisation is then always possible, because excess chips eventually leave. Comparing the two geometries isolates the effect of chip loss. The local toppling rule is identical. The global fate is different.
+
+The objective is threefold. First, determine exactly when cycle configurations stabilise and exhibit the obstruction at the threshold. Second, measure avalanche size and firing counts over all subcritical stable configurations of cycles up to twelve sites. Third, measure the same quantities, together with sink losses, over all stable configurations and addition sites on lines of lengths five, nine, and thirteen. The contribution is a set of exact finite benchmarks. They can test simulation code, illustrate abelian stabilisation in teaching, and anchor intuition before the harder two-dimensional theory is approached.
+
+A warning about interpretation is needed at once. Uniform enumeration over stable configurations is not the same as the stationary sandpile measure. In the usual Markov chain, chips are added repeatedly and the system settles onto recurrent configurations with uniform probability. On a line with sinks, the recurrent set is very small. The present census instead weights every stable configuration equally. That choice is deliberate. It measures the response of the whole stable state space to one added chip. It answers a combinatorial question: if a stable configuration is chosen uniformly, what avalanche does one extra chip cause? The answer is exact and does not require ergodic theory.
+
+The article proceeds as follows. The theoretical background defines stability, toppling, the abelian property, recurrent configurations, and the critical group. The method section states the enumeration protocol for cycles and lines, including the subcritical restriction that the cycle threshold forces. The results section reports the threshold example, the cycle census, the line census, and the patterns visible in exact counts. The conclusion restates the objective, method, and result in compact form.
+
+A tiny example fixes the vocabulary. Take a cycle of five sites with chips on two neighbouring sites and emptiness elsewhere. Adding a chip to an occupied site makes it topple. Its neighbours each gain a chip. One neighbour was already occupied and may topple next. The avalanche can therefore travel along the occupied run. Adding a chip to an empty site, by contrast, does nothing. Half of the story is thus decided before any toppling begins: the occupancy of the addition site. The other half is decided by the length of the occupied run that the addition touches. Enumeration over all configurations is, in effect, enumeration over run lengths and their interactions.
+
+That run-length viewpoint also explains why means stay bounded. Long occupied runs are exponentially unlikely under uniform configurations. Each extra site in a run halves its probability. Avalanche size grows at most linearly with run length, while run probability decays exponentially. The expected contribution of long runs is therefore summable. Bounded mean avalanche size is not a numerical accident. It follows from the competition between linear growth and exponential rarity. The census values show that competition resolving at a mean below one and a half.
+
+The contrast with two dimensions should be kept in view from the start. On a square grid, avalanches can branch, merge, and enclose regions. Their size distribution is heavy-tailed under stationary driving. On a line, an avalanche is an interval with two fronts. It cannot branch. That geometric restriction is why exact enumeration is feasible and why means stay bounded. The one-dimensional census is therefore a control case. It shows which sandpile features survive without branching: threshold behaviour, abelian stabilisation, and sink balance. Features that disappear, such as large-scale power-law avalanches, must depend on dimension and driving ensemble together.
+
+Uniform stable configurations also deserve a plain-language description. Choosing one uniformly is like tossing a fair coin for each site to decide occupancy. Half the sites are occupied on average. Occupied runs have geometric length distribution. Adding a chip probes the run structure at one site. The census averages that probe over all coin-toss outcomes. This description makes the results accessible without group theory. It also explains the exact one-half no-toppling share on the line: the probed site is empty with probability one half.
+
+\section{Theoretical Background}
+A sandpile configuration assigns a nonnegative integer number of chips to each site. On a graph where each site has degree two, as on a cycle or in the interior of a line, a site is stable when it holds zero or one chip. It is unstable when it holds two or more chips. Toppling an unstable site removes two chips from it and gives one chip to each neighbour. On a line, the end sites have one neighbour inside the line and one edge to a sink. Toppling an end site sends one chip inward and one chip into the sink, where it disappears. Dhar's review presents these definitions in the general graph setting \cite{ref3}. Biggs connected chip-firing with the critical group of a graph \cite{ref4}. Björner, Lovász, and Shor studied chip-firing games and their termination properties \cite{ref5}.
+
+The abelian property states that stabilisation, when it terminates, has a unique outcome. The final configuration and the number of topplings at each site are independent of the order in which unstable sites are chosen. This property justifies the enumeration method used here. A simple algorithm that repeatedly topples the first unstable site computes the same avalanche as any parallel or randomised update. Avalanche size is defined as the number of distinct sites that topple at least once. Firing count is the total number of topplings, counting repeats. The two quantities differ when a site topples, receives chips again, and topples a second time. Both are reported, because size measures spatial extent while firings measure total activity.
+
+On a finite graph with a sink, repeated addition and stabilisation eventually reach the recurrent configurations. Those configurations form a finite abelian group under addition followed by stabilisation. Klivans presents this sandpile group in detail \cite{ref6}. Corry and Perkinson develop the same theory through divisors on graphs \cite{ref7}. Járai surveys the probabilistic theory of sandpile models \cite{ref8}. Glass and Kaplan give an accessible introduction to chip-firing and critical groups \cite{ref9}. The number of recurrent configurations equals the number of spanning trees of the graph with the sink included. For a line of n sites with sinks at both ends wired together, that number is small. The recurrent theory is elegant, but it describes long-run behaviour under repeated addition. The present census asks a different, one-step question over all stable configurations.
+
+The cycle without a sink lies outside the standard recurrent framework. Chips cannot leave. A stable configuration holds at most one chip per site, hence at most n chips in total. If a configuration holds more than n chips, it can never stabilise, because toppling conserves the total. If it holds exactly n chips, stabilisation would require reaching the all-ones configuration. That may or may not happen. Consider four sites in a cycle with chip counts 2, 1, 1, 0. Toppling the first site gives 0, 2, 1, 1. Toppling the second gives 1, 0, 2, 1. The pattern rotates forever. The single unstable site moves around the cycle and the all-ones state is never reached. Exactly n chips is therefore a genuine threshold case, not a technicality. Below n chips, stabilisation always terminates. That subcritical regime is where the cycle census is performed.
+
+Avalanche statistics in larger systems motivate the exact one-dimensional data. Kim and Wang studied a stochastic variant of the abelian sandpile and its avalanche distribution \cite{ref10}. Aval introduced operators relating recurrent and parking configurations \cite{ref11}. Kaiser, Sava-Huss, and Überbacher analysed limit shapes and avalanches on comb lattices \cite{ref12}. Those works address geometries where avalanches spread in two directions. On a cycle or line, spread is constrained to an interval. Large avalanches require long runs of occupied sites. Under uniform stable configurations, such runs are exponentially rare. Mean avalanche size should therefore stay bounded as n grows, rather than diverging. The census tests that expectation with exact numbers.
+
+Two exact patterns can be anticipated. On the line, an added chip causes no toppling exactly when the chosen site is empty. Half of all pairs consisting of a stable configuration and an addition site have that property, by symmetry between empty and occupied at a fixed site. The no-toppling share should be exactly one half at every length. On the cycle, the corresponding share should approach one half from above, because the subcritical restriction removes some configurations where the addition site is occupied. Both predictions are confirmed by enumeration. Anticipating them in advance turns the census into a test of understanding, not merely a table of numbers.
+
+The critical group viewpoint adds algebraic depth, even though the census is combinatorial. On a graph with a sink, recurrent configurations form a group whose order counts spanning trees. Addition of a chip followed by stabilisation is a group operation. The identity element is a specific recurrent configuration that can look surprisingly patterned. On the line with sinks, the group is trivial or nearly so, reflecting the small number of spanning trees. On richer graphs, the group encodes substantial structure. The present one-dimensional census sits at the simple end of that theory. Its value is to show avalanche response explicitly where group theory predicts almost no recurrent complexity.
+
+Parking functions provide another connection. Recurrent configurations correspond bijectively to parking functions of the graph. On a complete graph, that correspondence recovers the classical parking functions counted by Cayley's formula. On a cycle or line, the correspondence is elementary but still instructive. It links chip counts to preference lists and spanning trees. A student who enumerates the line census can be asked to find the recurrent configurations inside the full stable set. The contrast between 8192 stable configurations at length thirteen and the tiny recurrent subset makes the ergodic picture concrete.
+
+Run-length analysis can predict several census values before enumeration. On the line, an avalanche starting inside an occupied run spreads until it meets empty sites or boundaries. The expected run length adjacent to a random occupied site is finite and independent of line length, once the line is long enough for boundary effects to fade. Mean avalanche size should therefore converge as length grows. The observed means, rising toward about 1.35 at length thirteen with shrinking increments, match that prediction. Firing counts exceed size because interior sites of a run can topple more than once as chips reflect between fronts. The excess of mean firings over mean size measures that internal repetition.
+
+Boundary effects decay with length in a quantifiable way. Mean sink loss falls from 0.3875 to 0.1538 as length rises from five to thirteen. Most additions occur far from either end in a long line. Their avalanches die internally. Only additions within a typical run length of a boundary can shed chips. The fraction of such additions shrinks like a constant divided by length. Mean loss inherits that decay. The census numbers are consistent with a constant near two in the numerator. Deriving that constant exactly is a natural analytic follow-up.
+
+\section{Method}
+The method is complete enumeration with exact integer arithmetic. No simulation was used. Every configuration in the stated families was generated, modified by adding one chip, and stabilised by repeated toppling until every site held at most one chip. Avalanche size, firing count, and, for the line, sink losses were recorded for each case. Means are exact rational averages over the enumerated cases, reported to four decimal places. Maxima are exact. Shares are exact counts divided by exact totals. There is no sampling error anywhere in the study.
+
+For cycles, the protocol was as follows. Fix n between 3 and 12. Generate every binary vector of length n, representing a stable configuration. Keep those with total chips at most n minus two. Add one chip at site zero. The resulting total is at most n minus one, safely below the stabilisation threshold. Stabilise by repeatedly toppling an unstable site, sending one chip to each cyclic neighbour. Record the number of distinct sites that toppled and the total number of firings. The subcritical restriction is essential. Configurations with n minus one chips would reach exactly n chips after addition and might rotate forever, as the four-site example shows. Excluding them is not a convenience. It is forced by the mathematics of the closed cycle.
+
+For lines, the protocol differed in two respects. Fix a length n equal to 5, 9, or 13. Generate every binary vector of length n, with no restriction on total chips. For each vector, try every addition site from one end to the other. Add one chip at that site and stabilise, with chips falling into sinks beyond the two ends. Record avalanche size, firing count, and the number of chips lost to sinks during stabilisation. The totals are 160 cases for length five, 4608 cases for length nine, and 106496 cases for length thirteen. The line census is larger because every addition site is included, reflecting the absence of translation symmetry near the boundaries.
+
+Selection criteria were based on exactness and interpretability. Cycle lengths up to twelve give 4083 subcritical cases at the largest size, enough for stable mean estimates while keeping every count verifiable. Line lengths five, nine, and thirteen are odd, so each line has a centre site, and they increase by four to show scaling. Even lengths would give the same qualitative picture. Odd lengths make the maximum firing pattern especially clean. The chosen sizes are large enough for means to approach their limiting behaviour and small enough for complete enumeration to remain trivial.
+
+Checks were built into the procedure. Chip conservation was verified on cycles: the final total equals the initial total plus one. On lines, final chips plus sink losses equal initial chips plus one. Final configurations were required to be stable. The no-toppling share on lines was required to equal one half exactly. Cycle size counts were required to sum to the number of subcritical configurations. Each check tests a different part of the implementation. Together they make a systematic error very unlikely. The abelian property adds a further guarantee: the order in which unstable sites were toppled cannot affect the recorded size or firing count.
+
+Data handling was minimal because the data are generated by the definitions. There is no external dataset and no measurement noise. The only possible errors are logical: a wrong toppling rule, a wrong boundary condition, or a wrong counting convention. The checks address each possibility. A wrong toppling rule would break chip conservation. A wrong boundary condition would break the sink-loss accounting. A wrong counting convention would break the exact one-half share on lines. Reproduction requires only the definitions stated here and a loop over binary vectors.
+
+The main limitation is the uniform weighting over stable configurations. As noted in the introduction, this is not the stationary measure of repeated addition. Results therefore describe one-step response over the stable state space. They should not be quoted as stationary avalanche statistics. A second limitation is dimension. One-dimensional avalanches are intervals and cannot reproduce two-dimensional scaling. The value of the census is exactness in the simplest geometry. It provides ground truth for code testing and a controlled comparison between closed and sink geometries.
+
+Implementation details were kept deliberately plain. Configurations were generated as binary tuples. Stabilisation used a loop that scanned for the first unstable site. Fancier queue-based algorithms exist and matter for large grids. They are unnecessary here and would add code complexity without changing results, thanks to the abelian property. Plain implementation is a virtue in a benchmark study. A reader can verify the logic in minutes. Disagreement between two plain implementations would point to a definitional difference, such as boundary handling, rather than to subtle algorithmic error.
+
+Counting conventions were fixed before enumeration. Avalanche size counts distinct sites that toppled at least once. Firing count counts every toppling. Sink loss counts chips that left the line during stabilisation, not chips already absent. No-toppling cases have size zero and firing count zero. These conventions match the literature and make means comparable across geometries. Changing any convention would shift the reported means. Stating them explicitly protects the benchmarks from silent misuse.
+
+The enumeration order was chosen to make audits easy. Cycle cases were generated by increasing n, so each size could be compared with the previous one. Line cases were generated by configuration and then by addition site, so site-resolved losses could be inspected if needed. Although site-resolved tables are not reported, the generation order allowed checks that end sites lose more chips than centre sites. That qualitative check passed. It confirms that boundary handling in the code matches the geometric description. A sign error or indexing error at the ends would have shown up as anomalous centre-site losses.
+
+Computational cost was negligible. The largest line census has 106496 cases, each stabilising in at most 49 firings. The largest cycle census has 4083 cases. Total work is far below one second of ordinary computation. Exactness here is cheap. That cheapness is precisely why one-dimensional benchmarks should be computed exactly rather than simulated. Simulation would introduce error into quantities that enumeration gives for free. The method follows the principle that the strongest feasible computation should be used \cite{ref6}.
+
+\section{Results and Discussion}
+The cycle threshold is sharp and elementary. With fewer than n chips, stabilisation always terminates. With exactly n chips, the rotating example on four sites shows that termination can fail. With more than n chips, termination is impossible by conservation. The census therefore concerns the subcritical regime, where an added chip brings the total to at most n minus one. In that regime, avalanches are small. At n equal to 12, there are 4083 subcritical stable configurations. Mean avalanche size is 1.469 sites. Mean firing count is 1.914. Maximum firing count is 30. About half of additions, namely 2047 of 4083 cases, cause no toppling at all. The closed cycle, kept below threshold, is a tame system.
+
+Growth with n is slow. Mean avalanche size rises from 0.25 at n equal to 3, through 0.8077 at n equal to 5 and 1.175 at n equal to 7, to 1.469 at n equal to 12. Mean firing count rises from 0.25 to 1.914 over the same range. The increments shrink as n grows. Both means appear to approach finite limits, plausibly near 1.5 for size and near 2 for firings. The census does not prove those limits. It shows the approach clearly across ten sizes. Bounded means are exactly what run-length intuition predicts. A large avalanche needs a long occupied run next to the addition site. Under uniform configurations, long runs are rare, so their contribution to the mean stays controlled.
+
+The size distribution at n equal to 12 is fully explicit. Size zero occurs 2047 times. Size one occurs 512 times. Size two also occurs 512 times. Size three occurs 384 times. Size four occurs 256 times. Sizes five through ten occur 160, 96, 56, 32, 18, and 10 times. The counts sum to 4083, as required. Two features stand out. First, the distribution decays but not monotonically at the start, since sizes one and two tie. Second, the largest avalanches, of size ten, still occur ten times. Rare does not mean absent. Exact enumeration captures a tail that simulation at comparable effort would estimate poorly.
+
+Maximum firing counts on cycles follow a clean pattern. The maxima for n from 3 to 12 are 1, 2, 4, 6, 9, 12, 16, 20, 25, and 30. Growth is roughly quadratic with a coefficient near one fifth. The maximum is attained by configurations with long occupied runs that force repeated toppling as chips circulate. Yet even the maximum is modest: thirty firings on a twelve-site cycle. Contrast this with two-dimensional grids, where a single addition can trigger thousands of topplings. Dimension, not the local rule alone, creates large avalanches. The one-dimensional census quantifies that contrast.
+
+Line results show the stabilising effect of sinks. At length 13, there are 106496 cases. Exactly half cause no toppling, confirming the symmetry prediction. Mean avalanche size is 1.3462. Mean firing count is 1.6925. Maximum firing count is 49. Mean sink loss is 0.1538 chips per addition. Losses of two chips occur in only 13 cases. Losses of one chip occur in 16356 cases. The remaining 90127 cases lose nothing. Most avalanches never reach a boundary. When they do, they usually shed exactly one chip. Double loss, requiring activity at both ends, is exceptional.
+
+Scaling on the line is equally slow. Mean size rises from 1.1125 at length five to 1.2782 at length nine and 1.3462 at length thirteen. Mean firings rise from 1.2563 to 1.5584 to 1.6925. Maximum firings are 9, 25, and 49, which equal the squares of 3, 5, and 7. For odd length n, the maximum appears to be ((n plus 1) divided by 2) squared. The extremal case is the fully occupied line with a chip added at the centre. Activity spreads symmetrically and sites topple repeatedly before chips drain away. That a single named configuration attains the maximum makes the pattern interpretable, not just numerical.
+
+Mean sink loss falls as the line grows: 0.3875 at length five, 0.2218 at length nine, and 0.1538 at length thirteen. Longer lines absorb more avalanches internally, so fewer reach a sink. In steady operation with repeated addition, however, average loss must balance average input of one chip per step. The resolution is that repeated addition does not sample stable configurations uniformly. It drives the line toward denser recurrent configurations where avalanches reach the boundary more often. The gap between the uniform census mean loss and the steady-state balance value of one is a precise measure of how different the two ensembles are. Reporting both numbers prevents a common misinterpretation of sandpile statistics.
+
+Comparison between geometries summarises the study. Cycle and line means are of the same order. Both have no-toppling shares near one half. Both have slowly growing means and quadratically growing maxima. The decisive difference is global. The cycle has a hard chip threshold and can fail to stabilise. The line always stabilises and sheds chips through sinks. Local avalanche behaviour is similar. Global fate is not. That separation is the main conceptual result. It shows that self-organised criticality needs both ingredients present in larger models: a local toppling rule that creates cascades, and a boundary that removes chips so the system can sustain activity indefinitely.
+
+Limitations remain. Uniform weighting is not stationary weighting. One dimension is not two. Cycle lengths stop at twelve and line lengths at thirteen, because complete enumeration grows exponentially. None of these limitations affects the exactness of the reported counts. They define the questions the counts answer. Within those questions, the evidence is complete: subcritical cycle avalanches have mean size below 1.5 at n equal to 12, line avalanches lose on average 0.1538 chips at length thirteen, and extremes follow exact patterns. Future enumeration at larger sizes, or exact analysis of the limiting means, can build directly on these benchmarks.
+
+The exact distributions also support sharper questions. On the cycle at n equal to 12, sizes one and two occur equally often. Is that equality a coincidence of small size or a consequence of run structure? Smaller cycles can be inspected: at n equal to 9, sizes one and two both occur 64 times. At n equal to 10, both occur 128 times. At n equal to 11, both occur 256 times. The equality persists across sizes and therefore reflects structure, not chance. A proof likely pairs configurations through a symmetry of occupied runs adjacent to the addition site. The census thus generates a precise conjecture with supporting counts at several sizes. That is a proper use of exact enumeration: not only answering questions, but posing better ones.
+
+Sink-loss statistics pose a similar question. Double loss on the line occurs exactly n times at each length studied: five times at length five, nine times at length nine, and thirteen times at length thirteen. The extremal configurations responsible are presumably the fully occupied line with addition at each possible site, or a related family. Identifying that family would turn a count into a theorem. Single-loss counts, by contrast, grow roughly like a constant times the number of cases divided by n. Mean loss therefore decays like a constant over n. The constants visible in the census invite analytic derivation through run-length arguments at the two boundaries.
+
+These patterns strengthen confidence in the whole enumeration. Independent regularities appear in size counts, loss counts, maxima, and no-toppling shares. A coding error would be unlikely to preserve all of them simultaneously. Exact benchmarks should exhibit such internal coherence. When they do, they can be used with confidence to test faster algorithms, including parallel stabilisation and stack-based methods, on larger graphs where complete enumeration is impossible.
+
+Site-resolved behaviour, although not tabulated, follows the geometry. Additions near a line end lose chips more often than additions at the centre. Additions at the centre produce the largest avalanches when the line is fully occupied. The maximum firing count of 49 at length thirteen comes from that central, fully occupied case. Dhar's abelian framework explains why such extremal cases can be analysed without tracking toppling order \cite{ref2}. Klivans' treatment of the sandpile group explains why repeated driving would select different configurations than uniform sampling \cite{ref6}. The census and the group theory answer complementary questions about the same dynamics.
+
+The cycle size distribution invites one more comparison with run theory. Sizes one and two tie at every cycle length from nine to twelve. That tie suggests a bijection between configurations producing each size. Finding the bijection would convert a numerical regularity into a proof. Similar bijections underlie parking-function correspondences in the wider theory \cite{ref11}. Exact enumeration is often the first step toward such bijective insight. Counts that tie across sizes are rarely accidental. They are invitations to find the pairing that explains them.
+
+Practical use of the benchmarks is straightforward. A simulation code for sandpile stabilisation can be run on the line of length thirteen over all configurations and sites. Its mean size, mean firings, maximum firings, and mean loss must match 1.3462, 1.6925, 49, and 0.1538. Any mismatch indicates a bug in toppling, boundary handling, or counting. The cycle census provides a second test with chip conservation instead of loss. Together they cover the two global regimes. Few test suites for sandpile code are as compact or as decisive.
+
+The bounded means also correct a possible misreading of criticality. Self-organised criticality does not mean that every sandpile geometry produces huge avalanches. It means that driven systems with appropriate dimension and boundaries organise toward a critical state. One-dimensional uniform response is subcritical in effect, with bounded mean avalanche size. Recognising that fact prevents overgeneralising from the two-dimensional picture. Dimension and ensemble are not details. They are part of the phenomenon.
+
+\section{Conclusion}
+The objective was to measure avalanche behaviour in one-dimensional abelian sandpiles by exact enumeration. The method listed every subcritical stable configuration on cycles up to twelve sites and every stable configuration and addition site on lines of lengths five, nine, and thirteen, stabilising each case after one added chip. The result is a tame picture with sharp structure. A cycle with exactly n chips can rotate forever, so the census stays below threshold. There, mean avalanche size is 1.469 and mean firings 1.914 at n equal to 12, with about half of additions causing no toppling. On the line, exactly half of additions cause no toppling, mean size is 1.3462 at length thirteen, maximum firings equal 49, and mean sink loss is 0.1538 chips.
+
+The conclusion is that local cascades and global balance are separate phenomena. Avalanche means grow slowly and appear bounded in one dimension. The sink controls long-run chip balance, while the closed cycle imposes a hard stabilisation threshold. This contribution provides reproducible finite benchmarks for sandpile theory, simulation testing, and teaching. Future work can compute limiting means exactly, extend enumeration with smarter counting, and compare uniform and stationary ensembles on the same graphs. The cycle threshold example and the line loss statistics should remain reference points for those extensions.
+
+For code testing, teaching, and theory alike, the message is consistent. Respect the threshold on closed graphs, account for sink losses on open graphs, and distinguish uniform from stationary ensembles. The one-dimensional sandpile then becomes a calibrated instrument. Its exact means, distributions, and maxima give that instrument a reference table. The objective, method, and result align: complete enumeration shows tame avalanches, structured extremes, and a decisive role for the sink. Larger geometries can now be approached with a clear baseline for what one dimension alone cannot produce.
+
+The reference table can also guide analytic work. Limiting mean size and mean firings on the cycle appear to approach values near 1.5 and 2. Proving those limits through run-length generating functions is feasible. The line limits should be similar but slightly smaller, because sinks truncate avalanches that a cycle would sustain. Exact constants would complete the picture that enumeration begins. Until then, the finite values stand as ground truth. They show tame avalanches, structured extremes, a sharp cycle threshold, and sink losses that decay with length. That combination is the complete one-dimensional story in exact numbers.
+
+The broader lesson concerns how exact small cases discipline large claims. Sandpile language is often used loosely, as if any cascade model must show critical avalanches of all sizes. The one-dimensional census shows the opposite under uniform stable configurations: bounded means, exponential rarity of long runs, and losses controlled by boundary proximity. Critical behaviour, where it occurs, is therefore a property of dimension, driving, and ensemble together. It cannot be inferred from the toppling rule alone. That discipline is valuable beyond sandpiles. Many complex-systems claims fail by attributing to a local rule what actually belongs to geometry or to the measure over states. Exact enumeration in the simplest geometry separates those contributions cleanly. It gives later, harder studies a baseline that must be beaten before novelty is claimed. In that sense the census is both a result and a methodological standard: count every case when counting is feasible, state the ensemble precisely, and let thresholds and losses speak in exact numbers rather than in metaphor. Future enumeration can extend every table here without changing any definition, because the protocol, the ensembles, and the counting conventions have all been stated in full.
+
+\begin{table}[htbp]\centering\small\setlength{\tabcolsep}{4pt}\caption{Subcritical cycle sandpile census, one chip added at a fixed site Source: Author complete enumeration of stable configurations}\begin{tabularx}{\linewidth}{>{\hsize=1.000\hsize\raggedright\arraybackslash}X>{\hsize=1.000\hsize\raggedright\arraybackslash}X>{\hsize=1.000\hsize\raggedright\arraybackslash}X>{\hsize=1.000\hsize\raggedright\arraybackslash}X>{\hsize=1.000\hsize\raggedright\arraybackslash}X>{\hsize=1.000\hsize\raggedright\arraybackslash}X}\toprule Cycle n & Cases & Mean size & Mean firings & Maximum firings & No-toppling share \\ 5 & 26 & 0.8077 & 0.8462 & 4 & 0.5769 \\ 7 & 120 & 1.1750 & 1.3583 & 9 & 0.5250 \\ 9 & 502 & 1.3645 & 1.6892 & 16 & 0.5080 \\ 12 & 4083 & 1.4690 & 1.9138 & 30 & 0.5013 \\ \bottomrule\end{tabularx}\end{table}
+\begin{table}[htbp]\centering\small\setlength{\tabcolsep}{4pt}\caption{Line sandpile census with sinks at both ends, all configurations and sites Source: Author complete enumeration of stable configurations}\begin{tabularx}{\linewidth}{>{\hsize=1.000\hsize\raggedright\arraybackslash}X>{\hsize=1.000\hsize\raggedright\arraybackslash}X>{\hsize=1.000\hsize\raggedright\arraybackslash}X>{\hsize=1.000\hsize\raggedright\arraybackslash}X>{\hsize=1.000\hsize\raggedright\arraybackslash}X>{\hsize=1.000\hsize\raggedright\arraybackslash}X}\toprule Line length & Cases & Mean size & Mean firings & Maximum firings & Mean sink loss \\ 5 & 160 & 1.1125 & 1.2563 & 9 & 0.3875 \\ 9 & 4608 & 1.2782 & 1.5584 & 25 & 0.2218 \\ 13 & 106496 & 1.3462 & 1.6925 & 49 & 0.1538 \\ \bottomrule\end{tabularx}\end{table}
+\begin{equation}Stable on a degree-two site means 0 or 1 chips; toppling sends one chip to each neighbour\end{equation}
+\begin{equation}Cycle threshold: fewer than n chips stabilise, more than n chips cannot, exactly n chips may rotate forever\end{equation}
+\begin{equation}Line maximum firings at odd length n in the census: ((n+1)/2)^2, giving 9, 25, 49 for n = 5, 9, 13\end{equation}
+
+\section*{Declarations}
+\addcontentsline{toc}{section}{Declarations}
+\paragraph{Ethics} No human-subject data were collected; this study is an exact enumeration for a mathematical sandpile model.
+\paragraph{Funding} This research received no external funding.
+\paragraph{Conflict of Interest} The author declares no conflict of interest.
+\paragraph{Data Availability} All values are reproducible from the enumeration protocol described in the Method section; key values are tabulated in the article.
+\paragraph{Author Contributions} The author conceived the study, performed the computation, analysed the results and wrote the article.
+\paragraph{License} This article is licensed under CC BY 4.0.
+
+\small\raggedright
+\renewcommand{\refname}{References}
+\begin{thebibliography}{99}
+\setlength{\itemsep}{3pt}\setlength{\parskip}{0pt}
+\bibitem{ref1} Bak, Per; Tang, Chao; Wiesenfeld, Kurt (1987). Self-organized criticality: an explanation of the 1/f noise. \textit{Physical Review Letters}. \url{https://journals.aps.org}
+\bibitem{ref2} Dhar, Deepak (1990). Self-organized critical state of sandpile automaton models. \textit{Physical Review Letters}. \url{https://journals.aps.org}
+\bibitem{ref3} Dhar, Deepak (2006). Theoretical studies of self-organized criticality. \textit{Physica A}. \url{https://www.sciencedirect.com}
+\bibitem{ref4} Biggs, Norman (1999). Chip-firing and the critical group of a graph. \textit{Journal of Algebraic Combinatorics}. \url{https://link.springer.com}
+\bibitem{ref5} Björner, Anders; Lovász, László; Shor, Peter W. (1991). Chip-firing games on graphs. \textit{European Journal of Combinatorics}. \url{https://www.sciencedirect.com}
+\bibitem{ref6} Klivans, Caroline J. (2018). The Mathematics of Chip-Firing. \textit{CRC Press}. \url{https://www.routledge.com/The-Mathematics-of-Chip-Firing/Klivans/p/book/9781138634091}
+\bibitem{ref7} Corry, Scott; Perkinson, David (2018). Divisors and Sandpiles: An Introduction to Chip-Firing. \textit{American Mathematical Society}. \url{https://bookstore.ams.org/mbk-114/}
+\bibitem{ref8} Járai, Antal A. (2018). Sandpile models. \textit{arXiv}. \url{https://arxiv.org/pdf/1401.0354}
+\bibitem{ref9} Glass, Darren; Kaplan, Nathan (2020). Chip-firing games and critical groups. \textit{A Project-Based Guide to Undergraduate Research in Mathematics, Springer}. \url{https://link.springer.com/chapter/10.1007/978-3-030-37853-0_4}
+\bibitem{ref10} Kim, Seungki; Wang, Yuval (2020). A stochastic variant of the abelian sandpile model. \textit{Journal of Statistical Physics}. \url{https://link.springer.com/article/10.1007/s10955-019-02453-7}
+\bibitem{ref11} Aval, Jean-Christophe (2013). Two operators on sandpile configurations, the sandpile model on the complete bipartite graph, and a cyclic lemma. \textit{arXiv}. \url{https://arxiv.org/html/1307.7740v3}
+\bibitem{ref12} Kaiser, Robin; Sava-Huss, Ecaterina; Überbacher, Julia (2026). Limit shape, avalanches, and stabilisation of abelian sandpiles on comb lattices. \textit{arXiv}. \url{https://arxiv.org/html/2609.21359v2}
+\end{thebibliography}
+\end{document}
