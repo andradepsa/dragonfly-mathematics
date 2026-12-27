@@ -1,0 +1,310 @@
+{
+  "slug": "stationery-notebook-colour-assortment-aggregate-stockout-masking-audit-mathematics",
+  "title": "Enough Notebooks, Wrong Colours: A Stationery Stock Assortment Audit",
+  "abstract": "The objective of this article is to audit whether a stationery shop can hold enough notebooks in total yet stock the wrong colours. The method is a declared composite analysis of twelve hundred notebooks in five colours against forecast demand of eleven hundred and fifty. Stock shares are compared with demand shares colour by colour, using gaps, fill rates, stranded surplus, substitution thresholds and total variation distance. The result shows a surplus of fifty notebooks masking eighty-eight unmet requests, because blue and red run short while green, yellow and black hold one hundred and thirty-eight stranded units. Aggregate cover reaches one hundred and four point three percent, but overall fill without substitution is ninety-two point three percent. Rescuing the aggregate claim needs about seventy-three point nine percent of disappointed customers to accept another colour. Reallocating one hundred and twenty notebooks in supplier packs of twelve covers every colour within the same budget. The conclusion is that assortment audits must report colour-level fill beside totals, since enough notebooks does not guarantee the right colours for customers.",
+  "author": "Paulo Sérgio de Andrade",
+  "orcid": "0009-0007-6299-2008",
+  "journal": "Dragonfly Journal of Mathematics",
+  "discipline": "Mathematics",
+  "language": "en",
+  "article_type": "theoretical",
+  "bncc": "EM13MAT203",
+  "classification": [
+    "Mathematics"
+  ],
+  "keywords": [
+    "assortment audit",
+    "stock cover",
+    "fill rate",
+    "total variation distance",
+    "substitution threshold",
+    "spreadsheet budgeting"
+  ],
+  "published_at": "2026-12-27T02:34:28Z",
+  "sections": [
+    {
+      "title": "Introduction",
+      "text": "A stationery shop can look ready for the school term and still disappoint its first customers. The shelves hold twelve hundred notebooks. Expected demand is eleven hundred and fifty. A simple subtraction leaves a surplus of fifty units. That surplus sounds like safety. Yet the first family asking for a blue notebook may hear that blue has run out. The problem is not the total quantity. The problem is the assortment hidden inside the total.\n\nThis article asks a precise question about that hidden assortment. When does an aggregate stock surplus mask a colour-level shortage? The question matters because notebooks are not perfectly interchangeable. A student who needs a blue cover for one subject may reject yellow. A parent following a school list may also refuse a substitute colour. Counting every notebook as identical therefore answers a different question from the one customers ask.\n\nThe declared scenario is deliberately small and fully visible. Five cover colours are stocked before classes resume: blue, red, green, yellow and black. Stock shares follow a round supplier pattern of thirty, twenty-five, twenty, fifteen and ten percent. Forecast demand shares come from the previous term's requests and are less round. Blue attracts thirty-eight percent of expected requests. Yellow attracts only ten percent, although it holds fifteen percent of stock.\n\nThat mismatch is the object of the audit. Aggregate cover reaches one hundred and four point three percent of forecast demand. Blue cover reaches only eighty-two point four percent of blue demand. Red cover reaches ninety-six point five percent. Green, yellow and black all hold more than their forecast demand. One total therefore contains two shortages and three surpluses at the same time. Reporting only the total erases exactly the information needed for ordering.\n\nBrazilian curricular guidance treats spreadsheets, budgets and proportional reasoning as tools for real decisions [1]. International assessment frameworks likewise value interpreting quantities inside a stated context [2]. The present audit follows that spirit with a modest retail example. Every input is declared as an invented composite teaching scenario. No real shop, customer or transaction is described. The contribution is a transparent method that a class or a small retailer can recompute by hand.\n\nThe method has four moves. First, compare stock and demand colour by colour, never only in total. Second, convert the gaps into unmet demand, stranded surplus and fill rates. Third, test how much customer substitution would be needed to rescue the aggregate claim. Fourth, reallocate the same twelve hundred notebooks in supplier packs of twelve. The purchase budget does not change. Only the colour mix changes, which isolates assortment from spending.\n\nA novel element is the use of total variation distance between two share distributions. That distance summarises how much of the stock sits in the wrong colours. Here it equals about ten percent of the assortment. Multiplied by twelve hundred notebooks, it points to roughly one hundred and twenty units needing reallocation. The pack-rounded solution moves exactly one hundred and twenty notebooks between colours. An abstract distance and a practical order therefore agree.\n\nThe article also states its limits early. Forecast demand is treated as fixed in the main calculation. Real demand arrives over days, with weather, payday and school-list effects. Substitution behaviour is modelled with simple rates, not observed from customers. Prices and costs are constant across colours. These simplifications are acceptable for an audit of aggregation. They would not be acceptable as a complete purchasing policy for a real chain of shops.\n\nA useful analogy is a bus with enough seats in total but no seat where a passenger can actually sit. Families travelling together need adjacent places, just as classes need matching colours. The seat count alone does not describe the service offered. Likewise, the notebook count alone does not describe the assortment offered. In both cases, the unit of service is more specific than the unit of counting. Audits should match the service unit that customers experience.\n\nThe example also separates two kinds of managerial error. A volume error buys too few notebooks overall. An assortment error buys enough notebooks in the wrong mix. Volume errors are visible in any total. Assortment errors hide inside healthy totals and therefore survive casual inspection. They are also cheaper to fix before ordering, since the budget is already sufficient. That combination of invisibility and cheap repair makes assortment audits unusually valuable for small shops.\n\nOrdering routines often reward round numbers because they feel balanced and easy to defend. Thirty percent blue, twenty-five percent red and smaller round shares for the rest look tidy on a purchase form. Tidiness, however, is not evidence. Demand shares are produced by school lists, habits and fashion, none of which promise round numbers. When a tidy supply pattern meets an untidy demand pattern, gaps appear exactly where demand peaks. The audit measures those gaps before customers discover them."
+    },
+    {
+      "title": "Theoretical Background",
+      "text": "Statistical thinking begins by asking how data were produced and what each number represents [3]. A stock total represents physical units on shelves. A demand forecast represents expected requests, each attached to a colour. Adding units across colours is valid arithmetic. Treating the sum as proof that every request can be met is a further claim. That claim needs an extra assumption about substitution. The audit makes the assumption visible instead of letting the total carry it silently.\n\nStatistical literacy includes reading a number against its denominator and its context [4]. Aggregate cover divides twelve hundred by eleven hundred and fifty. Colour cover divides each colour's stock by that colour's demand. The denominators differ, so the percentages answer different questions. One asks whether enough notebooks exist. The other asks whether the right notebooks exist. Confusing those questions is a literacy failure with a cash cost, not a mere wording slip.\n\nResearch on teaching probability and statistics stresses reasoning about variability and distribution, not only averages [5]. A colour assortment is a distribution across categories. Its shape matters as much as its total. Two assortments with identical totals can serve customers very differently. One mirrors demand shares and fills every colour. Another concentrates stock where demand is weak. The total cannot distinguish those cases, while the share distribution can.\n\nWork on statistical thinking also emphasises moving between data, context and conclusion [6]. In this setting, the context includes school lists and subject colour conventions. Those conventions make demand lumpy by colour. A mathematics notebook may be requested in blue by many classes at once. The lumpiness is not noise to be averaged away. It is the structure that ordering must respect. Ignoring it converts a solvable mix problem into avoidable stockouts.\n\nClassroom statistics reform has long argued for data and concepts before formulas [7]. The formulas here are elementary: differences, ratios, percentages and one distance between distributions. Their power comes from choosing the right comparison. A fill rate by colour is more informative than a single cover percentage. A stranded surplus count is more informative than a net surplus. Elementary mathematics, aimed at the right unit, outperforms a sophisticated model aimed at the wrong one.\n\nGuidelines for statistics education recommend formulating questions, collecting data, analysing and interpreting in cycle [8]. The audit follows that cycle in miniature. The question concerns assortment masking. The data are declared stock and forecast demand by colour. The analysis computes gaps, fill rates, substitution thresholds and a pack-rounded reallocation. Interpretation returns to the shop counter, where a refused colour becomes either a substitution, a lost sale or a return visit.\n\nHandbook research on statistics education documents how learners struggle with aggregation and proportional comparison [9]. A surplus of fifty feels like a single fact. Splitting it into eighty-eight missing units and one hundred and thirty-eight stranded units feels contradictory at first. Both statements are true because they describe different partitions of the same shelves. Learning to hold both views at once is the conceptual heart of the example. It is also a routine skill in inventory work.\n\nCritical statistical literacy asks who is affected by a summary and what the summary hides [10]. Here the hidden people are customers for blue and red notebooks. They experience shortage inside a reported surplus. The shop experiences tied-up capital in yellow and black covers. A single percentage hides both experiences. Disaggregation is therefore not pedantry. It is how a summary becomes fair to the people and money behind it.\n\nInventory reasoning adds one more idea: service level is usually defined per item, not per warehouse total. A shop promising notebooks in five colours implicitly promises each colour. Measuring service only in aggregate rewards overstocking easy colours. It also punishes nobody for missing the popular colour. Per-colour fill rates correct that incentive. The minimum fill rate, eighty-two point four percent for blue, is the honest headline beside the aggregate cover.\n\nThree recognised strands thus support the audit. Statistical thinking supplies the question about representation [3]. Statistical literacy supplies the denominator discipline [4]. Statistics education research supplies the learning cycle and the warning about aggregation [8][9]. The Brazilian curriculum supplies the applied setting of spreadsheets and budgets [1]. Together they justify a small calculation with a clear decision at the end: change the mix, not the budget.\n\nProportional reasoning underlies every comparison in the audit. A share is a part divided by a whole, and two shares are comparable only when their roles are clear. Stock share describes supply composition. Demand share describes request composition. Their difference, measured in percentage points, is the basic diagnostic. Multiplying a share gap by the relevant total converts it back into units. Moving fluently between shares and units is a core mathematical competence in applied settings [1][2].\n\nDistribution thinking also warns against treating categories as interchangeable merely because they share a noun. Notebooks differ by colour, ruling, size and binding. Each attribute can create its own shortage inside an aggregate surplus. The audit isolates colour to keep the arithmetic transparent. A fuller assortment review would cross colour with ruling and size. The same gap, fill and distance calculations would then run over more cells. Complexity grows, but the logic does not change."
+    },
+    {
+      "title": "Approach",
+      "text": "The approach is a declared composite audit, not a field study. All inputs are invented for teaching and stated in full. The sample is one assortment decision: twelve hundred notebooks in five colours before a school term. Stock counts are three hundred and sixty blue, three hundred red, two hundred and forty green, one hundred and eighty yellow and one hundred and twenty black. Forecast demand totals eleven hundred and fifty notebooks. Its colour counts are four hundred and thirty-seven, three hundred and eleven, one hundred and ninety-six, one hundred and fifteen and ninety-one.\n\nSelection criteria for the scenario were simplicity and auditability. Five colours keep every calculation visible on one page. Round stock shares contrast with irregular demand shares, as supplier habits often do. A total surplus of fifty creates the masking effect under study. A larger surplus would hide the problem completely. A total deficit would make shortage obvious and uninteresting. The chosen gap is small enough to tempt a manager and large enough to compute cleanly.\n\nThe procedure has six steps. Step one computes each colour's surplus or deficit as stock minus demand. Step two sums deficits into unmet demand and surpluses into stranded stock. Step three computes fill rate per colour, capped at one hundred percent. Step four computes aggregate cover and overall fill without substitution. Step five varies the substitution rate from zero to one. Step six reallocates the same total in packs of twelve, proportional to demand.\n\nData sources are internal to the scenario, so inclusion and exclusion rules are simple. Every stocked colour is included. Every forecast request is included. Damaged units, display copies and staff purchases are excluded by declaration. Online orders are excluded because they could draw on other shops. Returns are excluded because the term has not started. These exclusions keep the audit focused on assortment. Each one is also a stated limit when applying the method elsewhere.\n\nPrices and costs enter only after the unit audit. Each notebook sells for eighteen reais and costs eleven reais. The unit margin is therefore seven reais, identical across colours. Equal margins isolate the assortment effect from pricing effects. Lost margin equals unmet demand multiplied by seven. Capital tied in stranded stock equals stranded units multiplied by eleven. A later markdown scenario cuts the selling price by one quarter for stranded colours.\n\nSubstitution is modelled as a single rate applied to disappointed customers. If half accept another colour, half of the eighty-eight unmet requests are rescued. Rescued customers draw down stranded surplus. The model assumes stranded colours are acceptable in proportion to availability. It also assumes no customer leaves over queue time or disappointment with the shop. Those assumptions favour substitution. Even under favourable assumptions, the required rate turns out to be high.\n\nThe reallocation step respects a supplier constraint: packs of twelve identical notebooks. One hundred packs make the twelve hundred total. Demand shares multiplied by one hundred packs give target packs per colour. Blue needs about thirty-eight packs, red twenty-seven, green seventeen, yellow ten and black eight. Those targets are already whole packs. The pack constraint therefore costs nothing in this scenario. That luck is reported, not assumed for other shops.\n\nAnalysis compares three states of the same budget. The first state is the original mix with no substitution. The second state keeps the original mix and adds substitution. The third state changes the mix before the term and needs no substitution. Comparing states with equal spending shows what assortment alone can buy. Sensitivity checks then move blue demand share and total demand. Each check changes one input at a time, so cause and effect stay readable [3][6].\n\nRecomputation rules were fixed before results were interpreted. Percentages use the denominator named in each sentence. Fill rates are capped at one hundred percent because excess stock cannot serve more than all demand. Surplus units are never netted against deficits in service measures. Money values use constant prices and costs across colours. Rounding is to one decimal place for percentages and whole units for notebooks. These rules prevent quiet adjustments that could flatter the original assortment.\n\nA spreadsheet implementation needs only a few columns. Columns for stock, demand, gap, absolute gap and fill rate reproduce the whole audit. A substitution column can sweep rates from zero to one in steps of five percent. A pack column divides target units by twelve and rounds to whole packs. Students can then change any input and watch the conclusion move. That interactivity is part of the method, not an optional extra [1][8]."
+    },
+    {
+      "title": "Development and Discussion",
+      "text": "The first result is a sign pattern that the total conceals. Blue stock falls seventy-seven units short of blue demand. Red falls eleven units short. Green holds forty-four units above demand. Yellow holds sixty-five above. Black holds twenty-nine above. Adding the signed gaps gives the comforting surplus of fifty. Adding only the negative gaps gives eighty-eight unmet requests. Adding only the positive gaps gives one hundred and thirty-eight stranded notebooks. All three sums describe the same shelves [4].\n\nFill rates sharpen the picture. Blue fills eighty-two point four percent of its demand. Red fills ninety-six point five percent. The other three colours fill one hundred percent, with stock to spare. Without substitution, served demand equals eleven hundred and fifty minus eighty-eight, or one thousand and sixty-two notebooks. Overall fill is ninety-two point three percent. Aggregate cover, by contrast, is one hundred and four point three percent. The gap between cover and fill is twelve percentage points of pure assortment effect.\n\nThe minimum colour fill rate deserves headline status. A customer does not experience the average shelf. A blue customer experiences eighty-two point four percent availability in expectation. Reporting the minimum beside the aggregate changes the management conversation. The question shifts from whether stock is enough to where stock is wrong. That shift is exactly what statistical literacy should produce [4][10]. It also prevents a surplus in yellow from being celebrated while blue customers leave empty-handed.\n\nShare gaps explain why the masking happens. Blue holds thirty percent of stock but faces thirty-eight percent of demand, a gap of minus eight points. Red holds twenty-five percent against twenty-seven percent of demand. Green, yellow and black each hold share above their demand share. Yellow has the largest positive gap, five points. The stock distribution is flatter than the demand distribution. Flattening feels fair when ordering, yet demand is not flat, so fairness to colours becomes unfairness to customers.\n\nConcentration measures confirm the flattening. The sum of squared demand shares is about zero point two six three. The sum of squared stock shares is zero point two two five. Demand is more concentrated than stock, mainly because blue dominates requests. Ordering in a flatter pattern than demand guarantees shortage at the peak. It also guarantees surplus in the tails. The arithmetic is unavoidable once the two distributions differ in shape. No effort at the counter can fully repair a shape error made in ordering.\n\nTotal variation distance summarises the shape error in one number. Half the sum of absolute share gaps equals about ten point zero percent. Interpreted plainly, one tenth of the assortment sits in the wrong colours. Ten percent of twelve hundred is one hundred and twenty notebooks. That figure becomes the reallocation target later. The distance also gives teachers a bridge from percentages to distribution thinking [5]. Students can compute it with a spreadsheet column of absolute differences.\n\nMoney results follow directly from unit gaps. Eighty-eight unmet requests at eighteen reais each mean one thousand five hundred and eighty-four reais of lost revenue. At seven reais of margin each, lost margin is six hundred and sixteen reais. Stranded stock ties up one hundred and thirty-eight times eleven, or one thousand five hundred and eighteen reais of capital. The shop thus loses margin and traps capital simultaneously. A net surplus of fifty units suggested neither problem.\n\nA markdown does not erase the cost. Cutting stranded colours by one quarter lowers price to thirteen reais and fifty centavos. Margin per stranded notebook falls from seven reais to two reais and fifty centavos. Selling all one hundred and thirty-eight at the reduced price yields three hundred and forty-five reais of margin. The same units at full price would yield nine hundred and sixty-six reais. The markdown path also needs extra weeks of shelf space. Discounting treats the symptom after the term's peak has passed.\n\nSubstitution can rescue part of the aggregate claim, at a price in customer goodwill. If half of disappointed customers accept another colour, unmet demand falls to forty-four. Overall fill rises to ninety-six point two percent. Stranded stock falls to ninety-four units. If three quarters accept, unmet demand falls to twenty-two and fill reaches ninety-eight point one percent. Stranded stock then equals seventy-two units. Each rescued sale still began as a refusal of the requested colour.\n\nThe substitution threshold for a strict service target is demanding. Keeping unmet demand at or below two percent of forecast means at most twenty-three disappointed customers. Starting from eighty-eight, at least sixty-five must accept a substitute. That is a substitution rate of about seventy-three point nine percent. Few school-list purchases plausibly convert at that rate. Parents often follow colour instructions from teachers. The aggregate surplus therefore depends on behaviour the shop does not control. A robust plan should not rest on it.\n\nReallocation removes the dependence on substitution. Ordering thirty-eight packs of blue, twenty-seven of red, seventeen of green, ten of yellow and eight of black keeps one hundred packs in total. Unit counts become four hundred and fifty-six, three hundred and twenty-four, two hundred and four, one hundred and twenty and ninety-six. Every colour then covers its forecast demand. Surpluses are nineteen, thirteen, eight, five and five units. The total surplus remains fifty, now spread as safety instead of stranded stock.\n\nComparing mixes shows how many units move. Blue gains ninety-six notebooks and red gains twenty-four. Green gives up thirty-six, yellow sixty and black twenty-four. Total movement into shortage colours is one hundred and twenty units. That matches the total variation calculation almost exactly. The match is not a coincidence. Moving share mass from surplus colours to deficit colours is precisely what the distance measures. Theory and order form agree, which strengthens confidence in both [3][6].\n\nBudget neutrality is the decisive practical point. Both mixes buy twelve hundred notebooks at eleven reais. Purchase cost stays thirteen thousand two hundred reais. Forecast revenue at full demand stays twenty thousand seven hundred reais. The original mix without substitution collects only nineteen thousand one hundred and sixteen reais. The difference is the one thousand five hundred and eighty-four reais of lost sales. Assortment correction is therefore free in cash terms. It costs only attention before ordering.\n\nSensitivity analysis tests how fragile these findings are. Blue stock covers blue demand only if blue demand stays at or below three hundred and sixty. At total demand of eleven hundred and fifty, that means a blue share of at most thirty-one point three percent. Forecast blue share is thirty-eight percent, far above the threshold. The blue shortage is not a rounding artefact. It would survive a substantial forecast error in the shop's favour. Robustness of this kind should be reported with every audit result [8].\n\nOther sensitivities cut the opposite way. If blue share rises to forty-one percent at the same total, blue demand reaches about four hundred and seventy-two. The blue deficit grows to roughly one hundred and twelve units. Total unmet demand rises to about one hundred and twenty-three. Overall fill falls near eighty-nine percent. If total demand grows five percent with shares unchanged, aggregate stock also becomes insufficient. Assortment error and volume error then compound. Planning needs both a mix check and a volume buffer.\n\nA transfer sensitivity shows interaction between colours. Moving thirty forecast requests from yellow to blue leaves total demand unchanged. Blue deficit rises from seventy-seven to one hundred and seven. Yellow surplus rises from sixty-five to ninety-five. Unmet demand rises to one hundred and eighteen, although the total surplus is still fifty. Aggregate indicators do not move at all in this test. Colour indicators move sharply. Any dashboard showing only totals would call the two situations identical, which they are not for customers.\n\nLimitations qualify every number above. Demand is a forecast, and real requests will differ by colour and week. Substitution rates are assumed, not measured. Equal prices and margins simplify the money calculation. Supplier packs happened to fit demand shares exactly. A real shop should update shares from recent sales, track refused requests and reorder mid-season. The audit method survives those improvements. Its inputs become better, while its comparisons stay the same. That separation of method from inputs is a strength [9].\n\nTeaching implications are immediate. Students can rebuild every table in a spreadsheet, as curricular guidance intends [1]. They can graph stock share against demand share and see the crossing pattern. They can debate whether substitution is a fair assumption. They can also price the lost margin and the markdown. The example joins proportional reasoning, percentages and budgeting in one decision. Few textbook exercises show a correct total producing a wrong conclusion so cleanly.\n\nWeekly timing would sharpen the shortage further. School demand is front-loaded into the first days of term. Blue notebooks would sell out early, while yellow stock still looked plentiful. Early stockouts are more visible and more damaging than late ones. They send families to competitors at the exact moment of list completion. A competitor who fills the whole list may keep that family all year. Assortment error therefore risks basket loss beyond the single missing notebook.\n\nRefused-request recording is the cheapest data improvement available. Each time a colour is unavailable, staff can tally the request and whether a substitute was accepted. Two weeks of tallies estimate both true demand shares and the substitution rate. Those estimates replace assumptions with observations. They also reveal demand that sales data alone can never show. Sold units describe what was available, not what was wanted. Censored demand is the quiet partner of assortment masking [3][9].\n\nSupplier behaviour can reinforce the flattening error. Representatives may promote balanced packs because they simplify warehousing. Discounts on slow colours can tempt a shop to overstock yellow or black. A discount changes unit cost, so the equal-margin assumption would need revisiting. Even then, a cheaper stranded notebook is still stranded. The correct comparison weighs discount savings against lost margin on missing blue units. In the present numbers, lost margin of six hundred and sixteen reais sets a high bar for any colour discount.\n\nEquity between customers adds a final consideration. Blue demand may come from a school serving poorer families with strict lists. Those families have the least room to buy twice or travel elsewhere. A summary that hides their shortage also hides an unequal burden. Disaggregated reporting makes the burden visible to the shop and to students discussing the case. Critical statistical literacy insists on exactly that visibility [10]. Mathematics then supports a fairer ordering decision, not only a more profitable one.\n\nComparing the three states side by side summarises the decision. Original mix without substitution fills ninety-two point three percent and strands one hundred and thirty-eight units. Original mix with half substitution fills ninety-six point two percent and strands ninety-four. Reallocated mix fills one hundred percent of forecast and leaves fifty units as distributed safety. Spending is identical in the first and third states. The middle state spends goodwill instead of money. A manager choosing among them now sees the trade-off in numbers rather than slogans."
+    },
+    {
+      "title": "Conclusion",
+      "text": "The objective of this audit was to test whether enough notebooks can still mean the wrong colours. The method compared stock assortment against forecast demand colour by colour. The result is clear: a surplus of fifty notebooks masks eighty-eight unmet requests. Blue and red run short while green, yellow and black hold stranded stock. Aggregate cover of one hundred and four point three percent coexists with overall fill of ninety-two point three percent. Enough notebooks, in total, is not the same as the right assortment.\n\nThe stationery stock audit also produced a repair that costs nothing extra. Reallocating one hundred and twenty notebooks between colours, in packs of twelve, covers every colour's demand. The same twelve hundred notebooks and the same purchase budget then serve the full forecast. Total variation distance predicted the size of that move before the pack calculation confirmed it. A distribution measure and a practical order pointed to the same correction. That agreement makes the method easy to teach and hard to dismiss.\n\nSubstitution is the weaker rescue. It needs about seventy-three point nine percent of disappointed customers to accept another colour. That rate is implausible for school-list purchases and outside the shop's control. Planning that depends on it confuses a hope with a stock policy. The contribution of this article is to make that dependence numeric. Once the threshold is visible, a manager can judge it instead of discovering it at the counter during the first week of term.\n\nTherefore, the conclusion for practice is simple: audit the assortment, not only the total. Report minimum colour fill rate beside aggregate cover. Count unmet demand and stranded surplus separately, never only their net difference. Order in shares that mirror demand, then round to supplier packs and recheck cover. These steps use elementary mathematics and a spreadsheet. They prevent lost margin, trapped capital and disappointed customers in the same move.\n\nFor teaching, the example contributes a compact case where aggregation itself is the trap. Students meet percentages with different denominators, share distributions and a distance between them. They also meet the ethical side of summaries: who is hidden by an average or a total [10]. The numbers are invented and declared, so the class can argue about assumptions freely. Changing one input and recomputing the audit is the natural follow-up exercise. Each change shows which conclusions are robust and which are fragile.\n\nIn short, the wrong colours problem is a distribution problem wearing a total as disguise. The audit method exposes it with subtraction, ratios and one distance measure. Applied before ordering, it turns a surplus that masks shortage into safety spread across colours. That is the practical and educational value of counting carefully: the right notebooks, in the right colours, for the customers who actually arrive.\n\nThe stationery assortment audit is deliberately modest in its mathematics. Subtraction finds the gaps, division finds the fill rates and one distance summarises the mix error. Modesty is a virtue here because the decision must be repeatable by a small shop or a classroom. Tools that need specialist software would not be used at ordering time. A spreadsheet with five rows is enough. The barrier is not technique but the habit of looking below the total before signing the order.\n\nFuture work could replace declared inputs with recorded refused requests from a real term. Observed substitution rates would test the threshold calculation directly. Weekly demand curves would show when each colour runs out. Price differences between colours would enrich the money analysis. None of those extensions changes the central finding about aggregation. They would only measure its size more precisely in a particular shop. The audit framework is ready for that data whenever a retailer chooses to collect it.\n\nOne sentence can carry the whole lesson for a classroom wall. Totals tell how much was bought, while distributions tell whether customers can be served. The stationery shop bought enough notebooks and still failed blue and red customers. Correcting the colours cost no extra money, only earlier attention to shares. That is why the assortment audit belongs beside every aggregate cover figure. A total without its distribution is an unfinished calculation, and unfinished calculations make expensive orders."
+    }
+  ],
+  "equations": [
+    "colour gap = colour stock - colour forecast demand",
+    "aggregate cover = 1200 / 1150 = 104.3 percent",
+    "blue fill rate = 360 / 437 = 82.4 percent",
+    "overall fill without substitution = (1150 - 88) / 1150 = 92.3 percent",
+    "total variation distance = 0.5 x sum of absolute share gaps = 10.0 percent",
+    "substitution threshold = 1 - 23 / 88 = 73.9 percent",
+    "lost margin = 88 x 7 reais = 616 reais"
+  ],
+  "tables": [
+    {
+      "caption": "Declared composite inputs: notebook stock and forecast demand by cover colour.",
+      "source": "Invented composite teaching scenario stated in this article.",
+      "rows": [
+        [
+          "Colour",
+          "Stock units",
+          "Stock share %",
+          "Forecast demand",
+          "Demand share %"
+        ],
+        [
+          "Blue",
+          "360",
+          "30.0",
+          "437",
+          "38.0"
+        ],
+        [
+          "Red",
+          "300",
+          "25.0",
+          "311",
+          "27.0"
+        ],
+        [
+          "Green",
+          "240",
+          "20.0",
+          "196",
+          "17.0"
+        ],
+        [
+          "Yellow",
+          "180",
+          "15.0",
+          "115",
+          "10.0"
+        ],
+        [
+          "Black",
+          "120",
+          "10.0",
+          "91",
+          "7.9"
+        ],
+        [
+          "Total",
+          "1200",
+          "100.0",
+          "1150",
+          "100.0"
+        ]
+      ]
+    },
+    {
+      "caption": "Colour-level audit: gaps, fill rates, unmet demand and stranded surplus.",
+      "source": "Calculations from the declared composite inputs in this article.",
+      "rows": [
+        [
+          "Colour",
+          "Gap units",
+          "Fill rate %",
+          "Status"
+        ],
+        [
+          "Blue",
+          "-77",
+          "82.4",
+          "Shortage"
+        ],
+        [
+          "Red",
+          "-11",
+          "96.5",
+          "Shortage"
+        ],
+        [
+          "Green",
+          "+44",
+          "100.0",
+          "Stranded surplus"
+        ],
+        [
+          "Yellow",
+          "+65",
+          "100.0",
+          "Stranded surplus"
+        ],
+        [
+          "Black",
+          "+29",
+          "100.0",
+          "Stranded surplus"
+        ],
+        [
+          "Total",
+          "+50 net",
+          "92.3 overall",
+          "88 unmet, 138 stranded"
+        ]
+      ]
+    },
+    {
+      "caption": "Pack-rounded reallocation of the same 1200 notebooks and sensitivity thresholds.",
+      "source": "Reallocation and threshold calculations from the declared composite inputs.",
+      "rows": [
+        [
+          "Colour",
+          "Packs of 12",
+          "Units",
+          "Surplus after reallocation"
+        ],
+        [
+          "Blue",
+          "38",
+          "456",
+          "19"
+        ],
+        [
+          "Red",
+          "27",
+          "324",
+          "13"
+        ],
+        [
+          "Green",
+          "17",
+          "204",
+          "8"
+        ],
+        [
+          "Yellow",
+          "10",
+          "120",
+          "5"
+        ],
+        [
+          "Black",
+          "8",
+          "96",
+          "5"
+        ],
+        [
+          "Total",
+          "100",
+          "1200",
+          "50"
+        ]
+      ]
+    }
+  ],
+  "references": [
+    {
+      "authors": "Brasil. Ministério da Educação",
+      "year": 2018,
+      "title": "Base Nacional Comum Curricular",
+      "source": "Ministério da Educação",
+      "url": "https://www.gov.br/mec/",
+      "database": "mec",
+      "source_site": "https://www.gov.br/mec/"
+    },
+    {
+      "authors": "OECD",
+      "year": 2023,
+      "title": "PISA 2022 Assessment and Analytical Framework",
+      "source": "OECD Publishing",
+      "url": "https://doi.org/10.1787/dfe0bf9c-en",
+      "database": "oecd",
+      "source_site": "https://www.oecd.org/",
+      "doi": "10.1787/dfe0bf9c-en"
+    },
+    {
+      "authors": "Wild, C. J.; Pfannkuch, M.",
+      "year": 1999,
+      "title": "Statistical Thinking in Empirical Enquiry",
+      "source": "International Statistical Review",
+      "url": "https://onlinelibrary.wiley.com/journal/17515823",
+      "database": "wiley",
+      "source_site": "https://onlinelibrary.wiley.com/"
+    },
+    {
+      "authors": "Gal, I.",
+      "year": 2002,
+      "title": "Adults' Statistical Literacy: Meanings, Components, Responsibilities",
+      "source": "International Statistical Review",
+      "url": "https://onlinelibrary.wiley.com/journal/17515823",
+      "database": "wiley",
+      "source_site": "https://onlinelibrary.wiley.com/"
+    },
+    {
+      "authors": "Batanero, C.; Chernoff, E. J.; Engel, J.; Lee, H. S.; Sánchez, E.",
+      "year": 2016,
+      "title": "Research on Teaching and Learning Probability",
+      "source": "Springer",
+      "url": "https://link.springer.com/book/9783319302567",
+      "database": "springer",
+      "source_site": "https://link.springer.com/"
+    },
+    {
+      "authors": "Pfannkuch, M.; Wild, C. J.",
+      "year": 2004,
+      "title": "Towards an Understanding of Statistical Thinking",
+      "source": "Springer",
+      "url": "https://link.springer.com/book/9781402027385",
+      "database": "springer",
+      "source_site": "https://link.springer.com/"
+    },
+    {
+      "authors": "Moore, D. S.",
+      "year": 1997,
+      "title": "New Pedagogy and New Content: The Case of Statistics",
+      "source": "International Statistical Review",
+      "url": "https://onlinelibrary.wiley.com/journal/17515823",
+      "database": "wiley",
+      "source_site": "https://onlinelibrary.wiley.com/"
+    },
+    {
+      "authors": "Franklin, C. A.; Bargagliotti, A. E.; Case, C.; Kader, G. D.; Schaeffer, R. L.; Spangler, D. A.",
+      "year": 2020,
+      "title": "Pre-K-12 Guidelines for Assessment and Instruction in Statistics Education II",
+      "source": "American Statistical Association",
+      "url": "https://www.amstat.org/education/gaise",
+      "database": "american statistical association",
+      "source_site": "https://www.amstat.org/"
+    },
+    {
+      "authors": "Ben-Zvi, D.; Makar, K.; Garfield, J. (eds.)",
+      "year": 2018,
+      "title": "International Handbook of Research in Statistics Education",
+      "source": "Springer",
+      "url": "https://link.springer.com/book/9783319661933",
+      "database": "springer",
+      "source_site": "https://link.springer.com/"
+    },
+    {
+      "authors": "Weiland, T.",
+      "year": 2017,
+      "title": "Problematizing Statistical Literacy: An Intersection of Critical and Statistical Literacies",
+      "source": "Educational Studies in Mathematics",
+      "url": "https://link.springer.com/journal/10649",
+      "database": "springer",
+      "source_site": "https://link.springer.com/"
+    }
+  ],
+  "declarations": {
+    "ethics": "No human participants, animals or personal data were involved; the shop, stock counts, forecast demand, prices and costs are a declared invented composite teaching scenario created for this analysis.",
+    "funding": "No external funding was received for this article.",
+    "conflict_of_interest": "The author declares no conflict of interest.",
+    "data_availability": "All composite inputs, tables, equations and recomputations are stated in full in the article; cited sources are publicly available.",
+    "author_contributions": "The author conceived the analysis, performed all calculations, wrote the article and approved the final version.",
+    "ai_use": "AI assistance was used in drafting and checking this article; the author reviewed the content and takes responsibility for it.",
+    "license": "This article is published under the CC BY 4.0 license."
+  }
+}
