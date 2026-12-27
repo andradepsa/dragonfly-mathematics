@@ -1,0 +1,267 @@
+% Dragonfly article - professional LaTeX, compiled to article.pdf.
+% Journal: Dragonfly Journal of Mathematics (no author name in the paper; ORCID only).
+% Dragonfly code: Dragonfly-C2zXP6HYXaTN
+% Published: 27 December 2026, 02:02 UTC (GMT) (2026-12-27T02:02:00Z)
+% ORCID: https://orcid.org/0009-0007-6299-2008
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[english]{babel}
+\usepackage{amsmath}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage{mathptmx}\usepackage[scaled=0.92]{helvet}\usepackage{courier}
+\else
+  \usepackage{fontspec}
+  \setmainfont{texgyretermes}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic]
+  \setsansfont{texgyreheros}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic]
+  \setmonofont{texgyrecursor}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic,Scale=0.88]
+\fi
+\usepackage[a4paper,top=22mm,bottom=24mm,left=24mm,right=24mm,headheight=14pt]{geometry}
+\usepackage{microtype}
+\usepackage{setspace}\setstretch{1.08}
+\usepackage{parskip}\setlength{\parskip}{0.45em}\setlength{\parindent}{0pt}
+\usepackage[table]{xcolor}
+\definecolor{dgnavy}{HTML}{14213D}
+\definecolor{dggold}{HTML}{B7791F}
+\definecolor{dggray}{HTML}{5A6472}
+\definecolor{dglight}{HTML}{F2F0E9}
+\usepackage{titlesec}
+\titleformat{\section}{\normalfont\large\bfseries\color{dgnavy}}{\thesection}{0.7em}{}
+\titlespacing*{\section}{0pt}{1.5em}{0.55em}
+\titleformat{\paragraph}[runin]{\normalfont\normalsize\bfseries\color{dgnavy}}{}{0pt}{}
+\titlespacing*{\paragraph}{0pt}{0.7em}{0.6em}
+\usepackage{fancyhdr}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{dggray}DRAGONFLY JOURNAL OF MATHEMATICS}
+\fancyhead[R]{\small\sffamily\color{dggray}Theoretical}
+\fancyfoot[L]{\footnotesize\color{dggray}Dragonfly Journal of Mathematics \textperiodcentered{} ORCID 0009-0007-6299-2008}
+\fancyfoot[R]{\footnotesize\color{dggray}\thepage}
+\renewcommand{\headrulewidth}{0.6pt}\renewcommand{\footrulewidth}{0pt}
+\fancypagestyle{firstpage}{\fancyhf{}
+  \fancyfoot[L]{\footnotesize\color{dggray}Dragonfly Journal of Mathematics \textperiodcentered{} ORCID 0009-0007-6299-2008 \textperiodcentered{} CC BY 4.0}
+  \fancyfoot[R]{\footnotesize\color{dggray}\thepage}
+  \renewcommand{\headrulewidth}{0pt}}
+\usepackage{graphicx}\usepackage{booktabs}\usepackage{tabularx}\usepackage{caption}
+\captionsetup{font=small,labelfont={bf,color=dgnavy},margin=6pt}
+\usepackage{tcolorbox}
+\usepackage{enumitem}
+\usepackage{url}\usepackage{xurl}
+\usepackage[colorlinks=true,linkcolor=dgnavy,citecolor=dgnavy,urlcolor=dggold,
+  pdftitle={After the Oven Swap: Normalising a Bakery Electricity Bill by Days, Loaves and Gas},pdfauthor={Dragonfly Journal of Mathematics},
+  pdfsubject={Dragonfly Journal of Mathematics},pdfkeywords={bakery energy bill, oven swap, normalisation, energy per loaf, break-even gas price, regression audit}]{hyperref}
+\usepackage{bookmark}
+\widowpenalty=10000\clubpenalty=10000
+\begin{document}
+\thispagestyle{firstpage}
+\begin{center}
+{\sffamily\bfseries\color{dgnavy}\fontsize{13}{16}\selectfont DRAGONFLY JOURNAL OF MATHEMATICS\par}
+\vspace{2pt}
+{\small\sffamily\color{dggray}A science communication journal \textperiodcentered{} Theoretical\par}
+\vspace{6pt}
+{\color{dggold}\rule{\linewidth}{1.6pt}\par}
+\vspace{14pt}
+{\LARGE\bfseries\color{dgnavy}After the Oven Swap: Normalising a Bakery Electricity Bill by Days, Loaves and Gas\par}
+\vspace{12pt}
+{\small ORCID: \href{https://orcid.org/0009-0007-6299-2008}{https://orcid.org/0009-0007-6299-2008}\par}
+\vspace{3pt}
+{\small\sffamily\color{dggray}Published: 27 December 2026, 02:02 UTC (GMT)\par}
+\vspace{3pt}{\small\color{dggray}BNCC EM13MAT101 · Mathematics\par}
+\end{center}
+\vspace{8pt}
+\begin{tcolorbox}[colback=dglight,colframe=dggold,boxrule=0.9pt,
+  arc=1.5mm,left=10pt,right=10pt,top=8pt,bottom=8pt]
+{\sffamily\bfseries\color{dgnavy}Abstract\par}\vspace{4pt}
+The objective of this article is to audit a bakery electricity bill after an oven swap. The bakery replaced an electric oven with a gas oven. A raw bill comparison then mixes four different changes. Billing periods have different lengths in days. Production volume also changes between months. Gas enters the accounts outside the electricity bill. Tariffs and fixed charges can move as well. The method is a declared composite scenario with invented monthly records. Three months before the swap are compared with three months after it. Each month is normalised by days and by loaves produced. Electricity, gas, site energy, cost and emissions are kept in separate ledgers. The result shows why the electricity bill alone overstates the gain. Electricity falls by 45.0 percent in total kilowatt-hours. Cost per thousand loaves falls by a smaller 15.7 percent. Site energy per thousand loaves rises by 4.8 percent. Modelled emissions per thousand loaves rise under the declared factors. The break-even gas price is 10.64 currency units per kilogram. The conclusion is that days, loaves and gas must enter every comparison. This new framework turns a persuasive bill story into an auditable calculation. It also shows which extra records would make the verdict stronger.
+\par\vspace{7pt}
+{\small\textbf{Keywords:} bakery energy bill, oven swap, normalisation, energy per loaf, break-even gas price, regression audit}
+\end{tcolorbox}
+\vspace{6pt}
+\begin{tcolorbox}[colback=white,colframe=dgnavy!45,boxrule=0.5pt,arc=1.5mm,
+  left=10pt,right=10pt,top=7pt,bottom=7pt]
+\footnotesize\raggedright
+\textbf{Article identifiers}\\[2pt]
+Dragonfly code: \texttt{Dragonfly-C2zXP6HYXaTN} (\url{https://andradepsa.github.io/dragonfly-mathematics/articles/bakery-oven-swap-bill-days-per-loaf-energy-normalisation-audit-mathematics/})\\[3pt]
+\textbf{Published:} 27 December 2026, 02:02 UTC (GMT)\\[3pt]
+\textbf{How to cite:} After the Oven Swap: Normalising a Bakery Electricity Bill by Days, Loaves and Gas. Dragonfly Journal of Mathematics. Published 27 December 2026, 02:02 UTC (GMT). \texttt{Dragonfly-C2zXP6HYXaTN}\\[3pt]
+\textbf{License:} CC BY 4.0 (\url{https://creativecommons.org/licenses/by/4.0/})
+\end{tcolorbox}
+
+\section{Introduction}
+A bakery owner replaces an electric oven with a gas oven. Three electricity bills arrive after the change. Each bill looks much smaller than the bills before it. The owner announces a saving of almost one half. A neighbour asks a simple question. How much bread was baked in each month? Another neighbour asks about the gas cylinders. A third asks how many days each bill covered. Those three questions change the whole calculation. They also define the problem studied in this article.
+
+The catalogue theme behind this study is variation of quantities. It asks how graphs, tables and rates describe change over time. The Brazilian curriculum places that theme in secondary mathematics (Brasil. Ministério da Educação, 2018) \cite{ref1}. International assessment frameworks treat quantitative reasoning as contextual problem solving (OECD, 2023) \cite{ref2}. A bill is therefore not only an accounting document. It is a small data set with hidden denominators. Reading it well requires naming every denominator explicitly.
+
+Energy studies warn against comparing raw consumption totals. Buildings differ in size, occupancy, schedule and service level. Normalisation is the standard response to that problem (Pérez-Lombard et al., 2008) \cite{ref3}. End-use models also separate fixed loads from activity-driven loads (Swan and Ugursal, 2009) \cite{ref4}. A bakery fits that logic closely. Refrigerators and lights run even on quiet days. Oven energy rises with trays, batches and loaves. One monthly total blends both behaviours together.
+
+The oven swap adds a second complication. Electricity does not disappear from the bakery. Mixers, refrigeration, lighting and display cases still draw power. Only the oven load moves to another fuel. The electricity bill therefore falls for two reasons. Part of the fall is a genuine efficiency or price effect. Part is simply energy leaving the electricity ledger. Gas invoices must bring that energy back into view. Without them, the comparison rewards a change of ledger.
+
+Time creates a third complication. A bill labelled monthly rarely covers exactly thirty days. Meter readings drift around weekends and holidays. One period may contain twenty-nine days. The next may contain thirty-one days. Raw kilowatt-hours then rise even at constant daily use. Dividing by days removes that calendar artefact. It does not remove production differences. A busy month should use more oven energy. Dividing by loaves addresses that second artefact.
+
+Production creates a fourth complication. A loaf is a convenient but imperfect unit. Rolls, cakes and filled breads need different oven time. A change in product mix can imitate an efficiency change. The composite scenario keeps the product mix fixed. That simplification is declared rather than hidden. It lets the arithmetic of normalisation stay visible. Later sections discuss what a richer denominator would require.
+
+Price creates a fifth complication. A bill combines a fixed charge with a variable charge. The fixed charge does not fall when consumption falls. Average price per kilowatt-hour therefore rises after saving energy. Gas has its own unit price and delivery pattern. Cylinders are bought in lumps, not consumed in lumps. Purchases and consumption differ whenever stock changes. Cost, energy and emissions can move in opposite directions.
+
+This article makes one contribution to that familiar dispute. It builds a new framework for auditing an oven swap. The framework separates days, loaves, fuels, prices and emissions. Every number comes from a declared invented composite scenario. No real bakery, bill or supplier is described. The arithmetic can be checked from the tables alone. The aim is not to praise or condemn gas ovens. The aim is to show which claims the bills can support. It also shows which claims need extra records.
+
+Three questions organise the analysis. First, how large is the fall in electricity use? Second, how large is the fall in total energy cost? Third, what happens to site energy and modelled emissions? The answers differ in size and even in sign. That difference is the central finding. A single percentage cannot summarise the swap honestly. Each percentage needs its numerator and denominator stated. The sections below keep those statements explicit throughout.
+
+A graph makes the same trap visible. Two bars compare electricity before and after. The second bar stands at little more than half height. A reader naturally reads the gap as saving. Adding a gas bar changes the picture completely. Adding loaves beneath each bar changes it again. Adding days beneath each bar changes it once more. Visual honesty therefore needs labelled denominators. The table in this article plays that role. Each column states its unit and its base.
+
+Small businesses face this problem with every fuel switch. A laundry may move from electric to gas heating. A restaurant may replace a gas range with induction. A workshop may swap diesel for grid electricity. In each case, one bill falls dramatically. Another bill quietly appears or grows. Owners, lenders and suppliers quote the flattering bill. The audit habit taught here resists that selection. It asks for every ledger before any verdict.
+
+\section{Theoretical Background}
+Variation of quantities begins with a rate. A rate divides a change by a chosen base. The base might be time, output, area or population. Different bases answer different questions. Kilowatt-hours per day measure intensity over time. Kilowatt-hours per loaf measure intensity over production. Neither rate is the uniquely correct one. Each rate is correct for its own question. Confusion begins when one rate answers another question.
+
+The curriculum framing supports that distinction. Students are expected to interpret variation in tables and graphs. They also compare rates across contexts and representations (Brasil. Ministério da Educação, 2018) \cite{ref1}. Assessment frameworks add a modelling cycle around such tasks. The solver formulates, employs and interprets mathematics in context (OECD, 2023) \cite{ref2}. Interpretation is where denominators usually fail. A correct division can still support a wrong conclusion. The denominator must match the claim being made.
+
+Building energy research developed normalisation for similar reasons. Consumption indicators often divide by floor area. Other indicators divide by occupants or operating hours. Each indicator can rank the same buildings differently (Pérez-Lombard et al., 2008) \cite{ref3}. The lesson transfers directly to a small bakery. Floor area barely changes during an oven swap. Days and loaves change every month. Those two bases therefore carry the audit. Area would add a constant, not an explanation.
+
+End-use modelling separates consumption by service. Heating, cooling, lighting and appliances receive separate terms (Swan and Ugursal, 2009) \cite{ref4}. The separation matters when one service changes fuel. Total electricity falls, but only one end use moved. Refrigeration and lighting provide a rough control group. Their stability helps isolate the oven effect. Submetering would measure that effect directly. Without submeters, the analyst must infer it carefully.
+
+A simple structural model writes energy as fixed plus variable. The fixed term covers loads that ignore daily output. The variable term scales with loaves produced. Regression textbooks present this as a linear model with error (Montgomery et al., 2021) \cite{ref5}. The slope estimates energy per additional loaf. The intercept estimates the output-independent load. Both estimates need enough varied observations. Three monthly points cannot support strong claims. The model still clarifies what extra data would identify.
+
+Time adds another layer to the same records. Monthly observations form a short time series. Seasonal demand, holidays and weather can shift each point. Time series methods model trend, seasonality and noise separately (Shumway and Stoffer, 2017) \cite{ref6}. Forecasting practice likewise warns against naive before-and-after contrasts (Hyndman and Athanasopoulos, 2021) \cite{ref7}. Six months cannot estimate a seasonal pattern. The audit therefore avoids seasonal language. It reports three-month totals and their normalisations. It treats month-to-month wobble as unexplained variation.
+
+Energy policy reports use intensity indicators at larger scales. Energy per unit of output tracks efficiency across economies (International Energy Agency, 2024) \cite{ref8}. The bakery analogue is energy per thousand loaves. Scaling by one thousand avoids tiny decimals. It changes presentation, not substance. Intensity can improve while total energy rises. Output growth explains that apparent paradox. Here output is nearly constant by construction. Intensity and totals therefore tell similar stories.
+
+Classical time series analysis also stresses intervention effects. A known change at a known date shifts the series level (Box et al., 2015) \cite{ref9}. The oven swap is exactly such an intervention. Yet the intervention changes the fuel boundary too. Electricity drops partly by reclassification. Total site energy is the boundary-safe series. Cost is another boundary-safe series, in currency units. Emissions form a third series, under declared factors. Comparing all three prevents selective reporting.
+
+Site energy needs a common unit across fuels. Electricity converts at 3.6 megajoules per kilowatt-hour. Liquefied petroleum gas carries roughly 46 megajoules per kilogram. The scenario adopts 46 as a declared conversion factor. It is an assumption, not a measured bakery value. Burner efficiency then explains the site energy result. A gas flame loses heat around trays and flue gases. Electric elements deliver heat with fewer local losses. Cheaper fuel can still win on cost. Cost and site energy need not agree.
+
+Emissions need emission factors for each fuel. The scenario declares 0.10 kilograms per kilowatt-hour. It declares 3.0 kilograms per kilogram of gas. Those factors are illustrative accounting assumptions. A hydro-heavy grid can make electricity look clean. Gas combustion emissions are comparatively stable per kilogram. The emissions verdict is therefore factor-dependent. The article reports it as a modelled result. It never presents the factors as official statistics.
+
+Break-even analysis completes the theoretical toolkit. It asks which gas price erases the cost saving. The answer converts a verdict into a threshold. Below the threshold, the swap saves money. Above it, the swap loses money. Thresholds travel better than single savings percentages. Another bakery can insert its own gas price. It must still measure its own loaves and days. The framework is portable, but the numbers are not.
+
+Rates also carry a direction of improvement. Lower energy per loaf usually signals better performance. Lower cost per loaf signals cheaper production. Lower emissions per loaf signal cleaner production. Those three improvements need not coincide. A fuel can be cheap, wasteful and carbon intensive. Another can be expensive, efficient and clean. Ranking fuels needs weights across criteria. Mathematics supplies the ledgers, not the weights. Decision makers must declare their priorities openly.
+
+Uncertainty belongs in the same theoretical picture. Meter readings contain small recording errors. Loaf counts contain larger operational errors. Gas stock estimates contain weighing errors. Prices change between contract renewals. Each error propagates into the final rates. Sensitivity analysis maps that propagation roughly. It shows which inputs deserve careful measurement. Gas kilograms and loaf counts dominate here. Electricity readings are comparatively precise. Measurement effort should follow that ranking.
+
+\section{Approach}
+The method uses a declared composite scenario. All bakery records are invented for this analysis. No human participants or personal data are involved. The scenario contains three months before the swap. It contains three months after the swap. Each record lists billing days and electricity use. Each record also lists loaves produced. After the swap, each record lists gas consumed. Gas consumption means kilograms actually burned. It does not mean cylinders purchased that month.
+
+The before period totals ninety billing days. Electricity use totals 7,365 kilowatt-hours. Production totals 28,550 loaves. The after period also totals ninety billing days. Electricity use totals 4,050 kilowatt-hours. Gas consumption totals 289 kilograms. Production totals 28,650 loaves. Equal total days are a deliberate simplification. They make the three-month totals directly comparable. Monthly periods still differ in length. That monthly variation demonstrates the day normalisation.
+
+Prices are declared scenario parameters. Electricity costs 0.92 currency units per kilowatt-hour. A fixed charge adds 85 units per bill. Gas costs 6.80 units per kilogram consumed. Taxes and tariff flags stay outside the base case. A later sensitivity adds a tariff surcharge. Currency units avoid pretending to quote a real tariff. Readers can rescale every cost with local prices. Ratios and break-even logic survive that rescaling.
+
+Four ledgers are computed for every month. The electricity ledger reports kilowatt-hours. The gas ledger reports kilograms. The site energy ledger reports megajoules. The cost ledger reports currency units. A fifth ledger reports modelled emissions in kilograms. Each ledger is divided by days. Each ledger is also divided by loaves. Results per thousand loaves aid readability. Weighted totals use summed numerators and denominators. Simple averages of monthly rates are avoided.
+
+The weighted choice follows standard rate arithmetic \cite{ref5}. A month with more loaves should count more. Averaging monthly rates would weight months equally. That error is small when months are similar. It can matter when production swings sharply. The audit therefore sums first and divides once. Monthly rates remain visible for inspection. Totals never come from averaging those rates.
+
+Regression is used only as a diagnostic. Electricity use is regressed on loaves within each regime. Three points leave one residual degree of freedom. Slopes and intercepts are reported with that warning. The exercise shows identifiability limits, not oven physics. Days and loaves move together in the scenario. Their effects cannot be separated with six points. A daily log would separate them far better. The article recommends that log explicitly.
+
+Sensitivity analysis varies one assumption at a time. Gas price varies from 5.50 to 10.50 per kilogram. A tariff surcharge adds 0.07 per kilowatt-hour. Inventory correction shows purchases versus consumption. Each sensitivity keeps production and days fixed. That ceteris paribus design isolates each mechanism. It does not forecast a real bakery future. Forecasting would need seasonal and price models \cite{ref7}. The audit question is narrower and answerable.
+
+Several checks guard the arithmetic. Monthly costs sum to period costs. Monthly energy sums to period energy. Rates recompute from the printed totals. Percentages state their base period explicitly. Rounding happens only at presentation. Underlying divisions use the full invented integers. Small rounding differences are therefore expected. They never change any verdict in the article.
+
+The approach also states what it cannot do. It cannot estimate oven efficiency directly. It cannot separate weather from production effects. It cannot detect changes in product mix. It cannot value labour, maintenance or downtime. It cannot price carbon or local air quality. Those omissions bound the conclusion. A stronger audit would add submeters and daily logs. It would also record tray counts by product.
+
+The procedure followed five explicit steps. Step one selected the catalogue theme and variant. Step two defined the composite sample of six months. Step three fixed the inclusion criteria for each ledger. Step four computed day and loaf normalisations. Step five ran sensitivity and break-even analysis. Each step used declared data from the scenario. No external data source entered the calculations. That protocol keeps every number reproducible by hand.
+
+Selection criteria excluded several tempting quantities. Labour cost was excluded from the energy ledgers. Maintenance contracts were excluded from monthly cost. Oven purchase price was excluded from operating cost. Those exclusions are scope decisions, not oversights. Including capital cost would need a payback analysis. Payback would divide investment by monthly saving. The monthly saving here averages 361.53 units. A hypothetical 9,000-unit oven would need twenty-five months. That illustration uses invented capital cost only. It shows how the audited saving feeds investment decisions.
+
+A worked monthly example fixes the arithmetic order. After month one used 1,345 kilowatt-hours. Electricity cost is 1,345 times 0.92 units. That product equals 1,237.40 units. Adding the fixed charge gives 1,322.40 units. Gas cost is 96 times 6.80 units. That product equals 652.80 units. Total monthly cost is 1,975.20 units. Dividing by 9,450 loaves gives the monthly rate. Multiplying by one thousand gives 209.02 units.
+
+\section{Development and Discussion}
+The raw electricity comparison is dramatic. Total use falls from 7,365 to 4,050 kilowatt-hours. The fall is 3,315 kilowatt-hours. Relative to the before total, that is 45.0 percent. Monthly bills fall from about 2,450 to about 1,350. An owner could honestly quote those bill figures. The figures describe electricity purchases only. They do not describe total energy or total cost. Treating them as total savings is the error.
+
+Day normalisation barely changes the period verdict. Both periods cover ninety days in total. Electricity falls from 81.83 to 45.00 kilowatt-hours per day. The percentage fall remains 45.0 percent. Monthly normalisation matters more than period normalisation. After the swap, one month uses 1,410 kilowatt-hours. Another uses 1,295 kilowatt-hours. The raw gap is 8.9 percent. Per day, the gap shrinks to 1.9 percent. The longer billing period explains most of it.
+
+Loaf normalisation tells a similar monthly story. The busier month produced 9,900 loaves. The quieter month produced 9,300 loaves. Electricity per thousand loaves differs by only 2.3 percent. Raw bills exaggerate the operational difference. Days and loaves each remove part of the gap. Neither denominator alone is sufficient. A long month with low production needs both corrections. The framework therefore reports both rates side by side.
+
+Production is nearly equal across the two periods. Output rises from 28,550 to 28,650 loaves. That increase is only 0.35 percent. Electricity per thousand loaves falls sharply. It drops from 257.97 to 141.36 kilowatt-hours. The fall is 116.61 kilowatt-hours per thousand loaves. Relative to the before rate, it is 45.2 percent. Production growth explains almost none of the drop. The oven load leaving electricity explains most of it.
+
+Gas brings the missing oven energy back. Consumption totals 289 kilograms over ninety days. That is 10.09 kilograms per thousand loaves. At 46 megajoules per kilogram, gas adds 464.0 megajoules. The unit here is megajoules per thousand loaves. Electricity after the swap adds 508.9 megajoules. Total site energy reaches 972.9 megajoules per thousand loaves. Before the swap, electricity alone gave 928.7 megajoules. Site energy therefore rises by 44.2 megajoules. The relative rise is 4.8 percent.
+
+That rise is physically plausible under the assumptions. Electric elements convert nearly all input into oven heat. Gas burners lose heat through flue and surroundings. More input energy then delivers similar baking service. The scenario does not measure burner efficiency. It simply encodes that loss in gas consumption. A better insulated gas oven could reverse the result. A poorly controlled electric oven could also reverse it. The framework separates measurement from assumption. Gas kilograms are the measured-style input here.
+
+Cost moves in the opposite direction from site energy. Before the swap, total cost is 7,030.80 units. Electricity charges contribute 6,775.80 units. Three fixed charges contribute 255 units. After the swap, total cost is 5,946.20 units. Electricity and fixed charges contribute 3,981 units. Gas contributes 1,965.20 units. The saving is 1,084.60 units over ninety days. Relative to before cost, the saving is 15.4 percent.
+
+Per thousand loaves, the saving is slightly larger. Cost falls from 246.26 to 207.55 units. The difference is 38.72 units per thousand loaves. The relative fall is 15.7 percent. Production growth adds the extra 0.3 points. The electricity-only story promised 45.0 percent. The audited cost story delivers 15.7 percent. Both percentages are arithmetically correct. They answer different questions with different ledgers. Only the second supports a money-saving claim.
+
+The fixed charge quietly limits the saving. It stays at 85 units in every bill. Before the swap, fixed charges are 3.6 percent of cost. After the swap, they are 4.3 percent of total cost. Average electricity price rises as use falls. Before, the bill averages 0.955 units per kilowatt-hour. After, the electricity bill averages 0.983 units. That rise is pure fixed-charge arithmetic. It does not signal a tariff increase. Audits should separate fixed and variable charges.
+
+Modelled emissions rise under the declared factors. Before the swap, emissions total 736.5 kilograms. That is 25.80 kilograms per thousand loaves. After the swap, electricity emits 405 kilograms. Gas emits 867 kilograms at the declared factor. Total modelled emissions reach 1,272 kilograms. Per thousand loaves, the figure is 44.40 kilograms. The rise is 72.1 percent per thousand loaves. The verdict depends entirely on the grid factor. A carbon-heavy grid would narrow or reverse it.
+
+That dependence deserves emphasis rather than embarrassment. Emission factors are accounting choices with dates. Grids change by hour, season and year. Gas factors vary less, but still need sourcing. The scenario declares both factors in plain sight. Readers can substitute documented local factors. The break-even grid factor is easy to compute. Electricity would need about 0.27 kilograms per kilowatt-hour. At that factor, both regimes emit equally per loaf. The calculation follows from the printed ledgers.
+
+Break-even gas price gives the cost threshold. Electricity and fixed charges after the swap cost 138.95. That figure is units per thousand loaves. Before cost is 246.26 units per thousand loaves. The headroom for gas is 107.31 units. Gas use is 10.09 kilograms per thousand loaves. Dividing headroom by gas use gives 10.64. Gas could rise to 10.64 units per kilogram. The current scenario price is 6.80 units. The margin of safety is therefore wide.
+
+Sensitivity analysis shows the saving eroding gradually. At 5.50 per kilogram, cost is 194.43 per thousand. At 6.80, cost is the base case 207.55. At 8.00, cost rises to 219.65 per thousand. At 9.50, cost reaches 234.78 per thousand. At 10.50, cost is 244.87 per thousand. That last value nearly matches the before cost. No cliff appears in the relationship. Cost rises linearly with gas price. The slope is gas kilograms per thousand loaves.
+
+A tariff surcharge would widen the saving. Suppose electricity gains 0.07 units per kilowatt-hour. Before cost rises by 18.06 units per thousand loaves. After cost rises by only 9.90 units. The saving grows by 8.16 units per thousand. Fuel switching hedges electricity price risk. It creates exposure to gas price risk instead. Risk moves; it does not vanish. A complete audit reports both exposures.
+
+Inventory correction protects the gas ledger. Cylinders arrive in 45-kilogram units. Purchases in a month might total 135 kilograms. Opening stock might be 22 kilograms. Closing stock might be 40 kilograms. Consumption is then 117 kilograms, not 135. Using purchases would overstate gas use by 15.4 percent. It would also understate the saving. Weighing cylinders at period ends prevents that error. Delivery notes alone cannot do it.
+
+Regression diagnostics warn against over-interpretation. Before the swap, the slope is 250.5 kilowatt-hours. That slope is per thousand additional loaves. The intercept is about 71 kilowatt-hours monthly. After the swap, the electricity slope is 180.8. Its intercept is negative 376 kilowatt-hours. A negative fixed load is physically meaningless. Three points with correlated days and loaves mislead. High R-squared values near 0.96 do not rescue it. Fit quality is not identification.
+
+The gas regression shows the same fragility. Its slope is 14.10 kilograms per thousand loaves. Its intercept is negative 38.35 kilograms. Average gas use is only 10.09 per thousand. The slope exceeds the average rate substantially. Extrapolation would produce nonsense quickly. Daily records would fix the design. Ninety daily points per regime would help greatly. Tray counts and ambient temperature would help more. Monthly bills are accounting artefacts, not experiments.
+
+Product mix remains the largest hidden denominator risk. A thousand small rolls differ from a thousand large loaves. Cakes may need lower temperature and longer time. Filled breads add moisture and mass. The scenario freezes mix by declaration. A real audit should weight output by oven minutes. Energy per oven-hour could complement energy per loaf. Both denominators together bound the truth. Divergence between them signals mix change.
+
+Weather and schedule create further confounders. Cold mornings raise proofing and space heating needs. Holiday weeks change both output and opening hours. Staff learning curves affect preheating discipline. A new oven may invite larger batch sizes. Each effect can masquerade as fuel efficiency. Six monthly points cannot separate them. The honest claim is therefore narrow. Under declared records and prices, cost fell 15.7 percent. Site energy and modelled emissions rose.
+
+That narrow claim is still useful. It tells the owner what to record next. Daily loaves, tray counts and cylinder weights suffice. Meter readings should note exact dates. Gas deliveries should note cylinder weights. Tariff changes should be logged when they occur. Three more months would double the sample. A full year would reveal seasonal patterns \cite{ref6}. The framework scales from audit to monitoring.
+
+Comparison with building indicators reinforces the lesson. Area-based intensity would barely move here. The bakery floor area did not change. Output-based intensity captures the service delivered \cite{ref3}. Time-based intensity captures operating tempo. Fuel-specific ledgers capture boundary shifts \cite{ref4}. No single indicator carries the whole story. The audit table is the story, read across rows. Selective quoting from one row misleads.
+
+Payback arithmetic shows why the audited saving matters. The naive electricity saving looks enormous. Electricity charges fall by 2,794.80 units over ninety days. That figure ignores gas purchases entirely. The audited saving is 1,084.60 units. It is only 38.8 percent of the naive figure. An investment justified by the naive figure would disappoint. Its payback period would stretch by a factor near 2.6. Lenders should therefore demand the full ledger. Owners should demand it before signing contracts.
+
+Daily averages translate the saving into operational language. Before the swap, energy cost averaged 78.12 units daily. After the swap, it averaged 66.07 units daily. The daily saving is 12.05 units. Per loaf, the saving is about 0.039 units. Small unit savings accumulate across thousands of loaves. They also vanish quickly if gas prices jump. At 10.64 per kilogram, the daily saving reaches zero. That threshold converts abstract risk into a watchpoint. The owner can compare each delivery price against it.
+
+Electricity intensity after the swap still deserves scrutiny. Remaining use is 141.36 kilowatt-hours per thousand loaves. Refrigeration likely dominates that residual load. Lighting, mixers and display cases add smaller shares. A second audit could target those end uses \cite{ref4}. Door seals, night covers and LED retrofits compete there. Each measure needs its own denominator discipline. Refrigeration savings should be divided by days. Mixer savings should be divided by batches. One denominator cannot serve every end use.
+
+The emissions ledger invites a parallel second look. Gas emits 30.27 kilograms per thousand loaves. Remaining electricity emits 14.14 kilograms. The gas share is therefore about 68 percent. Burner tuning could cut gas use per loaf. Better insulation could cut it further. Heat recovery could preheat water or proofing cabinets. Each option moves site energy and emissions together. Cost savings would follow at current gas prices. Efficiency inside the gas regime still pays.
+
+\section{Conclusion}
+The objective was to audit a bakery electricity bill after an oven swap. The method normalised invented monthly records by days and loaves. Electricity, gas, site energy, cost and emissions stayed in separate ledgers. That separation is the contribution of this new framework. It turns a bill story into an auditable calculation. Days, loaves and gas enter every comparison. No percentage travels without its denominator.
+
+The result repeats the abstract in audited form. Electricity falls by 45.0 percent in total kilowatt-hours. Cost per thousand loaves falls by 15.7 percent. Site energy intensity ends 4.8 percent higher per thousand loaves. Modelled emissions per thousand loaves rise under declared factors. The break-even gas price is 10.64 units per kilogram. Each figure uses the same ninety-day windows. Each figure answers a different question.
+
+The conclusion is therefore conditional, not theatrical. The swap saved money in this composite scenario. It did not save site energy. It did not cut modelled emissions. A different gas price could erase the saving. A different grid factor could reverse emissions. Better burner efficiency could reverse site energy. The framework shows exactly where each reversal lives. That transparency is its practical value.
+
+Future records would strengthen every ledger. Daily production logs would replace monthly guesses. Cylinder weighing would fix gas consumption. Submetering would isolate refrigeration and lighting. Tray counts by product would weight the denominator. Tariff logs would separate price from quantity. A full year would expose seasonal patterns. The same tables could then monitor rather than audit. Until then, days, loaves and gas remain the minimum. An electricity bill alone cannot judge an oven swap.
+
+Readers can reuse the framework with their own records. They need six columns of honest monthly data. Billing days and electricity use come from bills. Gas consumption comes from weighed cylinders. Loaves come from production logs. Prices come from contracts and delivery notes. Emission factors need dated documented sources. With those inputs, the tables rebuild in minutes. Without them, percentages remain marketing material.
+
+Teachers can reuse the scenario in class. Students can compute each rate from the raw records. They can debate which denominator fits each claim. They can find the break-even gas price algebraically. They can test how verdicts change with new factors. The mathematics stays elementary throughout. The reasoning about bases is the real content. That matches the curriculum theme behind the study \cite{ref1}. It also matches contextual modelling expectations \cite{ref2}.
+
+Suppliers and owners can reuse the thresholds in negotiation. A gas contract below 10.64 preserves the saving here. A contract approaching that level deserves scrutiny. Electricity tariff rises strengthen the swap case. Production growth dilutes fixed charges further. Product mix changes demand a weighted denominator. Each negotiation variable maps to one ledger row. The audit table becomes a shared reference point. Disagreement then concerns inputs, not arithmetic.
+
+The final lesson concerns selective percentages generally. A fall of 45.0 percent described electricity purchases. A fall of 15.7 percent described production cost. A rise of 4.8 percent described site energy intensity. A rise of 72.1 percent described modelled emissions. All four statements are true in the scenario. Quoting only one would mislead a decision maker. Complete reporting is the ethical core of the method. Days, loaves and gas make that completeness possible.
+
+One last check protects future users of the framework. Every rate should be recomputed from raw totals. Monthly rates should never be averaged into period rates. Percentages should always name their base period. Fuel boundaries should be drawn before comparing totals. Stock changes should correct every purchased fuel. Fixed charges should be separated from variable charges. Emission factors should carry dates and sources. Break-even thresholds should accompany every saving claim. Sensitivity ranges should replace single fragile forecasts. Those nine habits cost almost nothing to keep. Together they prevent the most common bill illusions. They also make disagreements productive and specific. A critic can challenge one input at a time. The rest of the audit remains standing. That resilience is why normalisation matters beyond bakeries. Any meter, any fuel and any product can use it. The oven swap simply makes the lesson vivid. Days, loaves and gas turned a slogan into evidence.
+
+\begin{table}[htbp]\centering\small\setlength{\tabcolsep}{4pt}\caption{Declared composite scenario: monthly bakery records before and after the oven swap, with day and loaf normalisation. Source: Invented composite scenario and calculations stated in this article.}\begin{tabularx}{\linewidth}{>{\hsize=0.998\hsize\raggedright\arraybackslash}X>{\hsize=0.998\hsize\raggedright\arraybackslash}X>{\hsize=0.998\hsize\raggedright\arraybackslash}X>{\hsize=0.998\hsize\raggedright\arraybackslash}X>{\hsize=0.998\hsize\raggedright\arraybackslash}X>{\hsize=0.998\hsize\raggedright\arraybackslash}X>{\hsize=0.998\hsize\raggedright\arraybackslash}X>{\hsize=1.015\hsize\raggedright\arraybackslash}X}\toprule Period & Days & Electricity kWh & Gas kg & Loaves & kWh per day & kWh per 1000 loaves & Cost per 1000 loaves \\ Before month 1 & 29 & 2380 & 0 & 9200 & 82.07 & 258.70 & 247.24 \\ Before month 2 & 31 & 2525 & 0 & 9750 & 81.45 & 258.97 & 246.97 \\ Before month 3 & 30 & 2460 & 0 & 9600 & 82.00 & 256.25 & 244.60 \\ Before total & 90 & 7365 & 0 & 28550 & 81.83 & 257.97 & 246.26 \\ After month 1 & 30 & 1345 & 96 & 9450 & 44.83 & 142.33 & 209.02 \\ After month 2 & 31 & 1410 & 101 & 9900 & 45.48 & 142.42 & 208.99 \\ After month 3 & 29 & 1295 & 92 & 9300 & 44.66 & 139.25 & 204.52 \\ After total & 90 & 4050 & 289 & 28650 & 45.00 & 141.36 & 207.55 \\ \bottomrule\end{tabularx}\end{table}
+\begin{table}[htbp]\centering\small\setlength{\tabcolsep}{4pt}\caption{Declared composite scenario: ledger comparison per thousand loaves and gas price sensitivity. Source: Invented composite scenario and calculations stated in this article.}\begin{tabularx}{\linewidth}{>{\hsize=1.113\hsize\raggedright\arraybackslash}X>{\hsize=0.962\hsize\raggedright\arraybackslash}X>{\hsize=0.962\hsize\raggedright\arraybackslash}X>{\hsize=0.962\hsize\raggedright\arraybackslash}X}\toprule Ledger per 1000 loaves & Before & After & Change \\ Electricity kWh & 257.97 & 141.36 & -45.2\% \\ Gas kg & 0.00 & 10.09 & +10.09 kg \\ Site energy MJ & 928.7 & 972.9 & +4.8\% \\ Cost units & 246.26 & 207.55 & -15.7\% \\ Modelled emissions kg & 25.80 & 44.40 & +72.1\% \\ Cost at gas 5.50 per kg & 246.26 & 194.43 & -21.0\% \\ Cost at gas 8.00 per kg & 246.26 & 219.65 & -10.8\% \\ Cost at gas 10.50 per kg & 246.26 & 244.87 & -0.6\% \\ \bottomrule\end{tabularx}\end{table}
+\begin{equation}electricity per day = kilowatt-hours / billing days\end{equation}
+\begin{equation}electricity per 1000 loaves = 1000 x kilowatt-hours / loaves\end{equation}
+\begin{equation}site energy MJ = 3.6 x kilowatt-hours + 46 x gas kilograms\end{equation}
+\begin{equation}monthly cost = 0.92 x kilowatt-hours + 85 + 6.80 x gas kilograms\end{equation}
+\begin{equation}gas consumed = purchases + opening stock - closing stock\end{equation}
+\begin{equation}break-even gas price = (246.26 - 138.95) / 10.09 = 10.64 units per kilogram\end{equation}
+
+\section*{Declarations}
+\addcontentsline{toc}{section}{Declarations}
+\paragraph{Ethics} No human participants, animals or personal data were involved; the bakery, bills, oven swap, prices and production records are a declared invented composite scenario created for this analysis.
+\paragraph{Funding} No external funding was received for this article.
+\paragraph{Conflict of Interest} The author declares no conflict of interest.
+\paragraph{Data Availability} All parameters, tables and every recomputation are stated in full in the article; cited sources are publicly available.
+\paragraph{Author Contributions} The author conceived the analysis, performed all calculations, wrote the article and approved the final version.
+\paragraph{License} This article is published under the CC BY 4.0 license.
+
+\small\raggedright
+\renewcommand{\refname}{References}
+\begin{thebibliography}{99}
+\setlength{\itemsep}{3pt}\setlength{\parskip}{0pt}
+\bibitem{ref1} Brasil. Ministério da Educação (2018). Base Nacional Comum Curricular. \textit{Ministério da Educação}. \url{https://www.gov.br/mec/}
+\bibitem{ref2} OECD (2023). PISA 2022 Assessment and Analytical Framework. \textit{OECD Publishing}. \href{https://doi.org/10.1787/dfe0bf9c-en}{https://doi.org/10.1787/dfe0bf9c-en}
+\bibitem{ref3} Pérez-Lombard, L.; Ortiz, J.; Pout, C. (2008). A review on buildings energy consumption information. \textit{Energy and Buildings}. \href{https://doi.org/10.1016/j.enbuild.2007.03.007}{https://doi.org/10.1016/j.enbuild.2007.03.007}
+\bibitem{ref4} Swan, L. G.; Ugursal, V. I. (2009). Modeling of end-use energy consumption in the residential sector: A review of modeling techniques. \textit{Renewable and Sustainable Energy Reviews}. \href{https://doi.org/10.1016/j.rser.2008.09.033}{https://doi.org/10.1016/j.rser.2008.09.033}
+\bibitem{ref5} Montgomery, D. C.; Peck, E. A.; Vining, G. G. (2021). Introduction to Linear Regression Analysis. \textit{Wiley}. \url{https://www.wiley.com/}
+\bibitem{ref6} Shumway, R. H.; Stoffer, D. S. (2017). Time Series Analysis and Its Applications: With R Examples. \textit{Springer}. \href{https://doi.org/10.1007/978-3-319-52452-8}{https://doi.org/10.1007/978-3-319-52452-8}
+\bibitem{ref7} Hyndman, R. J.; Athanasopoulos, G. (2021). Forecasting: Principles and Practice. \textit{OTexts}. \url{https://otexts.com/fpp3/}
+\bibitem{ref8} International Energy Agency (2024). Energy Efficiency 2024. \textit{International Energy Agency}. \url{https://www.iea.org/}
+\bibitem{ref9} Box, G. E. P.; Jenkins, G. M.; Reinsel, G. C.; Ljung, G. M. (2015). Time Series Analysis: Forecasting and Control. \textit{Wiley}. \href{https://doi.org/10.1002/9781118619193}{https://doi.org/10.1002/9781118619193}
+\end{thebibliography}
+\end{document}
