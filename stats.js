@@ -1,7 +1,49 @@
+// INDICE-MARCAS-INICIO (Paulo, 2026-12-27 09:53 America/Sao_Paulo)
+// AUX 94 | dragonfly/stats.js | TOP 22 apoio | estado: usado, chama Cloudflare, Auditor nao chama
+// Resumo: estatistica de leitura da pagina
+// Buscar a marca leva do indice direto a parte e da parte ao indice. Parte nova numero novo no fim, nunca trocar.
+// INDICE-MARCA dragonfly/stats.js#P01-session | parte session | linha 0047
+//   entrada: rolagem e tempo | saida: envio para api stats | quem chama: pagina paper
+//   erro que pega: divergencia desta parte contra o esperado do TOP 22 apoio, com prova, nunca silencio
+//   teste: conferir_indice_marcas.py bom passa ruim barra e rodada do Auditor do TOP
+//   dependencia: arquivo pronto no GitHub | proibicao: nao chamar Cloudflare vazio teste ou codigo por codigo, cota 100 mil
+//   volta atras: versao anterior no Git, sem apagar relatorio, producao sem parar
+// INDICE-MARCA dragonfly/stats.js#P02-payload | parte payload | linha 0055
+//   entrada: rolagem e tempo | saida: envio para api stats | quem chama: pagina paper
+//   erro que pega: divergencia desta parte contra o esperado do TOP 22 apoio, com prova, nunca silencio
+//   teste: conferir_indice_marcas.py bom passa ruim barra e rodada do Auditor do TOP
+//   dependencia: arquivo pronto no GitHub | proibicao: nao chamar Cloudflare vazio teste ou codigo por codigo, cota 100 mil
+//   volta atras: versao anterior no Git, sem apagar relatorio, producao sem parar
+// INDICE-MARCA dragonfly/stats.js#P03-send | parte send | linha 0066
+//   entrada: rolagem e tempo | saida: envio para api stats | quem chama: pagina paper
+//   erro que pega: divergencia desta parte contra o esperado do TOP 22 apoio, com prova, nunca silencio
+//   teste: conferir_indice_marcas.py bom passa ruim barra e rodada do Auditor do TOP
+//   dependencia: arquivo pronto no GitHub | proibicao: nao chamar Cloudflare vazio teste ou codigo por codigo, cota 100 mil
+//   volta atras: versao anterior no Git, sem apagar relatorio, producao sem parar
+// INDICE-MARCA dragonfly/stats.js#P04-fmt | parte fmt | linha 0072
+//   entrada: rolagem e tempo | saida: envio para api stats | quem chama: pagina paper
+//   erro que pega: divergencia desta parte contra o esperado do TOP 22 apoio, com prova, nunca silencio
+//   teste: conferir_indice_marcas.py bom passa ruim barra e rodada do Auditor do TOP
+//   dependencia: arquivo pronto no GitHub | proibicao: nao chamar Cloudflare vazio teste ou codigo por codigo, cota 100 mil
+//   volta atras: versao anterior no Git, sem apagar relatorio, producao sem parar
+// INDICE-MARCA dragonfly/stats.js#P05-show | parte show | linha 0074
+//   entrada: rolagem e tempo | saida: envio para api stats | quem chama: pagina paper
+//   erro que pega: divergencia desta parte contra o esperado do TOP 22 apoio, com prova, nunca silencio
+//   teste: conferir_indice_marcas.py bom passa ruim barra e rodada do Auditor do TOP
+//   dependencia: arquivo pronto no GitHub | proibicao: nao chamar Cloudflare vazio teste ou codigo por codigo, cota 100 mil
+//   volta atras: versao anterior no Git, sem apagar relatorio, producao sem parar
+// INDICE-MARCA dragonfly/stats.js#P06-reading | parte reading | linha 0114
+//   entrada: rolagem e tempo | saida: envio para api stats | quem chama: pagina paper
+//   erro que pega: divergencia desta parte contra o esperado do TOP 22 apoio, com prova, nunca silencio
+//   teste: conferir_indice_marcas.py bom passa ruim barra e rodada do Auditor do TOP
+//   dependencia: arquivo pronto no GitHub | proibicao: nao chamar Cloudflare vazio teste ou codigo por codigo, cota 100 mil
+//   volta atras: versao anterior no Git, sem apagar relatorio, producao sem parar
+// INDICE-MARCAS-FIM
 (function () {
 var ENDPOINT = location.hostname === "d-fly.pages.dev"
 ? "/api/stats" : "https://d-fly.pages.dev/api/stats";
 var started = Date.now(), maxScroll = 0, sentReading = false;
+// INDICE-MARCA dragonfly/stats.js#P01-session
 function session() {
 try {
 var s = sessionStorage.getItem("dg-session");
@@ -9,6 +51,7 @@ if (!s) { s = Math.random().toString(36).slice(2) + Date.now().toString(36); ses
 return s;
 } catch (e) { return ""; }
 }
+// INDICE-MARCA dragonfly/stats.js#P02-payload
 function payload(slug, discipline, event, value) {
 var q = new URLSearchParams(location.search), ref = "";
 try { ref = document.referrer ? new URL(document.referrer).hostname : ""; } catch (e) {}
@@ -19,12 +62,15 @@ utm_source: q.get("utm_source") || "", utm_medium: q.get("utm_medium") || "",
 utm_campaign: q.get("utm_campaign") || ""
 });
 }
+// INDICE-MARCA dragonfly/stats.js#P03-send
 function send(slug, discipline, event, value) {
 var body = payload(slug, discipline, event, value);
 if (navigator.sendBeacon && navigator.sendBeacon(ENDPOINT, new Blob([body], { type: "text/plain" }))) return;
 fetch(ENDPOINT, { method: "POST", headers: { "Content-Type": "application/json" }, body: body, keepalive: true }).catch(function () {});
 }
+// INDICE-MARCA dragonfly/stats.js#P04-fmt
 function fmt(n) { return Number(n || 0).toLocaleString("en-US"); }
+// INDICE-MARCA dragonfly/stats.js#P05-show
 function show(el, t) {
 if (!el || !t) return;
 el.innerHTML =
@@ -64,6 +110,7 @@ var pct = h.scrollHeight > innerHeight
 ? Math.round(100 * (scrollY + innerHeight) / h.scrollHeight) : 100;
 if (pct > maxScroll) maxScroll = Math.min(100, pct);
 }, { passive: true });
+// INDICE-MARCA dragonfly/stats.js#P06-reading
 function reading() {
 if (sentReading) return; sentReading = true;
 var secs = Math.round((Date.now() - started) / 1000);
