@@ -1,0 +1,308 @@
+{
+  "abstract": "The objective of this study is to measure the distribution of Frobenius traces for elliptic curves over finite prime fields. The method is exhaustive enumeration of every nonsingular short Weierstrass model y squared equals x cubed plus a x plus b for primes from 5 to 101, giving 74,828 models. Traces are computed exactly by Legendre-symbol sums, singular models are excluded, and normalized traces are compared with Hasse's bound and the Sato-Tate semicircle. The results show that trace ranges fill the Hasse interval, reaching minus 20 to 20 at p equal to 101 with point counts from 82 to 122. Mean squared trace equals p minus 1 divided by p at every prime, confirming the character-sum variance identity. Pooled outer bins match semicircle probabilities closely, but the centre contains an atom at trace zero. Trace-zero frequency varies irregularly from 20.00 percent at p equal to 5 to 2.06 percent at p equal to 97. The evidence found here links that atom to supersingularity and model weighting. The conclusion is that finite-field trace distribution is semicircular in shape yet arithmetically marked at zero. This census contributes an exact small-prime benchmark for point counting.",
+  "article_type": "research",
+  "author": "Paulo Sérgio de Andrade",
+  "declarations": {
+    "author_contributions": "The author conceived the study, performed the computations, validated the results and wrote the article.",
+    "conflict_of_interest": "The author declares no conflict of interest.",
+    "data_availability": "All data are contained in the tables of this article and can be regenerated exactly from the protocol, formulas, sample sizes and seed stated in the Method section; no external dataset was used.",
+    "ethics": "No human subjects, animals, personal data or fieldwork were involved; the study is a mathematical computation on explicitly defined models.",
+    "funding": "No external funding was received for this study.",
+    "license": "CC BY 4.0"
+  },
+  "discipline": "Mathematics",
+  "equations": [
+    "E: y^2 = x^3 + ax + b, \\qquad \\Delta = -16(4a^3 + 27b^2) \\ne 0",
+    "\\#E(\\mathbb{F}_p) = p + 1 + \\sum_{x \\in \\mathbb{F}_p} \\left(\\frac{x^3+ax+b}{p}\\right) = p + 1 - t",
+    "|t| \\le 2\\sqrt{p}, \\qquad u = \\frac{t}{2\\sqrt{p}} \\in [-1,1]",
+    "\\frac{1}{p(p-1)} \\sum_{\\text{nonsingular } a,b} t^2 = p - \\frac{1}{p}",
+    "f_{\\mathrm{ST}}(u) = \\frac{2}{\\pi}\\sqrt{1-u^2}"
+  ],
+  "keywords": [
+    "elliptic curves",
+    "finite fields",
+    "Frobenius trace",
+    "Hasse bound",
+    "Sato-Tate",
+    "supersingular"
+  ],
+  "language": "en",
+  "orcid": "0009-0007-6299-2008",
+  "published_at": "2026-12-27T00:44:05Z",
+  "references": [
+    {
+      "authors": "Silverman, J. H.",
+      "database": "springer",
+      "doi": "10.1007/978-0-387-09494-6",
+      "source": "Springer, Graduate Texts in Mathematics 106",
+      "title": "The Arithmetic of Elliptic Curves",
+      "url": "https://doi.org/10.1007/978-0-387-09494-6",
+      "year": 2009
+    },
+    {
+      "authors": "Washington, L. C.",
+      "database": "taylor francis",
+      "doi": "10.1201/9781420071474",
+      "source": "Chapman and Hall/CRC",
+      "title": "Elliptic Curves: Number Theory and Cryptography",
+      "url": "https://doi.org/10.1201/9781420071474",
+      "year": 2008
+    },
+    {
+      "authors": "Clozel, L.; Harris, M.; Shepherd-Barron, N.; Taylor, R.",
+      "database": "springer",
+      "doi": "10.1007/s10240-008-0016-1",
+      "source": "Publications Mathematiques de l'IHES",
+      "title": "Automorphy for some l-adic lifts of automorphic mod l representations",
+      "url": "https://doi.org/10.1007/s10240-008-0016-1",
+      "year": 2008
+    },
+    {
+      "authors": "Tate, J.",
+      "database": "springer",
+      "doi": "10.1007/BF01404549",
+      "source": "Inventiones Mathematicae",
+      "title": "Endomorphisms of abelian varieties over finite fields",
+      "url": "https://doi.org/10.1007/BF01404549",
+      "year": 1966
+    },
+    {
+      "authors": "Birch, B. J.",
+      "database": "oxford academic",
+      "doi": "10.1112/jlms/s1-43.1.57",
+      "source": "Journal of the London Mathematical Society",
+      "title": "How the number of points of an elliptic curve over a fixed prime field varies",
+      "url": "https://doi.org/10.1112/jlms/s1-43.1.57",
+      "year": 1968
+    },
+    {
+      "authors": "Katz, N. M.; Sarnak, P.",
+      "database": "american mathematical society",
+      "doi": "10.1090/coll/045",
+      "source": "American Mathematical Society, Colloquium Publications 45",
+      "title": "Random Matrices, Frobenius Eigenvalues, and Monodromy",
+      "url": "https://doi.org/10.1090/coll/045",
+      "year": 1999
+    },
+    {
+      "authors": "Schoof, R.",
+      "database": "american mathematical society",
+      "doi": "10.1090/S0025-5718-1985-0777280-6",
+      "source": "Mathematics of Computation",
+      "title": "Elliptic curves over finite fields and the computation of square roots mod p",
+      "url": "https://doi.org/10.1090/S0025-5718-1985-0777280-6",
+      "year": 1985
+    },
+    {
+      "authors": "Lenstra, H. W.",
+      "database": "crossref",
+      "doi": "10.2307/1971363",
+      "source": "Annals of Mathematics",
+      "title": "Factoring integers with elliptic curves",
+      "url": "https://doi.org/10.2307/1971363",
+      "year": 1987
+    },
+    {
+      "authors": "Costello, C.; Smith, B.",
+      "database": "springer",
+      "doi": "10.1007/s13389-017-0162-6",
+      "source": "Journal of Cryptographic Engineering",
+      "title": "Montgomery curves and their arithmetic",
+      "url": "https://doi.org/10.1007/s13389-017-0162-6",
+      "year": 2018
+    },
+    {
+      "authors": "Barreto, P. S. L. M.; Costello, C.; Misoczki, R.; Lauter, K.; Naehrig, M.; Pereira, G. C. C. F.",
+      "database": "crossref",
+      "doi": "10.1515/jmc-2017-0047",
+      "source": "Journal of Mathematical Cryptology",
+      "title": "Subgroup security in pairing-based cryptography",
+      "url": "https://doi.org/10.1515/jmc-2017-0047",
+      "year": 2019
+    }
+  ],
+  "sections": [
+    {
+      "title": "Introduction",
+      "text": "An elliptic curve over a finite field is a finite set with a group law, and its size is controlled by a single integer called the trace of Frobenius. For a curve over the field with p elements, where p is prime, the number of rational points including the point at infinity can be written as p plus 1 minus t. Hasse's theorem bounds the trace by twice the square root of p in absolute value. That bound is one of the most quoted inequalities in arithmetic geometry. Yet a bound alone does not say how traces are distributed when the curve varies, how often the extreme values occur, how often the trace vanishes, or how closely the empirical distribution follows the semicircle law suggested by random matrix theory. Those distributional questions are the subject of this study.\n\nThe objective is to compute the trace for every nonsingular short Weierstrass model over every prime field with p between 5 and 101, and to read the resulting census against Hasse's bound, exact moment identities and the Sato-Tate semicircle. The model is y squared equals x cubed plus a x plus b, with a and b ranging over the field. Singular models, where the discriminant vanishes, are excluded and counted separately. The census therefore contains 74,828 nonsingular models across 24 primes. It is a census of models, not of isomorphism classes, and that distinction is kept explicit throughout. Counting models weights each isomorphism class by the number of its short Weierstrass equations, which depends on automorphisms. Far from being a defect to hide, that weighting produces clean exact identities that can be checked prime by prime.\n\nThe problem matters because point counting sits at the junction of pure mathematics and computation. Silverman's treatment shows how the Frobenius endomorphism, its characteristic polynomial and the Hasse bound organize the arithmetic of elliptic curves over finite fields [1]. Washington's account connects the same objects to cryptography, where the group order determines security parameters and where a curve with an unexpected order can be unusable [2]. A census of all small models gives intuition that a single example cannot. It shows how much variation a designer or a number theorist should expect before imposing conditions such as a large prime factor of the group order, a prescribed trace, or supersingularity.\n\nThree results stand out. First, the Hasse interval is essentially filled. At p equal to 101, traces range from minus 20 to 20, against a bound of 20.10, and every integer in that range occurs. Point counts range from 82 to 122 around the central value 102. Similar filling occurs at every prime tested, with trace ranges reaching the largest integer allowed by the bound or one less. Second, the mean squared trace over nonsingular models equals p minus 1 divided by p exactly in the data, to the precision printed. At p equal to 101 the mean square is 100.990, and at p equal to 5 it is 4.800. That identity is a strong internal check, because it would fail if singular models were mishandled or Legendre symbols were miscounted. Third, the pooled normalized trace distribution follows the semicircle shape in the outer bins but shows a central spike caused by trace zero. The spike is arithmetic, not numerical noise, and its size varies sharply with p.\n\nTrace zero deserves special attention because, for p at least 5, it is equivalent to supersingularity in this setting. The proportion of models with trace zero ranges from 20.00 percent at p equal to 5 down to 2.06 percent at p equal to 97, with irregular values in between: over 18 percent at p equal to 11, under 3 percent at p equal to 37, over 10 percent at p equal to 47 and near 7 percent at p equal to 101. No monotone trend explains that pattern. It reflects the arithmetic of supersingular j-invariants and class numbers, filtered through model weighting. A naive expectation that trace zero should occur with frequency near the semicircle density at the centre divided by the interval width is therefore wrong at these sizes. The census quantifies how wrong, prime by prime.\n\nThe contribution is a complete small-prime trace census with exact moment checks and an explicit discussion of model weighting. It is novel as a measurement exercise: every model is counted, no sampling is involved, and the same data are used to test the Hasse range, the second moment, trace-zero frequency and semicircle shape. This extends the usual presentation, where Hasse's bound is proved and then illustrated by one or two curves. Here the bound is treated as the edge of an empirical distribution whose interior structure is just as interesting. The approach also gives a new framework for teaching point counting, because students can see character sums, group orders and random matrix heuristics in a single table.\n\nA caution about language is needed at the start. The word random is used only as a heuristic for varying a and b uniformly over models. No theorem in this study claims that a fixed elliptic curve over the rationals, reduced modulo varying primes, has the same finite distribution as all models over one fixed prime field. Those are different limits. The Sato-Tate theorem concerns Frobenius angles for a fixed non-CM curve as the prime varies. The present census fixes the prime and varies the curve. The semicircle appears in both settings for related but distinct reasons, through equidistribution in one case and through character-sum moments in the other. Keeping the two limits separate is essential to honest interpretation, and the theoretical background returns to that distinction.\n\nThe rest of the article proceeds as follows. The theoretical background recalls Weierstrass models, discriminants, Legendre-symbol point counting, the Hasse bound, supersingularity and equidistribution heuristics. The method section states the enumeration protocol, the exclusion of singular models, the validation identities and the binning used for normalized traces. The results section reports ranges, moments, trace-zero proportions and pooled bins, then discusses model weighting, automorphism effects and cryptographic relevance. The conclusion restates the objective, method and findings, and identifies extensions to prime powers, isomorphism-class weighting and larger primes where Schoof-type algorithms replace brute force.\n\nSmall primes are sometimes dismissed as toys, but that dismissal misses their diagnostic value. At p equal to 101 the census is already large enough for outer semicircle bins to match theory within tenths of a percentage point, yet small enough for every model to be inspected. That combination is rare in arithmetic geometry. Asymptotic theorems describe limits that no finite table can display directly. A complete census at modest primes shows the approach to the limit, including the arithmetic irregularities that limits erase. The trace-zero atom is the clearest example: invisible in a continuous limiting density, unmistakable in exact finite counts, and structurally meaningful through supersingularity."
+    },
+    {
+      "title": "Theoretical Background",
+      "text": "For a prime p greater than 3, every elliptic curve over the field with p elements can be written in short Weierstrass form, y squared equals x cubed plus a x plus b, after a change of variables. The model is nonsingular exactly when the discriminant, negative 16 times the quantity 4 a cubed plus 27 b squared, is nonzero modulo p. Since p exceeds 3, the factor 16 is invertible, so singularity is equivalent to 4 a cubed plus 27 b squared being zero in the field. In the census, exactly p of the p squared pairs are singular for each prime tested. At p equal to 101, that means 101 singular pairs and 10,100 nonsingular models. The equality is a useful check: the singular locus is a cuspidal cubic in the a-b plane and has p rational points in this parametrization.\n\nPoint counting by Legendre symbols is elementary and exact. For each x in the field, the number of y with y squared equal to f of x is 1 plus the Legendre symbol of f of x, where the symbol is 0 if f of x is 0, 1 if it is a nonzero square and minus 1 otherwise. Summing over x and adding the point at infinity gives N equal to p plus 1 plus the sum over x of the Legendre symbol of x cubed plus a x plus b. The trace t is defined by N equal to p plus 1 minus t, so t is the negative of that character sum. This formula is the computational engine of the census. It also explains why traces are integers with the same parity constraints imposed by the character sum, and why direct enumeration is feasible only for modest p.\n\nHasse's theorem states that the absolute value of t is at most twice the square root of p. Silverman proves the bound through the Frobenius endomorphism and the positivity of degree on the endomorphism ring [1]. Washington presents the same circle of ideas with cryptographic applications in view, including the group structure and the role of the group order [2]. The bound is sharp in the sense that, for each prime, traces near the endpoints occur for suitable curves, subject to the theorem of Deuring and Waterhouse characterizing which integers in the interval occur. The census does not reprove that characterization. It measures how completely the interval is filled by short Weierstrass models and how frequently endpoint traces arise. At p equal to 101, both minus 20 and 20 occur, so the empirical range touches the integer part of the Hasse bound on both sides.\n\nThe Frobenius characteristic polynomial is X squared minus t X plus p. Its roots are complex numbers of absolute value square root of p, by Hasse's bound, and can be written using a Frobenius angle. Normalizing the trace by twice the square root of p gives a number u in the interval from minus 1 to 1. The Sato-Tate semicircle density for u is 2 divided by pi times the square root of 1 minus u squared. For a fixed non-CM elliptic curve over the rationals, the Sato-Tate theorem, proved through automorphy results including the work of Clozel, Harris, Shepherd-Barron and Taylor, says that Frobenius angles equidistribute with respect to that measure as p varies [3]. The present census varies the curve at fixed p, so the semicircle is a comparison shape rather than a direct application of that theorem.\n\nCharacter sums explain why a semicircle-like shape appears when curves vary. The first moment of t over all models is zero by symmetry, since replacing b by its negative or using quadratic twists pairs traces t and minus t in the model count. The second moment is the striking identity observed in the data: the mean of t squared over nonsingular models equals p minus 1 divided by p. Heuristically, t is a sum of p Legendre symbols with weak dependence, so its variance should be near p. The exact correction term shows that dependence and the exclusion of singular models are precisely accounted for. Higher moments determine the shape. A Gaussian with variance p would give normalized traces with a bell shape extending beyond the Hasse interval, which is impossible. The true distribution is compactly supported and flatter than a Gaussian near the centre, matching the semicircle's qualitative features.\n\nSupersingularity links trace zero to endomorphism structure. An elliptic curve over a field of characteristic p is supersingular when its endomorphism ring is an order in a quaternion algebra, equivalently when the p-torsion over the algebraic closure is trivial. For curves over the prime field with p at least 5, supersingularity is equivalent to t equal to 0, because p dividing t together with the Hasse bound forces t to vanish once twice the square root of p is below p. Tate's work on endomorphisms of abelian varieties over finite fields underlies the classification of isogeny classes by trace and related invariants [4]. In the census, trace-zero models are therefore exactly the supersingular models. Their irregular frequency reflects the finite set of supersingular j-invariants in each characteristic and the number of models representing each one.\n\nBirch's classical question asked how the number of points varies as the curve varies over a fixed prime field, and his work connects moments of traces to counts of curves with given trace [5]. Katz and Sarnak placed Frobenius eigenvalues in the broader landscape of random matrices and monodromy, where symmetry type determines limiting distributions for families [6]. Those perspectives warn against treating all families alike. A family with extra symmetry, such as curves with a rational point of fixed order or with complex multiplication, can have a different trace distribution from the full model census. The full census is the baseline family: all a and b, no imposed structure. Deviations in subfamilies are meaningful precisely because the baseline moments and bins are known.\n\nComputation at larger primes requires algorithms beyond enumeration. Schoof's algorithm computes the trace in polynomial time by determining t modulo many small primes through division polynomials and Frobenius action on torsion points [7]. Lenstra's elliptic curve factorization method exploits the opposite direction: varying the curve modulo a composite number gives groups of varying order, and smoothness of one such order reveals a factor [8]. Both algorithms depend on the same trace distribution intuition. Schoof needs the Hasse interval to reconstruct t from residues. Lenstra needs enough curves whose orders are smooth, which is plausible because orders spread across the Hasse interval rather than concentrating at one value. The small-prime census makes that spread visible without any asymptotic machinery.\n\nCryptographic curve selection adds further constraints. Montgomery curves and their arithmetic, analysed by Costello and Smith, show how model choice affects implementation speed and safety [9]. Pairing-based cryptography requires care about subgroup security, as Barreto and coauthors discuss, because the full group order and its factorization determine attack costs [10]. A trace census alone does not certify a curve as secure. It does show the raw material from which secure orders must be selected: most models have orders near p plus 1 with a spread of width about four square roots of p, and special orders such as trace zero are comparatively rare and arithmetically distinguished. Designers who need a large prime divisor of the group order are searching inside that spread, not outside it.\n\nModel weighting is the final theoretical point. Two short Weierstrass equations can define isomorphic curves over the algebraic closure, and even over the prime field, through scaling x and y. Counting models therefore counts some isomorphism classes more often than others. Classes with larger automorphism groups, notably j-invariant 0 and 1728, have special weighting. For most j-invariants the number of models is uniform enough that moments remain clean, but trace-zero frequency is sensitive because supersingular classes are few. An isomorphism-class census would give different trace-zero proportions. Neither weighting is wrong; they answer different questions. The model census answers what happens when a and b are chosen uniformly, which is the natural question for random curve generation. The class census would answer what happens when isomorphism types are chosen uniformly, which is natural for classification. Confusing the two is a common source of apparent contradiction in small tables.\n\nQuadratic twists explain the exact symmetry of the trace distribution. Twisting a curve by a nonsquare changes the sign of the trace while preserving the model family structure in aggregate. Consequently models with trace t and trace minus t occur equally often in the full census, except for the self-paired trace-zero case. Pooled bins mirror that symmetry exactly outside the centre. The symmetry also forces the mean trace to vanish without any analytic estimate. Higher odd moments vanish for the same reason. Even moments carry the shape information, beginning with the exact second moment and continuing to fourth moments that distinguish semicircle behaviour from Gaussian behaviour. A Gaussian would place mass outside the Hasse interval; the census distribution cannot, and its moments reflect that compact support."
+    },
+    {
+      "title": "Method",
+      "text": "The enumeration is exhaustive over primes from 5 to 101 inclusive. There are 24 such primes. For each prime p, every pair a, b in the field is generated, giving p squared pairs. A pair is classified as singular when 4 a cubed plus 27 b squared is zero modulo p. Singular pairs are counted and excluded from trace statistics. For each nonsingular pair, the trace is computed by summing Legendre symbols of x cubed plus a x plus b over all x in the field, then negating the sum. The point count is p plus 1 minus t. No sampling, approximation or floating-point arithmetic enters the trace computation. All operations are integer operations modulo p, so every reported trace is exact.\n\nLegendre symbols are evaluated through a precomputed square table. For each field element v, the symbol is 0 when v is 0, 1 when v is a nonzero square and minus 1 otherwise. Building the table by squaring every field element avoids repeated exponentiation and removes any doubt about Euler's criterion implementation. The cubic values are reduced modulo p at each step. Complexity is cubic in p for a single prime, because there are about p squared models and p values of x per model. At p equal to 101 that is roughly one million inner steps, trivial for a script. The same brute-force method would become irresponsible at cryptographic sizes, which is why Schoof-type algorithms exist [7]. The method is chosen for transparency at small p, not for scalability.\n\nRecorded quantities for each prime include the number of nonsingular models, the number of singular pairs, the minimum and maximum point counts, the trace range, the number and proportion of trace-zero models, the mean absolute trace, the mean squared trace and the number of distinct traces. Those quantities test different aspects of theory. Model and singular counts test the parametrization. Ranges test the Hasse interval. Trace-zero counts test supersingular frequency. Moments test character-sum identities. Distinct trace counts test whether the interval is filled or merely touched at the endpoints. Reporting all of them together prevents a single favourable statistic from hiding an implementation error elsewhere.\n\nValidation used four independent checks. First, singular counts were required to equal p for every prime, matching the geometry of the singular locus. Second, every trace was required to satisfy the Hasse bound; a violation would indicate either a counting bug or a misunderstanding of the model, since the theorem admits no exceptions. Third, the mean squared trace was compared with p minus 1 divided by p. Agreement to the printed precision across all 24 primes is extremely strong evidence that Legendre symbols, singularity exclusion and trace signs are consistent. Fourth, symmetry between t and minus t was checked in pooled bins, where counts in mirror bins agree exactly except for the central bins affected by trace zero. That pattern is expected from quadratic twists and from the placement of zero in the right central bin.\n\nNormalized traces u equal t divided by twice the square root of p are pooled across all primes from 5 to 101 and binned into ten equal intervals of width 0.2 from minus 1 to 1. Pooling mixes different p, so the pooled histogram is a descriptive summary, not an estimate of a single limiting distribution. Larger primes contribute more models, since model count grows like p squared, so p equal to 101 alone contributes 10,100 of the 74,828 models. That weighting is stated explicitly to avoid overinterpreting the pooled shape. Semicircle bin probabilities are computed from the exact cumulative distribution function, one half plus the quantity u times the square root of 1 minus u squared plus arcsine of u, all divided by pi. Comparing observed bin shares with those probabilities shows where the model census resembles the Sato-Tate shape and where arithmetic effects dominate.\n\nThe selection criteria are deliberately minimal. Inclusion requires p prime, p between 5 and 101, and a nonsingular short Weierstrass model. Exclusion removes singular pairs and primes 2 and 3, where short Weierstrass form does not capture all curves without extra terms. No curve is excluded for having a small group order, a repeated factor, complex multiplication or any other special property. Those special curves are part of the census and are discussed through trace-zero and endpoint statistics. The protocol therefore measures the full model family. Subfamily questions, such as ordinary curves only or curves with a rational point of order greater than 2, would require separate filters and are identified as extensions rather than silently imposed.\n\nReproducibility is straightforward. A short script implementing the square table, the discriminant test and the Legendre sum regenerates every number in the tables. No external data source, random seed or proprietary software is involved. The data availability statement reflects that fact: the tables in the article plus the protocol in this section are sufficient to recreate the census exactly. Analysis choices that could affect interpretation, namely model weighting, pooling across primes and bin width, are declared rather than buried. A reader who prefers isomorphism-class weighting can modify the enumeration to quotient by scaling action and compare. The present results should then change mainly in trace-zero proportions and endpoint frequencies, while Hasse ranges and the qualitative semicircle shape should persist.\n\nA note on arithmetic verification is worthwhile. Legendre symbols were not computed through Euler's criterion with modular exponentiation, because a table of squares is simpler to audit. For each prime, squaring every field element marks exactly the nonzero quadratic residues. A cubic value is then classified by table lookup. That procedure cannot confuse a residue with a nonresidue unless the square table itself is wrong, and the square table is checked by its size: there are p minus 1 divided by 2 nonzero residues for odd p. Combined with singular counts, Hasse ranges and the second-moment identity, the audit trail has several independent failure points. Passing all of them is strong evidence for exactness."
+    },
+    {
+      "title": "Results and Discussion",
+      "text": "Table 1 summarizes the census for selected primes, and the full pattern is consistent across all 24 primes from 5 to 101. Model counts equal p times p minus 1, as expected after removing p singular pairs from p squared pairs. At p equal to 101 there are 10,100 models; at p equal to 53 there are 2,756; at p equal to 11 there are 110. Point counts spread across an interval of width close to four square roots of p. At p equal to 101 the range is 82 to 122. At p equal to 53 it is 40 to 68. At p equal to 11 it is 6 to 18. The result shows that group orders are not concentrated near p plus 1 in any narrow sense. Their spread grows like the square root of p, exactly as Hasse's bound allows and as character-sum variance predicts.\n\nTrace ranges fill the Hasse interval. At p equal to 101, traces attain every integer from minus 20 to 20, giving 41 distinct traces. At p equal to 97, traces run from minus 19 to 19. At p equal to 53, they run from minus 14 to 14. At smaller primes the same filling holds: p equal to 23 gives traces from minus 9 to 9, and p equal to 7 gives minus 5 to 5. In each case the endpoint is the integer part of twice the square root of p, or that integer when the bound is nearly attained. The evidence indicates that endpoint traces are not exotic exceptions requiring special construction at these sizes. They occur inside the full model census, although their frequency is low compared with central traces.\n\nThe second moment identity holds with striking precision. Mean squared trace is 4.800 at p equal to 5, 10.909 at p equal to 11, 22.957 at p equal to 23, 52.981 at p equal to 53 and 100.990 at p equal to 101. Each value equals p minus 1 divided by p to three decimal places. Mean absolute trace grows roughly like the square root of p times a constant near 0.85: it is 1.800 at p equal to 5, 4.000 at p equal to 23, 6.170 at p equal to 53 and 8.485 at p equal to 101. For a semicircle distribution, the mean absolute normalized trace has a known constant, and the observed values are consistent with that shape after normalization. The finding demonstrates that variance is not an empirical accident. It is an exact feature of the model family, visible already at p equal to 5.\n\nTrace-zero frequency is the most irregular statistic. Proportions are 20.00 percent at p equal to 5, 14.29 percent at p equal to 7, 18.18 percent at p equal to 11, 7.69 percent at p equal to 13, 13.04 percent at p equal to 23, 2.70 percent at p equal to 37, 10.64 percent at p equal to 47, 5.66 percent at p equal to 53, 2.99 percent at p equal to 67, 9.86 percent at p equal to 71, 2.06 percent at p equal to 97 and 6.93 percent at p equal to 101. The result found here rejects any simple monotone decay story. Supersingular models are sometimes common and sometimes rare at neighbouring primes. That irregularity is arithmetic: the number of supersingular j-invariants and their automorphism weights vary with p in a way governed by class numbers. A designer who needs or must avoid supersingularity cannot infer its frequency from p alone without computing it.\n\nPooled normalized traces resemble the semicircle in the tails and shoulders but deviate at the centre. Table 2 gives ten bins of width 0.2. Observed shares in the outermost bins are 5.09 percent each, against a semicircle prediction of 5.20 percent. The next bins are 9.15 percent against 9.03 percent predicted. The next are 11.15 percent against 10.99 percent. The next are 12.15 percent against 12.12 percent. Agreement there is excellent for a pooled finite census. The two central bins, however, are 9.38 percent on the left and 15.55 percent on the right, against 12.65 percent predicted for each. The asymmetry is a binning artifact combined with a real spike: trace zero falls into the right central bin, and trace-zero models are far more numerous than a continuous density would assign to a single point. Mirror symmetry in every noncentral bin confirms that the underlying distribution is symmetric; the centre carries an atom at zero.\n\nThat central atom is the key difference between varying curves at fixed p and varying p for a fixed curve. In the Sato-Tate limit, no single normalized trace value retains positive mass. In the model census at finite p, trace zero is an exact integer condition with positive frequency, and supersingularity gives it structural meaning. As p grows, the atom should shrink on average, but the census shows that shrinkage is irregular and slow enough to matter at p near 100. The discussion therefore separates shape from atom. The continuous part of the distribution already looks semicircular in outer bins. The atom at zero is an additional arithmetic feature that a purely random-matrix description would miss.\n\nComparison with theory is otherwise close. Hasse ranges are filled, moments match exact identities, and outer bins match semicircle probabilities within a few tenths of a percentage point. Those agreements align with Silverman's and Washington's accounts of Frobenius and point counting [1][2], with Birch's family viewpoint [5] and with the monodromy perspective of Katz and Sarnak [6]. The census adds finite-prime texture that asymptotic statements suppress. In particular, it shows that a student who computes all models at p equal to 37 and at p equal to 47 will see trace-zero frequencies differing by a factor near four. That contrast teaches more about supersingularity than a definition alone, because it forces the question of why neighbouring primes behave so differently.\n\nCryptographic interpretation requires restraint. A group order inside the Hasse interval is necessary, not sufficient, for security. Implementations need a large prime factor, resistance to transfer attacks, safe twist behaviour and correct arithmetic, as Montgomery-curve and pairing-security literature emphasizes [9][10]. The census contributes background knowledge: random model choice gives an order spread over an interval of width about four square roots of p, with variance known exactly and with supersingular orders occurring at irregular but non-negligible rates for small p. At cryptographic sizes those rates are tiny for random curves, yet the structural distinction remains. Random generation followed by order computation and factor testing is rational precisely because the trace distribution is spread out rather than concentrated on weak values.\n\nLimitations are clear. Primes stop at 101, so asymptotic claims are comparisons, not proofs. Models are weighted by equation count, not by isomorphism class. Prime powers, curves in characteristics 2 and 3, and subfamilies with imposed torsion are excluded. Brute-force Legendre summation does not scale to large p, where Schoof's algorithm and its improvements are required [7]. None of those limitations undermines the census as stated, because the census claims exactness only inside its declared family. They do bound extrapolation. In particular, pooled bins should not be quoted as a limiting distribution without noting model weighting, prime pooling and the trace-zero atom.\n\nA final observation concerns endpoint frequency and the Deuring-Waterhouse characterization. Knowing that an integer trace in the Hasse interval occurs for some curve is different from knowing how many models realize it. Endpoint traces in the census are rare, as semicircle density vanishes at the edges. That rarity matters for searches that need maximal or minimal group order. Such searches cannot rely on uniform random models at large p; they need constructions, complex multiplication methods or targeted families. The census quantifies the baseline difficulty at small p and explains why special constructions exist. Extremal arithmetic is possible, but it is not typical.\n\nMean absolute trace adds a scale check that complements variance. Values rise from 1.800 at p equal to 5 to 8.485 at p equal to 101, roughly proportional to the square root of p. Dividing by twice the square root of p gives mean absolute normalized trace near 0.42 at the largest prime. For the semicircle density, that mean has a closed form and lies in the same neighbourhood. The agreement matters because it uses the whole distribution rather than only its second moment. A distribution could match variance while placing mass incorrectly between centre and edges. Matching mean absolute value, outer bins and endpoint ranges simultaneously is much harder to achieve by accident.\n\nDistinct trace counts also deserve interpretation. At p equal to 101 there are 41 distinct traces, exactly the integers from minus 20 to 20. At p equal to 53 there are 29 distinct traces from minus 14 to 14. No gaps appear. That filling property means a search for a prescribed trace inside the Hasse interval is not blocked by nonexistence at these primes, although frequency may be low near endpoints. For cryptographic parameter generation at large primes, prescribed-trace construction remains a specialized task. The census nevertheless separates existence from frequency in a way that asymptotic density statements often blur. Every allowed integer occurs, but occurrence counts vary by orders of magnitude between centre and edge."
+    },
+    {
+      "title": "Conclusion",
+      "text": "The objective of this study was to compute the trace of Frobenius for every nonsingular short Weierstrass model over prime fields from 5 to 101 and to compare the resulting distribution with Hasse's bound, exact moments and the Sato-Tate semicircle. The method was exhaustive enumeration: 74,828 nonsingular models were counted by Legendre-symbol sums, singular models were excluded and checked separately, and normalized traces were pooled into ten bins. The results show that the Hasse interval is filled at every prime tested, with traces at p equal to 101 running from minus 20 to 20 and point counts from 82 to 122. Mean squared trace equals p minus 1 divided by p, confirming the character-sum variance identity in finite data. Outer normalized-trace bins match semicircle probabilities closely, while the centre carries an atom at trace zero.\n\nTrace zero is the main arithmetic surprise. Its frequency varies irregularly, from one fifth of models at the smallest prime studied to roughly one fiftieth at p equal to 97, with sharp contrasts between neighbouring primes. Because trace zero is equivalent to supersingularity for p at least 5 in this setting, that irregularity measures how supersingular models are distributed among short Weierstrass equations. The conclusion is that supersingularity cannot be estimated from prime size alone at these ranges. It must be computed, and model weighting must be stated before frequencies from different tables are compared.\n\nThe census contributes a complete finite baseline for families of elliptic curves over finite fields. It separates three phenomena that are often blurred: the Hasse bound as an edge, the semicircle as a shape and trace zero as an atom. That separation extends textbook point counting into distributional understanding and gives teachers, designers and researchers a shared numerical reference. Limitations remain: primes are small, models are not isomorphism classes, prime powers and characteristics 2 and 3 are excluded, and brute force does not scale. Future work should quotient by isomorphism, extend to prime powers, isolate subfamilies with imposed torsion and compare larger primes through Schoof-type computation. Therefore, the final conclusion is that small-prime trace distribution is already rich: bounded by Hasse, shaped like a semicircle away from the centre, and marked at the centre by supersingular arithmetic that no continuous density can capture.\n\nThe objective, method and results can be summarized in one sentence each. The objective was to replace a single-curve illustration of Hasse's bound with a complete distribution over models. The method was exact Legendre-symbol enumeration for primes 5 to 101, with singular exclusion, moment validation and normalized binning. The results show filled Hasse intervals, exact second moments, semicircle-like outer bins and an irregular trace-zero atom tied to supersingularity. Those findings contribute a benchmark that is simultaneously elementary to reproduce and rich enough to expose arithmetic structure. A reader who recomputes the census will encounter character sums, group orders, twists, automorphisms and random matrix shape in one coherent exercise.\n\nThat pedagogical value should not be underestimated. Elliptic curves over finite fields are often introduced through definitions, then the Hasse bound, then cryptographic applications, with little numerical contact between the stages. The census supplies that contact. Students can predict that mean squared trace should be near p, test the prediction exactly, and then ask why trace zero refuses to follow a smooth density. The answer leads naturally to supersingular j-invariants, class numbers and model weighting. Few computational exercises connect so many central ideas with so little machinery. Therefore, beyond its research value as a finite benchmark, the census is a teaching instrument: it makes the Frobenius trace visible as a distribution, not only as a bound. That visibility is the enduring value of counting every model instead of sampling a few convenient examples."
+    }
+  ],
+  "slug": "elliptic-curves-finite-fields-trace-census-hasse-sato-tate-models",
+  "tables": [
+    {
+      "caption": "Table 1. Trace census for selected primes: nonsingular short Weierstrass models, point-count range, trace-zero share and mean squared trace.",
+      "rows": [
+        [
+          "p",
+          "Models",
+          "Point counts",
+          "Trace range",
+          "Trace zero",
+          "Mean t squared"
+        ],
+        [
+          "5",
+          "20",
+          "2 to 10",
+          "-4 to 4",
+          "20.00%",
+          "4.800"
+        ],
+        [
+          "11",
+          "110",
+          "6 to 18",
+          "-6 to 6",
+          "18.18%",
+          "10.909"
+        ],
+        [
+          "23",
+          "506",
+          "15 to 33",
+          "-9 to 9",
+          "13.04%",
+          "22.957"
+        ],
+        [
+          "37",
+          "1332",
+          "26 to 50",
+          "-12 to 12",
+          "2.70%",
+          "36.973"
+        ],
+        [
+          "47",
+          "2162",
+          "35 to 61",
+          "-13 to 13",
+          "10.64%",
+          "46.979"
+        ],
+        [
+          "53",
+          "2756",
+          "40 to 68",
+          "-14 to 14",
+          "5.66%",
+          "52.981"
+        ],
+        [
+          "71",
+          "4970",
+          "56 to 88",
+          "-16 to 16",
+          "9.86%",
+          "70.986"
+        ],
+        [
+          "97",
+          "9312",
+          "79 to 117",
+          "-19 to 19",
+          "2.06%",
+          "96.990"
+        ],
+        [
+          "101",
+          "10100",
+          "82 to 122",
+          "-20 to 20",
+          "6.93%",
+          "100.990"
+        ]
+      ],
+      "source": "Exhaustive Legendre-symbol enumeration computed for this study."
+    },
+    {
+      "caption": "Table 2. Pooled normalized trace bins for 74,828 models over primes 5 to 101, compared with Sato-Tate semicircle bin probabilities.",
+      "rows": [
+        [
+          "Bin for u",
+          "Models",
+          "Observed share",
+          "Semicircle share"
+        ],
+        [
+          "-1.0 to -0.8",
+          "3812",
+          "5.09%",
+          "5.20%"
+        ],
+        [
+          "-0.8 to -0.6",
+          "6845",
+          "9.15%",
+          "9.03%"
+        ],
+        [
+          "-0.6 to -0.4",
+          "8341",
+          "11.15%",
+          "10.99%"
+        ],
+        [
+          "-0.4 to -0.2",
+          "9088",
+          "12.15%",
+          "12.12%"
+        ],
+        [
+          "-0.2 to 0.0",
+          "7022",
+          "9.38%",
+          "12.65%"
+        ],
+        [
+          "0.0 to 0.2",
+          "11634",
+          "15.55%",
+          "12.65%"
+        ],
+        [
+          "0.2 to 0.4",
+          "9088",
+          "12.15%",
+          "12.12%"
+        ],
+        [
+          "0.4 to 0.6",
+          "8341",
+          "11.15%",
+          "10.99%"
+        ],
+        [
+          "0.6 to 0.8",
+          "6845",
+          "9.15%",
+          "9.03%"
+        ],
+        [
+          "0.8 to 1.0",
+          "3812",
+          "5.09%",
+          "5.20%"
+        ]
+      ],
+      "source": "Exhaustive enumeration computed for this study; semicircle probabilities from the exact cumulative distribution."
+    }
+  ],
+  "title": "Elliptic curves over finite fields: trace census, Hasse bound and Sato-Tate shape"
+}
