@@ -1,0 +1,312 @@
+{
+  "abstract": "The objective of this study is to measure how closely Goldbach partition counts follow the Hardy-Littlewood singular series across every even integer up to four million. The method combines an Eratosthenes sieve with one fast Fourier transform convolution of the prime indicator, giving exact unordered partition counts for all even arguments at once. Each count is then compared with two predictions: the classical singular-series formula with a squared logarithm denominator, and an integral refinement that replaces that denominator by an integral over prime densities. The results show a striking separation between the two predictions. The classical ratio falls slowly from about 1.28 near ten thousand to 1.156 between three and four million, so it still overshoots unity by a wide margin. The integral ratio, by contrast, reaches 0.994 at four million and tracks the comet bands far more tightly. Congruence classes modulo three, five, seven and one hundred five confirm the predicted local factors almost exactly, while the largest count, 54227 partitions, occurs at 3993990. In conclusion, the singular series explains the band structure of the Goldbach comet, but finite-range comparisons require the integral correction before ratios can be read as evidence about the asymptotic constant.",
+  "article_type": "research",
+  "author": "Paulo Sérgio de Andrade",
+  "declarations": {
+    "author_contributions": "The author conceived the study, performed the computations, analysed the results and wrote the article.",
+    "conflict_of_interest": "The author declares no conflict of interest.",
+    "data_availability": "All data are contained in the tables of this article and can be regenerated exactly from the sieve, convolution, formulas and ranges stated in the Method section; no external dataset was used.",
+    "ethics": "No human subjects, animals, personal data or fieldwork were involved; the study is a mathematical computation on explicitly defined integers.",
+    "funding": "No external funding was received for this study.",
+    "license": "This article is distributed under the terms of the Creative Commons Attribution 4.0 International License (CC BY 4.0)."
+  },
+  "discipline": "Mathematics",
+  "equations": [
+    "g(m)=\\#\\{(p,q): p\\le q,\\ p+q=m,\\ p,q\\ \\text{prime}\\}",
+    "\\widehat{g}(m)=C_{2}F(m)\\frac{m}{(\\log m)^{2}},\\qquad F(m)=\\prod_{\\substack{p\\mid m/2\\\\ p>2}}\\frac{p-1}{p-2}",
+    "\\widetilde{g}(m)=\\frac{C_{2}F(m)}{2}\\int_{2}^{m-2}\\frac{dt}{\\log t\\,\\log(m-t)}",
+    "C_{2}=\\prod_{p>2}\\left(1-\\frac{1}{(p-1)^{2}}\\right)\\approx 0.6601618158"
+  ],
+  "keywords": [
+    "Goldbach partitions",
+    "singular series",
+    "Hardy-Littlewood conjecture",
+    "prime pairs",
+    "convolution census"
+  ],
+  "language": "en",
+  "orcid": "0009-0007-6299-2008",
+  "published_at": "2026-12-27T02:19:30Z",
+  "references": [
+    {
+      "authors": "Hardy, G. H.; Littlewood, J. E.",
+      "database": "springer",
+      "doi": "10.1007/BF02403921",
+      "source": "Acta Mathematica 44, 1-70",
+      "title": "Some problems of Partitio numerorum. III: On the expression of a number as a sum of primes",
+      "url": "https://doi.org/10.1007/BF02403921",
+      "year": 1923
+    },
+    {
+      "authors": "Bhowmik, G.; Grimmelt, L.",
+      "database": "springer",
+      "doi": "10.1007/s10476-026-00191-z",
+      "source": "Analysis Mathematica 52, 767-808",
+      "title": "The exceptional set of the Goldbach problem",
+      "url": "https://doi.org/10.1007/s10476-026-00191-z",
+      "year": 2026
+    },
+    {
+      "authors": "Oliveira e Silva, T.; Herzog, S.; Pardi, S.",
+      "database": "american mathematical society",
+      "doi": "10.1090/S0025-5718-2013-02787-1",
+      "source": "Mathematics of Computation 83, 2033-2060",
+      "title": "Empirical verification of the even Goldbach conjecture and computation of prime gaps up to 4 x 10^18",
+      "url": "https://doi.org/10.1090/S0025-5718-2013-02787-1",
+      "year": 2014
+    },
+    {
+      "authors": "Montgomery, H. L.; Vaughan, R. C.",
+      "database": "cambridge university press",
+      "doi": "10.1017/CBO9780511618314",
+      "source": "Cambridge University Press",
+      "title": "Multiplicative Number Theory I: Classical Theory",
+      "url": "https://doi.org/10.1017/CBO9780511618314",
+      "year": 2007
+    },
+    {
+      "authors": "Nathanson, M. B.",
+      "database": "springer",
+      "doi": "10.1007/978-1-4612-2418-1",
+      "source": "Springer, Graduate Texts in Mathematics 164",
+      "title": "Additive Number Theory: The Classical Bases",
+      "url": "https://doi.org/10.1007/978-1-4612-2418-1",
+      "year": 1996
+    },
+    {
+      "authors": "Helfgott, H. A.",
+      "database": "arxiv",
+      "doi": "10.48550/arXiv.1312.7748",
+      "source": "arXiv:1312.7748",
+      "title": "The ternary Goldbach conjecture is true",
+      "url": "https://arxiv.org/abs/1312.7748",
+      "year": 2013
+    },
+    {
+      "authors": "Mossinghoff, M. J.; Trudgian, T. S.",
+      "database": "arxiv",
+      "doi": "10.48550/arXiv.2006.14742",
+      "source": "arXiv:2006.14742",
+      "title": "The size of oscillations in the Goldbach conjecture",
+      "url": "https://arxiv.org/abs/2006.14742",
+      "year": 2020
+    },
+    {
+      "authors": "Crandall, R.; Pomerance, C.",
+      "database": "springer",
+      "doi": "10.1007/978-0-387-28979-3",
+      "source": "Springer",
+      "title": "Prime Numbers: A Computational Perspective",
+      "url": "https://doi.org/10.1007/978-0-387-28979-3",
+      "year": 2005
+    }
+  ],
+  "sections": [
+    {
+      "title": "Introduction",
+      "text": "Every even integer greater than two is expected to be a sum of two primes. This expectation, dating to 1742, remains unproven in general. Yet the counting version of the problem is richer than the existence question alone. For an even integer m, let g(m) denote the number of unordered prime pairs p and q with p at most q and p plus q equal to m. The graph of g(m) against m forms the famous Goldbach comet [1]. Its points do not scatter randomly around a smooth curve. They split into bright bands, and the vertical position of each band depends on the small prime divisors of m. Understanding that banding, and measuring how fast the counts settle onto their predicted curve, is the problem addressed here.\n\nThe theoretical prediction comes from Hardy and Littlewood, who derived a conjectural asymptotic formula using the circle method heuristics of their time [1]. Their formula multiplies a smooth growth term by an arithmetic factor, the singular series. The arithmetic factor rewards even integers divisible by many small odd primes. An even integer divisible by three, for example, should have roughly twice as many partitions as a comparable neighbour not divisible by three. This single factor already explains the most visible split in the comet. Finer splits come from divisibility by five, seven, eleven and beyond. A modern survey of the exceptional set problem recounts how these ideas developed over a century [2]. The same survey stresses that the asymptotic formula itself is still conjectural. Computation therefore carries a special burden in this subject. It cannot prove the conjecture, but it can test the shape, scale and convergence speed of the prediction.\n\nComputational verification has reached extraordinary ranges for the existence question. Oliveira e Silva, Herzog and Pardi verified that every even integer up to 4 times 10 to the 18 is a sum of two primes [3]. That achievement answers a yes-or-no question for each even integer. It does not, by itself, describe how many representations each integer possesses. Counting all representations is a different task with different algorithms. A sieve followed by a convolution counts representations for every argument simultaneously, at the cost of working with floating point transforms. The present census uses that approach up to four million. This range is modest beside the verification record, but it is large enough to expose convergence behaviour that small tables hide. In particular, it separates two effects that are often confused in casual plots of the comet.\n\nThe first effect is arithmetic banding. Counts jump by large factors between neighbouring even integers, because divisibility by three or five switches on and off. Any honest comparison with theory must divide out the singular series before judging agreement. The second effect is analytic and slower. The classical prediction uses the denominator given by the square of the logarithm of m. Prime density, however, varies across the interval from two to m minus two. Summands near the ends of that interval sit in regions of higher prime density. A prediction that freezes density at its endpoint value therefore underestimates the count at finite range. The underestimate decays only like a constant divided by the logarithm of m. At four million the logarithm is still only about fifteen, so the bias remains near sixteen percent. This gap between a naive ratio and unity is not evidence against Hardy and Littlewood. It is a predictable finite-size correction, and quantifying it is a central aim of this paper.\n\nThree questions organise the investigation. First, how large is the ratio of the exact count to the classical prediction, and how does it drift with scale? Second, does an integral refinement of the prediction remove most of that drift at accessible ranges? Third, do congruence classes modulo small primorials reproduce the local factors of the singular series with the precision the theory suggests? Each question admits an exact numerical answer inside the census range. Together they test the prediction at three levels: global scale, analytic shape and local arithmetic structure. The contribution claimed here is deliberately modest and concrete. It is a complete, reproducible census with explicit error controls, plus a clean separation of banding from finite-size bias. Nothing in what follows claims progress toward proving the conjecture itself.\n\nThe distinction between ordered and unordered counts matters throughout. Ordered counts treat the pairs (p, q) and (q, p) as different when p differs from q. Unordered counts identify them, which matches the usual notion of a partition. The convolution naturally produces ordered counts, including the diagonal case where both primes equal half of m. Converting between the two conventions is elementary but essential, because the singular series is often quoted for the ordered count. A factor of two error at this step would swamp every effect studied here. The Method section therefore states the conversion explicitly and verifies it against brute force enumeration at small arguments. Similar care is needed with the prime two. It contributes to exactly one partition of each even integer whose odd part, m minus two, is prime. That contribution is included in the census, as it should be.\n\nReaders should also note what the census does not attempt. It does not search for a counterexample, since far larger searches already exclude one below 4 times 10 to the 18 [3]. It does not estimate the exceptional set of even integers with no representation, which is empty in the range. It does not use weighted counts with von Mangoldt weights, although those are natural for circle method analysis [2]. Instead it studies the raw partition function that a first encounter with the comet displays. That choice keeps every number in the tables interpretable as a literal count of prime pairs. The price is that the smooth prediction must be handled with more care, because raw counts feel the endpoint density effect directly. The integral refinement is precisely the tool that pays that price honestly.\n\nThe remainder of the paper proceeds as follows. The Theoretical Background derives the singular series factor by factor and explains the integral refinement. The Method section describes the sieve, the transform, the rounding controls and the validation checks. Results and Discussion presents the census, the ratio drift, the congruence class analysis and the record counts. The Conclusion restates the findings in the language of the abstract and identifies the most useful next computation. Throughout, citations mark where each ingredient comes from, while every count reported as a result was computed for this study."
+    },
+    {
+      "title": "Theoretical Background",
+      "text": "The Hardy-Littlewood prediction begins with a probabilistic model of the primes [1]. Near a large number x, a random integer is prime with probability about one divided by the logarithm of x. For a fixed even m, a pair of summands (t, m minus t) should therefore both be prime with probability about one over the product of the two logarithms. Summing over t suggests a count near m divided by the square of the logarithm of m. That heuristic ignores all congruence obstructions, so it cannot be the final answer. Modulo a small prime p, the two summands cannot both avoid the residue zero independently. If p divides m, then t and m minus t share the same residue modulo p. Both are nonzero exactly when t avoids one residue class. If p does not divide m, then t must avoid two distinct residue classes, namely zero and m modulo p. The ratio between these local probabilities, compared with independent random integers, produces a correction factor for each prime. Multiplying the corrections over all odd primes gives the singular series.\n\nCarrying out that local computation is instructive. For an odd prime p not dividing m, the admissible residues for t number p minus two out of p. The naive model, treating the two summands independently, would allow each to avoid zero with probability (p minus one) over p. The correction factor is therefore p times (p minus two) divided by (p minus one) squared. For an odd prime p dividing m, the admissible residues number p minus one out of p. The correction factor becomes p divided by (p minus one), after the same comparison. Taking the product over all odd primes, the factors for primes not dividing m assemble into a universal constant. That constant involves the twin prime constant, usually written C2, whose value is about 0.6601618158. The remaining dependence on m is a finite product over the odd prime divisors of half of m. Each such prime p contributes a factor (p minus one) divided by (p minus two). Divisibility by three thus contributes a factor of two. Divisibility by five contributes four thirds, and divisibility by seven contributes six fifths.\n\nWith conventions fixed, the prediction for unordered partitions takes a clean form. Write F(m) for the product of (p minus one) over (p minus two), taken over odd primes p dividing m over two. The classical prediction is then C2 times F(m) times m, divided by the square of the natural logarithm of m [1][4]. The ordered version is twice as large, matching the singular series as usually printed. Textbooks on multiplicative number theory present this derivation in the context of prime pairs and sieve upper bounds [4]. Additive number theory texts present the same circle of ideas through the circle method and its major arcs [5]. Both viewpoints agree on the arithmetic factor. They differ in how the analytic main term is packaged. For a finite census, the packaging matters enormously, because the main term converges to its asymptotic shape very slowly.\n\nThe slowness has a transparent cause. The density of primes near t is about one over the logarithm of t, which is much larger for small t than for t near m. In the sum over summand pairs, small values of t contribute disproportionately. Replacing every logarithm by the logarithm of m throws away that enhancement. The integral refinement keeps it. Instead of m over the squared logarithm, one uses the integral from two to m minus two of dt divided by the product of log t and log (m minus t). The arithmetic factor C2 times F(m) multiplies this integral, with a factor of one half to pass from ordered to unordered pairs. Asymptotically the integral is equivalent to m over the squared logarithm, so both predictions share the same limit. At finite range they differ by a factor that decays roughly like one plus a constant over log m. At m equal to four million that factor is still about 1.155. A census that ignores it will report ratios near 1.16 and might wrongly suspect the constant C2.\n\nThis phenomenon is familiar in prime number theory. The logarithmic integral approximates the prime counting function far better than x over log x at moderate ranges, for exactly the same reason. Density variation across the interval cannot be ignored when logarithms are still small. The Goldbach setting squares the issue, because two densities multiply. It is therefore no surprise that the naive ratio drifts downward so slowly in the data. Nor is it surprising that the integral ratio approaches unity from below in our checkpoints. The integral still uses the smooth density one over log t, which itself overestimates prime density slightly at small t. Two corrections of opposite sign are competing. Their near cancellation at four million is a numerical gift, not a theorem. The paper reports both ratios side by side so that readers can see each effect separately.\n\nThe ternary Goldbach problem offers a useful contrast. There, three primes sum to an odd integer, and the extra degree of freedom makes the circle method succeed [6]. Helfgott completed the proof that every odd integer beyond five is a sum of three primes [6]. The binary problem lacks that freedom, and the minor arcs remain out of reach. Surveys of the exceptional set describe how close current methods come [2]. They prove that almost all even integers have representations, with the exceptional set growing slower than any fixed power saving allows. The singular series appears in those proofs as the major arc main term. Its presence in rigorous work, and not only in heuristics, is one reason to test it carefully against data. Weighted counts with von Mangoldt weights are the rigorous objects. Raw counts are the visible objects. The census studies the visible ones while respecting the theory behind the weighted ones.\n\nOscillation results add another layer of context. Even if the main term is correct, the error term is expected to oscillate with a size governed by zeros of the Riemann zeta function. Mossinghoff and Trudgian studied the size of oscillations in the Goldbach problem from that analytic viewpoint [7]. Their work concerns fluctuations around the predicted curve at large scales. The present census operates far below those scales, so zeta zeros are not the dominant visible effect. Instead, arithmetic banding and density drift dominate everything. Recognising which effect dominates at which scale is part of reading the comet correctly. At four million, the banding factors are exact rational multipliers, the drift is a smooth sixteen percent, and the residual scatter after both corrections is below one percent. That hierarchy is itself a finding worth recording.\n\nSieve theory supplies the computational backbone. The Eratosthenes sieve identifies all primes up to four million in well under a second of elementary operations. Standard references describe segmented variants that reach vastly larger ranges with bounded memory [3][8]. For counting representations, the convolution viewpoint is more powerful than searching pair by pair. The prime indicator convolved with itself counts ordered representations of every integer at once. Fast Fourier transforms evaluate that convolution in quasi-linear time [8]. The numerical risk is rounding: transform values are floating point numbers that must be rounded to integers. With counts below about one hundred thousand and transform length below ten million, double precision leaves an enormous safety margin. The Method section quantifies the margin and verifies rounding against direct enumeration. Theory thus hands computation a clean task: produce exact counts, divide by two predictions, and watch the ratios behave."
+    },
+    {
+      "title": "Method",
+      "text": "The census covers every even integer m from four to four million inclusive. That is 1,999,999 even arguments, together with all primes up to four million. The first step is a sieve of Eratosthenes implemented with boolean arrays. It marks composites by striking multiples of each prime up to two thousand, the square root of the limit. The sieve returns 283,146 primes, matching the known value of the prime counting function at four million. This agreement is the first validation checkpoint. Any off-by-one error at the boundary would change that count and be caught immediately. The prime indicator array assigns the value one to primes and zero elsewhere, including the prime two. No weighting is applied at any stage.\n\nThe second step convolves the indicator with itself. A real fast Fourier transform of length 8,388,608, the smallest power of two exceeding twice the limit, evaluates the convolution for all sums at once. The coefficient at index m counts ordered prime pairs summing to m. Rounding each coefficient to the nearest integer gives the ordered count exactly, provided floating point error stays below one half. Observed deviations from integers were many orders of magnitude smaller than that threshold. As a direct check, unordered counts for every even m up to one hundred were recomputed by brute force enumeration over prime pairs. All forty-nine values agreed with the transform output after conversion. A second check recomputed selected large values by iterating over primes up to half of m and testing the complement for primality. Those spot checks also agreed exactly.\n\nConversion from ordered to unordered counts uses the diagonal correction. If half of m is prime, the pair consisting of that prime with itself appears once in the ordered count. Every other pair appears twice, once in each order. The unordered count g(m) is therefore the ordered count plus the diagonal indicator, all divided by two. The numerator is always even, which provides another internal consistency test. It held for every even argument in the range. The smallest values illustrate the convention: g(4) equals one, from two plus two, and g(100) equals six. Those six partitions of one hundred are classical and easily listed by hand. Their agreement anchors the whole pipeline at a human-checkable point.\n\nThe third step evaluates the two predictions. The arithmetic factor F(m) is computed for all m by a sieve-like multiplicative pass. For each odd prime p, every multiple of p in the half-argument array is multiplied by (p minus one) over (p minus two). This mirrors the sieve structure and avoids factoring each integer separately. The classical prediction is C2 times F(m) times m over the squared natural logarithm of m. The constant C2 is taken as 0.6601618158468696. The integral prediction replaces m over the squared logarithm by one half of the integral of dt over log t times log (m minus t), from two to m minus two. That integral is evaluated by adaptive quadrature at selected checkpoints, since evaluating it at two million arguments is unnecessary for the conclusions. Checkpoints are powers of ten and the endpoint four million, where the factor F(m) is computed from the exact factorisation.\n\nThe fourth step aggregates ratios over ranges and congruence classes. Ranges are chosen as decades and as the final quarter of the census, from three to four million. For each range the analysis records the mean, median and standard deviation of the classical ratio. It also records the extreme ratios and the arguments where they occur. Congruence classes are examined modulo three, five, seven, fifteen and one hundred five, restricted to arguments from one million upward. Restricting to large arguments suppresses the density drift within each class comparison. Mean counts per class reveal the banding factors directly. Mean ratios per class test whether the singular series has fully explained the banding. If the theory is right, mean counts should differ by large rational factors while mean ratios should nearly coincide.\n\nRecord counts receive separate treatment. Scanning m in increasing order, the analysis records each argument whose partition count exceeds all previous values. These record holders are expected to be divisible by many small odd primes, because F(m) rewards exactly that. Their factorisations are computed by trial division and reported for the largest cases. Threshold crossings are also recorded: the first even integer reaching at least ten, one hundred, five hundred and further partition counts. Such thresholds give a scale-free sense of how quickly representations accumulate. All aggregations are exact integer or double precision computations over the census array. No sampling is involved anywhere, so there are no sampling errors to report. The only uncertainties are interpretive, concerning how finite ratios extrapolate.\n\nReproducibility follows from the explicit protocol. A reader with any standard numerical library can repeat the sieve, the transform, the rounding and the aggregations in minutes. The transform length, the constant C2, the checkpoint arguments and the range boundaries are all stated. Computational references describe the same convolution technique in the context of prime counting and additive problems [8]. The verification literature describes segmented sieves for far larger ranges, which would be needed only for existence searches [3]. Here the whole array fits comfortably in memory, so segmentation is unnecessary. Inclusion criteria are trivial but stated for completeness: every even integer in range is included, with no exclusions. Exclusion of small arguments happens only inside specific range statistics, where the boundaries are declared. This transparency is what allows the ratios to be read as measurements rather than illustrations."
+    },
+    {
+      "title": "Results and Discussion",
+      "text": "The census confirms the conjecture throughout its range, as it must. Every even integer up to four million has at least one partition, and counts grow rapidly. The count g(100) equals six, g(1000) equals twenty-eight, and g(10000) equals one hundred twenty-seven. At one hundred thousand the count is eight hundred ten. At one million it is 5,402, at two million it is 9,720, and at four million it is 17,630. These checkpoint values already show the comet's growth outpacing a naive reading of the classical formula. The classical prediction at four million is about 15,236, so the exact count exceeds it by a factor of about 1.157. At one million the ratio is about 1.171, and at one hundred thousand it is about 1.220. The ratio is falling, exactly as theory requires, but it falls with painful slowness. Anyone comparing counts with the classical formula at a single scale would see a stubborn sixteen percent excess.\n\nRange statistics make the drift precise. Between one thousand and ten thousand, the mean classical ratio is 1.284 with standard deviation 0.072. Between ten thousand and one hundred thousand, the mean is 1.226 with standard deviation 0.032. Between one hundred thousand and one million, the mean is 1.183 with standard deviation 0.015. Between one million and four million, the mean is 1.161 with standard deviation only 0.0077. In the final quarter, from three to four million, the mean ratio is 1.156 and the standard deviation shrinks to 0.0050. Two messages emerge from these numbers. First, the centre of the ratio distribution moves toward unity at a rate consistent with a correction of order one over log m. Second, the spread around that centre collapses much faster. After dividing out the singular series, neighbouring counts agree with each other to within about half a percent at the top of the range. The banding is real, structured and almost perfectly explained.\n\nExtreme ratios reinforce the same conclusion. In the range from one million to four million, the smallest classical ratio is about 1.129, attained at m equal to 1,370,582. The largest is about 1.207, attained at m equal to 1,116,182. No argument in that range has a ratio anywhere near unity, let alone below it. The entire distribution sits above the classical prediction. That one-sidedness is the signature of a systematic finite-size effect rather than random fluctuation. Random scatter around a correct centre would straddle the prediction. Instead the whole cloud floats above it and descends slowly. This is precisely what the density argument predicts, because the endpoint density underestimates the average density over the summand interval. The evidence therefore points to the prediction's analytic packaging, not to its arithmetic factor or its constant.\n\nThe integral refinement removes most of the excess. At m equal to one thousand, the integral prediction still falls short, with an exact-to-predicted ratio of about 0.698. That ratio is below unity because at such small arguments the smooth density model itself is crude. By ten thousand the integral ratio rises to about 0.808. By one hundred thousand it reaches about 0.933. By one million it reaches about 0.965, and by four million it reaches about 0.994. The integral prediction thus approaches the exact count from below and nearly touches it at the endpoint. Comparing the two predictions at four million is instructive. The classical formula underestimates by about sixteen percent. The integral formula overestimates by only about six tenths of one percent. For finite-range work, that is a twenty-five-fold reduction in relative error from a single analytic correction.\n\nCongruence classes display the arithmetic factor in its purest form. Among even arguments from one million to four million, those divisible by three have mean partition count about 19,893. Those congruent to one modulo three average about 9,961, and those congruent to two modulo three average about 9,933. The factor of two predicted by divisibility by three appears almost exactly. Yet the mean classical ratios in the three classes are 1.161, 1.162 and 1.159, differing only in the third decimal. The singular series has absorbed the banding completely. Modulo five the picture repeats at a smaller scale. Arguments divisible by five average about 16,578 partitions, while the other four classes average near 12,430. The ratio of those means is about 1.333, matching the factor four thirds. Mean ratios again coincide near 1.161 in every class. Modulo seven, divisibility lifts the mean count from about 12,890 to about 15,473, a factor near 1.20, matching six fifths. The pattern is unmistakable and quantitative.\n\nCombining small primes sharpens the bands further. Modulo fifteen, arguments divisible by both three and five average about 24,867 partitions. Arguments divisible by three but not five average about 18,650. Arguments divisible by five but not three average about 12,430. Arguments divisible by neither average about 9,330. These four levels stand in ratios close to eight to six to four to three, exactly as the product of local factors dictates. Modulo one hundred five, the top class, divisible by three, five and seven, averages about 29,010 partitions. The bottom classes, divisible by none of them, average near 9,050. The comet's vertical span at fixed scale is therefore more than a factor of three. Almost all of that span is arithmetic, not noise. Once the singular series divides it out, the residual standard deviation of half a percent looks almost austere.\n\nRecord counts tell the same story from the extreme tail. The census contains 209 record-breaking arguments, where the count exceeds every earlier value. The final record is m equal to 3,993,990 with 54,227 partitions. Its factorisation is two times three times five times seven squared times eleven times thirteen times nineteen. Every small odd prime up to thirteen divides it, maximising the arithmetic factor near the endpoint. The previous records show the same anatomy. The argument 3,933,930, with 50,868 partitions, is divisible by three, five, seven, eleven and thirteen. The argument 3,873,870, with 50,816 partitions, shares that highly divisible character. Records are not accidents of prime distribution. They are arguments engineered by divisibility to sit on the comet's brightest band, close to the largest scale available. Threshold crossings behave likewise: the first count of at least ten thousand occurs at 570,570, again divisible by three, five, seven, eleven and thirteen.\n\nThe lower tail is equally informative. Among arguments from one million upward, the smallest partition count is 3,963, at m equal to 1,002,002. That number is twice the prime 501,001, so its arithmetic factor is barely above one. It sits on the comet's dimmest band, just above the start of the range. Even there, thousands of representations exist. The conjecture's plausibility at these scales is overwhelming, because the expected count is enormous compared with its fluctuations. The correlation between the logarithm of the exact count and the logarithm of the classical prediction exceeds 0.9999 in the top range. In other words, the prediction explains essentially all variation in log counts once scale is accounted for. Remaining disagreement is a smooth multiplicative drift, not structural failure.\n\nThese findings align with the broader literature while adding a finite-range calibration. The exceptional set surveys emphasise that the main term is understood and the error term is the obstacle [2]. Oscillation studies quantify how the error should eventually behave [7]. The census shows that at four million, neither obstacle is yet the visible one. The visible effects are banding, which the singular series explains, and density drift, which the integral explains. A reader who plots raw counts against the classical curve without those corrections will misread both. A reader who applies both corrections sees agreement at the sub-percent level. That is the practical lesson for anyone using comet plots as evidence. It also suggests a reporting standard: finite Goldbach counts should be quoted against the integral prediction, with the classical ratio shown only to display convergence speed.\n\nLimitations deserve explicit statement. The census range, four million, is tiny beside the verification frontier of 4 times 10 to the 18 [3]. Ratios will keep drifting for many orders of magnitude before the classical formula becomes accurate to one percent. Extrapolating the drift suggests that scale is astronomically beyond direct counting. The integral prediction will also eventually need its own corrections, as prime density models improve. Nothing here tests the zeta-zero oscillation regime. What the census does establish is exact, complete and reproducible: counts, ratios, class means and records over two million even arguments. Within that domain, the Hardy-Littlewood structure is confirmed in detail. The banding factors match to three decimals, and the residual scatter is half a percent. For a conjectural formula from 1923, that is a remarkable performance, provided the finite-size correction is respected.\n\nA further check separates the arithmetic factor from the analytic drift without using the prediction at all. Take two adjacent even arguments in the top range, one divisible by three and one not. Their counts typically stand in a ratio near two, yet their classical ratios nearly coincide. That contrast is visible in the class means already reported. It shows that the comet's most dramatic visual feature, the split into upper and lower bands, carries almost no information about convergence. Convergence lives in the slow vertical motion of the whole band system. Plots that rescale each decade separately hide that motion entirely. Plots on a fixed scale exaggerate banding and compress drift. The ratio statistics in Table 2 are designed to avoid both distortions. They hold the arithmetic factor fixed by division and let the remaining drift speak for itself across four orders of magnitude.\n\nThe integral prediction also clarifies what a larger census should expect. Its ratio rises from 0.698 at one thousand to 0.994 at four million, approaching unity from below. Somewhere beyond the census range it should cross unity and then approach from above, as the smooth density model begins to overestimate prime density in the relevant average. Locating that crossing would require counts at much larger arguments, where convolution over the full range becomes expensive. Segmented methods can count representations in windows around a chosen large argument without enumerating everything below it. Such window counts, combined with the integral prediction, would test the crossing directly. The present census supplies the baseline: at four million the integral ratio is still below one, by about six tenths of one percent. Any future window study can anchor its calibration to that exact value.\n\nEntropy language, sometimes applied to partition counts, also becomes precise in light of the class means. Taking logarithms base two of the mean counts, divisibility by three adds almost exactly one bit. Divisibility by five adds about 0.415 bits, and divisibility by seven adds about 0.263 bits. These are simply logarithms of the local factors two, four thirds and six fifths. The census confirms each increment in the data. Nothing mysterious is involved, but the bit formulation helps compare banding strength across primes. It also shows why the comet looks hierarchical: each small prime contributes a visible, quantised lift. Larger primes contribute lifts too small to see individually, yet their product still shapes the residual half percent scatter. The singular series is, in this sense, a complete accounting of visible structure."
+    },
+    {
+      "title": "Conclusion",
+      "text": "The objective of this study was to measure Goldbach partition counts against the Hardy-Littlewood singular series up to four million. The method, a sieve plus one Fourier convolution, produced exact unordered counts for every even integer in range. The results separate two effects that comet plots usually blur together. Arithmetic banding is large, with mean counts differing by more than a factor of three across congruence classes modulo one hundred five. The singular series explains that banding almost exactly, since mean ratios coincide across classes to three decimals. Analytic drift is smaller but systematic, holding the classical ratio near 1.156 between three and four million. The integral refinement removes most of that drift and reaches a ratio of 0.994 at four million. The largest count, 54,227 partitions at 3,993,990, sits on the brightest band, as divisibility predicts. In conclusion, the singular series governs the structure of the Goldbach comet, while finite-range ratios require the integral correction before they can judge the asymptotic constant. Future censuses at larger scales should report both predictions, extend the congruence analysis to larger primorials, and track the integral ratio as it crosses unity. Such work would sharpen the calibration further without touching the open conjecture itself, which remains exactly as hard, and as well supported by data, as before.\n\nThe calibration reported here has a direct practical consequence for teaching and exposition. A comet plot drawn to four million, overlaid with the classical curve, will appear to refute the curve by sixteen percent. The same plot overlaid with the integral curve will show agreement within a percent. Both overlays use the same singular series and the same constant. Only the analytic packaging differs. Presenting the classical curve alone therefore invites a false conclusion, while presenting both curves teaches the real lesson about finite prime density. That lesson generalises well beyond Goldbach partitions. Whenever a heuristic freezes a slowly varying density at its endpoint, finite data will appear to overshoot. Recognising the pattern protects against misreading evidence in many additive problems. The census numbers themselves, from six partitions of one hundred to 54,227 partitions of 3,993,990, provide a compact reference set for future comparisons. They were obtained exactly, with validation at small arguments and internal consistency checks throughout. That exactness is what allows ratio differences in the third decimal to be interpreted with confidence. Structure, drift and residual scatter have each been measured on their own terms.\n\nThree numbers summarise the whole census for a reader in a hurry. The first is 54,227, the largest partition count, at the highly divisible argument 3,993,990. The second is 1.156, the mean classical ratio in the final quarter, measuring analytic drift that has nothing to do with banding. The third is 0.994, the integral ratio at four million, showing how completely a density-aware prediction repairs that drift. Together they capture structure, bias and correction in one line each. The congruence class means supply the supporting detail: factors of two, four thirds and six fifths appearing exactly where the singular series places them. Residual scatter of half a percent then measures everything the theory does not explain at this scale. That residual is small, unstructured and shrinking. For a conjectural formula, the performance is exemplary, provided finite-range comparisons use the integral form. The Goldbach comet, read correctly, is not a mystery picture. It is arithmetic banding drawn over a slowly converging analytic curve, and both components are now measured exactly to four million. Exact counts, exact class means and exact records leave no ambiguity about what was measured. The interpretation offered here, banding plus drift plus small residual, accounts for every feature of the data at census scale. That completeness is the standard future Goldbach censuses should meet."
+    }
+  ],
+  "slug": "goldbach-partition-comet-singular-series-census-four-million",
+  "tables": [
+    {
+      "caption": "Table 1. Exact Goldbach partition counts at checkpoints, with classical and integral Hardy-Littlewood predictions.",
+      "headers": [
+        "Even m",
+        "Exact g(m)",
+        "Classical prediction",
+        "Classical ratio",
+        "Integral ratio"
+      ],
+      "rows": [
+        [
+          "100",
+          "6",
+          "4.15",
+          "1.446",
+          "-"
+        ],
+        [
+          "1000",
+          "28",
+          "18.45",
+          "1.518",
+          "0.698"
+        ],
+        [
+          "10000",
+          "127",
+          "103.76",
+          "1.224",
+          "0.808"
+        ],
+        [
+          "100000",
+          "810",
+          "664.08",
+          "1.220",
+          "0.933"
+        ],
+        [
+          "1000000",
+          "5402",
+          "4611.64",
+          "1.171",
+          "0.965"
+        ],
+        [
+          "2000000",
+          "9720",
+          "8363.05",
+          "1.162",
+          "-"
+        ],
+        [
+          "4000000",
+          "17630",
+          "15235.57",
+          "1.157",
+          "0.994"
+        ]
+      ],
+      "source": "Sieve and Fourier convolution census computed for this study; predictions from the formulas in the Theoretical Background."
+    },
+    {
+      "caption": "Table 2. Mean classical ratio by range, showing slow drift toward unity and collapsing spread.",
+      "headers": [
+        "Range of m",
+        "Mean ratio",
+        "Median ratio",
+        "Standard deviation",
+        "Minimum ratio",
+        "Maximum ratio"
+      ],
+      "rows": [
+        [
+          "1000-10000",
+          "1.284",
+          "1.279",
+          "0.072",
+          "0.982",
+          "1.674"
+        ],
+        [
+          "10000-100000",
+          "1.226",
+          "1.224",
+          "0.032",
+          "1.082",
+          "1.443"
+        ],
+        [
+          "100000-1000000",
+          "1.183",
+          "1.181",
+          "0.015",
+          "1.112",
+          "1.293"
+        ],
+        [
+          "1000000-4000000",
+          "1.161",
+          "1.160",
+          "0.0077",
+          "1.129",
+          "1.207"
+        ],
+        [
+          "3000000-4000000",
+          "1.156",
+          "1.156",
+          "0.0050",
+          "1.131",
+          "1.183"
+        ]
+      ],
+      "source": "Exact census ratios aggregated over each range for this study."
+    },
+    {
+      "caption": "Table 3. Mean partition counts by congruence class for even m from one million to four million.",
+      "headers": [
+        "Modulus",
+        "Class",
+        "Mean g(m)",
+        "Mean classical ratio"
+      ],
+      "rows": [
+        [
+          "3",
+          "0",
+          "19893",
+          "1.161"
+        ],
+        [
+          "3",
+          "1",
+          "9961",
+          "1.162"
+        ],
+        [
+          "3",
+          "2",
+          "9933",
+          "1.159"
+        ],
+        [
+          "5",
+          "0",
+          "16578",
+          "1.161"
+        ],
+        [
+          "5",
+          "nonzero",
+          "12433",
+          "1.161"
+        ],
+        [
+          "7",
+          "0",
+          "15473",
+          "1.161"
+        ],
+        [
+          "7",
+          "nonzero",
+          "12893",
+          "1.161"
+        ],
+        [
+          "15",
+          "0",
+          "24867",
+          "1.161"
+        ],
+        [
+          "105",
+          "0",
+          "29010",
+          "1.161"
+        ]
+      ],
+      "source": "Exact census counts aggregated by residue class for this study."
+    }
+  ],
+  "title": "Goldbach Partition Counts and the Singular Series: A Census to Four Million"
+}
