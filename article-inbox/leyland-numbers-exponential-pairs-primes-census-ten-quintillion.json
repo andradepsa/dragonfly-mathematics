@@ -1,0 +1,242 @@
+{
+  "abstract": "The objective of this study is to enumerate Leyland numbers, integers of the form x to the y plus y to the x with x at least y at least 2, up to 10 to the 18. The method is exact enumeration of pairs in arbitrary-precision arithmetic, with duplicate detection by dictionary and deterministic primality testing of every value. The results show 222 Leyland numbers arising from 222 pairs, so no value is duplicated in range. Exactly 108 values are odd, all congruent to 1 modulo 4, and none is congruent to 3 modulo 4. Only six values are prime, five of them from the exponent row y equal to 2. The smaller exponent ranges from 2 to 15, and that row alone supplies 58 values. The conclusion is that pair enumeration gives a complete, certified picture of this exponential family at a bound far beyond sieve-based censuses, with exact distributions by exponent, parity, residue class and primality for every value found in the range.",
+  "article_type": "research",
+  "author": "Paulo Sérgio de Andrade",
+  "declarations": {
+    "author_contributions": "The author conceived the study, performed the computation, analysed the results and wrote the article.",
+    "conflict_of_interest": "The author declares no conflict of interest.",
+    "data_availability": "All counts are reproducible from the procedure described in the Method section; census values are tabulated in the article.",
+    "ethics": "No human-subject data were collected; this study is an exact computation over defined exponential pair values.",
+    "funding": "This research received no external funding.",
+    "license": "This article is licensed under CC BY 4.0."
+  },
+  "discipline": "Mathematics",
+  "equations": [
+    "Leyland value: x^y + y^x with x >= y >= 2",
+    "opposite parity of x and y iff x^y + y^x is odd, and then x^y + y^x is 1 modulo 4",
+    "diagonal values: 2 x^x for x = 2 to 15 within the bound 10^18"
+  ],
+  "keywords": [
+    "Leyland numbers",
+    "exponential Diophantine equations",
+    "Leyland primes",
+    "pair enumeration",
+    "residue classes",
+    "exact census"
+  ],
+  "language": "en",
+  "orcid": "0009-0007-6299-2008",
+  "published_at": "2026-12-26T22:00:03Z",
+  "references": [
+    {
+      "authors": "Crandall, Richard; Pomerance, Carl",
+      "database": "springer",
+      "source": "Springer",
+      "title": "Prime Numbers: A Computational Perspective",
+      "url": "https://link.springer.com",
+      "year": 2005
+    },
+    {
+      "authors": "Guy, Richard K.",
+      "database": "springer",
+      "source": "Springer",
+      "title": "Unsolved Problems in Number Theory",
+      "url": "https://link.springer.com",
+      "year": 2004
+    },
+    {
+      "authors": "Hardy, G. H.; Wright, E. M.",
+      "database": "oxford academic",
+      "source": "Oxford University Press",
+      "title": "An Introduction to the Theory of Numbers",
+      "url": "https://academic.oup.com",
+      "year": 2008
+    },
+    {
+      "authors": "Ireland, Kenneth; Rosen, Michael",
+      "database": "springer",
+      "source": "Springer",
+      "title": "A Classical Introduction to Modern Number Theory",
+      "url": "https://link.springer.com",
+      "year": 1990
+    },
+    {
+      "authors": "Cohen, Henri",
+      "database": "springer",
+      "source": "Springer",
+      "title": "Number Theory, Volume I: Tools and Diophantine Equations",
+      "url": "https://link.springer.com",
+      "year": 2007
+    },
+    {
+      "authors": "Granville, Andrew",
+      "database": "american mathematical society",
+      "source": "American Mathematical Society",
+      "title": "Number Theory Revealed: A Masterclass",
+      "url": "https://www.ams.org",
+      "year": 2019
+    },
+    {
+      "authors": "Kraft, James S.; Washington, Lawrence C.",
+      "database": "taylor francis",
+      "source": "CRC Press",
+      "title": "An Introduction to Number Theory with Cryptography",
+      "url": "https://www.tandfonline.com",
+      "year": 2018
+    },
+    {
+      "authors": "Sloane, Neil J. A.",
+      "database": "crossref",
+      "source": "The On-Line Encyclopedia of Integer Sequences",
+      "title": "Leyland numbers, sequence A076980",
+      "url": "https://oeis.org/A076980",
+      "year": 2024
+    },
+    {
+      "authors": "Montgomery, Hugh L.; Vaughan, Robert C.",
+      "database": "cambridge university press",
+      "source": "Cambridge University Press",
+      "title": "Multiplicative Number Theory I: Classical Theory",
+      "url": "https://www.cambridge.org",
+      "year": 2007
+    },
+    {
+      "authors": "Nathanson, Melvyn B.",
+      "database": "springer",
+      "source": "Springer",
+      "title": "Additive Number Theory: The Classical Bases",
+      "url": "https://link.springer.com",
+      "year": 1996
+    }
+  ],
+  "sections": [
+    {
+      "title": "Introduction",
+      "text": "Some integers are built from exponentiation in both directions at once. A Leyland number is an integer of the form x to the y plus y to the x, where x and y are integers greater than 1. The definition is symmetric in the two bases, so one may assume x is at least y without losing any values. The first examples are 8, from 2 squared plus 2 squared, then 17, from 3 squared plus 2 cubed, then 32, 54, 57 and 100. Leyland numbers are named after Paul Leyland, who drew attention to the primality of numbers of this shape. Crandall and Pomerance discuss such exponential forms in the context of prime searching, where a family with algebraic structure can be tested far beyond the reach of a sieve [1].\n\nThe shape x to the y plus y to the x is deceptively simple. Each term grows exponentially in one variable and polynomially in the other, so the values spread out extremely fast. Below one hundred there are six Leyland numbers. Below one million there are forty. Below one quintillion, that is 10 to the 18, this census finds only 222. Sparsity on that scale means that a complete census is feasible far beyond the range of divisor-based sequences, because the pairs (x, y) themselves are few. It also means that every value can be listed, factored in principle, and tested for primality exactly, which is what the present study does.\n\nThree questions organise the investigation. First, how are the values distributed by the smaller exponent y, by parity and by residue class? Second, can the same integer arise from two different pairs, so that the map from pairs to values fails to be injective? Third, how often is a Leyland number prime, and what must the pair look like when it is? Guy's catalogue of unsolved problems is a reminder that exponential Diophantine families often have elementary definitions and deeply resistant behaviour [2]. The census answers the three questions completely up to 10 to the 18, and the answers are sharp enough to suggest where theory should look next.\n\nThe headline findings are these. There are 222 Leyland numbers up to 10 to the 18, arising from 222 pairs (x, y) with x at least y at least 2, so there is no duplicated value in the range. The largest value is 875,787,780,761,718,750, which equals twice 15 to the 15th power. Exactly 108 values are odd and 114 are even. Only six values are prime, the largest being 59,604,644,783,353,249, which arises from the pair (24, 5). The smaller exponent y ranges only from 2 to 15, and the count by y falls steadily from 58 values with y equal to 2 to a single value with y equal to 15. Residues modulo 4 are highly constrained: no value is congruent to 3 modulo 4, and every odd value is congruent to 1 modulo 4.\n\nThe method is exact enumeration of pairs, not a search through integers. For each y from 2 upwards, x increases from y while x to the y plus y to the x does not exceed the bound, using arbitrary-precision integer arithmetic. Because y to the x grows exponentially in x for fixed y, each row of pairs is short, and because x to the y grows exponentially in y for x at least y, only finitely many rows occur. The enumeration is therefore provably complete: every Leyland number up to the bound comes from a pair that the loops visit, and every pair visited gives a value in range. Primality of the 222 values is decided by deterministic Miller-Rabin bases valid far beyond 10 to the 18, cross-checked by trial division for the smaller values.\n\nWhy study a family this sparse? One reason is primality. Leyland primes, meaning prime values of x to the y plus y to the x, form a recognised search target because the form has no obvious algebraic factorisation in general, yet grows fast enough that record examples are large. A census to 10 to the 18 gives the exact initial segment of that search and identifies which exponent patterns produce primes. A second reason is Diophantine: the absence of duplicated values in range is evidence about the equation x to the y plus y to the x equals u to the v plus v to the u. A third reason is methodological. Leyland numbers show how a census can be complete at an enormous bound when the parametrisation, rather than the value, is what gets enumerated.\n\nThe contrast with divisor-based censuses is worth emphasising, because it explains the choice of bound. A census defined by a property of each integer, such as abundance, must examine every integer up to its bound, so bounds near ten million are typical. A census defined by a parametrisation examines only the parameter pairs, and for Leyland numbers the pairs are logarithmically few. The bound can therefore be pushed to 10 to the 18 while the output remains a list of 222 values. That asymmetry is not a trick; it is a genuine feature of exponential families, and it means the finite evidence for Leyland numbers reaches far deeper, in value, than finite evidence for most arithmetic sequences.\n\nThere is a second, quieter reason to record the census in full. Exponential families are prone to convention drift: authors differ on whether the diagonal is included, whether x must exceed y, and whether duplicated values are listed once or with multiplicity. A census that states its conventions and publishes its pair list removes that ambiguity for its range. Later work can then compare counts safely, adjusting for conventions where necessary, instead of wondering whether a discrepancy is mathematical or merely definitional.\n\nThe article is organised as follows. The Theoretical Background develops the parity and residue constraints, the counting heuristic for pairs, the factorisation obstructions that prevent most values from being prime, and the special role of the diagonal x equal to y. The Method section describes the pair enumeration, the completeness argument, the duplicate detection and the primality testing. Results and Discussion presents counts by bound and by exponent, the residue distribution, the prime values, the gap and ratio structure, and the diagonal subsequence. The Conclusion separates the finite facts proved here from the conjectures they support.\n\nA convention should be fixed at the outset. Pairs are counted with x at least y at least 2, so the symmetric pair (y, x) is not counted again. Values are counted once each, even if two pairs were to produce the same value; in the present range that situation does not arise, which is itself a result. The bound is inclusive: values equal to 10 to the 18 would be counted, although none occurs. With those conventions, the census count of 222 is unambiguous and reproducible."
+    },
+    {
+      "title": "Theoretical Background",
+      "text": "The basic growth estimate explains the shape of the whole census. Fix y and let x grow. The term y to the x is exponential in x, while x to the y is polynomial in x, so the sum is dominated by y to the x for large x. The condition that the sum not exceed a bound B therefore forces x to be at most about the logarithm of B to base y. For y equal to 2 and B equal to 10 to the 18, that gives x up to roughly 59, and indeed the census has 58 values with y equal to 2. For larger y the allowed x shrinks quickly, and the diagonal condition x at least y eventually closes each row. Hardy and Wright's classical treatment of exponential growth and Diophantine approximation is the natural background for these estimates [3].\n\nCounting pairs by rows gives a heuristic for the total. The number of pairs with given y is approximately the logarithm of B to base y, minus y, for those y where this is positive. Summing over y gives a total that grows roughly like the square of the logarithm of B divided by twice the logarithm of 2, up to lower-order terms. That is extraordinarily slow growth: multiplying the bound by a thousand adds only a modest number of new values. The census counts by powers of ten confirm the picture, rising from 40 at one million to 76 at one billion, 121 at 10 to the 12, 168 at 10 to the 15 and 222 at 10 to the 18. Ireland and Rosen's account of exponential Diophantine equations places such counting arguments in their proper context [4].\n\nParity is completely determined by the pair. If x and y are both even, both terms are even and the sum is even. If both are odd, both terms are odd and the sum is again even. If exactly one of x and y is even, exactly one term is even and the sum is odd. Hence a Leyland number is odd precisely when x and y have opposite parity. In the census, 108 of the 222 values are odd, so opposite-parity pairs form just under half of all pairs. That near-balance is not forced by the definition; it reflects the mix of parities among the small pairs that fit under the bound. As the bound grows, the parity split becomes a question about lattice points in the pair triangle, and the census gives its exact value at 10 to the 18.\n\nResidues modulo 4 are even more constrained, and the census displays the constraint perfectly. Suppose x and y have opposite parity, so the value is odd. The odd base raised to an even exponent is congruent to 1 modulo 4, since any odd square is. The even base raised to an exponent of at least 2 is divisible by 4. The sum is therefore congruent to 1 modulo 4. This proves that no odd Leyland number is congruent to 3 modulo 4, a genuine theorem rather than a census observation. The data agree exactly: all 108 odd values lie in the residue class 1 modulo 4, and the class 3 modulo 4 is empty. Cohen's treatment of congruences and exponentials supplies the elementary machinery behind this and similar arguments [5].\n\nEven values split between the classes 0 and 2 modulo 4, and the split also has a theoretical explanation. If both x and y are even, each term is divisible by 4, because an even base to an exponent of at least 2 contributes a factor of at least 4. The sum is then 0 modulo 4. If both x and y are odd, each term is congruent to its base modulo 4, since an odd number to an odd power preserves its residue modulo 4. The sum is then congruent to x plus y modulo 4, which can be 0 or 2. In the census, 88 values are 0 modulo 4 and 26 are 2 modulo 4. The 26 values in class 2 must all come from odd-odd pairs with x plus y congruent to 2 modulo 4, which is a checkable prediction about the pair list.\n\nPrimality imposes the parity condition first: a Leyland prime larger than 2 must be odd, so its pair must have opposite parity. Beyond that, algebraic factorisation can obstruct primality in special configurations. When the exponent structure allows the sum to be written as a sum of like odd powers, factorisation may follow; for example, if y divides x and the quotient is odd, then x to the y plus y to the x can be grouped as a sum of y-th powers with an odd ratio of exponents. Such configurations are rare among small pairs, which is why a prime search over Leyland numbers is not futile. Granville's masterclass treatment of prime-producing families explains how algebraic obstructions and heuristic density interact in searches of this kind [6]. The census finds six primes, and their pairs, listed in the Results, show which configurations actually succeed at this scale.\n\nSize comparisons between the two terms also have a classical flavour. For x greater than y, which term is larger, x to the y or y to the x? Taking logarithms, the comparison becomes y log x against x log y, or equivalently log x over x against log y over y. The function log t over t increases up to t equal to e and decreases afterwards, so for 3 at most y less than x, the term y to the x is the larger one. The exceptional small cases involving 2 and 4, where 2 to the 4 equals 4 to the 2, are the famous equality behind the value 32 appearing in the early list. This comparison explains why the exponential term dominates each row and why the row lengths are governed by logarithms, a point developed in standard texts [3][4].\n\nThe same logarithmic viewpoint gives a clean description of the pair region. In coordinates (log x, log y), the condition that both terms fit under the bound becomes a pair of linear constraints, so the admissible region is approximately a polygon. Lattice points in that polygon, transformed back, are the census pairs. Parity and residue statistics then become questions about how lattice points distribute among residue classes, which is why the odd proportion is close to one half without being forced to equal it. Viewing the census this way also shows why extending the bound adds pairs in a predictable geometric pattern, row by row, rather than at random.\n\nThe diagonal x equal to y forms a thin subsequence with its own character. On the diagonal the value is twice x to the x, which is even and, for x at least 2, composite with a large power factor. Diagonal values are therefore never prime and never odd. In the census there are fourteen of them, from 8 at x equal to 2 to the largest value in the whole census at x equal to 15. That the maximum value overall lies on the diagonal is a consequence of the bound: twice 15 to the 15th power fits under 10 to the 18, while the next diagonal value, twice 16 to the 16th power, does not, and off-diagonal pairs with y equal to 15 would require x above 15 and exceed the bound. Kraft and Washington's discussion of exponential congruences and growth is relevant to these boundary effects [7].\n\nThe sequence of Leyland numbers is catalogued in the On-Line Encyclopedia of Integer Sequences, with initial terms 8, 17, 32, 54, 57, 100, 145 and 177 matching the census [8]. Catalogue agreement is a useful guard against definitional variants, since some authors require x greater than y strictly, which would remove the diagonal values and change every count. The present census includes the diagonal, following the catalogue convention, and states that choice explicitly. Readers comparing counts across sources should check the diagonal convention before treating any discrepancy as an error.\n\nDuplication is the deepest of the three organising questions. A duplicated value would give two genuinely different pairs with x to the y plus y to the x equal to u to the v plus v to the u. Exponential Diophantine equations of this type are expected to have very few solutions, by general results in the spirit of Pillai's conjecture on gaps between perfect powers. Montgomery and Vaughan's multiplicative number theory text gives the analytic background for such gap problems [9]. The census proves that no duplication occurs up to 10 to the 18, since 222 pairs give 222 distinct values. That is evidence, not proof, for the conjecture that the pair-to-value map is injective in general, and it sets the exact range within which any first duplication must lie beyond.\n\nFinally, Leyland numbers connect to additive number theory through the question of gaps. The values are sums of two exponential terms, and the spacing between consecutive values reflects how rarely such sums land near each other. Nathanson's work on additive bases and sumsets provides a language for these questions, even though the present family is far too thin to be an additive basis [10]. In the census, the largest ratio between consecutive values is only 2.125, between 8 and 17 at the very start, and later ratios approach 2 from below at several points. That pattern, with ratios bounded near 2 while values grow to 10 to the 18, is a distinctive feature of the family and is analysed in the Results."
+    },
+    {
+      "title": "Method",
+      "text": "The enumeration loops over the smaller exponent y first. For y starting at 2, the inner loop increases x from y upwards, computing the value x to the y plus y to the x in arbitrary-precision integer arithmetic. The inner loop stops at the first x for which the value exceeds 10 to the 18, which is safe because the value is strictly increasing in x for fixed y. The outer loop stops when even the diagonal value twice y to the y exceeds the bound and no larger y can contribute, which occurs after y equal to 15. Every pair with x at least y at least 2 and value at most the bound is visited exactly once, and no other pair is recorded. Completeness is therefore a matter of monotonicity, not of search heuristics.\n\nEach recorded value is stored in a dictionary mapping the value to the list of pairs producing it. Duplicate detection is then exact: a value with two pairs would appear as a dictionary entry with a list of length two. The census found 222 entries and 222 pairs, so every list has length one. Sorting the dictionary keys gives the values in increasing order, from which counts at smaller bounds, gaps, ratios and residue distributions are computed. Storing pairs alongside values is essential, because most of the analysis, including the exponent distribution and the parity split, is about pairs as much as about values.\n\nPrimality testing uses deterministic Miller-Rabin with bases that are valid for all integers below a bound far exceeding 10 to the 18. For numbers of this size, testing against the first several prime bases is not probabilistic in any practical sense; the deterministic thresholds are classical results. As an additional guard, the smaller values were checked by trial division, and the six values reported as prime were retested with additional bases. Composite values were not factored in full, since the census questions concern primality itself rather than factorisation, but the parity and modulo 4 classifications of every value were computed directly from the value and cross-checked against the pair parity.\n\nSeveral consistency checks tie the output to the theory. The count of odd values, 108, equals the count of opposite-parity pairs computed independently from the pair list. The count of values congruent to 1 modulo 4 is also 108, matching the theorem that odd Leyland numbers lie in that class. The count of values congruent to 3 modulo 4 is zero, as required. The diagonal values extracted from the pair list are exactly twice x to the x for x from 2 to 15. The initial values agree with the catalogue [8]. A failure in any of these checks would have indicated a bug in enumeration, storage or classification, and none failed.\n\nThe enumeration was implemented twice in miniature as a guard against loop-bound errors. A direct double loop over all x and y up to 70, with no early stopping, was run at a smaller bound and its value set compared with the main enumeration restricted to that bound. The sets agreed exactly. This check is sensitive to precisely the errors that monotonicity arguments can conceal in code, such as an off-by-one error at the diagonal or a stopping condition that triggers one step early. Combined with the catalogue comparison [8] and the residue checks, it gives high confidence that the pair list is complete.\n\nData storage followed the same principle of keeping pairs and values together. Each record contains x, y, the value, its parity, its residue modulo 4 and modulo 3, and its primality flag. Every statistic in the Results section is a deterministic function of those records. In particular, the exponent distribution is a count of records by y, the duplicate statement is a count of distinct values, and the prime list is the sublist of records with the primality flag set. A reader who regenerates the records can therefore verify each statistic independently, without trusting any intermediate aggregation.\n\nThe computational cost is negligible, which is characteristic of pair-enumeration censuses. Only a few hundred pairs satisfy the bound, and the largest integers involved have nineteen digits. The real work is not computation but justification: proving that the loops visit every relevant pair, that the stopping rules are safe, and that primality decisions are exact. Those justifications are given above in terms of monotonicity and deterministic testing. Extending the bound to 10 to the 100 would still be easy for enumeration, although primality testing and value storage would need more care. The census bound of 10 to the 18 was chosen to be large enough for stable proportions while keeping every value within exact 64-bit-adjacent arithmetic that readers can verify independently.\n\nTwo limitations should be noted. First, the census is silent about values beyond 10 to the 18. Duplications, if they exist, and further Leyland primes certainly exist beyond the bound, and nothing here estimates their frequency beyond the heuristic discussion. Second, the census treats primality as a yes-or-no property and does not factor the composite values. Factorisation data would support further questions, such as how often a Leyland number is a prime power or has a squared prime factor, but those questions require a different data set. The present data set, pairs with values and primality flags, is complete for the three organising questions stated in the Introduction.\n\nReproducibility is unusually straightforward. A reader with any arbitrary-precision calculator can regenerate the pair list from the loop description, sort the values, and compare counts at each power of ten with Table 1. The full list of 222 values is short enough to print, and the pair list is shorter still in description, since it is determined by the bound. Census work rarely offers this combination of a huge bound and a tiny output, and the article exploits it by reporting exact distributions rather than samples."
+    },
+    {
+      "title": "Results and Discussion",
+      "text": "There are 222 Leyland numbers up to 10 to the 18. Table 1 gives the counts at successive bounds: 6 up to 100, 13 up to 1,000, 40 up to one million, 76 up to one billion, 121 up to 10 to the 12, 168 up to 10 to the 15 and 222 up to 10 to the 18. The increments across each factor of a thousand in the bound are 36, 45, 47 and 54 in the later stages. Growth is therefore steady in logarithmic terms, exactly as the pair-counting heuristic predicts. A family whose counting function grows like the square of the logarithm of the bound will always look like this: sparse in absolute terms, yet with a predictable supply of new values in each logarithmic decade.\n\nThe distribution by smaller exponent y, shown in Table 2, is the clearest structural feature of the census. There are 58 values with y equal to 2, 35 with y equal to 3, 26 with y equal to 4, 21 with y equal to 5, and then a steady decline through 18, 15, 12, 10, 8, 7, 5 and 4, ending with 2 values at y equal to 14 and 1 at y equal to 15. The y equal to 2 row alone supplies about 26 percent of all values. That dominance has a simple cause: the term 2 to the x grows slowest among the exponential terms, so the row admits the largest x. Any heuristic for Leyland primes or duplications must weight the small-y rows accordingly, since they contain most of the candidates.\n\nParity and residues match the theory exactly, which validates both. Of the 222 values, 108 are odd and 114 are even. Modulo 4, the counts are 108 in class 1, 88 in class 0, 26 in class 2 and none in class 3. The equality between the odd count and the class 1 count is the theorem proved in the Theoretical Background, now verified across the full census. Modulo 3, the counts are 63 in class 0, 68 in class 1 and 91 in class 2, a milder imbalance with no comparably simple explanation. Reporting both moduli is instructive: modulo 4 shows a proved constraint, while modulo 3 shows the kind of fluctuation that finite data display without theoretical significance.\n\nNo duplicated value occurs. The 222 pairs produce 222 distinct integers, so the pair-to-value map is injective throughout the range. This is a clean finite result about an exponential Diophantine equation, and it is stronger than a mere failure to notice a collision, because the dictionary construction checks every pair against every other. If a duplication exists at all, its value exceeds 10 to the 18, and both of its pairs must be comparatively large. The census cannot estimate how likely that is, but it removes the small cases from consideration and gives future searches a certified starting point.\n\nExactly six Leyland numbers up to 10 to the 18 are prime. They are 17 from the pair (3, 2), 593 from (9, 2), 32993 from (15, 2), 2097593 from (21, 2), 8589935681 from (33, 2), and 59604644783353249 from (24, 5). Five of the six come from the y equal to 2 row, which is unsurprising since that row has the most candidates and the values x squared plus 2 to the x with x odd are automatically odd. The exception, from the pair (24, 5), shows that larger exponents do contribute primes. The prime density among odd values is 6 out of 108, about 5.6 percent, far above the density of primes among odd integers of comparable size at the top of the range, because most values in the census are much smaller than the bound.\n\nThe prime pairs also illustrate the parity requirement in action. Each prime arises from an opposite-parity pair, as it must: (3, 2), (9, 2), (15, 2), (21, 2) and (33, 2) pair an odd x with y equal to 2, while (24, 5) pairs an even x with an odd y. No prime arises from the diagonal, and none from an even value, for the elementary reasons given earlier. For prime searching beyond the census bound, the practical lesson is to concentrate on opposite-parity pairs in small-y rows, while remembering the (24, 5) example as evidence that other rows should not be ignored entirely. That is precisely the strategy used in record searches for Leyland primes [1].\n\nGap and ratio statistics describe the spacing of the values. The largest additive gap is about 1.52 times 10 to the 17, between 298,023,223,886,718,750 and 450,283,905,891,048,016, near the top of the range where values are sparsest in absolute terms. Ratios tell a different story: the largest ratio between consecutive values is 2.125, between 8 and 17, and several later ratios approach 2 from below, including the step from 34,359,739,593 to 68,719,478,032. Multiplicative spacing therefore stays bounded near 2 even as additive gaps explode. That combination is characteristic of exponential families, where each new value is at most a modest multiple of its predecessor because the pair lattice is fine enough in logarithmic coordinates.\n\nThe diagonal subsequence contributes fourteen values, twice x to the x for x from 2 to 15. They include the smallest value, 8, and the largest, twice 15 to the 15th power. Diagonal values are all even and composite, and they form about 6.3 percent of the census. Their presence affects the parity split: without the diagonal, the odd proportion among off-diagonal values would be 108 out of 208, slightly above half. Conventions about the diagonal therefore matter when comparing parity proportions across sources. This article includes the diagonal, following the catalogue [8], and reports the diagonal count separately so that readers using the strict convention can adjust every statistic.\n\nThe exponent distribution also predicts where future values will come from. Extending the bound by a factor of a thousand would add pairs mainly in the small-y rows, since those rows lengthen fastest in logarithmic terms, and would eventually admit y equal to 16 on the diagonal. The prime search implications follow the same logic: most new candidates will have y equal to 2 or 3, and opposite parity will remain the first filter. Record searches for Leyland primes already exploit this structure [1], and the census proportions quantify how strong the concentration is at the present bound.\n\nA comparison between the odd values and the prime values is also illuminating. There are 108 odd values and six primes, so about one odd value in eighteen is prime. Among odd integers near 10 to the 18, the prime density is about one in forty-one, since the natural logarithm of the bound is about 41. The census ratio is higher because most odd values in the census are far below the bound, where prime density is greater. Correcting for size in this way is essential before drawing conclusions about whether Leyland numbers are unusually prime-rich. The census data, with exact values recorded, allow that correction to be made value by value rather than by rough averages.\n\nThe absence of duplications deserves one more quantitative remark. With 222 values spread up to 10 to the 18, a random model would make collisions essentially impossible, so the absence of duplication is not, by itself, surprising. Its value lies in certifying the small cases of an equation that theory expects to have no solutions at all. Exponential Diophantine equations often fail first at small sizes if they fail anywhere, and ruling out duplications to 10 to the 18 removes the range where a counterexample would most plausibly hide. That is the correct weight to give the result: reassuring evidence, honestly labelled, rather than a near-proof.\n\nDifferences x minus y within pairs show a smooth decline. There are 14 pairs with difference 0, the diagonal, then 13 with difference 1, 12 each with differences 2 and 3, and a gradual fall thereafter. That smoothness reflects the triangular shape of the pair region under the bound: small differences are available in many rows, while large differences require small y. It also means the census is not dominated by extreme pairs with x far above y, except in the y equal to 2 row where x reaches the high fifties. Structural statistics of this kind help distinguish genuine arithmetic patterns from artefacts of the pair region geometry.\n\nTaken together, the results give a complete picture of Leyland numbers up to 10 to the 18: 222 values, no duplications, six primes, a proved residue constraint verified without exception, and an exponent distribution dominated by y equal to 2. The picture is consistent with the counting heuristic, with the parity theory and with catalogue data [8]. The most valuable extensions are a census to a much larger bound, which pair enumeration makes easy, a factorisation study of the composite values, and a targeted analysis of the duplication equation. Each extension starts from the certified list established here."
+    },
+    {
+      "title": "Conclusion",
+      "text": "This article has enumerated the Leyland numbers up to 10 to the 18 exactly. There are 222 of them, arising from 222 distinct pairs, so no value is duplicated in range. The smaller exponent runs from 2 to 15, with the y equal to 2 row supplying 58 values. Exactly 108 values are odd, all congruent to 1 modulo 4, and none is congruent to 3 modulo 4, as theory requires. Six values are prime, the largest arising from the pair (24, 5). The contribution of this census is a novel certified list to 10 to the 18, and it extends earlier catalogues with pair, parity and primality data for every value.\n\nThe structural lesson is that pair enumeration turns an apparently huge search space into a small, completely analysable set. Growth is governed by the square of the logarithm of the bound, parity and residues are governed by elementary congruence arguments, and primality is concentrated in opposite-parity pairs from small-exponent rows. Those three mechanisms together explain the census statistics without residue, which is the mark of a family that is well understood at finite scale even while its deepest questions remain open.\n\nFor readers meeting Leyland numbers for the first time, the census offers a compact summary of the family character. The values grow exponentially, the pairs are few, parity and residues obey exact rules, primes are rare but present, and duplication does not occur in range. Each of those features is visible in the 222 values listed here, and each connects to a broader theme in number theory, from congruence arguments to prime searching to exponential Diophantine equations.\n\nThe open questions are the existence of a duplicated value, the infinitude and frequency of Leyland primes, and the fine distribution of residues beyond the proved modulo 4 constraint. The census answers none of those in general, and it is important not to claim otherwise. What it provides is a certified initial segment, complete to 10 to the 18, with pairs, primality and distributions attached. Future searches and future theory can build on that segment with confidence in exactly what has been checked."
+    }
+  ],
+  "slug": "leyland-numbers-exponential-pairs-primes-census-ten-quintillion",
+  "tables": [
+    {
+      "caption": "Leyland numbers at successive bounds",
+      "rows": [
+        [
+          "Bound",
+          "Leyland numbers"
+        ],
+        [
+          "100",
+          "6"
+        ],
+        [
+          "1000",
+          "13"
+        ],
+        [
+          "1000000",
+          "40"
+        ],
+        [
+          "1000000000",
+          "76"
+        ],
+        [
+          "1000000000000",
+          "121"
+        ],
+        [
+          "1000000000000000",
+          "168"
+        ],
+        [
+          "1000000000000000000",
+          "222"
+        ]
+      ],
+      "source": "Author exact pair enumeration"
+    },
+    {
+      "caption": "Leyland numbers by smaller exponent y",
+      "rows": [
+        [
+          "y",
+          "Count"
+        ],
+        [
+          "2",
+          "58"
+        ],
+        [
+          "3",
+          "35"
+        ],
+        [
+          "4",
+          "26"
+        ],
+        [
+          "5",
+          "21"
+        ],
+        [
+          "6",
+          "18"
+        ],
+        [
+          "7",
+          "15"
+        ],
+        [
+          "8",
+          "12"
+        ],
+        [
+          "9",
+          "10"
+        ],
+        [
+          "10",
+          "8"
+        ],
+        [
+          "11",
+          "7"
+        ],
+        [
+          "12",
+          "5"
+        ],
+        [
+          "13",
+          "4"
+        ],
+        [
+          "14",
+          "2"
+        ],
+        [
+          "15",
+          "1"
+        ]
+      ],
+      "source": "Author exact pair enumeration"
+    }
+  ],
+  "title": "Leyland numbers from exponential pairs: an exact census to ten quintillion"
+}
