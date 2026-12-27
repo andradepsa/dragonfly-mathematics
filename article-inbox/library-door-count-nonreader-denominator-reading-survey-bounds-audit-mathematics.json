@@ -1,0 +1,307 @@
+{
+  "title": "The Readers Outside the Door: Denominators, Visit Frequency and Bounds in a Municipal Library Reading Survey",
+  "slug": "library-door-count-nonreader-denominator-reading-survey-bounds-audit-mathematics",
+  "discipline": "Mathematics",
+  "bncc": "EM13MAT102",
+  "journal": "Dragonfly Journal of Mathematics",
+  "author": "Paulo Sérgio de Andrade",
+  "orcid": "0009-0007-6299-2008",
+  "language": "en",
+  "published_at": "2026-12-27T00:39:02Z",
+  "article_type": "theoretical",
+  "abstract": "A municipal library poster claims that 78 percent of the town reads, although the survey intercepted only people already inside the building. The objective of this article is to audit that denominator, separating intercepted visits, distinct visitors and all catchment residents. The method uses a declared invented scenario with 12,000 residents, 1,800 distinct visitors, 5,400 entries and 400 questionnaires. Age weighting, visit-frequency correction, logical bounds and break-even thresholds are applied in sequence. The results show that age weighting lowers the headline to 75.4 percent and frequency correction places distinct-visitor reading near 70.0 percent. Restoring 10,200 non-visitors gives town bounds from 10.5 to 95.5 percent, or up to 70.0 percent under monotone selection. A majority claim requires 46.5 percent of non-visitors to read, while the original headline requires 79.4 percent. The conclusion is that the survey describes committed visitors well but identifies town reading only weakly. Therefore, measuring residents outside the door matters more than enlarging the intercept sample inside it.",
+  "keywords": [
+    "coverage bias",
+    "denominator",
+    "library survey",
+    "partial identification",
+    "visit frequency",
+    "post-stratification"
+  ],
+  "classification": [
+    "Mathematics Education",
+    "Statistics and Probability"
+  ],
+  "sections": [
+    {
+      "title": "Introduction",
+      "text": "A poster in a municipal library announces that 78 percent of the town reads. The number came from a friendly questionnaire handed to people already inside the building. Four hundred visitors answered, and 312 said that they had read a book during the previous month. The division is correct, because 312 divided by 400 equals 0.78. The sentence on the poster is nevertheless a different claim from the division. It silently replaces the people who entered the library with every resident in the catchment area. That replacement is the problem examined in this article.\n\nThe distinction matters because a library door is not a randomising device. People cross it for reasons connected with the very behaviour being measured. Readers borrow, browse, study, ask for recommendations and return finished volumes. Non-readers may value the building for computers, shade, documents or company. Many residents, however, never enter during the survey month at all. A sample collected beside the shelves therefore begins after a strong act of self-selection. Survey methodologists separate the target population from the frame actually reached by a design [1]. They also warn that volunteers and intercepted respondents can differ systematically from people outside the recruitment setting [2].\n\nBrazilian secondary mathematics expects learners to interpret tables, graphs and sample surveys critically. The national curriculum places statistical literacy inside everyday decisions about information and citizenship [3]. A library poster offers an unusually clear teaching case. Its arithmetic is elementary, yet its denominator carries the whole inference. Changing the denominator changes the answer without changing a single questionnaire. The question is therefore not whether 78 percent was calculated honestly. The question is: 78 percent of whom, reached how, and with what right to speak for the absent?\n\nThis article develops a new approach to that familiar coverage problem. Instead of offering one corrected percentage, it builds a denominator audit in three layers. The first layer repairs the composition of the intercepted sample by age group. The second layer repairs the unequal chance of interception created by repeated visits. The third layer refuses to invent behaviour for residents who were never observed. It reports bounds and sensitivity values for the unobserved majority. The contribution is a disciplined way to show what the data prove, what assumptions add and where a headline becomes unsupportable.\n\nThe scenario is declared and invented, with round numbers chosen for transparent recomputation. The catchment contains 12,000 residents aged fifteen or older. During one month, 1,800 distinct residents enter the library at least once. The door records 5,400 entries because many visitors return several times. Interviewers intercept 400 visits and obtain 400 completed questionnaires. Among those responses, 312 people report reading a book in the previous month. Every later number follows from these stated counts or from explicitly labelled assumptions.\n\nThree questions organise the audit. First, how far can age weighting move the headline when younger visitors are overrepresented? Second, how much does visit frequency inflate a doorstep sample relative to distinct visitors? Third, what population percentages remain possible once the 10,200 non-visitors are restored to the denominator? The answers are deliberately unequal in status. Age weighting is an adjustment under an assumption. Visit-frequency correction is an identity when visit counts are known. Population bounds are logical limits, not estimates pretending to be measurements.\n\nThe result anticipates a common misunderstanding in public statistics. A larger intercepted sample would make the visitor percentage more precise. It would not, by itself, make the town percentage more known. Precision inside a biased frame can coexist with ignorance outside that frame. The missing residents are not a rounding error, because they form 85 percent of the population. Their absence is the dominant source of uncertainty. Naming that absence mathematically is more informative than hiding it behind a confident poster.\n\nThe article also avoids the opposite exaggeration. It does not claim that the survey is worthless or that nobody outside reads. Library visitors are a real population, and their reading rate is worth knowing. The survey can guide opening hours, acquisitions, reading circles and outreach inside the building. It becomes misleading only when its scope is stretched beyond the people who could be intercepted. Good statistics often consists of keeping a useful number attached to its proper population.\n\nBy the end, the single headline will have become a small family of statements. One statement describes intercepted visits. Another describes distinct visitors after frequency correction. A third gives bounds for all residents under weak or stronger assumptions. A fourth states how much reading among non-visitors would be needed to support a majority claim. Those statements are less dramatic than the poster. They are also the statements that the evidence can actually carry.\n\nA concrete contrast may help readers who trust large numbers. Suppose the library interviews 4,000 visitors and finds exactly the same reading rate. The poster would feel ten times more certain, because the sample grew tenfold. Yet the town denominator would still contain thousands of unobserved residents. Confidence would have increased about the wrong population. Statistical maturity means asking which uncertainty a design reduces. It also means refusing to let a precise subgroup estimate impersonate a population estimate.\n\nThe library setting makes the ethical stakes gentle but real. No patient is harmed and no election is decided by the poster. Still, public money follows public descriptions of need. If leaders believe that 78 percent already read, outreach may look unnecessary. If leaders see that most residents were never measured, outreach becomes a question worth funding. A denominator is therefore not pedantry. It shapes what a community thinks it knows about itself."
+    },
+    {
+      "title": "Theoretical Background",
+      "text": "A statistical estimate begins with a target population, not with a convenient pile of responses. Classical sampling theory defines the population, the sampling frame and the selection probabilities before discussing estimators [4]. If some population members have zero probability of selection, no design-based estimator can represent them without extra assumptions. The library intercept gives non-visitors exactly that zero probability during the survey month. Their exclusion is therefore a coverage failure, not ordinary sampling variation. Random error shrinks as interviews accumulate, whereas coverage error can remain untouched.\n\nModern survey texts distinguish coverage, sampling, nonresponse and measurement errors [1]. Each error has a different remedy and a different mathematical signature. Coverage error concerns who could enter the sample at all. Sampling error concerns which eligible people happened to be chosen. Nonresponse concerns eligible people who declined or could not be reached. Measurement error concerns whether the answer records the intended behaviour. Confusing these categories leads to false reassurance, especially when a narrow confidence interval is printed beside a badly covered sample.\n\nThe present audit isolates coverage and unequal interception probabilities. It assumes, only for the sake of arithmetic, that answers are truthful and refusals are absent. Those simplifications favour the poster rather than the audit. Even under such generous conditions, the town claim fails to follow. Real fieldwork would add further uncertainty through refusals, hurried answers and ambiguous definitions of reading. A robust conclusion should survive before those extra complications are introduced.\n\nProbability sampling gives every population element a known, positive inclusion probability [5]. Inverse-probability weighting then lets sampled units represent a calculable number of population units. Intercept sampling at a door gives frequent visitors a higher chance of appearing than occasional visitors. It also gives non-visitors no chance at all. The first defect can be repaired when visit frequency is measured. The second defect cannot be repaired by weights computed only from people who arrived.\n\nSelf-selection is especially dangerous when selection is related to the outcome. Research on self-selected entry shows how volunteers can distort associations and prevalences [6]. Library entry is plausibly related to reading through interest, schooling, leisure, transport and proximity. The direction of bias is therefore predictable even when its size is unknown. Visitors should read more, on average, than residents who stayed away. That qualitative expectation supports a monotone bound, but it does not supply a point estimate.\n\nBig convenience samples create a related paradox. Meng showed that a very large nonprobability sample can be less accurate than a much smaller probability sample [7]. The reason is that bias does not average away when the selection mechanism stays fixed. Interviewing every visitor would describe visitors almost perfectly. It would still leave the behaviour of non-visitors logically undetermined. Sample size answers a question about random fluctuation, not a question about missing strata.\n\nNonprobability inference usually needs a model linking participation to observed covariates. Elliott and Valliant review approaches that borrow strength from a reference probability sample [8]. Age weighting is a simple version of that idea. It assumes that, within each age group, visitors resemble non-visitors in reading behaviour. The assumption is strong because library attendance itself may signal reading interest within every age band. Weighting can remove visible composition differences while leaving invisible selection untouched.\n\nQuestion wording adds another layer that this audit deliberately brackets. Tourangeau, Rips and Rasinski show how respondents interpret reference periods and socially desirable behaviours [9]. Reading a book last month could mean finishing a novel, opening a textbook or reading pages to a child. Such ambiguity matters for a real survey report. It is not needed, however, to expose the denominator problem. Even a perfectly worded question cannot interview people who are absent.\n\nInternational assessment frameworks treat population definition and coverage as part of validity, not as administrative decoration [10]. A percentage is interpretable only when its reference population is explicit. The same principle applies to a municipal poster and to a national assessment. Readers deserve to know whether the denominator is visits, distinct visitors, cardholders, households or all residents. Each denominator answers a different policy question. Substituting one for another converts a descriptive statistic into an unsupported generalisation.\n\nBounds offer an honest language for partially identified quantities. Instead of assuming the missing stratum behaves like the observed stratum, bounds ask which values remain logically possible. Sensitivity analysis then shows how conclusions change across a grid of assumptions. The width of the bounds is itself information, because it measures how much of the claim rests on unobserved people. A narrow interval earned by data differs from a narrow interval manufactured by assumption. Keeping that distinction visible is central to statistical literacy [3].\n\nVisit frequency introduces a subtler form of unequal representation. A person who enters six times has roughly six opportunities to be intercepted. A person who enters once has one opportunity. The intercepted sample therefore represents entries more naturally than distinct people. Correcting by inverse visit frequency converts an entry-weighted mean into a person-weighted mean. Door counters, card scans and deduplicated visitor counts make that correction feasible in principle.\n\nAge composition and visit frequency should not be confused. Age weighting compares the sample with an external population distribution. Frequency correction compares entries with distinct visitors inside the building. Neither step observes a single non-visitor. Both steps can improve a visitor estimate while leaving the town estimate unidentified. The audit keeps the steps separate so that each improvement is credited only for what it actually repairs.\n\nThe theoretical lesson is modest but consequential. Statistics does not forbid studying convenient populations. It forbids silently renaming them after the fact. A library may report that intercepted visitors read at a high rate. It may also report that most residents were outside the frame. Combining those two facts produces a more useful public message than either fact alone. The building is serving committed readers, and the larger reading public remains partly unseen.\n\nPartial identification also changes how disagreement should be conducted. Two analysts can accept every observed count and still defend different town rates. Their disagreement then concerns the unobserved stratum, not arithmetic competence. Making that location explicit improves debate. One analyst may cite school enrolment, bookshop sales or digital lending as indirect evidence. Another may cite transport barriers, shift work or low literacy provision. Both are arguing about p, the missing proportion, whether or not they use that symbol.\n\nIndirect evidence can narrow bounds when its own coverage is understood. Digital loans, for example, may reach residents who never enter the physical building. School library records may cover teenagers but miss older adults. Bookshop sales measure purchases, not readers, and one purchased book may serve a household. Each auxiliary source has a frame and a measurement definition. Combining frames is promising, but only when overlaps and exclusions are mapped carefully."
+    },
+    {
+      "title": "Approach",
+      "text": "The method is a declared numerical audit, not a field study of a real library. All counts are invented and stated before any adjustment is performed. This design lets every percentage be recomputed from visible integers. It also prevents invented values from masquerading as observations. The analysis proceeds in ordered steps, with the population changing explicitly at each step. Criteria for accepting a statement depend on which population that statement names.\n\nStep one reconstructs the headline from the intercepted questionnaires. The sample contains 400 completed responses and 312 affirmative answers. The unadjusted proportion is 312 divided by 400, or 78.0 percent. Its binomial standard error describes variation among comparable intercepted visits. That standard error is the square root of 0.78 times 0.22 divided by 400. The result is about 2.07 percentage points. A rough 95 percent interval for intercepted visits runs from 73.9 to 82.1 percent.\n\nStep two examines age composition inside the intercepted sample. Respondents aged fifteen to twenty-nine number 180, with 153 readers. Respondents aged thirty to forty-nine number 140, with 105 readers. Respondents aged fifty or older number 80, with 54 readers. The corresponding reading rates are 85.0, 75.0 and 67.5 percent. The invented catchment shares for those age groups are 30, 35 and 35 percent. Post-stratification multiplies each group rate by its catchment share and adds the products.\n\nStep three separates entries from distinct visitors. The door records 5,400 entries by 1,800 distinct residents. A frequent group of 600 residents enters six times each, producing 3,600 entries. An occasional group of 1,200 residents averages one and a half entries, producing 1,800 entries. The audit assigns reading rates of 90 percent to frequent visitors and 60 percent to occasional visitors. These rates are scenario assumptions used to expose the weighting mechanism. They are not presented as measurements from the questionnaire.\n\nStep four restores non-visitors to the denominator. The catchment has 12,000 residents, of whom 1,800 visited and 10,200 did not. Let p denote the unknown reading proportion among non-visitors. The town proportion is the visitor readers plus 10,200 times p, all divided by 12,000. Varying p from zero to one traces every logically possible town value. Restricting p by a monotone-selection assumption produces a narrower, assumption-dependent interval. A sensitivity grid then displays selected values of p.\n\nStep five asks break-even questions that a poster reader can understand. How high must non-visitor reading be for a majority of residents to read? How high must it be to reproduce the original 78 percent headline? Those thresholds convert an abstract identification problem into concrete requirements. They also reveal whether a claim needs mild optimism or an implausible reversal. A claim requiring non-visitors to out-read visitors contradicts the selection story that made the sample convenient.\n\nInclusion and exclusion criteria are intentionally simple. A resident counts as a visitor after at least one entry during the month. A respondent counts as a reader after reporting a book read during the previous month. Children under fifteen are outside the invented catchment definition. Staff entries, deliveries and people merely passing through a shared corridor are excluded by assumption. These rules define the scenario; they are not recommendations for every library. A real protocol would need operational definitions before fieldwork began.\n\nThe analysis compares three estimators that answer three different questions. The raw proportion estimates reading among intercepted visits. The age-weighted proportion estimates reading under catchment age composition. The frequency-corrected proportion estimates reading among distinct visitors. Only the bounds address all residents, and they do so without pretending to point-identify the missing rate. Keeping the estimand attached to each number is the main methodological safeguard.\n\nData sources for the scenario are internal and fully disclosed. External literature supplies concepts such as coverage error, self-selection and nonprobability inference [1][5][6]. The curriculum reference supplies the educational setting for interpreting sample surveys [3]. No external dataset is used to estimate reading in the invented town. That restraint is deliberate, because borrowing a national reading rate would change the exercise. The audit shows what the library numbers alone can and cannot prove.\n\nA final check tests sensitivity to sample size. Quadrupling interviews from 400 to 1,600 would halve the binomial standard error. The standard error would fall from about 2.07 to about 1.04 percentage points. The non-visitor share would remain 85 percent of the catchment. Consequently, the logical bounds for the town would barely move. This contrast separates precision, which interviews buy, from coverage, which only a different design can buy [7].\n\nMixed-mode follow-up would be one design remedy in a real municipality. Dillman, Smyth and Christian describe how contact modes shape who responds [11]. A household sample, school sample or address-based invitation could reach non-visitors directly. Even a modest probability sample of non-visitors would narrow the bounds dramatically. The audit does not simulate that remedy, because its purpose is diagnostic. It shows why the remedy must leave the building rather than merely enlarge the doorstep sample.\n\nTwo robustness checks accompany the main calculations. First, the visitor rate is varied between 65 and 75 percent. That range allows for error in the invented frequent and occasional rates. Town bounds then shift by only a few percentage points. The qualitative conclusion survives because non-visitors dominate the denominator. Second, the catchment is varied between 11,000 and 13,000 residents. A larger catchment widens ignorance, while a smaller catchment narrows it modestly. Neither variation rescues the original headline without strong assumptions about absent residents.\n\nRounding is reported to one decimal place for percentages. Counts remain integers, because fractional residents would confuse the teaching purpose. Break-even thresholds are rounded upward in interpretation, since a majority needs strictly more than half. Sensitivity values use exact multiples of 10,200 for transparency. These conventions are stated so that a student can reproduce every table entry. Reproducibility is part of the method, not an afterthought added for appearance."
+    },
+    {
+      "title": "Development and Discussion",
+      "text": "The first finding is that the headline arithmetic is exact and its scope is wrong. Among 400 intercepted responses, 312 readers give 78.0 percent. Nothing in the audit disputes that quotient. The dispute begins when the quotient is attached to 12,000 residents. Only 1,800 residents entered the building, and only 400 visits produced questionnaires. The observed responses directly cover 3.3 percent of the catchment population. Even distinct visitors cover only 15.0 percent of that population. A poster that omits those coverage shares invites a false sense of completeness.\n\nAge weighting moves the figure modestly downward. Younger respondents form 45.0 percent of the sample but only 30.0 percent of the catchment. They also report the highest reading rate, at 85.0 percent. Older respondents form 20.0 percent of the sample but 35.0 percent of the catchment. Their reading rate is lower, at 67.5 percent. Reweighting the three group rates by catchment shares gives 75.4 percent. The adjustment removes 2.6 percentage points from the headline. It does not observe any non-visitor, so its town interpretation still depends on within-age resemblance.\n\nThat limitation deserves emphasis because weighting often looks like a complete repair. A weighted sample can match the town on age while remaining unlike the town on motivation. Two residents of the same age may differ in schooling, work schedule, eyesight, transport and taste for books. Library entry selects on several of those traits at once. Post-stratification balances the variable printed in the table. It cannot balance variables that were never measured in the missing stratum [8].\n\nVisit frequency produces a larger correction inside the visitor population. Frequent visitors are one third of distinct visitors, because 600 divided by 1,800 equals 33.3 percent. They generate two thirds of entries, because 3,600 divided by 5,400 equals 66.7 percent. An intercept design therefore meets them at twice their person share. With reading rates of 90 and 60 percent, the entry-weighted rate is 80.0 percent. The distinct-visitor rate is 70.0 percent. The ten-point gap is purely a consequence of unequal interception opportunities.\n\nThe observed 78.0 percent sits close to that entry-weighted scenario value. Sampling variation, age composition and the invented group rates prevent an exact reconciliation. The qualitative lesson remains clear. A doorstep sample naturally describes visits, not people. Reporting it as a percentage of visitors already stretches the design. Reporting it as a percentage of the town stretches the design twice. Each stretch needs its own justification, and neither justification comes from the quotient itself.\n\nApplying the frequency-corrected visitor rate gives 1,260 estimated readers among visitors. That count is 70.0 percent of 1,800 distinct visitors. The remaining 10,200 residents contribute an unknown number of readers. If none of them read, the town rate is 1,260 divided by 12,000, or 10.5 percent. If all of them read, the town rate is 11,460 divided by 12,000, or 95.5 percent. Those are the logical bounds from the stated counts alone. Their width, 85.0 percentage points, exactly mirrors the unobserved population share.\n\nWide bounds are sometimes mistaken for a failure of analysis. Here they are the analysis, because they quantify ignorance honestly. A narrower answer would require information or assumptions about non-visitors. The bounds also prevent a rhetorical trick in which absence is treated as resemblance. Non-visitors might read on phones, borrow from friends or buy books elsewhere. They might also face barriers that keep them from both the library and reading. The intercept data cannot distinguish those worlds.\n\nA monotone-selection assumption narrows the upper bound in a defensible direction. It says that non-visitors read at a rate no higher than distinct visitors. Under that assumption, p cannot exceed 70.0 percent. The town rate then cannot exceed 70.0 percent either. The lower bound remains 10.5 percent, because non-visitors could still read very little. The resulting interval, 10.5 to 70.0 percent, is narrower but still wide. Its upper end rests on a behavioural assumption, not on observation [6].\n\nSensitivity values make the missing stratum concrete. If 10 percent of non-visitors read, the town rate becomes 19.0 percent. If 20 percent read, the town rate becomes 27.5 percent. If 30 percent read, the town rate becomes 36.0 percent. If half read, the town rate reaches 53.0 percent. Each ten-point rise among non-visitors lifts the town rate by 8.5 points. That leverage follows from their 85 percent population share. Small assumptions about the absent majority dominate precise measurements of the present minority.\n\nBreak-even arithmetic shows what the poster would need. A town majority requires more than 6,000 readers. Visitors supply an estimated 1,260, leaving 4,740 readers to find among non-visitors. Dividing 4,740 by 10,200 gives 46.5 percent. Thus, at least 46.5 percent of non-visitors must read for a majority claim. That requirement is possible, but the survey provides no evidence for it. The honest statement is conditional: the town majority holds only if absent residents read at that level or higher.\n\nReproducing the original headline is far more demanding. A 78 percent town rate requires 9,360 readers. After the estimated 1,260 visitor readers, another 8,100 must come from non-visitors. That is 79.4 percent of the 10,200 absent residents. Non-visitors would need to out-read distinct visitors by 9.4 percentage points. They would also need to resemble the intercepted visits almost exactly. The selection story points in the opposite direction. The poster claim is therefore not merely unproven; it requires an implausible reversal.\n\nSampling uncertainty is small beside these structural gaps. The raw visitor interval spans roughly 73.9 to 82.1 percent. That width is about eight percentage points. The logical town bounds span eighty-five percentage points. Even the monotone interval spans fifty-nine and a half points. Reporting only the sampling interval would hide the dominant uncertainty. A confidence interval around the wrong estimand can be technically correct and publicly misleading [1][7].\n\nEnlarging the intercept sample does not solve the structural problem. Interviewing 1,600 visitors would halve the standard error. Interviewing every distinct visitor would remove visitor sampling error almost entirely. Neither effort would observe the 10,200 residents who stayed away. Their possible contribution would still move the town rate across a wide range. Resources spent only inside the building buy precision about the already reached. Resources spent outside the building buy identification about the town.\n\nThe audit also clarifies what a better library report could say. It could state that 78.0 percent of intercepted respondents reported recent reading. It could add that distinct visitors numbered 1,800 in a catchment of 12,000. It could report an estimated visitor reading rate near 70 percent after frequency correction. It could then present town bounds and the break-even threshold for a majority. Such a report is longer than a poster slogan. It is also actionable, because it identifies outreach to non-visitors as the key unknown.\n\nFor teaching, the case separates three ideas that students often merge. A percentage needs a denominator. A sample needs a frame. An inference needs a bridge from the frame to the target population. Age weighting, frequency correction and bounds each build part of that bridge. None of them should be mistaken for the whole bridge. The curriculum goal of critical interpretation is served by naming every plank [3].\n\nSeveral limitations bound the conclusions. The town, counts and group rates are invented for instruction. Real libraries may serve commuters, students and neighbouring municipalities. Distinct-visitor counts can be distorted by shared cards and unrecorded entries. Reading definitions may include audiobooks, comics, scripture, manuals or digital texts. Non-visitors may use another branch, making the catchment definition contestable. Each complication changes the numbers, but none rescues an unexamined denominator.\n\nThe monotone assumption also needs scrutiny. Some non-visitors are affluent readers who buy books and never borrow. Others read at work, at school or through religious and community collections. A wealthy suburb could contain many such readers outside the public library. Conversely, transport costs and opening hours may exclude precisely the residents with least access to books. Local knowledge should decide whether monotonicity is plausible. The audit treats it as a labelled assumption, never as a fact.\n\nAge weighting has a parallel limitation. Catchment age shares may be outdated after migration or a new housing development. Age bands may hide differences between students, workers and retirees. Weighting to the wrong external totals can introduce its own bias. A real report should cite the source and date of population shares. It should also show unweighted counts beside weighted percentages. Transparency lets readers see how much of the result is adjustment rather than observation [5].\n\nFrequency correction depends on measuring visits without violating privacy. Aggregated entry counts and anonymised deduplication can protect readers. Asking respondents how often they visit offers a simpler correction. Self-reported frequency may be rounded or exaggerated, yet it still reveals unequal interception chances. The correction should be planned before fieldwork, not improvised after a headline. Design determines which repairs remain possible.\n\nThe evidence therefore supports a layered conclusion rather than a replacement slogan. Intercepted visits show high recent reading. Distinct visitors probably read less than intercepted visits suggest. Town reading remains weakly identified because most residents were absent. A majority claim needs substantial reading among non-visitors. The original 78 percent town claim needs non-visitors to out-read visitors. Those findings turn a poster into a research agenda: go and measure the people outside the door.\n\nA further result concerns communication order. Readers anchor on the first percentage they see. If the poster begins with 78 percent, later caveats struggle to dislodge that impression. A responsible report should therefore lead with coverage. It might say that 1,800 of 12,000 residents visited during the month. It might then report high reading among intercepted respondents. Only after those facts should it discuss bounds for the whole town. Order is not cosmetic when numbers compete for memory.\n\nThe case also warns against treating cardholders as a synonym for residents. Card registration may include people who moved away years ago. It may exclude children, newcomers and residents who read inside without borrowing. A cardholder denominator can be useful for circulation management. It cannot answer a question about community reading without further linkage. Every administrative list carries a history of inclusion rules. Those rules belong in the report beside the percentage.\n\nComparing branches or months requires the same discipline. A branch with longer opening hours may intercept more occasional visitors. Its raw reading rate could fall even while community reading rises. A branch beside a school may intercept many young readers. Its raw rate could rise without any change in adult behaviour. Fair comparison needs common denominators, visit-frequency information and coverage shares. Otherwise, managers may reward branches for selecting easier respondents rather than serving wider publics."
+    },
+    {
+      "title": "Conclusion",
+      "text": "The objective was to audit a library reading survey whose headline named the wrong denominator. The method separated intercepted visits, distinct visitors and all catchment residents. Age weighting reduced the raw 78.0 percent to 75.4 percent. Visit-frequency correction placed distinct-visitor reading near 70.0 percent. Restoring 10,200 non-visitors then produced logical town bounds from 10.5 to 95.5 percent. Those bounds are the central result, because they show how little the doorstep sample identifies about the town.\n\nA monotone-selection assumption narrows the upper bound to 70.0 percent. Sensitivity values show that non-visitor reading of 10, 20 or 30 percent implies town rates of 19.0, 27.5 and 36.0 percent. A majority claim requires at least 46.5 percent of non-visitors to read. The original headline requires 79.4 percent of non-visitors to read. That requirement would make absent residents out-read distinct visitors. The conclusion is therefore conditional and disciplined, rather than a new invented percentage.\n\nThe contribution is a denominator audit that keeps each number attached to its population. It credits weighting for repairing visible composition. It credits frequency correction for converting entries into people. It refuses to credit either device with observing absent residents. Bounds and break-even thresholds then state exactly what extra evidence a town claim needs. That separation can be reused for gyms, clinics, museums, markets and online panels.\n\nFor the municipal library, the practical message is encouraging and demanding at once. Readers inside the building are numerous and committed. Residents outside the building remain the decisive unknown. Outreach should therefore measure non-visitors where they live, study, work and travel. A smaller probability sample outside the door would teach more about the town than a larger intercept sample inside it. The readers outside the door are not a footnote to the survey. They are most of its denominator.\n\nThe audit leaves the library with better questions than the poster supplied. Which neighbourhoods produce few visitors relative to their population? Which opening hours exclude workers, carers or students? Which residents read through phones, schools, workplaces or informal lending? Which barriers are about transport, language, confidence, cost or simple lack of invitation? Each question points to a measurable stratum. Each answer would narrow the bounds with evidence instead of rhetoric.\n\nStudents can reuse the same sequence on claims from sport, health, commerce and social media. They should name the target population before accepting a percentage. They should ask who had no chance to appear. They should separate composition repair from coverage repair. They should demand bounds or break-even thresholds when a large stratum is missing. Those habits convert suspicion into calculation. They also protect honest surveys, because a well-scoped result deserves trust within its stated population.\n\nNothing in this conclusion diminishes the value of the original questionnaire. Visitors told the library something important about themselves. Their answers can improve collections, programmes and opening hours. The error lay only in promoting their answers into a portrait of the whole town. Keeping the portrait at its proper size makes it more credible, not less. A library that reports its unseen majority honestly invites that majority through the door.\n\nThe final number to remember is therefore not a single percentage. It is the coverage share: 15.0 percent of residents entered, and 85.0 percent did not. That share explains why bounds are wide, why assumptions matter and why outreach measurement is decisive. A poster can still celebrate readers inside the building. It should celebrate them as visitors, not as the whole town. Precision about scope is a form of respect for both groups, present and absent alike."
+    }
+  ],
+  "tables": [
+    {
+      "caption": "Declared invented age composition of intercepted respondents, with catchment shares used for post-stratification.",
+      "source": "Invented scenario and calculations stated in this article.",
+      "rows": [
+        [
+          "Age group",
+          "Respondents",
+          "Readers",
+          "Reading rate (%)",
+          "Sample share (%)",
+          "Catchment share (%)"
+        ],
+        [
+          "15-29",
+          "180",
+          "153",
+          "85.0",
+          "45.0",
+          "30.0"
+        ],
+        [
+          "30-49",
+          "140",
+          "105",
+          "75.0",
+          "35.0",
+          "35.0"
+        ],
+        [
+          "50 or older",
+          "80",
+          "54",
+          "67.5",
+          "20.0",
+          "35.0"
+        ],
+        [
+          "Total",
+          "400",
+          "312",
+          "78.0",
+          "100.0",
+          "100.0"
+        ]
+      ]
+    },
+    {
+      "caption": "Sensitivity of the town reading rate to the unknown reading proportion among 10,200 non-visitors, holding visitor readers at 1,260.",
+      "source": "Invented scenario and calculations stated in this article.",
+      "rows": [
+        [
+          "Non-visitor reading (%)",
+          "Non-visitor readers",
+          "Town readers",
+          "Town rate (%)"
+        ],
+        [
+          "0",
+          "0",
+          "1260",
+          "10.5"
+        ],
+        [
+          "10",
+          "1020",
+          "2280",
+          "19.0"
+        ],
+        [
+          "20",
+          "2040",
+          "3300",
+          "27.5"
+        ],
+        [
+          "30",
+          "3060",
+          "4320",
+          "36.0"
+        ],
+        [
+          "50",
+          "5100",
+          "6360",
+          "53.0"
+        ],
+        [
+          "70",
+          "7140",
+          "8400",
+          "70.0"
+        ],
+        [
+          "100",
+          "10200",
+          "11460",
+          "95.5"
+        ]
+      ]
+    },
+    {
+      "caption": "Entry-weighted and distinct-visitor reading rates under the declared visit-frequency scenario.",
+      "source": "Invented scenario and calculations stated in this article.",
+      "rows": [
+        [
+          "Visitor group",
+          "Distinct visitors",
+          "Entries",
+          "Reading rate (%)",
+          "Estimated readers"
+        ],
+        [
+          "Frequent",
+          "600",
+          "3600",
+          "90.0",
+          "540"
+        ],
+        [
+          "Occasional",
+          "1200",
+          "1800",
+          "60.0",
+          "720"
+        ],
+        [
+          "All distinct visitors",
+          "1800",
+          "5400",
+          "70.0",
+          "1260"
+        ]
+      ]
+    }
+  ],
+  "equations": [
+    "Raw intercepted proportion = 312 / 400 = 0.780",
+    "Age-weighted rate = 0.30 x 0.850 + 0.35 x 0.750 + 0.35 x 0.675 = 0.754",
+    "Entry-weighted rate = (3600 x 0.90 + 1800 x 0.60) / 5400 = 0.800",
+    "Distinct-visitor rate = (600 x 0.90 + 1200 x 0.60) / 1800 = 0.700",
+    "Town rate = (1260 + 10200p) / 12000, where p is non-visitor reading",
+    "Logical bounds = [1260/12000, 11460/12000] = [0.105, 0.955]",
+    "Majority break-even p = (6000 - 1260) / 10200 = 0.465",
+    "Headline break-even p = (9360 - 1260) / 10200 = 0.794"
+  ],
+  "references": [
+    {
+      "authors": "Groves, R. M.; Fowler, F. J.; Couper, M. P.; Lepkowski, J. M.; Singer, E.; Tourangeau, R.",
+      "year": 2009,
+      "title": "Survey Methodology",
+      "source": "Wiley",
+      "database": "wiley",
+      "source_site": "https://www.wiley.com/",
+      "url": "https://www.wiley.com/en-us/Survey+Methodology%2C+2nd+Edition-p-9780470465462"
+    },
+    {
+      "authors": "Baker, R.; Blumberg, S. J.; Brick, J. M.; Couper, M. P.; Courtright, M.; Dennis, J. M.; Dillman, D.; Frankel, M. R.; Garland, P.; Groves, R. M.; Kennedy, C.; Krosnick, J.; Lavrakas, P.; Lee, S.; Link, M.; Piekarski, L.; Rao, K.; Thomas, R. K.; Zahnd, E.",
+      "year": 2010,
+      "title": "Research Synthesis: AAPOR Report on Online Panels",
+      "source": "Public Opinion Quarterly",
+      "database": "oxford academic",
+      "doi": "10.1093/poq/nfq048",
+      "source_site": "https://academic.oup.com/",
+      "url": "https://academic.oup.com/poq/article/74/4/711/1878273"
+    },
+    {
+      "authors": "Brasil. Ministério da Educação",
+      "year": 2018,
+      "title": "Base Nacional Comum Curricular",
+      "source": "Ministério da Educação",
+      "database": "mec",
+      "source_site": "https://www.gov.br/mec/",
+      "url": "https://www.gov.br/mec/"
+    },
+    {
+      "authors": "Cochran, W. G.",
+      "year": 1977,
+      "title": "Sampling Techniques",
+      "source": "Wiley",
+      "database": "wiley",
+      "source_site": "https://www.wiley.com/",
+      "url": "https://www.wiley.com/en-us/Sampling+Techniques%2C+3rd+Edition-p-9780471162407"
+    },
+    {
+      "authors": "Lohr, S. L.",
+      "year": 2022,
+      "title": "Sampling: Design and Analysis",
+      "source": "Chapman and Hall/CRC",
+      "database": "taylor francis",
+      "source_site": "https://www.tandfonline.com/",
+      "url": "https://www.tandfonline.com/doi/book/10.1201/9780429298899"
+    },
+    {
+      "authors": "Keiding, N.; Louis, T. A.",
+      "year": 2016,
+      "title": "Perils and Potentials of Self-Selected Entry to Epidemiological Studies and Surveys",
+      "source": "Journal of the Royal Statistical Society: Series A",
+      "database": "wiley",
+      "doi": "10.1111/rssa.12136",
+      "source_site": "https://onlinelibrary.wiley.com/",
+      "url": "https://onlinelibrary.wiley.com/doi/10.1111/rssa.12136"
+    },
+    {
+      "authors": "Meng, X.-L.",
+      "year": 2018,
+      "title": "Statistical Paradises and Paradoxes in Big Data (I): Law of Large Populations, Big Data Paradox, and the 2016 US Presidential Election",
+      "source": "Annals of Applied Statistics",
+      "database": "project euclid",
+      "doi": "10.1214/18-AOAS1161SF",
+      "source_site": "https://projecteuclid.org/",
+      "url": "https://projecteuclid.org/journals/annals-of-applied-statistics/volume-12/issue-2/Statistical-Paradises-and-Paradoxes-in-Big-Data-I--Law/10.1214/18-AOAS1161SF.full"
+    },
+    {
+      "authors": "Elliott, M. R.; Valliant, R.",
+      "year": 2017,
+      "title": "Inference for Nonprobability Samples",
+      "source": "Statistical Science",
+      "database": "project euclid",
+      "doi": "10.1214/16-STS598",
+      "source_site": "https://projecteuclid.org/",
+      "url": "https://projecteuclid.org/journals/statistical-science/volume-32/issue-2/Inference-for-Nonprobability-Samples/10.1214/16-STS598.full"
+    },
+    {
+      "authors": "Tourangeau, R.; Rips, L. J.; Rasinski, K.",
+      "year": 2000,
+      "title": "The Psychology of Survey Response",
+      "source": "Cambridge University Press",
+      "database": "cambridge university press",
+      "source_site": "https://www.cambridge.org/",
+      "url": "https://www.cambridge.org/core/books/psychology-of-survey-response/"
+    },
+    {
+      "authors": "OECD",
+      "year": 2023,
+      "title": "PISA 2022 Assessment and Analytical Framework",
+      "source": "OECD Publishing",
+      "database": "oecd",
+      "doi": "10.1787/dfe0bf9c-en",
+      "source_site": "https://www.oecd.org/",
+      "url": "https://doi.org/10.1787/dfe0bf9c-en"
+    },
+    {
+      "authors": "Dillman, D. A.; Smyth, J. D.; Christian, L. M.",
+      "year": 2014,
+      "title": "Internet, Phone, Mail, and Mixed-Mode Surveys: The Tailored Design Method",
+      "source": "Wiley",
+      "database": "wiley",
+      "source_site": "https://www.wiley.com/",
+      "url": "https://www.wiley.com/en-us/Internet%2C+Phone%2C+Mail%2C+and+Mixed+Mode+Surveys%3A+The+Tailored+Design+Method%2C+4th+Edition-p-9781118456149"
+    }
+  ],
+  "declarations": {
+    "ethics": "No human participants, animals or personal data were involved; the town, library, visitors and counts are a declared invented scenario created for this audit, and no real library was studied.",
+    "funding": "No external funding was received for this article.",
+    "conflict_of_interest": "The author declares no conflict of interest.",
+    "data_availability": "All sources used are cited in the reference list and are publicly available; the invented scenario counts and every recomputation are stated in the article itself.",
+    "author_contributions": "The author conceived the audit, performed all calculations, wrote the article and approved the final version.",
+    "license": "This article is published under the CC BY 4.0 license."
+  }
+}
