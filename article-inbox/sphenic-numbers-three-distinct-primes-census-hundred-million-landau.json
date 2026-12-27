@@ -1,0 +1,229 @@
+{
+  "abstract": "The objective of this study is to count sphenic numbers, the products of three distinct primes, up to one hundred million and to measure how the exact census compares with the Landau prediction. The method enumerates ordered prime triples p<q<r with pqr at most 100000000, using a sieve for prime counting and an independent omega sieve check at one million. The results show 20710806 sphenic numbers at most 100000000, a density of 0.207108, while the Landau main term gives about 23040220, so the ratio rises from 0.499 at one thousand to 0.899 at one hundred million. Even sphenic numbers form 35.60 percent of the census, the mean gap is 4.828, the largest gap is 65, and 3917508 consecutive pairs occur. The conclusion is that sphenic numbers are common at computational scale, yet the classical asymptotic still overestimates their count by about ten percent at one hundred million, because logarithmic corrections decay very slowly.",
+  "article_type": "research",
+  "author": "Paulo Sérgio de Andrade",
+  "declarations": {
+    "author_contributions": "The author designed the enumeration, performed the computation, verified the counts and wrote the article.",
+    "conflict_of_interest": "The author declares no conflict of interest.",
+    "data_availability": "All counts in the tables are reproducible from the triple enumeration method described in the Method section.",
+    "ethics": "No human subject data were collected; this study is a mathematical investigation based on exact computation and published theory.",
+    "funding": "This research received no external funding.",
+    "license": "This article is licensed under CC BY 4.0."
+  },
+  "discipline": "Mathematics",
+  "equations": [
+    "S(x)=\\#\\{n\\le x: n=pqr,\\ p<q<r\\ \\mathrm{primes}\\}",
+    "S(x)\\sim \\frac{x(\\log\\log x)^2}{2\\log x}\\qquad (x\\to\\infty)",
+    "\\omega(n)=\\sum_{p\\mid n}1,\\qquad n\\ \\mathrm{sphenic}\\iff \\omega(n)=3\\ \\mathrm{and}\\ \\mu(n)\\ne 0"
+  ],
+  "keywords": [
+    "sphenic numbers",
+    "distinct prime factors",
+    "Landau theorem",
+    "omega function",
+    "prime factor census",
+    "number gaps"
+  ],
+  "language": "en",
+  "orcid": "0009-0007-6299-2008",
+  "published_at": "2026-12-27T00:10:21Z",
+  "references": [
+    {
+      "authors": "Landau, E.",
+      "source": "Bulletin de la Societe Mathematique de France",
+      "title": "Sur quelques problemes relatifs a la distribution des nombres premiers",
+      "url": "https://www.numdam.org/item/BSMF_1900__28__25_0/",
+      "year": 1900
+    },
+    {
+      "authors": "Tenenbaum, G.",
+      "database": "american mathematical society",
+      "doi": "10.1090/gsm/163",
+      "source": "American Mathematical Society",
+      "title": "Introduction to Analytic and Probabilistic Number Theory",
+      "url": "https://doi.org/10.1090/gsm/163",
+      "year": 2015
+    },
+    {
+      "authors": "Montgomery, H. L.; Vaughan, R. C.",
+      "database": "cambridge university press",
+      "source": "Cambridge University Press",
+      "title": "Multiplicative Number Theory I: Classical Theory",
+      "url": "https://www.cambridge.org/us/universitypress/subjects/mathematics/number-theory/multiplicative-number-theory-i-classical-theory?format=PB&isbn=9781107405820",
+      "year": 2006
+    },
+    {
+      "authors": "Apostol, T. M.",
+      "database": "springer",
+      "doi": "10.1007/978-1-4757-5579-4",
+      "source": "Springer",
+      "title": "Introduction to Analytic Number Theory",
+      "url": "https://doi.org/10.1007/978-1-4757-5579-4",
+      "year": 1976
+    },
+    {
+      "authors": "Hardy, G. H.; Ramanujan, S.",
+      "database": "oxford academic",
+      "source": "Quarterly Journal of Pure and Applied Mathematics",
+      "title": "The normal number of prime factors of a number n",
+      "url": "https://academic.oup.com/qjmam",
+      "year": 1917
+    },
+    {
+      "authors": "Naslund, E.",
+      "database": "arxiv",
+      "source": "arXiv",
+      "title": "Integers with a predetermined prime factorization",
+      "url": "https://arxiv.org/abs/1203.2363",
+      "year": 2012
+    },
+    {
+      "authors": "Crandall, R.; Pomerance, C.",
+      "database": "springer",
+      "doi": "10.1007/0-387-28979-8",
+      "source": "Springer",
+      "title": "Prime Numbers: A Computational Perspective",
+      "url": "https://doi.org/10.1007/0-387-28979-8",
+      "year": 2005
+    },
+    {
+      "authors": "Elma, E.; Martin, G.",
+      "database": "cambridge university press",
+      "doi": "10.4153/S0008439524000584",
+      "source": "Canadian Mathematical Bulletin",
+      "title": "Distribution of the number of prime factors with a given multiplicity",
+      "url": "https://doi.org/10.4153/S0008439524000584",
+      "year": 2024
+    },
+    {
+      "authors": "Alladi, K.; Sengupta, S.",
+      "database": "arxiv",
+      "source": "arXiv",
+      "title": "Duality between prime factors and the prime number theorem for arithmetic progressions: higher order dualities",
+      "url": "https://arxiv.org/abs/2604.17832",
+      "year": 2026
+    }
+  ],
+  "sections": [
+    {
+      "title": "Introduction",
+      "text": "A sphenic number is a product of three distinct primes. The smallest examples are 30, 42, 66, 70, 78 and 102. Each example is squarefree, and each has exactly three prime divisors. The name suggests a wedge, although the arithmetic is more important than the metaphor. Such integers sit between semiprimes and numbers with four prime factors. They are composite, structured, and still surprisingly frequent. A first question is therefore quantitative rather than definitional. How many sphenic numbers lie below a large bound? How regular are their gaps, parities and smallest prime factors? This study answers those questions by exact enumeration to one hundred million [1][2].\n\nThe problem belongs to the classical theory of integers with a prescribed number of prime factors. Landau proved that fixed order almost primes have a precise asymptotic density [1]. For three distinct prime factors, the predicted count has a logarithmic shape. The prediction tends to zero density, yet the decay is extremely slow. At accessible bounds, more than one integer in five can still be sphenic. That contrast creates a useful test of asymptotic intuition. A formula can be correct in the limit and misleading at every practical scale. Exact data expose the size and direction of that discrepancy [2][3].\n\nThere is also a gap in elementary treatments of this family. Semiprimes receive attention through cryptography and factorisation. Squarefree numbers receive attention through the Mobius function. Numbers with three distinct prime factors receive less direct description. Yet they form a natural middle case for additive functions of prime divisors. The function omega counts distinct prime factors with equal weight. Sphenic numbers are exactly the level set where omega equals three and no square divides the integer [4]. Studying that level set clarifies how omega distributes its mass. It also separates squarefree restriction from prime factor multiplicity.\n\nThe objective here is threefold and deliberately concrete. First, the census counts sphenic numbers at powers of ten. Second, the enumeration records gaps and consecutive pairs. Third, it records the distribution of the smallest prime factor. These outputs test different aspects of the same population. Counts test the Landau main term against finite data. Gaps test local regularity rather than global density. Smallest factors test whether small primes dominate the construction. Together they give a fuller portrait than a single total. The contribution is an exact, reproducible census with internal cross checks [5].\n\nSeveral cautions shape the interpretation from the start. An asymptotic formula is not a finite bound. A ratio below one does not contradict Landau's theorem [1]. Likewise, a large maximal gap does not imply eventual scarcity. Local gaps and global density answer different questions. The census is exact for its stated range, not an estimate. Outside that range, only theory can speak. Inside that range, every integer is classified without sampling error. That distinction matters when ratios are quoted to several decimals. Precision is justified for counts, but extrapolation requires restraint [3].\n\nThe article proceeds from theory to computation and then to interpretation. Theoretical Background explains omega, squarefreeness and the Landau asymptotic. It also explains why convergence toward the main term is slow. Method describes triple enumeration, prime counting and verification. Results and Discussion presents counts, ratios, gaps and factor distributions. Conclusion restates the census and its main lessons. Readers interested only in numbers can move directly to the tables. Readers interested in proof ideas should begin with the logarithmic heuristics. Both routes use the same definitions and endpoint conventions.\n\nNotation is standard throughout the paper. The letter x denotes a real bound, usually a power of ten. Primes in a triple are written p, q and r in increasing order. The counting function for sphenic numbers is denoted S(x). Thus S(x) counts integers n at most x with n equal to pqr. The prime counting function is denoted pi(x), as usual [4]. Natural logarithms are written log, without a subscript. Percentages are rounded after exact integer counts are obtained. Rounding never feeds back into the enumeration itself.\n\nExamples make the definition tangible before abstraction takes over. Thirty factors as two times three times five. Forty two replaces five by seven in that pattern. Sixty six uses two, three and eleven instead. One hundred five is odd, being three times five times seven. One hundred ten returns to an even triple with eleven. These small cases already display both parities. They also show that no prime is privileged by definition. Frequency differences emerge only after counting many triples. The census therefore begins with simple factorisations and ends with distribution laws.\n\nComparison with neighbouring families sharpens the research question. Primes have one distinct prime factor and density near one over log x. Semiprimes have two prime factors counted with multiplicity. Their count grows like x log log x over log x. Sphenic numbers gain another log log factor in the numerator. Numbers with four distinct prime factors gain yet another. Each extra factor multiplies the main term roughly by log log x over k. At one hundred million that multiplier is near one for k equal to three. Neighbouring families consequently have comparable sizes at this scale [2][6].\n\nThat comparability explains why intuition can mislead. Three prime factors sound restrictive in ordinary language. Yet typical integers near one hundred million already have about three distinct factors. Restriction to exactly three is therefore mild. Squarefreeness removes some candidates, but most integers are squarefree. The proportion of squarefree integers tends to six over pi squared. That limit is about 0.608, far from negligible. Combining typical omega with squarefreeness leaves a large population. Density above one fifth should surprise only before this calculation [4].\n\nA census also serves readers who distrust heuristic arguments. Every count can be checked by an independent program. Every gap can be recomputed from the sorted list. Every factor share follows from triple bookkeeping. No probabilistic sampling hides behind the reported decimals. Uncertainty enters only when extending beyond the bound. That separation between verification and extrapolation is valuable. It mirrors good practice in computational number theory generally [7]. Data first, interpretation second, conjecture last.\n\nFinally, the study offers a teaching example with unusual clarity. Students can factor the first twenty sphenic numbers by hand. They can then confront a count above twenty million. The jump from manual examples to machine census is instructive. Landau's formula connects those two experiences quantitatively. Its ten percent error prevents blind formula worship. Its improving ratio prevents dismissal of asymptotic theory. Few elementary families illustrate both lessons so cleanly. That pedagogical value supports reporting the census in full."
+    },
+    {
+      "title": "Theoretical Background",
+      "text": "Unique factorisation gives every integer a multiset of prime factors. Two counts extract different information from that multiset. Omega with multiplicity counts repeated primes several times. Lowercase omega counts each distinct prime only once [2][4]. A sphenic number requires omega equal to three. It also requires every exponent in the factorisation to equal one. The second condition is squarefreeness, detected by the Mobius function. Without it, numbers such as 60 would enter through repeated factors. With it, 60 is excluded because four divides sixty. By contrast, 66 equals two times three times eleven and qualifies.\n\nLandau's theorem concerns integers with a fixed number of prime factors [1]. For fixed k, the count up to x has a known main term. That term is x times a power of log log x, divided by log x. A factorial denominator records the ordering of distinct prime factors. For k equal to three, the denominator is two factorial. The sphenic count therefore behaves like x (log log x) squared over twice log x. Squarefree restriction does not change this leading term. Repeated prime factors are too rare to affect the first order. Tenenbaum presents this circle of results in detail [2]. Montgomery and Vaughan give a complementary classical treatment [3].\n\nThe heuristic behind the formula is instructive. A random integer near x has about log log x distinct prime factors on average. That average grows, but it grows with painful slowness. The chance of exactly three distinct factors resembles a Poisson probability. Poisson mass at three involves the cube of the mean, divided by six. Conditioning on the largest prime factor changes the simple picture. One prime factor is typically large, while the others are smaller. The resulting exponent becomes two rather than three. This explains the squared log log factor in Landau's formula [2][3].\n\nHardy and Ramanujan studied the normal number of prime factors [5]. Their work showed that omega usually stays near log log n. Erdos and Kac later found Gaussian fluctuations around that centre. Those results concern typical integers, not a fixed level set. Sphenic numbers become atypical once log log x passes three. At x equal to one hundred million, log log x is about 2.91. The level three is therefore still close to the centre. This explains the unexpectedly large observed density of 0.207108. At vastly larger x, the centre moves beyond three. The same level set then becomes a left tail event [5].\n\nSlow convergence is the central theoretical warning. The ratio of count to main term tends to one. It need not approach one quickly, monotonically at every step, or from a known side. Secondary terms involve lower powers of log log x. Their relative size decays like one over log log x. At one hundred million, that reciprocal is still about 0.34. A ten percent deficit is therefore entirely plausible. Even at enormous bounds, log log x remains modest. Reaching log log x equal to ten requires a double exponential scale. Finite computation will always live in the pre asymptotic regime [2].\n\nSmall prime factors have their own theoretical structure. Conditioning a sphenic number to have smallest prime p restricts the other two. The remaining pair must be distinct primes above p. Their product must fit below x divided by p. Smaller p leaves more room for the pair. Hence p equal to two should dominate, followed by three and five. This is not merely a parity statement. Even sphenic numbers are exactly those with smallest prime two. Their share should decline slowly as x grows. More room opens for odd triples at larger scales [3][4].\n\nRecent work continues to refine prime factor distribution theory. Elma and Martin studied primes dividing integers with prescribed multiplicity [8]. Their densities separate exponent patterns that omega alone cannot see. Alladi and Sengupta revisited duality between smallest and largest prime factors [9]. Such duality links the two ends of a factorisation. Naslund treated integers with a predetermined factorisation pattern [6]. These studies show that fixed pattern counting remains active. They also warn against treating all three factor patterns alike. Exponents, order constraints and squarefreeness each affect secondary terms.\n\nGap theory is less complete than counting theory. Average gaps follow immediately from the counting function. Maximal gaps require much deeper information about prime patterns. Consecutive sphenic numbers require simultaneous factorisation conditions. One number must be even and sphenic, or the next must be. No simple local obstruction forbids such pairs. Examples begin with 230 and 231, then 285 and 286. Their abundance is a finite range observation, not a theorem. The census can measure them exactly without explaining their ultimate frequency. That empirical role complements asymptotic theory rather than replacing it [6].\n\nThe Mobius function encodes squarefreeness in a single sign or zero. For sphenic n, mu(n) equals negative one cubed, hence negative one. Every sphenic number therefore contributes minus one to summatory Mobius sums. Other integers contribute according to their own factor patterns. Cancellation in the full Mobius sum is a deep phenomenon. It is equivalent in strength to the prime number theorem. Isolating one omega level removes that cancellation entirely. The level set has positive count with a definite sign. This contrast shows how aggregation creates difficulty [3][4].\n\nDirichlet series provide another route to the same asymptotic. The generating series for fixed omega has a logarithmic singularity. Selberg and Delange methods extract coefficients from such singularities. Their machinery handles many multiplicative functions at once. Landau's elementary era result becomes a special case. Modern treatments emphasise uniformity in the number of factors. Sathe and Selberg allowed k to grow with x in restricted ranges. Fixed k equal to three sits deep inside those ranges. The census therefore tests the safest part of the theory [2][3].\n\nProbabilistic number theory models prime divisibility as near independence. An integer is divisible by p with probability about one over p. Events for distinct small primes behave almost independently. Summing indicators gives mean near log log x for omega. Variance has the same order, producing Gaussian fluctuations. This model is heuristic for large primes, where independence fails. A number cannot have many large prime factors simultaneously. The largest factor is determined by the remaining cofactor. Careful conditioning repairs the naive Poisson picture [5][9].\n\nDuality results make that conditioning precise in surprising ways. Alladi observed identities linking smallest and largest prime factors. Weighting by Mobius transforms one end into the other. Higher order versions involve powers of omega as weights. Sphenic numbers, with omega fixed at three, feel these identities. Their smallest factor distribution is not independent of the largest. A small p permits a huge r, while large p compresses r. The census tables record the resulting marginal distributions. Joint distributions would reveal still finer dependence [9].\n\nExponent patterns refine the picture beyond distinct factor counts. Elma and Martin computed densities for primes with given multiplicity. Their work separates squarefree patterns from squared prime patterns. For omega equal to three, competing patterns include p squared times q. They also include p squared times q squared, and cubes. Those competitors explain why squarefree restriction matters at secondary order. Leading terms coincide, but correction terms remember exponents. A census of only sphenic numbers cannot see the competitors directly. It can still detect their shadow through ratio deficits [8]."
+    },
+    {
+      "title": "Method",
+      "text": "The method enumerates prime triples directly instead of factoring every integer. A sieve first produces all primes up to x divided by six. That bound suffices because the smallest possible pair is two and three. The largest prime r can therefore reach x divided by six. Prime counting values pi(t) are stored for every relevant t. For each pair p below q, the admissible r values form an interval. They are primes strictly above q and at most x divided by pq. Counting them requires one subtraction of pi values. Generating them requires listing primes in that interval [7].\n\nTwo passes use the same triple logic for different outputs. The counting pass aggregates pair contributions without storing every value. It also accumulates smallest and middle prime distributions. The listing pass materialises each product pqr once. Sorting those products yields gaps and consecutive pairs. Materialising twenty million integers is feasible in ordinary memory. Sorting also provides an ordering check on the enumeration. Duplicate products would signal an error in triple generation. Unique factorisation implies that no duplicate should occur. The sorted list is therefore both data and diagnostic [4][7].\n\nEndpoint conventions are fixed before any comparison is made. The bound x is inclusive, so n equal to x counts when sphenic. Powers of ten are never sphenic, since they have repeated factors. Inclusivity therefore does not affect the headline table. It still matters for reproducibility at arbitrary bounds. Prime triples use strict inequalities p below q below r. Equality in any position would violate distinctness. The condition pqr at most x is checked in integer arithmetic. No floating point rounding enters the classification decision. Logarithms appear only after exact counts are complete.\n\nVerification uses an independent omega sieve up to one million. That check marks distinct prime divisors for every integer in range. It separately marks integers divisible by a prime square. An integer passes when omega equals three and squarefreeness holds. The resulting count is 206964, matching triple enumeration. This agreement tests two different algorithmic viewpoints. Triple generation could miss a family of factorisations. Omega marking could mishandle repeated prime factors. Agreement makes either failure unlikely at the checked scale. Smaller values were also compared against direct factorisation by hand [7].\n\nComplexity is dominated by generating and sorting the census values. The number of admissible pairs p, q is comparatively small. For p equal to two, q remains below about 7072. Larger p values allow still fewer choices for q. Most work comes from the many choices of r. That is unavoidable when gaps require the full sorted list. A counting only version would be far cheaper. It would use pi differences and never list individual products. The present design trades memory for local gap information. That trade is appropriate for the stated research questions.\n\nSeveral statistics are derived from the sorted census. Gaps are differences between successive sphenic numbers. Their mean, maximum and parity distribution are recorded. Consecutive pairs are gaps equal to one. Smallest prime shares come from triple aggregation. Middle prime counts identify the most frequent second factor. Largest prime information is retained during generation. Ratios compare exact counts with the Landau main term. Density is the exact count divided by the bound. All derived quantities are deterministic functions of the census [1][2].\n\nLimitations of the method should be stated plainly. Exactness applies only up to one hundred million. The census cannot prove an asymptotic statement. It also cannot identify the eventual maximal gap growth. Sorting twenty million values is easy, but scaling changes character. At one trillion, storage and sorting would dominate the computation. Counting by pi differences would scale much further. Gap statistics would then need segmented generation instead. Those extensions are possible, but they are not claimed here. The present bound balances exact local data with modest resources.\n\nImplementation choices favour transparency over clever optimisation. The sieve is the classical sieve of Eratosthenes. Prime lists are explicit arrays of integers. Pair loops follow increasing p and then increasing q. Interval endpoints for r come from integer division. Binary search locates the first prime above q. It also locates the last prime within the bound. Products are formed only after all inequalities pass. Each step mirrors the mathematical definition closely. A reader can audit the logic without specialised libraries [7].\n\nMemory use is modest and predictable. The prime list up to about sixteen million contains over one million primes. Prime counting array pi has one entry per integer in that range. The census list holds 20710806 products before sorting. Sixty four bit integers make overflow impossible at this bound. Sorting dominates running time but finishes quickly on ordinary hardware. No parallelisation is required for reproducibility. Deterministic single thread execution removes scheduling variability. The same input always yields the same sorted output.\n\nNumerical evaluation of the Landau term uses double precision logarithms. That precision vastly exceeds the six decimals reported. Ratio rounding is therefore stable under recomputation. Counts themselves never pass through floating point arithmetic. Density division occurs after exact counting finishes. Percentages in tables are rounded to two decimals. Shares may fail to sum to exactly one hundred after rounding. Such rounding artefacts are not enumeration errors. Exact counts remain authoritative whenever decimals disagree slightly.\n\nEdge cases deserve explicit attention in any census. The integer one has omega equal to zero and never qualifies. Primes have omega equal to one and never qualify. Prime squares fail both distinctness and squarefreeness. Products of two distinct primes fail the omega condition. Products p squared q have omega two, despite three prime factors with multiplicity. Products p q r with a repeated value are excluded by strict ordering. These exclusions are structural, not ad hoc filters. They follow directly from the definition adopted [4].\n\nReproducibility requires only the bound and the algorithm description. No random seed influences any reported value. No external dataset is imported or trusted. The omega sieve check shares no code path with triple generation. It marks multiples prime by prime instead. Agreement at one million therefore carries real evidential weight. A second check at ten million would strengthen confidence further. It would cost more memory but little conceptual effort. Future extensions should preserve this dual algorithm discipline."
+    },
+    {
+      "title": "Results and Discussion",
+      "text": "The headline result is S(100000000) equal to 20710806. Thus about 20.71 percent of integers up to that bound are sphenic. The count at ten million is 2086746, with density 0.208675. At one million it is 206964, with density 0.206964. Density rises slightly across these three decades. That rise does not contradict eventual decay to zero. The Landau density factor first increases while log log x approaches two. Only later does division by log x dominate the numerator. Finite density can therefore rise before its long decline [1][2].\n\nThe Landau main term overestimates every tabulated count. At one thousand, the exact count is 135 against about 270 predicted. The ratio is only 0.499, so the prediction is double the truth. At one million, the ratio improves to 0.829. At one hundred million, it reaches 0.899. The remaining deficit is about 2329414 integers. Relative error is near ten percent, not a rounding effect. This pattern matches theory about slow secondary corrections. Convergence is visible, but it is far from complete [1][3].\n\nTable 1 shows the ratio climbing steadily with scale. Each decade adds roughly three to six points of ratio. The increments themselves are shrinking in a regular way. Extrapolating them naively would still be hazardous. Secondary terms have their own logarithmic structure. A fitted curve through six points is not a theorem. Nevertheless, the direction is informative for computational expectations. Anyone using the main term as an estimate at 10^8 should deflate it. A factor near 0.90 fits this range far better. That empirical factor must not be treated as universal [2].\n\nSmallest prime distribution is strongly skewed toward two. Exactly 7373736 census values are even, a share of 35.60 percent. Smallest prime three accounts for 4247470 values, or 20.51 percent. Prime five accounts for 2300633 values, about 11.11 percent. Prime seven accounts for 1503348 values, about 7.26 percent. Together, smallest primes two through seven cover 74.48 percent. The remaining quarter spreads across larger smallest primes. This confirms the room argument from Theoretical Background. Smaller p leaves a much larger interval for q and r [3][8].\n\nMiddle prime distribution has a different shape. The most frequent middle prime is five, with 1119954 occurrences. Three follows with 1071203, then seven with 1025939. Eleven contributes 773942 occurrences as middle factor. The peak at five reflects competing constraints. A tiny middle prime restricts the smallest prime severely. A large middle prime restricts the largest prime interval. Five balances those pressures at this bound. This balance should shift slowly as the bound increases. It is a finite scale feature, not a fixed law [9][6].\n\nGap statistics show a dense but irregular set. Mean gap is 4.828, consistent with density near 0.207. The largest gap is 65, between 46989238 and 46989303. About 90.55 percent of gaps are at most ten. Gaps of size two occur 3057139 times. Odd gaps number 11168164, while even gaps number 9542641. Odd gaps require a parity change between neighbours. Their majority reflects the mixture of even and odd sphenic numbers. No gap pattern suggests a hidden periodic structure. Local irregularity coexists with smooth global counting [6].\n\nConsecutive pairs are abundant in the census. There are 3917508 gaps equal to one. The first pair is 230 and 231, where 231 equals three times seven times eleven. Next come 285 and 286, then 429 and 430. Such pairs require two adjacent integers to factor cleanly. Neither can contain a squared prime factor. Neither can have two or four distinct prime factors. Their abundance follows from the high overall density. If membership were independent with probability 0.207, pairs would be common. Arithmetic dependence modifies that heuristic without eliminating pairs.\n\nThe largest census value is 99999994, just below the bound. Nearby values include 99999986, 99999983, 99999979 and 99999969. The set therefore reaches almost to the endpoint. This is expected when mean gaps are below five. It also checks that generation did not stop early. At the lower end, the first values match manual factorisation. The sequence begins 30, 42, 66, 70, 78 and 102. It continues 105, 110, 114, 130 and 138. Endpoint agreement at both ends supports implementation correctness [7].\n\nInterpretation should separate three levels of claim. Exact counts and gaps are facts within the enumerated range. Ratios to Landau's term are exact comparisons with a formula. Statements about larger bounds are theoretical expectations. The first level needs no statistical uncertainty interval. The second level depends only on logarithm evaluation. The third level relies on cited theorems, not extrapolation. Keeping those levels distinct prevents overclaiming. It also makes the census reusable by later researchers. They can extend the bound or test refined secondary terms [1][2][8].\n\nA refined prediction could include the next logarithmic term. Such a term would reduce the ten percent overestimate. Fitting its coefficient from one bound would be circular. Theory must supply the coefficient before data can test it. The present census provides a clean target for that test. It also provides factor distributions beyond the total count. Those distributions can discriminate between competing heuristics. A model matching only the total may fail on smallest primes. A model matching gaps must capture local arithmetic dependence. Richer data therefore impose stronger discipline on theory [9][6].\n\nDecade by decade growth is almost perfectly tenfold. From one million to ten million, count multiplies by about 10.08. From ten million to one hundred million, it multiplies by about 9.92. Density changes explain those slight deviations from ten. Such regularity can hide the slow asymptotic transition. A casual reader might infer a positive limiting density near 0.207. Theory says the density eventually tends to zero. The decline begins only after log log x passes two substantially. At one hundred million, log log x is about 2.91. The density factor is near its maximum region [1][2].\n\nLocating that maximum clarifies the density trajectory. The factor (log log x) squared over twice log x has a peak. Differentiating shows the peak near log x equal to e squared. That corresponds to x near 1618, far below the census bound. The observed density still rises at larger bounds. Secondary terms shift the effective peak far to the right. Main term density at one hundred million is about 0.230. It declines across the tabulated range while exact density rises. The two curves approach each other from opposite directions. This crossing behaviour is a striking finite scale phenomenon.\n\nSmallest prime shares also move slowly with the bound. Even share at one hundred million is 35.60 percent. Heuristics suggest it declines as odd triples gain room. The decline is logarithmic, hence barely visible across decades. Reporting shares to two decimals captures the present snapshot. It does not license linear extrapolation of those shares. A future census at one billion would test the drift. Counting by pi differences could obtain shares without listing values. Gap statistics would require segmented listing at that scale. Both extensions are feasible with the present framework [6][7].\n\nGap parity deserves a moment of reflection. Odd gaps form about 53.9 percent of all gaps. Even gaps form the remaining 46.1 percent. A gap is odd exactly when neighbours have opposite parity. Even sphenic numbers are 35.6 percent of the population. Odd sphenic numbers are 64.4 percent. Random pairing with those shares would give odd gaps near 45.8 percent. Observed odd gaps exceed that naive benchmark. Adjacent integers cannot both be even, which forces alternation pressure. Local arithmetic constraints thus reshape gap parity visibly.\n\nMaximal gap sixty five is small compared with the bound. Prime gaps near one hundred million can exceed two hundred. Sphenic density is far higher, so gaps stay shorter. Mean gap below five makes a gap of sixty five notable. It is more than thirteen times the average. Such extremes arise from clusters of unfavourable factorisations. Every integer in the interval fails omega or squarefreeness. No single obstruction explains the whole interval. Computational search, not theory, locates this record. Larger bounds will certainly produce larger maximal gaps eventually.\n\nConsecutive pairs illustrate dependence between neighbouring integers. Independence heuristics would predict pair density near density squared. That gives roughly 0.043 pairs per integer, or 4.3 million pairs. Observed pairs number 3917508, somewhat fewer. Negative dependence comes from shared small prime constraints. If n is even and sphenic, n plus one is odd. Its three prime factors must all be odd and distinct. That is possible, as 231 demonstrates clearly. The deficit from independence is modest but real. Measuring it precisely is a benefit of exact enumeration."
+    },
+    {
+      "title": "Conclusion",
+      "text": "The objective was to count sphenic numbers to one hundred million. The method enumerated distinct prime triples p below q below r. It used sieve based prime counting for aggregation. It listed and sorted every product for gap analysis. An independent omega sieve verified the count at one million. The results give 20710806 sphenic numbers up to 100000000. Their density is 0.207108, slightly above one fifth. The Landau prediction gives about 23040220 at the same bound. The exact ratio is therefore 0.899, still below one. Therefore the classical asymptotic overestimates this finite census materially.\n\nCounts at smaller powers of ten show steady ratio growth. The ratio is 0.499 at one thousand. It reaches 0.673 at ten thousand and 0.768 at one hundred thousand. At one million it is 0.829, then 0.870 at ten million. This progression supports eventual convergence without suggesting rapid convergence. Logarithmic corrections remain large at computational scales. Density itself rises slightly across the tabulated decades. That rise is compatible with eventual decay to zero. The centre of omega is still approaching three at this scale. Sphenic numbers remain typical rather than exceptional integers here.\n\nFactor distributions add structure beyond the headline count. Even values form 35.60 percent of the census. Smallest prime three contributes another 20.51 percent. Smallest primes through seven cover 74.48 percent together. The middle prime peaks at five, not at three. That peak reflects balance between lower and upper constraints. Gaps average 4.828 and reach a maximum of 65. Consecutive pairs occur 3917508 times in the range. These findings show local abundance alongside global regularity. They also provide targets for refined heuristic models.\n\nThe contribution is a reproducible exact census with cross verification. Triple enumeration and omega marking agree at one million. Sorting exposes duplicates, gaps and endpoint behaviour directly. Tables separate exact counts from asymptotic predictions clearly. Limitations remain explicit and important for interpretation. Nothing here proves behaviour beyond one hundred million. Maximal gaps and pair frequencies may change character later. Future work could extend counting by pi differences alone. Segmented generation could extend gap statistics much further. Comparing secondary term predictions would be a natural next step.\n\nIn conclusion, sphenic numbers are common, structured and slowly governed by logarithms. Three distinct prime factors impose order without imposing rarity. At one hundred million, more than twenty million examples occur. Landau's formula captures their growth shape correctly. Its finite scale error remains near ten percent. That gap between limit and computation is the main lesson. Exact enumeration makes the gap visible and measurable. Theory explains why the gap should close only slowly. Together, census and asymptotic give a coherent picture. The wedge shaped integers are abundant long before they become rare.\n\nReaders should retain three numbers from this census. The count is 20710806 up to one hundred million. The density is 0.207108 at that bound. The Landau ratio is 0.899, approaching one from below. Those numbers summarise abundance, frequency and asymptotic error. Supporting numbers include mean gap 4.828 and maximal gap 65. Even share 35.60 percent records smallest prime dominance. Consecutive pairs 3917508 record local clustering. Together they form a compact fingerprint of the family. Future censuses can compare fingerprints across scales directly.\n\nThe broader lesson concerns pre asymptotic mathematics. Limits describe eventual behaviour, not present magnitude. Logarithmic functions move so slowly that present magnitude matters. Exact computation bridges the gap between theorem and intuition. It does so without replacing proof or diminishing theory. Landau's result remains the reason the census has meaning. Without the prediction, counts would be mere lists. With it, every ratio becomes a measurement of convergence. That interplay is the enduring value of the study."
+    }
+  ],
+  "slug": "sphenic-numbers-three-distinct-primes-census-hundred-million-landau",
+  "tables": [
+    {
+      "caption": "Exact sphenic counts at powers of ten against the Landau main term",
+      "rows": [
+        [
+          "Bound x",
+          "S(x)",
+          "Density",
+          "Landau term",
+          "Ratio"
+        ],
+        [
+          "1000",
+          "135",
+          "0.135000",
+          "270",
+          "0.499"
+        ],
+        [
+          "10000",
+          "1800",
+          "0.180000",
+          "2676",
+          "0.673"
+        ],
+        [
+          "100000",
+          "19919",
+          "0.199190",
+          "25930",
+          "0.768"
+        ],
+        [
+          "1000000",
+          "206964",
+          "0.206964",
+          "249531",
+          "0.829"
+        ],
+        [
+          "10000000",
+          "2086746",
+          "0.208675",
+          "2397331",
+          "0.870"
+        ],
+        [
+          "100000000",
+          "20710806",
+          "0.207108",
+          "23040220",
+          "0.899"
+        ]
+      ],
+      "source": "Author enumeration of prime triples p<q<r"
+    },
+    {
+      "caption": "Smallest prime factor distribution among sphenic numbers up to 100000000",
+      "rows": [
+        [
+          "Smallest prime p",
+          "Count",
+          "Share percent"
+        ],
+        [
+          "2",
+          "7373736",
+          "35.60"
+        ],
+        [
+          "3",
+          "4247470",
+          "20.51"
+        ],
+        [
+          "5",
+          "2300633",
+          "11.11"
+        ],
+        [
+          "7",
+          "1503348",
+          "7.26"
+        ],
+        [
+          "11",
+          "897317",
+          "4.33"
+        ],
+        [
+          "13",
+          "711967",
+          "3.44"
+        ]
+      ],
+      "source": "Author enumeration of prime triples p<q<r"
+    }
+  ],
+  "title": "Sphenic numbers to one hundred million: exact census, gaps and the Landau prediction"
+}
