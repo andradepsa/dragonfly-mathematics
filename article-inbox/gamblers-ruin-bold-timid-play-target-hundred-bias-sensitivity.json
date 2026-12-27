@@ -1,0 +1,251 @@
+{
+  "abstract": "The objective of this study is to quantify gambler's ruin for a fortune starting between zero and a target of one hundred, comparing timid unit betting with bold maximal betting across biased and fair coins. The method derives exact absorption probabilities and expected durations from first step equations, computes duration standard deviations from second moment equations, and checks optimal play by dynamic programming value iteration. The results show that at win probability 0.49 and starting fortune fifty, timid play reaches the target with probability only 0.119175 and lasts 1904 bets on average, while bold play succeeds with probability 0.49 in a single bet. At win probability 0.51 the ranking reverses, with timid success 0.880825 against bold success 0.51. Expected timid duration near fairness reaches thousands of bets with standard deviation of similar magnitude, whereas bold play resolves within two bets from quarter, half and three quarter fortunes. The conclusion is that stake size, not merely win probability, determines ruin risk, and the optimal strategy flips sharply at fairness.",
+  "article_type": "research",
+  "author": "Paulo Sérgio de Andrade",
+  "declarations": {
+    "author_contributions": "The author derived the calculations, performed the computation, verified optimality and wrote the article.",
+    "conflict_of_interest": "The author declares no conflict of interest.",
+    "data_availability": "All values are reproducible from the equations and scenarios described in the Method section.",
+    "ethics": "No human subject data were collected; this study is a mathematical investigation based on exact computation and published theory.",
+    "funding": "This research received no external funding.",
+    "license": "This article is licensed under CC BY 4.0."
+  },
+  "discipline": "Mathematics",
+  "equations": [
+    "u(i)=\\frac{1-r^{i}}{1-r^{N}},\\qquad r=\\frac{1-p}{p},\\quad p\\ne \\frac12",
+    "d(i)=\\frac{i-Nu(i)}{q-p},\\qquad d(i)=i(N-i)\\ \\mathrm{if}\\ p=\\frac12",
+    "\\mathrm{bold\\ stake}(i)=\\min(i,N-i)"
+  ],
+  "keywords": [
+    "gambler's ruin",
+    "bold play",
+    "timid play",
+    "absorption probability",
+    "expected duration",
+    "Dubins Savage theorem"
+  ],
+  "language": "en",
+  "orcid": "0009-0007-6299-2008",
+  "published_at": "2026-12-27T00:10:21Z",
+  "references": [
+    {
+      "authors": "Feller, W.",
+      "database": "wiley",
+      "source": "Wiley",
+      "title": "An Introduction to Probability Theory and Its Applications, Volume I",
+      "url": "https://onlinelibrary.wiley.com/",
+      "year": 1968
+    },
+    {
+      "authors": "Dubins, L. E.; Savage, L. J.",
+      "source": "McGraw-Hill",
+      "title": "How to Gamble If You Must: Inequalities for Stochastic Processes",
+      "url": "https://store.doverpublications.com/",
+      "year": 1965
+    },
+    {
+      "authors": "Yao, Y.-C.; Chen, M.-R.",
+      "database": "cambridge university press",
+      "doi": "10.1239/jap/1214950356",
+      "source": "Journal of Applied Probability",
+      "title": "Strong optimality of bold play for discounted Dubins-Savage gambling problems with time-dependent parameters",
+      "url": "https://doi.org/10.1239/jap/1214950356",
+      "year": 2008
+    },
+    {
+      "authors": "Diaconis, P.; Houston-Edwards, K.; Saloff-Coste, L.",
+      "database": "project euclid",
+      "doi": "10.1214/20-AAP1607",
+      "source": "Annals of Applied Probability",
+      "title": "Gambler's ruin estimates on finite inner uniform domains",
+      "url": "https://doi.org/10.1214/20-AAP1607",
+      "year": 2021
+    },
+    {
+      "authors": "Lorek, P.; Markowski, P.",
+      "database": "project euclid",
+      "doi": "10.30757/ALEA.v19-06",
+      "source": "ALEA Latin American Journal of Probability and Mathematical Statistics",
+      "title": "Absorption time and absorption probabilities for a family of multidimensional gambler models",
+      "url": "https://doi.org/10.30757/ALEA.v19-06",
+      "year": 2022
+    },
+    {
+      "authors": "Diaconis, P.; Ethier, S. N.",
+      "database": "project euclid",
+      "doi": "10.1214/21-STS826",
+      "source": "Statistical Science",
+      "title": "Gambler's ruin and the ICM",
+      "url": "https://doi.org/10.1214/21-STS826",
+      "year": 2022
+    },
+    {
+      "authors": "Norris, J. R.",
+      "database": "cambridge university press",
+      "doi": "10.1017/CBO9780511810633",
+      "source": "Cambridge University Press",
+      "title": "Markov Chains",
+      "url": "https://doi.org/10.1017/CBO9780511810633",
+      "year": 1998
+    },
+    {
+      "authors": "Levin, D. A.; Peres, Y.; Wilmer, E. L.",
+      "database": "american mathematical society",
+      "doi": "10.1090/mbk/107",
+      "source": "American Mathematical Society",
+      "title": "Markov Chains and Mixing Times",
+      "url": "https://doi.org/10.1090/mbk/107",
+      "year": 2017
+    }
+  ],
+  "sections": [
+    {
+      "title": "Introduction",
+      "text": "A gambler starts with fifty units and wants one hundred. Each bet is even money, winning or losing the stake. Play stops at ruin, fortune zero, or at the target. The question sounds elementary, yet its answer surprises most people. With a fair coin, success probability is exactly one half. With win probability 0.49, intuition suggests slightly worse odds. Unit betting actually succeeds only about twelve percent of the time. That collapse is the gambler's ruin phenomenon in miniature [1].\n\nThe problem is classical, dating to de Moivre and Huygens. Feller's treatise presents the standard random walk analysis [1]. Dubins and Savage transformed the question by allowing stake choice [2]. If the gambler may choose stakes, strategy becomes decisive. Betting one unit at a time is called timid play. Betting as much as possible without overshooting is bold play. In an unfavourable game, bold play is optimal. In a favourable game on integers, timid play is optimal. Fairness is the sharp boundary between regimes [2].\n\nThere is a persistent gap between these theorems and intuition. Many gamblers believe small bets are safer. Small bets do reduce variance per step, certainly. But they also multiply exposure to an unfavourable drift. Each additional bet pays the house edge again. Bold play minimises the number of edge payments. Conversely, favourable drift rewards prolonged exposure. Timid play then harvests the edge over many bets. Safety therefore depends on the sign of the edge. No stake size is universally prudent [2].\n\nThis study quantifies the contrast at a concrete target. The target fortune is one hundred units throughout. Starting fortunes include ten, twenty five, fifty, seventy five and ninety. Win probabilities range from 0.45 to 0.55 in steps. Exact formulas give timid success probabilities and expected durations. Second moment equations give duration standard deviations. Bold play probabilities come from its own linear equations. Dynamic programming checks optimality across all stake choices. The objective is numerical clarity about a classical theorem.\n\nDuration matters alongside success probability. A strategy may succeed often but take extremely long. Timid play near fairness lasts thousands of bets on average. Its duration standard deviation is comparably large. Bold play from fifty ends in exactly one bet. From twenty five or seventy five it ends within two bets. Time exposure is thus part of the strategic trade off. Yao and Chen proved bold play also minimises time in extensions [3]. The present calculations make that speed advantage concrete.\n\nApplications extend beyond casinos, though gambling motivates the model. Insurance surplus, queue lengths and inventory levels share absorption structure. A process drifts between a failure boundary and a success boundary. Step size choices resemble control decisions in those systems. Gambler's ruin estimates also appear in Markov chain theory. Diaconis and collaborators studied harmonic measure interpretations [4]. Multidimensional generalisations remain an active research area [5]. The one dimensional exact case anchors those generalisations. Understanding it numerically is therefore broadly useful.\n\nThe article proceeds from theory to computation. Theoretical Background derives absorption probability and duration formulas. It also states the Dubins Savage and timid optimality theorems. Method explains exact equations, second moments and value iteration. Results and Discussion compares strategies across bias levels. Conclusion restates the sharp fairness boundary. Tables collect probabilities, durations and standard deviations. Equations display the governing recursions explicitly. Readers can verify every number from the stated formulas.\n\nRoulette provides a familiar numerical anchor for bias. A single zero wheel gives even money win probability near 0.4865. That sits between the 0.49 and 0.45 scenarios studied here. Timid play at a roulette table therefore ruins with high probability. Doubling systems change stake patterns without changing edge sign. They cannot repeal the Dubins Savage optimality boundary. Bold play remains the success maximising benchmark in subfair games. Casino limits exist partly to prevent such maximal stakes. The mathematics explains a real institutional design choice.\n\nStarting fortune matters as much as bias does. Ninety units against a target of one hundred feels safe. Under timid subfair play it still fails a third of the time. Ten units under favourable play succeeds a third of the time. Position and drift trade against each other exponentially. The ratio r raised to i captures that trade exactly. Intuition based on percentages of target misleads badly. Distance to boundaries must be measured in drift units. Exact formulas supply the correct measuring scale [1].\n\nDuration adds a second dimension to every comparison. Timid subfair play usually ruins, but takes about nineteen hundred bets. Bold subfair play succeeds more often and ends immediately. There is no trade off between speed and success there. Bold play dominates timid play on both criteria. Superfair play presents a genuine trade off instead. Timid play succeeds far more often but takes far longer. Bold play resolves quickly at much lower success. Decision makers must weigh time against probability explicitly.\n\nTerminology follows the gambling literature throughout. Subfair means win probability below one half for even money bets. Superfair means win probability above one half. Fair means exactly one half. Timid play stakes one unit at every fortune. Bold play stakes the maximum without overshooting the target. Ruin means absorption at zero before reaching the target. Success means absorption at the target before ruin. These definitions fix the model completely for computation.\n\nConditional questions add further nuance to ruin analysis. Given eventual success, how long does the game typically last? Given ruin, how quickly does failure usually arrive? Symmetry results relate these conditional durations elegantly. Beyer and Waterman showed conditional duration symmetry in classical ruin. Lorek and Markowski extended such formulas to variable probabilities. Those refinements lie beyond the present exact baseline. They show duration analysis remains mathematically rich. Success probability alone never exhausts the story [5].\n\nRisk preferences complicate any practical recommendation. A gambler may prefer a small chance of a large win. Another may prefer steady play and entertainment value. Bold play maximises target probability, not expected utility generally. Timid play maximises playing time near fairness. Neither objective is universally correct for a person. The theorems are precise because objectives are precise. Changing the objective changes the optimal strategy. Clarity about goals precedes clarity about stakes."
+    },
+    {
+      "title": "Theoretical Background",
+      "text": "Let fortune be a Markov chain on integers from zero to N. Interior states move up with probability p and down with probability q. Here q equals one minus p, and stakes are one unit. States zero and N are absorbing boundaries. Let u(i) be the probability of absorption at N from i. First step conditioning gives u(i) equals p u(i+1) plus q u(i-1). Boundary values are u(0) equals zero and u(N) equals one. This linear recurrence determines every absorption probability [1].\n\nSolving the recurrence is a standard exercise with lasting insight. Differences u(i) minus u(i-1) form a geometric progression. Their ratio is r, defined as q divided by p. Summing the progression and applying boundaries gives the formula. For p not one half, u(i) equals one minus r to the i, over one minus r to the N. For fair play, u(i) equals i over N exactly. The geometric structure explains exponential sensitivity to bias. Small edges compound across many unit steps [1].\n\nExpected duration obeys a similar first step equation. Let d(i) be mean remaining bets from fortune i. Then d(i) equals one plus p d(i+1) plus q d(i-1). Boundaries give d(0) and d(N) equal to zero. For fair play, the solution is i times N minus i. That quadratic peaks at the midpoint, giving N squared over four. For biased play, duration involves u(i) explicitly. The formula is i minus N u(i), all over q minus p. Drift toward a boundary shortens the game on average [1].\n\nDuration variability requires second moments. Let m(i) be the expected squared remaining duration. Conditioning on the first step relates m to neighbouring values. It also involves expected durations after that step. Solving the resulting linear system gives variance by subtraction. Standard deviations turn out comparable to mean durations. Absorption time is therefore highly unpredictable individually. Averages alone understate the range of plausible game lengths. Recent work studies duration distributions and stochastic ordering [4][5].\n\nBold play changes the transition structure completely. At fortune i, the stake is the minimum of i and N minus i. Winning moves fortune to i plus stake, losing to i minus stake. From the midpoint of an even target, one bet decides everything. From a quarter point, at most two bets are needed. In general, bold play reaches a boundary very quickly. Dubins and Savage proved its optimality for subfair games [2]. No strategy beats bold play when p is below one half.\n\nTimid play optimality in superfair integer games is complementary. Ross, and later Maitra and Sudderth, established that result. When p exceeds one half, unit stakes maximise success probability. Larger stakes waste the favourable drift through variance. The gambler wants many small favourable trials. Law of large numbers then works for, rather than against, success. At p equal to one half, every strategy succeeds with probability i over N. Martingale reasoning explains that invariance elegantly. Fairness is thus a genuine phase boundary for strategy [2].\n\nExtensions of the classical model remain active. Yao and Chen studied discounted and time dependent gambling problems [3]. Bold play retained strong optimality in their subfair settings. Lorek and Markowski analysed multidimensional gambler models [5]. Their formulas use eigenvalues and Siegmund duality. Diaconis and Ethier examined three player ruin problems [6]. Elimination order probabilities there resist simple formulas. These extensions show how quickly complexity grows. The two boundary one dimensional case remains the solvable core.\n\nMartingale methods illuminate why formulas take their shape. For biased play, r raised to current fortune is a martingale. Optional stopping at absorption yields the success formula. For fair play, fortune itself is a martingale. Optional stopping then gives success probability i over N. Quadratic martingales yield expected duration in the fair case. These arguments require care about stopping time integrability. Finite boundaries and bounded stakes make them rigorous here. Norris presents the relevant Markov chain machinery clearly [7].\n\nBoundary behaviour clarifies the recurrence solution. Near ruin, success probability grows geometrically with fortune. Each extra unit multiplies the increment by r inverse. Near the target, failure probability shrinks geometrically. The two boundary layers have thickness governed by drift. Weak drift makes layers thick, spanning the whole interval. Strong drift compresses them near the boundaries. At p equal to 0.49, layers overlap substantially. That overlap produces the dramatic midpoint collapse [1].\n\nDiffusion approximation offers a continuous counterpart. Fortune becomes Brownian motion with drift and volatility. Absorption probabilities solve a second order differential equation. Their exponential form mirrors the discrete geometric formula. Duration formulas become quadratic under zero drift. The approximation improves as target and stakes scale together. It also connects ruin to option pricing mathematics. Discrete exactness is preferable at target one hundred though. Approximation error would obscure the sharp strategy boundary.\n\nOptional stopping deserves careful statement in this setting. Absorption occurs almost surely for every interior start. Expected absorption time is finite under timid play. Bounded martingales therefore stop without pathology. The exponential martingale r to the fortune is bounded. Its expectation at absorption equals its initial value. Solving that identity yields the success formula directly. This proof is shorter than recurrence solving. It also generalises to variable stake strategies [7][8].\n\nHouse limits complicate bold optimality in known ways. If stakes are capped below the bold maximum, structure changes. Wilkins and later Schweinsberg studied such limits. Optimality of capped bold play depends on arithmetic ratios. Irrational limit ratios can destroy bold optimality entirely. Finite horizons introduce similar complications. Dvoretzky showed bold play survives some time limits. Yao and Chen extended strong optimality further [3]. Classical unlimited bold play is the clean benchmark case.\n\nEigenvalue methods govern duration distributions in finite chains. The transient transition matrix has eigenvalues inside the unit circle. Survival probabilities decay as mixtures of geometric terms. The largest eigenvalue controls long game tail decay. Near fairness, that eigenvalue approaches one closely. Long durations therefore become comparatively likely. Multidimensional models exploit eigenvalue structure extensively [5]. One dimensional formulas hide this spectral picture. Second moments summarise the distribution without revealing its tail.\n\nHarmonic measure language connects ruin to potential theory. Success probability u(i) is harmonic at interior states. It satisfies a mean value property over neighbours. Boundary values determine the harmonic function uniquely. Gambler's ruin estimates become Harnack inequality questions. Diaconis and collaborators developed this viewpoint for general domains [4]. The interval case is the simplest harmonic example. Its explicit solution calibrates intuition for harder geometries. Strategy choice then corresponds to changing the underlying walk."
+    },
+    {
+      "title": "Method",
+      "text": "The method computes timid quantities from closed form formulas. Target N equals one hundred in every scenario. Starting fortunes are ten, twenty five, fifty, seventy five and ninety. Win probabilities are 0.45, 0.49, 0.50, 0.51 and 0.55. Absorption probability uses the geometric ratio formula. Expected duration uses the drift formula involving u(i). Fair cases use their limiting expressions directly. All values are deterministic, with no simulation anywhere. Rounding is applied only for display in tables [1][7].\n\nDuration standard deviations come from linear equations. The second moment system has ninety nine interior unknowns. Its coefficient matrix is tridiagonal with absorbing boundaries. Right hand sides involve first moments at neighbouring states. Solving the system gives expected squared duration everywhere. Variance subtracts squared mean duration from that value. Square roots convert variance to standard deviation units. Results were cross checked against closed form mean durations. Agreement confirms the linear algebra implementation [7][8].\n\nBold play probabilities solve their own linear system. Each state stakes the minimum of fortune and distance to target. Transitions jump to i plus stake or i minus stake. Boundary transitions contribute directly to the right hand side. The resulting system is sparse but not tridiagonal. Solving it gives bold success probability at every fortune. Expected bold duration follows from an analogous system. From fifty it is one bet, as direct reasoning shows. From twenty five it is one plus p bets in expectation.\n\nOptimality checks use dynamic programming value iteration. The value function starts at zero except at the target. Each iteration maximises over all legal integer stakes. A stake may range from one to the bold maximum. Updates use previous values at the two successor fortunes. Iteration continues until changes fall below a strict tolerance. For subfair cases, values converge to bold probabilities. For superfair cases, they converge to timid probabilities. This numerical check mirrors the classical theorems [2][8].\n\nSymmetry provides additional verification of all computations. Replacing p by one minus p mirrors the fortune scale. Success probability from i becomes one minus success from N minus i. Expected durations obey the same mirror symmetry. Tables display this symmetry across the 0.49 and 0.51 rows. Standard deviations mirror likewise. Any asymmetry would signal an implementation error. None appears at displayed precision. Symmetry also halves the conceptual work of interpretation.\n\nScenario selection emphasises the fairness boundary. Probabilities 0.49 and 0.51 differ by only two points. Their timid outcomes differ dramatically nonetheless. Probabilities 0.45 and 0.55 show stronger bias effects. Starting fortunes span underdog, even and favourite positions. Target one hundred keeps numbers interpretable as percentages. Larger targets would sharpen every contrast further. Smaller targets would soften them. The chosen scale balances clarity against extremity.\n\nLimitations of the model should be kept in view. Bets are independent with constant win probability. Stakes are integers and cannot exceed current fortune. No credit, table limits or stopping preferences intervene. Utility is success probability alone, ignoring risk aversion. Real gamblers may value duration or excitement differently. Casinos impose limits that can break bold optimality. House limits are known to complicate the theory [3]. Conclusions apply to the stated model, not to gambling advice.\n\nLinear system solution uses dense exact rational style arithmetic in floating point. Ninety nine unknowns pose no conditioning difficulty here. Residual checks confirm equations hold at displayed precision. Closed form means agree with system means for duration. That agreement validates matrix assembly and boundary handling. Second moments have no elementary closed form displayed. Their plausibility is checked through symmetry and magnitude. Standard deviations mirror across p and one minus p exactly.\n\nValue iteration convergence differs by regime. Subfair values converge quickly because bold play absorbs fast. Superfair values converge slowly because timid play lasts long. Thousands of iterations may be needed there. Tolerance is set tight enough for six decimal agreement. Optimal values match timid formulas at that precision. No stake choice improves on the classical strategies. Numerical optimisation thus corroborates proof based theory. It does not replace the Dubins Savage argument [2].\n\nScenario grids are deliberately coarse and interpretable. Five win probabilities span strong and weak bias. Five starting fortunes span the target interval. Tables extract the most informative combinations. Full grids would add bulk without new insight. Symmetry fills unreported combinations by mirroring. Readers can compute any other combination from formulas. Reproducibility requires only the equations and scenarios. No proprietary data or software is involved [7].\n\nRounding conventions protect against false precision. Probabilities display six decimal places in tables. Durations display two decimal places. Text rounds some values to fewer digits for readability. Underlying computations retain full double precision. Tiny probabilities such as 0.000044 need scientific care. They are reported as given by the exact formula. No probability is rounded to zero in tables. That preserves the distinction between rare and impossible.\n\nThe analysis protocol follows explicit selection criteria for scenarios. Each step of the procedure is deterministic and reproducible. Data sources are the stated formulas, not external samples. Inclusion criteria cover five probabilities and five starting fortunes. Exclusion criteria remove stake caps and credit from the model. We compare timid, bold and optimal values at matched scenarios. A review of symmetry checks validates every computed table. This method section records criteria so others can replicate exactly. Sample size language does not apply to exact enumeration of scenarios.\n\nNumerical stability checks accompany every linear solve. Residual norms are inspected after solving each system. Boundary values are verified exactly at zero and target. Monotonicity of success probability in fortune is checked. Monotonicity in win probability is also checked. Duration positivity is verified at every interior state. Violations would indicate assembly or indexing errors. None occur in the reported scenarios. Such elementary checks catch most implementation mistakes cheaply [7][8].\n\nA final methodological note concerns interpretation of optimality. Value iteration searches only integer stakes within the fortune. That restriction matches the model definition exactly. Continuous stakes would allow finer adjustments near boundaries. Dubins and Savage treated that continuous case originally [2]. Their bold play conclusion survives the integer restriction here. Timid optimality in superfair play is specifically an integer phenomenon. With continuous stakes, arbitrarily small bets approach certainty when favoured. Integer units therefore create the clean timid benchmark. Model granularity shapes which strategies can be optimal."
+    },
+    {
+      "title": "Results and Discussion",
+      "text": "Timid success probabilities collapse quickly under adverse bias. At p equal to 0.49 and fortune fifty, success is 0.119175. A two percent edge disadvantage destroys most of the fair chance. At fortune ninety, success is still only 0.664136. Even a ninety unit head start fails one time in three. At fortune ten, success falls to 0.009173. The geometric ratio r to the power i drives this collapse. Each unit of distance multiplies difficulty exponentially [1].\n\nStronger adverse bias makes timid success negligible. At p equal to 0.45 and fortune fifty, success is 0.000044. That is roughly one success in twenty three thousand attempts. At fortune ninety, success rises only to 0.134431. A gambler holding ninety percent of the target usually ruins. Unit betting exposes that fortune to hundreds of adverse trials. Drift eventually overwhelms the head start with high probability. Small stakes provide no protection against systematic disadvantage.\n\nFavourable bias reverses the picture symmetrically. At p equal to 0.51 and fortune fifty, timid success is 0.880825. At fortune ten, it is already 0.335864. At p equal to 0.55 and fortune fifty, success is 0.999956. Failure becomes a four in one hundred thousand event. Timid play harvests favourable drift almost perfectly. Variance is tamed by the sheer number of trials. This is why unit stakes are optimal when favoured [2].\n\nBold play probabilities are strikingly moderate by comparison. At fortune fifty, bold success equals p exactly. One bet wins the target or ruins the gambler. At p equal to 0.49, that gives success 0.49. Timid play manages only 0.119175 at the same fortune. Bold play more than quadruples the success chance. At p equal to 0.45, bold success is 0.45. Timid success there is essentially zero. Minimising exposure to adverse drift is enormously valuable.\n\nAt quarter and three quarter fortunes, bold play still dominates when subfair. Starting at twenty five with p equal to 0.49, bold success reaches 0.2401. That equals p squared, reflecting two required wins. Timid success from twenty five is only 0.032048. From seventy five, bold success is 0.7399. Timid success from seventy five is 0.356042. Bold play roughly doubles success at three quarters. The advantage persists across starting positions, as theory requires [2][3].\n\nWhen play is superfair, bold play wastes the edge. At p equal to 0.51 and fortune fifty, bold success is 0.51. Timid success is 0.880825, far higher. At fortune twenty five, bold success is 0.2601. Timid success there is 0.643958. Bold play converts a favourable grind into a coin flip. Variance destroys the advantage that drift would have secured. Stake size must therefore match the sign of the edge. Optimality flips exactly at fairness, confirming theory [2].\n\nExpected durations under timid play are long near fairness. Fair play from fifty lasts 2500 bets on average. At p equal to 0.49, mean duration from fifty is 1904.13 bets. At p equal to 0.51, the mean is identical by symmetry. Duration peaks away from the midpoint under bias. For p equal to 0.49, maximum mean duration occurs at fortune sixty five. There it reaches about 2087.49 bets. Drift toward ruin is offset by distance from ruin.\n\nDuration standard deviations are almost as large as means. Fair play from fifty has standard deviation 2040.83 bets. At p equal to 0.49 from fifty, it is 1460.86 bets. Individual games therefore vary wildly in length. Some end quickly, others wander for many thousands of bets. Planning around mean duration alone would be misleading. Absorption time distributions have heavy right tails here. Recent literature studies these distributions in depth [4][5]. Bold play avoids this uncertainty almost entirely.\n\nBold duration contrasts sharply with timid duration. From fifty, bold play ends in one bet always. From twenty five at p equal to 0.49, expected duration is 1.49 bets. From seventy five, expected duration is 1.51 bets. Success probabilities are higher and resolution is immediate. In subfair games, bold play dominates on both criteria. Yao and Chen proved stochastic time optimality in extensions [3]. The present numbers illustrate that theorem at human scale. Patience is costly when every bet is unfavourable.\n\nValue iteration confirms the theoretical optimality pattern. For p below one half, optimal values match bold probabilities. For p above one half, they match timid probabilities. At p equal to one half, all strategies agree. Numerical optimisation over every stake finds no improvement. This agreement validates both computation and theorem application. It also shows the boundary is sharp, not gradual. A one point edge change reverses optimal stake size. Few classical results display such a clean phase transition [2][8].\n\nInterpretation for decision making is cautionary. Success probability is not determined by edge alone. Stake sizing interacts multiplicatively with drift and boundaries. Small bets feel safe while guaranteeing slow ruin under adverse drift. Large bets feel reckless while maximising subfair success. Feelings about variance mislead when boundaries matter. The correct question is which regime the edge sign implies. Then stake size should follow the regime, not temperament. Mathematics replaces gambling folklore with exact trade offs.\n\nFortune ninety under adverse bias deserves emphasis. Timid success there is 0.664136 at p equal to 0.49. Bold success from ninety is far higher. Bold stake is ten, winning to one hundred or falling to eighty. Repeated bold steps then resolve within a few bets. Value iteration confirms bold optimality at that fortune. Head starts do not rescue timid play from drift. They merely delay absorption while edge accumulates. Protection comes from stake size, not bankroll size alone.\n\nFortune ten under favourable bias is equally instructive. Timid success at p equal to 0.51 is 0.335864. A ten unit start reaches one hundred a third of the time. Drift does the heavy lifting over thousands of bets. Bold play from ten succeeds with probability near p to the power patterns. It squanders drift on a few large coin flips. Small bankrolls therefore benefit most from timid play when favoured. Patience converts edge into near inevitability over time.\n\nMean duration maxima shift with bias in a predictable direction. Fair play maximises mean duration at the midpoint. Subfair play shifts the maximum toward the target. Starting closer to success offsets drift toward ruin. Superfair play shifts the maximum toward ruin symmetrically. At p equal to 0.49 the peak sits at fortune sixty five. At p equal to 0.51 it sits at fortune thirty five. Both peaks give mean duration about 2087 bets. Symmetry explains the mirrored locations exactly.\n\nStandard deviation patterns mirror mean patterns with extra spread. Fair midpoint standard deviation exceeds two thousand bets. Biased midpoint standard deviation is about fourteen hundred sixty bets. Games ending at the nearer boundary in drift terms finish sooner. Variability remains large in every timid scenario. Bold play variability is minimal by construction. Duration risk is thus another cost of timid play when subfair. It is a necessary investment when superfair. Time, like money, should follow the edge sign [4][5].\n\nMartingale doubling systems fail for reasons visible here. Doubling after losses changes stake distribution dramatically. It does not change the subfair character of each bet. Bold play already bounds achievable success probability. No staking system can exceed that bound. Doubling merely rearranges wins and catastrophic losses. Table limits and finite bankrolls truncate the system anyway. Exact ruin theory explains the folklore failure quantitatively. Stake cleverness cannot manufacture a favourable edge [2].\n\nTarget scaling would intensify all reported contrasts. Doubling the target to two hundred sharpens exponential effects. Timid subfair success from the midpoint would fall further. Bold success from the midpoint would remain exactly p. Fair duration from the midpoint would quadruple to ten thousand. Duration variability would grow proportionally as well. Larger targets therefore punish timid subfair play even more. They reward timid superfair play even more strongly. Scale amplifies the fairness boundary rather than blurring it.\n\nStarting fortune as a percentage is a misleading summary. Fifty percent of target sounds like an even contest. Under adverse drift it is actually a losing position. Ninety percent of target sounds nearly won. Under timid adverse drift it still fails a third of the time. Percentages ignore the number of trials remaining. Drift accumulates over trials, not over percentages. Exact ruin formulas correct this percentage intuition. They measure position in units of drift adjusted distance [1].\n\nEdge size comparisons reveal nonlinear sensitivity. Moving p from 0.50 to 0.49 cuts timid midpoint success by three quarters. Moving further to 0.45 nearly eliminates it entirely. Bold midpoint success declines only linearly with p. It moves from 0.50 to 0.49 to 0.45. Strategy choice thus controls sensitivity to edge estimation error. A gambler unsure of p faces different risks by strategy. Timid play amplifies estimation error exponentially. Bold play transmits it roughly one for one."
+    },
+    {
+      "title": "Conclusion",
+      "text": "The objective was to quantify gambler's ruin at target one hundred. The method used exact first step equations for timid play. Second moment equations supplied duration standard deviations. Linear systems supplied bold play probabilities and durations. Value iteration checked optimality over all stake choices. The results show dramatic sensitivity to small bias. At p equal to 0.49 from fifty, timid success is 0.119175. Bold success at the same fortune is 0.49. Therefore stake size decisively shapes ruin risk.\n\nSuperfair play reverses every strategic ranking. At p equal to 0.51 from fifty, timid success is 0.880825. Bold success remains only 0.51 there. Unit stakes harvest favourable drift through many trials. Maximal stakes discard that drift in one coin flip. Fair play makes strategy irrelevant to success probability. Every strategy then succeeds with probability i over N. The fairness boundary is sharp and exact. Optimal stake size flips as the edge changes sign.\n\nDuration results reinforce the probability findings. Timid games near fairness last thousands of bets on average. Their standard deviations are comparable to their means. Bold games from fifty end in a single bet. From quarter points they end within two bets. Subfair bold play wins on speed and success together. Superfair timid play trades time for near certain success. Time exposure is thus inseparable from strategy choice. Edge sign determines whether exposure helps or harms.\n\nLimitations bound the scope of these conclusions. The model assumes independent even money bets. Stakes are integers without table limits or credit. Utility counts only reaching the target. Risk aversion and entertainment value are excluded. House limits can alter bold optimality in practice. Multidimensional and multiplayer versions behave more complexly. Future work could add stake caps or finite horizons. It could also study conditional duration given success. Each extension builds on the exact baseline reported here.\n\nIn conclusion, gambler's ruin is a lesson in compounding edges. A two percent disadvantage collapses timid success at fifty. Bold play preserves success near the single bet probability. A two percent advantage makes timid success overwhelming. Strategy must therefore follow the sign of the edge. Small bets are safe only when drift is favourable. Large bets are optimal only when drift is adverse. Exact formulas make these trade offs measurable. The classical theorem survives numerical scrutiny completely.\n\nNumerical fingerprints summarise the study compactly. Timid success at 0.49 from fifty is 0.119175. Bold success there is 0.49 in one bet. Timid success at 0.51 from fifty is 0.880825. Bold success there is only 0.51. Fair timid duration from fifty averages 2500 bets. Its standard deviation is 2040.83 bets. These six numbers capture probability, strategy and time. Later studies can compare fingerprints across targets directly.\n\nThe broader lesson concerns exposure to repeated edges. Every bet under adverse drift is a small tax. Minimising bet count minimises total tax paid. Every bet under favourable drift is a small subsidy. Maximising bet count maximises total subsidy collected. Stake size controls bet count to absorption. That single mechanism explains the optimality flip. It applies wherever boundaries and drift coexist. Insurance, queues and inventories share the structure abstractly.\n\nFinal assessment returns to the opening surprise. Fifty units, target one hundred, win probability 0.49. Intuition expects success near one half. Timid play delivers success near one eighth. Bold play delivers success near one half. The difference is strategy, not luck or edge. Mathematics identifies exactly which strategy belongs to which regime. That identification is the enduring contribution of ruin theory. Exact numbers make the theorem impossible to ignore.\n\nFuture extensions could incorporate stake caps explicitly. Capped bold play would bridge timid and bold extremes. Finite horizons would add time pressure to decisions. Conditional duration given success would enrich duration analysis. Variable win probabilities would model changing conditions. Each extension has literature to build upon [3][5][6]. The exact baseline here supplies comparison values for all. Without baselines, extension results lack calibration. Classical ruin theory remains the reference point.\n\nTeaching value of these numbers is considerable. Students often guess success near one half at p equal to 0.49. The exact timid value 0.119175 corrects that guess memorably. Bold success 0.49 then shows strategy rescuing the position. Reversing bias shows timid play triumphing instead. Few examples teach drift, boundaries and control so compactly. Exact formulas let students verify every claim themselves. Surprise becomes understanding through computation. That pedagogical arc mirrors the research arc of this study."
+    }
+  ],
+  "slug": "gamblers-ruin-bold-timid-play-target-hundred-bias-sensitivity",
+  "tables": [
+    {
+      "caption": "Timid play at target 100: success probability, expected duration and duration standard deviation",
+      "rows": [
+        [
+          "p",
+          "Start i",
+          "Success",
+          "Mean bets",
+          "SD bets"
+        ],
+        [
+          "0.45",
+          "50",
+          "0.000044",
+          "499.96",
+          "222.38"
+        ],
+        [
+          "0.49",
+          "25",
+          "0.032048",
+          "1089.76",
+          "1225.42"
+        ],
+        [
+          "0.49",
+          "50",
+          "0.119175",
+          "1904.13",
+          "1460.86"
+        ],
+        [
+          "0.49",
+          "75",
+          "0.356042",
+          "1969.79",
+          "1577.33"
+        ],
+        [
+          "0.50",
+          "50",
+          "0.500000",
+          "2500.00",
+          "2040.83"
+        ],
+        [
+          "0.51",
+          "50",
+          "0.880825",
+          "1904.13",
+          "1460.86"
+        ],
+        [
+          "0.55",
+          "50",
+          "0.999956",
+          "499.96",
+          "222.38"
+        ]
+      ],
+      "source": "Author exact first step and second moment equations"
+    },
+    {
+      "caption": "Bold versus timid success probability at target 100",
+      "rows": [
+        [
+          "p",
+          "Start i",
+          "Timid",
+          "Bold",
+          "Optimal"
+        ],
+        [
+          "0.45",
+          "50",
+          "0.000044",
+          "0.450000",
+          "bold"
+        ],
+        [
+          "0.49",
+          "25",
+          "0.032048",
+          "0.240100",
+          "bold"
+        ],
+        [
+          "0.49",
+          "50",
+          "0.119175",
+          "0.490000",
+          "bold"
+        ],
+        [
+          "0.49",
+          "75",
+          "0.356042",
+          "0.739900",
+          "bold"
+        ],
+        [
+          "0.50",
+          "50",
+          "0.500000",
+          "0.500000",
+          "any"
+        ],
+        [
+          "0.51",
+          "50",
+          "0.880825",
+          "0.510000",
+          "timid"
+        ],
+        [
+          "0.55",
+          "50",
+          "0.999956",
+          "0.550000",
+          "timid"
+        ]
+      ],
+      "source": "Author exact linear systems and value iteration check"
+    }
+  ],
+  "title": "Gambler's ruin at target one hundred: bold play, timid play and bias sensitivity"
+}
