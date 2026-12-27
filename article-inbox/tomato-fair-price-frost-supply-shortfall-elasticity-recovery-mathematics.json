@@ -1,0 +1,255 @@
+{
+  "slug": "tomato-fair-price-frost-supply-shortfall-elasticity-recovery-mathematics",
+  "title": "After the Frost: Tomato Prices, Supply Shortfalls, Elasticity and Recovery at the Fair",
+  "language": "en",
+  "article_type": "theoretical",
+  "discipline": "Mathematics",
+  "journal": "Dragonfly Journal of Mathematics",
+  "author": "Paulo Sérgio de Andrade",
+  "orcid": "0009-0007-6299-2008",
+  "published_at": "2026-12-27T01:48:35Z",
+  "bncc": "EM13MAT101",
+  "classification": [
+    "Mathematics"
+  ],
+  "abstract": "The objective of this article is to explain how tomato prices at an open-air fair can rise sharply after frost damages crops in a nearby green belt, and how quickly that rise should fade. The method is a declared composite model, not a survey of real stalls. It combines a constant-elasticity demand curve, a supply shortfall share, two retail margin rules, and an exponential recovery path for marketable supply. The baseline retail price is 6.00 currency units per kilogram. Results show strong nonlinearity. With demand elasticity of -0.4, losing one fifth of expected supply lifts the price to 10.48 units. Losing three tenths lifts it to 14.64 units. A fixed absolute margin passes through less of a wholesale shock than a fixed percentage margin. Under a two-week supply half-life, a 25 percent shortfall produces a peak of 10.67 units and falls below 6.40 units by week six. The conclusion is that frost headlines need three numbers before any judgement about abuse or scarcity: the lost supply share, the elasticity, and the expected recovery time. Without those numbers, a large percentage rise can be either arithmetic necessity or genuine margin expansion, and the two cases demand different responses from buyers, sellers, and inspectors.",
+  "keywords": [
+    "tomato price",
+    "frost",
+    "supply shortfall",
+    "price elasticity",
+    "margin pass-through",
+    "recovery half-life"
+  ],
+  "sections": [
+    {
+      "title": "Introduction",
+      "text": "A frosty dawn in the green belt can change a market stall within days. Tomatoes that were abundant on Saturday become scarce by the next fair. The handwritten sign doubles, or nearly doubles. Shoppers ask whether growers lost that much produce. Stallholders answer that wholesale boxes cost far more. Inspectors hear complaints about abuse. Each side quotes a percentage. Few sides state the quantity behind the percentage. This article treats that missing quantity as the central problem. A price rise after frost is a ratio between two changes. One change is the share of expected supply that disappeared. The other change is how strongly buyers reduce purchases when price rises. Confusing those two changes produces bad arguments in both directions.\n\nThe catalogue theme is the price of tomatoes at a free fair in the weeks after frost in the green belt. That theme is small, local, and concrete. It is also mathematically rich. A crop is perishable, so yesterday's surplus cannot cover today's shortage. Planting decisions were made months earlier, so supply cannot respond at once. Buyers can switch to other vegetables, but many recipes still call for tomatoes. Sellers face wholesale prices, transport, spoilage, and stall costs. The final sign on the crate compresses all of that into one number. Mathematics can decompress the number again.\n\nMathematical literacy means formulating a situation before judging it (OECD, 2023) [1]. The Brazilian curriculum likewise connects functions, rates of variation, tables, and graphs to everyday decisions (Brasil. Ministério da Educação, 2018) [2]. A frost episode exercises exactly those skills. The price path is a function of time. Its rate of change is steep at first, then gentler. A table of weekly prices hides the mechanism unless quantities sit beside prices. A graph without a baseline invites exaggeration. This article therefore keeps price, quantity, margin, and time in the same frame throughout.\n\nThe scenario is invented and composite. No real fair, grower, stall, or harvest is described. The baseline retail price is 6.00 currency units per kilogram. The baseline wholesale price is 3.60 units. The retail margin is therefore 2.40 units, or forty percent of the retail price. A household in the examples buys two kilograms each week. Expected marketable supply is normalised to one hundred units. Frost destroys a stated share of that expected supply. Demand follows a constant-elasticity curve in the main model. Those assumptions are deliberately plain. Plain assumptions let a reader recompute every row with a pocket calculator.\n\nThree questions organise the analysis. First, how large a price rise follows from a given supply loss? Second, how does the answer change when buyers are more or less willing to substitute? Third, how fast should the price fall as new plantings, other regions, and undamaged plots return to the market? A fourth question runs underneath the others. When wholesale prices jump, does the retailer keep the same absolute margin, the same percentage margin, or something else? The sign on the crate cannot answer that question alone. The wholesale invoice and the margin rule can.\n\nThe contribution is a new framework for reading frost-driven food prices. It separates scarcity arithmetic from margin behaviour. It also separates the peak price from the recovery path. A high peak with fast recovery may cost households less than a moderate peak that lasts two months. That distinction is often lost in weekly headlines. The article therefore reports cumulative extra spending, not only the worst Saturday. It also reports the quantity buyers give up. A family that buys less tomato has paid in another currency, namely a changed menu.\n\nSeveral common claims fail under this separation. The claim that a twenty percent crop loss justifies only a twenty percent price rise is false when demand is inelastic. The claim that any doubling proves exploitation is also false. The claim that prices must return to normal in one week ignores planting lags. The opposite claim, that high prices can persist without explanation, ignores recovery. Each claim sounds plausible in isolation. Each collapses once supply share, elasticity, margin, and time appear together.\n\nThe article proceeds in five sections. The theoretical background reviews elasticity, price indexes, margin pass-through, and recovery dynamics. The approach states the composite model, its criteria, and its checks. The development section computes shortfall scenarios, elasticity sensitivity, margin rules, weekly recovery, household budgets, and a small basket index. The conclusion converts the findings into a short public checklist. That checklist is meant for shoppers, stallholders, journalists, and inspectors alike."
+    },
+    {
+      "title": "Theoretical Background",
+      "text": "Price elasticity of demand measures proportional response. It divides the percentage change in quantity demanded by the percentage change in price. Food staples usually have elasticity between zero and minus one. Buyers reduce purchases, but rarely abandon the product entirely. Tomatoes sit in an intermediate position. They have substitutes in sauces, salads, and cooking. They also have loyal uses where substitution feels costly. The exact value depends on income, season, quality, and available alternatives. This article therefore treats elasticity as a scenario variable, not as a known constant.\n\nA constant-elasticity demand curve has a convenient form. Quantity equals a scale factor times price raised to the elasticity power. Inverting that relation gives price as a function of available quantity. If supply falls to a fraction of its expected level, price rises by that fraction raised to the reciprocal of elasticity. Because elasticity is negative, the exponent is negative. Small denominators then create large effects. With elasticity of -0.4, the exponent is -2.5. A supply fraction of 0.8 becomes a price multiplier near 1.75. The mathematics is simple, but the intuition is not linear.\n\nIndex-number theory warns against reading one price as the cost of living. Diewert (1976) showed how exact and superlative indexes connect price changes to underlying preferences [3]. A tomato-only increase is not a food-basket increase. Households substitute toward onions, carrots, or preserved sauces. A fixed-basket index ignores that substitution. A current-basket index can understate the loss of the original menu. The Fisher index, the geometric mean of the two, is a standard compromise. The development section computes all three for a tiny basket. The gap between them measures substitution, not dishonesty.\n\nTime-series methods add a second warning. A single weekly price is a noisy observation, not a regime. Box et al. (2015) treat shocks, persistence, and forecast error as distinct objects [4]. Frost is a shock to supply. Its effect persists while damaged plants fail to fruit. It decays as new supply arrives. Confusing the shock with permanent inflation leads to bad policy. Confusing decay with instant normality leads to bad household budgeting. The model therefore gives the shortfall an explicit half-life. That parameter can be debated with agronomic evidence, week by week.\n\nShreve-style state thinking is unnecessary here, but state separation still helps. Shumway and Stoffer (2017) distinguish the observed series from the hidden process generating it [5]. The observed series is the fair price. The hidden process includes plant damage, harvest timing, imports from other regions, and buyer substitution. Two identical price paths can hide different processes. One path may reflect genuine scarcity with normal margins. Another may reflect recovered supply with expanded margins. Prices alone cannot separate those states. Quantities and wholesale invoices are the extra observations that identify the process.\n\nBrockwell and Davis (2016) emphasise that forecasts need error bands, not only point values [6]. A frost forecast for next month's tomato price is uncertain in at least three ways. The damage share may be misestimated in the first days. Elasticity may shift as substitutes also rise in price. Recovery may speed up or stall with rain and temperature. A responsible public statement therefore gives a range. It also states which observation would revise the range. That discipline protects both buyers and honest sellers. It turns an argument about motives into a checkable sequence of numbers.\n\nMargin pass-through is the next theoretical piece. Retail price equals wholesale price plus an absolute margin. It can also be written as wholesale price divided by one minus a percentage margin. Those two rules react differently to a wholesale shock. Under a fixed absolute margin, the retail increase equals the wholesale increase. The percentage rise at retail is then smaller than at wholesale. Under a fixed percentage margin, retail and wholesale rise by the same percentage. The absolute margin grows automatically. Neither rule is inherently abusive. Rent, labour, and spoilage may justify either. But the rules must not be mixed silently during a crisis.\n\nSpoilage complicates the margin further. A stallholder buys boxes, not guaranteed saleable kilograms. If frost-damaged fruit bruises faster, the saleable share falls. The cost per saleable kilogram rises even if the box price stays fixed. Quality downgrading has a similar effect. Smaller or scarred tomatoes may sell at a discount. The average price per kilogram then mixes two effects. Premium fruit becomes dearer, while damaged fruit becomes cheaper. Reporting only the average can hide both movements. A careful audit records grade shares beside prices.\n\nRecovery dynamics complete the background. Supply after frost rarely returns in a straight line. Undamaged plots in warmer microclimates arrive first. Neighbouring regions fill part of the gap next. Replanted plots arrive last, after a biological lag. The shortfall therefore decays quickly at first, then slowly. An exponential decay with a half-life captures that shape in one parameter. It is not a law of nature. It is a transparent benchmark. Deviations from the benchmark are informative. Slower decay asks for an agronomic explanation. Faster decay with sticky prices asks for a margin explanation.\n\nFinally, percentage language needs a denominator. A rise from 6.00 to 9.00 is fifty percent. A later fall from 9.00 back to 6.00 is only thirty-three percent. Headlines often celebrate the smaller percentage as if symmetry held. It does not. Logarithmic changes restore symmetry, but shoppers think in currency units. The article therefore reports levels, ratios, and cumulative spending together. Each representation answers a different question. Levels guide the weekly budget. Ratios guide comparison across products. Cumulative spending guides the true cost of the episode."
+    },
+    {
+      "title": "Approach",
+      "text": "The method is a declared composite model with deterministic scenarios. No field survey, price collection, or interview data were used. The theme comes from the catalogue variant on tomato prices after frost. Earlier treatments of that variant can emphasise other angles. This article emphasises shortfall share, elasticity, margin rule, and recovery half-life. The procedure is recomputation under explicit formulas. Each scenario changes one feature at a time. Combined effects appear only after the single-feature results are clear. That ordering mirrors good spreadsheet practice in budget education (Brasil. Ministério da Educação, 2018) [2].\n\nBaseline parameters are fixed across scenarios. Retail price starts at 6.00 currency units per kilogram. Wholesale price starts at 3.60 units. Absolute retail margin starts at 2.40 units. Percentage margin starts at forty percent of retail price. Expected supply is normalised to one hundred units. The reference household buys two kilograms per week. The main elasticity values are -0.25, -0.4, -0.6, and -1.0. The main shortfall shares are ten, twenty, thirty, and forty percent. Recovery uses half-lives of one, two, and four weeks. Every number in the tables follows from those inputs.\n\nThe first formula links supply loss to price. Let s denote the lost share of expected supply. Let e denote demand elasticity, a negative number. The price multiplier equals (1 - s) raised to the power 1/e. The new price equals 6.00 times that multiplier. Quantity demanded falls to the available supply by construction. That construction is an equilibrium shortcut. It assumes the market clears each week. It ignores queues, rationing, and informal credit. Those omissions are stated as limits, not hidden. The shortcut is useful because it isolates the scarcity component.\n\nThe second formula family covers margin pass-through. Under a fixed absolute margin, retail price equals wholesale price plus 2.40. Under a fixed percentage margin, retail price equals wholesale price divided by 0.6. Both rules reproduce the baseline exactly. They diverge as soon as wholesale price moves. The analysis compares them at wholesale prices from 3.60 to 7.20 units. It also computes the implied margin in currency units. That implied margin is the quantity an inspector should request. A percentage complaint without that quantity is incomplete.\n\nThe third formula governs recovery. The shortfall in week t equals the initial shortfall times one half raised to t divided by the half-life. Price each week then follows the elasticity formula with elasticity of -0.5. That central value keeps the recovery table readable. Sensitivity tables already show other elasticities at the peak. Cumulative extra spending sums weekly price differences over nine weeks. The household quantity is held at two kilograms for that sum. A separate paragraph relaxes that assumption. Substitution reduces cash spending but changes the menu.\n\nInclusion criteria keep the model focused. A scenario enters the results only if it recomputes exactly from stated inputs. Exclusion criteria remove weather forecasting, transport strikes, and exchange-rate shocks. Those forces matter in real markets. Mixing them into every row would blur the frost mechanism. The review step checks selected rows by alternative routes. For example, a price multiplier raised to the elasticity must return the supply fraction. A margin row must return the wholesale price when the margin is subtracted. An index row must lie between its Laspeyres and Paasche bounds.\n\nTwo worked checks illustrate the protocol. First, take a twenty percent shortfall with elasticity of -0.4. The supply fraction is 0.8. The exponent is -2.5. The multiplier is about 1.747. The price is about 10.48 units. Raising 1.747 to the power -0.4 returns about 0.8, as required. Second, take a wholesale price of 6.30 units. Fixed absolute margin gives retail of 8.70 units. Fixed percentage margin gives retail of 10.50 units. Subtracting wholesale from each retail value returns margins of 2.40 and 4.20. Both rows are internally consistent. They differ because the rule differs, not because arithmetic failed.\n\nCitation practice follows the theoretical base. OECD (2023) frames the literacy purpose [1]. The national curriculum frames functions, tables, and budget decisions [2]. Diewert (1976) supports the index-number discussion [3]. Box et al. (2015) support shock and persistence language [4]. Shumway and Stoffer (2017) support separating observation from hidden process [5]. Brockwell and Davis (2016) support forecast uncertainty [6]. Hyndman and Athanasopoulos (2021) support practical forecasting communication [7]. The consumer price index manual supports basket construction care [8]. Tomek and Kaiser (2014) support agricultural price context [9]. No source is used for the invented numbers. Those numbers are declared assumptions of the composite model.\n\nThe data are the tables themselves. Every input appears in the text or tables. A reader with a spreadsheet can reproduce each row. The spreadsheet needs only powers, division, and subtraction. That accessibility is deliberate. A market explanation that shoppers cannot recompute will not settle an argument. The method therefore prefers transparent scenarios over simulation. Random simulation would add noise without adding insight. The decisive effects are already visible in exact scenarios. Uncertainty enters through parameter ranges, where it belongs."
+    },
+    {
+      "title": "Development and Discussion",
+      "text": "The baseline is deliberately calm. Tomatoes sell at 6.00 units per kilogram. Wholesale boxes cost the equivalent of 3.60 units. The stall keeps 2.40 units before rent, labour, transport, and spoilage. A household buying two kilograms spends 12.00 units weekly. Expected supply is one hundred normalised units. Nothing in that baseline predicts a crisis. Its purpose is to anchor ratios. Every later percentage divides by these levels. Evidence from the scenarios shows that the anchor matters as much as the shock. The same absolute increase looks modest on a dear product and dramatic on a cheap one.\n\nA ten percent supply loss already moves the price noticeably. With elasticity of -0.4, the multiplier is about 1.301. The price becomes 7.81 units, a rise of thirty percent. With elasticity of -0.6, the price becomes 7.15 units. With unit elasticity, it becomes 6.67 units. The quantity loss is identical in all three rows. Only buyer behaviour changes. This result demonstrates the first lesson of the audit. Crop loss percentages and price percentages live on different scales. Comparing them directly is a category error. Journalists should print both numbers, with elasticity between them.\n\nA twenty percent loss separates the elasticity scenarios sharply. At elasticity of -0.25, the price reaches 14.65 units. At -0.4, it reaches 10.48 units. At -0.6, it reaches 8.70 units. At -1.0, it reaches 7.50 units. The spread between the extreme rows is more than seven units. That spread exceeds the entire baseline price. Uncertainty about substitution therefore dominates many arguments. A shopper who can switch to carrots experiences a different market. A restaurant with a fixed menu experiences the inelastic row. One fair can contain both experiences at neighbouring stalls.\n\nA thirty percent loss pushes the inelastic rows into uncomfortable territory. The price becomes 24.99 units at elasticity of -0.25. It becomes 14.64 units at -0.4. It becomes 10.87 units at -0.6. Even unit elasticity gives 8.57 units. Such prices would trigger responses outside the model. Buyers would abandon fresh tomatoes for preserved sauces. Other regions would ship produce over longer distances. Authorities might release stocks or ease transport rules. The constant-elasticity curve should not be extrapolated blindly. Its role is to show pressure, not to predict the final negotiated price.\n\nA forty percent loss makes that warning unavoidable. The formula gives 46.30 units at elasticity of -0.25. It gives 21.52 units at -0.4 and 14.06 at -0.6. Real fairs rarely sustain such levels for a common vegetable. Substitution, imports, quality downgrading, and simple refusal cap the price. The cap itself is informative. When the observed price sits far below the formula, something absorbed the shock. That something may be other regions, smaller fruit, or changed menus. When the observed price sits above the formula, margins or local monopoly deserve scrutiny. The model thus works as a benchmark, not as a verdict.\n\nQuantity forgone deserves equal billing with price. At a twenty percent shortfall, buyers collectively consume twenty percent less tomato. The reference household that keeps buying two kilograms is not representative. It outbids neighbours who reduce purchases. A household that cuts to 1.6 kilograms keeps the same proportional reduction. At the 10.48 price, its weekly spending becomes 16.77 units. That is still forty percent above baseline spending. Eating less and paying more is the signature of inelastic demand. Welfare discussions that count only spending miss the missing 0.4 kilograms. Menu change is a real cost, even when no money changes hands.\n\nMargin rules explain a second layer of the sign. Suppose wholesale price rises from 3.60 to 4.50 units. Fixed absolute margin gives retail of 6.90 units. Fixed percentage margin gives 7.50 units. Suppose wholesale reaches 5.40 units. The two retail prices become 7.80 and 9.00 units. Suppose wholesale reaches 6.30 units. They become 8.70 and 10.50 units. At wholesale of 7.20 units, they become 9.60 and 12.00 units. The gap widens exactly with the shock. Evidence indicates that margin rule choice is not a detail. It can add or spare several units per kilogram.\n\nNeither margin rule is automatically fair or unfair. A stallholder facing higher spoilage may need a larger absolute margin. Frost-damaged fruit can waste faster in the crate. Transport from farther regions may cost more per box. Rent and stall fees do not fall when volume falls. Those fixed costs spread over fewer kilograms. A percentage margin may accidentally cover those pressures. The problem is silence, not arithmetic. If the rule changes during the crisis, buyers deserve to know. A posted wholesale reference would calm many disputes. It would also protect honest sellers from false accusations.\n\nSpoilage arithmetic shows why volume matters. Imagine a stall buying one hundred kilograms at 3.60 units. The box cost is 360 units. If ten percent spoils, ninety kilograms remain saleable. Cost per saleable kilogram is 4.00 units. If frost damage raises spoilage to twenty-five percent, seventy-five kilograms remain. Cost per saleable kilogram becomes 4.80 units. The wholesale invoice did not change. Effective cost rose by twenty percent anyway. Adding the baseline margin of 2.40 gives 7.20 instead of 6.40 units. Quality loss alone can therefore justify part of a rise. It cannot justify an unlimited rise. The spoilage share is measurable in crates discarded each week.\n\nRecovery speed decides the household bill. Take an initial shortfall of twenty-five percent. Use elasticity of -0.5 for the weekly path. Use a supply half-life of two weeks. Week zero price is 10.67 units. Week one is 8.85 units. Week two is 7.84 units. Week three is 7.22 units. Week four is 6.83 units. Week six is 6.39 units. Week eight is 6.19 units. The peak is dramatic, but the tail is gentle. Findings show that the first fortnight carries most of the pain. Communication should focus there, with dated expectations.\n\nCumulative spending makes the point in currency units. Nine weekly prices from week zero to week eight sum to about 66.83 units per kilogram bought each week. Nine baseline weeks sum to 54.00 units. The extra is 12.83 units for one kilogram weekly. The two-kilogram household pays about 25.66 units extra over the episode. That equals a little more than two baseline weeks of tomato spending. A headline peak of seventy-eight percent sounds catastrophic. The episode cost is serious but bounded. Both statements are true. They answer different questions, and policy needs the second one.\n\nA slower recovery changes the verdict. With a four-week half-life, the shortfall halves only monthly. Week four still carries a 12.5 percent shortfall. The price then remains near 7.84 units. Week eight still carries a 6.25 percent shortfall. The price remains near 6.83 units. Cumulative extra spending roughly doubles compared with the two-week case. A faster recovery with a one-week half-life does the opposite. By week two the shortfall is already 6.25 percent. Price falls to about 6.83 units quickly. Agronomy, not rhetoric, should settle which path applies. Planting dates and regional harvest calendars are public evidence.\n\nSticky prices after recovery are the clearest warning sign. Suppose supply shortfall has fallen below two percent by week eight. The benchmark price is then near 6.19 units. An observed price of 9.00 units needs another explanation. Wholesale invoices might still be high because contracts lag. Spoilage might remain elevated. A local seller might face little competition. Each explanation leaves a different paper trail. Inspectors should ask for that trail in order. Wholesale price first, spoilage second, margin third, competition fourth. That ordering prevents motive talk from replacing measurement.\n\nThe basket index adds a final perspective. Consider tomatoes, onions, and potatoes. Baseline quantities are two, one, and three kilograms. Baseline prices are 6.00, 4.00, and 5.00 units. Baseline basket cost is 31.00 units. In the frost week, tomato price is 10.67 units. Onion price is 4.40 units and potato price is 5.25 units. The fixed-basket cost becomes 41.49 units. The Laspeyres index is about 1.338. That is the cost of refusing to substitute at all.\n\nActual quantities shift in that same week. Tomato purchases fall to 1.4 kilograms. Onion stays at one kilogram. Potato rises to 3.1 kilograms. The Paasche index compares current quantities at new and old prices. It equals about 1.276. The Fisher index, geometric mean of the two, equals about 1.307. Diewert (1976) supports reading that middle value as the better welfare approximation [3]. The consumer price manual likewise warns about basket and substitution choices [8]. A tomato headline of seventy-eight percent becomes a basket rise near thirty-one percent. Both numbers are honest. They measure different baskets.\n\nForecast communication should borrow from time-series practice. Box et al. (2015) separate shock, persistence, and error [4]. Hyndman and Athanasopoulos (2021) stress communicating uncertainty in plain language [7]. A good fair notice would state three items. It would state the estimated supply loss this week. It would state the expected price range next week. It would state the observation that would change that range. Shumway and Stoffer (2017) support updating the hidden state as observations arrive [5]. Brockwell and Davis (2016) support revising forecasts without pretending the first one was exact [6]. Tomek and Kaiser (2014) remind readers that agricultural prices carry seasonal and biological lags [9].\n\nSensitivity checks confirm the mechanism ranking. Elasticity moves the peak more than any other parameter. Shortfall share moves it next, nonlinearly. Margin rule moves the retail sign for a given wholesale shock. Half-life moves cumulative cost more than peak price. Spoilage moves effective cost quietly but measurably. A public discussion that ranks those forces will argue about the right things. It will ask growers about damage share. It will ask buyers about substitution. It will ask sellers about invoices and margins. It will ask agronomists about recovery dates. Each question has an owner and an observable answer.\n\nTaken together, the scenarios reject two lazy narratives. The first narrative says every large rise is abuse. The arithmetic shows scarcity alone can double a price. The second narrative says weather explains everything. The arithmetic shows margins, spoilage, and stickiness can add unexplained layers. Between those narratives sits a measurable middle. That middle is where inspectors, journalists, and fair associations should work. Numbers do not end the argument. They give the argument a shared denominator."
+    },
+    {
+      "title": "Conclusion",
+      "text": "The objective was to explain tomato prices at an open-air fair after frost in the green belt. The method separated supply shortfall, demand elasticity, retail margin rule, spoilage, and recovery half-life. The baseline price was 6.00 currency units per kilogram. Wholesale price was 3.60 units and margin was 2.40 units. Results showed strong nonlinearity in every direction. A twenty percent supply loss lifted price to 10.48 units at elasticity of -0.4. A thirty percent loss lifted it to 14.64 units. Fixed percentage margins passed through more of a wholesale shock than fixed absolute margins. A two-week recovery half-life brought a 10.67 peak below 6.40 by week six. The conclusion is that three numbers must accompany any frost price headline. Those numbers are lost supply share, elasticity, and expected recovery time.\n\nElasticity is the first number because it converts quantity loss into price pressure. Inelastic demand punishes households twice. They pay more per kilogram and still eat less tomato. Elastic demand softens the sign but changes menus more. Neither experience is captured by the crop-loss percentage alone. Public statements should therefore avoid direct comparison of those percentages. They should state the assumed elasticity or give a range. A range is not evasion. It is honesty about buyer behaviour that varies by income and recipe.\n\nMargin rule is the second safeguard. Fixed absolute margin held retail at 8.70 units when wholesale reached 6.30. Fixed percentage margin produced 10.50 units from the same invoice. That difference is large enough to start or settle a dispute. Sellers who post their rule protect themselves. Buyers who ask for the rule argue about arithmetic instead of character. Inspectors who record wholesale price, spoilage, and margin can separate scarcity from expansion. Without those records, enforcement becomes guesswork. With them, most cases resolve on one page.\n\nRecovery time is the third safeguard. Peak price frightens, but cumulative spending decides the household cost. In the central path, nine weeks cost the two-kilogram household about 25.66 units extra. Slower recovery roughly doubled that burden. Faster recovery cut it sharply. Dated expectations therefore matter as much as the first sign. A fair association can publish expected supply return by week. Growers can confirm planting and harvest dates. Sellers can then explain deviations against a public calendar. Sticky prices after supply returns become visible at once.\n\nThe basket lesson should travel with every headline. Tomato price rose seventy-eight percent at the peak in the central path. The small food basket rose about thirty-one percent by the Fisher index. Substitution absorbed part of the shock. That absorption had a menu cost, so it was not free. Still, cost-of-living claims need the basket number. Product claims need the product number. Mixing them inflates fear or minimises hardship, depending on the speaker. Precision here is a form of respect for household budgets.\n\nSeveral limits bound these conclusions. The model assumes weekly market clearing. It ignores queues, rationing, credit, and informal discounts. It treats elasticity as constant within each scenario. Real elasticity changes as prices climb and substitutes also rise. It treats frost damage as a single share. Real damage varies by plot, variety, and harvest date. It ignores transport strikes and currency shocks. Those omissions are deliberate scope choices. They keep the frost mechanism visible. A field study could replace each assumption with collected data.\n\nFuture work could collect weekly fair prices with quantities and grades. Stall-level wholesale invoices would identify margin rules directly. Grower reports would estimate damage share and replanting dates. Household diaries would measure substitution and menu cost. Those data would turn the benchmark into an audit instrument. The formulas would not change. Only the inputs would become observed instead of declared. That is the proper path from composite model to evidence. It also gives students a complete project. They can collect prices, estimate elasticity roughly, and test recovery paths.\n\nThe practical recommendation is a one-page frost price notice. It states baseline price and current price. It states estimated supply loss and its source. It states wholesale price and margin rule. It states expected recovery dates and next update. It states basket impact beside product impact. Families can then plan menus with real numbers. Sellers can defend honest margins with invoices. Inspectors can target unexplained stickiness instead of weather itself. Journalists can report scarcity without amplifying panic. The mathematics in this article then becomes a shared denominator, not a weapon. That is the proper role of arithmetic at a fair. It should protect buyers from abuse, sellers from false blame, and everyone from percentages without quantities (OECD, 2023) [1]."
+    }
+  ],
+  "tables": [
+    {
+      "caption": "Declared composite model: tomato retail price by supply shortfall share and demand elasticity, baseline 6.00 units per kilogram.",
+      "source": "Invented composite scenario and calculations stated in this article.",
+      "rows": [
+        [
+          "Supply lost",
+          "Elasticity -0.25",
+          "Elasticity -0.4",
+          "Elasticity -0.6",
+          "Elasticity -1.0"
+        ],
+        [
+          "0%",
+          "6.00",
+          "6.00",
+          "6.00",
+          "6.00"
+        ],
+        [
+          "10%",
+          "9.14",
+          "7.81",
+          "7.15",
+          "6.67"
+        ],
+        [
+          "20%",
+          "14.65",
+          "10.48",
+          "8.70",
+          "7.50"
+        ],
+        [
+          "30%",
+          "24.99",
+          "14.64",
+          "10.87",
+          "8.57"
+        ],
+        [
+          "40%",
+          "46.30",
+          "21.52",
+          "14.06",
+          "10.00"
+        ]
+      ]
+    },
+    {
+      "caption": "Weekly recovery after a 25 percent supply shortfall, elasticity -0.5 and two-week supply half-life.",
+      "source": "Invented composite scenario and calculations stated in this article.",
+      "rows": [
+        [
+          "Week",
+          "Shortfall",
+          "Price multiplier",
+          "Retail price"
+        ],
+        [
+          "0",
+          "25.00%",
+          "1.778",
+          "10.67"
+        ],
+        [
+          "1",
+          "17.68%",
+          "1.476",
+          "8.85"
+        ],
+        [
+          "2",
+          "12.50%",
+          "1.306",
+          "7.84"
+        ],
+        [
+          "3",
+          "8.84%",
+          "1.203",
+          "7.22"
+        ],
+        [
+          "4",
+          "6.25%",
+          "1.138",
+          "6.83"
+        ],
+        [
+          "6",
+          "3.12%",
+          "1.066",
+          "6.39"
+        ],
+        [
+          "8",
+          "1.56%",
+          "1.032",
+          "6.19"
+        ]
+      ]
+    }
+  ],
+  "equations": [
+    "price multiplier = (1 - s)^(1/e) for shortfall share s and elasticity e",
+    "retail price = 6.00 (1 - s)^(1/e)",
+    "fixed absolute margin: retail = wholesale + 2.40",
+    "fixed percentage margin: retail = wholesale / 0.6",
+    "shortfall in week t: s_t = s_0 (1/2)^(t/h) for half-life h weeks",
+    "Fisher index = sqrt(Laspeyres x Paasche)"
+  ],
+  "declarations": {
+    "ethics": "No human participants, animals or personal data were involved; the fair, growers, stalls, prices and harvest are a declared invented composite scenario created for this analysis.",
+    "funding": "No external funding was received for this article.",
+    "conflict_of_interest": "The author declares no conflict of interest.",
+    "data_availability": "All parameters, tables and every recomputation are stated in full in the article; cited sources are publicly available.",
+    "author_contributions": "The author conceived the analysis, performed all calculations, wrote the article and approved the final version.",
+    "ai_use": "AI assistance was used in drafting and checking this article; the author reviewed the content and takes responsibility for it.",
+    "license": "This article is published under the CC BY 4.0 license."
+  },
+  "references": [
+    {
+      "authors": "OECD",
+      "year": 2023,
+      "title": "PISA 2022 Assessment and Analytical Framework",
+      "source": "OECD Publishing",
+      "url": "https://doi.org/10.1787/dfe0bf9c-en",
+      "database": "oecd",
+      "source_site": "https://www.oecd.org/",
+      "doi": "10.1787/dfe0bf9c-en"
+    },
+    {
+      "authors": "Brasil. Ministério da Educação",
+      "year": 2018,
+      "title": "Base Nacional Comum Curricular",
+      "source": "Ministério da Educação",
+      "url": "https://www.gov.br/mec/",
+      "database": "mec",
+      "source_site": "https://www.gov.br/mec/"
+    },
+    {
+      "authors": "Diewert, W. E.",
+      "year": 1976,
+      "title": "Exact and Superlative Index Numbers",
+      "source": "Journal of Econometrics",
+      "url": "https://doi.org/10.1016/0304-4076(76)90009-9",
+      "database": "elsevier",
+      "source_site": "https://www.sciencedirect.com/",
+      "doi": "10.1016/0304-4076(76)90009-9"
+    },
+    {
+      "authors": "Box, G. E. P.; Jenkins, G. M.; Reinsel, G. C.; Ljung, G. M.",
+      "year": 2015,
+      "title": "Time Series Analysis: Forecasting and Control",
+      "source": "Wiley",
+      "url": "https://doi.org/10.1002/9781118619193",
+      "database": "wiley",
+      "source_site": "https://onlinelibrary.wiley.com/",
+      "doi": "10.1002/9781118619193"
+    },
+    {
+      "authors": "Shumway, R. H.; Stoffer, D. S.",
+      "year": 2017,
+      "title": "Time Series Analysis and Its Applications: With R Examples",
+      "source": "Springer",
+      "url": "https://doi.org/10.1007/978-3-319-52452-8",
+      "database": "springer",
+      "source_site": "https://link.springer.com/",
+      "doi": "10.1007/978-3-319-52452-8"
+    },
+    {
+      "authors": "Brockwell, P. J.; Davis, R. A.",
+      "year": 2016,
+      "title": "Introduction to Time Series and Forecasting",
+      "source": "Springer",
+      "url": "https://doi.org/10.1007/978-3-319-29854-2",
+      "database": "springer",
+      "source_site": "https://link.springer.com/",
+      "doi": "10.1007/978-3-319-29854-2"
+    },
+    {
+      "authors": "Hyndman, R. J.; Athanasopoulos, G.",
+      "year": 2021,
+      "title": "Forecasting: Principles and Practice",
+      "source": "OTexts",
+      "url": "https://otexts.com/fpp3/",
+      "database": "otexts",
+      "source_site": "https://otexts.com/"
+    },
+    {
+      "authors": "International Labour Organization; International Monetary Fund; OECD; Eurostat; United Nations; World Bank",
+      "year": 2020,
+      "title": "Consumer Price Index Manual: Concepts and Methods",
+      "source": "International Monetary Fund",
+      "url": "https://www.imf.org/en/Publications/Manuals-Guides/Issues/2020/07/06/Consumer-Price-Index-Manual-Concepts-and-Methods-46909",
+      "database": "imf",
+      "source_site": "https://www.imf.org/"
+    },
+    {
+      "authors": "Tomek, W. G.; Kaiser, H. M.",
+      "year": 2014,
+      "title": "Agricultural Product Prices",
+      "source": "Cornell University Press",
+      "url": "https://www.cornellpress.cornell.edu/",
+      "database": "cornell university press",
+      "source_site": "https://www.cornellpress.cornell.edu/"
+    }
+  ]
+}
