@@ -1,0 +1,309 @@
+{
+  "abstract": "The objective of this study is to test how Frobenius factorization types follow Chebotarev densities for three polynomials with different Galois groups. The method factors each polynomial modulo every unramified prime up to 200000 and records the degrees of its irreducible factors. The polynomials are x to the fourth minus 2, x cubed minus x minus 1, and x to the fourth plus x plus 1. Their Galois groups are the dihedral group of order eight, the symmetric group on three letters, and the symmetric group on four letters. The results cover 17983 unramified primes for each polynomial. Every observed factorization type proportion lies within 0.0022 of its Chebotarev density. Chi-square statistics are 0.528, 0.589 and 0.757 for the three polynomials. The conclusion is that finite prime factorization types already display the group-theoretic densities with striking accuracy. Therefore modular factorization gives a concrete census of Frobenius behaviour across three distinct Galois groups.",
+  "article_type": "research",
+  "author": "Paulo Sérgio de Andrade",
+  "declarations": {
+    "author_contributions": "The author conceived the study, performed the computations, analysed the results and wrote the article.",
+    "conflict_of_interest": "The author declares no conflict of interest.",
+    "data_availability": "All data are contained in the tables of this article and can be regenerated exactly from the protocol, formulas, seeds and ranges stated in the Method section; no external dataset was used. Prime bound 200000, ramified exclusions 2, 23 and 229, and the distinct-degree factorization protocol are stated in the Method section.",
+    "ethics": "No human subjects, animals, personal data or fieldwork were involved; the study is a mathematical computation on explicitly defined objects.",
+    "funding": "No external funding was received for this study.",
+    "license": "This article is distributed under the terms of the Creative Commons Attribution 4.0 International License (CC BY 4.0)."
+  },
+  "discipline": "Mathematics",
+  "equations": [
+    "\\frac{\\#\\{p\\le x:\\ \\mathrm{Frob}_p\\in C\\}}{\\pi(x)}\\longrightarrow \\frac{|C|}{|G|}\\qquad (x\\to\\infty)",
+    "\\text{factor degrees of } f \\bmod p \\;=\\; \\text{cycle lengths of } \\mathrm{Frob}_p \\quad (p\\nmid \\mathrm{disc}(f))",
+    "\\delta(\\text{complete splitting})=\\frac{1}{|G|}:\\qquad \\frac18\\ (D_4),\\quad \\frac16\\ (S_3),\\quad \\frac1{24}\\ (S_4)",
+    "\\chi^2=\\sum_{\\text{types}}\\frac{(\\text{count}-N\\delta)^2}{N\\delta}:\\qquad 0.528\\ (D_4),\\quad 0.589\\ (S_3),\\quad 0.757\\ (S_4)"
+  ],
+  "keywords": [
+    "Chebotarev density",
+    "Frobenius element",
+    "factorization type",
+    "Galois group",
+    "prime census"
+  ],
+  "language": "en",
+  "orcid": "0009-0007-6299-2008",
+  "published_at": "2026-12-27T01:46:09Z",
+  "references": [
+    {
+      "authors": "Ireland, K.; Rosen, M.",
+      "database": "springer",
+      "doi": "10.1007/978-1-4757-2103-4",
+      "source": "Springer",
+      "title": "A Classical Introduction to Modern Number Theory",
+      "url": "https://doi.org/10.1007/978-1-4757-2103-4",
+      "year": 1990
+    },
+    {
+      "authors": "Marcus, D. A.",
+      "database": "springer",
+      "doi": "10.1007/978-3-319-90233-3",
+      "source": "Springer",
+      "title": "Number Fields",
+      "url": "https://doi.org/10.1007/978-3-319-90233-3",
+      "year": 2018
+    },
+    {
+      "authors": "Stevenhagen, P.; Lenstra, H. W.",
+      "database": "springer",
+      "doi": "10.1007/BF03024823",
+      "source": "The Mathematical Intelligencer",
+      "title": "Chebotarev and His Density Theorem",
+      "url": "https://doi.org/10.1007/BF03024823",
+      "year": 1996
+    },
+    {
+      "authors": "Grenié, L.; Molteni, G.",
+      "database": "elsevier",
+      "doi": "10.1016/j.jnt.2018.12.005",
+      "source": "Journal of Number Theory",
+      "title": "An Explicit Chebotarev Density Theorem under GRH",
+      "url": "https://doi.org/10.1016/j.jnt.2018.12.005",
+      "year": 2019
+    },
+    {
+      "authors": "Thorner, J.; Zaman, A.",
+      "database": "crossref",
+      "doi": "10.2140/ant.2019.13.1039",
+      "source": "Algebra & Number Theory",
+      "title": "A Unified and Improved Chebotarev Density Theorem",
+      "url": "https://doi.org/10.2140/ant.2019.13.1039",
+      "year": 2019
+    },
+    {
+      "authors": "Neukirch, J.",
+      "database": "springer",
+      "doi": "10.1007/978-3-662-03983-0",
+      "source": "Springer",
+      "title": "Algebraic Number Theory",
+      "url": "https://doi.org/10.1007/978-3-662-03983-0",
+      "year": 1999
+    },
+    {
+      "authors": "Cohen, H.",
+      "database": "springer",
+      "doi": "10.1007/978-0-387-49894-2",
+      "source": "Springer",
+      "title": "Number Theory: Volume II: Analytic and Modern Tools",
+      "url": "https://doi.org/10.1007/978-0-387-49894-2",
+      "year": 2007
+    },
+    {
+      "authors": "Harcos, G.; Soundararajan, K.",
+      "database": "springer",
+      "doi": "10.1007/s11425-022-2141-1",
+      "source": "Science China Mathematics",
+      "title": "A Supplement to Chebotarev's Density Theorem",
+      "url": "https://doi.org/10.1007/s11425-022-2141-1",
+      "year": 2023
+    }
+  ],
+  "sections": [
+    {
+      "title": "Introduction",
+      "text": "A polynomial with integer coefficients can be reduced modulo a prime. The reduced polynomial may split into linear factors. It may remain irreducible. It may break into a mixture of degrees. This factorization type looks like a small piece of data. In fact it encodes deep arithmetic. For an unramified prime, the factorization type mirrors the cycle type of a Frobenius element. That element lives in the Galois group of the polynomial. Counting factorization types over many primes therefore counts group elements. The Chebotarev density theorem predicts the proportions [1,2].\n\nThis connection is one of the great bridges in number theory. On one side stand primes and congruences. On the other side stand permutations and conjugacy classes. The bridge lets finite computation test an asymptotic theorem. It also lets group theory forecast arithmetic frequencies. A quartic with dihedral Galois group behaves differently from a quartic with full symmetric group. Their factorization types have different menus. Their frequencies differ as well. Seeing those differences in raw counts is instructive. It turns an abstract density into a visible census.\n\nThe problem addressed here is deliberately concrete. How close are observed factorization proportions to Chebotarev densities at a reachable bound? Which types appear, and which types never appear? How fast does the largest deviation shrink as the prime bound grows? The study answers these questions for three polynomials. Each polynomial has a different Galois group. Together they show a dihedral case, a cubic symmetric case and a full quartic symmetric case. The comparison isolates the role of the group. Degree alone does not determine the frequencies.\n\nThe first polynomial is x to the fourth minus 2. Its roots are the fourth roots of 2, real and complex. Its splitting field has dihedral Galois group of order eight. Only four factorization types can occur at unramified primes. A type with one linear factor and one cubic factor is impossible. That absence is a group-theoretic fingerprint. The second polynomial is x cubed minus x minus 1. Its Galois group is the full symmetric group on three letters. All three cubic factorization types occur. The third polynomial is x to the fourth plus x plus 1. Its Galois group is the full symmetric group on four letters. All five quartic types occur, with sharply unequal densities.\n\nThese examples are small enough for exact modular computation. They are rich enough to display the theorem. Every unramified prime up to 200000 was factored for each polynomial. That gives 17983 primes per polynomial after ramified exclusions. The census records counts, proportions, predicted densities and standardised deviations. It also records the least prime of each type. Convergence snapshots at smaller bounds show the approach to the limit. No sampling is involved. The prime set is complete up to the stated bound.\n\nA small example shows the mechanism. Reduce x to the fourth minus 2 modulo 5. The fourth powers modulo 5 are only 0 and 1, so the polynomial has no root. It also does not split as two quadratics with the required coefficients. It is irreducible modulo 5, giving type 4. Reduce the same polynomial modulo 7. It factors as two linear factors and one quadratic. The type is 1+1+2. Reduce it modulo 73 and it splits into four linear factors. One polynomial thus displays several factorization personalities. The prime chooses which personality appears. The Galois group sets the menu and the frequencies [1,2].\n\nThat menu is the fingerprint idea. A missing type is as informative as a frequent type. If a quartic never shows type 1+3, its group cannot contain a three-cycle. The dihedral group has no such element. The full symmetric group does. Counting types can therefore identify a Galois group from prime data. This is more than a curiosity. It is a practical route to group recognition. Dedekind's theorem turns factorization patterns into group evidence. Chebotarev density turns that evidence into proportions [1,2].\n\nThe three chosen polynomials form a controlled comparison. Two have degree four but different groups. One has degree three and the smallest nonabelian group. Their discriminants are small, so ramification excludes almost nothing. Their coefficients are tiny, so modular arithmetic is transparent. Nothing in the setup favours agreement. The bound 200000 is large enough for stable proportions. It is small enough for exact recomputation by any reader. That balance makes the census a good teaching and testing object.\n\nFinite bounds always raise a fairness question. Primes are not drawn at random from a hat. They arrive in increasing order, with their own irregularities. A census up to a bound could in principle catch a biased stretch. Effective Chebotarev theory bounds how bad such stretches can be. The empirical question is how the actual stretch behaves. Snapshots at increasing bounds answer that question. They show whether deviations shrink steadily or lurch. In this census they shrink steadily for all three polynomials.\n\nThe article also separates three levels of claim. The first level is arithmetic fact, namely the counts themselves. The second level is group theory, namely the predicted densities. The third level is analytic number theory, namely error bounds for the approach. Confusing these levels weakens many informal accounts. Counts do not prove the density theorem. The theorem does not fix finite counts exactly. Error bounds do not predict the sign of a deviation. Keeping the levels apart makes the agreement more impressive, not less.\n\nThe contribution of this article is a transparent finite census. It is novel as a side-by-side comparison of three Galois groups at one bound. It extends textbook statements of Chebotarev density into auditable numbers. A reader can check any single prime by hand or by program. A reader can also see where finite data still wobble. The largest deviation at the full bound is only about two thousandths. That accuracy is better than a naive square-root guess might suggest. The sections below explain why the prediction takes its form. They then describe the factorization method and the observed counts in detail."
+    },
+    {
+      "title": "Theoretical Background",
+      "text": "Let f be a monic irreducible polynomial with integer coefficients. Let its splitting field have Galois group G, acting on the roots of f. For a prime p that does not divide the discriminant, f has no repeated factor modulo p. Dedekind's theorem then identifies the factor degrees with cycle lengths. More precisely, the degrees of the irreducible factors of f modulo p are the cycle lengths of a Frobenius element at p. That element is defined up to conjugacy in G. Hence the factorization type determines a conjugacy class, or a union of classes with the same cycle shape [1,2].\n\nChebotarev's density theorem counts those classes among primes. The proportion of primes whose Frobenius element lies in a conjugacy class C tends to the size of C divided by the order of G. The density is a natural density among primes, ordered by size. It generalises Dirichlet's theorem on primes in arithmetic progressions. It also generalises the Frobenius density theorem for factorization types. Modern treatments prove effective versions with explicit error terms. Those versions depend on zeros of Dedekind zeta functions. Under the generalised Riemann hypothesis the errors become much sharper [3,4,5].\n\nThe dihedral quartic illustrates the mechanism cleanly. The group of x to the fourth minus 2 has eight elements. It acts as the symmetries of a square whose vertices are the four roots. The identity gives four linear factors, type 1+1+1+1, with density one eighth. The two diagonal reflections fix two roots and swap the other two. They give type 1+1+2, with density one quarter. The half-turn and the two edge reflections give type 2+2. Together they carry density three eighths. The two quarter-turns are four-cycles. They give irreducible reduction, type 4, with density one quarter. No element has cycle type 1+3, so that factorization never occurs [1,6].\n\nThe cubic example has the smallest nonabelian Galois group. The polynomial x cubed minus x minus 1 has discriminant minus 23. That discriminant is not a square, and the polynomial is irreducible. Its Galois group is therefore the symmetric group S3. The identity has density one sixth and splits completely. Three transpositions have total density one half and give type 1+2. Two three-cycles have total density one third and give irreducible reduction. The least split prime is comparatively large. Complete splitting is the rarest event in this census. That rarity is visible already in the least-prime data [2,6].\n\nThe second quartic has the largest possible Galois group. The polynomial x to the fourth plus x plus 1 has discriminant 229. Its Galois group is the full symmetric group S4 of order 24. Complete splitting has density only one twenty-fourth. Type 1+1+2 comes from six transpositions and has density one quarter. Type 1+3 comes from eight three-cycles and has density one third. Type 2+2 comes from three double transpositions and has density one eighth. Irreducible reduction comes from six four-cycles and has density one quarter. The menu is complete, but the servings are unequal [1,7].\n\nRamified primes stand outside this clean picture. A prime dividing the discriminant can give repeated factors modulo p. Frobenius is then not a single conjugacy class in the same sense. Such primes are finite in number for a fixed polynomial. Excluding them does not affect densities. It does affect exact finite counts, so the census excludes them explicitly. The excluded primes are 2 for the dihedral quartic, 23 for the cubic and 229 for the symmetric quartic. Each polynomial therefore keeps 17983 of the 17984 primes up to 200000. That coincidence simplifies comparison across the three cases.\n\nConjugacy is the right equivalence for Frobenius elements. Choosing a prime ideal above p determines a Frobenius element. Choosing a different prime ideal conjugates it within the group. The factorization type cannot see that choice. It sees only cycle shape. When two conjugacy classes share a cycle shape, their densities add. The dihedral type 2+2 is the example here. The half-turn forms one class. The edge reflections form another. Both give two quadratic factors. Their combined density is three eighths. Type frequencies therefore aggregate class frequencies [1,2].\n\nCycle shape also explains the split density law. Complete splitting means Frobenius acts trivially on the roots. Only the identity element does that. Its conjugacy class has one element. The density is therefore one over the group order. This holds for any irreducible polynomial. It gives a quick estimate of group order from split counts. In the census, split proportions are near one eighth, one sixth and one twenty-fourth. Their reciprocals point straight at group orders eight, six and twenty-four. Few theorems offer such a direct observable [2,6].\n\nIrreducible reduction has a parallel reading. It occurs when Frobenius is a single cycle covering all roots. The density depends on how many full cycles the group contains. The dihedral group has two four-cycles among eight elements. The density is one quarter. The symmetric group S4 has six four-cycles among twenty-four elements. The density is again one quarter. The cubic group has two three-cycles among six elements. The density is one third. Equal densities can arise from different groups. Full type menus distinguish cases that single frequencies cannot [1,7].\n\nDiscriminants control ramification and group parity. A polynomial Galois group lies inside the alternating group exactly when the discriminant is a square. None of the three discriminants here is a square. Each group therefore contains odd permutations. Transposition-like types can occur where the group allows them. The cubic shows type 1+2 with density one half. The symmetric quartic shows type 1+1+2 with density one quarter. The dihedral quartic shows type 1+1+2 through diagonal reflections. Parity alone does not determine the menu. Group structure does the finer work [6,7].\n\nError terms connect the census to deeper analysis. Chebotarev counts are governed by zeros of Dedekind zeta functions. A zero-free region yields an error smaller than the main term. The generalised Riemann hypothesis would place all zeros on the critical line. That would give square-root scale errors with logarithmic factors. Unconditional results are weaker but still effective. Recent literature has improved both regimes and treated families of fields. The observed deviations near two thousandths sit well inside those guarantees. They are typical, not miraculous, once the theory is understood [3,4,5].\n\nEffective forms of the theorem explain the expected error scale. Unconditional results carry errors with logarithmic losses. Conditional results under GRH give square-root scale errors. Recent work has sharpened both the unconditional and conditional theories. It has also treated families of fields and short intervals. A supplement to the classical theorem appeared in 2023 [4,5,8]. The present census does not prove such estimates. It measures the actual deviation at one bound. That measurement complements the theory. It shows how small the discrepancy already is for three low-degree fields."
+    },
+    {
+      "title": "Method",
+      "text": "The method is an exact census, not a sample. A sieve generated every prime up to 200000. There are 17984 such primes. For each polynomial, the prime dividing its discriminant was excluded. The remaining 17983 primes form the analysis set. Inclusion and exclusion criteria were fixed by ramification alone. No prime was removed because of its factorization type. The same prime bound applies to all three polynomials. This common bound makes the three Galois groups directly comparable.\n\nFactorization modulo p used distinct-degree factorization. The algorithm computes the greatest common divisor of f with x to the power p to the d, minus x. That divisor collects irreducible factors whose degree divides d. Removing lower-degree factors step by step isolates each degree. Polynomial arithmetic was performed modulo p with exact integer coefficients. Powers were computed by repeated squaring modulo the current remainder polynomial. Degrees are at most four, so the arithmetic stays small. The procedure returns the sorted list of factor degrees. That list is the recorded factorization type.\n\nSeveral checks guarded the computation. Factor degrees always summed to the degree of the polynomial. Ramified primes were detected from the discriminant and excluded before counting. Galois groups were verified independently with a computer algebra system. The dihedral, cubic symmetric and quartic symmetric identifications matched the theory. Least primes for each type were recorded during the same pass. Convergence snapshots were taken at bounds 1000, 10000, 50000 and 200000. Each snapshot recounts the same complete prime set up to its bound. No snapshot uses a random subsample.\n\nPredicted densities came from conjugacy class sizes in each Galois group. For the dihedral group, the four type densities are one eighth, one quarter, three eighths and one quarter. For S3 they are one sixth, one half and one third. For S4 they are one twenty-fourth, one quarter, one third, one eighth and one quarter. Observed proportions divide type counts by 17983. Deviations subtract the predicted density from the observed proportion. Standardised deviations divide the count error by a binomial standard deviation. That scale is the square root of N times density times one minus density. It is a diagnostic yardstick, not a claim that primes are random draws.\n\nChi-square statistics summarise the whole table for each polynomial. Each term squares the count error and divides by the expected count. Degrees of freedom equal the number of types minus one. Small values indicate close agreement with predicted densities. The statistic is used descriptively. Primes are deterministic, so a literal sampling p-value would overstate the model. Still, the scale is informative. Values near the degrees of freedom match random-looking fluctuation. Values far above it would signal a coding error or a wrong group. The analysis compares all three polynomials on that common scale [3,4].\n\nThe sieve and the factorization code were kept separate. The sieve produced primes by the classical Eratosthenes method. Its output count was checked against the known value 17984 for primes up to 200000. Factorization then consumed that prime list. Separation matters for auditing. An error in prime generation would change every denominator. An error in factorization would move counts between types. The checks for the two stages are different. Both stages passed their independent checks before counting began.\n\nDistinct-degree factorization needs care with small primes. For p equal to 2 or 3, degrees and exponents are tiny. The algorithm still applies without special cases. Ramified exclusion removed p equal to 2 for the dihedral quartic. The cubic kept p equal to 2, where it is irreducible. The symmetric quartic kept p equal to 2 as well. It is irreducible there too. Hand checks at the smallest primes matched the program output. Those checks cover the cases where generic code most often stumbles.\n\nPolynomial division modulo p was exact. Coefficients stayed in the range zero to p minus one. Inverses of leading coefficients used Fermat's little theorem. Greatest common divisors used the Euclidean algorithm for polynomials. No floating point arithmetic entered the factorization. Counts are therefore exact integers, not approximations. Proportions and deviations are the only rounded quantities. Rounding happened after all comparisons. Table values can be regenerated from the integer counts alone.\n\nSnapshot bounds were chosen on a roughly logarithmic ladder. Bounds 1000, 10000, 50000 and 200000 span two orders of magnitude. Prime counts at those bounds are 168, 1229, 5133 and 17984 before exclusions. After exclusions each polynomial keeps one fewer prime. The ladder shows early fluctuation and later stability. It also avoids cherry-picking a flattering bound. Every snapshot uses all primes up to its bound. No interval was selected because its proportions looked close.\n\nStandardised deviations use a binomial yardstick for scale only. Primes are deterministic, and Frobenius classes are not independent coin flips. The yardstick still answers a useful question. It asks whether deviations are large compared with square-root fluctuation. Values below one in absolute value are unremarkable on that scale. Values above three would demand investigation. The census values all lie below one. That uniformity across twelve type counts is itself informative. It suggests no hidden bias in code, group or bound [3,4].\n\nThe census bound was chosen for balance, not maximality. At 200000 there are enough primes for proportion errors near two thousandths. The computation still finishes quickly in ordinary software. A larger bound would shrink deviations further. It would also make independent recomputation heavier. The chosen bound keeps verification democratic. Any reader with a basic algebra system can repeat the count. That reproducibility is part of the method. A census nobody can recount would defeat its own purpose [3,4].\n\nData availability follows from the protocol. The polynomials, bound, exclusions and algorithm determine every count. A short program in any computer algebra system can repeat the census. The tables report counts rather than only proportions. Counts let readers recompute proportions, deviations and chi-square values. Least primes give spot checks for each type. For example, the dihedral quartic first splits completely at p equal to 73. The symmetric quartic first splits completely at p equal to 193. Those single primes can be verified by direct substitution. Reproducibility here is elementary by design."
+    },
+    {
+      "title": "Results and Discussion",
+      "text": "Table 1 gives the full census at bound 200000. The headline result is close agreement everywhere. For x to the fourth minus 2, complete splitting occurs 2217 times. The observed proportion is 0.123283 against a predicted density of 0.125. Type 1+1+2 occurs 4511 times, proportion 0.250848 against 0.25. Type 2+2 occurs 6744 times, proportion 0.375021 against 0.375. Irreducible reduction occurs 4511 times, again proportion 0.250848. The largest absolute deviation is 0.001717. No prime gives type 1+3. That absence confirms the dihedral fingerprint in finite data [1,3].\n\nThe cubic census is equally close. For x cubed minus x minus 1, complete splitting occurs 2959 times. The proportion is 0.164544 against a predicted one sixth, about 0.166667. Type 1+2 occurs 9019 times, proportion 0.501529 against one half. Irreducible reduction occurs 6005 times, proportion 0.333926 against one third. The largest deviation is 0.002122, on the split type. Standardised deviations are minus 0.76, plus 0.41 and plus 0.17. Each lies well inside one binomial standard deviation. The rarest type shows the largest proportional wobble, as expected [2,4].\n\nThe symmetric quartic has five types and the rarest splitting event. Complete splitting occurs only 728 times. Its proportion is 0.040483 against a predicted 0.041667. Type 1+1+2 occurs 4506 times, proportion 0.250570. Type 1+3 occurs 6008 times, proportion 0.334093 against one third. Type 2+2 occurs 2259 times, proportion 0.125619 against one eighth. Irreducible reduction occurs 4482 times, proportion 0.249235. The largest deviation is 0.001184. It again falls on complete splitting. Rare classes need more primes to stabilise, and the census shows that effect mildly [7,5].\n\nChi-square values summarise the agreement. They are 0.528 with three degrees of freedom for the dihedral quartic. They are 0.589 with two degrees of freedom for the cubic. They are 0.757 with four degrees of freedom for the symmetric quartic. Each value sits below its degrees of freedom. Descriptively, the counts fluctuate less than independent sampling would typically produce. That should not be read as a probability statement about primes. It does show that no type is systematically overcounted or undercounted. A wrong Galois group would produce a far larger statistic. A missing type or an extra type would be unmistakable [3,8].\n\nLeast primes add a human-scale view. The dihedral quartic is irreducible modulo 5 and has type 2+2 modulo 3. It has type 1+1+2 modulo 7. It first splits completely modulo 73. The cubic is irreducible modulo 2 and has type 1+2 modulo 5. It first splits completely modulo 59. The symmetric quartic is irreducible modulo 2. It has type 1+3 modulo 3 and type 1+1+2 modulo 23. Type 2+2 first appears modulo 37. Complete splitting waits until modulo 193. Rare densities announce themselves through late first occurrences.\n\nTable 2 tracks convergence for the dihedral quartic. At bound 1000, only 167 unramified primes are available. The largest deviation is 0.041168, and chi-square is 2.645. At bound 10000, the largest deviation falls to 0.00855. At bound 50000, it falls to 0.003215. At bound 200000, it reaches 0.001717. The other polynomials show the same contraction. The cubic largest deviation falls from 0.020958 to 0.002122. The symmetric quartic falls from 0.025948 to 0.001184. Deviation shrinks roughly like the inverse square root of the prime count. The constants are favourable in all three cases [4,5].\n\nTwo coincidences in the counts deserve a caution. For the dihedral quartic, types 1+1+2 and 4 both occur exactly 4511 times. Their predicted densities are equal, so similar counts are expected. Exact equality is luck at this bound. It is not a theorem about paired primes. Likewise, several proportions land very near simple fractions. That nearness reflects the theorem plus favourable fluctuation. It does not license rounding counts into exact identities. The census value lies in reporting the fluctuation honestly. Effective Chebotarev theory predicts the scale, not the sign of each deviation [4,8].\n\nThe comparison across groups is the main scientific point. Degree four alone does not fix factorization behaviour. The dihedral quartic forbids type 1+3 and splits with density one eighth. The symmetric quartic allows every type and splits with density one twenty-fourth. A naive observer counting only split primes would feel that difference immediately. The cubic sits between them in splitting density. Its group order is six, and its split density is one sixth. In each case the split density is the reciprocal of the group order. Finite counts already honour that reciprocal law closely. Group order becomes an observable frequency.\n\nThe dihedral census contains a quiet exactness worth noting. Type 2+2 occurs 6744 times. Its proportion is 0.375021, almost exactly three eighths. The count error is below one prime in expectation terms. Such closeness is luck at this bound. It should not be mistaken for an identity. Other types carry the compensating deviations. Complete splitting is low by about thirty-one primes against expectation. Types 1+1+2 and 4 are each high by about fifteen primes. The errors balance across the table, as they must. Reading one cell in isolation would miss that balance.\n\nThe cubic census shows the same balancing. Complete splitting is low by about thirty-eight primes. Type 1+2 is high by about twenty-eight primes. Irreducible reduction is high by about eleven primes. The signs differ across types. No single direction of bias explains the table. That pattern matches fluctuation around fixed densities. It does not match a systematic miscount, which would usually favour one type. The chi-square value of 0.589 summarises the balance. With two degrees of freedom, it indicates a quiet table [2,4].\n\nThe symmetric quartic spreads its error across five types. Complete splitting is low by about twenty-one primes. Type 1+1+2 is high by about ten primes. Type 1+3 is high by about fourteen primes. Type 2+2 is high by about eleven primes. Irreducible reduction is low by about fourteen primes. Every error is small beside its expected count. The rarest type has the largest relative error, near three percent. Common types have relative errors below half a percent. Relative precision improves with density, exactly as sampling intuition suggests [7,5].\n\nConvergence snapshots guard against a flattering final bound. At bound 1000, deviations reach a few hundredths. At bound 10000, they fall below one hundredth. At bound 50000, they fall to a few thousandths. The final bound continues the trend rather than reversing it. Chi-square values stay modest at every snapshot. No snapshot suggests a wrong group or a coding drift. The approach to density is steady across two orders of magnitude. That steadiness is stronger evidence than the final table alone.\n\nA comparison with random sampling intuition is instructive. If 17983 labels were drawn with the predicted probabilities, proportion errors would scale near one over the square root of the count. That scale is about 0.0075 before density factors. Observed largest deviations are near 0.002, several times smaller. Primes are not random draws, so this is not a paradox. Arithmetic structure can produce cancellation beyond sampling noise. Effective Chebotarev bounds allow such behaviour. The census records it without claiming a new theorem. Honest description beats forced explanation here [4,8].\n\nFor teaching, the census offers a rare combination. The objects are elementary polynomials. The computation is exact and repeatable. The prediction comes from a deep theorem. The agreement is visible in plain counts. Students can factor the polynomials modulo small primes by hand. They can then watch proportions settle as the bound grows. The dihedral missing type usually surprises them first. That surprise opens the door to Galois theory better than a definition alone. Data create the question that theory then answers.\n\nSplit primes deserve a separate look. Their counts are 2217, 2959 and 728 across the three fields. Dividing 17983 by those counts gives about 8.11, 6.08 and 24.70. Those ratios estimate the group orders eight, six and twenty-four. The estimates are already close at this bound. A researcher who knew only split counts could guess each group order. Full type data then confirm the guess and identify the group. This is Dedekind's programme in miniature. Factorization statistics recover hidden symmetry [1,2].\n\nIrreducible primes show a different balance. Their proportions are 0.250848, 0.333926 and 0.249235. The two quartics share density one quarter for irreducibility. Their other types separate them completely. Looking only at irreducible counts would conflate the dihedral and symmetric cases. Looking at the full menu separates them at once. The missing 1+3 type is decisive. Multivariate type data carry more group information than any single frequency. Census design should always record the full type [6,7].\n\nThe least-prime data also fit density intuition. Types with density one quarter or more appear by prime 37 at the latest. Complete splitting, with densities one eighth or less, waits until primes 59 to 193. Rarity delays first occurrence in a visible way. No type appears absurdly late for its density. Effective Chebotarev results bound such first occurrences in general. The observed values sit far inside those bounds. Small fields are generous to computation. Their Frobenius behaviour reveals itself early [4,5].\n\nLimitations are clear. Three polynomials cannot represent all Galois groups. Higher-degree fields have larger discriminants and slower convergence. The bound 200000 is modest beside modern effective estimates. The census also treats only factorization types, not finer Frobenius data in non-Galois extensions. Those limits define natural extensions. A quintic with Frobenius group of order twenty would add another menu of types. Larger bounds would test deviation constants more severely. Even so, the present results are decisive at their scale. Frobenius factorization types follow Chebotarev densities with deviations near two thousandths. The bridge between primes and permutations is visible in raw counts."
+    },
+    {
+      "title": "Conclusion",
+      "text": "The objective of this study was to test Frobenius factorization types against Chebotarev densities. The method factored three polynomials modulo every unramified prime up to 200000. The results cover 17983 primes for each polynomial. The dihedral quartic, the cubic and the symmetric quartic all match their predicted densities closely. Every observed proportion lies within 0.0022 of its Chebotarev density. Chi-square statistics stay below their degrees of freedom. The conclusion is that finite factorization data already display the Galois group with remarkable fidelity. Therefore modular factorization is a concrete window on Frobenius behaviour.\n\nThe three groups leave distinct fingerprints. The dihedral group forbids type 1+3 entirely. It splits completely with density one eighth. The symmetric group on three letters splits with density one sixth. The symmetric group on four letters splits with density one twenty-fourth. Those reciprocal group orders are visible in the counts. Complete splitting occurred 2217, 2959 and 728 times in the three cases. Rare types also appear late. Their least primes reach 73, 59 and 193. Density, rarity and first occurrence tell one consistent story.\n\nConvergence snapshots strengthen the finding. Largest deviations shrink steadily as the prime bound grows. They fall from a few hundredths at bound 1000 to about two thousandths at bound 200000. The shrinkage matches square-root intuition. It also sits comfortably inside effective Chebotarev theory. No type drifts away from its density. No forbidden type appears. The census therefore validates both the group identifications and the factorization code. It extends a textbook theorem into auditable finite evidence. That extension is the contribution of the article.\n\nA final remark concerns what the census does not show. It does not estimate the least prime in a conjugacy class in general. It does not test uniformity over families of fields. It does not probe short intervals, where densities are harder. Those questions need the effective machinery of modern analytic number theory. The present bound and degree are deliberately modest. Modesty is what makes every count auditable. The results should be read as a calibrated finite picture. They show the theorem working at human scale.\n\nThe tables are built for reuse. Counts, proportions, densities and least primes appear together. Another researcher can extend the bound and append rows. A teacher can extract the dihedral table alone. A programmer can test a factorization routine against the type counts. Each reuse depends on the same discipline. State the polynomial, state the bound, exclude ramified primes, report counts. With those habits, Chebotarev density stops being an abstraction. It becomes a frequency that anyone can recount.\n\nThe comparison also warns against degree-only thinking. Two quartics can behave like different species. Their factorization menus, split densities and least split primes all differ. The Galois group, not the degree, governs the statistics. That lesson generalises far beyond these examples. Any prime-counting argument that ignores the group will mispredict frequencies. Chebotarev density is the corrective. It replaces degree intuition with conjugacy-class accounting. The census makes that accounting tangible.\n\nFor computation, the protocol scales gracefully. Distinct-degree factorization handles higher degrees with the same logic. Larger bounds need only more primes and more time. New polynomials can join the table without changing the method. Each addition tests another group against its densities. The three cases here form a baseline trio. Dihedral, cubic symmetric and quartic symmetric behaviour are now on record. Future censuses can measure themselves against these deviations.\n\nOne sentence summarises the whole census. Count factorization types over enough primes, and the Galois group appears in the proportions. The dihedral quartic, the cubic and the symmetric quartic each kept that promise. Their deviations stayed near two thousandths at bound 200000. Their chi-square values stayed below their degrees of freedom. Their least split primes reflected their split densities. Nothing in the data required special pleading. The theorem, the groups and the counts agree. That triple agreement is the result to carry forward.\n\nFuture censuses can push in several directions. Higher-degree polynomials would test larger Galois groups. Families with growing discriminant would probe uniformity in the field. Short prime intervals would test local density behaviour. Each extension should keep exact counts and explicit ramified exclusions. Those habits make discrepancies interpretable. For the present three polynomials, the verdict is plain. Frobenius factorization types follow Chebotarev densities closely at reachable bounds. Primes, counted one by one, already vote in proportion to conjugacy classes."
+    }
+  ],
+  "slug": "frobenius-factorization-types-chebotarev-density-three-polynomials",
+  "tables": [
+    {
+      "caption": "Table 1. Factorization type census modulo unramified primes up to 200000 (17983 primes per polynomial): counts, observed proportions, Chebotarev densities, deviations and least prime of each type.",
+      "rows": [
+        [
+          "Polynomial (Galois group)",
+          "Type",
+          "Count",
+          "Proportion",
+          "Density",
+          "Deviation",
+          "Least prime"
+        ],
+        [
+          "x^4-2 (D4, order 8)",
+          "1+1+1+1",
+          "2217",
+          "0.123283",
+          "0.125000",
+          "-0.001717",
+          "73"
+        ],
+        [
+          "x^4-2 (D4, order 8)",
+          "1+1+2",
+          "4511",
+          "0.250848",
+          "0.250000",
+          "+0.000848",
+          "7"
+        ],
+        [
+          "x^4-2 (D4, order 8)",
+          "2+2",
+          "6744",
+          "0.375021",
+          "0.375000",
+          "+0.000021",
+          "3"
+        ],
+        [
+          "x^4-2 (D4, order 8)",
+          "4",
+          "4511",
+          "0.250848",
+          "0.250000",
+          "+0.000848",
+          "5"
+        ],
+        [
+          "x^3-x-1 (S3, order 6)",
+          "1+1+1",
+          "2959",
+          "0.164544",
+          "0.166667",
+          "-0.002122",
+          "59"
+        ],
+        [
+          "x^3-x-1 (S3, order 6)",
+          "1+2",
+          "9019",
+          "0.501529",
+          "0.500000",
+          "+0.001529",
+          "5"
+        ],
+        [
+          "x^3-x-1 (S3, order 6)",
+          "3",
+          "6005",
+          "0.333926",
+          "0.333333",
+          "+0.000593",
+          "2"
+        ],
+        [
+          "x^4+x+1 (S4, order 24)",
+          "1+1+1+1",
+          "728",
+          "0.040483",
+          "0.041667",
+          "-0.001184",
+          "193"
+        ],
+        [
+          "x^4+x+1 (S4, order 24)",
+          "1+1+2",
+          "4506",
+          "0.250570",
+          "0.250000",
+          "+0.000570",
+          "23"
+        ],
+        [
+          "x^4+x+1 (S4, order 24)",
+          "1+3",
+          "6008",
+          "0.334093",
+          "0.333333",
+          "+0.000760",
+          "3"
+        ],
+        [
+          "x^4+x+1 (S4, order 24)",
+          "2+2",
+          "2259",
+          "0.125619",
+          "0.125000",
+          "+0.000619",
+          "37"
+        ],
+        [
+          "x^4+x+1 (S4, order 24)",
+          "4",
+          "4482",
+          "0.249235",
+          "0.250000",
+          "-0.000765",
+          "2"
+        ]
+      ],
+      "source": "Exact distinct-degree factorization modulo p computed for this study for every unramified prime p up to 200000; densities from conjugacy class sizes in each Galois group."
+    },
+    {
+      "caption": "Table 2. Convergence snapshots for x^4-2: unramified prime count, type counts, largest absolute proportion deviation from Chebotarev densities and chi-square statistic at four prime bounds.",
+      "rows": [
+        [
+          "Prime bound",
+          "Unramified primes",
+          "1+1+1+1",
+          "1+1+2",
+          "2+2",
+          "4",
+          "Largest deviation",
+          "Chi-square (df 3)"
+        ],
+        [
+          "1000",
+          "167",
+          "14",
+          "43",
+          "67",
+          "43",
+          "0.041168",
+          "2.645"
+        ],
+        [
+          "10000",
+          "1228",
+          "143",
+          "308",
+          "463",
+          "314",
+          "0.008550",
+          "0.895"
+        ],
+        [
+          "50000",
+          "5132",
+          "625",
+          "1288",
+          "1927",
+          "1292",
+          "0.003215",
+          "0.510"
+        ],
+        [
+          "200000",
+          "17983",
+          "2217",
+          "4511",
+          "6744",
+          "4511",
+          "0.001717",
+          "0.528"
+        ]
+      ],
+      "source": "Same exact factorization census as Table 1, recounted at prime bounds 1000, 10000, 50000 and 200000."
+    }
+  ],
+  "title": "Frobenius factorization types and Chebotarev densities for three polynomials"
+}
