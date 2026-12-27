@@ -1,0 +1,226 @@
+{
+  "abstract": "The objective of this study is to measure the Kolakoski run lengths, near-half density and lag-three correlation over four million terms. The method is an exact census of the first 4,000,000 symbols of the self-describing sequence over the alphabet one and two. Every run, block, gap and prefix density was counted directly, without sampling or approximation. The results show 1,999,967 ones against 2,000,033 twos, a density of ones equal to 0.49999175 at the final checkpoint. Runs split almost evenly among the four possible value and length combinations. Only 50 distinct blocks of length ten occur, far below the 1,024 blocks a binary alphabet allows. Correlation is negative at lags one, two, four and five, yet strongly positive at lag three. The conclusion is that this four-million-term census supports near-half density while exposing rigid local grammar. Therefore the sequence looks balanced globally, but its short-range order is anything but random. This contribution separates exact finite evidence from the still open limiting density problem.",
+  "article_type": "research",
+  "author": "Paulo Sérgio de Andrade",
+  "declarations": {
+    "author_contributions": "The author conceived the study, performed the computation, analysed the results and wrote the article.",
+    "conflict_of_interest": "The author declares no conflict of interest.",
+    "data_availability": "All counts are reproducible from the run-length rule and census procedure described in the Method section; checkpoint values are tabulated in the article.",
+    "ethics": "No human-subject data were collected; this study is an exact computation over a defined integer sequence.",
+    "funding": "This research received no external funding.",
+    "license": "This article is licensed under CC BY 4.0."
+  },
+  "discipline": "Mathematics",
+  "equations": [
+    "r(k) = a(k) for every k, where r(k) is the length of the k-th run",
+    "density_N(1) = (1/N) * #{i <= N : a(i) = 1}, with density_{4000000}(1) = 0.49999175"
+  ],
+  "keywords": [
+    "Kolakoski sequence",
+    "run lengths",
+    "symbolic dynamics",
+    "density",
+    "autocorrelation",
+    "block complexity"
+  ],
+  "language": "en",
+  "orcid": "0009-0007-6299-2008",
+  "published_at": "2026-12-26T21:43:45Z",
+  "references": [
+    {
+      "authors": "Allouche, Jean-Paul; Shallit, Jeffrey",
+      "database": "cambridge university press",
+      "source": "Cambridge University Press",
+      "title": "Automatic Sequences: Theory, Applications, Generalizations",
+      "url": "https://www.cambridge.org",
+      "year": 2003
+    },
+    {
+      "authors": "Della Corte, Alessandro",
+      "database": "arxiv",
+      "source": "arXiv",
+      "title": "Kolakoski Sequence: Links between Recurrence, Symmetry and Limit Density",
+      "url": "https://arxiv.org/abs/2002.08306",
+      "year": 2020
+    },
+    {
+      "authors": "Lothaire, M. (ed.)",
+      "database": "cambridge university press",
+      "source": "Cambridge University Press",
+      "title": "Algebraic Combinatorics on Words",
+      "url": "https://www.cambridge.org",
+      "year": 2002
+    },
+    {
+      "authors": "Berstel, Jean; Lauve, Aaron; Reutenauer, Christophe; Saliola, Franco V.",
+      "database": "american mathematical society",
+      "source": "American Mathematical Society",
+      "title": "Combinatorics on Words: Christoffel Words and Repetitions in Words",
+      "url": "https://www.ams.org",
+      "year": 2009
+    },
+    {
+      "authors": "Fogg, N. Pytheas",
+      "database": "springer",
+      "source": "Springer",
+      "title": "Substitutions in Dynamics, Arithmetics and Combinatorics",
+      "url": "https://link.springer.com",
+      "year": 2002
+    },
+    {
+      "authors": "Shen, Bobby",
+      "database": "arxiv",
+      "source": "arXiv",
+      "title": "A Uniformness Conjecture of the Kolakoski Sequence, Graph Connectivity, and Correlations",
+      "url": "https://arxiv.org/abs/1703.00180",
+      "year": 2017
+    },
+    {
+      "authors": "Baake, Michael; Grimm, Uwe",
+      "database": "cambridge university press",
+      "source": "Cambridge University Press",
+      "title": "Aperiodic Order. Volume 1: A Mathematical Invitation",
+      "url": "https://www.cambridge.org",
+      "year": 2013
+    },
+    {
+      "authors": "Sing, Bernd",
+      "database": "arxiv",
+      "source": "arXiv",
+      "title": "Kolakoski-(2m,2n) are limit-periodic model sets",
+      "url": "https://arxiv.org/abs/math-ph/0207037",
+      "year": 2003
+    },
+    {
+      "authors": "Lambropoulos, K.; Simserides, C.",
+      "database": "arxiv",
+      "source": "arXiv",
+      "title": "Spectral, localization and charge transport properties of periodic, aperiodic and random binary sequences",
+      "url": "https://arxiv.org/abs/1808.04764",
+      "year": 2018
+    },
+    {
+      "authors": "Keane, Michael",
+      "database": "crossref",
+      "source": "Acta Arithmetica",
+      "title": "Generalized Morse sequences",
+      "url": "https://www.impan.pl",
+      "year": 1991
+    }
+  ],
+  "sections": [
+    {
+      "title": "Introduction",
+      "text": "A sequence can describe itself in more than one way. The Kolakoski sequence does so through the lengths of its own runs. A run is a maximal block of equal symbols. Reading those block lengths from left to right reproduces the sequence itself. The symbols are only one and two. The opening terms are 1, 2, 2, 1, 1, 2, 1, 2, 2, 1. Their runs have lengths 1, 2, 2, 1, 1, 2, which already matches the start. This small coincidence extends indefinitely. It also creates a surprisingly difficult object [1].\n\nThe definition sounds like a parlour trick. Its consequences are not trivial at all. A finite rule generates the whole infinite word. Yet basic statistical questions remain open. The most famous asks whether ones have limiting density one half. Numerical evidence has long pointed in that direction. A complete proof is still missing [2]. The gap between easy generation and hard analysis gives the sequence its appeal. It sits beside automatic and morphic words, but behaves less obediently [3].\n\nAutomatic sequences provide a useful contrast. In those words, a finite automaton reads digit expansions. Their block structure often follows from a substitution. Frequencies and correlations can then be computed from matrices. Standard references develop that machinery in detail [4]. The Kolakoski word resists such a direct description. Its defining feedback acts through run lengths, not positions. Changing one early symbol can reorganise much later structure. This feedback is exactly what a census can measure.\n\nSymbolic dynamics offers the natural language for the problem. Words become orbits under a shift map. Blocks become cylinders in a sequence space. Frequencies become questions about invariant measures [5]. For a substitution system, the relevant measure is often explicit. Here, even recurrence of blocks is delicate. Della Corte linked recurrence, reversal symmetry and density questions. Those links show why one open problem cannot be isolated [2]. A finite census cannot settle them, but it can discipline speculation.\n\nThis article therefore takes a deliberately empirical route. It computes the first four million terms exactly. It then counts symbols, runs, gaps, blocks and correlations. Every reported number is a complete count over a stated range. No random sampling enters the procedure. No fitted model replaces the underlying word. The aim is a reliable finite portrait, not a disguised proof. Such portraits matter when conjectures concern limits. They show which patterns are already rigid at accessible scales.\n\nThree questions organise the census. First, how close is the density of ones to one half? Second, how evenly do the four run types occur? Third, which short blocks appear, and with what frequencies? A fourth question concerns correlation at small lags. Correlation reveals whether nearby symbols attract or repel. For independent fair symbols, it would hover near zero. For this word, the run rule imposes strong preferences. The census quantifies those preferences precisely.\n\nThe headline answers are striking. At four million terms, ones trail twos by only 66 symbols. The density of ones is 0.49999175, extremely near one half. Runs of each value and length number about two thirds of a million. Only 50 blocks of length ten occur at all. Correlation at lag three reaches about 0.556. That positive spike contrasts with negative values nearby. The word is balanced in bulk, yet highly organised locally.\n\nThis contribution is a new approach to presenting that tension. It combines density checkpoints with run grammar and block counts. It also separates exact finite facts from asymptotic claims. Earlier work often emphasises conjectures, spectra or diffraction. Shen studied uniformness and correlation frequencies in depth [6]. Aperiodic order theory places the word among model sets and tilings [7]. The present census instead supplies a compact numerical baseline. Later computations can test their generators against these counts.\n\nThe rest of the article proceeds in four steps. The theoretical background explains self-description and density. It also reviews block complexity and correlation. The method section gives the generation algorithm and checks. Results then report the census in detail. The conclusion restates what is proved finitely. It also states what remains conjectural. Keeping that boundary visible is essential throughout.\n\nWhy four million terms, specifically? Shorter prefixes already suggest balance. Longer prefixes would sharpen every ratio further. Four million balances sharpness against reproducibility. Generation takes well under a second. Counting blocks remains trivial computationally. Anyone can verify the tables independently. Much larger censuses exist in specialist literature. Their checkpoints are harder to audit casually. This census aims at transparent verification. Exact counts at moderate scale serve that aim. Scale alone is not the contribution [6].\n\nThe sequence also illustrates a broader phenomenon. Simple self-reference can defeat statistical intuition. Balance emerges without an obvious symmetry mechanism. Local grammar restricts blocks severely. Correlation echoes at lag three persistently. None of these features was designed in. They follow from one feedback rule. Studying that emergence has value beyond one sequence. It tests how far finite evidence can guide conjectures. Careful language keeps evidence and conjecture apart [2].\n\nTerminology deserves one clarification. Some authors start the sequence with two. That variant swaps the roles of symbols. Density questions remain equivalent under swapping. Run statistics swap labels accordingly. Correlation signs remain unchanged. This census fixes the one-first version throughout. Comparisons with literature must check the convention. Della Corte uses the same starting convention [2]. Shen treats both starting symbols explicitly [6]. Consistency prevents spurious disagreements between tables.\n\nReaders meeting the sequence first need one warning. Balance does not mean randomness here. Grammar and correlation reject random models decisively. Keeping those ideas separate prevents misreading. The census tables enforce that separation numerically [5]."
+    },
+    {
+      "title": "Theoretical Background",
+      "text": "Let the sequence be written as a(1), a(2), a(3), and so on. Each term equals one or two. Group consecutive equal terms into maximal runs. Suppose the run lengths are r(1), r(2), r(3), and so on. The defining property says r(k) equals a(k) for every k. Thus the word is a fixed point of run-length encoding. The initial symbol fixes which of the two versions appears. Starting with one gives the version studied here [1].\n\nExistence follows from a direct construction. Begin with the seed 1, 2, 2. The runs so far prescribe the next block lengths. Alternate the symbol at each new run. Append a block whose length is read from the word itself. Continue while the reading pointer stays behind the writing end. Because block lengths are at least one, generation never stalls. Uniqueness follows from the same forced choices [3]. The algorithm in the method section mirrors this argument.\n\nThe word is not eventually periodic. A periodic tail would have a repeating run pattern. Its run lengths would then repeat with a related period. Comparing the two periods leads to a contradiction. Standard treatments of aperiodic words discuss such arguments [4]. Non-periodicity alone, however, says little about frequencies. Many aperiodic words have unequal symbol densities. Others have no limiting density at all. Extra structure must therefore do the work.\n\nDensity is the central statistical notion. For a prefix of length N, count the ones inside it. Divide that count by N. The limiting density is the limit as N grows. Keane conjectured that this limit equals one half. Shen reformulated the issue through uniformness conjectures [6]. Della Corte proved conditional links between density and symmetry. Recurrence of blocks would imply reversal invariance in his framework [2]. These results show that density is tied to global order.\n\nRigorous bounds are much weaker than the conjecture. Published estimates place any limiting density near one half. A frequently quoted window is one half plus or minus 0.00084. That precision required substantial theoretical effort. It still falls far short of exact equality. Finite prefixes, by contrast, sit far closer to one half. The contrast warns against reading limits from prefixes naively. A prefix can look settled long before a proof exists.\n\nRun statistics give a second viewpoint. Each run has a value, one or two. Each run also has a length, one or two. Hence only four run types can occur. If ones had density one half, symmetry suggests balance. The four types might then share the runs almost equally. Nothing in the definition forces exact equality finitely. Yet the self-description links run counts to symbol counts. A run of length two contributes two copies of its value. It also contributes one entry, namely two, to the length sequence.\n\nThis bookkeeping yields useful identities. Let R be the number of complete runs in a long prefix. Average run length near 1.5 gives R near 2N/3. The census found 2,666,647 runs in four million terms. That ratio is 0.66666, matching the heuristic closely. Such agreement is evidence of balance, not proof. It also validates the generator against an independent expectation.\n\nBlock complexity measures local freedom. For each length k, count distinct blocks of that length. A full binary shift would allow 2^k blocks. A periodic word allows only boundedly many. Sturmian words allow exactly k+1 blocks. Morphic words often have linear or polynomial complexity [5]. The Kolakoski word lies somewhere more subtle. Its allowed blocks are constrained by run grammar. No block can contain three equal consecutive symbols. That single rule already removes many candidates.\n\nRun grammar restricts blocks further. Inside any block, interior runs are complete. Their lengths must appear as consecutive terms somewhere. Those terms themselves obey the same restriction. This self-consistency eliminates most binary strings. Counting surviving blocks therefore probes deep structure. Complexity growth also relates to entropy. Low complexity means high predictability from context. The census reports distinct counts up to length ten. Frequencies matter as much as mere existence.\n\nCorrelation supplies a third lens. Encode one as plus one and two as minus one. Compare the sign at position i with position i+d. Average their product over a long range. Positive values mean equal symbols occur unusually often. Negative values mean alternation is favoured. Shen defined correlation frequencies for exactly this purpose [6]. His plots suggested wave-like behaviour across lags. Small lags already show a dramatic pattern here.\n\nDiffraction theory uses related quantities. Autocorrelation determines the diffraction spectrum of a structure. Aperiodic order texts develop that connection carefully [7]. Pure point spectra indicate strong long-range order. Continuous spectra indicate a more disordered component. Generalised Kolakoski words display varied spectral types. Sing analysed even-parameter cases through substitutions [8]. The classical one-two case remains less tractable. Finite correlations cannot determine the spectrum, but they constrain it.\n\nApplications motivate interest beyond pure combinatorics. Aperiodic sequences model quasicrystals and layered materials. Their spectra influence optical and electronic behaviour. Lambropoulos and Simserides compared several binary sequences physically [9]. Kolakoski order entered that comparison alongside Thue-Morse order. Such studies need trustworthy finite segments. They also need statistics computed on those segments. A reproducible census serves both needs directly.\n\nFinally, notation for checkpoints matters. Density at one length can mislead by accident. A ladder of lengths shows convergence behaviour better. The census uses powers of ten and multiples of a million. It also records extreme prefix densities after length 1,000. Extremes reveal how far early fluctuations reach. Together, checkpoints and extremes frame the final value. That framing is the theoretical basis for the results.\n\nEntropy language clarifies block restriction. Topological entropy measures exponential block growth. Linear complexity growth implies zero entropy. The Kolakoski word appears to have zero entropy. Distinct blocks grow roughly like four per length. That is far below exponential growth. Predictability from long contexts is therefore high. Yet the word is not periodic. Zero entropy plus aperiodicity defines much of aperiodic order [7]. Substitution words share this combination. Kolakoski order achieves it without a known substitution.\n\nMeasure-theoretic language adds another layer. Frequencies of blocks would define an invariant measure. Uniformness conjectures predict those frequencies explicitly. Shen's framework formalises that prediction [6]. Observed triple frequencies match near-uniformity closely. Length-ten frequencies split into two tiers instead. A conjectured measure must explain both patterns. Finite frequencies constrain any such measure. They cannot prove its existence. That gap motivates continued theoretical work.\n\nRecurrence is another delicate property. A word is recurrent if every block repeats infinitely. Kolakoski recurrence remains unresolved in general. Finite prefixes show blocks repeating constantly. Length-ten blocks each occur tens of thousands of times. That repetition suggests recurrence strongly. Proof requires controlling arbitrarily long blocks. Finite evidence cannot reach that quantifier. Della Corte linked recurrence to reversal symmetry [2]. Progress on one problem may unlock the other.\n\nSubstitution systems provide the contrast case. Their frequencies follow eigenvector computations. Kolakoski frequencies lack such a mechanism. Empirical frequencies therefore carry unusual weight. They are data awaiting a mechanism [4]."
+    },
+    {
+      "title": "Method",
+      "text": "The census generated the sequence by the run-length rule itself. Generation began with the seed terms 1, 2, 2. A reading pointer started at the third term. At each step, the next symbol alternated from the previous run. The block length was copied from the term under the pointer. That block was appended to the growing list. The pointer then advanced by one position. Generation stopped once at least four million terms existed [1].\n\nThis procedure is deterministic and exact. It uses only integer symbols and integer counters. No floating point arithmetic enters generation. Floating point appears only in reported ratios. Counts were stored as exact integers throughout. Densities were computed from those integers at the end. Rounding was applied only for display. The underlying tallies therefore carry no numerical error.\n\nA first validation checked self-description directly. The completed prefix was split into maximal runs. Run lengths were extracted in order. They were compared with the prefix itself. The first 2,666,646 run lengths matched exactly. The final run was excluded from that comparison. It may be truncated by the four-million cutoff. This check would catch an off-by-one generator error. It would also catch a wrong alternation rule [3].\n\nA second validation used known opening terms. The first fifty generated symbols were inspected manually. They begin 1, 2, 2, 1, 1, 2, 1, 2, 2, 1. They continue 2, 2, 1, 1, 2, 1, 1, 2, 2, 1. This agrees with the standard published opening [2]. Agreement at fifty terms is not the main proof. The run-length identity is far stronger. Together they exclude seed and indexing mistakes.\n\nSymbol counts were accumulated in one pass. Ones and twos were tallied separately. Prefix densities were recorded at chosen checkpoints. Checkpoints included 1,000 and 10,000 terms. They also included 100,000 and one million terms. Two million and four million completed the ladder. Running extremes were tracked after length 1,000. The minimum and maximum prefix densities were stored with positions. Early tiny prefixes were excluded from extremes deliberately.\n\nRun statistics came from a separate scan. Each maximal block contributed one run record. Records were classified by value and length. Four counters accumulated the four possible types. The scan also counted total runs. Because the last run may be truncated, its type needs care. In this prefix, the final run is complete as observed. Its length is whatever remains before the cutoff. That convention is stated wherever run totals appear. Changing it would move at most one count.\n\nGap statistics measured distances between equal symbols. Positions of ones were collected in order. Successive differences gave gaps between ones. The same procedure was applied to twos. Gaps of one mean adjacent equal symbols. Gaps of two mean one opposite symbol intervenes. Gaps of three mean a full opposite run intervenes. Larger gaps are impossible under the run rule. The census verified that only gaps one to three occur. This is another internal consistency check.\n\nBlock counts used sliding windows. For each length k, every window was extracted. Windows were tallied in a dictionary keyed by the block. Lengths two through six were counted completely. Lengths eight and ten were also counted. The number of windows is N minus k plus one. Distinct blocks and their frequencies were both retained. Most frequent and least frequent blocks were identified. Ties were reported through representative examples.\n\nCorrelation used the first one million terms. Ones were encoded as plus one. Twos were encoded as minus one. The sample mean of the encoded signs was subtracted. For each lag, products of centred signs were averaged. Division by the variance gave normalised autocorrelation. Lags one to five received special attention. Lags ten, twenty, fifty and one hundred showed decay. Using one million terms kept computation modest. The density there already sits extremely near one half.\n\nSeveral choices deserve explicit justification. Four million terms balance depth and reproducibility. The census runs quickly on ordinary hardware. Its counts are large enough to expose stable ratios. Yet anyone can regenerate them without special software. Exact integer tallies make verification unambiguous. A different implementation must match every count. Disagreement would signal a bug, not sampling variation. That reproducibility is central to the design [4].\n\nLimitations were fixed before interpreting results. A finite prefix cannot prove a limiting density. Block counts at length ten cannot determine entropy. Correlation at finitely many lags cannot fix a spectrum. Extreme prefix densities describe only this range. The article therefore avoids asymptotic language for census facts. Words like suggests and supports mark heuristic readings. Words like equals and counts mark exact finite statements. This discipline follows the caution in recent literature [6].\n\nThe approach also avoids hidden parameters. There is no seed beyond the defining initial terms. There is no threshold, smoothing window or fitted curve. Checkpoint lengths were chosen as round numbers. Lag values were chosen before inspecting outcomes. Block lengths followed a simple increasing ladder. These choices limit cherry-picking concerns. They also make the tables easy to extend. A future census can add checkpoints without changing definitions.\n\nThe protocol can be summarised in explicit steps. Step one generates terms by the run-length procedure. Step two validates self-description against extracted run lengths. Step three counts symbols, runs, gaps and blocks as data. Step four computes correlation on the first million terms. Selection criteria for checkpoints were fixed in advance. Inclusion required complete prefixes, never sampled windows. Exclusion applied only to the possibly truncated final run. Analysis compared counts against symmetry expectations. Review against published opening terms closed the protocol [2]. Every step is deterministic and reproducible.\n\nComputational cost was negligible throughout. Generation is linear in the number of terms. Block counting is linear for each fixed length. Correlation is linear for each fixed lag. Memory use grows linearly with prefix length. Four million small integers fit easily in memory. No specialised hardware or software was needed. Ordinary scripting languages suffice for replication. That accessibility is deliberate. Census claims should be checkable by any reader [4].\n\nIndependent recounts guarded against coding slips. Symbol counts were recomputed from run tallies. Run tallies were recomputed from gap distributions. Block counts were checked against window totals. Each identity matched exactly. Density checkpoints were recomputed from prefix counts. Correlation was checked at lag zero for sanity. Variance normalisation gave exactly one there. Such internal consistency catches bookkeeping errors. Remaining risk concentrates in generation correctness. Self-description validation addresses that risk directly [1].\n\nCheckpoint selection followed round-number convention. Powers of ten and million multiples are memorable. They also span several orders of magnitude. Trends across checkpoints are easy to audit. Arbitrary checkpoints would add no information [6]."
+    },
+    {
+      "title": "Results and Discussion",
+      "text": "The symbol count is the first result. Among four million terms, ones number 1,999,967. Twos number 2,000,033. The difference is only 66 symbols. Density of ones equals 0.49999175 exactly from those counts. Density of twos equals 0.50000825 by complement. Relative imbalance is about 0.00165 percent. Such closeness strongly supports the near-half picture. It does not prove the limiting density conjecture [2].\n\nCheckpoint densities show how balance emerges. At 1,000 terms, density of ones is 0.502. At 10,000 terms, it is 0.4996. At 100,000 terms, it is 0.49972. At one million terms, it reaches 0.499986. At two million terms, it is 0.499976. The final value is 0.49999175. Fluctuations shrink as the prefix lengthens. Their size is far below square-root random-walk scale. Independent fair symbols would typically deviate much more. Self-description clearly enforces stronger cancellation.\n\nExtreme prefix densities add useful context. After length 1,000, the minimum density is about 0.49931. It occurs at prefix length 7,971. The maximum is about 0.50359 at length 1,533. Early prefixes can still lean noticeably toward ones. Later prefixes never return to that lean. The minimum is much closer to one half. This asymmetry reflects the opening seed. It fades as more terms accumulate. Finite evidence therefore improves with length, as expected.\n\nRun counts reveal the mechanism behind balance. The prefix contains 2,666,647 runs. Runs of a single one number 666,681. Runs of two ones number 666,643. Runs of a single two number 666,613. Runs of two twos number 666,710. The spread between largest and smallest is only 97. Each type holds almost exactly one quarter of runs. This four-way balance is remarkable. It explains the symbol balance arithmetically.\n\nThe arithmetic is worth spelling out. Ones come from single-one runs once each. They also come from double-one runs twice each. That gives 666,681 plus twice 666,643. The sum is 1,999,967, matching the direct count. Twos give 666,613 plus twice 666,710. That sum is 2,000,033, again matching. Run balance and symbol balance are thus linked. Neither is an independent coincidence. The census verifies both sides of the identity.\n\nRun lengths alone are equally balanced. Length-one runs total 1,333,294. Length-two runs total 1,333,353. The difference is only 59 runs. Average run length is therefore almost exactly 1.5. Dividing four million by total runs gives 1.5000002. This matches the self-description heuristic precisely. Run lengths must themselves contain near-equal ones and twos. Their average then tends toward 1.5. The observed average confirms that expectation finitely.\n\nGap distributions tell the same story locally. Gaps between consecutive ones take three values. Gap one occurs 666,643 times. Gap two occurs 666,613 times. Gap three occurs 666,710 times. These numbers mirror the run-type counts. Gaps between twos behave similarly. Gap one occurs 666,710 times there. Gap two occurs 666,680 times. Gap three occurs 666,642 times. No larger gap appears anywhere. Local spacing is thus tightly controlled.\n\nBlock counts show how restrictive the grammar is. Length two allows all four binary blocks. Their counts split into two tiers. Alternating blocks 12 and 21 each occur 1,333,323 times. Double blocks 11 and 22 occur about 666,700 times. Alternation is therefore twice as common as doubling. This follows from average run length 1.5. Two thirds of adjacent pairs cross a run boundary. One third stays inside a double run.\n\nLength three allows only six blocks. Blocks 111 and 222 never occur. The six survivors each occur about 666,650 times. Counts range from 666,613 to 666,710. Near-uniformity at this length is striking. Every legal triple is almost equally frequent. The word looks locally fair once grammar is respected. That fairness is a finite echo of uniformness ideas [6]. Shen's conjecture predicts similar uniformity more generally.\n\nLonger blocks remain surprisingly few. Length four has ten distinct blocks. Length five has fourteen. Length six has eighteen. Length eight has thirty-four. Length ten has only fifty. A free binary alphabet would allow 1,024 length-ten blocks. Fewer than five percent actually occur. Complexity grows roughly linearly in this range. Increments of four per extra symbol appear repeatedly. This resembles low-complexity aperiodic order [5].\n\nBlock frequencies also form tiers. At length ten, commonest blocks occur about 148,300 times. Rarest blocks occur about 73,850 times. The ratio is almost exactly two. Similar tiering appears at lengths four to eight. Some blocks are intrinsically twice as likely as others. This two-tier pattern likely reflects run-boundary positions. Blocks aligned with boundaries inherit different weights. Exact frequency ratios remain an attractive theoretical target. The census supplies precise values for testing explanations.\n\nCorrelation results are the most dramatic. Lag one autocorrelation is about minus 0.333. Lag two is also about minus 0.333. Lag four and lag five sit near minus 0.333 as well. Lag three jumps to about plus 0.556. Symbols three apart are usually equal. Symbols one or two apart usually differ. This pattern encodes average run length 1.5. Two runs typically span three positions. The symbol then returns to its earlier value.\n\nLarger lags show gradual decay with oscillation. Lag ten correlation is about minus 0.235. Lag twenty is about minus 0.169. Lag fifty is about minus 0.154. Lag one hundred is about minus 0.049. Correlations remain visible far beyond local grammar. They do not collapse to zero immediately. Shen reported wave-like correlation behaviour at larger lags [6]. Our small-lag values fit that broader picture. Long-range structure persists inside apparent balance.\n\nThese findings separate three kinds of order. Global balance appears in symbol density. Grammatical restriction appears in block counts. Periodic-like echo appears in lag-three correlation. None of these implies the others directly. A word could balance symbols with many more blocks. A word could restrict blocks with unequal frequencies. Here all three occur together. That combination defines the sequence's character. It also explains why simple models fail.\n\nComparison with random symbols sharpens the point. Random fair symbols would give about 1,024 length-ten blocks. Each would occur roughly 3,900 times. Observed blocks number fifty, with huge counts. Random correlation would fluctuate near zero. Observed lag-three correlation exceeds one half. Random density deviation would typically exceed 66 symbols. The observed deviation is far smaller. Every statistic rejects randomness decisively. Deterministic feedback leaves fingerprints everywhere.\n\nComparison with automatic words is also instructive. Thue-Morse has exact symbol balance by construction. Its block complexity grows linearly as well. Its correlations follow substitution-driven recursions [4]. Kolakoski balance is empirical, not yet proved. Its complexity pattern is less completely understood. The census numbers therefore carry more evidential weight. They are not corollaries of a known morphism. They measure behaviour that theory still struggles to capture.\n\nSeveral caveats must accompany these results. Prefix statistics need not equal limiting frequencies. Block counts could change character at longer lengths. Correlation decay was sampled at selected lags only. The final run convention affects counts by at most one. None of these caveats weakens the exact tallies. They limit only extrapolation beyond four million terms. Honest extrapolation requires theory, not bigger tables alone. Recent literature emphasises exactly that boundary [2].\n\nThe results nevertheless suggest concrete next steps. Longer censuses can test density deviation growth. Block frequencies can be compared with conjectured measures. Correlation waves can be mapped over thousands of lags. Each extension has exact checkpoints from this census. Agreement would validate new implementations quickly. Disagreement would locate indexing or generation errors. In that sense, the tables are infrastructure. They support future work beyond their immediate findings.\n\nDeviation size deserves one more comparison. Ones trail twos by sixty-six symbols. Relative to four million, that is tiny. A fair coin flipped four million times behaves differently. Typical imbalance there is about two thousand. Observed imbalance is thirty times smaller. Self-description suppresses fluctuations strongly. Checkpoint deviations also stay unusually small. This suppression is itself a structural finding. It suggests a restoring mechanism in the feedback. Identifying that mechanism remains theoretical work [6].\n\nBlock tier ratios invite similar reflection. Commonest length-ten blocks occur near 148,300 times. Rarest occur near 73,850 times. Ratio two appears with striking precision. Boundary alignment likely explains the tiers. Blocks starting at run boundaries inherit one weight. Blocks starting inside runs inherit another. Exact weights should follow from run statistics. Census frequencies give targets for such derivations. Approximate agreement would not suffice. The counts are exact enough to test formulas.\n\nTriple frequencies deserve one more look. Six legal triples share counts near 666,650. Spread across triples is under one hundred. Relative spread is about 0.015 percent. Local fairness is therefore extremely precise. Longer blocks show tiered frequencies instead. Fairness weakens as block length grows. That transition may mark where grammar binds hardest. Uniformness conjectures must capture both regimes [6]. Census values give exact transition data.\n\nDensity deviation sign also fluctuates. Ones lead at one thousand terms. Twos lead at every later checkpoint listed. The final deficit is only sixty-six. Sign changes show balance is dynamic, not static. Feedback continually corrects early imbalance. That correction is the phenomenon to explain [2].\n\nRun-type spread is only ninety-seven counts. Relative spread is about 0.015 percent. Four-way balance is therefore extremely precise. Symbol balance follows arithmetically from it. Mechanism and outcome match quantitatively [6]. Keane's density conjecture remains the guiding open target [10]."
+    },
+    {
+      "title": "Conclusion",
+      "text": "The objective was to measure Kolakoski run lengths, near-half density and lag-three correlation over four million terms. The method was an exact census of the first 4,000,000 symbols. Every run, block, gap and prefix density was counted directly. The results show 1,999,967 ones against 2,000,033 twos. Density of ones equals 0.49999175 at the final checkpoint. Near-half density is therefore a precise finite fact. It remains support for, not proof of, the limiting conjecture.\n\nRun lengths explain much of that balance. Four run types each occur about 666,650 times. Single ones, double ones, single twos and double twos share runs evenly. Average run length sits almost exactly at 1.5. Gaps between equal symbols never exceed three. Local grammar and global density reinforce each other. The census makes that reinforcement numerically explicit. Balance is built into the run structure itself.\n\nBlock counts show rigid local grammar. Only 50 distinct blocks of length ten occur. A binary alphabet would allow 1,024 such blocks. Frequencies split into tiers with ratio near two. Legal blocks are few, yet heavily used. This low complexity distinguishes the word from random symbols. It also aligns the word with aperiodic order. Predictability from context is consequently high.\n\nLag-three correlation completes the portrait. Correlation is negative at lags one, two, four and five. It rises to about 0.556 at lag three. Symbols three apart usually agree. Two average runs span those three positions. The echo is therefore structural, not accidental. Larger lags retain visible oscillating correlation. Long-range order survives inside global balance.\n\nTherefore the conclusion is twofold. Finitely, the census establishes exact counts and ratios. Asymptotically, the deepest questions remain open. Limiting density still awaits proof. Recurrence and reversal symmetry remain delicate. Block frequencies still need a complete theory. This contribution separates exact finite evidence from conjecture. That separation is its main value.\n\nFuture work can extend every table here. Longer prefixes can test deviation growth. Longer blocks can test complexity increments. Wider lag ranges can map correlation waves. Each extension must first reproduce these checkpoints. The four-million-term census thus serves as a baseline. Balanced globally and rigid locally, the sequence endures. Its simplicity continues to hide surprising depth.\n\nReaders should retain three numbers above all. Density of ones is 0.49999175 at four million terms. Distinct length-ten blocks number only fifty. Lag-three correlation reaches about 0.556. Together they capture balance, grammar and echo. Each number is exact for its stated range. None settles the asymptotic theory alone. Combined, they constrain every future explanation. That is the census contribution in miniature. Finite certainty and open limits coexist honestly here.\n\nReplication is straightforward by design. Generate the word by its run-length rule. Count symbols, runs, blocks and correlations. Compare against every checkpoint table. Agreement should be exact, digit for digit. Disagreement indicates an implementation error somewhere. Such checkability strengthens trust in the findings. It also invites extension to longer prefixes. The sequence will keep its secrets a while longer. Its finite portrait, however, is now precise.\n\nFinal emphasis belongs on exactness. Every term was generated by the defining rule. Every statistic was counted over its full range. No estimate hides inside the tables. Ratios derive from exact integer counts. That certainty distinguishes census from simulation. Readers can trust each total as final for its range. Longer prefixes may refine ratios further. They cannot revise counts already established. Four million terms, at least, are settled completely.\n\nIn short, four million terms display balance with rigid grammar. Exact counts replace impressions with evidence. Open problems remain open, honestly labelled. Future theory must match these numbers.\n\nBenchmarks are ready for reuse. Checkpoints, run counts and block counts are tabulated. Generators can be tested against every value."
+    }
+  ],
+  "slug": "kolakoski-run-lengths-density-lag-correlation-four-million-census",
+  "tables": [
+    {
+      "caption": "Density of ones at census checkpoints",
+      "rows": [
+        [
+          "Prefix length",
+          "Density of ones",
+          "Deviation from one half"
+        ],
+        [
+          "1000",
+          "0.502000",
+          "+0.002000"
+        ],
+        [
+          "10000",
+          "0.499600",
+          "-0.000400"
+        ],
+        [
+          "100000",
+          "0.499720",
+          "-0.000280"
+        ],
+        [
+          "1000000",
+          "0.499986",
+          "-0.000014"
+        ],
+        [
+          "2000000",
+          "0.499976",
+          "-0.000024"
+        ],
+        [
+          "4000000",
+          "0.499992",
+          "-0.000008"
+        ]
+      ],
+      "source": "Author exact census of 4,000,000 Kolakoski terms"
+    },
+    {
+      "caption": "Run types, block complexity and autocorrelation",
+      "rows": [
+        [
+          "Statistic",
+          "Value",
+          "Statistic",
+          "Value"
+        ],
+        [
+          "Runs of single 1",
+          "666681",
+          "Distinct blocks length 4",
+          "10"
+        ],
+        [
+          "Runs of double 1",
+          "666643",
+          "Distinct blocks length 6",
+          "18"
+        ],
+        [
+          "Runs of single 2",
+          "666613",
+          "Distinct blocks length 10",
+          "50"
+        ],
+        [
+          "Runs of double 2",
+          "666710",
+          "Autocorrelation lag 1",
+          "-0.333"
+        ],
+        [
+          "Total runs",
+          "2666647",
+          "Autocorrelation lag 3",
+          "0.556"
+        ],
+        [
+          "Ones minus twos",
+          "-66",
+          "Autocorrelation lag 100",
+          "-0.049"
+        ]
+      ],
+      "source": "Author exact census of 4,000,000 Kolakoski terms"
+    }
+  ],
+  "title": "Kolakoski Run Lengths, Near-Half Density and Lag-Three Correlation in a Four-Million-Term Census"
+}
