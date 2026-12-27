@@ -1,0 +1,278 @@
+{
+  "abstract": "The objective of this study is to measure how Langton's ant escapes apparent disorder into a periodic highway, and how generalised ant rules behave across a complete small-rule census. The method simulates the classic ant on an initially blank grid, all 124 generalised rules with two to six colours, and 200 randomly perturbed starting grids. Each rule ran for 200000 steps, with highway detection from eventual periodicity of the turn sequence and nonzero drift. The results show that the classic ant enters its period 104 highway at step 9977, drifting by minus two cells in each coordinate per period. Only 18 of the 124 generalised rules show a detected highway from a blank grid. Ten rules are trivial four-cycles, 22 stay compact, and 74 keep growing without detected periodicity. All 200 perturbed classic ants reach the period 104 highway, with median onset 2739.5 steps. The conclusion is that highways are robust for the classic ant but uncommon across generalised rules. Therefore emergence in this system is a property of specific rules, not of ants in general.",
+  "article_type": "research",
+  "author": "Paulo Sérgio de Andrade",
+  "declarations": {
+    "author_contributions": "The author conceived the study, performed the computations, analysed the results and wrote the article.",
+    "conflict_of_interest": "The author declares no conflict of interest.",
+    "data_availability": "All data are contained in the tables of this article and can be regenerated exactly from the protocol, formulas, seeds and ranges stated in the Method section; no external dataset was used. Rule horizon 200000 steps, period cap 2000, compactness threshold 60 cells, and the 200 seeded perturbation grids at ten percent density are stated in the Method section.",
+    "ethics": "No human subjects, animals, personal data or fieldwork were involved; the study is a mathematical computation on explicitly defined objects.",
+    "funding": "No external funding was received for this study.",
+    "license": "This article is distributed under the terms of the Creative Commons Attribution 4.0 International License (CC BY 4.0)."
+  },
+  "discipline": "Mathematics",
+  "equations": [
+    "\\text{classic rule } RL:\\quad \\text{white}\\to\\text{turn right, flip to black};\\qquad \\text{black}\\to\\text{turn left, flip to white}",
+    "\\text{highway:}\\quad \\text{turn}_{t+104}=\\text{turn}_t\\ \\ (t\\ge 9977),\\qquad (x_{t+104},y_{t+104})=(x_t-2,y_t-2)",
+    "\\text{per period:}\\quad 58\\ \\text{right turns},\\quad 46\\ \\text{left turns},\\quad \\Delta\\text{black}=+12",
+    "\\text{census:}\\quad 18\\ \\text{highway}+10\\ \\text{cycle}+22\\ \\text{compact}+74\\ \\text{growing}=124\\ \\text{rules}"
+  ],
+  "keywords": [
+    "Langton's ant",
+    "highway",
+    "generalised ants",
+    "turmites",
+    "cellular automata",
+    "rule census"
+  ],
+  "language": "en",
+  "orcid": "0009-0007-6299-2008",
+  "published_at": "2026-12-27T01:46:09Z",
+  "references": [
+    {
+      "authors": "Langton, C. G.",
+      "database": "elsevier",
+      "doi": "10.1016/0167-2789(86)90237-X",
+      "source": "Physica D: Nonlinear Phenomena",
+      "title": "Studying Artificial Life with Cellular Automata",
+      "url": "https://doi.org/10.1016/0167-2789(86)90237-X",
+      "year": 1986
+    },
+    {
+      "authors": "Gajardo, A.; Lutfalla, V. H.; Rao, M.",
+      "database": "springer",
+      "doi": "10.1007/s11047-025-10018-9",
+      "source": "Natural Computing",
+      "title": "Ants on the Highway",
+      "url": "https://doi.org/10.1007/s11047-025-10018-9",
+      "year": 2025
+    },
+    {
+      "authors": "Lutfalla, V. H.",
+      "database": "arxiv",
+      "doi": "10.48550/arXiv.2505.05426",
+      "source": "arXiv",
+      "title": "Sideways on the Highways",
+      "url": "https://doi.org/10.48550/arXiv.2505.05426",
+      "year": 2025
+    },
+    {
+      "authors": "Bunimovich, L. A.; Troubetzkoy, S. E.",
+      "database": "springer",
+      "doi": "10.1007/BF01049035",
+      "source": "Journal of Statistical Physics",
+      "title": "Recurrence Properties of Lorentz Lattice Gas Cellular Automata",
+      "url": "https://doi.org/10.1007/BF01049035",
+      "year": 1992
+    },
+    {
+      "authors": "Maldonado, D.; Gajardo, A.; Hellouin de Menibus, B.; Moreira, A.",
+      "database": "arxiv",
+      "doi": "10.48550/arXiv.1702.05547",
+      "source": "Journal of Cellular Automata",
+      "title": "Nontrivial Turmites Are Turing-Universal",
+      "url": "https://doi.org/10.48550/arXiv.1702.05547",
+      "year": 2018
+    },
+    {
+      "authors": "Schiff, J. L.",
+      "database": "wiley",
+      "doi": "10.1002/9781118037015",
+      "source": "Wiley",
+      "title": "Cellular Automata: A Discrete View of the World",
+      "url": "https://doi.org/10.1002/9781118037015",
+      "year": 2011
+    },
+    {
+      "authors": "Gajardo, A.; Moreira, A.; Goles, E.",
+      "database": "elsevier",
+      "doi": "10.48550/arXiv.nlin/0306022",
+      "source": "Discrete Applied Mathematics",
+      "title": "Complexity of Langton's Ant",
+      "url": "https://doi.org/10.48550/arXiv.nlin/0306022",
+      "year": 2002
+    },
+    {
+      "authors": "Wolfram, S.",
+      "database": "crossref",
+      "doi": "10.5555/564907",
+      "source": "Wolfram Media",
+      "title": "A New Kind of Science",
+      "url": "https://doi.org/10.5555/564907",
+      "year": 2002
+    }
+  ],
+  "sections": [
+    {
+      "title": "Introduction",
+      "text": "A single ant walks on a square grid. Each cell is white or black. On a white cell, the ant turns right. It flips the cell to black and steps forward. On a black cell, it turns left. It flips the cell to white and steps forward. Nothing else happens. There is no target, no memory beyond the grid and no randomness. Yet the behaviour is startling. The ant first draws a tangled, irregular pattern. After about ten thousand steps, the pattern changes character. The ant begins building a regular diagonal road, called a highway. It then follows that road forever [1].\n\nThis contrast poses the central problem of the subject. How can two local rules produce long disorder and then sudden order? The question is not whether the highway exists for the blank grid. Direct simulation settles that point. The harder question concerns scope. Which starting grids lead to a highway? Which generalised rules produce highways at all? How long can the disordered phase last? A census approach can answer the finite versions of these questions. It can also separate robust behaviour from lucky examples.\n\nGeneralised ants widen the rule space. Cells cycle through k colours instead of two. Each colour carries an instruction to turn left or right. A rule is therefore a word over the alphabet L and R. The classic ant is the word RL, read in colour order. Longer words define turmite-like systems with one internal state. Some build highways. Some grow symmetric patterns. Some wander in expanding chaotic regions. Recent work shows that a single generalised rule can admit many highways. It can even admit infinitely many highways from suitable starting grids [2,3].\n\nTheory gives two anchors. First, the classic ant cannot stay in a bounded region forever. Its trajectory is unbounded from any finite starting pattern. That result rules out eventual confinement. It does not prove that a highway must appear. The highway conjecture, in its broad form, asks whether finite starting patterns always end in highway behaviour. That question remains delicate. Second, generalised ants and turmites are computationally powerful. Nontrivial turmites can simulate universal computation in prepared configurations. Prediction is therefore hard in general. Finite censuses must state their horizon and detection rules honestly [4,5].\n\nThis article reports three linked experiments. The first follows the classic ant from a blank grid for 200000 steps. It records position, black cells, visited cells, bounding box and turn counts. The second censuses every generalised rule with two to six colours. That is 124 rules, each run for 200000 steps from a blank grid. Rules are classified by detected highway, trivial cycle, compact growth or extended growth. The third experiment perturbs the classic ant with random black cells. Two hundred seeded starting grids test whether the highway survives disorder. Together the experiments measure emergence, rarity and robustness.\n\nThe first minutes of a simulation mislead in a useful way. The ant draws loops, blobs and ragged edges. It revisits cells and undoes earlier ink. A viewer expects the mess to continue forever. Then a straight diagonal band begins to form. The band extends cell by cell without breaking. The contrast feels like a phase transition. No parameter changed at the transition. The grid simply reached a configuration that channels the ant. Emergence here means a new regime from unchanged local rules [1].\n\nThat regime has a precise signature. The turn sequence becomes periodic. The ant repeats its local pattern after a fixed shift. Measuring onset, period and drift turns the picture into data. Those three numbers allow comparison across rules and starting grids. Without them, highway claims rest on screenshots. With them, claims can be checked, replicated and refuted. The census below is built on that measurement discipline. Every classification states its horizon and detection rule.\n\nGeneralised rules multiply the possibilities quickly. Two colours give four words. Six colours give sixty-four words. The full census to six colours has 124 rules. Each word is a tiny program. Some programs loop, some grow, some build roads. The space is small enough to exhaust. It is large enough to surprise. Exhaustion matters because examples chosen by hand mislead. Famous rules are famous partly because they behave strikingly. A complete census restores the base rate. It shows how unusual striking behaviour really is [2,3].\n\nPerturbation asks the complementary question. Fix the classic rule and vary the starting grid. Random black cells break the blank symmetry. They may delay the highway, hasten it or redirect it. They might, in principle, prevent it within any practical horizon. Two hundred seeded grids measure the typical outcome. The answer turns out to favour robustness. That result should not be overstated. It covers one noise model at one density and one horizon. It still shifts intuition. Disorder at the start does not imply disorder forever [1,4].\n\nThe article therefore balances rarity against robustness. Across rules, highways are uncommon. Within the classic rule, the highway is sturdy. Both facts are needed for a fair picture. Rarity without robustness would make the classic ant a fragile curiosity. Robustness without rarity would make highways seem inevitable. Together they explain the model's enduring appeal. A specific rule, found by a simple idea, sits in a large space of plainer behaviours. Its ordered fate survives noise that might have destroyed it.\n\nThe contribution is a complete small-rule census with explicit detection criteria. It is novel in covering every rule up to six colours under one protocol. It extends the familiar blank-grid story in two directions. It asks how special the classic rule is among its neighbours. It also asks how sensitive the classic highway is to initial noise. The answers point in opposite directions. Highways are uncommon across rules. The classic highway is nevertheless robust under perturbation. That tension is the main finding. The sections below define the model, the detection method and the evidence."
+    },
+    {
+      "title": "Theoretical Background",
+      "text": "Langton introduced the ant in the context of artificial life. The model is a two-dimensional Turing machine with a moving head. The grid serves as tape, memory and picture at once. Each step reads one symbol, writes another, turns and moves. The classic rule uses two symbols and no internal state beyond direction. Generalised ants use more symbols. Turmites add internal states to the agent as well. The present census keeps one internal state and varies only the colour word. That restriction isolates the effect of the turn word itself [1,6].\n\nA highway is an eventually periodic regime with drift. After some onset step, the turn sequence repeats with a fixed period. The direction also repeats after each period. The position shifts by a fixed nonzero vector. The local pattern around the ant repeats, translated by that vector. The ant therefore lays the same road segment again and again. For the classic ant the period is 104 steps. The drift has components of magnitude two in each coordinate. The road runs diagonally. Its period contains 58 right turns and 46 left turns in the blank-grid run [1,2].\n\nUnboundedness is the first theorem to recall. Bunimovich and Troubetzkoy studied related Lorentz lattice gas automata. Their work underlies the result that the classic ant cannot remain forever in a finite region. A finite pattern cannot trap it in a cycle. This excludes one possible fate. It leaves open wandering growth, spiral growth and highway growth. The distinction matters for classification. A rule with no detected highway at a finite horizon may still be unbounded. It may also enter a highway after the horizon. Census labels must therefore describe detected behaviour, not ultimate fate [4,6].\n\nComputational complexity supplies the second anchor. Gajardo, Moreira and Goles showed that predicting Langton's ant is P-complete in a precise sense. The ant trajectory can encode boolean circuits. Later work proved that nontrivial turmites are Turing-universal. Prepared periodic configurations can simulate arbitrary computation. Those results warn against expecting a simple rule classification. Small words can hide long transients. Behaviour from a blank grid is only one slice of a rule's repertoire. A rule with no blank-grid highway may still build highways from other seeds [7,5].\n\nRecent highway research sharpens that warning. Gajardo, Lutfalla and Rao performed intensive simulations of generalised ants. They found rules with very many possible highways. They proved that the number of highways for a rule need not be bounded. One rule admits infinitely many highways, with periods growing in an arithmetic pattern. Frequencies of different highways can differ by factors near ten million. Lutfalla then exhibited rules with both highway and non-highway asymptotic behaviours. A generalised highway conjecture therefore fails in its naive form. Blank-grid behaviour remains worth censusing, but it is not the whole story [2,3].\n\nSymmetry organises the rule space. Replacing every L by R and every R by L mirrors the plane. Mirror rules have mirrored trajectories and identical periods. Their onset steps and cell counts agree. The census includes both members of each mirror pair. That duplication is a built-in consistency check. Repetition gives another reduction. A word that repeats a shorter word can behave like the shorter rule. Colour cycling then revisits the same instruction pattern. Several detected highways in the census arise exactly this way. Recognising repetitions prevents overcounting genuinely new mechanisms.\n\nDirection is part of the state. The ant carries a heading through every step. Turns rotate that heading by ninety degrees. A periodic turn sequence need not restore the heading. Net rotation over a period must be a whole number of full turns. Otherwise the road direction itself rotates. The detection method therefore checks net turn, not only repetition. Trivial all-right and all-left rules fail this test at period one. They pass at period four with zero drift. That is why they are cycles, not highways. Careful definitions prevent false positives [1,6].\n\nThe grid is memory with geometry. A cell flipped early can redirect the ant much later. Long-range influence travels through the ant's own path. This feedback creates the long transient. It also defeats simple local prediction. Knowing a window around the ant is not enough. The ant may leave and return with a changed heading. Its future then depends on ink laid long ago. Computational complexity results formalise that difficulty. Prediction problems for ants encode circuit evaluation. Small rules can therefore have genuinely hard futures [7,5].\n\nHighway structure has its own theory. A highway is a periodic orbit in a quotient space. Translation by the drift vector identifies successive periods. In that quotient, the ant state repeats exactly. The road pattern is a finite object viewed modulo translation. Recent work constructs rules with many distinct highways. It also constructs rules with infinitely many highways. Periods in those families grow without bound. A census with period cap 2000 cannot see every possible road. It sees roads that appear from a blank grid within the horizon. That scope is explicit in every label [2,3].\n\nMirror symmetry halves the conceptual space. Reflecting the plane swaps left and right turns. It also reflects drift vectors. Periods, onsets and cell counts are preserved. The census still runs both mirror partners. Agreement between partners checks the simulator. Any mismatch would signal a directional bug. No mismatch appeared in the reported quantities. Repetition symmetry is subtler. A repeated word cycles through the same instructions more slowly in colour space. Its trajectory can match the shorter word exactly. Several highway rules in the census are repetitions of this kind.\n\nBalance between left and right turns shapes growth. Strong imbalance tends to curve the ant into a road. One minority turn per colour cycle is enough for the family found here. Balanced words often build symmetric expanding patterns. The classic word RL is balanced and still escapes into a highway. That exception required almost ten thousand steps of transient. Balance is therefore a tendency, not a law. The census quantifies the tendency across all small words. It also preserves the exceptions that make the subject interesting [6,2].\n\nThe word balance also matters. Rules with only left turns or only right turns are trivial. The ant cycles around a two-by-two square with period four. Rules with equal numbers of left and right turns often grow symmetric patterns. Rules with a strong imbalance often build highways quickly. The family with one minority turn is a classic example. Words such as RRL, RRRL and RRRRL enter highways after short transients. The classic word RL is balanced, yet it still builds a highway. Its long disordered phase makes it the interesting exception. Theory frames the census, but only simulation reveals these timings [6,2]."
+    },
+    {
+      "title": "Method",
+      "text": "The method used exact discrete simulation. The grid was unbounded and stored sparsely. Only visited cells occupied memory. Each cell stored its current colour, initially zero. The ant started at the origin, facing north. At each step, the program read the colour under the ant. It applied the turn named by that position in the rule word. It advanced the colour cyclically. It then moved one cell in the new direction. This order of operations was fixed for every run. The classic word RL means right on colour zero and left on colour one.\n\nThe classic experiment ran for 200000 steps from a blank grid. Checkpoints recorded state at 100, 1000, 5000, 9977 and 10000 steps. Later checkpoints used 20000, 50000, 100000 and 200000 steps. Each checkpoint recorded position and direction. It recorded black cells, visited cells and the bounding box. It also recorded cumulative left and right turns. These quantities describe both the disordered phase and the highway phase. Black cells in the classic rule are cells currently in colour one. Visited cells include cells returned to white after earlier visits.\n\nThe rule census covered every word of length two to six over L and R. That gives 4 plus 8 plus 16 plus 32 plus 64 rules. The total is 124 rules. Each rule ran for 200000 steps from a blank grid. The horizon is twenty times the classic onset step. It is long enough to expose short and moderate transients. It cannot exclude very late highways. Classification therefore uses the word detected throughout. A rule labelled growing may still change regime later. One follow-up example below shows exactly that risk.\n\nHighway detection used the turn sequence. The program searched for the smallest period up to 2000 steps. A candidate period had to repeat across a tail window. The window covered at least five periods and at least 1000 steps. The net turn over one period had to be a multiple of four quarter-turns. That condition ensures the direction repeats. Drift was the position change over the final period. Nonzero drift with eventual turn periodicity defined a detected highway. Zero drift defined a cycle. Onset was found by extending the periodic pattern backward. The first index that still fits the period is the reported onset.\n\nRemaining rules were split by spatial extent at the horizon. A rule was called compact when its bounding box stayed within 60 cells in each direction. Otherwise it was called growing. This is an operational label, not a theorem. Compact rules revisit a dense region for a long time. Growing rules spread across a wide region without detected periodicity. Selected rules were rerun for 2000000 steps as a stability check. That follow-up tested whether labels survive a tenfold horizon. It also measured how compact regions expand over longer time.\n\nSparse storage made the unbounded grid practical. A hash table held only visited cells. Each entry stored the current colour. Unvisited cells read as colour zero. The ant could wander thousands of cells from the origin. Memory grew with visited cells, not with bounding box area. At 200000 steps the classic ant had visited 41572 cells. Its bounding box was far larger in area. Sparse storage is therefore essential for highway runs. It also matches the mathematics. Only finitely many cells differ from the initial state at any finite time.\n\nTurn history was stored for every step. That record supports period detection and onset recovery. Position history supports drift measurement. The detector searched periods in increasing order. It returned the smallest period fitting the tail window. Smallest period is the natural convention. Multiples of a true period also fit, but they add no information. The classic highway returns period 104, not 208 or 312. One-minority rules return their minimal periods as well. Reporting minimal periods keeps rules comparable.\n\nOnset recovery extended periodicity backward step by step. The onset is the first index from which the turn sequence follows the period. Earlier turns break the pattern. This definition is purely sequential. It does not require the road to look complete at onset. The ant may still be inside the old disordered region. From onset onward, however, its future turns are already periodic. That is the right notion for a deterministic system. Visual completion lags behind dynamical commitment. Onset 9977 marks commitment, not the first clean picture.\n\nClassification thresholds were fixed before inspection. The horizon was 200000 steps for every rule. The period cap was 2000 steps. The compactness threshold was 60 cells in each direction. Fixing thresholds in advance prevents label shopping. A rule near a threshold is still reported by the same rule. Follow-up runs at 2000000 steps were labelled as follow-ups. They did not overwrite census labels. That separation keeps the census comparable while allowing stability checks. RRLRR is the cautionary example. It changes label only under the longer horizon.\n\nPerturbation seeds used a fixed generator and a fixed density. Ten percent of cells in an eleven-by-eleven square started black. The expected number of initial black cells is about twelve. That is enough ink to break symmetry without flooding the grid. Each seed ran to 60000 steps. The horizon exceeds the largest observed onset, 39971. No seed was censored by the horizon. Median and percentile onsets therefore describe the full sample. A different density or square size could give different timings. The claim is scoped to the stated noise model [6,2].\n\nThe perturbation experiment tested the classic rule under noise. Each seed placed black cells independently in an eleven-by-eleven square. The density was ten percent, centred on the starting cell. Each seeded run began at the origin with a northward heading. Two hundred seeds ran for 60000 steps each. Seeds came from a fixed deterministic generator, so the sample is reproducible. Highway detection used the same period and drift criteria. The analysis recorded onset step and drift direction for every seed. Inclusion was complete. No seed was discarded for slow onset or unusual drift. The sample estimates robustness under this specific noise model only [6,2]."
+    },
+    {
+      "title": "Results and Discussion",
+      "text": "The classic ant begins in disorder and ends in strict order. At 100 steps it has visited 37 cells, with 20 black. At 1000 steps it has visited 217 cells, with 118 black. At 5000 steps it has visited 711 cells, with 344 black. The bounding box then spans 31 cells by 29 cells. Turn counts are irregular, with 2328 left turns and 2672 right turns. Nothing in these summaries announces a road. The pattern looks like a growing stain. That appearance is precisely why the transition surprises observers [1,6].\n\nThe highway begins at step 9977. From that index, the turn sequence is periodic with period 104. Each period drifts by minus two cells in x and minus two cells in y. The ant heads to the southwest in this coordinate convention. Its mirror rule drifts southeast instead. At 20000 steps the ant stands at position minus 210, minus 184. At 100000 steps it stands at minus 1748, minus 1726. At 200000 steps it stands at minus 3672, minus 3644. The bounding box keeps a fixed northeast edge. Growth continues only along the road direction. Order has replaced exploration.\n\nHighway bookkeeping is exact. Each period contains 58 right turns and 46 left turns. The net turn is minus twelve quarter-turns, a multiple of four. Direction therefore repeats after each period. Black cells increase by twelve per period in the highway regime. Between 100000 and 200000 steps, black cells rise from 11108 to 22640. That increase is 11532 over about 962 periods. Visited cells rise by 21149 over the same span. About twenty-two new cells are visited per period. The road is periodic in behaviour, not static in ink. It continually writes fresh cells while repeating its local pattern [2].\n\nTable 1 summarises the rule census. Only 18 of 124 rules show a detected highway from a blank grid. Ten rules are trivial four-cycles. Those are the all-left and all-right words at each length. Twenty-two rules stay compact at the horizon. Seventy-four rules keep growing without detected periodicity. Highways are therefore a minority behaviour. The classic rule belongs to that minority. Its fame rests on a property most small rules do not share. Emergence here is specific, not generic.\n\nThe length breakdown shows no simple march toward order. At two colours, two rules build highways and two cycle trivially. At three colours, two rules build highways, two cycle and four grow. At four colours, four rules build highways and ten grow. At five colours, only two rules build highways, while ten stay compact. At six colours, eight rules build highways, twelve stay compact and forty-two grow. Longer words offer more room for complicated transients. They do not automatically offer more highways. The proportion with detected highways stays near one seventh overall.\n\nDetected highway rules have recognisable structure. The one-minority family appears at every length. RRL enters a period 18 highway at step 39. RRRL enters a period 52 highway at step 79. RRRRL enters a period 68 highway at step 103. RRRRRL enters a period 84 highway at step 127. Mirror words behave identically with reflected drift. Repetitions also appear. RLRL and RLRLRL reproduce the classic period 104 highway. RRLRRL repeats RRL and keeps its period 18 highway. Two six-colour rules, RRRLLL and its mirror, build period 38 highways from step 99. Genuinely new mechanisms are rarer than the raw count suggests [2,3].\n\nCompact and growing rules warn against horizon complacency. Compact five-colour rules end with bounding boxes near 24 to 34 cells. Rerun to 2000000 steps, RRRLL still shows no period up to 5000. Its box grows only to 29 by 30 cells, with 569 nonzero cells. RRLLL reaches a 41 by 41 box with 1093 nonzero cells. These ants densely rework a small region. Growing rules spread much wider. RLR reaches a box of 135 by 102 cells at 200000 steps. At 2000000 steps its box is 272 by 278 cells. It still shows no detected period. LLRR, the symmetric rule, grows a structured pattern without a highway [7,5].\n\nOne follow-up result exposes the limits of any finite census. The five-colour rule RRLRR is labelled growing at 200000 steps. Its bounding box then spans 186 by 184 cells. By 2000000 steps it has entered a period 24 highway. A longer horizon would move it between categories. The census labels are therefore statements about detected behaviour by 200000 steps. They are not proofs of ultimate fate. This caution matches the theory. Universal computation in prepared configurations makes ultimate prediction hard. Blank-grid transients can also exceed any chosen horizon [5,3].\n\nPerturbation results point the other way. All 200 randomly seeded classic ants reach the period 104 highway within 60000 steps. Onset steps range from 265 to 39971. The median onset is 2739.5 steps, far below the blank-grid onset of 9977. The ninetieth percentile is about 12515 steps. Drift directions spread across all four diagonals. Counts are 55, 55, 46 and 44 for the four diagonal directions. Random initial ink usually helps the ant organise sooner. It also chooses the road direction. Robustness and unpredictability coexist in the same experiment.\n\nCheckpoint data show the transient building its own trap. By 5000 steps the ant has visited 711 cells. Only 344 are black at that moment. Almost half the visited cells have been flipped back to white. The ant constantly revises its own writing. By 9977 steps it has visited 1376 cells, with 715 black. The bounding box spans 49 by 45 cells. Then the regime changes. Later growth extends the box in one diagonal direction only. The northeast edge stays fixed forever. A bounded stain becomes an unbounded road.\n\nTurn counts tell the same story in aggregate. At 5000 steps, right turns lead left turns by 344. At 200000 steps, right turns lead by 22640. That lead equals the black cell count, as bookkeeping requires. Each right turn on white creates a black cell. Each left turn on black removes one. The highway period adds twelve net black cells. It also adds twelve net right turns. Ink, turns and drift move in lockstep. These identities cross-check the simulation internally. A counting bug would break them immediately [1,6].\n\nThe census base rate deserves emphasis. Eighteen highway rules out of 124 is about fourteen and a half percent. Removing trivial cycles and repetitions lowers the count of distinct mechanisms. Mirror pairs halve it again conceptually. The genuinely distinct highway behaviours number only a handful. They are the classic road, the one-minority family and the RRRLLL family. Everything else cycles, compacts or grows. Popular accounts that show only highways invert the base rate. The census restores proportion. Most small ants do not build roads from a blank grid.\n\nCompact rules are not failed highways in any simple sense. They rework a dense region for hundreds of thousands of steps. Their bounding boxes grow very slowly. RRRLL expands from 24 by 22 cells at the census horizon to 29 by 30 at ten times the horizon. Nonzero cells number only 569 after 2000000 steps. The ant is busy without being expansive. Such behaviour resembles a slow oscillator with a huge period. No period up to 5000 was detected. Longer periods remain possible. The label compact describes extent, not ultimate fate [7,5].\n\nGrowing rules spread without detected order. RLR is the three-colour example with a long chaotic reputation. Its box reaches 272 by 278 cells after 2000000 steps. Nonzero cells number 34722. No period up to 5000 appears. LLRR grows a symmetric structured pattern instead. Its box reaches 98 by 122 cells at the same horizon. Growth can therefore be chaotic or symmetric. Both kinds lack a detected highway. Lumping them as growing is honest at census resolution. Finer taxonomy would need pattern-level analysis beyond turn periodicity.\n\nPerturbation onset times have a wide spread. The fastest seed organises by step 265. The slowest needs 39971 steps. The median is 2739.5 steps. That spread spans two orders of magnitude. Initial ink usually helps, but occasionally hinders for a long time. Drift direction is nearly balanced across diagonals. No direction is favoured by the symmetric noise model. Robustness of existence coexists with sensitivity of timing and direction. That pairing is typical of emergent order. The fate is stable while its details are not [2,3].\n\nThese results speak to the highway conjecture with appropriate modesty. Every perturbed grid tested reached a highway. That supports the conjecture for the classic rule. It does not prove it for all finite patterns. A single counterexample pattern would refute the universal claim. Recent generalised examples show how such refutations can arise in wider rule spaces. For the classic ant, the census adds frequency and timing evidence. It quantifies how quickly order typically arrives. It also shows which neighbouring rules lack the phenomenon. Both contributions sharpen the open problem [2,3].\n\nHighway periods themselves form a short list. Detected periods are 18, 38, 52, 68, 84 and 104 steps. Every period is even. That parity is forced by the colour cycle and heading restoration. No period below 18 appears except the trivial four-cycle. Short roads need enough steps to shift the pattern diagonally. The classic period 104 is the longest in the census. It also has the longest onset by far. Complexity of road and length of transient travel together here. The most famous highway is also the hardest to reach [4,2].\n\nOnset times separate the families cleanly. One-minority rules organise within 39 to 127 steps. The RRRLLL family organises at step 99. Repetitions of the classic rule inherit its onset of 9977 steps. No other rule shows an onset in the thousands. The transient distribution is therefore bimodal in spirit. Rules either organise almost immediately or, in the classic case, after a long disorder. Intermediate transients are absent from this census. That gap is a finding in its own right. It suggests that long disorder needs a specific balance of turns [6,2].\n\nThe overall picture is a study in contrasts. Across rules, highways are uncommon and often structurally explained. Within the classic rule, the highway is robust under the tested noise. Long disorder does not imply fragility. Short transients in one-minority rules do not imply typicality. The census also shows why detection criteria must be explicit. Period, drift, onset and horizon turn pictures into comparable data. Without those definitions, highway claims cannot be audited. With them, the classic ant takes its proper place. It is a rare rule whose ordered fate survives perturbation [2,8]."
+    },
+    {
+      "title": "Conclusion",
+      "text": "The objective of this study was to measure highway emergence in Langton's ant and in generalised ant rules. The method simulated the classic ant, all 124 rules with two to six colours, and 200 perturbed starting grids. The results show a sharp transition for the classic ant. It enters a period 104 highway at step 9977. Each period drifts by two cells in each coordinate. Only 18 generalised rules show a detected highway from a blank grid. All 200 perturbed classic ants reach the highway. The conclusion is that highways are robust for the classic ant but uncommon across rules. Therefore emergence is a property of specific rules, not of ants in general.\n\nThe census clarifies what makes the classic rule special. Most small rules cycle trivially, stay compact or keep growing. Detected highways often come from one-minority words or repetitions. The classic balanced word is different. It spends almost ten thousand steps in apparent disorder. It then locks into a diagonal road with exact period bookkeeping. Fifty-eight right turns and forty-six left turns repeat every 104 steps. Twelve net black cells are added per period. That precision contrasts with the tangled opening phase. The contrast is measurable, not merely visual.\n\nPerturbation adds the second half of the story. Random black cells do not destroy the classic highway in this sample. They usually shorten the transient. Median onset falls to 2739.5 steps, against 9977 from a blank grid. The road direction varies across all four diagonals. Order is robust, while its orientation and timing remain sensitive. That pairing should guide future claims about the highway conjecture. Evidence from perturbed grids supports robustness. It does not prove that every finite pattern ends in a highway. Finite censuses can measure frequency and timing. They cannot settle a universal statement.\n\nA final caution concerns horizons. Every label in the census carries its time limit. Highway means detected by 200000 steps with period at most 2000. Growing means no such detection, not eternal disorder. Compact means small extent at the horizon, not confinement forever. RRLRR proves that labels can change with longer runs. Honest horizon language keeps the census true. It also invites extension. Longer runs and larger period caps will move some rules. The baseline reported here makes those moves measurable.\n\nThe data are structured for reuse. Classic checkpoints give exact positions and counts. Rule tables give periods, onsets and drifts. Perturbation summaries give onset quantiles and drift counts. A new simulator can be validated against these numbers. A new rule can be placed against the base rate. A new starting pattern can be compared with the perturbation sample. Each reuse depends on explicit protocol. With that protocol, Langton's ant becomes more than a visual marvel. It becomes a measured system with rarity, robustness and timing.\n\nThe period list adds a final perspective. Detected highway periods run from 18 to 104 steps. The classic road has the longest period and the longest transient. Simpler roads form faster and repeat sooner. That ordering feels like a complexity gradient. It is only a census pattern, not a theorem. Still, it guides where to search next. Longer words may hide longer periods and later onsets. The present baseline tells searchers what already exists. Novelty claims for new highways can be checked against it.\n\nFor teaching, the census corrects a common impression. Students meet the classic ant first and assume highways are typical. The base rate says otherwise. Most small rules never build a road from a blank grid. The classic rule is special, and its robustness is earned. Presenting rarity beside robustness gives the honest picture. It also motivates the theory. Unboundedness, complexity and highway constructions each answer part of the puzzle. Simulation census data hold those parts together.\n\nFuture work should extend the census in three directions. Longer horizons would reclassify late highway rules such as RRLRR. Larger colour counts would test whether highway frequency stabilises. Structured starting grids would probe rules with many possible highways. Each extension needs the same explicit detection criteria. Period, drift, onset and horizon must travel with every claim. The contribution of this study is a complete small-rule baseline under one protocol. It extends the blank-grid anecdote into comparative evidence. Langton's ant remains a small rule with an outsized lesson. Local simplicity can hide long disorder, sudden order and genuine rarity at once."
+    }
+  ],
+  "slug": "langton-ant-highway-generalised-ants-rule-census-blank-grid",
+  "tables": [
+    {
+      "caption": "Table 1. Generalised ant rule census from a blank grid, 200000 steps per rule: detected highways, trivial four-cycles, compact rules and growing rules by number of colours k.",
+      "rows": [
+        [
+          "Colours k",
+          "Rules",
+          "Highway detected",
+          "Trivial cycle",
+          "Compact",
+          "Growing",
+          "Highway periods detected"
+        ],
+        [
+          "2",
+          "4",
+          "2",
+          "2",
+          "0",
+          "0",
+          "104"
+        ],
+        [
+          "3",
+          "8",
+          "2",
+          "2",
+          "0",
+          "4",
+          "18"
+        ],
+        [
+          "4",
+          "16",
+          "4",
+          "2",
+          "0",
+          "10",
+          "52, 104"
+        ],
+        [
+          "5",
+          "32",
+          "2",
+          "2",
+          "10",
+          "18",
+          "68"
+        ],
+        [
+          "6",
+          "64",
+          "8",
+          "2",
+          "12",
+          "42",
+          "18, 38, 84, 104"
+        ],
+        [
+          "Total",
+          "124",
+          "18",
+          "10",
+          "22",
+          "74",
+          "18, 38, 52, 68, 84, 104"
+        ]
+      ],
+      "source": "Exact discrete simulation computed for this study for all 124 rule words of length two to six, with highway detection from eventual turn periodicity, repeated direction and nonzero drift."
+    },
+    {
+      "caption": "Table 2. Classic ant (rule RL) from a blank grid: position, black cells, visited cells and bounding box at selected steps, showing the disordered phase and the period 104 highway from onset step 9977 with drift (-2,-2) per period.",
+      "rows": [
+        [
+          "Step",
+          "Position (x,y)",
+          "Black cells",
+          "Visited cells",
+          "Bounding box x",
+          "Bounding box y",
+          "Regime"
+        ],
+        [
+          "100",
+          "(0,2)",
+          "20",
+          "37",
+          "-3 to 3",
+          "-4 to 4",
+          "disordered"
+        ],
+        [
+          "1000",
+          "(8,6)",
+          "118",
+          "217",
+          "-8 to 11",
+          "-6 to 9",
+          "disordered"
+        ],
+        [
+          "5000",
+          "(2,-10)",
+          "344",
+          "711",
+          "-8 to 22",
+          "-12 to 16",
+          "disordered"
+        ],
+        [
+          "9977",
+          "(-15,10)",
+          "715",
+          "1376",
+          "-19 to 29",
+          "-22 to 22",
+          "highway onset"
+        ],
+        [
+          "20000",
+          "(-210,-184)",
+          "1872",
+          "3496",
+          "-211 to 29",
+          "-188 to 22",
+          "highway"
+        ],
+        [
+          "100000",
+          "(-1748,-1726)",
+          "11108",
+          "20423",
+          "-1749 to 29",
+          "-1727 to 22",
+          "highway"
+        ],
+        [
+          "200000",
+          "(-3672,-3644)",
+          "22640",
+          "41572",
+          "-3672 to 29",
+          "-3650 to 22",
+          "highway"
+        ]
+      ],
+      "source": "Exact discrete simulation computed for this study; ant starts at the origin facing north on an initially white grid, turning right on white and left on black."
+    }
+  ],
+  "title": "Langton's ant highway and a census of generalised ant rules"
+}
