@@ -1,0 +1,321 @@
+{
+  "title": "Asking Only the People Already Inside: A Reading Survey at the Municipal Library Door",
+  "slug": "municipal-library-readers-reading-survey-selection-bias-audit-mathematics",
+  "discipline": "Mathematics",
+  "bncc": "EM13MAT102",
+  "journal": "Dragonfly Journal of Mathematics",
+  "author": "Paulo Sérgio de Andrade",
+  "orcid": "0009-0007-6299-2008",
+  "language": "en",
+  "published_at": "2026-12-26T23:55:00Z",
+  "article_type": "theoretical",
+  "abstract": "A town hall poster announces that 77.5 percent of local adults read at least one book every month. The number came from 240 people interviewed at the door of the municipal library, and nobody else was asked. The objective of this audit is to test what such a doorway sample can and cannot say about the whole town. The method is a declared composite scenario with invented counts, recomputed in full, covering the doorway result, its sampling error, visit-frequency weighting, and a sensitivity table for the adults who never enter. The results show a precise estimate of the wrong population: the standard error is only 2.7 percentage points, while the plausible town-wide rate falls between 20.1 and 37.1 percent under stated assumptions about non-visitors. Weighting by inverse visit frequency lowers the visitor estimate itself from 77.5 to 65.3 percent, because frequent visitors are both easier to intercept and more likely to read. The conclusion is that coverage error, not sample size, is the binding constraint here. A defensible redesign interviews a stratified sample of 600 adults drawn from the town register, at a cost of wider intervals and honest ones.",
+  "keywords": [
+    "selection bias",
+    "coverage error",
+    "sampling frame",
+    "inverse-frequency weighting",
+    "sensitivity analysis",
+    "statistical literacy"
+  ],
+  "classification": [
+    "Mathematics Education",
+    "Statistics and Data Interpretation"
+  ],
+  "sections": [
+    {
+      "title": "Introduction",
+      "text": "A poster in a town hall corridor can do quiet mathematical damage. It announces, in large friendly letters, that more than three quarters of the town's adults finish a book each month. The figure sounds like good news about the whole town. It was produced, however, by interviewing 240 people at the door of the municipal library. Nobody who stayed away from the library had any chance of being counted. This article audits that gap between the population named in the headline and the population actually reached by the questionnaire.\n\nThe setting is a declared composite construction, invented for this audit. The town, the library, the interviewers and every count below are fictional, and no real reader was surveyed. What is not fictional is the arithmetic. Every percentage, interval and weighted estimate in the article is recomputed from the stated counts, so a reader with a pencil can check each step. The point of inventing the town is to isolate one mechanism cleanly. That mechanism is selection: the people easiest to ask about reading are the people already inside the building devoted to it.\n\nReading habits are a natural topic for school mathematics. The Brazilian national curriculum expects students to interpret tables and graphs from statistical surveys and to question how samples were obtained [1]. International assessment frameworks make the same demand in a broader language of statistical literacy [2]. Both expectations point at the same skill. A percentage is not just a number; it is a number attached to a defined group, collected in a defined way. When the group quietly changes between data collection and headline, the percentage keeps its precision and loses its meaning.\n\nSurvey methodologists have a name for the doorway problem. Coverage error arises when the sampling frame misses part of the target population, and it does not shrink as the sample grows [3]. Interviewing 2,400 library visitors instead of 240 would narrow the random wobble around 77.5 percent. It would do nothing about the adults who never visit. Their reading habits would remain exactly as unknown as before, only now hidden behind a more impressive sample size. Precision and representativeness are different virtues, and the poster trades on confusing them.\n\nThree questions organise the audit. First, what does the doorway sample actually estimate, and with what random uncertainty? Second, how far can the town-wide rate plausibly lie from the headline, once the unasked majority is made explicit? Third, what would a feasible redesign cost, and what would it buy? The answers are unfashionable but useful. The doorway estimate is internally sound and externally misleading. The town-wide rate is probably less than half the headline. The redesign is neither exotic nor expensive, but it requires leaving the building.\n\nThe article also serves a teaching purpose. Selection bias is often presented as a slogan, and slogans are easy to nod at and hard to use. Here the bias is given a size, a direction and a set of assumptions that can be argued with. Students can dispute the assumed reading rate among non-visitors and watch the conclusion move. They can also see that some conclusions survive every reasonable dispute. That combination, a number that moves and a verdict that does not, is the real lesson of the library door.\n\nThe contribution of this article is a fully recomputed miniature of a very common failure. Its original element is not the warning that doorway samples mislead, which every methods textbook already gives [3]. The advance lies in pricing each layer of the failure separately. Random error, intercept frequency, frame coverage and the unknown non-member rate each receive their own number. A reader can therefore see which layer dominates and which repairs actually help. That layered accounting is what a poster, a press release or a school project usually omits.\n\nThere is also a civic stake. Libraries compete for municipal budgets against roads, clinics and schools. An inflated reading rate can argue, perversely, that the library needs less outreach because the town already reads. A deflated rate from a biased sample could just as easily mislead in the opposite direction. Honest measurement protects the institution it describes. The librarian who insists on sampling the whole town is not undermining the library. She is giving its future budget requests a foundation that survives scrutiny."
+    },
+    {
+      "title": "Theoretical Background",
+      "text": "A statistical survey begins with a target population, the group about which conclusions are wanted. It then needs a sampling frame, a list or procedure that gives members of that population a chance of selection [4]. In the library case the target population is all adults in the town. The frame, in practice, is whoever walks through one door during the interview weeks. The distance between those two sets is where this article lives. Classical sampling theory is built on known, nonzero inclusion probabilities for every member of the target population [5]. Adults who never visit the library have inclusion probability zero. No estimator, however clever, can repair a zero probability after the fact.\n\nKish gave survey designers a vocabulary for these failures long before they became fashionable [6]. He distinguished the population actually sampled from the population about which one wishes to speak, and warned that the two are routinely confused in reporting. The doorway survey samples library visitors during a particular fortnight. The poster speaks about town adults in general. Kish would call the poster a claim about the wrong population, dressed in the arithmetic of the right one. The distinction sounds pedantic until money is allocated on the strength of the poster. A reading programme funded for a town that supposedly already reads is a different programme from one funded for a town that mostly does not.\n\nSelection bias has a formal treatment in econometrics. Heckman showed how estimates distort when the observed sample is selected by a process related to the outcome itself [7]. Library visiting is related to reading in exactly that way. People who read are more likely to enter a library, and people inside a library are more likely to report reading. The selection variable and the outcome variable lean on each other. Berk made the same point for social research more generally, noting that studying only cases that pass a filter can manufacture or erase relationships [8]. A doorway sample does not merely overstate the level of reading. It can also distort comparisons between age groups, neighbourhoods or years, because the filter itself may act differently on each group.\n\nModern data collection has not abolished the problem; it has industrialised it. Meng argued that very large nonprobability datasets can be far less informative than their size suggests, because a tiny selection bias overwhelms the vanishing sampling variance [9]. His paradox fits the library door in miniature. Doubling the doorway interviews halves nothing that matters, because the dominant error is not random. Bradley and colleagues documented the same phenomenon at national scale during the COVID-19 pandemic, when huge online surveys overestimated vaccine uptake because respondents differed systematically from nonrespondents [10]. The library poster is the small-town cousin of those national headlines. In both cases the sample is large, the arithmetic is correct and the population is wrong.\n\nTwo further concepts complete the toolkit. The first is weighting. When some sampled units represent more of the population than others, weights can rebalance the sample, provided the relevant probabilities or population totals are known [4]. Intercept surveys at a venue overrepresent frequent attenders, because a person who visits six times a month is roughly six times as likely to be intercepted as a monthly visitor. Inverse-frequency weighting is the standard correction, and this article applies it below. The second concept is sensitivity analysis. When a quantity cannot be estimated from the data, the honest move is to display conclusions across a range of stated assumptions [3]. The reading rate of non-visitors is such a quantity. The article therefore refuses to name one town-wide rate and instead maps the headline against a table of possibilities.\n\nFinally, the curriculum framing matters. Interpreting a survey means asking who was asked, who could not be asked and who the claim is about [1]. Statistical literacy frameworks treat those questions as core competence, not as optional scepticism [2]. The library door is an ideal training case because the flaw is visible to the naked eye. Nobody needs a formula to see that a library is a strange place to measure a town's reading. The formulas are needed to say how strange, and that is what the rest of the article supplies.\n\nOne more distinction sharpens the analysis: the difference between a sample of people and a sample of visits. A doorway intercept does not draw people with equal probability. It draws visits, and people who generate more visits contribute more chances to be drawn [6]. Statisticians call the resulting distortion length-biased sampling, and it appears wherever units are caught in proportion to their activity. Buses caught at random carry more passengers than the average bus, because fuller buses are caught more often. Library doors catch keener readers for the same reason. Naming the mechanism matters because it points to the repair. If visits are sampled, visit frequency must enter the weights, exactly as this article does with inverse-frequency weighting [4].\n\nNonresponse deserves a parallel warning. Even a perfect frame fails if the people who answer differ from the people who refuse [3]. A town-register survey about reading will still attract keener readers among its respondents, because the topic itself invites the interested. Response rates, follow-up attempts and comparisons between early and late respondents are the usual defences. The doorway survey suffers an extreme version of the same disease. Its nonrespondents include everyone who never came, and no follow-up letter can reach them, because the design never learned their names. Selection at the frame stage is nonresponse with the paperwork removed.\n\nIt is worth stating what selection bias is not. It is not dishonesty, and it is not a small-sample problem. The interviewers in the invented scenario counted correctly, and the division 186 by 240 is beyond reproach. Bias of this kind survives honest counting because it enters before counting begins, at the moment the reachable population is chosen [5]. That is why methodological criticism can sound unfair to practitioners. Their arithmetic is being judged, they feel, when in fact their frame is. The audit format used here tries to keep that distinction visible at every step."
+    },
+    {
+      "title": "Approach",
+      "text": "The scenario is invented and declared as such. A town has 12,000 adults. The municipal library has 1,800 registered adult members, exactly 15.0 percent of the adult population. During two weeks, interviewers stationed at the library entrance approach departing visitors and complete 240 interviews. Each respondent reports how many books they finished in the previous month. A respondent counts as a monthly reader if the answer is at least one. Of the 240 respondents, 186 report at least one book, which is the 77.5 percent on the poster.\n\nThe invented microdata are summarised in three cross-tabulations, all consistent with the same totals. By books finished, the counts are 54 people at zero, 48 at one, 42 at two, 36 at three, 24 at four and 36 at five or more. By visit frequency, 96 respondents visit at least weekly, 84 visit about monthly and 60 visit rarely, with monthly readers numbering 88, 63 and 35 in those groups. By timing, 90 interviews happen on Saturdays, with 63 readers, and 150 on weekdays, with 123 readers. By age, the groups 18 to 29, 30 to 49 and 50 or older contribute 70, 80 and 90 respondents, with 49, 64 and 73 readers. Every split sums to 240 respondents and 186 readers, so the tables describe one coherent fictional dataset rather than several convenient ones.\n\nFour computations structure the audit. The first treats the doorway sample on its own terms, computing the reader share, the distribution of books finished and a standard error for the share. The second applies inverse visit-frequency weights, using assumed visit rates of six, two and one half visits per month for the three frequency groups. The third builds the sensitivity table for the town, combining the doorway rate for the 15 percent who are members with assumed rates for the 85 percent who are not. The fourth designs a replacement survey, a stratified sample of 600 adults from the town register, and prices its precision honestly.\n\nTwo conventions deserve stating before the numbers arrive. The category five or more books is scored as six when a mean is computed, which slightly understates heavy readers and is declared wherever used. Percentages are rounded to one decimal place, while the underlying counts remain integers, so small rounding differences may appear when a reader recomputes from the printed percentages. Neither convention affects any conclusion. The standard error uses the textbook formula for a proportion, the square root of p times one minus p, divided by n [5]. That formula assumes simple random sampling, which the doorway sample is not. It is used here as a best-case measure of random noise, the uncertainty the poster would face even if its frame were perfect.\n\nThe audit deliberately avoids inventing a true town-wide rate. No hidden ground truth waits at the end to vindicate one assumption. Instead, the sensitivity table shows which conclusions hold across the whole plausible range and which depend on a guess. This restraint mirrors good survey practice, where unidentifiable quantities are bounded and displayed rather than silently assumed [3]. The fictional town thus teaches a real discipline. Say what the data estimate, say what they cannot, and show the price of every bridge built between the two.\n\nThe procedure follows five explicit steps, so that a student can repeat the analysis on another invented town. Step one defines the target population, the frame actually used and the inclusion probabilities each group faced. Step two summarises the doorway data as frequency tables and computes centre, spread and the standard error. Step three applies the selection correction that the data allow, namely inverse visit-frequency weighting, and reports the effective sample size. Step four handles the quantity the data cannot identify, the non-member reading rate, through a sensitivity analysis over a stated range. Step five compares the original design with a probability sample from the town register, using the same precision criteria for both.\n\nSelection criteria for the sensitivity range were fixed before computing the table. The lower bound of 5 percent assumes non-members almost never finish books, which is surely too harsh. The upper bound of 40 percent assumes they read at more than half the visitor rate, which is surely generous. The interior values step by five points so that interpolation is easy. This protocol prevents the common trick of choosing assumptions after seeing which conclusion they produce. The data source for every count is the declared invented scenario itself, and no external dataset is smuggled in. Where the article compares designs, the comparison holds the questionnaire, the month and the definition of a monthly reader constant. Only the frame and the selection procedure change, which isolates the effect under study.\n\nA short note on rounding and reproducibility closes the method. Counts are exact integers by construction. Percentages in the text are rounded to one decimal, and weighted counts to one decimal as well. A reader recomputing from the printed counts will match every figure in the tables. A reader recomputing from the rounded percentages may differ in the second decimal, which changes nothing. Declaring these conventions is part of the method, because an audit that cannot be recomputed is only an opinion with numbers attached."
+    },
+    {
+      "title": "Development and Discussion",
+      "text": "Start with what the doorway sample does estimate. Among the 240 intercepted visitors, 186 read at least one book in the previous month, a share of 77.5 percent. The distribution of books finished has its mode at zero, with 54 people, or 22.5 percent, finishing nothing despite having just visited a library. The cumulative counts reach 102 people at one book or fewer and 144 at two or fewer, so the median visitor finished two books. Scoring the open top category as six, the total is 552 books, a mean of 2.30 books per visitor and 2.97 per monthly reader. The mean sits above the median because a minority of heavy readers pulls it upward. Even inside the library, then, reading is unevenly spread, and the single headline share hides that shape.\n\nThe random uncertainty around 77.5 percent is small. The standard error is the square root of 0.775 times 0.225 divided by 240, which equals 2.70 percentage points. A conventional 95 percent interval runs from about 72.2 to 82.8 percent. If the only problem were random noise, the poster would be defensible, since even the lower end describes a strongly reading population. But the interval answers a narrow question. It describes how much the share might wobble if the same doorway procedure were repeated on similar visitors. It says nothing about the 85 percent of adults who are not library members, and nothing about members who stayed home during the interview weeks. A narrow interval around the wrong quantity is not accuracy. It is confidence misaddressed, like a correctly addressed letter to the wrong house.\n\nThe first crack in the headline appears inside the sample itself. Frequent visitors are easier to intercept, and they read more. Among the 96 respondents who visit at least weekly, 88 are monthly readers, a share of 91.7 percent. Among the 84 monthly visitors, 63 read, exactly 75.0 percent. Among the 60 rare visitors, only 35 read, a share of 58.3 percent. The doorway therefore oversamples precisely the group with the highest reading rate. This is the venue-intercept version of the selection mechanism Heckman formalised, where the chance of observation rises with the outcome [7]. Even if every adult in town visited the library sometimes, the doorway sample would still lean toward the keen.\n\nInverse-frequency weighting corrects that lean, under stated assumptions. Suppose weekly visitors actually come six times a month, monthly visitors twice and rare visitors once every two months. Weighting each respondent by the inverse of their visit rate gives group weights of one sixth, one half and two. The weighted reader count is 88 divided by 6, plus 63 divided by 2, plus 35 times 2, totalling about 116.2. The weighted sample size is 96 divided by 6, plus 84 divided by 2, plus 60 times 2, totalling 178. The weighted reader share among visitors is therefore 65.3 percent, a full 12.2 points below the poster. Weighting also costs precision, since unequal weights waste information [4]. The effective sample size falls from 240 to about 120, so the honest visitor estimate is both lower and less certain than the headline suggests.\n\nTiming and age splits add texture without changing the verdict. Saturday respondents read less than weekday respondents, 70.0 percent against 82.0 percent, plausibly because Saturday visits include errands, children and computer use. A survey run only on Saturdays would have produced a lower headline, and one run only on weekday mornings a higher one, without any change in the town. Age differences are milder: 70.0 percent for ages 18 to 29, 80.0 percent for ages 30 to 49 and 81.1 percent for ages 50 and older. Berk's warning applies here, because these comparisons are made inside the filter [8]. Young adults who visit libraries may be unusually bookish compared with young adults in general, so the age gradient at the door need not match the age gradient in the town.\n\nNow make the unasked majority explicit. Library members are 15.0 percent of the 12,000 adults, leaving 10,200 non-members about whom the survey says nothing. Grant the poster its best case and assume members read at the doorway rate of 77.5 percent. The town-wide rate then depends entirely on the unknown non-member rate. If non-members read at 5 percent, the town rate is 15.9 percent. At 10 percent it is 20.1 percent, at 15 percent it is 24.4 percent, and at 20 percent it is 28.6 percent. Even at a generous 30 percent, the town rate reaches only 37.1 percent, and at 40 percent, which would make non-members surprisingly literary, it reaches 45.6 percent. Under every entry in the table, the poster overstates town reading by a factor between 1.7 and 4.9. At the middle assumption of 20 percent, the headline implies 9,300 monthly readers in town, while the sensitivity estimate implies about 3,435. The gap is not a rounding issue. It is several thousand imaginary readers.\n\nNotice what the sensitivity table does to the burden of proof. The poster implicitly assumes that non-members read at 77.5 percent, the same rate as intercepted visitors. That is the one assumption nobody would defend out loud, yet it is baked into the headline. Displaying the table forces the assumption into the open, where it can be challenged with local knowledge [3]. A librarian might argue that many non-members borrow through family cards or read e-books, pushing the rate toward 30 percent. A teacher might argue the opposite. Either way, the argument now happens over a visible parameter instead of inside an invisible one. That visibility is the main product of the audit.\n\nBias dwarfs variance in this design, and the comparison can be quantified. Take the middle sensitivity value, a town rate of 28.6 percent, as a working truth. The poster's bias is then 48.9 percentage points, roughly eighteen times the standard error of 2.70 points. Meng's paradox is exactly this arithmetic: when bias dominates, larger samples mostly produce narrower intervals around the wrong number [9]. Quadrupling the doorway interviews to 960 would halve the standard error to about 1.35 points and leave the 48.9-point bias untouched. The poster would look more scientific and be exactly as wrong. Bradley and colleagues found the same pattern in pandemic surveys, where millions of responses could not compensate for who chose to respond [10]. Sample size is a remedy for randomness, not for selection.\n\nA defensible redesign starts from the town register rather than the library door. Draw a stratified random sample of 600 adults, with strata for library membership, so that about 90 members and 510 non-members are interviewed in proportion to their population shares [6]. Contact them at home, by phone or by post, with follow-up for nonrespondents, since nonresponse is selection wearing another coat [3]. If the true town rate is near 30 percent, the standard error of the overall estimate is about 1.87 percentage points, giving a 95 percent margin near 3.7 points. That interval is wider than the poster's, and it is worth incomparably more, because it is centred on the town rather than on the doorway. For a margin of 3 points at a rate near 30 percent, the required sample is about 897 adults. For a margin of 5 points under the worst-case rate of 50 percent, about 385 adults suffice. These are ordinary municipal survey sizes, not research-institute luxuries.\n\nThe redesign also changes what can be said. With members and non-members both sampled, the town can estimate each group's rate and compare them honestly. It can ask non-members why they stay away, which is the actionable question for a library service. It can repeat the survey yearly and measure change, because the frame stays fixed while the town moves. None of these uses is available from the doorway data, however carefully weighted. Weighting repaired the visitor estimate, bringing 77.5 down to 65.3 percent, but no weight can manufacture information about people with zero chance of selection [5]. The boundary of the method is the boundary of the frame.\n\nFor teaching, the case compresses several curriculum ideas into one poster [1]. Students compute a proportion, a median and a mean from a frequency table. They meet the standard error as a measure of wobble, then watch it become irrelevant next to bias. They practise weighting with a concrete story about frequent visitors. They build a sensitivity table and argue about which row deserves belief. Statistical literacy frameworks ask for exactly this movement from computation to judgement [2]. The mathematics is elementary throughout. The discipline lies in refusing to let elementary mathematics speak for a population it never met.\n\nThe findings can be summarised as a ranking of errors, and the ranking is the result that matters most. Random sampling error contributes about 2.7 percentage points of uncertainty. Intercept frequency contributes a 12.2-point inflation, from 65.3 to 77.5 percent, inside the visitor population itself. Frame coverage contributes the largest share, roughly 37 points between the weighted visitor estimate and the middle town estimate of 28.6 percent. Evidence of this ordering is visible in every table: each correction moves the number further than the previous one. A design conversation that starts with sample size is therefore starting at the smallest term. The evidence indicates that money spent enlarging the doorway sample buys the least valuable improvement available.\n\nConsider, as a counterfactual, a poster produced by the same team at a different venue. Interviewers at a bookshop door would find an even keener crowd. Interviewers at a bus station would find a broader cross-section, though still not the town. Interviewers outside a football stadium on match day would find yet another slice, skewed by age and sex. Each venue would generate its own confident percentage, and the percentages would disagree wildly. That disagreement is diagnostic. When the answer depends on where you stand, you are measuring the standing place. A probability sample from the register is, in essence, a way of standing everywhere at once, in proportion to population [6].\n\nThe age and timing splits also demonstrate how selection can bend comparisons, not only levels. Saturday visitors read less than weekday visitors, but that gap mixes two effects: who comes on Saturday, and what Saturday visits are for. A manager who shifted opening hours based on the Saturday figure alone would be acting on a composition effect. Likewise, the mild age gradient at the door could hide a steep gradient in the town, if young non-visitors read far less than young visitors while older residents visit regardless of reading. Berk's analysis shows that such distortions need no malice and no arithmetic error [8]. They are the predictable geometry of studying a filtered subset. Any subgroup claim from doorway data should therefore carry a warning label at least as large as the claim.\n\nWhat would change the verdict? Three kinds of evidence could rehabilitate the poster, and none is present. First, if library membership covered most adults, say 80 percent rather than 15, the unasked remainder would be too small to drag the town rate far from the visitor rate. Second, if non-members were known from another source to read at similar rates, the sensitivity table would collapse to its top rows. Third, if the poster had claimed only what was measured, speaking of visitors rather than adults, no bias would exist at all. The third repair costs nothing and is available immediately. Relabelling the poster to describe intercepted visitors would make it true, though less exciting. Excitement, in survey reporting, is often the visible symptom of an invisible frame problem.\n\nThere is a final, quieter implication for how towns talk about culture. A doorway percentage flatters the already served and erases the unserved from the record. The 10,200 non-members in the invented town include, presumably, shift workers, carers, people with low literacy and people who simply never formed the habit. A measurement system that cannot see them cannot plan for them. Sampling the whole town is therefore not only a statistical correction. It is a decision about whose behaviour counts as the town's behaviour. Mathematics cannot make that decision, but it can expose when the decision has been made by default, at a door, by whoever happened to walk through it.\n\nOne practical safeguard deserves emphasis because it is cheap enough for any school, association or town hall. Every reported percentage should travel with three companions: the number interviewed, the place and period of interviewing, and the population the claim describes. Had the poster carried those companions, its own text would have exposed the mismatch before any audit. Readers are remarkably good at spotting a doorway sample when the doorway is named. They are remarkably bad at suspecting one when only a percentage is shown. Transparency about the frame is therefore not bureaucratic decoration. It is the difference between a statistic that informs and a statistic that merely decorates a wall, and it costs one extra line of print.\n"
+    },
+    {
+      "title": "Conclusion",
+      "text": "The library door survey measured its visitors competently and described its town falsely. Among 240 intercepted visitors, 77.5 percent had finished a book in the previous month, with a standard error of only 2.70 percentage points. Correcting for the overrepresentation of frequent visitors lowers the visitor estimate to 65.3 percent. Extending the estimate to all 12,000 adults requires an assumption about the 85 percent who are not members, and under plausible assumptions the town-wide rate lies between about 20 and 37 percent. The poster's 77.5 percent therefore overstates town reading by a factor of roughly two to four.\n\nThe general lesson travels well beyond libraries. Whenever data are collected where the keen, the healthy, the satisfied or the already converted gather, the resulting percentage describes the gathering place before it describes the public. Larger samples, narrower intervals and tidier posters do not fix that mismatch. Only a frame that gives everyone a chance of selection can do so, and the price of such a frame is usually modest: a few hundred interviews, drawn from a register, with honest follow-up.\n\nThe invented town thus leaves a practical rule for reading any headline percentage. Ask who could not possibly have been counted. If that group is large and likely different, treat the headline as a description of the doorway, not of the town. The mathematics of surveys begins, as this audit has tried to show, not with the percentage but with the door.\n\nFor classroom use, the case needs only the poster, the three tables and a willingness to argue about the sensitivity rows. Students who defend a row must say what they believe about people they have never met, which is the honest core of survey inference. Students who propose a better design must price it in interviews and margins of error. Both exercises extend the curriculum's demand that tables and graphs be read critically rather than merely read [1]. The library door, invented here, stands for every convenient doorway where a population is quietly replaced by its most reachable members."
+    }
+  ],
+  "tables": [
+    {
+      "caption": "Declared invented doorway survey: books finished in the previous month, 240 intercepted library visitors.",
+      "source": "Invented scenario and calculations stated in this article.",
+      "rows": [
+        [
+          "Books finished",
+          "Visitors",
+          "Share (%)",
+          "Cumulative visitors",
+          "Cumulative share (%)"
+        ],
+        [
+          "0",
+          "54",
+          "22.5",
+          "54",
+          "22.5"
+        ],
+        [
+          "1",
+          "48",
+          "20.0",
+          "102",
+          "42.5"
+        ],
+        [
+          "2",
+          "42",
+          "17.5",
+          "144",
+          "60.0"
+        ],
+        [
+          "3",
+          "36",
+          "15.0",
+          "180",
+          "75.0"
+        ],
+        [
+          "4",
+          "24",
+          "10.0",
+          "204",
+          "85.0"
+        ],
+        [
+          "5 or more",
+          "36",
+          "15.0",
+          "240",
+          "100.0"
+        ]
+      ]
+    },
+    {
+      "caption": "Monthly readers by visit frequency, with inverse-frequency weighting of the visitor estimate.",
+      "source": "Invented scenario and calculations stated in this article.",
+      "rows": [
+        [
+          "Visit frequency",
+          "Respondents",
+          "Monthly readers",
+          "Reader share (%)",
+          "Assumed visits per month"
+        ],
+        [
+          "At least weekly",
+          "96",
+          "88",
+          "91.7",
+          "6"
+        ],
+        [
+          "About monthly",
+          "84",
+          "63",
+          "75.0",
+          "2"
+        ],
+        [
+          "Rarely",
+          "60",
+          "35",
+          "58.3",
+          "0.5"
+        ],
+        [
+          "All intercepted",
+          "240",
+          "186",
+          "77.5",
+          "-"
+        ],
+        [
+          "Weighted estimate",
+          "178 effective weight",
+          "116.2 weighted",
+          "65.3",
+          "-"
+        ]
+      ]
+    },
+    {
+      "caption": "Sensitivity of the town-wide monthly reader rate to the unknown rate among non-members (members are 15.0 percent of 12,000 adults, assumed to read at 77.5 percent).",
+      "source": "Invented scenario and calculations stated in this article.",
+      "rows": [
+        [
+          "Assumed non-member rate (%)",
+          "Town-wide rate (%)",
+          "Implied monthly readers",
+          "Poster overstatement factor"
+        ],
+        [
+          "5",
+          "15.9",
+          "1,905",
+          "4.9"
+        ],
+        [
+          "10",
+          "20.1",
+          "2,415",
+          "3.9"
+        ],
+        [
+          "15",
+          "24.4",
+          "2,925",
+          "3.2"
+        ],
+        [
+          "20",
+          "28.6",
+          "3,435",
+          "2.7"
+        ],
+        [
+          "25",
+          "32.9",
+          "3,945",
+          "2.4"
+        ],
+        [
+          "30",
+          "37.1",
+          "4,455",
+          "2.1"
+        ],
+        [
+          "40",
+          "45.6",
+          "5,475",
+          "1.7"
+        ]
+      ]
+    }
+  ],
+  "equations": [
+    "Doorway reader share: 186 / 240 = 0.775, or 77.5 percent",
+    "Standard error: sqrt(0.775 x 0.225 / 240) = 0.0270, or 2.70 percentage points",
+    "Mean books per visitor: 552 / 240 = 2.30, scoring five or more as six",
+    "Weighted reader share: (88/6 + 63/2 + 35x2) / (96/6 + 84/2 + 60x2) = 116.2 / 178 = 65.3 percent",
+    "Town-wide rate: 0.15 x 0.775 + 0.85 x r, where r is the unknown non-member rate",
+    "Middle sensitivity case: 0.15 x 0.775 + 0.85 x 0.20 = 0.286, or 28.6 percent",
+    "Bias against standard error: 48.9 / 2.70 = about 18 standard errors",
+    "Sample for a 3-point margin near 30 percent: 1.96^2 x 0.30 x 0.70 / 0.03^2 = about 897 adults"
+  ],
+  "references": [
+    {
+      "authors": "Brasil. Ministério da Educação",
+      "year": 2018,
+      "title": "Base Nacional Comum Curricular",
+      "source": "Ministério da Educação",
+      "database": "mec",
+      "source_site": "https://www.gov.br/mec/",
+      "url": "https://www.gov.br/mec/"
+    },
+    {
+      "authors": "OECD",
+      "year": 2023,
+      "title": "PISA 2022 Assessment and Analytical Framework",
+      "source": "OECD Publishing",
+      "database": "oecd",
+      "source_site": "https://www.oecd.org/",
+      "url": "https://doi.org/10.1787/dfe0bf9c-en",
+      "doi": "10.1787/dfe0bf9c-en"
+    },
+    {
+      "authors": "Groves, R. M.; Fowler, F. J.; Couper, M. P.; Lepkowski, J. M.; Singer, E.; Tourangeau, R.",
+      "year": 2009,
+      "title": "Survey Methodology",
+      "source": "Wiley",
+      "database": "wiley",
+      "source_site": "https://www.wiley.com/",
+      "url": "https://www.wiley.com/en-us/Survey+Methodology%2C+2nd+Edition-p-9780470465462"
+    },
+    {
+      "authors": "Lohr, S. L.",
+      "year": 2022,
+      "title": "Sampling: Design and Analysis",
+      "source": "CRC Press",
+      "database": "taylor francis",
+      "source_site": "https://www.tandfonline.com/",
+      "url": "https://www.routledge.com/Sampling-Design-and-Analysis/Lohr/p/book/9780367279509"
+    },
+    {
+      "authors": "Cochran, W. G.",
+      "year": 1977,
+      "title": "Sampling Techniques",
+      "source": "Wiley",
+      "database": "wiley",
+      "source_site": "https://www.wiley.com/",
+      "url": "https://www.wiley.com/en-us/Sampling+Techniques%2C+3rd+Edition-p-9780471162407"
+    },
+    {
+      "authors": "Kish, L.",
+      "year": 1965,
+      "title": "Survey Sampling",
+      "source": "Wiley",
+      "database": "wiley",
+      "source_site": "https://www.wiley.com/",
+      "url": "https://www.wiley.com/en-us/Survey+Sampling-p-9780471109495"
+    },
+    {
+      "authors": "Heckman, J. J.",
+      "year": 1979,
+      "title": "Sample Selection Bias as a Specification Error",
+      "source": "Econometrica",
+      "database": "wiley",
+      "source_site": "https://onlinelibrary.wiley.com/",
+      "url": "https://doi.org/10.2307/1912352",
+      "doi": "10.2307/1912352"
+    },
+    {
+      "authors": "Berk, R. A.",
+      "year": 1983,
+      "title": "An Introduction to Sample Selection Bias in Sociological Data",
+      "source": "American Sociological Review",
+      "database": "sage journals",
+      "source_site": "https://journals.sagepub.com/",
+      "url": "https://doi.org/10.2307/2095230",
+      "doi": "10.2307/2095230"
+    },
+    {
+      "authors": "Meng, X.-L.",
+      "year": 2018,
+      "title": "Statistical Paradises and Paradoxes in Big Data (I): Law of Large Populations, Big Data Paradox, and the 2016 US Presidential Election",
+      "source": "Annals of Applied Statistics",
+      "database": "project euclid",
+      "source_site": "https://projecteuclid.org/",
+      "url": "https://doi.org/10.1214/18-AOAS1161SF",
+      "doi": "10.1214/18-AOAS1161SF"
+    },
+    {
+      "authors": "Bradley, V. C.; Kuriwaki, S.; Isakov, M.; Sejdinovic, D.; Meng, X.-L.; Flaxman, S.",
+      "year": 2021,
+      "title": "Unrepresentative Big Surveys Significantly Overestimated US Vaccine Uptake",
+      "source": "Nature",
+      "database": "nature",
+      "source_site": "https://www.nature.com/",
+      "url": "https://doi.org/10.1038/s41586-021-04198-4",
+      "doi": "10.1038/s41586-021-04198-4"
+    }
+  ],
+  "declarations": {
+    "ethics": "No human participants, animals or personal data were involved; the town, library, interviewers and all counts are a declared composite construction invented for this audit, and no real town, library or reader was studied.",
+    "funding": "No external funding was received for this article.",
+    "conflict_of_interest": "The author declares no conflict of interest.",
+    "data_availability": "All sources used are cited in the reference list and are publicly available; the invented scenario counts and every recomputation are stated in the article itself.",
+    "author_contributions": "The author conceived the audit, constructed the declared composite scenario, performed all calculations and wrote the article.",
+    "license": "This article is published under the Creative Commons Attribution 4.0 International license (CC BY 4.0)."
+  }
+}
