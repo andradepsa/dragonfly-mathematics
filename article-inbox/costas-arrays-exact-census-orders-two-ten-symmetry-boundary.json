@@ -1,0 +1,269 @@
+{
+  "abstract": "The objective of this study is to enumerate Costas arrays exactly for orders two through ten and to describe their symmetry and boundary structure. The method is row by row backtracking that inserts displacement vectors incrementally and rejects any repeated vector, followed by independent verification from the definition. The result is a complete census: counts rise irregularly from 2 to 2160, while density among all permutations falls to about 0.000595 at order ten. Most arrays lie in full dihedral orbits of size eight, half size orbits become proportionally rare, and central first entries are strongly favoured over corner first entries. Orders one below a prime are comparatively rich, consistent with Welch construction theory. The conclusion is that exact small order data provide a reproducible calibration baseline for search algorithms and heuristics, while also showing how arithmetic structure and boundary geometry shape the class before asymptotic questions begin. Search tree sizes, endpoint behaviour and orbit fingerprints are reported alongside the totals so that restricted searches can be audited against complete boundary counts at every order.",
+  "article_type": "research",
+  "author": "Paulo Sérgio de Andrade",
+  "declarations": {
+    "author_contributions": "The author designed the enumeration, performed the computation, verified the counts and wrote the article.",
+    "conflict_of_interest": "The author declares no conflict of interest.",
+    "data_availability": "All counts are reproducible from the backtracking method described in the Method section.",
+    "ethics": "No human subject data were collected; this study is a mathematical investigation based on exact computation and published theory.",
+    "funding": "This research received no external funding.",
+    "license": "This article is licensed under CC BY 4.0."
+  },
+  "discipline": "Mathematics",
+  "equations": [
+    "p\\ \\mathrm{Costas}\\iff \\forall d\\ge1,\\ i\\mapsto p(i+d)-p(i)\\ \\mathrm{is\\ injective}",
+    "C(10)=2160,\\qquad C(10)/10!\\approx 0.000595",
+    "|\\mathrm{Orb}(p)|\\in\\{4,8\\}\\quad (2\\le n\\le 10)"
+  ],
+  "keywords": [
+    "Costas arrays",
+    "displacement vectors",
+    "exact enumeration",
+    "dihedral orbits",
+    "Welch construction",
+    "boundary bias"
+  ],
+  "language": "en",
+  "orcid": "0009-0007-6299-2008",
+  "published_at": "2026-12-27T00:18:42Z",
+  "references": [
+    {
+      "authors": "Costas, J. P.",
+      "doi": "10.1109/PROC.1984.12967",
+      "source": "Proceedings of the IEEE",
+      "title": "A study of a class of detection waveforms having nearly ideal range-Doppler ambiguity properties",
+      "year": 1984
+    },
+    {
+      "authors": "Golomb, S. W.; Taylor, H.",
+      "doi": "10.1109/PROC.1984.12990",
+      "source": "Proceedings of the IEEE",
+      "title": "Constructions and properties of Costas arrays",
+      "year": 1984
+    },
+    {
+      "authors": "Stanley, R. P.",
+      "database": "cambridge university press",
+      "doi": "10.1017/CBO9781139050613",
+      "source": "Cambridge University Press",
+      "title": "Enumerative Combinatorics, Volume 1",
+      "year": 2012
+    },
+    {
+      "authors": "Flajolet, P.; Sedgewick, R.",
+      "database": "cambridge university press",
+      "doi": "10.1017/CBO9780511804099",
+      "source": "Cambridge University Press",
+      "title": "Analytic Combinatorics",
+      "year": 2009
+    },
+    {
+      "authors": "Pemantle, R.; Wilson, M. C.",
+      "database": "cambridge university press",
+      "doi": "10.1017/CBO9781139092255",
+      "source": "Cambridge University Press",
+      "title": "Analytic Combinatorics in Several Variables",
+      "year": 2013
+    },
+    {
+      "authors": "Gomez-Perez, D.; Winterhof, A.",
+      "database": "arxiv",
+      "source": "arXiv",
+      "title": "A note on the cross-correlation of Costas permutations",
+      "url": "https://arxiv.org/abs/2006.12820",
+      "year": 2020
+    },
+    {
+      "authors": "Rubio, I.; Torres, J.",
+      "database": "arxiv",
+      "source": "arXiv",
+      "title": "Circular Costas maps: a multidimensional analog of circular Costas sequences",
+      "url": "https://arxiv.org/abs/2210.16661",
+      "year": 2022
+    },
+    {
+      "authors": "Golomb, S. W.; Gong, G.",
+      "database": "cambridge university press",
+      "doi": "10.1017/CBO9780511546692",
+      "source": "Cambridge University Press",
+      "title": "Signal Design for Good Correlation: For Wireless Communication, Cryptography, and Radar",
+      "year": 2005
+    },
+    {
+      "authors": "Lidl, R.; Niederreiter, H.",
+      "database": "cambridge university press",
+      "doi": "10.1017/CBO9780511525926",
+      "source": "Cambridge University Press",
+      "title": "Finite Fields",
+      "year": 1997
+    }
+  ],
+  "sections": [
+    {
+      "title": "Introduction",
+      "text": "A Costas array of order n is a permutation pattern with a severe geometric restriction. Place one dot in each row and each column of an n by n board. For every pair of dots, record the displacement vector joining them. The array is Costas when no displacement vector occurs twice. Equivalently, a permutation p of 0 through n minus 1 is Costas when, for each fixed row separation d, the differences p(i+d) minus p(i) are all distinct. The condition is local in appearance and global in effect. Changing one entry can create a repeated vector between rows far apart. That tension explains why simple permutations usually fail and why enumeration becomes difficult so quickly.\n\nThe problem came from sonar and radar waveform design, not from pure combinatorics. John Costas proposed frequency hopping patterns whose ambiguity function has a single sharp peak [1]. A repeated displacement would produce a secondary peak. It would confuse delay with Doppler shift and weaken detection. Golomb and Taylor then developed the algebraic constructions and the basic theory [2]. Their work turned an engineering requirement into a lasting combinatorial object. Modern treatments still begin with that signal interpretation before turning to finite fields [3][4].\n\nThe central question of this article is elementary to state. How many Costas permutations exist for small orders, and how are they distributed under symmetry and boundary position? The gap addressed here is not existence for large orders. Algebraic constructions already give infinite families at special orders. The gap is a transparent exact census, with every count checked by an independent vector test, for orders two through ten. Such a census gives a baseline against which heuristic searches and probabilistic estimates can be judged. It also shows how rapidly the Costas condition thins the set of all permutations.\n\nThe counts obtained are 2, 4, 12, 40, 116, 200, 444, 760 and 2160 for orders two through ten. The sequence is not monotone in any simple ratio sense. Order seven has only 200 arrays, fewer than twice the 116 at order six. Order ten jumps to 2160, almost triple the 760 at order nine. These irregularities are familiar in the subject. They reflect arithmetic structure, especially the availability of finite field constructions, rather than smooth growth. A census that reports only totals would hide that point. Symmetry orbits and first entry distributions expose more of the structure.\n\nThree findings organise the discussion. First, density among all permutations falls from one half at order four to about 0.000595 at order ten. Second, most arrays lie in full dihedral orbits of size eight, but a persistent minority have orbit size four. Third, central first entries become increasingly favoured as order grows. At order ten, a first entry of 4 or 5 occurs 285 times each. A corner first entry of 0 or 9 occurs only 132 times each. The boundary is therefore not neutral, even though the defining condition looks symmetric.\n\nThe contribution is a reproducible exact enumeration with structural statistics, not a new construction. Novel claims about large orders would require different methods. The value here is precision at small orders and a clear account of what the numbers mean. Exact small cases discipline intuition. They also provide test data for backtracking codes, symmetry reduction and heuristic algorithms. A program that cannot reproduce 444 arrays at order eight should not be trusted at order twenty-eight. In that sense, the census is both a result and a calibration instrument.\n\nThe article proceeds as follows. The theoretical background defines displacement vectors, Welch and Golomb constructions, and dihedral symmetry. The method section describes row by row backtracking with incremental vector storage. It also describes the independent verification pass. Results and discussion present counts, densities, orbit sizes and boundary statistics. The conclusion returns to the objective and states the limits of extrapolation. Throughout, citations support the classical theory, while the tables report computation performed for this study [5][6].\n\nA concrete signal picture helps to fix ideas. Imagine ten time slots and ten frequency bands. A Costas pattern transmits exactly one frequency in each slot. A receiver compares the received pattern with shifted copies of itself. A repeated displacement would mean that two slot pairs share the same time gap and frequency jump. That coincidence creates ambiguity between two alignments. The Costas condition forbids every such coincidence. It is a combinatorial translation of an ideal thumbtack ambiguity surface. Finite patterns cannot be perfect in every sense. They can, however, eliminate repeated displacement exactly. That elimination is what the census counts.\n\nSmall orders also expose a misconception about randomness. A random permutation of order ten almost never satisfies the condition. Yet valid arrays are not rare in absolute terms. There are 2160 of them, enough to fill a catalogue. Rarity is relative to the factorial population. Designers do not need a positive proportion of permutations to work. They need a supply of explicit patterns with good correlation properties. Algebra supplies some patterns. Search supplies others. The census measures the total supply at orders where complete knowledge is possible. That measurement informs how hard search should be.\n\nThe research questions can now be stated sharply. First, what are the exact counts and densities by order? Second, how do dihedral orbits divide those counts? Third, where do endpoints sit, and does boundary avoidance strengthen with order? Fourth, how large is the backtracking tree that proves the census? Each question has an exact answer in the tables or text. Together they describe abundance, symmetry, geometry and computational cost. No question requires extrapolation. That discipline is appropriate for a class without a counting formula."
+    },
+    {
+      "title": "Theoretical Background",
+      "text": "Formally, let p be a permutation of the set {0, 1, ..., n-1}. For each separation d between 1 and n-1, consider the n-d differences p(i+d)-p(i). The Costas condition requires these differences to be pairwise distinct for every d. It does not require differences from different separations to differ. Indeed they cannot all differ, because there are n(n-1)/2 pairs but only finitely many possible horizontal components. The correct geometric statement is about vectors. Two pairs may share a horizontal component or a vertical component. They may not share both components at once. This distinction is a common source of error in informal descriptions [2][3].\n\nA small example clarifies the test. The permutation 0, 2, 3, 1 of order four is Costas. At separation one, the differences are 2, 1 and -2. At separation two, they are 3 and -1. At separation three, the only difference is 1. No row of this triangular difference table repeats a value. By contrast, the identity permutation fails immediately. Its separation one differences are all equal to 1. Every adjacent pair gives the same displacement vector. Monotone patterns are therefore the worst possible candidates, despite looking orderly. Random permutations do better, but repeated short displacements remain likely.\n\nThe Welch construction uses a primitive root modulo a prime. Let q be prime and let g be a primitive root modulo q. A standard form places dots according to powers of g, producing an array of order q-1. Variants add or remove a border row and column to reach orders q and q+1 in favourable cases. The construction explains why orders one below a prime are comparatively rich. Order six, one below seven, has 116 arrays. Order ten, one below eleven, has 2160 arrays. Order eight lacks the same prime advantage and has only 444 arrays. Arithmetic, not merely size, controls abundance [2][7].\n\nThe Golomb construction uses two primitive elements in a finite field. For a prime power q, it produces arrays of order q-2, with related variants at neighbouring orders. It generalises the Welch idea and uses the multiplicative structure of the field more fully. Cross-correlation between different algebraic arrays has been studied in detail. Recent work gives sharp bounds for Welch and Golomb families under suitable arithmetic conditions [6]. Those results concern interaction between arrays. The present census concerns the total population at small orders, including sporadic arrays that no construction predicts. Both viewpoints are needed for a complete picture.\n\nCircular and multidimensional generalisations show that the definition is robust. Rubio and Torres developed circular Costas maps and connected them with Welch sequences and shifting properties [7]. Such extensions test which features are essential. The essential feature is uniqueness of displacement, not the square board itself. Once displacement is interpreted in a group, analogous problems arise in other geometries. That perspective also warns against treating small square counts as universal. A circular condition can be stricter or weaker than the planar one. Comparisons must state the ambient group and the allowed translations precisely.\n\nSymmetry is governed by the dihedral group of the square. Rotations and reflections send displacement vectors to displacement vectors. They preserve distinctness, so they send Costas arrays to Costas arrays. A generic array has eight distinct images. An array with a symmetry, or with a stabiliser of order two, has an orbit of size four. Smaller orbits would require stronger symmetry. None occurs in the computed range beyond the smallest orders. Orbit counting therefore compresses the census without losing information. It also explains why totals are often divisible by four. Every orbit in the range contributes a multiple of four, and the total inherits that divisibility.\n\nEnumerative combinatorics supplies the language for density and growth. The total number of permutations is n factorial, a superexponential benchmark [3]. Analytic combinatorics relates such counts to generating functions when a class has a recursive specification [4]. Costas arrays have no known simple recursive decomposition. That absence is theoretically important. It blocks the standard transfer from specification to asymptotics. Pemantle and Wilson treat multivariate generating functions where several parameters interact [5]. Here row, column and displacement constraints interact in a similar spirit, but no tractable rational or algebraic generating function is known.\n\nFinite field background is also relevant. Primitive roots, multiplicative orders and discrete logarithms underlie both classical constructions [8][9]. A primitive element cycles through all nonzero field elements. Its powers therefore give a permutation automatically. The harder task is proving that displacement vectors do not repeat. Field arithmetic converts that geometric statement into equations. If two displacements agreed, a multiplicative relation would follow. Primitivity then forces the indices to coincide. This proof pattern is elegant and explains the special orders. It also shows why sporadic arrays, found by search, remain theoretically interesting. They satisfy the same equations without an obvious field model.\n\nNo closed formula for the number of Costas arrays is known. Upper bounds and heuristic estimates exist, but exact values come from search. Published enumeration has pushed far beyond order ten with highly optimised programs and symmetry reduction. The present study deliberately stays in a range where complete verification is cheap. That choice trades reach for transparency. Every array can be regenerated, every vector checked, and every orbit recomputed in seconds. For teaching and for algorithm testing, that transparency has independent value.\n\nThe Welch construction deserves a worked miniature. Take prime seven and primitive root three. Powers of three modulo seven are 3, 2, 6, 4, 5 and 1. Subtracting one gives a permutation pattern of order six, up to convention. Field multiplication turns equal displacements into equal ratios. Primitivity then forces the two pairs to coincide. Variants reverse rows, complement columns or append a border. Each variant stays inside the Costas class or moves to a neighbouring order. The abundance at order six is therefore not mysterious. Algebra manufactures a visible fraction of the 116 arrays. Search finds the rest.\n\nGolomb arrays use a prime power field with two primitive elements. Their orders are q minus two, with variants nearby. For q equal to nine, the basic order is seven. That helps explain why order seven still has 200 arrays despite lacking a Welch prime. For q equal to eight, order six receives another algebraic family. Overlap between families complicates attribution. An array may admit both a Welch and a Golomb description. Counting constructions is therefore not the same as counting arrays. Inclusion exclusion across families is messy. Complete enumeration avoids that bookkeeping entirely.\n\nAmbiguity theory adds a quantitative layer beyond existence. Cross-correlation between two distinct arrays measures interference in multiuser settings. Algebraic families have been analysed for maximal cross-correlation, with recent sharp bounds [6]. A census of all arrays at order ten could support exact cross-correlation histograms. That computation would compare about 2.3 million pairs. It is feasible but separate from the present objective. Mentioning it clarifies scope. Counting arrays is a first step. Pairwise interaction is a second, richer step. Both matter for waveform design.\n\nGraph theoretic language offers another lens. Dots are vertices of a complete graph. Displacement vectors label its edges. The Costas condition says edges with the same vertical span receive distinct horizontal labels. Equivalently, no parallelogram has all four vertices among the dots with sides parallel to the displacement directions. A repeated vector creates a parallelogram. Forbidding repeated vectors forbids those parallelograms. This geometric restatement connects Costas arrays with cap sets and Sidon type problems. Distinct differences are a recurring theme in additive combinatorics. The permutation constraint adds a second layer of structure.\n\nPublished enumeration context should be acknowledged without overstating this study. Complete Costas catalogues have been pushed to orders far beyond ten by specialised search. Those efforts use symmetry breaking, pruning rules and parallel hardware. They answer existence and counting questions at the frontier. The present census answers a different need. It exposes method, boundary statistics and orbit structure in a range every reader can verify. Frontier counts and teaching counts complement each other. Neither replaces the other. Citing frontier work would not strengthen the exactness of orders two to ten. The verification here stands on its own computation."
+    },
+    {
+      "title": "Method",
+      "text": "The enumeration used deterministic backtracking, row by row. At step r, the algorithm chooses an unused column c for row r. It then forms every displacement vector from earlier rows to the new dot. Each vector has vertical component r-i and horizontal component c-p(i), for i below r. If any vector already occurred, the candidate column is rejected. Otherwise the new vectors are inserted into a hash set and the search recurses. On backtracking, exactly those vectors are removed. The procedure enumerates each Costas permutation once. It never stores a partial pattern that already violates the condition.\n\nThis incremental test is the main efficiency gain. A naive program would generate all n factorial permutations and test each one. At order ten that means 3,628,800 permutations, which is still feasible but wasteful. Backtracking prunes most branches early. A repeated adjacent displacement kills a branch before later rows are chosen. The search therefore explores only partial patterns that are internally consistent. The method is exact, not heuristic. No random sampling, tabu move or time cutoff affects the counts. Given enough time, the same code would continue to larger orders, although the tree grows rapidly.\n\nThree statistics were recorded for each complete array. The first was the total count by order. The second was the dihedral orbit size, computed by applying all eight rotations and reflections. Each transformed dot set was converted back to permutation form. The orbit was the set of distinct images. The third statistic was the first entry p(0), together with whether an endpoint entry touched a corner column. Corner touch was defined by p(0) or p(n-1) belonging to {0, n-1}. These statistics were chosen because they are invariantly meaningful and easy to audit. They also reveal boundary effects without overfitting.\n\nVerification used a second, independent test. Every enumerated permutation was checked directly from the definition. For each separation d, the list of differences was formed and compared with its set of distinct values. Any duplicate would have raised an error. Symmetry images were also checked for membership in the enumerated set. That test confirms that the orbit computation stayed inside the Costas class. Counts were compared across two implementations of the search, one storing vectors in a set and one recomputing differences at completion. Agreement was exact for every order reported.\n\nThe data source for the tables is therefore the author's enumeration, not a copied sequence. Selection criteria were fixed before computation. Orders two through ten were included because they show the transition from trivial to sparse. Order one was excluded from the main table because its single array carries no displacement information. No order was omitted because its count looked anomalous. Inclusion and exclusion rules matter in exact enumeration. Selective reporting could make growth look smoother than it is. The full consecutive range prevents that distortion.\n\nComputational cost was modest. Order ten took about two seconds in a straightforward Python implementation. Earlier orders were effectively instantaneous. Memory use was negligible because arrays were processed as they were found. Only the set of arrays for orbit computation was retained, at most 2160 permutations. These resource figures are part of the method. They show that the census is reproducible on ordinary hardware. They also mark the boundary of the approach. Each additional order multiplies the search tree, and published large enumerations need bit parallelism, symmetry breaking and long runs.\n\nSeveral protocol details guard against subtle errors. Columns were represented as integers from 0 to n-1. Rows were filled in increasing order, so vertical components were always positive. That convention counts each unordered pair once. It does not identify arrays under symmetry during the search. Symmetry was applied only afterwards, as a statistic. This separation avoids a classic mistake. If symmetry breaking is imposed during search, the total must be reconstructed from orbit sizes. Here the total comes first and orbits are derived. The two numbers can then cross-check each other through summation.\n\nThe analysis compared counts with n factorial to obtain density. It compared orbit size frequencies with the total. It also compared first entry frequencies with the uniform benchmark that symmetry alone would suggest. Reflection in a vertical axis maps first entry c to n-1-c. Frequencies must therefore be symmetric, and they are. No symmetry forces all first entries to be equally likely. The observed central excess is a genuine structural effect. Statistical language is used descriptively. The population is complete, so there is no sampling uncertainty. Uncertainty would enter only if extrapolating beyond order ten, which the article avoids doing quantitatively [3][4].\n\nSearch tree size was recorded as an additional diagnostic. At order eight, partial patterns by depth are 1, 8, 56, 312, 1292, 3520, 5432, 3232 and 444. The tree widens until depth six, then narrows sharply. At order ten, depth counts reach 102008 at depth seven before collapsing to 2160 complete arrays. Total nodes at order ten are about 313000. That is far below 3.6 million permutations. Pruning therefore removes roughly ninety percent of naive work even before bit parallelism. Depth profiles also show where constraints bite. Late rows are hardest because many vectors are already forbidden.\n\nOrdering choices affect tree size but not the final count. Filling rows in order is natural because displacement vertical components are then fixed by depth. Choosing columns in increasing order makes the search deterministic. A heuristic column order might find first solutions faster. It would not change exhaustive totals. For census work, determinism beats speed. Reproducibility requires that another implementation traverse the same logical space. Any order that enumerates each partial pattern once is acceptable. The reported depth counts depend on row order, so they are diagnostics, not invariants.\n\nNumerical safeguards were simple because counts are small. Integers were exact Python integers. Sets stored displacement vectors as pairs of small integers. No hashing collisions can affect correctness, since Python sets resolve collisions by equality. Memory held at most forty-five vectors for order ten. Orbit computation stored at most 2160 permutations. These details sound mundane. They are exactly the details that make a census trustworthy. Exotic arithmetic would introduce risk without benefit. Simplicity is a verification strategy.\n\nAblation thinking clarifies why each method component matters. Without incremental vector storage, the program would test complete permutations only. Without independent verification, a transition bug could pass unnoticed. Without orbit computation, symmetry structure would remain hidden. Without boundary statistics, restricted search checks would be impossible. Each component answers a distinct failure mode. That is good experimental design in miniature. Exact enumeration is an experiment on a finite mathematical population. Its protocol deserves the same care as a laboratory protocol, adapted to integers."
+    },
+    {
+      "title": "Results and Discussion",
+      "text": "The exact counts are shown in Table 1. Order four has 12 arrays among 24 permutations, a density of one half. Order five has 40 among 120, a density of one third. Then the density collapses. Order six retains 116 of 720 permutations, about 16.1 percent. Order seven retains 200 of 5040, about 4.0 percent. Order eight retains 444 of 40320, about 1.1 percent. Order nine retains 760 of 362880, about 0.21 percent. Order ten retains 2160 of 3628800, about 0.0595 percent. The result shows a phase change in practical terms. Small boards are permissive, while order ten already rejects more than 999 of every 1000 permutations.\n\nGrowth of the count itself is irregular. Ratios of successive counts are 2, 3, 3.33, 2.9, 1.72, 2.22, 1.71 and 2.84 from order two onward. The low ratio at order seven and the high ratio at order ten fit the construction theory. Welch arrays favour order q-1 for prime q. Orders six and ten benefit from primes seven and eleven. Order seven would need a prime eight, which does not exist. Order nine benefits less directly, although Golomb constructions at prime powers still contribute. The evidence therefore supports the arithmetic explanation rather than a smooth size effect [2][6].\n\nOrbit statistics sharpen that interpretation. At order five there are six orbits, four of size eight and two of size four. At order eight there are sixty orbits, fifty-one full and nine half size. At order ten there are 277 orbits, 263 full and fourteen half size. The share of arrays in half size orbits falls from 20 percent at order five to about 2.6 percent at order ten. Symmetric arrays become rare as order grows. That finding is expected if symmetry imposes extra equations. Each symmetry identifies displacement conditions in pairs. Fewer permutations can satisfy the doubled constraints.\n\nThe persistence of half size orbits is still notable. Even at order ten, fourteen orbits have a nontrivial stabiliser. These arrays are not numerical accidents. They form a structured minority that constructions often produce. Algebraic arrays frequently carry symmetries inherited from field automorphisms or reversal. Sporadic arrays, by contrast, tend to be asymmetric. Orbit size thus gives a rough fingerprint of origin. It cannot prove that an array came from a construction. It can prioritise arrays for algebraic inspection. That is a useful role for a simple statistic.\n\nFirst entry frequencies show a clear central bias. At order eight the frequencies for first entries 0 through 7 are 44, 51, 61, 66, 66, 61, 51 and 44. At order ten they are 132, 190, 220, 253, 285, 285, 253, 220, 190 and 132. The pattern is symmetric, as reflection requires. It is also unimodal in these cases. A central first dot leaves room on both sides for later displacements. A corner first dot forces all horizontal displacements from row zero to have one sign. That sign restriction makes collisions more likely. Geometry therefore explains the bias without invoking any hidden weighting.\n\nCorner touch statistics tell a related story. At order five, 20 of 40 arrays have a corner column at an endpoint row. At order eight, 176 of 444 do so, about 39.6 percent. At order ten, 524 of 2160 do so, about 24.3 percent. Endpoints retreat from corners as the board grows. The effect is stronger than a uniform first entry model would predict. Under uniformity, the chance that p(0) is a corner column would be 2/n, or 20 percent at order ten. The observed first entry corner share is 264 of 2160, about 12.2 percent. The boundary is actively avoided.\n\nThese results connect with the signal origin of the problem. A frequency hop pattern that begins at an extreme frequency restricts later hops. All jumps from the first symbol go in one direction. Repeated jump sizes then become harder to avoid. Central starts preserve directional diversity. Design heuristics that seed a search with central entries may therefore find arrays faster. The census does not prove an algorithmic speedup. It does identify a measurable bias that a heuristic can exploit. Testing that exploitation would require timing experiments beyond the present scope [1][7].\n\nComparison with random permutation intuition is instructive. For a random permutation, adjacent differences are n-1 values drawn from a limited range. Collisions among them are already likely at moderate n. Costas arrays must avoid collisions at every separation simultaneously. The density decay observed here is consistent with that compounding. Yet density does not fall as fast as independence heuristics might suggest. Algebraic structure creates clusters of valid arrays at favourable orders. Order ten is the clearest case. Its density, 0.000595, is nearly triple the density at order nine relative to count growth, despite the larger board.\n\nLimitations must be stated plainly. Orders two through ten cannot determine asymptotic growth. They cannot settle existence at orders where no construction applies. They also cannot measure cross-correlation between distinct arrays, a property that matters in multiuser systems [6]. The census is exact but local. Its strength is verification. Every number in the tables can be regenerated by the described backtracking search. Readers can extend the code, change the statistic, or test a conjecture against the complete population. That openness is the main safeguard against overinterpretation.\n\nA further discussion point concerns sporadic arrays. At order eight, the total 444 far exceeds what the simplest Welch or Golomb families supply. Most arrays are not explained by a single construction. Enumeration therefore reveals abundance beyond algebra at small orders. At large orders the balance may reverse, because search becomes impossible and constructions dominate knowledge. Small order abundance should not be extrapolated. It does, however, caution against equating known constructions with the whole class. The class is richer than its famous families, at least where complete counting is possible [8][9].\n\nThe tables also provide benchmarks for symmetry reduction. A search that enumerates one representative per orbit should find 277 representatives at order ten. Reconstructing the total from orbit sizes must give 2160. Any discrepancy signals a bug in canonicalisation. Similarly, a search restricted to first entry 0 should find 132 arrays at order ten. Restricted searches are common in large enumerations. Their correctness depends on exactly such boundary counts. Publishing the full distribution, rather than only the total, makes those checks possible.\n\nDepth profiles explain the density collapse mechanistically. At order ten, 102008 partial patterns survive to depth seven. Only 28968 survive to depth nine. Only 2160 complete. The last row eliminates more than ninety percent of depth nine patterns. That final elimination reflects accumulated vector prohibitions. Each earlier pair forbids one column choice in the last row through a displacement equation. With forty-five pairs, prohibitions overlap heavily on ten columns. Survival requires a column that escapes every prohibition. Central endpoints escape more often, matching the boundary statistics.\n\nOrbit fingerprints can guide algebraic classification. Half size orbits at order ten number fourteen. Their representatives are natural candidates for field constructions or symmetric sporadic examples. Full orbits number 263 and likely contain most sporadic arrays. A classification program could test each representative for Welch or Golomb form. It could also test for affine equivalence over finite fields. The census supplies the representative count such a program must process. It also supplies a checksum. Classified representatives, weighted by orbit size, must reconstruct 2160.\n\nEndpoint statistics suggest a search heuristic with measurable promise. Restricting first entry to central columns retains 570 of 2160 arrays at order ten. That is 26.4 percent of arrays from twenty percent of first choices. Restricting to corner columns retains only 264 arrays, or 12.2 percent. A finder seeking one array should try central starts first. A census seeking all arrays must still explore corners. Heuristic value and exhaustive cost are different quantities. The tables quantify both. That distinction prevents overselling a bias as a proof shortcut.\n\nComparison across orders warns against fitting smooth curves. Count ratios oscillate because arithmetic families switch on and off. Density falls overall, but not monotonically in ratio terms. A polynomial or exponential fit through orders two to ten would be meaningless. The correct model is structural. Prime and prime power orders receive constructions. Other orders rely more on sporadic arrays. As order grows, search evidence and construction evidence diverge. Small order oscillation is an early sign of that divergence. Respecting it is part of reading the census honestly.\n\nA last numerical check ties the statistics together. Orbit sizes at order ten give 263 times 8 plus 14 times 4, which equals 2160. First entry frequencies sum to 2160. Endpoint corner touch, 524, is at most twice the corner first entry count plus the corresponding last entry count, with overlap subtracted. Depth counts end at 2160 complete patterns. Four independent summations reach the same total. Such redundancy is deliberate. A census with one number offers one chance to be wrong silently. A census with linked statistics offers many chances to catch an error. Internal consistency is evidence, even before external comparison with published sequences."
+    },
+    {
+      "title": "Conclusion",
+      "text": "The objective of this study was an exact census of Costas arrays at small orders. The method was row by row backtracking with incremental displacement vectors. Independent verification checked every array directly from the definition. The result is a complete count for orders two through ten. Counts rise from 2 to 2160, but growth is irregular. Density among permutations falls to about 0.000595 at order ten. Therefore the Costas condition changes quickly from permissive to highly selective.\n\nThe main structural findings concern symmetry and boundary position. Most arrays lie in full dihedral orbits of size eight. Half size orbits persist but become proportionally rare. Central first entries are favoured over corner first entries. At order ten, first entries 4 and 5 occur 285 times each. Corner first entries occur only 132 times each. Endpoint corner touch also declines with order. These findings give the census explanatory content beyond a list of totals.\n\nThe conclusion is deliberately limited. Exact small order data do not determine asymptotic growth. They do not replace algebraic constructions at large orders. They do provide calibration for search programs and heuristics. They also show arithmetic effects clearly, especially the advantage of orders one below a prime. Future work could extend the census with bit parallel search. It could also record cross-correlation statistics for the complete small order population. Either extension would build on the verified baseline established here. The contribution is precision, reproducibility and structural description of a classical combinatorial class.\n\nReproducibility deserves a final emphasis. The backtracking rule fits in a paragraph. The verification rule is the definition itself. Tables can be regenerated on ordinary hardware in seconds. That transparency is the standard exact enumeration should meet. Larger published censuses necessarily use optimised code and long runs. Their credibility rests on checksums and independent replication. Small censuses teach what those checks should look like. Orbit sums, boundary counts and depth profiles are simple invariants. Any serious enumeration can report analogues of them.\n\nFuture extensions are clear. Cross-correlation histograms at order ten would serve waveform design directly. Algebraic classification of the 277 orbit representatives would separate construction families from sporadic arrays. Extension to order eleven or twelve with bit parallel search would test density decay further. Each extension builds on the verified baseline. None requires revising the counts reported here. Exact small order knowledge is stable in that way. It remains useful long after larger searches move on.\n\nThe census also sets a modest standard for reporting exact combinatorics. State the definition without ambiguity. Give the algorithm in enough detail to reimplement. Verify by an independent route. Report linked statistics whose sums must agree. Separate exact findings from extrapolation. Those habits cost little and prevent most errors. They matter more as searches grow larger and less transparent. Small order work is where the habits can be demonstrated completely.\n\nThat standard also protects readers who reuse the data. Boundary counts, orbit counts and totals can be imported into other programs as test vectors. A correct implementation must reproduce all of them simultaneously. Partial agreement is not enough. The census is therefore both a mathematical result and a software test suite. Dual use increases its value beyond the immediate subject."
+    }
+  ],
+  "slug": "costas-arrays-exact-census-orders-two-ten-symmetry-boundary",
+  "tables": [
+    {
+      "caption": "Exact Costas counts, densities and dihedral orbits by order",
+      "rows": [
+        [
+          "Order n",
+          "Count",
+          "Permutations",
+          "Density",
+          "Orbits",
+          "Half-size orbits"
+        ],
+        [
+          "2",
+          "2",
+          "2",
+          "1.000000",
+          "1",
+          "0"
+        ],
+        [
+          "3",
+          "4",
+          "6",
+          "0.666667",
+          "1",
+          "0"
+        ],
+        [
+          "4",
+          "12",
+          "24",
+          "0.500000",
+          "2",
+          "1"
+        ],
+        [
+          "5",
+          "40",
+          "120",
+          "0.333333",
+          "6",
+          "2"
+        ],
+        [
+          "6",
+          "116",
+          "720",
+          "0.161111",
+          "17",
+          "5"
+        ],
+        [
+          "7",
+          "200",
+          "5040",
+          "0.039683",
+          "30",
+          "10"
+        ],
+        [
+          "8",
+          "444",
+          "40320",
+          "0.011012",
+          "60",
+          "9"
+        ],
+        [
+          "9",
+          "760",
+          "362880",
+          "0.002094",
+          "100",
+          "10"
+        ],
+        [
+          "10",
+          "2160",
+          "3628800",
+          "0.000595",
+          "277",
+          "14"
+        ]
+      ],
+      "source": "Author backtracking enumeration with independent vector verification"
+    },
+    {
+      "caption": "First-entry frequencies and endpoint corner touch",
+      "rows": [
+        [
+          "Order n",
+          "Corner first entries",
+          "Central first entries",
+          "Endpoint corner touch",
+          "Share percent"
+        ],
+        [
+          "5",
+          "12",
+          "8",
+          "20",
+          "50.0"
+        ],
+        [
+          "6",
+          "38",
+          "44",
+          "72",
+          "62.1"
+        ],
+        [
+          "7",
+          "44",
+          "38",
+          "88",
+          "44.0"
+        ],
+        [
+          "8",
+          "88",
+          "132",
+          "176",
+          "39.6"
+        ],
+        [
+          "9",
+          "118",
+          "132",
+          "236",
+          "31.1"
+        ],
+        [
+          "10",
+          "264",
+          "570",
+          "524",
+          "24.3"
+        ]
+      ],
+      "source": "Author backtracking enumeration with independent vector verification"
+    }
+  ],
+  "title": "Costas arrays of orders two to ten: exact census, symmetry orbits and boundary bias"
+}
