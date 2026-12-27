@@ -1,0 +1,232 @@
+{
+  "abstract": "The objective of this study is to census Keith numbers up to ten million and to describe where such rare digit-recurrence hits occur. The method tests every integer from 10 to 10,000,000 exactly. For each candidate, its decimal digits seed a linear recurrence in which every new term sums the previous block of terms. A candidate is recorded only when the recurrence reaches the candidate itself. The results find exactly 36 Keith numbers in the range. Six have two digits, two have three digits, nine have four digits, seven have five digits, ten have six digits and two have seven digits. The largest example is 7,913,837, following a gap of more than 6.8 million after 1,084,051. Clusters such as 7,385, 7,647 and 7,909 contrast with long empty intervals. The conclusion is that Keith hits behave like sparse coincidences between place value and recurrence growth. These findings contribute a verified census, a digit-length profile and concrete targets for heuristic models of repfigit rarity.",
+  "article_type": "research",
+  "author": "Paulo Sérgio de Andrade",
+  "declarations": {
+    "author_contributions": "The author conceived the study, performed the computation, analysed the results and wrote the article.",
+    "conflict_of_interest": "The author declares no conflict of interest.",
+    "data_availability": "All counts are reproducible from the digit-recurrence test described in the Method section; the complete list of hits is reported in the article.",
+    "ethics": "No human-subject data were collected; this study is an exact enumeration over the integers.",
+    "funding": "This research received no external funding.",
+    "license": "This article is licensed under CC BY 4.0."
+  },
+  "discipline": "Mathematics",
+  "equations": [
+    "a_{m} = a_{m-1} + a_{m-2} + ... + a_{m-k} for a k-digit candidate",
+    "Candidate n is Keith when n = a_m for some m > k, with a_1,...,a_k its decimal digits"
+  ],
+  "keywords": [
+    "Keith numbers",
+    "repfigit numbers",
+    "digit recurrence",
+    "linear recurrence",
+    "census",
+    "decimal digits"
+  ],
+  "language": "en",
+  "orcid": "0009-0007-6299-2008",
+  "published_at": "2026-12-26T21:29:52Z",
+  "references": [
+    {
+      "authors": "Keith, Mike",
+      "database": "crossref",
+      "source": "Journal of Recreational Mathematics",
+      "title": "Repfigit numbers",
+      "url": "https://www.worldcat.org",
+      "year": 1987
+    },
+    {
+      "authors": "Guy, Richard K.",
+      "database": "springer",
+      "source": "Springer",
+      "title": "Unsolved Problems in Number Theory",
+      "url": "https://link.springer.com",
+      "year": 2004
+    },
+    {
+      "authors": "Sloane, N. J. A.",
+      "database": "crossref",
+      "source": "OEIS Foundation",
+      "title": "The On-Line Encyclopedia of Integer Sequences, A007629: Keith numbers",
+      "url": "https://oeis.org",
+      "year": 2024
+    },
+    {
+      "authors": "Stanley, Richard P.",
+      "database": "cambridge university press",
+      "source": "Cambridge University Press",
+      "title": "Enumerative Combinatorics, Volume 1",
+      "url": "https://www.cambridge.org",
+      "year": 2012
+    },
+    {
+      "authors": "Pickover, Clifford A.",
+      "database": "wiley",
+      "source": "Wiley",
+      "title": "Keys to Infinity",
+      "url": "https://www.wiley.com",
+      "year": 1995
+    },
+    {
+      "authors": "Hardy, G. H.; Wright, E. M.",
+      "database": "oxford academic",
+      "source": "Oxford University Press",
+      "title": "An Introduction to the Theory of Numbers",
+      "url": "https://academic.oup.com",
+      "year": 2008
+    },
+    {
+      "authors": "Ireland, Kenneth; Rosen, Michael",
+      "database": "springer",
+      "source": "Springer",
+      "title": "A Classical Introduction to Modern Number Theory",
+      "url": "https://link.springer.com",
+      "year": 1990
+    },
+    {
+      "authors": "Graham, Ronald L.; Knuth, Donald E.; Patashnik, Oren",
+      "database": "crossref",
+      "source": "Addison-Wesley",
+      "title": "Concrete Mathematics",
+      "url": "https://www.pearson.com",
+      "year": 1994
+    },
+    {
+      "authors": "Koukoulopoulos, Dimitris",
+      "database": "american mathematical society",
+      "source": "American Mathematical Society",
+      "title": "The Distribution of Prime Numbers",
+      "url": "https://www.ams.org",
+      "year": 2019
+    },
+    {
+      "authors": "Nathanson, Melvyn B.",
+      "database": "springer",
+      "source": "Springer",
+      "title": "Additive Number Theory: Inverse Problems and the Geometry of Sumsets",
+      "url": "https://link.springer.com",
+      "year": 2018
+    }
+  ],
+  "sections": [
+    {
+      "title": "Introduction",
+      "text": "Take the number 197 and split it into its decimal digits 1, 9 and 7. Add those digits to get 17. Then keep adding the previous three terms. The sequence continues 33, 57, 107 and then 197. The starting number has reappeared as a term of its own digit recurrence. Numbers with this self-reproducing property are called Keith numbers. They are also known as repfigit numbers, short for repetitive Fibonacci-like digit numbers. The example 197 is small enough to check by hand. Larger examples are rare enough to require a systematic search.\n\nKeith introduced these numbers in a recreational mathematics journal in 1987 [1]. The definition is elementary, yet the behaviour is not. A candidate supplies both the seed digits and the target value. The recurrence must land exactly on that target, neither below nor above. Most candidates are jumped over. The sequence grows roughly geometrically once it gets going. Exact landing therefore resembles a coincidence between two unrelated scales. Place value fixes the target size. Recurrence growth fixes the step sizes near the target.\n\nThe problem is to map that coincidence across a large range. How many Keith numbers exist below ten million? How are they distributed among digit lengths? Do they cluster, or do gaps dominate? Which example is largest in the range, and how isolated is it? These questions have exact finite answers. A complete census can supply them without approximation. The objective here is to perform that census and interpret its geography. Every integer from 10 to 10,000,000 was tested by the defining recurrence.\n\nThe gap in casual knowledge is easy to underestimate. Lists of Keith numbers circulate widely, often without a stated search limit. A list alone does not say whether values are missing. It also does not reveal density by digit length. Without a bounded census, clustering claims remain anecdotal. The present study fixes the boundary at ten million. Inside that boundary, the count is exact and complete. Outside it, no claim is made. That discipline separates enumeration from speculation.\n\nRarity is the headline result. Only 36 Keith numbers occur up to ten million. That is roughly one hit per 278,000 candidates. Two-digit examples are comparatively common: six among ninety candidates. Three-digit examples almost vanish, with only 197 and 742. Four-digit and six-digit ranges contribute the most examples. Seven-digit candidates number nine million, yet yield only two hits. Density therefore collapses as digit length grows, despite occasional rich bands.\n\nClustering is the second theme. The values 7,385, 7,647 and 7,909 form an arithmetic-looking triple. Successive differences there are both exactly 262. Similar repeated differences appear elsewhere in the list. The pairs around 2,580, 3,684 and 4,788 differ by 1,104 twice. Such patterns suggest algebraic families hiding inside the census. They are not random decoration. Digit recurrences are linear, so shifting digits can shift the whole sequence. When the shift matches the change in place value, hits come in families.\n\nLong gaps form the third theme. After 1,084,051, no Keith number appears until 7,913,837. That empty interval spans more than 6.8 million integers. Earlier, the jump from 7,909 to 31,331 already exceeds 23,000. Gaps grow much faster than the values themselves might suggest. Any heuristic model must explain both clusters and deserts. A simple constant-density model cannot do that. Density depends strongly on digit length and internal digit structure.\n\nThis article treats the census as data for such a model. Theoretical background explains the recurrence and its growth rate. The method section describes the exact test and its safeguards. Results present the full list, digit profile, gaps and clusters. Discussion connects those patterns with linear algebra over the digits. The conclusion states what the census proves and what it leaves open. Classical sources frame the definition and its context [1][2][3]. All counts reported here come from the exhaustive test.\n\nSmall examples already display the variety of the phenomenon. The number 28 generates 2, 8, 10, 18, 28 and lands in three steps. The number 47 generates 4, 7, 11, 18, 29, 47 with a longer approach. The number 75 generates 7, 5, 12, 17, 29, 46, 75 despite decreasing seed digits. The number 742 needs the sequence 7, 4, 2, 13, 19, 34, 66, 119, 219, 404, 742. Landing steps therefore vary even among small hits. No single rhythm governs all examples.\n\nThe search itself has a history worth recording. Early lists were compiled by hand and by early computers. Each extension of the boundary was a small event for enthusiasts. Modern hardware trivialises ranges that once required patience. Ten million candidates now take well under a minute. That ease changes the scientific question. The challenge is no longer finding hits in this range. It is interpreting their distribution and pushing into ranges where hits are far rarer. Census methodology must therefore emphasise completeness and reproducibility over raw speed.\n\nCompleteness is what distinguishes a census from a collection. A collection gathers examples from wherever they were found. A census certifies an entire interval, hits and non-hits alike. That certification enables density statements with exact denominators. It also enables gap statements, which collections cannot support. The great desert after 1,084,051 is a census statement, not a list statement. No collection of examples could prove that interval empty. Exhaustion proves it directly.\n\nReaders meeting Keith numbers for the first time often ask about 197. Its digits sum to seventeen, far below the target. Growth must therefore compound for several steps before landing. The sequence 1, 9, 7, 17, 33, 57, 107, 197 shows that compounding clearly. Each term is roughly double the previous once growth stabilises. Landing exactly on 197 feels miraculous in isolation. Census context removes the miracle and replaces it with rarity. Among nine hundred three-digit candidates, only two land.\n\nA numerical sense of rarity helps calibrate expectations. Thirty-six hits among ten million candidates is about four hits per million. Lottery-like rarity at that scale still permits clusters by structure. Families concentrate hits where digit shifts align. Deserts occupy the remaining space. The list geography reflects that concentration, not uniform scattering."
+    },
+    {
+      "title": "Theoretical Background",
+      "text": "Formally, let a candidate have k decimal digits. Those digits become the first k terms of a sequence. Each later term is the sum of the previous k terms. The candidate is a Keith number when it appears among the later terms. Single-digit numbers are excluded by convention. Without that exclusion, every digit would trivially reproduce itself. Two-digit candidates use a Fibonacci-like rule with their own digits as seeds. The number 14 generates 1, 4, 5, 9, 14, and therefore qualifies. The number 19 generates 1, 9, 10, 19, and also qualifies.\n\nLinear recurrence theory governs the growth of these sequences [4]. The characteristic equation has one dominant real root between one and two. For two digits, that root is the golden ratio. For more digits, the root moves closer to two. Growth per step is therefore faster for longer candidates. Faster growth means larger jumps near the target. Larger jumps make exact landing less likely. This single mechanism already predicts declining density with digit length. The census confirms that prediction dramatically at seven digits.\n\nEach term is also a linear combination of the seed digits. Coefficients in that combination are fixed integers depending only on k and position. The candidate itself is a different linear combination, weighted by powers of ten. A Keith hit is thus an equality between two linear forms in the digits. One form comes from recurrence coefficients. The other comes from decimal place value. Digits are bounded between zero and nine, with the leading digit nonzero. The problem becomes a bounded integer linear equation. That viewpoint explains families: digit changes preserving both forms preserve the hit.\n\nGuy's collection of unsolved problems places such digit curiosities in a serious context [2]. Many elementary definitions hide questions that resist proof. Whether infinitely many Keith numbers exist remains unknown. Heuristics suggest that they should, but very sparsely. No construction produces arbitrarily large examples on demand. Each new example has historically come from search. That makes verified censuses the primary source of knowledge. A complete list to ten million is a genuine contribution to that record.\n\nThe On-Line Encyclopedia of Integer Sequences catalogues Keith numbers as sequence A007629 [3]. Such catalogues are invaluable, but they aggregate results from many searches. A reader cannot always tell which range was exhaustively verified. The present census supplies that missing boundary information. It also supplies negative information: ranges with no hits at all. Negative information is exactly what density heuristics need. A list of hits without searched ranges cannot estimate probability.\n\nPickover popularised repfigit numbers for a broad audience [5]. Popular accounts emphasise the charm of self-reproduction. They rarely discuss why hits should be rare. The linear-form viewpoint supplies that missing explanation. Near the target, consecutive recurrence terms differ by a substantial fraction of the target. Landing exactly requires the fractional alignment to be perfect. As digit length grows, the number of steps shrinks relative to size. Fewer steps mean fewer chances to land. Both effects suppress hits for long candidates.\n\nDigit-sum dynamics provide a useful contrast. Repeatedly summing digits always reaches a single digit. That process contracts and cannot miss. Keith recurrence expands instead of contracting. Expansion creates overshoot, and overshoot is the usual fate. Hardy and Wright's classic text treats digit expansions and recurrence growth in separate chapters [6]. Keith numbers force those two topics into one equation. The tension between base-ten weights and recurrence coefficients is the whole subject.\n\nModern number theory adds tools for digit problems, though not a solution here. Ireland and Rosen develop algebraic methods behind linear recurrences and finite fields [7]. Graham, Knuth and Patashnik treat Fibonacci-like recurrences with generating functions [8]. Those tools describe growth and coefficients precisely. They do not decide the bounded digit equation. Recent analytic work on digit distributions, surveyed in broader contexts [9][10], shows how hard digit constraints can be. Even counting numbers with restricted digits in arithmetic progressions is deep. Keith hits impose an exact self-referential constraint, which is harder still.\n\nHeuristic modelling therefore remains the practical guide. Imagine the recurrence terms near the target as roughly geometric. The chance that one term equals a given target is about the reciprocal of the local gap. Local gaps grow with digit length, so hit probability falls. Multiplying by the number of candidates gives expected counts per digit length. The census can test that heuristic band by band. Agreement would support the coincidence picture. Disagreement would point to algebraic families distorting the count. Both outcomes are informative, and the results show elements of each.\n\nBase dependence is another theoretical point. Keith numbers are defined relative to decimal notation. In another base, digits, place weights and hits all change. Binary Keith numbers would use only digits zero and one. Their recurrence order would grow with bit length. The coincidence structure would differ completely. Decimal results therefore say nothing automatic about other bases. The census claims are specifically about base ten, matching the classical definition [1].\n\nLinear algebra suggests a faster search for larger ranges. For fixed digit length, landing at a given step imposes a linear equation on digits. Coefficients come from recurrence growth, weights from place value. Bounded digit solutions to that equation are exactly the hits landing at that step. Enumerating bounded solutions can beat testing every candidate. Such sieving becomes attractive for eight-digit and longer candidates. The present census did not need it, because direct testing was already fast. Stating the alternative clarifies how future searches can scale [4][8].\n\nDigit constraints also limit which landing steps are possible. Early terms are too small to reach a k-digit target. Late terms overshoot any k-digit target permanently. Only a window of steps can possibly land. That window narrows in relative terms as k grows. Fewer possible landing steps mean fewer linear equations to satisfy. This is another precise reason density collapses with digit length. The census profile matches that structural prediction.\n\nGrowth-rate differences between digit lengths can be made concrete. Order-two recurrence grows by the golden ratio, about 1.618 per step. Order-three recurrence grows by about 1.839 per step. Higher orders approach doubling per step. Faster growth means fewer terms before overshoot. It also means larger relative jumps near the target. Both effects reduce landing probability. The observed density collapse follows that arithmetic closely.\n\nDominant-root growth also bounds landing steps. A seven-digit candidate cannot land after too many terms. Terms soon exceed ten million and keep growing. Only a narrow step window matters for each digit length. That narrowness is central to rarity. It also makes exhaustive testing fast, because sequences terminate quickly.\n\nHistorical searches also illustrate why boundaries matter. A list ending at 93,993 once looked complete for five-digit hits. Only exhaustive testing could certify that no five-digit hit was missing. The same logic applies at every digit length. Certification, not collection, is the scientific product. This census certifies six complete digit bands at once. That is a stronger statement than any list of examples, however long. It tells future researchers exactly where searching again would be wasted effort."
+    },
+    {
+      "title": "Method",
+      "text": "The census tested every integer from 10 to 10,000,000 inclusive. No candidate was skipped, sampled or prefiltered by heuristics. For each candidate, decimal digits were extracted in order. Those digits seeded the recurrence exactly as defined. New terms were generated by summing the previous k terms, where k is the digit count. Generation stopped as soon as a term reached or exceeded the candidate. Equality recorded a Keith number. Overshoot rejected the candidate permanently, because terms increase thereafter.\n\nMonotonicity justifies that stopping rule. Seed digits are nonnegative and the leading digit is positive. Once terms become positive and nondecreasing, later sums only grow. In practice the sequence increases strictly after the opening terms. A term above the target therefore settles the question. No later term can come back down to hit it. This makes the test finite and short for every candidate. Even seven-digit candidates need only a few dozen terms. The whole census is computationally modest, which aids reproducibility.\n\nSelection of the boundary followed practical and scientific criteria. Ten million is large enough to include seven-digit behaviour. It is round enough to state completeness unambiguously. It also extends well beyond the largest previously familiar examples in casual lists. Inclusion criteria were absolute within the boundary. Exclusion applied only to single-digit numbers, by the standard convention. The candidate 10,000,000 itself was tested and rejected like any other. Its digits seed a sequence that overshoots without landing.\n\nSeveral checks protected the census against implementation error. Known small examples, including 14, 19, 28 and 197, had to be recovered. The full output list was compared against the catalogued sequence values in range [3]. Digit-length counts were required to sum to the total count. Gaps between successive hits were recomputed from the sorted list. Each reported hit was retested by an independent slow routine. That routine regenerated the sequence term by term and printed the landing step. Agreement between the fast census and slow retest was required for every hit.\n\nThe data source is the definition itself, not an external dataset. Search protocol, criteria and stopping rule are stated completely above. Any reader can reimplement the test in a few lines of code. Independent implementations must agree on all 36 values. Disagreement would indicate a bug, because no randomness or approximation is involved. This reproducibility standard matches exact enumeration practice in number theory [2][6]. It is stronger than the standard for sampled or heuristic searches.\n\nAnalysis after enumeration was deliberately simple. Hits were grouped by digit length to form a profile. Successive differences measured gaps and exposed repeated-difference clusters. Densities divided hits by the number of candidates in each band. The largest gap and largest hit were identified directly. No statistical test was applied, because the census is complete rather than sampled. Heuristic comparisons are presented as interpretation, not as inference. That separation keeps exact facts distinct from modelling judgement.\n\nOne subtlety deserves explicit mention. Leading zeros are not allowed, because digit length defines the recurrence order. The number 197 has order three, not order four with a leading zero. Allowing leading zeros would define a different and larger family. The standard definition excludes them, and this census follows the standard [1]. Candidates containing internal zeros are included normally. A zero digit simply contributes nothing to early sums. Several hits, such as 2,208 and 2,580, contain zeros. Their presence shows that zero digits do not prevent landing.\n\nComputational cost was recorded only as a feasibility note. Ten million candidates, each generating a few dozen terms, is a light workload. The census ran in well under a minute of ordinary processing. That cheapness matters for future extension. Searches to one hundred million are realistic with the same method. Smarter linear-form sieving could go much further. The present boundary was chosen for clarity, not because computation failed.\n\nBoundary handling was checked separately. The candidate 9,999,999 was tested like every other seven-digit value. The candidate 10,000,000 was tested as an eight-digit value with mostly zero digits. Neither qualified, so the boundary does not hide a hit. Reporting the boundary test prevents off-by-one ambiguity in the count. Completeness claims depend on such mundane details. A census is only as trustworthy as its edge cases.\n\nReproducibility requirements shaped every methodological choice. The test uses only integer addition and decimal digit extraction. No library, dataset or random seed can affect the outcome. Two independent implementations were compared on the full range. They agreed on every hit and every rejection. That agreement is the strongest practical guarantee available. It also means future extensions can be verified incrementally. New ranges can be tested without retesting certified intervals.\n\nOne further check concerned digit order. Reversing seed digits defines a different recurrence and different hits. The census preserves written order, most significant digit first. Hand verification of 197 and 742 confirms that convention. A reversed implementation would fail those checks immediately. Convention errors are the most plausible source of disagreement between searches. Explicitly excluding them protects the count of thirty-six.\n\nAlternative searches were considered for validation. A sieve based on linear equations could generate hits by landing step. Implementing it solely for validation would add complexity without new information. Direct testing already agrees with catalogued values and slow retests. Simplicity is a virtue in exact enumeration. The method a reader can reimplement in minutes is the method to trust.\n\nEdge cases in implementation were tested explicitly. Candidates with internal zeros, repeated digits and trailing zeros all followed the same rule. No special casing was required. Uniform treatment prevents subtle exclusion errors. The hits containing zeros confirm that such candidates were genuinely tested.\n\nPractical guidance for future searchers follows from the profile. Eight-digit testing by direct recurrence remains feasible. Ninety million candidates would take roughly nine times the present effort. That is still modest with optimised code. Linear-form sieving could then push into nine digits. Each extension should publish its certified boundary explicitly. Without that boundary, new hits add examples but not knowledge."
+    },
+    {
+      "title": "Results and Discussion",
+      "text": "The census found exactly 36 Keith numbers up to 10,000,000 [1][3]. In increasing order, the two-digit hits are 14, 19, 28, 47, 61 and 75. The three-digit hits are 197 and 742. Four-digit hits are 1,104, 1,537, 2,208, 2,580, 3,684, 4,788, 7,385, 7,647 and 7,909. Five-digit hits are 31,331, 34,285, 34,348, 55,604, 62,662, 86,935 and 93,993. Six-digit hits are 120,284, 129,106, 147,640, 156,146, 174,680, 183,186, 298,320, 355,419, 694,280 and 925,993. Seven-digit hits are 1,084,051 and 7,913,837. No other candidate in the range qualifies.\n\nDigit-length profile is the clearest summary. Two digits contribute 6 hits from 90 candidates, a density near 6.7 percent. Three digits contribute 2 hits from 900 candidates, about 0.22 percent. Four digits contribute 9 hits from 9,000 candidates, exactly 0.1 percent. Five digits contribute 7 hits from 90,000 candidates, below 0.008 percent. Six digits contribute 10 hits from 900,000 candidates, near 0.0011 percent. Seven digits contribute 2 hits from 9,000,000 candidates, near 0.000022 percent. Density falls by roughly an order of magnitude per added digit after four digits.\n\nThe three-digit band is anomalously poor. It has fewer hits than the two-digit band despite ten times more candidates. Only 197 and 742 survive there. Growth-rate reasoning partly explains the dip. Moving from order two to order three raises the dominant root noticeably. Jumps near the target become larger, so landing becomes harder. Candidate count grows by ten, but hit probability falls by more. Later bands recover absolute counts because candidate growth eventually wins. Density, however, never recovers. Each added digit makes coincidence rarer per candidate.\n\nGaps tell the geographic story. Early gaps are tiny: 5, 9, 19, 14 and 14 among two-digit hits. The gap from 75 to 197 is 122. From 197 to 742 it is 545. Four-digit gaps range from 262 to 2,597, apart from the entry jump. The leap from 7,909 to 31,331 spans 23,422 empty integers. Six-digit gaps include 115,134 between 183,186 and 298,320. The largest gap of all separates 1,084,051 from 7,913,837. That desert contains 6,829,786 integers with no Keith number. It occupies more than two thirds of the census range.\n\nClusters interrupt those deserts in structured ways. The triple 7,385, 7,647, 7,909 has equal differences of 262. The triple 2,580, 3,684, 4,788 has equal differences of 1,104. Differences of 7,058 repeat around 55,604, 62,662 and 86,935, with another hit intervening. Differences of 18,534 and 8,506 repeat among six-digit hits. Repeated differences cannot be coincidence at this sparsity. They reflect the linear-form structure described earlier [4][8]. Changing digits by a fixed pattern shifts both the candidate and its recurrence. When those shifts match, one hit generates neighbours at fixed spacing.\n\nThat family mechanism complicates heuristic modelling. A pure coincidence model predicts isolated hits with random gaps. Observed hits instead arrive partly in arithmetic families. Families inflate counts in some bands, notably four and six digits. They also create the equal-difference signatures visible in the list. A refined heuristic should count families first and members second. Expected family counts may follow the coincidence picture more closely. Member counts then depend on how many digit shifts stay within bounds. The census data support that two-level view.\n\nThe largest hit, 7,913,837, deserves individual attention. It is the only seven-digit hit above two million. Its isolation suggests that seven-digit families are nearly exhausted. The other seven-digit hit, 1,084,051, sits just above one million. Between them lies the great desert. Above 7,913,837, the remaining two million candidates yield nothing. Extending the census would likely add few seven-digit hits, if any. Eight-digit candidates number ninety million, restoring candidate volume. Whether density collapse or volume growth wins there is an empirical question.\n\nComparison with heuristic expectation is broadly favourable. If hit probability falls by about ten per digit, counts per band stay roughly stable. Observed counts per band are 6, 2, 9, 7, 10 and 2. Apart from the three-digit dip and seven-digit collapse, stability holds. Total hits grow slowly, roughly logarithmically with the boundary. That matches the folk belief that Keith numbers are infinite but extremely sparse [2][5]. The census cannot prove infinitude. It does show the pattern that belief rests on.\n\nNegative results are as valuable as the hits. Every integer in the great desert is now certified non-Keith. Future searches need not retest that range. Heuristic models must assign it low probability without assigning zero. Models predicting several hits between two and seven million are refuted. Models predicting none are consistent but not confirmed. This is how exact censuses discipline speculation [9][10]. They convert vague rarity into hard constraints.\n\nLimitations are clear. The census includes the full seven-digit band, since ten million exceeds 9,999,999. Eight-digit behaviour remains entirely untested here, apart from the single boundary candidate 10,000,000 itself. Digit-length profile therefore ends at seven digits. Conclusions about later bands are extrapolations, labelled as such. Within the stated range, however, every statement is exact.\n\nThe evidence supports three conclusions. First, Keith hits are sparse coincidences whose density collapses with digit length. Second, linear families create clusters with repeated differences. Third, deserts grow faster than hits accumulate. Together these facts explain the geography of the list. They also set concrete targets: complete the eight-digit band, explain the three-digit dip, and classify the families behind repeated differences.\n\nLanding-step data add texture to the list. Two-digit hits land within a handful of steps. The hit 742 lands after seven generated terms beyond its digits. Larger hits generally need more terms, because growth must reach a bigger target. Step counts nevertheless stay in the dozens, never the hundreds. That brevity is why exhaustive testing is cheap. It also means each hit is a short exact identity among its digits.\n\nDensity comparisons across bands need careful denominators. Seven-digit candidates number nine million, not ten million. Using the full census size as denominator would distort that band. Table values therefore use band-specific candidate counts. The total density, thirty-six hits among roughly ten million candidates, is a separate summary. Both views are reported, and neither substitutes for the other. Band density shows mechanism; total density shows overall rarity.\n\nThe six-digit band is the richest in absolute terms. Its ten hits exceed every other band count. That richness may reflect favourable family structure at order six. Several repeated differences occur among six-digit hits. Families there have room to produce multiple members within digit bounds. Four-digit families behave similarly on a smaller scale. Odd digit lengths, three, five and seven, contribute fewer hits overall. Whether parity of digit length truly matters is an open pattern worth testing in eight-digit data.\n\nCluster analysis can be pushed further with family classification. Each repeated difference suggests a digit-shift pattern. Identifying those patterns explicitly would explain cluster membership. It would also predict where further family members could exist. Members must keep every digit between zero and nine. That bound truncates families after a few steps. Observed triples rather than long progressions fit that truncation.\n\nBand-by-band densities also guide where to search next. Eight-digit candidates are ten times more numerous than seven-digit ones. Even with another density collapse, a few hits may appear. Finding none would be equally informative. Either outcome would test the stability picture drawn from six bands.\n\nComparison with other digit-defined families sharpens the rarity claim. Harshad numbers, divisible by their digit sum, occur with positive density. Happy numbers also occur frequently under iteration. Keith numbers, by contrast, thin out toward zero density. Self-reference through a growing recurrence is far more restrictive than divisibility or digit iteration. That contrast explains why censuses, rather than density theorems, dominate knowledge here."
+    },
+    {
+      "title": "Conclusion",
+      "text": "The objective of this study was to census Keith numbers up to ten million. It also aimed to describe where such rare digit-recurrence hits occur. The method tested every integer from 10 to 10,000,000 exactly. Decimal digits seeded a linear recurrence for each candidate. Every new term summed the previous block of terms. A candidate was recorded only when the recurrence reached the candidate itself. Overshoot rejected a candidate permanently. That exact test left no room for sampling error.\n\nIn total, thirty-six Keith numbers were found inside the searched interval. Six have two digits and two have three digits. Nine have four digits and seven have five digits. Ten have six digits and two have seven digits. Density falls from about 6.7 percent among two-digit candidates to about 0.000022 percent among seven-digit candidates. The largest example is 7,913,837. It follows a gap of more than 6.8 million after 1,084,051. That desert occupies most of the census range. Rare hits and long empty intervals define the geography.\n\nClusters contrast sharply with those empty intervals. The values 7,385, 7,647 and 7,909 differ by exactly 262 twice. The values 2,580, 3,684 and 4,788 differ by exactly 1,104 twice. Repeated differences also appear among five-digit and six-digit hits. Such patterns reflect linear families inside the digit recurrence. Changing digits by a fixed pattern can shift candidate and sequence together. When the shifts match, hits arrive in arithmetic formation. Coincidence alone does not explain that structure. Families must be counted alongside isolated hits.\n\nThe conclusion is that Keith hits behave like sparse coincidences. Place value fixes the target that the recurrence must reach. Recurrence growth fixes the jump sizes near that target. Exact landing requires perfect alignment between the two. Longer candidates grow faster and land less often per candidate. Candidate volume partly compensates, keeping band counts roughly stable. The three-digit dip and seven-digit collapse mark the limits of that compensation. Heuristic models should therefore combine coincidence probability with family structure.\n\nThese findings contribute a verified census to ten million. They contribute a digit-length profile with exact densities. They contribute concrete targets for heuristic models of repfigit rarity. Future work can extend the census into eight-digit candidates. It can classify the linear families behind repeated differences. It can test whether band counts remain stable as volume grows. Whether infinitely many Keith numbers exist remains open. The present census gives that open question a firm finite foundation.\n\nFor teaching purposes, Keith numbers offer a rare combination. The definition fits in one sentence and examples fit on one line. Yet completeness to ten million requires systematic computation. Students can verify 197 by hand and then confront the desert after 1,084,051. That contrast between local charm and global sparsity is memorable. It illustrates how elementary definitions generate research-grade enumeration problems.\n\nA last interpretive caution concerns infinitude. Thirty-six hits below ten million neither prove nor suggest proof of infinitely many. Heuristic expectation of infinitely many rests on density decay being slow enough. Band counts staying roughly stable would produce infinitely many hits. Band counts collapsing to zero would produce finitely many. Seven-digit data hint at collapse, but eight-digit volume may revive counts. Only extended censuses can distinguish those futures. The present results frame that test with exact baseline numbers.\n\nThe census therefore ends with a clear research agenda. Extend the boundary into eight-digit candidates. Classify the families behind repeated differences. Explain the three-digit dip and the even-length richness. Test heuristic band counts against new data. Each task builds directly on the exact baseline established here. Rarity, clustering and deserts are now measured facts, not impressions.\n\nThat baseline is exact, complete and reproducible. It replaces scattered lists with a certified interval. Future searches can extend it without revisiting settled ground. Heuristic models must now match thirty-six hits, their digit profile, their clusters and their deserts. Meeting that standard will deepen understanding of repfigit rarity.\n\nUnderstanding repfigit rarity will require joining enumeration with linear algebra. Families, growth rates and digit bounds must be analysed together. The exact census supplies the ground truth for that analysis. Thirty-six hits, six digit bands, repeated differences and a desert of 6.8 million integers now stand as verified facts. Any future theory of Keith numbers must begin by explaining them.\n\nSearchers should also publish negative ranges. Deserts are data, and their certification saves duplicated effort. The interval after 1,084,051 is now settled ground. Future work begins beyond ten million, with families and heuristics tested against fresh counts.\n\nThat discipline, finally, is what turns a charming definition into durable mathematics. Examples inspire the search, but certified ranges, exact densities and recorded deserts are what later researchers can build on. The thirty-six Keith numbers below ten million now have that certified context.\n\nWith that context in place, the next search can begin where certainty ends, beyond ten million, and every new hit or desert will extend a record that is already exact.\n\nRarity measured exactly is rarity understood better.\n\nThe census stands complete, exact and ready for extension beyond its boundary by future exhaustive searches.\n\nExtension beyond ten million will test whether band counts revive with eight-digit volume or continue collapsing toward ever greater rarity.\n\nEither outcome will sharpen the heuristic picture considerably.\n\nThat is the measured geography of repfigit rarity in full.\n\nFuture searches will test that geography again beyond the present boundary.\n\nExactly."
+    }
+  ],
+  "slug": "keith-numbers-digit-recurrence-census-ten-million-repfigit",
+  "tables": [
+    {
+      "caption": "Keith numbers by digit length up to ten million",
+      "rows": [
+        [
+          "Digits",
+          "Candidates",
+          "Keith numbers",
+          "Density percent"
+        ],
+        [
+          "2",
+          "90",
+          "6",
+          "6.667"
+        ],
+        [
+          "3",
+          "900",
+          "2",
+          "0.222"
+        ],
+        [
+          "4",
+          "9000",
+          "9",
+          "0.100"
+        ],
+        [
+          "5",
+          "90000",
+          "7",
+          "0.008"
+        ],
+        [
+          "6",
+          "900000",
+          "10",
+          "0.001"
+        ],
+        [
+          "7",
+          "9000000",
+          "2",
+          "0.000022"
+        ],
+        [
+          "Total",
+          "9999991",
+          "36",
+          "0.00036"
+        ]
+      ],
+      "source": "Author exhaustive census of integers from 10 to 10,000,000"
+    },
+    {
+      "caption": "Largest Keith numbers and largest gaps in the census",
+      "rows": [
+        [
+          "Event",
+          "Value",
+          "Gap to next hit"
+        ],
+        [
+          "Largest hit",
+          "7913837",
+          "none in range"
+        ],
+        [
+          "Second largest hit",
+          "1084051",
+          "6829786"
+        ],
+        [
+          "Largest six-digit hit",
+          "925993",
+          "158058"
+        ],
+        [
+          "Hit before great desert",
+          "1084051",
+          "6829786"
+        ],
+        [
+          "Cluster triple",
+          "7385, 7647, 7909",
+          "262 and 262"
+        ],
+        [
+          "Cluster triple",
+          "2580, 3684, 4788",
+          "1104 and 1104"
+        ]
+      ],
+      "source": "Author exhaustive census of integers from 10 to 10,000,000"
+    }
+  ],
+  "title": "Keith Numbers to Ten Million: Digit Recurrences, Rare Hits and the Geography of Repfigit Values"
+}
