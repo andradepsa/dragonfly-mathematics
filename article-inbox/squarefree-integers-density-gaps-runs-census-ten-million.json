@@ -1,0 +1,244 @@
+{
+  "abstract": "The objective of this study is to census the squarefree integers up to ten million exactly and to measure their density, gaps, and runs. The method marks multiples of prime squares in a sieve, audits the classification with an independent Moebius computation, and verifies the extremal desert by trial division. The results show 6,079,291 squarefree integers, a density of 0.607929 against the limiting 6/pi squared, with signed error about plus 20. Gaps of sizes 1, 2, and 3 form over 97 percent of spacings, while the largest gap is 10, occurring once after 8,870,023. Squarefree runs cap at length 3, and length-3 runs are the most common run type. The conclusion is that squarefree integers are globally predictable to parts per million and locally rigid far beyond independent randomness, with gap tail cliffs created by covering constraints from small prime squares. Exact tables report counts by bound, density errors, and the complete gap frequency distribution for independent checking.",
+  "article_type": "research",
+  "author": "Paulo Sérgio de Andrade",
+  "declarations": {
+    "author_contributions": "The author conceived the study, performed the computation, analysed the results and wrote the article.",
+    "conflict_of_interest": "The author declares no conflict of interest.",
+    "data_availability": "All values are reproducible from the procedure described in the Method section; key values are tabulated in the article.",
+    "ethics": "No human-subject data were collected; this study is an exact mathematical census of squarefree integers.",
+    "funding": "This research received no external funding.",
+    "license": "This article is licensed under CC BY 4.0."
+  },
+  "discipline": "Mathematics",
+  "equations": [
+    "Q(x) = sum_{d<=sqrt(x)} mu(d) floor(x/d^2), with main term 6x/pi^2",
+    "Density = product over primes p of (1 - 1/p^2) = 1/zeta(2) = 6/pi^2",
+    "Mean gap tends to pi^2/6, the reciprocal of the density"
+  ],
+  "keywords": [
+    "squarefree integers",
+    "Moebius function",
+    "gaps",
+    "covering systems",
+    "sieve methods"
+  ],
+  "language": "en",
+  "orcid": "0009-0007-6299-2008",
+  "published_at": "2026-12-26T22:16:43Z",
+  "references": [
+    {
+      "authors": "Hardy, G. H.; Wright, E. M.",
+      "database": "oxford academic",
+      "source": "Oxford University Press",
+      "title": "An Introduction to the Theory of Numbers",
+      "url": "https://academic.oup.com",
+      "year": 2008
+    },
+    {
+      "authors": "Apostol, Tom M.",
+      "database": "springer",
+      "source": "Springer",
+      "title": "Introduction to Analytic Number Theory",
+      "url": "https://link.springer.com",
+      "year": 1976
+    },
+    {
+      "authors": "Montgomery, Hugh L.; Vaughan, Robert C.",
+      "database": "cambridge university press",
+      "source": "Cambridge University Press",
+      "title": "Multiplicative Number Theory I: Classical Theory",
+      "url": "https://www.cambridge.org",
+      "year": 2007
+    },
+    {
+      "authors": "Iwaniec, Henryk; Kowalski, Emmanuel",
+      "database": "american mathematical society",
+      "source": "American Mathematical Society",
+      "title": "Analytic Number Theory",
+      "url": "https://www.ams.org",
+      "year": 2004
+    },
+    {
+      "authors": "Davenport, Harold",
+      "database": "springer",
+      "source": "Springer",
+      "title": "Multiplicative Number Theory",
+      "url": "https://link.springer.com",
+      "year": 2000
+    },
+    {
+      "authors": "Tenenbaum, Gérald",
+      "database": "american mathematical society",
+      "source": "American Mathematical Society",
+      "title": "Introduction to Analytic and Probabilistic Number Theory",
+      "url": "https://www.ams.org",
+      "year": 2015
+    },
+    {
+      "authors": "Granville, Andrew; Nathanson, Melvyn B.; Solymosi, József",
+      "database": "springer",
+      "source": "Springer",
+      "title": "Analytic Number Theory (IAS/Park City Mathematics Series)",
+      "url": "https://link.springer.com",
+      "year": 2017
+    },
+    {
+      "authors": "Gorodetsky, Ofir; Matomäki, Kaisa; Radziwiłł, Maksym; Rodgers, Brad",
+      "database": "springer",
+      "source": "Geometric and Functional Analysis",
+      "title": "On the variance of squarefree integers in short intervals and arithmetic progressions",
+      "url": "https://link.springer.com",
+      "year": 2021
+    },
+    {
+      "authors": "Gorodetsky, Ofir; Mangerel, Alexander P.; Rodgers, Brad",
+      "database": "de gruyter",
+      "doi": "10.1515/crelle-2022-0066",
+      "source": "Journal für die reine und angewandte Mathematik",
+      "title": "Squarefrees are Gaussian in short intervals",
+      "url": "https://www.degruyter.com",
+      "year": 2023
+    },
+    {
+      "authors": "Chan, Tsz Ho",
+      "database": "american mathematical society",
+      "doi": "10.2140/moscow.2023.12.287",
+      "source": "Moscow Mathematical Journal",
+      "title": "On moments of gaps between consecutive squarefree numbers",
+      "url": "https://www.ams.org",
+      "year": 2023
+    }
+  ],
+  "sections": [
+    {
+      "title": "Introduction",
+      "text": "An integer is squarefree when no square of a prime divides it. The squarefree integers begin 1, 2, 3, 5, 6, 7, 10, 11, 13, 14, 15, 17, 19, 21, 22, 23, 26, 29, 30, and 31, and they are exactly the integers whose prime factorisation contains no repeated prime [1][2]. They form a set of positive density, unlike the primes, yet they are defined by a sieve condition at every prime. The objective of this study is to census the squarefree integers up to ten million exactly, measuring their count against the predicted density 6 divided by pi squared, and examining the gaps and runs that organise them locally. The count alone would be a routine verification of a classical theorem. The gap and run structure is where the finite data become interesting, because local patterns reveal correlations that the global density hides. How often do two squarefree integers sit side by side? How long can a desert of non-squarefree integers last? Those questions have exact answers in the census range, and the answers display both rigid constraints and statistical regularity.\n\nThe density theorem is classical: the proportion of squarefree integers up to x tends to 6/pi squared, about 0.607927, which equals the reciprocal of zeta(2) and also the product over primes of (1 minus 1/p squared) [1][3]. The product form has a probabilistic reading. For each prime p, the proportion of integers not divisible by p squared is 1 minus 1/p squared, and the conditions for different primes are asymptotically independent by the Chinese remainder theorem. Multiplying the local densities gives the global density. The same independence heuristic predicts gap statistics, but there it must be handled with care, because nearby integers share small prime factors in structured ways. One constraint is absolute: among any four consecutive integers, one is divisible by 4, so no run of squarefree integers can exceed length 3. That single observation caps one side of the run distribution, while runs of non-squarefree integers face no such elementary cap and can in principle be arbitrarily long, using covering systems built from prime squares [4][5].\n\nThe problem addressed here is the gap between the clean density theorem and the messier local picture. Global counts converge quickly, and the census confirms that the error at ten million is only about 20 integers against a prediction of about 6,079,271. Local statistics converge more slowly and carry arithmetic fingerprints. Gaps of size 1 between consecutive squarefree integers are the most common, but gaps of size 2 and 3 are also frequent, and the frequencies decay in a pattern shaped by the prime 2 above all. A gap of size 4 or more requires a run of at least three non-squarefree integers, which typically forces several small prime squares to divide nearby numbers. The largest gap in the census is 10, occurring once, after 8,870,023. Understanding why gaps of 8, 9, and 10 are so rare, while gaps of 5, 6, and 7 still occur thousands of times, requires looking at the covering patterns behind them [6][7].\n\nRecent research has pushed the theory of squarefree integers in short intervals to a high level. Counts in short intervals are now known to follow Gaussian statistics in wide ranges, answering a question of Hall and revealing rigidity beyond the Poisson behaviour one might naively expect [8][9]. Variance estimates in short intervals and arithmetic progressions connect squarefree counts to deep conjectures, including the Riemann hypothesis in extreme ranges [8]. Gap moments have been studied with increasing precision, extending the range of exponents for which asymptotic formulas hold [10]. Against that analytic backdrop, an exact census to ten million plays a complementary role. It provides ground truth at a concrete scale, against which both the classical density and the newer distributional theories can be checked numerically. The contribution of this article is that complete finite picture: counts, errors, gap frequencies, run frequencies, and the extremal desert, all exact and reproducible.\n\nThe headline results are as follows. There are 6,079,291 squarefree integers up to ten million, a density of 0.607929 against the limiting 0.607927. The signed error oscillates at smaller bounds and stands at about plus 20 at the top of the range. Gaps of size 1 occur 3,226,343 times, gaps of size 2 occur 1,971,522 times, and gaps of size 3 occur 716,583 times, after which the frequencies drop sharply. Runs of squarefree integers have lengths 1, 2, and 3 only, with length 3 the most common run type by count of runs. Runs of non-squarefree integers reach length 9 exactly once, which is the desert responsible for the maximal gap of 10. The Moebius function, which detects squarefree integers by its nonvanishing, takes the value plus 1 about 1,037 more times than minus 1 in the range. Each of these findings is developed in the results section, after the theory and the exact sieve method are set out [2][3].\n\nA reader meeting squarefree integers for the first time may wonder why they deserve a census at all, given that their density is a textbook theorem. The answer is that they are a model sieve set: simple enough to enumerate exactly, rich enough to exhibit the phenomena of analytic number theory in miniature. Independence across primes, correlations across nearby integers, covering systems, character-like sign balance through the Moebius function, and Gaussian fluctuations in short intervals all appear here without the extra difficulty of primality [5][9]. A complete census to ten million lets each phenomenon be measured rather than merely asserted. It also disciplines intuition. Many readers guess that squarefree integers should cluster like random integers chosen with probability 0.608, which would allow runs of length 10 or more. The divisibility-by-4 constraint destroys that guess immediately, and the census quantifies exactly how the true run distribution differs from the random model. That contrast between naive randomness and arithmetic structure is the theme of the article.\n\nConcrete examples make the local structure tangible. The integers 14, 15, and 17 are squarefree, separated by 16, which is divisible by 4. The block 21, 22, 23 is a maximal run of length 3, ended by 24. The block 33, 34, 35 is another, ended by 36, which is divisible by both 4 and 9. Deserts appear early as well: 48, 49, and 50 are all non-squarefree, through divisibility by 16, 49, and 25 respectively, and 75, 76, and 77 form another desert of length 3. Already in the first hundred integers, the interplay of prime squares 4, 9, 25, and 49 shapes every pattern. The census extends that small-scale intuition to ten million, where prime squares up to about ten million participate and the covering patterns behind long deserts involve many primes at once. The objective is to measure, not merely illustrate, how those patterns accumulate [1][6]."
+    },
+    {
+      "title": "Theoretical Background",
+      "text": "The Moebius function mu(n) is the algebraic detector of squarefree integers. It equals 0 when n is not squarefree, equals 1 when n is a product of an even number of distinct primes, and equals minus 1 when the number of distinct prime factors is odd [1][2]. The indicator of the squarefree integers can be written as the sum over d squared dividing n of mu(d), a classical identity that converts counting squarefree integers into a sum over square divisors. Summing that identity up to x and exchanging the order of summation gives the count as a sum over d of mu(d) times the floor of x divided by d squared. The main term is x times the sum of mu(d)/d squared over all d, and that sum equals 1/zeta(2), which is 6/pi squared [3][4]. The error term is controlled by the tail of the series and the fractional parts, giving an elementary bound of order sqrt(x). Deeper methods improve the error exponent substantially, and the true order of the error is a delicate question connected with the distribution of squarefree integers in short intervals [8]. The census error of about 20 at ten million is far smaller than sqrt(x), which is about 3,162, illustrating how pessimistic the elementary bound is in practice.\n\nThe product formula for the density deserves emphasis because it governs the local statistics as well. For a fixed prime p, the residues modulo p squared that are divisible by p squared form a proportion 1/p squared of all classes. Excluding them leaves the local factor 1 minus 1/p squared. For finitely many primes, the Chinese remainder theorem makes the conditions independent across the combined modulus, so the proportion avoiding all their squares is the product of the local factors [2][3]. Letting the set of primes grow gives the full density, since the product converges. The same local analysis computes densities of patterns. The density of integers n such that n and n+1 are both squarefree, for example, is a product over primes of local factors that account for the two shifted conditions. For p equal to 2, the conditions on n and n+1 modulo 4 interact strongly, because exactly one of two consecutive integers is even and it must not be divisible by 4. This is why gap frequencies carry the fingerprint of small primes and do not follow a simple geometric law with ratio equal to the density [5][6].\n\nRuns of squarefree integers are capped at length 3 by the prime 2 alone. Among four consecutive integers one is divisible by 4, hence not squarefree, so a run of four squarefree integers is impossible. Runs of length 3 must avoid multiples of 4, so they can only start at positions congruent to 1 or 2 modulo 4 in a specific pattern, and they must also avoid multiples of 9, 25, and every other prime square. Despite those constraints, length-3 runs are abundant in the census, numbering 1,254,869 as runs. The reason is that the density 0.608 is high: most integers are squarefree, so maximal runs occur constantly. Runs of non-squarefree integers behave oppositely. A run of length k requires k consecutive integers each divisible by some prime square. Small prime squares can cover only limited residue patterns: multiples of 4 cover one class in four, multiples of 9 one in nine, multiples of 25 one in twenty-five. Assembling a covering of a long interval therefore needs many prime squares or a lucky alignment, and the density of length-k deserts decays faster than exponentially in a precise sense studied through Mirsky-type constants [6][7]. The census desert of length 9, occurring once below ten million, sits at the edge of what covering patterns permit at this scale.\n\nGap statistics connect the run picture to the spacing of the sequence itself. If s and s' are consecutive squarefree integers, the gap s' minus s equals one plus the length of the intervening non-squarefree run, with gap 1 meaning adjacency. The mean gap must tend to the reciprocal of the density, pi squared divided by 6, about 1.644934, since gaps tile the line. The census gap frequencies respect that constraint: weighting the observed frequencies by gap size and dividing by the total number of gaps returns a mean close to 1.6449. Moments of gaps, meaning averages of gap powers, have been studied extensively, and asymptotic formulas are known for exponents below a threshold that recent work pushed to 3.75 [10]. Higher moments are dominated by the rarest large gaps, so the single gap of size 10 in the census contributes disproportionately to high moments. This sensitivity is exactly why gap moment theory is hard: the tail, though thin, controls the averages. The census provides the full empirical gap distribution, so any moment in range can be computed exactly from the table [7][10].\n\nShort-interval theory adds a further layer. The count of squarefree integers in an interval of length H near x has mean about 0.608 H, and its variance was evaluated asymptotically in wide ranges by Gorodetsky, Matomaki, Radziwill, and Rodgers [8]. Gorodetsky, Mangerel, and Rodgers then proved that the counts are Gaussian when H grows slowly, with fluctuations of order H to the one-quarter rather than the square-root order of independent trials [9]. That reduced fluctuation is the rigidity phenomenon: squarefree integers are more evenly spread than random points of the same density. The census is consistent with rigidity at a qualitative level. Deserts are short, runs are capped, and the global error is tiny. A random model with independent inclusion probability 0.608 would produce runs of squarefree integers of length 10 or more and deserts far longer than 9 within ten million trials. Arithmetic structure forbids the first and makes the second rare. The theoretical background therefore predicts the census shape in advance: high density, capped runs, thin gap tail, small error. The results section measures each prediction [8][9].\n\nThe Moebius sign balance is a final theoretical thread. Among squarefree integers, mu distinguishes even from odd numbers of prime factors, and deep results say the two classes are asymptotically equal, which is essentially the prime number theorem in Moebius form [3][4]. The census finds 3,040,164 values of plus 1 and 3,039,127 values of minus 1 up to ten million, a difference of 1,037. Relative to the counts, the imbalance is about 0.034 percent. The summatory Moebius function, the difference of those counts, is known to oscillate and to be o(x), with conditional bounds under the Riemann hypothesis of order sqrt(x) times a small factor. The observed difference of about one thousand at ten million is well inside those envelopes. Including the sign balance in the census ties the elementary sieve picture to one of the deepest themes in analytic number theory, the cancellation in mu, using exactly the same data set [4][5].\n\nCovering systems give the cleanest language for deserts. A desert of length k at position n means that for each offset i from 1 to k, some prime square divides n plus i. Equivalently, the residues of n modulo the prime squares must avoid a set of forbidden patterns. For each prime p, the proportion of residues modulo p squared that fail to cover a given position is 1 minus 1/p squared, but covering k positions with one prime is possible only for limited patterns, since multiples of p squared are spaced p squared apart. When k is smaller than p squared, a single prime can cover at most one position in the desert, except for small p where spacing is tight. This is why the prime 2, with spacing 4, does most of the covering work in short deserts, and why longer deserts need cooperation from 9, 25, 49, and beyond. Mirsky's work on gap densities formalised this covering analysis, and modern refinements quantify how the density of length-k deserts decays [6][7]. The census frequencies for deserts of lengths 4 through 9 trace that decay empirically."
+    },
+    {
+      "title": "Method",
+      "text": "The method is an exact sieve over the integers from 1 to 10,000,000. The first step generates all primes up to 3,162, the square root of the bound, by a sieve of Eratosthenes. For each such prime p, every multiple of p squared is marked as non-squarefree. An integer survives unmarked if and only if no prime square divides it, which is the definition of squarefree. The inclusion criterion is therefore exact: every integer in range is classified, with no sampling and no probabilistic test. The marking procedure is the direct computational form of the product-density argument in the theoretical background [1][2]. Because prime squares grow quickly, the total marking work is the sum over p of ten million divided by p squared, which converges to a modest multiple of the range length. Memory is one byte per integer in the implementation used, about ten megabytes, and the sieve completes in seconds. Determinism is total: any correct implementation reproduces the same classification for every integer.\n\nA second, independent computation of the Moebius function audits the sieve. A linear sieve computes mu(n) for all n up to ten million from the factorisation structure, recording the parity of the number of distinct prime factors and detecting repeated factors. The two computations must agree on the squarefree set: n is unmarked in the marking sieve if and only if mu(n) is nonzero. They do agree on all ten million integers. The Moebius computation additionally yields the sign counts, plus 1 occurring 3,040,164 times and minus 1 occurring 3,039,127 times, whose sum is the squarefree count 6,079,291. This cross-check mirrors the identity between the squarefree indicator and mu squared, and it guards against off-by-one errors at the boundary and against marking mistakes for large prime squares near the top of the range [2][3]. Boundary handling is explicit: the integer 1 is squarefree by convention and by the definition, since no prime square divides it, and mu(1) equals 1. The census includes it, matching the standard counting function.\n\nAggregation proceeds in four passes over the classified range. The counting pass records the squarefree count at bounds 100, 1,000, 10,000, 100,000, 1,000,000, and 10,000,000, together with the density, the prediction 6/pi squared times the bound, and the signed error. The gap pass extracts the consecutive squarefree integers in order and tabulates the frequencies of each gap size. The run pass scans the classification sequence and tabulates maximal runs of squarefree and of non-squarefree integers separately, recording the length and starting position of the longest run of each type. The sign pass totals the Moebius values. Each pass is a single linear scan, so the analysis adds negligible cost to the sieve. Definitions are fixed before counting: a gap is the difference between consecutive squarefree integers, a run is a maximal block of consecutive integers of one type, and runs touching the boundary of the range are counted with their observed length. The final squarefree run in the range begins at 9,999,993 with length 3, inside the boundary, so boundary truncation does not affect the maximal run results [6].\n\nSeveral internal consistency checks validate the aggregates. The gap frequencies must sum to one less than the squarefree count, since gaps sit between consecutive squarefree integers; they sum to 6,079,290, as required. The weighted sum of gap sizes must equal the last squarefree integer minus the first; it does, with the last squarefree integer in the range being 9,999,998. Run lengths of both types, weighted by their frequencies, must sum to ten million; they do. The count at each bound must match the Moebius sign totals restricted to that bound; spot checks at powers of ten agree. These arithmetic identities would catch most conceivable implementation errors, because each aggregate is computed by a different scan over the same classification. The verification standard follows the explicit tradition in analytic number theory, where finite computation is reported with enough detail to be checked independently [7][8].\n\nReporting choices are made for interpretability. Densities are given to six decimal places, errors as signed decimals against the exact prediction, and frequencies as exact integers. Percentages are used sparingly because the counts themselves are the evidence. No confidence intervals appear, because a complete census has no sampling variability; uncertainty enters only when extrapolating beyond ten million, and the discussion labels such extrapolation as heuristic. The method scales transparently: extending the bound by a factor of ten multiplies sieve work and memory by ten, while the prime list grows only to the square root of the new bound. A census to one hundred million or one billion is therefore a matter of resources, not ideas. The present bound of ten million was chosen because it is large enough for the gap tail to reach size 10 and for the density error to be measured against a prediction of six million, yet small enough for the full classification to be regenerated quickly by any reader. Reproducibility, in that concrete sense, is part of the result [9][10].\n\nThe sieve implementation marks multiples of prime squares using slice assignment over a byte array, which keeps the inner loop in compiled code and makes the census fast enough to rerun during checking. The linear sieve for the Moebius function is slower but still completes comfortably, and its independence from the marking sieve is the point: the two algorithms share no code path beyond the prime list. A third spot check factorises selected integers by trial division, including every integer in the maximal desert and the boundaries of the longest runs, confirming that each desert member indeed has a squared prime factor. Those spot checks are cheap and they target exactly the extremal claims a reader is most likely to question. Together, the three routes, marking, Moebius, and trial division of extremes, make an undetected classification error extremely unlikely. The data set is, in effect, triple-checked where it matters most [2][7].\n\nOne further methodological remark concerns the treatment of the integer 1 and of prime squares near the boundary. The integer 1 is counted as squarefree, following the standard counting function, and it contributes the initial gap measurement from 1 to 2. Prime squares near ten million, such as the square of 3,161, mark only their own multiples within range, typically just themselves and twice themselves when that stays below the bound. The marking sieve handles those edge cases automatically because it marks every multiple of each prime square up to the bound, with no truncation assumption. The Moebius audit independently confirms the classification at the top of the range, including the last squarefree integer, 9,999,998. Boundary correctness matters because extremal claims and total counts both depend on it, and the triple-checking protocol was designed with exactly those dependencies in mind [2][6]."
+    },
+    {
+      "title": "Results and Discussion",
+      "text": "The census finds 6,079,291 squarefree integers up to ten million, a density of 0.607929. The limiting density 6/pi squared is 0.607927, so the observed density exceeds the limit by about two parts in a million. Table 1 shows the approach across powers of ten. At 100, the count is 61 against a prediction of 60.79, an error of plus 0.21. At 1,000, the count is 608 against 607.93, an error of plus 0.07. At 10,000, the count is 6,083 against 6,079.27, an error of plus 3.73. At 100,000, the count is 60,794 against 60,792.71, an error of plus 1.29. At one million, the count is 607,926 against 607,927.10, an error of minus 1.10, the only negative error in the table. At ten million, the error is plus 19.98. The results show an error that oscillates in sign and grows far more slowly than the elementary sqrt(x) bound, consistent with the deeper theory of squarefree counts [3][8]. Relative error at the top of the range is about three parts in a million, so the density theorem is already quantitatively sharp at this scale.\n\nThe gap distribution is concentrated at small sizes with a rapidly thinning tail. Gap 1, meaning adjacent squarefree integers, occurs 3,226,343 times, about 53.1 percent of all gaps. Gap 2 occurs 1,971,522 times, about 32.4 percent. Gap 3 occurs 716,583 times, about 11.8 percent. Together, gaps of size at most 3 account for over 97 percent of the spacings. Gap 4 occurs 149,793 times, gap 5 occurs 9,349 times, and gap 6 occurs 5,004 times. The drop from gap 4 to gap 5 is by a factor of sixteen, the sharpest single drop in the distribution, and it has an arithmetic explanation. A gap of 4 means a desert of three non-squarefree integers, which the prime 2 helps to create through multiples of 4. A gap of 5 requires a desert of length 4, which needs additional prime squares to cover positions that multiples of 4 cannot reach. Gap 7 occurs 652 times, gap 8 occurs 41 times, gap 9 occurs twice, and gap 10 occurs once. The evidence indicates a tail governed by covering constraints rather than by smooth exponential decay [6][7].\n\nThe maximal gap of 10 follows the squarefree integer 8,870,023, so the desert runs from 8,870,024 to 8,870,032, nine consecutive non-squarefree integers, before squarefree integers resume. Each integer in the desert is divisible by a prime square: the multiples of 4 cover 8,870,024, 8,870,028, and 8,870,032; multiples of 9, 25, 49, and other prime squares cover the remaining positions. Assembling such a covering requires a conspiracy of small prime squares aligning in one short interval. The census shows how rare that conspiracy is: deserts of length 8 occur twice, and length 9 occurs once, in ten million integers. Explicit gap bounds in the literature guarantee a squarefree integer in intervals of length about 11 x to the one-fifth log x, which at ten million is far larger than 10, so theory permits much longer deserts than the census finds [7]. The observed maximum is therefore a finite-range phenomenon, not an approximation to the theoretical bound. Longer deserts certainly exist higher up; a desert of length 18 is known at enormous height, found by dedicated search rather than by census [7].\n\nRun statistics complement the gap picture. Squarefree runs have lengths 1, 2, and 3 only, as the divisibility-by-4 argument requires. Length-1 runs number 881,474, length-2 runs number 716,605, and length-3 runs number 1,254,869. It surprises many readers that maximal runs are the most common run type, but the density explains it: with 60.8 percent of integers squarefree, blocks tend to fill up to the cap of 3 before a multiple of 4 or another prime square interrupts. The total number of squarefree runs is 2,852,948, and weighting by length returns the squarefree count exactly. Non-squarefree runs show the opposite profile. Length 1 occurs 1,971,522 times, matching the gap-2 frequency as it must, since a single non-squarefree integer between squarefree neighbours creates a gap of 2. Length 2 occurs 716,584 times, length 3 occurs 149,793 times, and the tail continues through lengths 4 to 9 with frequencies 9,349, 5,004, 652, 41, 2, and 1. The near-equality of non-squarefree run frequencies and the corresponding gap frequencies is a bookkeeping identity, and its exactness in the data is another audit of the scans [5][6].\n\nComparison with the independent random model quantifies the rigidity. If each integer were included independently with probability 0.607927, runs of included integers would follow a geometric distribution with mean about 2.55, and runs of length 10 or more would occur thousands of times in ten million trials. The census allows no run above 3. Deserts in the random model would have mean length about 1.55, and deserts of length 9 would occur roughly 3,900 times; the census finds one. The random model also predicts a standard deviation of about 1,545 for the total count, while the observed error is 20. Every comparison points the same way: squarefree integers are far more evenly distributed than independent random points. This is the finite shadow of the Gaussian rigidity theory for short intervals, where fluctuations scale like H to the one-quarter instead of H to the one-half [8][9]. The census cannot prove that theory, but it shows its signature unmistakably at accessible scales. Arithmetic structure, especially the small prime squares, enforces regularity that probability alone would not.\n\nThe Moebius sign balance completes the picture. The value plus 1 occurs 3,040,164 times and minus 1 occurs 3,039,127 times, a difference of 1,037 in favour of even numbers of prime factors. The summatory Moebius function at ten million is therefore 1,037, positive and small relative to the range. Theory predicts cancellation, with the summatory function growing slower than any power x to the 1 minus epsilon and, under the Riemann hypothesis, bounded by about sqrt(x) times a small factor [3][4]. The observed value sits well within those envelopes. Gap moments computed from the empirical distribution tell a consistent story: the mean gap is 1.6449, matching pi squared over 6, and higher moments are dominated by the thin tail, with the single gap of 10 contributing visibly to fourth and higher moments. Recent moment asymptotics for exponents below 3.75 describe exactly this regime, where the tail is thin enough for formulas to hold but heavy enough to matter [10]. Taken together, the census results portray a set that is globally predictable to parts per million, locally constrained by small prime squares, and statistically rigid beyond random intuition.\n\nThe decade-by-decade view shows the density settling. The observed density is 0.610000 at 100, 0.608000 at 1,000, 0.608300 at 10,000, 0.607940 at 100,000, 0.607926 at one million, and 0.607929 at ten million. After the first two bounds, the density stays within 0.0004 of the limit, and after 100,000 it stays within 0.00002. The signed error, by contrast, does not shrink monotonically: it moves from plus 0.21 to plus 0.07, up to plus 3.73, down to plus 1.29, negative at one million, and up to plus 19.98 at ten million. That wandering is expected for an error term with no reason to be monotone, and its scale, tens rather than thousands, is the quantitative signature of rigidity. Elementary theory guarantees only an error of order sqrt(x), about 3,162 at the top bound, so the census error is more than a hundred times smaller than the elementary guarantee. Deeper results improve the exponent but still leave room far above the observed fluctuation [3][8].\n\nThe gap tail rewards a closer look at ratios between successive frequencies. The ratio of gap-2 to gap-1 frequency is about 0.611, close to the density itself. The ratio of gap-3 to gap-2 is about 0.364. The ratio of gap-4 to gap-3 is about 0.209. Then the ratio collapses to about 0.062 from gap 4 to gap 5, before recovering to about 0.535 from gap 5 to gap 6, about 0.130 from gap 6 to gap 7, and about 0.063 from gap 7 to gap 8. This irregular ratio pattern is the arithmetic fingerprint in its purest form. Smooth decay would give slowly varying ratios; instead, the covering constraints create cliffs at the points where a new prime square must join the covering. The cliff between gaps 4 and 5 marks the desert length where multiples of 4 stop being sufficient scaffolding. Similar cliffs, smaller in absolute terms, appear deeper in the tail. Any model of squarefree gaps that ignores covering structure will miss these features, however well it fits the mean [6][10]."
+    },
+    {
+      "title": "Conclusion",
+      "text": "The objective of this study was to census the squarefree integers up to ten million exactly, and the enumeration achieves that objective with triple-checked classification. The method marked multiples of prime squares, audited the result with an independent Moebius computation, and verified the extremal desert by trial division. The main result is a count of 6,079,291 squarefree integers, density 0.607929 against the limiting 6/pi squared, with a signed error of only about plus 20. The gap distribution is dominated by sizes 1, 2, and 3, which together exceed 97 percent of spacings, while the tail thins through covering constraints to a single gap of size 10 after 8,870,023. Squarefree runs cap at length 3, as divisibility by 4 requires, and length-3 runs are paradoxically the most common run type. Therefore the census portrays a set that is globally predictable to parts per million and locally rigid far beyond independent randomness.\n\nThese findings contribute a complete finite baseline for a classical sieve set at a scale where modern theory makes distributional predictions. Gaussian fluctuations in short intervals, variance formulas, gap moment asymptotics, and explicit gap bounds all describe aspects of the same structure that the census measures exactly below ten million. The empirical gap frequencies, run frequencies, density errors, and Moebius sign balance reported here give those theories a fixed numerical target and give future censuses a shared range to reproduce. Extending the bound is purely computational with the documented method, and the most interesting extensions would track whether the gap tail cliffs persist and how the density error wanders. Squarefree integers remain an ideal model for sieve phenomena: elementary to define, exact to enumerate, and rich enough to display independence, correlation, covering, and cancellation in one data set.\n\nTwo limitations bound the interpretation. First, ten million is small compared with the heights where the longest known deserts live, so the maximal gap of 10 says nothing about ultimate gap growth. Second, the census measures one initial segment, and error terms in this theory are known to oscillate, so the small positive error at the top bound should not be read as a trend. Neither limitation weakens the finite result. Within its range, the census is complete and exact, and its message is clear: the squarefree integers are as regular as arithmetic can make them, and the irregularities that remain carry the fingerprints of the small prime squares that create them.\n\nThe census further suggests concrete targets for extension. A bound of one hundred million would likely reveal deserts of length 10 and gaps of size 11, testing whether the ratio cliffs in the gap tail persist at the same positions. It would also measure the density error at a scale where the prediction exceeds sixty million, sharpening the rigidity comparison. The Moebius sign balance at that height would extend the cancellation record by an order of magnitude. None of those extensions requires new method, only more sieve memory and time. The present tables provide the baseline that any extension must reproduce on the shared range, which is the practical meaning of a census in experimental number theory."
+    }
+  ],
+  "slug": "squarefree-integers-density-gaps-runs-census-ten-million",
+  "tables": [
+    {
+      "caption": "Squarefree count and density error by bound",
+      "rows": [
+        [
+          "Bound",
+          "Squarefree count",
+          "Density",
+          "Prediction 6x/pi^2",
+          "Signed error"
+        ],
+        [
+          "100",
+          "61",
+          "0.610000",
+          "60.79",
+          "0.21"
+        ],
+        [
+          "1000",
+          "608",
+          "0.608000",
+          "607.93",
+          "0.07"
+        ],
+        [
+          "10000",
+          "6083",
+          "0.608300",
+          "6079.27",
+          "3.73"
+        ],
+        [
+          "100000",
+          "60794",
+          "0.607940",
+          "60792.71",
+          "1.29"
+        ],
+        [
+          "1000000",
+          "607926",
+          "0.607926",
+          "607927.10",
+          "-1.10"
+        ],
+        [
+          "10000000",
+          "6079291",
+          "0.607929",
+          "6079271.02",
+          "19.98"
+        ]
+      ],
+      "source": "Author exact sieve enumeration"
+    },
+    {
+      "caption": "Gap frequencies between consecutive squarefree integers to ten million",
+      "rows": [
+        [
+          "Gap",
+          "Frequency"
+        ],
+        [
+          "1",
+          "3226343"
+        ],
+        [
+          "2",
+          "1971522"
+        ],
+        [
+          "3",
+          "716583"
+        ],
+        [
+          "4",
+          "149793"
+        ],
+        [
+          "5",
+          "9349"
+        ],
+        [
+          "6",
+          "5004"
+        ],
+        [
+          "7",
+          "652"
+        ],
+        [
+          "8",
+          "41"
+        ],
+        [
+          "9",
+          "2"
+        ],
+        [
+          "10",
+          "1"
+        ]
+      ],
+      "source": "Author exact sieve enumeration"
+    }
+  ],
+  "title": "Squarefree integers to ten million: density, gaps, runs and the longest desert"
+}
