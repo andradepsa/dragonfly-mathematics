@@ -1,0 +1,324 @@
+{
+  "slug": "coffee-blend-scale-rounding-ratio-tolerance-feasibility-audit-mathematics",
+  "title": "Two Coffees and a Whole-Kilogram Scale: Rounding, Ratio Tolerance and Feasible Blend Batches",
+  "language": "en",
+  "article_type": "theoretical",
+  "discipline": "Mathematics",
+  "journal": "Dragonfly Journal of Mathematics",
+  "author": "Paulo Sérgio de Andrade",
+  "orcid": "0009-0007-6299-2008",
+  "published_at": "2026-12-27T01:21:04Z",
+  "bncc": "EM13MAT301",
+  "classification": [
+    "Mathematics"
+  ],
+  "abstract": "The objective of this article is to audit what happens when an exact two-coffee blend recipe meets a scale that rounds to whole kilograms. The method uses a declared invented roastery scenario with two bean prices, one target blend price and ten batch sizes. Simultaneous linear equations give the ideal mass of each bean for every batch. The audit then rounds the expensive bean to the nearest whole kilogram. It recomputes the delivered share, the delivered price and a guaranteed error bound. The results show that rounding is harmless only at some batch sizes. A 7 kilogram batch overshoots the target price by 0.69 currency units per kilogram. A 37 kilogram batch overshoots by only 0.13 units per kilogram. Batches that are multiples of 5 kilograms need no rounding at all. The guaranteed price error never exceeds 12 divided by the batch mass. Therefore a price tolerance of 0.50 units per kilogram is guaranteed from 24 kilograms upward. The conclusion is that the recipe, the batch size and the scale resolution form one mathematical decision. Reporting the exact solution without its rounding tolerance hides the price that the customer actually receives.",
+  "keywords": [
+    "simultaneous linear equations",
+    "coffee blend",
+    "rounding error",
+    "ratio tolerance",
+    "feasible batch",
+    "sensitivity"
+  ],
+  "sections": [
+    {
+      "title": "Introduction",
+      "text": "A small roastery sells a house blend made from two coffees. One coffee is expensive and aromatic. The other coffee is cheaper and gives body to the cup. The owner promises a fixed recipe and a fixed price per kilogram. Customers rarely ask how the promise survives the scale. Yet the scale is where the promise becomes physical. Beans are weighed, not solved. A recipe written in exact fractions must pass through a metal pan, a display and a human hand. This article follows that passage with arithmetic.\n\nThe catalogue theme behind the audit is simple to state. Two types of coffee are mixed and sold by the kilogram at an artisan roastery. School mathematics usually stops at the simultaneous equations. It asks how many kilograms of each coffee enter the blend. That question has a clean answer. The roastery, however, faces a second question immediately afterwards. It must weigh the answer on a real scale. If the scale shows only whole kilograms, the exact answer may be impossible to deliver. The delivered blend then differs from the promised blend. The difference is small, but it is not zero. It also has a direction and a price.\n\nMathematical literacy includes this second step. International assessment frameworks describe modelling as a cycle, not as a single calculation [1]. The cycle moves from a situation to a formulation, then to a solution. After that it returns to the situation for interpretation and checking. A blend recipe that cannot be weighed has completed only half of that cycle. The Brazilian national curriculum likewise expects students to solve simultaneous linear equations in everyday contexts [2]. The everyday context does not end when the unknowns are found. It includes units, instruments and tolerances. This audit treats those elements as part of the mathematics.\n\nThe scenario is invented and declared from the start. No real roastery was visited and no real customer was charged. The numbers were chosen so that every step can be checked by hand. Coffee A costs 72 currency units per kilogram. Coffee B costs 48 currency units per kilogram. The target blend price is 57.60 units per kilogram. These three prices imply a recipe with 40 percent of coffee A. The remaining 60 percent is coffee B. In whole kilograms, the smallest exact batch weighs 5 kilograms. It contains 2 kilograms of A and 3 kilograms of B. Every multiple of 5 kilograms is also exact. Every other batch size forces a compromise on a whole-kilogram scale.\n\nThat compromise is the object of the audit. When the ideal mass of A is not a whole number, the roaster must round. Rounding up adds expensive coffee. Rounding down removes expensive coffee. Either choice moves the delivered price away from the target. The customer may receive a slightly richer blend than promised. The customer may also receive a slightly poorer blend at the promised price. Neither outcome is fraud by itself. Both outcomes become a fairness question when they repeat silently. A systematic rounding rule can transfer value in one direction. An unexamined rule can also break a stated tolerance.\n\nThree questions organise the article. First, how large is the price error after rounding at each batch size? Second, what guarantee can be proved before any particular batch is weighed? Third, which remedy is cheapest: a finer scale, a restricted batch size, or a wider tolerance? These questions turn a school exercise into an audit. They also show why sensitivity matters. The same rounding step costs more when the two bean prices are far apart. It costs less, in price terms, when the prices are close. But close prices create a different danger. Then a tiny change in the target price demands a large change in the recipe. Both effects come from one denominator.\n\nThe article proceeds in a deliberate order. The theoretical background recalls simultaneous equations, determinants, sensitivity and rounding error. The approach fixes the invented scenario and the exact audit rules. The development computes ten batch sizes and proves the error bound. It then compares remedies and stress-tests the recipe. The conclusion states a practical rule for the roastery counter. Throughout, every number can be recomputed from the stated inputs. Nothing depends on hidden data or on a black-box solver.\n\nOne warning belongs at the beginning. Currency units are used instead of a named currency. This keeps the arithmetic portable across countries and years. Prices in real markets move with harvests, freight and exchange rates. The structure of the problem does not move with them. Two prices, one target and one scale resolution always produce the same algebra. Readers may substitute their own prices into the formulas. The conclusions about tolerance and batch size will rescale accordingly. That portability is precisely why a tiny invented roastery deserves a full audit. The contribution of this article is a new framework for reporting blend recipes. It extends the usual equation-solving exercise with feasibility, tolerance and fairness checks."
+    },
+    {
+      "title": "Theoretical Background",
+      "text": "A two-component blend is a linear system with two unknowns. Let x be the mass of coffee A in kilograms. Let y be the mass of coffee B in kilograms. Let M be the total batch mass. The first equation states that the masses add up: x plus y equals M. The second equation states that the values add up. If the prices per kilogram are pA, pB and pT, then pA x plus pB y equals pT M. The target price pT is the promised price of one kilogram of blend. These two equations contain the whole recipe. Everything else in this article is commentary on their solution.\n\nSolving the system is elementary, but the form of the solution matters. Substituting y equals M minus x into the value equation gives one equation in x. Collecting terms yields x equals M times (pT minus pB), divided by (pA minus pB). The share of A in the batch is therefore (pT minus pB) divided by (pA minus pB). This share does not depend on the batch size. It depends only on where the target price sits between the two bean prices. With pA equal to 72, pB equal to 48 and pT equal to 57.60, the share is 9.60 divided by 24. That quotient is exactly 0.40. The recipe is a 40 to 60 split at every scale. Batch size enters only when the split must be weighed.\n\nThe denominator pA minus pB deserves attention. In matrix language, the determinant of the system is pB minus pA, up to sign. Standard matrix theory treats the determinant as a measure of how the system stretches areas and volumes [3]. When the determinant is near zero, the two equations are nearly parallel. Small changes in the data then produce large changes in the solution. Numerical analysts call such a problem ill-conditioned [4]. A blend of two similarly priced coffees is ill-conditioned in exactly this sense. The recipe share becomes hypersensitive to the target price. Conversely, widely separated prices give a stable recipe. Stability of the recipe, however, is not the same as cheap rounding. The audit will show that the two virtues pull in opposite directions.\n\nSensitivity can be made precise with one derivative. Holding prices fixed except pT, the derivative of x with respect to pT is M divided by (pA minus pB). For a 50 kilogram batch and a price gap of 24, this derivative is about 2.08 kilograms per currency unit. A target-price change of 0.10 units then moves x by about 0.21 kilograms. If the price gap shrinks to 4 units, the same batch gives a derivative of 12.5. The same 0.10 change then moves x by 1.25 kilograms. Nothing about the scale changed. Only the geometry of the two equations changed. Accuracy theory distinguishes this sensitivity of the problem from errors of an algorithm [5]. Here the algorithm is exact. The sensitivity belongs to the blend itself.\n\nRounding introduces a different kind of error. A scale with resolution r can display only multiples of r. Rounding a mass to the nearest displayable value changes it by at most r divided by 2. This is the classical bound for rounding to nearest. It holds regardless of the number being rounded. In the audit, the roaster rounds x and then sets y equal to M minus the rounded x. Total mass is therefore preserved exactly. Only the composition shifts. The share error is at most (r divided by 2) divided by M. The price error is the price gap times the share error. Hence the delivered price differs from the target by at most (pA minus pB) times r, divided by (2M). With a gap of 24 and r equal to 1 kilogram, the bound is 12 divided by M. This single inequality is the theoretical heart of the article.\n\nThe bound also explains why batch size is a quality variable. Doubling the batch halves the worst rounding error. A finer scale has the same effect through r. The two remedies are interchangeable inside the bound. They are not interchangeable in the shop. A finer scale costs money once. Larger batches cost storage, freshness and working capital every week. Optimisation theory frames such choices as trade-offs under constraints [6]. The blend problem is small enough to solve by inspection. Its structure, however, is the structure of larger blending problems in industry. Linear programming was developed precisely for mixtures, diets and refinery blends [7]. The roastery is a two-variable shadow of that larger theory.\n\nFeasibility adds one more theoretical layer. A recipe share of 0.40 means x must equal two fifths of M. Whole-kilogram weighing can hit this exactly only when M is a multiple of 5. For other values of M, the exact recipe is infeasible under the weighing constraint. The roaster must then choose a nearby feasible point. Choosing the nearest whole kilogram minimises the composition error. Other rules are possible. Always rounding up favours the customer. Always rounding down favours the roaster. Linear programming texts treat such discrete restrictions as a change of feasible set, not as a small nuisance [8]. The audit adopts rounding to nearest as the neutral rule. It then measures how far neutrality still drifts from the promise.\n\nFinally, the theory warns against a common misreading. The error bound is a guarantee, not a prediction. Actual errors are usually smaller than the bound. Sometimes they are zero, as at multiples of 5 kilograms. Sometimes they approach the bound, when the ideal mass sits near a half kilogram. A tolerance policy must be based on the guarantee. A pricing policy may also look at the average. Confusing the two leads to promises that hold on average but fail on particular days. Numerical optimisation distinguishes worst-case guarantees from typical performance for the same reason [9]. Matrix computation texts make the same distinction for computed solutions [10]. The roastery counter needs both numbers, clearly labelled."
+    },
+    {
+      "title": "Approach",
+      "text": "The scenario is invented, declared and deliberately small. The two bean prices are fixed at 72 and 48 currency units per kilogram. The target blend price is set at 57.60 units per kilogram. The implied recipe is 40 percent A and 60 percent B. Ten batch sizes are audited: 7, 10, 13, 18, 23, 25, 37, 50, 80 and 120 kilograms. The list mixes exact multiples of 5 with awkward sizes. It spans a small retail batch and a wholesale batch. No batch size was chosen after seeing its error. The list was fixed to cover the range a small roastery might plausibly weigh.\n\nThe weighing rule is stated before any computation. The roaster computes the ideal mass of A, namely 0.40 times M. That mass is rounded to the nearest whole kilogram. A value exactly halfway would round up, although no audited batch hits a halfway case. The mass of B is then M minus the rounded mass of A. Total mass is therefore exact by construction. Only the internal composition moves. This rule mirrors a common counter practice. One ingredient is weighed to the recipe, and the second fills the bag. The audit does not round both ingredients independently. Independent rounding could break the total mass. It would also double the number of error sources without adding insight.\n\nFour quantities are computed for each batch. The first is the rounded mass of A and the resulting mass of B. The second is the delivered share of A, as a percentage. The third is the delivered price per kilogram, computed from the delivered share. The fourth is the signed price error: delivered price minus target price. A positive error means the customer receives a richer blend than promised. A negative error means the customer receives a poorer blend. The sign matters for fairness, so it is never hidden inside an absolute value. Alongside each actual error, the audit records the guaranteed bound 12 divided by M. Comparing actual and guaranteed errors shows how conservative the bound is.\n\nThree tolerance levels are then tested against the bound. The first allows a price error of at most 0.50 units per kilogram. The second allows at most 0.25 units. The third allows at most 0.10 units. For each level, the audit solves for the smallest batch mass that guarantees compliance. The algebra is one line: 12 divided by M must not exceed the tolerance. Equivalently, M must be at least 12 divided by the tolerance. Share tolerances are tested in parallel. A share tolerance of one percentage point requires a batch of at least 50 kilograms. These thresholds convert an abstract bound into a counter rule.\n\nRemedies are compared on equal terms. The first remedy is a finer scale, with resolution 0.5 or 0.1 kilograms. Its effect enters the bound through r. The second remedy restricts batch sizes to multiples of 5 kilograms. Its effect is to make the rounding error exactly zero. The third remedy keeps the scale and the batches, but widens the stated tolerance. Its effect is honesty rather than accuracy. Each remedy is judged by the guarantee it delivers. Cost is discussed qualitatively, because invented prices for equipment would add false precision. The audit refuses to invent a market price for a scale. It compares mathematical effect first and practical burden second.\n\nA stress test closes the approach. The price gap is varied while the batch stays at 50 kilograms. Gaps of 24, 12, 6, 4 and 2 units are examined. For each gap, the audit computes how far x moves when the target price moves by 0.10 units. This isolates conditioning from rounding. It shows why two blends with the same scale can behave very differently. It also guards against a naive conclusion. A reader might think that similar bean prices make blending easier. The stress test shows the opposite for recipe stability. Similar prices make rounding cheap but the recipe fragile.\n\nSeveral exclusions are declared. Moisture loss during roasting is ignored. Spillage, dust and retained beans in the grinder are ignored. The scale is assumed to be calibrated, with resolution as its only limitation. Prices are assumed constant during each batch. These exclusions are not claims about real roasteries. They isolate one mechanism: rounding to whole kilograms. Adding moisture or spillage would mix several error sources. The audit prefers one clean mechanism, fully traced. A later study could layer the other mechanisms on top. The bound proved here would remain one term in that larger error budget.\n\nThe procedure follows five explicit steps. The first step fixes the selection criteria for batch sizes before any computation. The second step applies the rounding protocol exactly as declared above. The third step records the data for every batch in a single table. The fourth step uses the analysis of the error bound to test each tolerance. The fifth step compares the remedies under the same inclusion and exclusion rules. This protocol mirrors the discipline that accuracy studies demand for computed results [5]. It also keeps the audit reproducible by any reader with pencil and paper. No step depends on software, sampling or hidden source material. The method is therefore transparent by construction, and its limits are stated rather than concealed."
+    },
+    {
+      "title": "Development and Discussion",
+      "text": "The exact recipe is the same at every batch size. Coffee A must supply 40 percent of the mass. Coffee B must supply the other 60 percent. At 50 kilograms, the recipe asks for 20 kilograms of A and 30 kilograms of B. The value check is immediate. Twenty kilograms at 72 units contribute 1,440 units. Thirty kilograms at 48 units contribute another 1,440 units. The total value is 2,880 units for 50 kilograms. Dividing by 50 returns the target price of 57.60 units per kilogram. The two coffees contribute equal value, although their masses differ. That symmetry is a consequence of the chosen prices. It is a useful check, not a general law.\n\nThe results in Table 1 report the ten audited batches. Five of them need no rounding at all. The batches of 10, 25, 50, 80 and 120 kilograms are multiples of 5. Exactly half of the audited list is therefore exact. The other half carries a rounding error. The worst actual error occurs at the smallest awkward batch. At 7 kilograms, the ideal mass of A is 2.8 kilograms. Rounding gives 3 kilograms of A and 4 kilograms of B. The delivered share of A is about 42.86 percent. The delivered price is about 58.29 units per kilogram. The customer receives 0.69 units per kilogram more than promised. On a 7 kilogram bag, the quiet gift is worth about 4.80 units in total.\n\nThe 13 kilogram batch errs in the opposite direction. Its ideal mass of A is 5.2 kilograms, which rounds down to 5. The delivered share falls to about 38.46 percent. The delivered price falls to about 57.23 units per kilogram. The signed error is minus 0.37 units per kilogram. If the bag is still sold at the target price, the roaster keeps the difference. Across 13 kilograms, that difference is about 4.80 units again. The symmetry is not a coincidence. Rounding 2.8 up and rounding 5.2 down both move x by 0.2 kilograms. The value moved is 0.2 times the price gap of 24, namely 4.80 units. Batch size then spreads that fixed value over more or fewer kilograms.\n\nThis observation generalises into a clean accounting identity. The total value error of a batch equals the rounding displacement times the price gap. The displacement is at most half a kilogram. So the total value error is at most 12 units, whatever the batch size. Per kilogram, the error is at most 12 divided by M. Large batches do not reduce the total value at stake. They dilute it across more kilograms. A wholesale customer buying 120 kilograms faces a tiny per-kilogram error. The same customer still faces up to 12 units of total value drift. Whether that matters depends on the contract. A per-kilogram tolerance and a per-bag tolerance are different promises. The audit keeps them separate.\n\nMiddle-sized batches show the dilution clearly. At 18 kilograms, the ideal 7.2 kilograms rounds to 7. The delivered price is about 57.33 units, an error of minus 0.27. At 23 kilograms, the ideal 9.2 rounds to 9. The error shrinks to about minus 0.21 units per kilogram. At 37 kilograms, the ideal 14.8 rounds up to 15. The delivered share is about 40.54 percent. The price error is about plus 0.13 units per kilogram. None of these errors is dramatic. All of them are systematic, in the sense that the same batch size always errs the same way. A customer who always orders 13 kilograms always receives the poorer blend. Repetition converts a rounding detail into a pattern.\n\nThe evidence indicates that the guaranteed bound tracks these actual errors with room to spare. Such worst-case guarantees are the standard tool for certifying a computed quantity [5]. At 7 kilograms the bound is about 1.71 units per kilogram. The actual error of 0.69 uses about 40 percent of the bound. At 13 kilograms the bound is about 0.92, against an actual 0.37. At 37 kilograms the bound is about 0.32, against an actual 0.13. The ratio is similar because the displacements are similar. A batch whose ideal mass lands near a half kilogram would nearly saturate the bound. For example, a hypothetical batch with ideal mass 14.5 kilograms would displace by a full half kilogram. Its error would essentially equal the bound. Tolerance policy must respect that possibility. The audited list happens not to contain such a batch. The next customer order might.\n\nTolerance thresholds follow directly from the bound. To guarantee a price error of at most 0.50 units per kilogram, M must be at least 24 kilograms. To guarantee 0.25 units, M must be at least 48 kilograms. To guarantee 0.10 units, M must be at least 120 kilograms. These are guarantees for every batch at or above the threshold. Below the threshold, some batches still comply, especially multiples of 5. But compliance becomes luck rather than policy. Share tolerances give parallel thresholds. Guaranteeing the share within two percentage points needs at least 25 kilograms. One percentage point needs at least 50 kilograms. Half a percentage point needs at least 100 kilograms. A roaster who advertises a precise recipe should know which threshold the advertisement implies.\n\nThe first remedy is a finer scale. Resolution enters the bound linearly. A scale resolving 0.5 kilograms halves every bound. At 13 kilograms, the guaranteed price error falls from 0.92 to 0.46 units. A scale resolving 0.1 kilograms divides the bound by ten. At 13 kilograms the guarantee becomes about 0.09 units per kilogram. At 37 kilograms it becomes about 0.03 units. With such a scale, even small batches meet a 0.10 tolerance. The mathematics is unambiguous. The practical questions are cost, durability and calibration. A fine display on an uncalibrated scale is theatre, not accuracy. The audit assumes calibration and compares resolution only. Within that assumption, resolution is the most direct remedy.\n\nRestricting batch sizes to multiples of 5 kilograms is the second remedy. Then the ideal mass of A is always a whole number. Rounding never occurs, and the delivered price equals the target exactly. The guarantee is perfect at every allowed size, even at 5 kilograms. The cost is flexibility. A customer wanting 13 kilograms must accept 10 or 15. A cafe with limited storage may refuse the larger bag. Freshness may argue for smaller, more frequent batches. The remedy also depends on the recipe share. A share of 40 percent has denominator 5 in lowest terms. A share of one third would need multiples of 3 kilograms. A share with denominator 7 would need multiples of 7. In general, the allowed batches are multiples of the denominator. Irrational shares, from awkward prices, admit no exact whole-kilogram batch at all. Restriction is powerful exactly when the recipe is a simple fraction.\n\nThe third remedy widens the stated tolerance. The roaster keeps the whole-kilogram scale and all batch sizes. The label then promises, say, 40 percent A within two percentage points. At batches of 25 kilograms or more, the bound honours that promise. Smaller batches need a wider label or a different rule. This remedy costs nothing in equipment. Its cost is marketing precision. A vague label may look less artisanal than an exact recipe. But an exact label that the scale cannot deliver is worse. It converts arithmetic into misdescription. Honest tolerance is the mathematically literate option when equipment and batch sizes cannot change.\n\nComparing the remedies shows a clear ordering by context, as blending theory would predict [7]. For wholesale batches above 50 kilograms, the current scale already guarantees one percentage point. No remedy is needed beyond stating the tolerance. For retail batches near 10 kilograms, restriction to multiples of 5 is cheapest. Bags of 10 and 15 kilograms are natural retail sizes anyway. For arbitrary small orders, only a finer scale preserves both flexibility and precision. The audit therefore recommends a mixed policy. Standard bags stay at multiples of 5 kilograms. Custom small batches are weighed on a 0.1 kilogram scale. The label states the share with its tolerance. Each element of the policy covers a failure mode of the others.\n\nThe stress test now varies the price gap, following the conditioning analysis of the theoretical background [4]. At a gap of 24 units, a 0.10 change in target price moves x by about 0.21 kilograms in a 50 kilogram batch. At a gap of 12, the movement doubles to about 0.42 kilograms. At a gap of 6, it reaches about 0.83 kilograms. At a gap of 4, it is 1.25 kilograms. At a gap of 2, it is 2.50 kilograms. Table 2 collects these values. The pattern is the conditioning warning made concrete. When the two coffees cost almost the same, the target price barely identifies the recipe. A tiny pricing decision then swings the blend composition. Rounding, meanwhile, becomes cheaper as the gap shrinks. The price error bound is proportional to the gap. A gap of 4 gives a bound of 2 divided by M, six times smaller than before. Fragile recipe and cheap rounding arrive together.\n\nThis trade-off corrects a tempting intuition. One might expect similar coffees to make blending forgiving. For the delivered price, they do. For the delivered taste, they may not. The share error bound does not contain the price gap at all. It is (r divided by 2) divided by M, whatever the prices. A customer who tastes the share, not the price, faces the same composition drift. Meanwhile the recipe itself becomes unstable under price changes. The roaster who reprices weekly would chase a moving recipe. Each price update would demand a visibly different blend. Keeping the share fixed and letting the price float may then be wiser. The equations allow either variable to be the promise. Mathematics does not choose the promise. It prices the consequences of each choice.\n\nFairness over repeated orders deserves a final check. Rounding to nearest is neutral for a single batch only in a weak sense. The sign of the error depends on the batch size. A fixed weekly order repeats the same sign forever. The 13 kilogram customer always loses about 4.80 units of value per bag. Over fifty weeks, that is about 240 units. The 7 kilogram customer always gains about 4.80 units per bag. Neither customer agreed to the transfer. A fair counter policy could alternate the rounding direction. It could also adjust the charged price to the delivered composition. Charging the delivered price is the cleanest correction. The bag then costs what its contents are worth. The recipe promise becomes a composition report instead. Many bulk-food counters already work this way, pricing by actual weighed content.\n\nLimitations bound every conclusion. The scenario is invented, with round prices and a simple share. Real prices would give a messier share and no exact small batch. Moisture loss and spillage were excluded by design. Scale calibration error was excluded as well. A real audit would weigh repeated batches and estimate those terms. The bound proved here would survive as the rounding term of a larger budget. What would not survive is the exactness at multiples of 5. That exactness is a gift of the chosen numbers. The article flags it rather than generalising from it. Readers with messier prices should use the bound, not the multiples trick.\n\nThe educational payoff is worth stating plainly. Simultaneous equations are often taught as symbol manipulation. This audit shows them as a promise-keeping device. The solution x equals 0.40 M is only the first line of the story. The scale, the tolerance and the price gap complete it. Students who compute the bound have used algebra, inequalities and units together. They have also practised the modelling cycle that assessment frameworks describe [1]. The curriculum expectation behind the theme is met and then exceeded [2]. Exceeding it is the point. A recipe that cannot be weighed is not yet a recipe."
+    },
+    {
+      "title": "Conclusion",
+      "text": "The objective was to audit a two-coffee blend when exact algebra meets a whole-kilogram scale. The invented roastery promised 40 percent of the expensive coffee at 57.60 units per kilogram. Batches that are multiples of 5 kilograms keep that promise exactly. Other batches drift, by up to 0.69 units per kilogram in the audited list. The drift is bounded by 12 divided by the batch mass. That bound guarantees a 0.50 tolerance from 24 kilograms upward. It guarantees a 0.10 tolerance only from 120 kilograms upward. Small awkward batches are therefore the risk zone. A weekly 13 kilogram order quietly transfers value to the roaster every time.\n\nThree remedies were compared on equal mathematical terms. A finer scale shrinks the bound in direct proportion to its resolution. Restricting batches to multiples of 5 removes the error entirely. Widening the stated tolerance makes the label honest without new equipment. The recommended policy mixes all three. Standard bags use exact multiples. Custom small batches use a 0.1 kilogram scale. The label states the share together with its tolerance. Charging for the delivered composition removes the remaining transfer. Each element is cheap, and together they close the gap between promise and pan.\n\nThe stress test adds a warning about price gaps. Wide gaps make rounding expensive but the recipe stable. Narrow gaps make rounding cheap but the recipe fragile. A target-price change of 0.10 units moves the recipe by 2.50 kilograms when the gap is only 2. The denominator pA minus pB governs both effects. Anyone designing a blend should inspect that denominator first. It decides whether the main risk is weighing error or recipe instability.\n\nThe broader conclusion concerns how linear systems should be reported. An exact solution without its feasibility and tolerance analysis is incomplete. The scale is part of the system, even though it appears in no equation. Batch size is a quality variable, not a mere multiplier. A complete answer states the recipe, the rounding rule and the guaranteed error. Reporting standards for numerical work demand exactly this kind of completeness [10]. With those three items, a customer can verify the promise. Without them, the promise rests on trust alone. Mathematics earns its place at the roastery counter by replacing that trust with a bound.\n\nA short checklist summarises the audit for practical use. First, write the recipe as a share, not only as masses for one batch. Second, check whether the share has a small denominator. Third, compare the scale resolution with the smallest batch sold. Fourth, compute the guaranteed bound before printing any label. Fifth, state the tolerance that the bound actually supports. Sixth, decide who gains and who loses when rounding repeats. Seventh, charge for the delivered composition when the drift is systematic. None of these steps needs advanced mathematics. Together they convert a school exercise into consumer protection. The checklist also travels well beyond coffee. Tea blends, spice mixtures, animal feed and fertiliser mixes share the same algebra. Any two-component mixture sold by mass faces the same rounding question. The prices and shares change, but the denominator and the bound remain.\n\nFuture work could extend the audit in three directions. Real roasteries could supply weighed batch records for empirical checking. Moisture loss and spillage could enter as additional error terms. Three-component blends could test how the bound generalises with more unknowns. Each extension would keep the present result as its rounding core. That durability is the mark of a useful small model. The invented roastery has done its work. It showed that exact equations are the beginning of a blend, not the end of one. The scale, the batch and the tolerance finish the sentence that algebra starts. A roaster who understands that sentence sells a verifiable promise. A customer who understands it can check the promise with a pocket calculator. That mutual checkability is the real product of the audit. The coffee, in the end, is almost incidental to that lesson. What remains is a bound, a checklist and a fairer counter."
+    }
+  ],
+  "tables": [
+    {
+      "caption": "Declared invented roastery: ideal and rounded masses, delivered share and price error by batch size.",
+      "source": "Invented scenario and calculations stated in this article.",
+      "rows": [
+        [
+          "Batch M (kg)",
+          "Ideal A (kg)",
+          "Rounded A (kg)",
+          "B (kg)",
+          "Delivered share of A (%)",
+          "Delivered price per kg",
+          "Price error per kg",
+          "Guaranteed bound 12/M"
+        ],
+        [
+          "7",
+          "2.8",
+          "3",
+          "4",
+          "42.86",
+          "58.29",
+          "+0.69",
+          "1.71"
+        ],
+        [
+          "10",
+          "4.0",
+          "4",
+          "6",
+          "40.00",
+          "57.60",
+          "0.00",
+          "1.20"
+        ],
+        [
+          "13",
+          "5.2",
+          "5",
+          "8",
+          "38.46",
+          "57.23",
+          "-0.37",
+          "0.92"
+        ],
+        [
+          "18",
+          "7.2",
+          "7",
+          "11",
+          "38.89",
+          "57.33",
+          "-0.27",
+          "0.67"
+        ],
+        [
+          "23",
+          "9.2",
+          "9",
+          "14",
+          "39.13",
+          "57.39",
+          "-0.21",
+          "0.52"
+        ],
+        [
+          "25",
+          "10.0",
+          "10",
+          "15",
+          "40.00",
+          "57.60",
+          "0.00",
+          "0.48"
+        ],
+        [
+          "37",
+          "14.8",
+          "15",
+          "22",
+          "40.54",
+          "57.73",
+          "+0.13",
+          "0.32"
+        ],
+        [
+          "50",
+          "20.0",
+          "20",
+          "30",
+          "40.00",
+          "57.60",
+          "0.00",
+          "0.24"
+        ],
+        [
+          "80",
+          "32.0",
+          "32",
+          "48",
+          "40.00",
+          "57.60",
+          "0.00",
+          "0.15"
+        ],
+        [
+          "120",
+          "48.0",
+          "48",
+          "72",
+          "40.00",
+          "57.60",
+          "0.00",
+          "0.10"
+        ]
+      ]
+    },
+    {
+      "caption": "Sensitivity stress test: movement of the ideal mass of A in a 50 kilogram batch when the target price moves by 0.10 units, by price gap.",
+      "source": "Invented scenario and calculations stated in this article.",
+      "rows": [
+        [
+          "Price gap pA - pB",
+          "Derivative dx/dpT (kg per unit)",
+          "Movement for 0.10 price change (kg)",
+          "Rounding price bound at M = 50"
+        ],
+        [
+          "24",
+          "2.08",
+          "0.21",
+          "0.24"
+        ],
+        [
+          "12",
+          "4.17",
+          "0.42",
+          "0.12"
+        ],
+        [
+          "6",
+          "8.33",
+          "0.83",
+          "0.06"
+        ],
+        [
+          "4",
+          "12.50",
+          "1.25",
+          "0.04"
+        ],
+        [
+          "2",
+          "25.00",
+          "2.50",
+          "0.02"
+        ]
+      ]
+    }
+  ],
+  "equations": [
+    "x + y = M",
+    "pA x + pB y = pT M",
+    "x = M (pT - pB) / (pA - pB) = 0.40 M",
+    "share of A = (57.60 - 48) / (72 - 48) = 9.60 / 24 = 0.40",
+    "|price error| <= (pA - pB) r / (2M) = 12 / M for r = 1 kg",
+    "dx/dpT = M / (pA - pB) = 50 / 24 = 2.08 kg per unit at M = 50",
+    "M >= 12 / tolerance: 24 kg for 0.50, 48 kg for 0.25, 120 kg for 0.10"
+  ],
+  "declarations": {
+    "ethics": "No human participants, animals or personal data were involved; the roastery, coffees, prices and batches are a declared invented scenario created for this audit.",
+    "funding": "No external funding was received for this article.",
+    "conflict_of_interest": "The author declares no conflict of interest.",
+    "data_availability": "All prices, batch sizes, tables and every recomputation are stated in full in the article; cited sources are publicly available.",
+    "author_contributions": "The author conceived the audit, performed all calculations, wrote the article and approved the final version.",
+    "ai_use": "AI assistance was used in drafting and checking this article; the author reviewed the content and takes responsibility for it.",
+    "license": "This article is published under the CC BY 4.0 license."
+  },
+  "references": [
+    {
+      "authors": "OECD",
+      "year": 2023,
+      "title": "PISA 2022 Assessment and Analytical Framework",
+      "source": "OECD Publishing",
+      "url": "https://doi.org/10.1787/dfe0bf9c-en",
+      "database": "oecd",
+      "source_site": "https://www.oecd.org/",
+      "doi": "10.1787/dfe0bf9c-en"
+    },
+    {
+      "authors": "Brasil. Ministério da Educação",
+      "year": 2018,
+      "title": "Base Nacional Comum Curricular",
+      "source": "Ministério da Educação",
+      "url": "https://www.gov.br/mec/",
+      "database": "mec",
+      "source_site": "https://www.gov.br/mec/"
+    },
+    {
+      "authors": "Horn, R. A.; Johnson, C. R.",
+      "year": 2013,
+      "title": "Matrix Analysis",
+      "source": "Cambridge University Press",
+      "url": "https://doi.org/10.1017/CBO9781139020411",
+      "database": "cambridge university press",
+      "source_site": "https://www.cambridge.org/",
+      "doi": "10.1017/CBO9781139020411"
+    },
+    {
+      "authors": "Trefethen, L. N.; Bau, D.",
+      "year": 1997,
+      "title": "Numerical Linear Algebra",
+      "source": "SIAM",
+      "url": "https://doi.org/10.1137/1.9780898719574",
+      "database": "siam",
+      "source_site": "https://www.siam.org/",
+      "doi": "10.1137/1.9780898719574"
+    },
+    {
+      "authors": "Higham, N. J.",
+      "year": 2002,
+      "title": "Accuracy and Stability of Numerical Algorithms",
+      "source": "SIAM",
+      "url": "https://doi.org/10.1137/1.9780898718027",
+      "database": "siam",
+      "source_site": "https://www.siam.org/",
+      "doi": "10.1137/1.9780898718027"
+    },
+    {
+      "authors": "Boyd, S.; Vandenberghe, L.",
+      "year": 2004,
+      "title": "Convex Optimization",
+      "source": "Cambridge University Press",
+      "url": "https://doi.org/10.1017/CBO9780511804441",
+      "database": "cambridge university press",
+      "source_site": "https://www.cambridge.org/",
+      "doi": "10.1017/CBO9780511804441"
+    },
+    {
+      "authors": "Vanderbei, R. J.",
+      "year": 2020,
+      "title": "Linear Programming: Foundations and Extensions",
+      "source": "Springer",
+      "url": "https://doi.org/10.1007/978-3-030-39415-8",
+      "database": "springer",
+      "source_site": "https://link.springer.com/",
+      "doi": "10.1007/978-3-030-39415-8"
+    },
+    {
+      "authors": "Dantzig, G. B.; Thapa, M. N.",
+      "year": 1997,
+      "title": "Linear Programming 1: Introduction",
+      "source": "Springer",
+      "url": "https://doi.org/10.1007/b97672",
+      "database": "springer",
+      "source_site": "https://link.springer.com/",
+      "doi": "10.1007/b97672"
+    },
+    {
+      "authors": "Nocedal, J.; Wright, S. J.",
+      "year": 2006,
+      "title": "Numerical Optimization",
+      "source": "Springer",
+      "url": "https://doi.org/10.1007/978-0-387-40065-5",
+      "database": "springer",
+      "source_site": "https://link.springer.com/",
+      "doi": "10.1007/978-0-387-40065-5"
+    },
+    {
+      "authors": "Golub, G. H.; Van Loan, C. F.",
+      "year": 2013,
+      "title": "Matrix Computations",
+      "source": "Johns Hopkins University Press",
+      "url": "https://www.press.jhu.edu/",
+      "database": "johns hopkins university press",
+      "source_site": "https://www.press.jhu.edu/"
+    }
+  ]
+}
