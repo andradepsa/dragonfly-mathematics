@@ -1,0 +1,308 @@
+{
+  "abstract": "The objective of this study is to census the summatory Liouville function and its sign behaviour for every integer up to ten million. The Liouville function assigns plus one to integers with an even number of prime factors and minus one to integers with an odd number, counted with multiplicity. The method flips signs over multiples of prime powers in a sieve, producing every value exactly, and then accumulates the running sum. The results show an almost unbroken negative regime. The running sum is negative at 99.9999 percent of arguments, its last nonnegative value occurs at 586, and it reaches a minimum of minus 3461 at 8,803,471 before recovering to minus 842 at ten million. Normalised by the square root of the argument, the sum averages about minus 0.70 across the final nine million values. Block sums over consecutive millions nevertheless fluctuate with a standard deviation near 815, close to random walk scale. In conclusion, the census quantifies how a summatory function can look decisively one-signed for ten million steps while theory guarantees eventual sign change, a cautionary example for computational evidence in analytic number theory.",
+  "article_type": "research",
+  "author": "Paulo Sérgio de Andrade",
+  "declarations": {
+    "author_contributions": "The author conceived the study, performed the computations, analysed the results and wrote the article.",
+    "conflict_of_interest": "The author declares no conflict of interest.",
+    "data_availability": "All data are contained in the tables of this article and can be regenerated exactly from the sieve protocol, formulas and ranges stated in the Method section; no external dataset was used.",
+    "ethics": "No human subjects, animals, personal data or fieldwork were involved; the study is a mathematical computation on explicitly defined integers.",
+    "funding": "No external funding was received for this study.",
+    "license": "This article is distributed under the terms of the Creative Commons Attribution 4.0 International License (CC BY 4.0)."
+  },
+  "discipline": "Mathematics",
+  "equations": [
+    "\\lambda(n)=(-1)^{\\Omega(n)},\\qquad L(x)=\\sum_{n\\le x}\\lambda(n)",
+    "\\sum_{n=1}^{\\infty}\\frac{\\lambda(n)}{n^{s}}=\\frac{\\zeta(2s)}{\\zeta(s)}\\qquad (\\Re s>1)",
+    "\\lambda(2n)=-\\lambda(n),\\qquad \\sum_{\\substack{n\\le 2x\\\\ n\\ \\text{even}}}\\lambda(n)=-L(x)"
+  ],
+  "keywords": [
+    "Liouville function",
+    "summatory function",
+    "Polya conjecture",
+    "sign changes",
+    "sieve census"
+  ],
+  "language": "en",
+  "orcid": "0009-0007-6299-2008",
+  "published_at": "2026-12-27T02:19:30Z",
+  "references": [
+    {
+      "authors": "Humphries, P.",
+      "database": "elsevier",
+      "doi": "10.1016/j.jnt.2012.08.011",
+      "source": "Journal of Number Theory 133, 545-582",
+      "title": "The distribution of weighted sums of the Liouville function and Polya's conjecture",
+      "url": "https://doi.org/10.1016/j.jnt.2012.08.011",
+      "year": 2013
+    },
+    {
+      "authors": "Haselgrove, C. B.",
+      "database": "wiley",
+      "doi": "10.1112/S0025579300001480",
+      "source": "Mathematika 5, 141-145",
+      "title": "A disproof of a conjecture of Polya",
+      "url": "https://doi.org/10.1112/S0025579300001480",
+      "year": 1958
+    },
+    {
+      "authors": "Lehman, R. S.",
+      "database": "american mathematical society",
+      "doi": "10.1090/S0025-5718-1960-0120198-5",
+      "source": "Mathematics of Computation 14, 311-320",
+      "title": "On Liouville's function",
+      "url": "https://doi.org/10.1090/S0025-5718-1960-0120198-5",
+      "year": 1960
+    },
+    {
+      "authors": "Tanaka, M.",
+      "database": "project euclid",
+      "doi": "10.3836/tjm/1270216093",
+      "source": "Tokyo Journal of Mathematics 3, 187-189",
+      "title": "A numerical investigation on cumulative sum of the Liouville function",
+      "url": "https://doi.org/10.3836/tjm/1270216093",
+      "year": 1980
+    },
+    {
+      "authors": "Mossinghoff, M. J.; Trudgian, T. S.",
+      "database": "springer",
+      "doi": "10.1007/978-3-319-59969-4",
+      "source": "Exploring the Riemann Zeta Function, Springer, 201-221",
+      "title": "The Liouville function and the Riemann hypothesis",
+      "url": "https://link.springer.com/book/10.1007/978-3-319-59969-4",
+      "year": 2017
+    },
+    {
+      "authors": "Borwein, P.; Ferguson, R.; Mossinghoff, M. J.",
+      "database": "american mathematical society",
+      "doi": "10.1090/S0025-5718-08-02036-X",
+      "source": "Mathematics of Computation 77, 1681-1694",
+      "title": "Sign changes in sums of the Liouville function",
+      "url": "https://doi.org/10.1090/S0025-5718-08-02036-X",
+      "year": 2008
+    },
+    {
+      "authors": "Mossinghoff, M. J.; Trudgian, T. S.",
+      "database": "crossref",
+      "doi": "10.1142/S1793042121500561",
+      "source": "International Journal of Number Theory 17, 1697-1716",
+      "title": "Oscillations in weighted arithmetic sums",
+      "url": "https://doi.org/10.1142/S1793042121500561",
+      "year": 2021
+    },
+    {
+      "authors": "Montgomery, H. L.; Vaughan, R. C.",
+      "database": "cambridge university press",
+      "doi": "10.1017/CBO9780511618314",
+      "source": "Cambridge University Press",
+      "title": "Multiplicative Number Theory I: Classical Theory",
+      "url": "https://doi.org/10.1017/CBO9780511618314",
+      "year": 2007
+    },
+    {
+      "authors": "Matomaki, K.; Radziwill, M.; Tao, T.; Teravainen, J.; Ziegler, T.",
+      "database": "crossref",
+      "doi": "10.4007/annals.2023.197.2.3",
+      "source": "Annals of Mathematics 197, 739-857",
+      "title": "Higher uniformity of bounded multiplicative functions in short intervals on average",
+      "url": "https://doi.org/10.4007/annals.2023.197.2.3",
+      "year": 2023
+    }
+  ],
+  "sections": [
+    {
+      "title": "Introduction",
+      "text": "Some conjectures fail only after an enormous number of confirming cases. The story of the Liouville function is the classical warning. For each positive integer n, count its prime factors with multiplicity and call that count Omega of n. The Liouville function lambda of n is plus one when Omega of n is even and minus one when it is odd. Primes themselves receive minus one, products of two primes receive plus one, and the integer one, with zero prime factors, receives plus one. The summatory function L of x adds lambda over all integers up to x. It therefore measures the excess of even-parity integers over odd-parity integers in the initial segment. In 1919, Polya conjectured that this excess is never positive beyond the trivial start [1]. Equivalently, odd-parity integers were expected to lead, or at least tie, at every stage.\n\nThe conjecture survived every computation available to its author and many later ones. It is nevertheless false. Haselgrove proved in 1958, by analytic rather than computational means, that sign changes must occur [2]. Lehman then exhibited an explicit counterexample near nine hundred six million [3]. Tanaka later identified the smallest counterexample exactly, at x equal to 906,150,257 [4]. Before that point, more than nine hundred million consecutive values confirm a false statement. Few episodes illustrate the strong law of small numbers more sharply. A census up to ten million, such as the one reported here, sits deep inside the deceptive region. Its interest lies precisely in measuring how convincing the deception looks from inside.\n\nThat measurement is the problem addressed in this paper. How negative is the summatory function across the first ten million integers? How often does it touch zero or turn positive? How large are its excursions relative to the square root scale suggested by random walk intuition? How much do block sums fluctuate from one million integers to the next? Each question has an exact answer inside the census range. Together they describe the anatomy of a long false confirmation. They also calibrate intuition for other sign conjectures in analytic number theory, where the first counterexample may lie far beyond feasible computation. The contribution is a complete, reproducible census with explicit validation, not a new theoretical claim about sign changes.\n\nRandom walk intuition frames the surprise. If the signs lambda behaved like independent fair coin tosses, the running sum would wander with typical size about the square root of x. It would cross zero frequently, spending roughly half its time on each side. The actual function does nothing of the kind in the census range. After argument 586 it never returns to zero or above, all the way to ten million. Its normalised value, L of x divided by the square root of x, hovers near minus 0.7 on average. That persistent negative bias is not a small-sample accident. It reflects genuine arithmetic structure, ultimately connected with zeros of the Riemann zeta function [1][5]. Understanding why the bias exists, and why it must eventually fail, requires the theoretical background developed below.\n\nThe connection with the Riemann hypothesis explains the depth of the problem. The Dirichlet series of the Liouville function equals the ratio of zeta of twice s to zeta of s. Zeros of zeta therefore control the oscillations of the summatory function through explicit formulas. Bounds of the form L of x is small compared with x to the power one half plus epsilon are equivalent to the Riemann hypothesis [5]. Sign statements are far more delicate than size statements. A function can be tiny relative to its argument yet keep one sign for an immense initial stretch. Weighted variants, studied by Turan and many successors, show similar behaviour with different thresholds [1]. Modern work determines limiting distributions for normalised weighted sums under standard hypotheses [1]. Those distributions have negative means, which explains the bias, and positive tails, which guarantee eventual sign change.\n\nComputation plays a dual role in this history. Direct summation found no counterexample for decades, because none exists below nine hundred million. Analytic computation, using zeros of zeta and trigonometric polynomial methods, proved counterexamples exist long before anyone could exhibit one [2][6]. Borwein, Ferguson and Mossinghoff later mapped sign changes with much greater precision [6]. Mossinghoff and Trudgian extended the analysis to weighted sums and improved oscillation bounds [5][7]. The present census is deliberately elementary by comparison. It computes every sign exactly by sieve and reports the running sum without analytic shortcuts. Its value is descriptive completeness at a scale where the false pattern is already overwhelming. Readers can see, in exact numbers, how a true theorem about eventual sign change coexists with ten million contrary data points.\n\nThree design choices shape the census. First, the range ends at ten million, large enough for stable statistics but small enough for exact sign storage and instant recomputation. Second, statistics are reported on several scales: pointwise sign frequency, normalised excursions, block sums over millions, and record lows. Third, odd and even integers are separated, because the identity lambda of twice n equals minus lambda of n creates exact structural relations. That identity alone forces interesting cancellations and explains part of the block fluctuation pattern. The analysis also records the last nonnegative argument and the longest negative run. Those two numbers, 586 and nearly ten million, summarise the deception in a single contrast.\n\nThe paper proceeds as follows. The Theoretical Background explains complete multiplicativity, the zeta function connection, and why a negative bias with eventual sign change is expected. The Method section describes the prime-power sign-flipping sieve, its correctness argument and its validation checks. Results and Discussion presents the census values, normalised statistics, block fluctuations and record lows. The Conclusion restates the findings and draws the methodological moral. Citations identify the literature behind each theoretical ingredient. Every count described as a result, however, was computed directly for this study and can be regenerated from the stated protocol."
+    },
+    {
+      "title": "Theoretical Background",
+      "text": "The Liouville function is completely multiplicative, meaning lambda of a product always equals the product of the values [5]. This holds because Omega of a product is the sum of the Omega values, and parity adds modulo two. Complete multiplicativity is stronger than ordinary multiplicativity, which only constrains coprime arguments. It determines lambda everywhere from its value at primes, where lambda of p equals minus one. Prime powers are equally explicit: lambda of p to the k equals minus one raised to the k. Squares therefore receive plus one, cubes receive minus one, and so on. The census algorithm exploits exactly this structure. Each prime power dividing n contributes one factor of minus one, so flipping a sign once per prime power divisor reproduces lambda exactly. No factorisation of individual integers is required.\n\nSummation transforms these local signs into a global walk. The summatory function L of x counts even-parity integers up to x minus odd-parity integers up to x. Polya's conjecture asserted that this difference never becomes positive for x at least two [1]. Small values show why the claim was tempting. The running sum reaches zero at several early points and dips negative quickly. By x equal to one hundred it stands at minus two, and by one thousand at minus fourteen. Nothing in the early data hints at a future crossing. Yet the conjecture is false, and the first crossing waits until 906,150,257 [4]. The gap between temptation and truth spans nine orders of magnitude. That gap is the phenomenon this census measures from inside, at ten million.\n\nThe Dirichlet series explains both the bias and the eventual failure. Summing lambda of n over n to the s gives zeta of twice s divided by zeta of s, valid for real part of s greater than one [8]. The numerator is harmless near the line where the real part equals one half, except for its own pole at s equal to one half. The denominator places poles of the quotient at zeros of zeta. Perron inversion then expresses L of x as a sum over zeta zeros of terms involving x raised to the zero, divided by the zero and a zeta derivative factor. Under the Riemann hypothesis each zero contributes an oscillation of size about the square root of x. The pole of the numerator at one half contributes a negative main term of the same order. That negative term is the source of the persistent bias. Oscillations from zeros eventually overwhelm it, but only when many zeros align favourably, which takes a long time.\n\nThis mechanism is worth spelling out, because it resolves an apparent paradox. A negative mean with occasional positive excursions is exactly what a sum of a negative constant plus quasiperiodic oscillations produces. Normalised by the square root of x, the summatory function behaves like a fixed negative number plus a sum of cosines in the logarithm of x. The frequencies are the imaginary parts of zeta zeros. Haselgrove's disproof exploited a suitable trigonometric polynomial to force a positive value somewhere [2]. Lehman turned that existence argument into an explicit location [3]. Later authors refined the method substantially, mapping sign changes and bounding oscillation sizes [6][5]. Humphries studied the distribution of weighted sums and showed, under standard hypotheses, that counterexamples have positive logarithmic density [1]. The bias and the sign changes are therefore two faces of one explicit formula.\n\nWeighted sums enrich the picture further. For alpha between zero and one, one can sum lambda of n divided by n to the alpha. The case alpha equal to zero is Polya's problem, and alpha equal to one is Turan's problem. Mossinghoff and Trudgian investigated the whole family and its oscillation bounds [5]. Their later work on weighted arithmetic sums disproved sign conjectures of Sun and quantified extremes [7]. The census here concerns only the unweighted case, but the family context matters for interpretation. Sign behaviour is not an isolated curiosity of one function. It is a robust feature of Liouville-type sums, driven by the same zeta zero mechanism. A census of the unweighted sum thus samples the most classical member of a well understood family.\n\nRandom multiplicative function models offer a contrasting viewpoint. If signs at primes were chosen independently at random and extended completely multiplicatively, the summatory function would typically be much smaller than the square root scale. Recent work on sign changes of random multiplicative partial sums makes that comparison precise. The deterministic Liouville function is not random in that sense. Its signs at primes are all minus one, which creates the zeta quotient structure and the negative bias. Higher uniformity results show that lambda nevertheless behaves pseudorandomly in short intervals and polynomial patterns [9]. Matomaki, Radziwill, Tao, Teravainen and Ziegler proved strong uniformity statements with applications to sign patterns and Chowla-type correlations [9]. Pseudorandomness locally and bias globally coexist without contradiction. The census displays the global side of that coexistence.\n\nElementary identities also constrain the walk. Because lambda of twice n equals minus lambda of n, even and odd contributions are linked. Summing over even integers up to ten million relates directly to the summatory function at five million, with a sign change. The census verifies this identity numerically as a consistency check. Similar relations hold for multiplication by any fixed integer, with sign given by lambda of that integer. These relations create echoes in the walk at scaled arguments. They also explain why block sums can swing substantially while the total remains negative. A block rich in even-parity integers is mirrored, with opposite sign, in the doubled range. Structure of this kind is invisible to a coin toss model. It is one reason exact censuses remain instructive even when theory is well developed.\n\nFinally, scale deserves emphasis. Ten million is large for exact enumeration and tiny for this problem. The first sign change is ninety times farther out. Logarithmic density statements concern behaviour across multiplicative scales, not additive ones. A census to ten million covers barely seven natural logarithm units. The explicit formula oscillations have periods in log x set by zeta zero heights, the lowest near fourteen. One full period of the dominant oscillation requires multiplying x by about e to the power of two pi over fourteen, roughly a factor of 1.57. Ten million therefore contains several periods of the leading term but far from the alignment that produces a crossing. Statistics gathered here describe a biased regime, not the limiting distribution. Keeping that scope explicit is essential to honest interpretation.\n\nComparison with the Mertens function sharpens the interpretation. The Mertens function sums the Mobius function, which vanishes on non-squarefree integers and records parity of distinct prime factors elsewhere. Its summatory behaviour is also tied to zeta zeros, and its sign changes are frequent at accessible scales. The Liouville summatory function differs because complete multiplicativity gives every integer a sign of full size. No terms vanish, and the Dirichlet series acquires the numerator zeta of twice s. That numerator is responsible for the negative bias that Mertens sums lack. Readers who know Mertens data, with its restless zero crossings, may therefore misjudge Liouville data. The two walks look superficially similar and behave oppositely in sign persistence. The census quantifies the Liouville side of that contrast: one sign run of nearly ten million steps, against Mertens crossings that occur throughout comparable ranges.\n\nLogarithmic density is the right language for eventual sign change frequency. Humphries showed, under standard hypotheses, that counterexamples to Polya's conjecture have positive logarithmic density [1]. Logarithmic density weights arguments by reciprocal size, so enormous intervals at large scales count comparably with modest intervals at small scales. A census to ten million, however complete, samples only the first few logarithmic units. It cannot estimate a logarithmic density, and its sign frequency of 99.9999 percent negative does not contradict a positive limiting density of counterexamples. The apparent tension dissolves once the weighting is understood. Most integers up to ten million are negative territory, while most logarithmic mass at vastly larger scales may behave differently. Keeping additive frequency and logarithmic density separate is essential when reporting sign censuses.\n\nThe explicit formula also predicts the texture of the walk between checkpoints. Oscillations from the lowest zeta zero have period, in log x, of about two pi divided by fourteen, roughly 0.45. Across the census range from one million to ten million, log x grows by about 2.3, giving roughly five periods of that dominant oscillation. The checkpoint values show corresponding rises and falls: deepening to two million, recovery to three million, deepening again toward five and nine million. Higher zeros add finer ripples on shorter logarithmic scales. The walk is therefore neither monotone nor random; it is a superposition of waves in log x with a negative offset. Block sums over additive millions sample those waves unevenly, which explains their irregular signs. A census organised by multiplicative blocks, such as doubling intervals, would display the wave structure more cleanly. The additive blocks reported here are retained because they match how computational searches usually advance."
+    },
+    {
+      "title": "Method",
+      "text": "The census computes lambda of n for every integer n from one to ten million. The algorithm initialises an array of plus ones, one entry per integer. It then finds all primes up to ten million with a sieve of Eratosthenes. For each prime p and each prime power p to the k not exceeding ten million, it flips the sign of every multiple of that prime power. An integer n is flipped once for each prime power dividing it. The total number of flips equals the sum over primes of the exponent of p in n, which is Omega of n. Starting from plus one, the final sign is therefore minus one raised to Omega of n, exactly lambda of n. This prime-power flipping sieve avoids factoring ten million integers individually. Its cost is dominated by small primes, whose multiples are numerous, and it runs in seconds with vectorised array operations.\n\nCorrectness rests on a short argument that the implementation mirrors literally. Fix n with prime factorisation given by exponents e sub p. The prime powers dividing n are p, p squared, up to p to the e sub p, for each prime p. There are e sub p of them. Summing over p gives Omega of n flips. Parity of the flip count determines the final sign. The integer one has no prime power divisors, receives no flips, and keeps the value plus one. Primes receive exactly one flip, from themselves, and end at minus one. Squares of primes receive two flips and end at plus one. These cases match the definition and were checked explicitly. The first ten values produced are plus, minus, minus, plus, minus, plus, minus, minus, plus, plus. That sequence matches hand computation from factorisations.\n\nValidation uses three independent checks. First, small values are compared against direct factorisation by trial division. Second, the identity lambda of twice n equals minus lambda of n is verified across the range. Third, checkpoint values of the summatory function are compared with the qualitative record in the literature, including negativity throughout the range [4][6]. Any sign error in the sieve would break the doubling identity immediately. Any boundary error would shift checkpoint values. The summatory function L of x is then formed by cumulative summation in exact integer arithmetic. No floating point quantities enter until normalised ratios are computed for reporting. Sign frequencies, runs and record lows are read directly from the integer array.\n\nStatistics are defined before aggregation to avoid selective reporting. Sign frequency is the proportion of arguments x from one to ten million with L of x negative, zero or positive. The last nonnegative argument is the largest x with L of x at least zero. Negative runs are maximal intervals on which L stays strictly negative. Normalised values divide L of x by the square root of x. Their mean and median are reported over the range from one million to ten million, avoiding early transient behaviour. The fractions of arguments with normalised value below minus one and below minus one half are also recorded. Block sums add lambda over each consecutive block of one million integers. Their standard deviation is compared with one thousand, the square root of the block length and the random walk scale.\n\nRecord lows receive separate attention because they mark the walk's deepest excursions. Scanning x in increasing order, the analysis records each argument where L attains a new minimum. The final record gives the global minimum and its location. The count of records indicates how the minimum was approached, whether by steady descent or sudden drops. Odd and even integers are tallied separately as a structural check. Counts of plus and minus signs within each parity class must satisfy relations implied by the doubling identity. In particular, the sum over even integers up to ten million must equal minus L of five million. Verifying that equality tests the whole array at once. Inclusion criteria are complete: every integer in range is included, with no sampling and no exclusions.\n\nReproducibility is straightforward. The protocol needs only a prime sieve, sign flips over prime power multiples, and cumulative summation. Memory use is one byte per integer for signs plus eight bytes per integer for the running sum. Any standard numerical environment reproduces the census in seconds. Computational number theory references describe related sieve techniques at much larger scales [8]. The literature on sign changes uses analytic methods and zeta zeros, not brute force, to reach nine hundred million and beyond [6]. Brute force to ten million is nevertheless exact and transparent. It provides ground truth against which heuristic descriptions of the biased regime can be checked. That ground truth, with its validation checks, is the methodological contribution of the census.\n\nComputational cost deserves a brief accounting, since scaling the census is an obvious next step. The sign-flipping sieve touches, for each prime power, every multiple of that prime power. The total number of flips is the sum over integers of Omega of n, which averages about log log n plus a constant. At ten million that average is near three, so roughly thirty million sign flips occur. Vectorised array operations process those flips in seconds. Extending to one hundred million would multiply memory by ten and time by slightly more. Extending to the first counterexample near nine hundred six million would require about a gigabyte for signs alone. That is feasible on ordinary hardware but no longer trivial. Segmented sieving, processing the range in blocks, would reduce memory at the cost of recomputing prime powers per block. The protocol stated here favours transparency over scale, since the scientific point is the biased regime, not the crossing itself."
+    },
+    {
+      "title": "Results and Discussion",
+      "text": "The headline result is the near totality of the negative regime. The summatory function is negative at 99.9999 percent of arguments up to ten million. It equals zero at only nine arguments, a fraction of 0.00009 percent. It is positive only at x equal to one, where the single term lambda of one gives plus one. The last nonnegative value occurs at x equal to 586, where L equals exactly zero. From 587 onward, the function stays strictly negative for 9,999,414 consecutive arguments. That single negative run covers essentially the entire census. Earlier negative runs are tiny by comparison: the second longest lasts 489 steps, from 97 to 585. A researcher who computed only up to ten million would see a conjecture confirmed at every nontrivial point, with the last tie occurring before six hundred. The eventual counterexample at 906,150,257 would be invisible and, from this data alone, scarcely imaginable.\n\nCheckpoint values trace the descent and partial recovery. L of one hundred equals minus two, and L of one thousand equals minus fourteen. By ten thousand the sum reaches minus ninety-four, and by one hundred thousand it reaches minus 288. At one million it stands at minus 530. It deepens to minus 1,234 at two million, recovers to minus 942 at three million, and falls again to minus 2,292 at five million. The minimum over the whole census is minus 3,461, attained at x equal to 8,803,471. After that point the walk climbs steadily, ending at minus 842 at ten million. The recovery across the final 1.2 million steps gains more than 2,600 units. Even so, the endpoint remains firmly negative. The walk breathes on a scale of thousands while never threatening zero after the early stage.\n\nNormalised values quantify the bias on the square root scale. L of x divided by the square root of x equals about minus 0.94 at ten thousand and minus 0.91 at one hundred thousand. At one million the normalised value is minus 0.53, and at ten million it is minus 0.27. The most negative normalised value beyond one thousand is about minus 1.33, attained near x equal to 96,862. Across arguments from one million to ten million, the mean normalised value is about minus 0.70 and the median is about minus 0.71. About 73.2 percent of arguments beyond one thousand have normalised value below minus one half. About 14.4 percent fall below minus one. These figures describe a distribution centred well below zero, exactly as the explicit formula's negative main term predicts [1][5]. They also show substantial spread around that centre, driven by zeta zero oscillations.\n\nBlock sums reveal fluctuation beneath the bias. Summing lambda over each consecutive million gives, in order: minus 530, minus 704, plus 292, minus 156, minus 1,194, plus 800, minus 90, minus 862, minus 128 and plus 1,730. Three of the ten blocks are positive, and the final block is strongly positive. The standard deviation of block sums is about 815, close to the random walk scale of one thousand for a million steps. The mean block sum is about minus 84, small compared with that fluctuation. Locally, then, the signs behave almost like a fair random walk with slight negative drift. Globally, the accumulated deficit from early blocks keeps the total negative. The final block's surplus of 1,730 explains the climb from the minimum region toward the endpoint. Had blocks of that size repeated, a crossing would follow within a few million more steps. They do not repeat reliably, which is why the true crossing waits until nine hundred six million.\n\nSign counts by parity expose the underlying structure. Among all ten million integers, 4,999,579 have lambda equal to plus one and 5,000,421 have lambda equal to minus one. The excess of minus signs is exactly 842, matching the endpoint value. Odd integers contribute a sum of minus 3,134, while even integers contribute plus 2,292. The even contribution equals minus L of five million, since L of five million is minus 2,292, verifying the doubling identity exactly. Odd integers thus drive the negative bias in this range, while even integers push back. That decomposition surprises readers who expect the bias to be spread evenly. It follows from complete multiplicativity: even integers inherit flipped signs from their halves, and the halves live in the earlier, more negative regime. Structure, not chance, organises the totals.\n\nRecord lows show how the minimum was reached. The walk sets 3,463 successive record minima on its way to minus 3,461. The final records cluster tightly near the end of the ninth million. Between 8,803,454 and 8,803,471 the sum descends from minus 3,450 to minus 3,461 in small steps. No single dramatic drop creates the minimum. Instead, a long accumulation of slightly unfavourable blocks grinds the walk downward. Recovery is equally gradual, spread over more than a million steps. This texture matters for extrapolation. Crossings of zero, when they finally occur near nine hundred six million, arise from slow alignment of oscillations rather than local accidents [3][4]. The census texture is consistent with that mechanism at a smaller scale.\n\nComparison with theory is reassuring on every point where comparison is possible. Negativity throughout the range matches Tanaka's determination that the first positive value occurs at 906,150,257 [4]. The negative normalised mean matches the limiting distribution picture of Humphries, whose distributions have negative means and positive tails [1]. Oscillation sizes match the scale explored by Borwein, Ferguson and Mossinghoff [6] and by Mossinghoff and Trudgian [5][7]. Pseudorandom local behaviour, visible in block fluctuations near random walk scale, matches higher uniformity results [9]. Nothing in the census is anomalous. That is precisely the lesson: completely normal data, gathered over ten million cases, can support a false universal statement with apparent overwhelming strength. The data are not misleading because they are wrong. They mislead because the phenomenon operates on a longer scale than the census.\n\nLimitations are clear and should be stated plainly. Ten million is one ninety-first of the distance to the first counterexample. Statistics such as the mean normalised value describe this biased window, not the limiting distribution. Block fluctuation estimates rest on only ten blocks, so their standard deviation is itself uncertain. The census says nothing about weighted sums, where thresholds differ [7]. It also cannot distinguish between competing explicit formula models, since all predict negativity here. Its contribution is exact description: sign frequencies, checkpoints, normalised statistics, block sums and record lows over a complete range. Within that scope the numbers are final. Beyond it, they serve as a calibrated warning about computational evidence for sign conjectures.\n\nCheckpoint values at half-million spacing reveal the wave texture in detail. The sum stands at minus 386 at five hundred thousand and minus 530 at one million. It plunges to minus 1,262 at one and a half million, then recovers slightly to minus 1,234 at two million. By two and a half million it has climbed to minus 868, before settling near minus 942 at three million. A deeper excursion follows: minus 1,728 at three and a half million, recovery to minus 1,098 at four million, and minus 978 at four and a half million. The five million checkpoint, minus 2,292, is the deepest half-million value in the first half of the census. Normalised values at these checkpoints range from about minus 0.46 to minus 1.08. No checkpoint comes close to zero. The walk's breathing is substantial in absolute terms and irrelevant to the sign question at this scale.\n\nThe second half of the census deepens before it recovers. At five and a half million the sum reaches minus 2,534, the most negative normalised checkpoint value at about minus 1.08. It then climbs through minus 1,492 at six million to minus 546 at six and a half million, the shallowest checkpoint beyond one million. That recovery, gaining nearly two thousand units in one million steps, shows how quickly the walk can move toward zero when oscillations align. Yet alignment does not persist. By seven million the sum is back at minus 1,582, and by eight and a half million it reaches minus 2,740. The global minimum at 8,803,471 follows shortly after. Recovery through nine and a half million, at minus 1,388, leads to the endpoint value minus 842. A reader watching only checkpoints might twice have expected an imminent crossing. Both times the walk turned away, illustrating why extrapolation from local trends fails for this function.\n\nDistribution shape adds information beyond the mean. The median normalised value, about minus 0.71, sits slightly below the mean of about minus 0.70. The distribution is therefore close to symmetric around its centre in the final nine million values. Its spread, however, is wide: about fourteen percent of arguments lie below minus one, while the shallowest normalised values beyond one thousand approach minus 0.01 near x equal to 48,512. That near touch at forty-eight thousand is the closest approach to zero in normalised terms after the early stage. In absolute terms the sum there is still negative by dozens of units. The distribution thus has a long reach toward zero without ever arriving. Under the limiting distribution picture, that reach eventually extends across zero at much larger scales [1]. The census captures the distribution mid-reach, biased and broad.\n\nThese observations carry a methodological moral for computational number theory. Sign conjectures are uniquely vulnerable to long false confirmations, because a single crossing decides the statement while millions of confirmations decide nothing. Size conjectures behave better: a bound that holds with margin at ten million usually reflects genuine structure. The Polya episode shows that sign evidence needs analytic accompaniment before it deserves belief. Haselgrove's proof, not computation, first revealed the truth [2]. Lehman and Tanaka then located the crossing by combining analysis with computation [3][4]. Modern oscillation bounds continue that partnership [5][7]. A census like this one contributes by measuring the deceptive regime exactly, so that its persuasiveness can be assessed rather than merely felt. Ten million confirmations, quantified, turn out to be fully compatible with eventual failure. That compatibility is the finding."
+    },
+    {
+      "title": "Conclusion",
+      "text": "The objective of this study was to census the summatory Liouville function and its sign behaviour up to ten million. The method flipped signs over multiples of prime powers, producing every Liouville value exactly before accumulating the running sum. The results show a decisively negative regime: negativity at 99.9999 percent of arguments, the last nonnegative value at 586, and a minimum of minus 3,461 at 8,803,471. On the square root scale, the average normalised value across the final nine million arguments is about minus 0.70. Block sums over consecutive millions still fluctuate near random walk scale, with standard deviation about 815 and three positive blocks among ten. Odd integers drive the bias, contributing minus 3,134, while even integers contribute plus 2,292 through the doubling identity. In conclusion, ten million exact values can confirm a sign pattern almost perfectly while the pattern is nevertheless false in general. The census therefore quantifies both the arithmetic bias behind Polya's conjecture and the danger of trusting finite sign evidence. Future work should extend the census toward one hundred million, add weighted sums for comparison, and track normalised statistics across multiplicative scales rather than additive ones.\n\nThe census also offers a benchmark for future computation. Any claimed extension of Liouville sign data must reproduce the checkpoint values, block sums and record minimum reported here. Disagreement at any checkpoint would localise an implementation error immediately. Conversely, agreement up to ten million certifies a pipeline before it is trusted at one hundred million or beyond. In that practical sense the tables serve as a test suite as well as a result. The same holds for the parity decomposition, which any correct implementation must satisfy exactly through the doubling identity. The exact checkpoint values, from minus fourteen at one thousand to minus 842 at ten million, give future studies a firm baseline. They show a walk that is biased, broad and slowly breathing, never approaching a sign change after argument 586. Measuring that regime completely is the contribution, and its cautionary force extends to every sign conjecture tested only by finite computation.\n\nThree numbers summarise the census for a reader in a hurry. The first is 586, the last argument where the summatory function is nonnegative. The second is minus 3,461, its minimum, reached at 8,803,471 after thousands of record lows. The third is minus 842, its endpoint value at ten million, still negative after a recovery of more than 2,600 units. Between the first number and the endpoint lie 9,999,414 consecutive negative values. That run is the deceptive confirmation in its purest form. Normalised statistics, block fluctuations and parity decomposition explain its anatomy without dissolving its force. The bias is real, the fluctuations are real, and the eventual sign change is also real. Holding all three facts together is the correct response to sign data in analytic number theory. Computation measures the regime; analysis reveals its limits; neither alone tells the whole story. Exact checkpoints, exact block sums and an exact record minimum leave no ambiguity about what was measured. The interpretation offered here, negative bias plus wave-like fluctuation, accounts for every feature of the data at census scale. That completeness is the standard future sign censuses should meet, especially when the pattern they display is destined to fail. The warning is quantitative, reproducible and complete within its stated range. That is the central lesson here."
+    }
+  ],
+  "slug": "liouville-summatory-polya-sign-census-ten-million",
+  "tables": [
+    {
+      "caption": "Table 1. Summatory Liouville values at checkpoints, with square root normalisation.",
+      "headers": [
+        "x",
+        "L(x)",
+        "L(x) over sqrt(x)"
+      ],
+      "rows": [
+        [
+          "100",
+          "-2",
+          "-0.200"
+        ],
+        [
+          "1000",
+          "-14",
+          "-0.443"
+        ],
+        [
+          "10000",
+          "-94",
+          "-0.940"
+        ],
+        [
+          "100000",
+          "-288",
+          "-0.911"
+        ],
+        [
+          "1000000",
+          "-530",
+          "-0.530"
+        ],
+        [
+          "2000000",
+          "-1234",
+          "-0.873"
+        ],
+        [
+          "5000000",
+          "-2292",
+          "-1.025"
+        ],
+        [
+          "8803471",
+          "-3461",
+          "-1.167"
+        ],
+        [
+          "10000000",
+          "-842",
+          "-0.266"
+        ]
+      ],
+      "source": "Prime-power sign-flipping sieve census computed for this study."
+    },
+    {
+      "caption": "Table 2. Block sums of the Liouville function over consecutive millions.",
+      "headers": [
+        "Block",
+        "Sum of lambda",
+        "L at block end",
+        "Minimum L in block"
+      ],
+      "rows": [
+        [
+          "1",
+          "-530",
+          "-530",
+          "-1253"
+        ],
+        [
+          "2",
+          "-704",
+          "-1234",
+          "-1423"
+        ],
+        [
+          "3",
+          "292",
+          "-942",
+          "-1803"
+        ],
+        [
+          "4",
+          "-156",
+          "-1098",
+          "-2254"
+        ],
+        [
+          "5",
+          "-1194",
+          "-2292",
+          "-2382"
+        ],
+        [
+          "6",
+          "800",
+          "-1492",
+          "-2932"
+        ],
+        [
+          "7",
+          "-90",
+          "-1582",
+          "-1776"
+        ],
+        [
+          "8",
+          "-862",
+          "-2444",
+          "-2593"
+        ],
+        [
+          "9",
+          "-128",
+          "-2572",
+          "-3461"
+        ],
+        [
+          "10",
+          "1730",
+          "-842",
+          "-2794"
+        ]
+      ],
+      "source": "Exact census signs aggregated by block for this study."
+    },
+    {
+      "caption": "Table 3. Sign census of the summatory function up to ten million.",
+      "headers": [
+        "Quantity",
+        "Value"
+      ],
+      "rows": [
+        [
+          "Arguments with L(x) negative",
+          "9999990 of 10000000"
+        ],
+        [
+          "Arguments with L(x) equal to zero",
+          "9"
+        ],
+        [
+          "Arguments with L(x) positive",
+          "1 (x = 1)"
+        ],
+        [
+          "Last nonnegative argument",
+          "586"
+        ],
+        [
+          "Longest negative run",
+          "587 to 10000000"
+        ],
+        [
+          "Global minimum",
+          "-3461 at 8803471"
+        ],
+        [
+          "Plus signs among lambda values",
+          "4999579"
+        ],
+        [
+          "Minus signs among lambda values",
+          "5000421"
+        ]
+      ],
+      "source": "Exact running sum inspected at every argument for this study."
+    }
+  ],
+  "title": "The Summatory Liouville Function to Ten Million: Anatomy of a False Sign Pattern"
+}
