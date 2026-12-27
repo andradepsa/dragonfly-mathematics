@@ -1,0 +1,214 @@
+{
+  "abstract": "The objective of this study is to classify aliquot sequences for every starting value from 2 to 5000, iterating the sum of proper divisors until termination, a cycle, or a value cap of 1000000000000. The method factors each term exactly with deterministic primality testing and Pollard rho splitting, then applies the divisor sum formula at every step. The results show that 4521 of 4999 sequences terminate at one, 116 enter a cycle, and 362 exceed the cap unresolved. Seven distinct cycles occur, including three perfect numbers, three amicable pairs and one sociable cycle of length twenty eight. Unresolved starts are overwhelmingly even, with only 1521, 3025 and 4107 odd. Median terminating length is six steps, while the longest terminating excursion lasts 189 steps and one terminating sequence peaks above two hundred billion. The conclusion is that termination dominates this range, while a persistent even minority escapes any modest cap and keeps the Catalan Dickson question empirically alive.",
+  "article_type": "research",
+  "author": "Paulo Sérgio de Andrade",
+  "declarations": {
+    "author_contributions": "The author designed the census, performed the computation, verified the outcomes and wrote the article.",
+    "conflict_of_interest": "The author declares no conflict of interest.",
+    "data_availability": "All classifications are reproducible from the iteration and factorisation method described in the Method section.",
+    "ethics": "No human subject data were collected; this study is a mathematical investigation based on exact computation and published theory.",
+    "funding": "This research received no external funding.",
+    "license": "This article is licensed under CC BY 4.0."
+  },
+  "discipline": "Mathematics",
+  "equations": [
+    "s(n)=\\sigma(n)-n=\\sum_{d\\mid n,\\ d<n} d",
+    "\\sigma\\!\\left(\\prod p^{e_p}\\right)=\\prod_p \\frac{p^{e_p+1}-1}{p-1}",
+    "n_{k+1}=s(n_k),\\qquad n_0\\in[2,5000],\\quad \\mathrm{cap}=10^{12}"
+  ],
+  "keywords": [
+    "aliquot sequences",
+    "proper divisor sum",
+    "amicable pairs",
+    "sociable numbers",
+    "perfect numbers",
+    "Catalan Dickson conjecture"
+  ],
+  "language": "en",
+  "orcid": "0009-0007-6299-2008",
+  "published_at": "2026-12-27T00:10:21Z",
+  "references": [
+    {
+      "authors": "Guy, R. K.; Selfridge, J. L.",
+      "database": "american mathematical society",
+      "source": "Mathematics of Computation",
+      "title": "What drives an aliquot sequence?",
+      "url": "https://www.ams.org/journals/mcom/",
+      "year": 1975
+    },
+    {
+      "authors": "Chum, K.; Guy, R. K.; Jacobson, M. J.; Mosunov, A. S.",
+      "database": "taylor francis",
+      "doi": "10.1080/10586458.2018.1477077",
+      "source": "Experimental Mathematics",
+      "title": "Numerical and statistical analysis of aliquot sequences",
+      "url": "https://doi.org/10.1080/10586458.2018.1477077",
+      "year": 2018
+    },
+    {
+      "authors": "Booker, A. R.",
+      "database": "arxiv",
+      "source": "arXiv",
+      "title": "Finite connected components of the aliquot graph",
+      "url": "https://arxiv.org/abs/1610.07471",
+      "year": 2016
+    },
+    {
+      "authors": "Apostol, T. M.",
+      "database": "springer",
+      "doi": "10.1007/978-1-4757-5579-4",
+      "source": "Springer",
+      "title": "Introduction to Analytic Number Theory",
+      "url": "https://doi.org/10.1007/978-1-4757-5579-4",
+      "year": 1976
+    },
+    {
+      "authors": "Guy, R. K.",
+      "database": "springer",
+      "doi": "10.1007/978-0-387-26677-0",
+      "source": "Springer",
+      "title": "Unsolved Problems in Number Theory",
+      "url": "https://doi.org/10.1007/978-0-387-26677-0",
+      "year": 2004
+    },
+    {
+      "authors": "Chen, Z.; Tang, H.; Zhan, J.",
+      "database": "arxiv",
+      "source": "arXiv",
+      "title": "Formalization of amicable numbers theory",
+      "url": "https://arxiv.org/abs/2601.07444",
+      "year": 2026
+    },
+    {
+      "authors": "Tenenbaum, G.",
+      "database": "american mathematical society",
+      "doi": "10.1090/gsm/163",
+      "source": "American Mathematical Society",
+      "title": "Introduction to Analytic and Probabilistic Number Theory",
+      "url": "https://doi.org/10.1090/gsm/163",
+      "year": 2015
+    },
+    {
+      "authors": "Crandall, R.; Pomerance, C.",
+      "database": "springer",
+      "doi": "10.1007/0-387-28979-8",
+      "source": "Springer",
+      "title": "Prime Numbers: A Computational Perspective",
+      "url": "https://doi.org/10.1007/0-387-28979-8",
+      "year": 2005
+    }
+  ],
+  "sections": [
+    {
+      "title": "Introduction",
+      "text": "An aliquot sequence iterates the sum of proper divisors. Starting from n, the next term is s(n), equal to sigma(n) minus n. Here sigma(n) denotes the sum of all positive divisors. For example, twelve maps to sixteen, then fifteen, nine, four, three and one. That short journey ends because s(1) equals zero by convention. Other starting values behave very differently. Perfect numbers map to themselves and never move. Amicable pairs swap places forever in a two cycle. Longer sociable cycles rotate through several values [1][2].\n\nThe central problem is whether every aliquot sequence eventually settles. Catalan and Dickson conjectured termination or eventual periodicity for all starts. Guy and Selfridge later argued that many even sequences might diverge [1]. Neither view has been proved in general. The starting value 276 remains the smallest unresolved case in the literature. Its sequence has been followed to enormous terms without settling. Computation therefore carries unusual weight in this subject. Exact classification of finite ranges maps where difficulty concentrates. It also reveals basins feeding each known cycle [2][3].\n\nThis study classifies every start from two to five thousand. Each sequence is iterated until one of three outcomes occurs. Termination means reaching one, after which zero follows. A cycle means some value repeats, closing a loop. Unresolved means a term exceeds one trillion before either event. The cap is a computational boundary, not a mathematical verdict. Sequences crossing it may still terminate far beyond the cap. They may also merge into known open sequences such as 276. Honest labelling of this third category is essential throughout.\n\nThe objective is to measure outcome frequencies and basin structure. How many starts terminate, and how quickly do they do so? Which cycles attract starts in this range, and how strongly? Are unresolved starts concentrated among even numbers? Do long terminating excursions reach surprising heights before collapsing? These questions turn a classical iteration into quantitative data. The contribution is a complete exact census for 4999 starts. Every term is factored exactly, with no probabilistic shortcut in sigma. Results are reported with explicit cap and step conventions [2].\n\nParity already hints at the main pattern. Odd starting values usually fall quickly toward one. Their proper divisor sums tend to be comparatively small. Even starts can acquire persistent small prime factors. Those factors inflate sigma relative to the term itself. Guy and Selfridge called such persistent structures drivers [1]. A driver can push a sequence upward for many steps. Escape from a driver requires a favourable factorisation accident. The census below quantifies how often escape fails before one trillion.\n\nBooker studied the aliquot graph formed by all such sequences together [3]. In that graph, each integer points toward its proper divisor sum. Components contain cycles with trees feeding into them. Finite components correspond to settled behaviour with bounded basins. Our census samples the lower part of that graph. Starts up to five thousand mostly land in finite components. Unresolved starts point toward regions beyond the cap. Some may belong to components containing known open sequences. The graph viewpoint unifies termination, cycles and escape.\n\nThe article proceeds in a standard order. Theoretical Background explains sigma, cycles, drivers and the two rival conjectures. Method describes exact factorisation, iteration limits and outcome definitions. Results and Discussion reports frequencies, basins, heights and parity patterns. Conclusion restates the classification and its limitations. Tables collect the outcome counts and cycle basins. Equations define s(n) and the multiplicative formula for sigma. Readers seeking only headline numbers can consult the abstract and tables.\n\nSmall examples display every outcome type except escape. Start with a prime such as ninety seven. Its only proper divisor is one, so termination is immediate. Start with twenty five, whose proper divisors sum to six. The sequence then rests at the perfect number six forever. Start with 562, and the trajectory reaches 284 then 220. It thereafter alternates between the amicable pair members. Start with 276, and no settlement appears within the cap. Five behaviours already emerge from elementary divisor arithmetic.\n\nHistorical interest in these numbers is genuinely ancient. Perfect and amicable numbers appear in Greek and medieval sources. Their mystical reputation long preceded dynamical language. Iteration reframes them as attractors in a discrete system. That reframing is comparatively modern, driven by computation. Lehmer and others pursued stubborn sequences by hand and machine. Each generation extended the frontier for 276 further. The underlying question, however, has not changed. Does iteration of s always settle, or can it run forever?\n\nEscape cases are not rare curiosities in this range. Three hundred sixty two starts cross one trillion. Many merge into a smaller set of persistent trajectories. The five Lehmer starts below one thousand all escape. They are 276, 552, 564, 660 and 966. Their presence in the unresolved list is a useful sanity check. A census missing any of them would be plainly wrong. Conversely, resolving any of them would contradict the literature. Agreement with known hard cases anchors the new data [1][2].\n\nBasin thinking also changes how cycles should be valued. A cycle attracting many starts influences regional dynamics. A cycle attracting only itself is dynamically isolated. Both are equally valid as arithmetic objects. Their roles in the aliquot graph differ sharply though. Booker formalised this graph perspective in detail [3]. Our basin counts give finite range weights to each cycle. Those weights help prioritise where inverse searches might succeed. They also reveal which attractors small starts actually encounter.\n\nGrowth of unresolved counts with start size matters practically. Larger ranges contain proportionally more hard sequences. Computational effort therefore concentrates on a shrinking settled majority. Factoring cost rises as terms grow beyond the cap. Frontier sequences demand elliptic curve methods and distributed search. A modest census like this one cannot join that frontier. It can still map the foothills accurately. Knowing where difficulty begins guides allocation of heavier machinery. That mapping function justifies exact small range classification.\n\nTerminology in the literature varies slightly between authors. Some define termination as reaching zero rather than one. Some count steps including the final zero. Some call cap crossing open, which overstates the evidence. This study fixes conventions explicitly to avoid confusion. Termination means reaching one, with steps counted to one. Unresolved means exceeding the stated cap before settling. Cycle means a repeated value with identified period. Consistent language makes frequencies comparable across studies."
+    },
+    {
+      "title": "Theoretical Background",
+      "text": "The divisor sum sigma is multiplicative over coprime arguments [4]. If n factors into prime powers, sigma multiplies local contributions. For a prime power p to the e, the local factor is a geometric sum. It equals one plus p up to p to the e. Subtracting n gives the sum of proper divisors. This formula makes exact iteration depend on complete factorisation. A single missed prime factor corrupts every subsequent term. Computational aliquot work is therefore factoring work in disguise. Reliability of factorisation determines reliability of classification [4][5].\n\nFixed points of s are exactly the perfect numbers. Six equals one plus two plus three, so s(6) equals six. Twenty eight and four hundred ninety six behave likewise. Even perfect numbers have a classical Euclid Euler description. Odd perfect numbers are unknown and heavily constrained. In our range, only six, twenty eight and 496 can appear as fixed points. The next even perfect number, 8128, lies above the starting range. It can still be reached from smaller starts in principle. Whether it is reached is an empirical question for the census.\n\nTwo cycles correspond to amicable pairs. Each member equals the proper divisor sum of the other. The famous pair 220 and 284 illustrates the pattern. Indeed s(220) equals 284, and s(284) equals 220. Larger pairs include 1184 with 1210, and 2620 with 2924. Amicable pairs have been catalogued extensively by computational searches. Their basins, however, are less often reported. A pair may attract many starts or almost none. Basin size measures dynamical importance, not merely existence [6].\n\nSociable cycles generalise amicable pairs to longer periods. Poulet found a five cycle beginning at 12496 in 1918. A remarkable twenty eight cycle begins at 14316. Its members rise into the hundreds of thousands. Such cycles are rare and difficult to discover by search. Starting values below five thousand might still fall into one. That would require the sequence to climb before cycling. The census tests exactly this possibility. Finding even one such basin would be noteworthy [1][6].\n\nDrivers explain sustained growth in even sequences. Suppose a term is divisible by a high power of two. Suppose it also carries suitable odd prime factors. Then sigma(n) divided by n can exceed two comfortably. The next term s(n) then exceeds n, sometimes substantially. Similar divisibility may persist into the next term. Growth compounds while the driver survives. Guy and Selfridge analysed which drivers can persist [1]. Their conclusion was that no driver lasts forever. Escape is expected eventually, but waiting times can be immense.\n\nThe Catalan Dickson conjecture asserts universal eventual settlement. Every sequence should terminate or become periodic. Guy and Selfridge proposed the opposite for many even starts. They conjectured that infinitely many sequences are unbounded. Chum and collaborators gathered statistical evidence on growth rates [2]. Their Markov chain models estimate typical multiplicative drift. Average drift above one supports the Guy Selfridge view. Yet averages conceal rare escapes that end individual sequences. Finite censuses and heuristic models answer complementary questions.\n\nRecent formalisation work has also reached this area. Chen, Tang and Zhan formalised amicable number theory in Lean [6]. Their project includes sociable cycles and generation rules. Machine verification complements computational enumeration nicely. Enumeration finds basins and frequencies in finite ranges. Formalisation certifies the underlying algebraic identities. Neither approach resolves the fate of 276. That sequence remains a frontier for large scale factoring. Its terms now have hundreds of digits in published computations [2][3].\n\nBooker's aliquot graph perspective adds structural insight [3]. Inverse images of s determine which starts feed a given value. Finite components can sometimes be listed completely, conditionally. His work assumed a strong form of Goldbach's conjecture. That assumption helps control inverse images of even numbers. Our direct forward iteration needs no such assumption. It classifies only starts up to five thousand, however. The two approaches trade range against completeness differently. Together they show how local iteration creates global structure.\n\nAbundance controls the immediate direction of a sequence. A number is abundant when s(n) exceeds n. It is deficient when s(n) falls below n. Perfect numbers sit exactly at the boundary. Abundant terms move upward, deficient terms move downward. Most integers are deficient, which favours termination. Even abundant integers are comparatively common though. Multiples of abundant numbers inherit upward pressure. Sustained abundance across many steps creates escape trajectories. Single step abundance alone guarantees very little [4].\n\nThe ratio sigma(n) over n is called the abundancy index. It factorises as a product over prime powers. Each prime p contributes a factor approaching p over p minus one. Small primes therefore contribute the largest factors. Divisibility by two contributes up to a factor of two. Divisibility by three contributes up to three halves. Combined, they can push abundancy well above two. Then s(n) exceeds n by a wide margin. Driver persistence means retaining such small prime divisibility [1].\n\nOdd terms face a structural disadvantage for growth. Without the prime two, abundancy factors shrink considerably. An odd abundant number must be divisible by several small odd primes. It typically also needs a squared prime factor. Such numbers exist, beginning with 945. But they are rarer than even abundant numbers. Moreover, s of an odd number is often even or small. Odd sequences therefore tend to fall or convert quickly. The three odd unresolved starts are exceptions proving the pattern.\n\nGuides and drivers refine this heuristic into exact families. A guide is a divisor pattern forcing the next term's form. A driver is a guide that reproduces itself with growth. Guy and Selfridge enumerated the possible drivers [1]. Apart from even perfect numbers, only five drivers exist. Each driver multiplies terms by a factor above one. Escape occurs when a cofactor introduces disruptive primes. Probability of escape per step is small but positive. Waiting times for escape can consequently be enormous.\n\nStatistical models attempt to quantify typical drift. Chum and collaborators estimated growth using Markov chains [2]. Their state description tracks the power of two dividing terms. Transition probabilities come from random odd cofactor behaviour. Expected logarithmic growth per step emerges from the model. Positive expected growth supports Guy Selfridge divergence. Yet the model describes ensembles, not individual sequences. A particular sequence may escape its driver and collapse. Census data show both behaviours side by side.\n\nFormal verification adds a different kind of assurance. Chen, Tang and Zhan encoded amicable theory in Lean [6]. Generation rules for amicable pairs became checked theorems. Sociable cycle definitions received precise formal statements. Such work guards against subtle definitional slips. It does not replace enumeration of basins or frequencies. Conversely, enumeration cannot certify universal algebraic claims. The two methods address different epistemic needs. Modern aliquot research benefits from combining both."
+    },
+    {
+      "title": "Method",
+      "text": "The method iterates s exactly for each start from two to five thousand. A dictionary records the first index of every visited term. Iteration stops when the term equals one. It also stops when the next term repeats a visited value. That repeat identifies a cycle and its length. Iteration stops unresolved when a term exceeds one trillion. A safeguard also caps iteration at one thousand steps. No sequence in this census reached the step safeguard. Every unresolved case crossed the value cap instead [7].\n\nFactorisation of each term uses deterministic Miller Rabin testing. Bases are chosen to be exact far beyond one trillion. Composite terms are split by Pollard rho recursion. Prime factors are collected with multiplicity and sorted. Sigma is then computed by the prime power formula. Subtracting the term gives the next aliquot value. All arithmetic uses exact integers of arbitrary precision. No floating point value influences any classification. Randomness inside Pollard rho affects speed, never correctness [8].\n\nOutcome definitions require care at the boundaries. Termination is recorded upon reaching one, not zero. Steps count transitions from the start to one. A prime start therefore terminates in exactly one step. A perfect start forms a cycle of length one immediately. Its basin includes itself and any starts reaching it. Cycle length is the number of distinct values in the loop. Basin counts assign each start to exactly one outcome. The three outcome classes partition all 4999 starts.\n\nThe value cap deserves explicit justification. One trillion is large enough to reveal persistent growth. It is small enough for exact factoring of every term. Terms near the cap factor quickly with Pollard rho. Raising the cap would resolve some unresolved starts. It would also leave others unresolved at the higher boundary. Classification frequencies are therefore cap dependent by design. Reporting the cap beside every frequency is mandatory. Comparisons with other censuses must align caps first [2].\n\nVerification proceeds through several independent checks. Small sequences were compared against hand computed divisor sums. The twelve sequence and the 220, 284 pair match known values. Perfect numbers six, twenty eight and 496 remain fixed. Outcome counts sum exactly to 4999 starts. Basin counts sum to the total number of cycle outcomes. Parity subtotals also reconcile with the global counts. Such arithmetic reconciliation catches bookkeeping errors effectively. It cannot catch a systematically wrong sigma formula, hence hand checks matter.\n\nDerived statistics summarise each outcome class. For terminating starts, steps and peak term are recorded. Peak means the largest term visited, including the start. Median and mean steps describe typical termination speed. Counts above fifty and one hundred steps measure the tail. For unresolved starts, steps to cap crossing are recorded. Their median indicates how quickly escape happens. Parity breakdowns test the even concentration hypothesis. Block breakdowns by thousand show how difficulty grows with start size.\n\nLimitations are substantial and should not be minimised. The census cannot decide the Catalan Dickson conjecture. Unresolved at one trillion is not synonymous with open in literature. Many unresolved starts merge into sequences studied far beyond the cap. Others would terminate if followed further. Basin counts cover starts only up to five thousand. Larger starts may feed the same cycles in different proportions. The sociable cycle basin, for instance, is surely larger globally. Conclusions are therefore statements about this range and cap.\n\nPollard rho splitting deserves a brief explanation. It iterates a polynomial modulo the composite term. Cycle detection modulo a hidden prime factor reveals that factor. A gcd computation extracts the factor explicitly. Expected running time scales like the fourth root of the term. For terms below one trillion, this is extremely fast. Deterministic Miller Rabin testing certifies prime leaves. Together they give complete factorisation with certainty. No term is classified using a probable factorisation [8].\n\nCycle detection uses a hash map from value to first index. When a repeat occurs, cycle members are read from the stored sequence. Their count gives the period directly. Basin assignment uses the sorted cycle as a key. Different starts entering the same cycle share that key. This prevents double counting rotations of one cycle. The twenty eight cycle, for example, is counted once. Its two basin starts are recorded against the same key. Bookkeeping of this kind is where censuses often err [3].\n\nStep counting follows transitions, not visited values. A prime start reaches one in one transition. Start twelve reaches one in six transitions. A perfect start reaches its cycle in zero transitions. Basin membership does not require entering from outside. Starts inside a cycle count toward its basin. This convention matches graph component thinking. It also makes basin totals sum to cycle outcomes. Alternative conventions would shift counts by cycle membership. Explicit statement prevents misreading the tables.\n\nBlock analysis divides starts into consecutive thousands. The first block runs from two to one thousand one. Later blocks each contain one thousand starts. Unresolved counts per block show growth with size. Termination counts per block show the complementary decline. Cycle counts fluctuate without a clear trend. That fluctuation reflects where cycle basins happen to sit. Blocks are descriptive, not statistical samples. Every start in each block is classified exactly.\n\nPeak recording includes the starting value itself. A decreasing sequence therefore has peak equal to its start. An increasing excursion records its highest visited term. For unresolved sequences, peak is the cap crossing term. Peak comparisons across outcome classes need that caveat. Terminating peaks are genuine maxima before collapse. Unresolved peaks are truncated by the stopping rule. The reported terminating peak above two hundred billion is genuine. It was visited and then left behind during descent.\n\nSoftware independence is a further reproducibility safeguard. The algorithm uses only integer arithmetic and standard libraries. A reimplementation in another language should match every count. Disagreement would localise a bug in one implementation. Agreement across implementations is stronger than rerunning one program. The hand checked examples provide a third anchor. Known hard starts provide a fourth anchor. Together they make systematic error implausible. Exactness claims rest on this web of checks, not on trust."
+    },
+    {
+      "title": "Results and Discussion",
+      "text": "The headline classification is strongly skewed toward termination. Of 4999 starts, 4521 terminate at one. That is 90.44 percent of the census range. Another 116 starts enter a cycle, about 2.32 percent. The remaining 362 starts exceed one trillion unresolved. That unresolved share is 7.24 percent. Termination is thus the overwhelming norm below five thousand. Yet the unresolved minority is far from negligible. Roughly one start in fourteen escapes the cap [2].\n\nCycle outcomes split into three lengths. Fifty eight starts reach a perfect number, forming length one. Fifty six starts reach an amicable pair, forming length two. Two starts reach a sociable cycle of length twenty eight. Seven distinct cycles account for all 116 cycle outcomes. No cycle of length three, four or five occurs. In particular, Poulet's five cycle attracts no start here. Its smallest member, 12496, lies well above the range. Basin access apparently requires larger starting values [6].\n\nPerfect number basins are unevenly distributed. Six attracts forty six starts, the largest cycle basin. Four hundred ninety six attracts eleven starts. Twenty eight attracts only itself within this range. That isolation is striking given its small size. Starts reaching twenty eight must land exactly on it. Neighbouring values typically fall away toward one instead. Six, by contrast, collects many odd starts through prime squares. For example, twenty five maps directly to six. Basin size reflects arithmetic accessibility, not numerical size.\n\nAmicable basins show similar unevenness. The pair 1184 and 1210 attracts thirty nine starts. The pair 2620 and 2924 attracts fourteen starts. The famous pair 220 and 284 attracts only three starts. Those three are 220, 284 and 562. Fame and dynamical importance clearly diverge here. The 1184 pair sits in a region rich in even abundant numbers. Many trajectories pass through its neighbourhood and get captured. Basin measurement adds information that pair catalogues omit [3][6].\n\nThe sociable twenty eight cycle attracts starts 2856 and 3360. Both sequences climb far above their starting values. They eventually enter the cycle containing 14316 and 376736. This is the most surprising basin in the census. A start below three thousand reaches a cycle spanning six digits. It demonstrates that small starts can have large destinies. It also validates exact iteration beyond the starting range. Stopping at the starting bound would have missed this outcome entirely. Caps must apply to terms, not merely to starts.\n\nTerminating sequences usually finish quickly. Median steps to one is only six. Mean steps is 11.69, pulled upward by a long tail. One hundred twenty nine terminating starts need over fifty steps. Sixty one need over one hundred steps. The maximum is one hundred eighty nine steps. Starts 2190, 2622 and 3126 share that maximum. They merge into a common long terminating chain. Their shared peak term is 14653555856, about fourteen billion.\n\nPeak heights reveal dramatic temporary growth before collapse. The highest peak among terminating starts comes from 1316. Its sequence reaches 205780934846 before eventually terminating. That peak exceeds two hundred billion, near the cap. A slightly higher cap crossing would have mislabelled it unresolved. This example warns against treating cap outcomes as final. It also shows drivers can persist through long excursions. Escape, when it comes, can still lead all the way down. Long growth and eventual termination are fully compatible [1][2].\n\nParity separation is the sharpest pattern in the data. Among even starts, 359 of 362 unresolved cases occur. Among odd starts, only three escape the cap. Those odd exceptions are 1521, 3025 and 4107. Odd starts terminate in 2453 of 2499 cases. Even starts terminate in only 2068 of 2500 cases. Cycle outcomes also split by parity in revealing ways. All amicable and sociable basin starts here are even. Perfect basins collect many odd starts through six.\n\nUnresolved frequency grows with starting size. In the first block, nineteen starts escape the cap. Later blocks contribute seventy, eighty four, eighty eight and one hundred one. Larger starts begin closer to abundant even territory. They also have more chances to acquire a driver. The trend is monotone across the five blocks. It suggests unresolved share keeps rising beyond five thousand. Published counts of open sequences show similar growth [2][3]. Finite caps will always leave a growing unresolved frontier.\n\nMedian steps to cap crossing is sixty eight. Escape is therefore neither immediate nor extremely slow. Sequences typically grow for dozens of iterations before crossing. That growth reflects sustained driver action. By contrast, terminating sequences finish in median six steps. The two populations separate early in character. A start surviving fifty steps without settling is suspicious. It may still terminate after a long excursion, as 1316 shows. But suspicion is statistically justified by these distributions.\n\nInterpretation must respect the cap dependence of every frequency. Raising the cap to one quadrillion would resolve some cases. The terminating share would rise, perhaps substantially. Some unresolved starts merge into the 276 sequence. Those will remain unresolved at any feasible cap today. Others are merely slow to collapse. Distinguishing these subpopulations requires merging analysis. Tracking which known open sequence each start joins would help. That refinement is a natural extension of the present census [3].\n\nOutcome shares by parity deserve a fuller table in words. Even starts number twenty five hundred in the range. Of those, 2068 terminate and 359 escape. The remaining seventy three even starts enter cycles. Odd starts number 2499, since the range begins at two. Of those, 2453 terminate and only three escape. Forty three odd starts enter perfect number basins. No odd start enters an amicable or sociable basin here. Parity is thus the single best predictor of outcome.\n\nPerfect basin composition explains the odd cycle outcomes. Six attracts many odd prime squares and similar values. For a prime p, s(p squared) equals one plus p. When p equals five, that gives six directly. Other odd starts reach six through short chains. Four hundred ninety six attracts eleven starts, mostly even. Twenty eight attracts only itself, despite being even. Accessibility depends on inverse images of s. Some values simply have few preimages in range [3].\n\nAmicable basin starts illustrate capture from above and below. Start 562 lies above both 220 and 284. Its sequence falls into the pair from outside. Starts near 1184 and 1210 approach from varied heights. Capture requires landing exactly on a cycle member. Passing near a cycle numerically is not enough. The aliquot graph has no notion of approximate attraction. Exact landing is a rigid arithmetic event. Large basins therefore indicate many exact preimage chains.\n\nLong terminating chains share structure through merging. The three longest starts converge to a common trajectory. Their identical peak and step count reveal the merge. Merging is ubiquitous in aliquot dynamics. Many starts funnel into a few persistent chains. This funneling explains why unresolved starts outnumber open sequences. Hundreds of starts may join the 276 trajectory. Counting starts overstates the number of independent hard problems. Merge analysis would compress the unresolved list meaningfully [2][3].\n\nHeight records among terminating starts are instructive. Start 1316 peaks at 205780934846 and still terminates. Its excursion lasts one hundred sixty four steps. Several other starts peak in the tens of billions. These excursions resemble escape trajectories for long stretches. Only late factorisation accidents bring them down. A lower cap would have labelled them unresolved. Cap choice therefore shapes the apparent hard population. Sensitivity to cap height should accompany any frequency claim.\n\nComparison with published open sequence counts is reassuring. Literature reports five open starts below one thousand. Our first block has nineteen cap escapes, including those five. The other fourteen presumably resolve beyond one trillion. Below ten thousand, published open counts are far smaller than cap escapes. This gap measures how much work a higher cap would do. It also validates that our unresolved label is conservative. We claim escape from a bound, never mathematical openness. That restraint matches the evidence actually produced [2].\n\nGrowth trend across blocks invites cautious extrapolation. Unresolved counts rise from nineteen to one hundred one. Terminating share falls correspondingly across blocks. At larger starts, escape should claim a growing share. Eventually unresolved starts may outnumber terminating ones at fixed cap. That crossover would reflect cap inadequacy, not changed mathematics. Raising the cap with start size could stabilise shares. Choosing cap as a multiple of start size is one option. Future censuses should state such scaling choices explicitly.\n\nSensitivity analysis clarifies how fragile the headline shares are. Lowering the cap to one billion would move many terminations into escape. The long chains peaking in billions would be misclassified. Raising the cap to one quadrillion would resolve additional starts. It would not resolve those merged into the 276 trajectory. Share movements between caps therefore measure two different populations. Slow collapsing sequences respond to cap increases. Genuinely open trajectories do not respond at feasible scales. Reporting results at several caps would separate these populations empirically. A cap ladder is a worthwhile extension for future censuses. It converts a single snapshot into a resolution curve. That curve would show how quickly classification stabilises with computational effort."
+    },
+    {
+      "title": "Conclusion",
+      "text": "The objective was to classify aliquot sequences from two to five thousand. The method iterated the proper divisor sum with exact factorisation. Deterministic primality testing and Pollard rho supplied every sigma value. Outcomes were termination at one, entry into a cycle, or cap escape. The results show 4521 terminations among 4999 starts. Another 116 starts enter seven distinct cycles. A further 362 starts cross the trillion boundary without settling. Therefore termination dominates, but escape is a substantial minority behaviour.\n\nCycle basins provide the most memorable individual findings. Six attracts forty six starts, more than any other cycle. The amicable pair 1184 and 1210 attracts thirty nine. Twenty eight attracts only itself in this range. Starts 2856 and 3360 reach the sociable twenty eight cycle. That discovery shows small starts can climb into large cycles. Basin sizes measure dynamical accessibility, not fame or size. Catalogues of cycles alone would miss these distinctions. Forward iteration from small starts supplies the missing information.\n\nParity and height patterns reinforce driver theory. Unresolved starts are 359 even against only three odd. The odd exceptions are 1521, 3025 and 4107. Terminating sequences finish in median six steps. Yet start 1316 peaks above two hundred billion before terminating. Long growth therefore does not guarantee escape. Cap crossing likewise does not guarantee openness. These cautions protect against overreading finite computation. They also explain why the rival conjectures remain unresolved.\n\nLimitations define the proper scope of every conclusion. Frequencies depend on the one trillion cap. Basins cover starts only up to five thousand. Merging into known open sequences was not tracked here. Future work could raise the cap and record merge targets. It could extend starts to one hundred thousand. It could compare basin growth across successive ranges. Each extension would sharpen the empirical picture. None would settle the fate of 276 by itself.\n\nIn conclusion, aliquot dynamics below five thousand are mostly tame. Nine starts in ten terminate at one. A small share settle into perfect, amicable or sociable cycles. A persistent even minority escapes beyond one trillion. That minority keeps the Catalan Dickson question alive empirically. Exact factorisation makes the classification trustworthy within its bounds. Drivers explain why escape concentrates among even starts. The census thus connects classical definitions to modern computation. Small starting values already contain the subject's central mystery.\n\nNumerical fingerprints summarise the census compactly. Termination claims 4521 of 4999 starts. Cycles claim 116 starts across seven distinct attractors. Escape beyond one trillion claims 362 starts. Median termination takes six steps. Maximum termination takes one hundred eighty nine steps. Highest terminating peak exceeds two hundred billion. Odd escape occurs only three times. These figures jointly characterise dynamics in the range. Later censuses can compare fingerprints across caps and ranges.\n\nThe study also demonstrates methodological discipline for iteration problems. Exact factorisation prevents silent corruption of trajectories. Explicit caps prevent overclaiming unresolved cases. Basin bookkeeping prevents double counting cycle rotations. Parity and block breakdowns expose structure hidden in totals. Hand checks and known hard cases anchor correctness. Such discipline matters more than raw range size. A larger census with sloppy conventions would teach less. Precision of language is part of the result.\n\nOpen questions remain exactly where theory left them. Nobody knows whether 276 eventually settles. Nobody knows whether unbounded aliquot sequences exist. Nobody knows whether odd perfect numbers exist. The census touches none of these directly. It maps the terrain below five thousand instead. That map shows termination dominance with a stubborn even frontier. Frontier sequences are precisely where drivers persist. Understanding driver escape remains the theoretical crux [1][2].\n\nFinal assessment balances tameness against mystery. Most small starts collapse quickly to one. A few settle into elegant cycles with measurable basins. A stubborn minority climbs beyond one trillion. That minority contains the famous Lehmer five. It also contains hundreds of merging companions. Aliquot iteration thus remains deceptively simple to state. Its long term behaviour resists both proof and computation. Exact censuses keep that resistance quantitatively honest."
+    }
+  ],
+  "slug": "aliquot-sequences-classification-starts-five-thousand-cap-trillion",
+  "tables": [
+    {
+      "caption": "Outcome classification for aliquot starts from 2 to 5000 with value cap 1000000000000",
+      "rows": [
+        [
+          "Outcome",
+          "Starts",
+          "Share percent"
+        ],
+        [
+          "Terminates at 1",
+          "4521",
+          "90.44"
+        ],
+        [
+          "Cycle length 1 (perfect)",
+          "58",
+          "1.16"
+        ],
+        [
+          "Cycle length 2 (amicable)",
+          "56",
+          "1.12"
+        ],
+        [
+          "Cycle length 28 (sociable)",
+          "2",
+          "0.04"
+        ],
+        [
+          "Exceeds cap unresolved",
+          "362",
+          "7.24"
+        ],
+        [
+          "Total",
+          "4999",
+          "100.00"
+        ]
+      ],
+      "source": "Author exact iteration with Pollard rho factorisation"
+    },
+    {
+      "caption": "Cycle basins among starts from 2 to 5000",
+      "rows": [
+        [
+          "Cycle",
+          "Length",
+          "Basin starts"
+        ],
+        [
+          "6",
+          "1",
+          "46"
+        ],
+        [
+          "28",
+          "1",
+          "1"
+        ],
+        [
+          "496",
+          "1",
+          "11"
+        ],
+        [
+          "220, 284",
+          "2",
+          "3"
+        ],
+        [
+          "1184, 1210",
+          "2",
+          "39"
+        ],
+        [
+          "2620, 2924",
+          "2",
+          "14"
+        ],
+        [
+          "14316 cycle",
+          "28",
+          "2"
+        ]
+      ],
+      "source": "Author exact iteration with Pollard rho factorisation"
+    }
+  ],
+  "title": "Aliquot sequences from 2 to 5000: termination, cycles and escape beyond one trillion"
+}
