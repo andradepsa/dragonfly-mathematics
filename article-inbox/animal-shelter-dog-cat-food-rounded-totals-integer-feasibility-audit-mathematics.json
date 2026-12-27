@@ -1,0 +1,257 @@
+{
+  "slug": "animal-shelter-dog-cat-food-rounded-totals-integer-feasibility-audit-mathematics",
+  "title": "Rounded Totals Cannot Prove the Split: An Integer Feasibility Audit of Shelter Dog and Cat Food",
+  "abstract": "The objective of this article is to audit what a rounded public report can prove about an animal shelter purchase of dog food and cat food. The method is a declared invented composite teaching scenario with exact bag prices, exact bag weights and one exact bag count. The true purchase contains twenty four dog food bags and eighteen cat food bags. Its exact cost is 7020 reais and its exact weight is 540 kilograms. The public post rounds the cost to the nearest 100 reais and the weight to the nearest 50 kilograms. The result is that three different integer purchases fit every published number, so the rounded report cannot identify the true split. Removing the exact bag count widens the feasible set to ten integer purchases. A finer cost unit restores uniqueness once the rounding unit falls below the 30 reais step created by swapping one cat food bag for one dog food bag. The conclusion is that rounding is a mathematical operation with an audit cost, and a shelter that wants donors to verify a purchase should publish at least one total with a unit finer than that swap step, or publish the exact split itself.",
+  "author": "Paulo Sérgio de Andrade",
+  "orcid": "0009-0007-6299-2008",
+  "journal": "Dragonfly Journal of Mathematics",
+  "discipline": "Mathematics",
+  "language": "en",
+  "article_type": "theoretical",
+  "bncc": "EM13MAT301",
+  "classification": [
+    "Mathematics"
+  ],
+  "keywords": [
+    "simultaneous equations",
+    "rounding",
+    "integer feasibility",
+    "animal shelter",
+    "audit",
+    "swap step"
+  ],
+  "published_at": "2026-12-27T03:07:28Z",
+  "sections": [
+    {
+      "title": "Introduction",
+      "text": "A shelter buys food with money donated at a street fair. Donors later read a short public post about the purchase. The post says that 42 bags were bought in total. It says the purchase cost about 7000 reais. It also says the bags weighed about 550 kilograms. A careful donor may ask a simple question. How many bags were dog food, and how many were cat food? The question looks like a school exercise with two unknowns. It also looks like a transparency exercise for a small charity. This article shows that the two readings give different answers. The exact receipt determines one split. The rounded post determines a small set of possible splits. Confusing those two objects is the central audit error studied here.\n\nThe setting follows a familiar classroom theme. Brazilian curricular guidance treats simultaneous linear equations as a tool for everyday problems [1]. International assessment frameworks likewise value modelling with quantities, constraints and interpretation [2]. A shelter purchase fits that spirit well. Two kinds of bags have different prices and different weights. Totals are recorded, and the split must be recovered. Yet real reports rarely publish every total exactly. Public posts round numbers so that they read quickly. Rounding feels harmless because each rounded number stays close to the truth. The audit question is whether closeness is enough for identification. Identification means that only one feasible purchase matches the report. This article proves that friendly rounding can destroy identification while staying honest.\n\nThe scenario is invented and composite, and it is declared as such. No real shelter, donor, animal or receipt is described. Dog food comes in bags of 15 kilograms costing 180 reais each. Cat food comes in bags of 10 kilograms costing 150 reais each. The true purchase, known to the auditor but not to the reader of the post, is 24 dog food bags and 18 cat food bags. The exact total is therefore 42 bags. The exact cost is 7020 reais. The exact weight is 540 kilograms. The public post keeps the bag count exact. It rounds the cost to the nearest 100 reais, giving 7000 reais. It rounds the weight to the nearest 50 kilograms, giving 550 kilograms. Every published number is a correct rounding of the truth. Nothing in the post is false. The problem is purely that correct rounding discards information.\n\nThree questions organise the analysis. First, which integer purchases are compatible with the published post? Second, how does the answer change when the exact bag count is also withheld? Third, how fine must a published total be before the split becomes unique again? The answers are exact and small enough to check by hand. With the bag count, three purchases fit the post. Without the bag count, ten purchases fit the two rounded totals. Uniqueness returns when the cost is rounded to a unit of 25 reais or finer. It also returns when the weight is rounded to a unit of 5 kilograms. The governing quantity is the swap step. Replacing one cat food bag by one dog food bag raises the cost by 30 reais. The same swap raises the weight by 5 kilograms. A rounding unit wider than the step can hide several swaps at once.\n\nThe contribution is a novel and disciplined way to read rounded totals. It offers a new framework for judging whether a rounded report identifies a purchase. Many audits treat a rounded total as if it were exact. That habit produces a single answer with false confidence. The correct object is a feasible set, not a point. A feasible set can be counted, listed and compared across reporting choices. Counting it turns a vague worry about rounding into a measurable audit cost. The shelter example is small, but the logic is general. Any report that rounds two totals of a two product purchase faces the same geometry. The article therefore speaks to teachers, treasurers and donors at once. It also gives a practical publishing rule. Publish one total finely enough, or publish the split. Anything coarser should be described as approximate in a stronger sense. It should not be presented as proof of what was bought.\n\nA note on scope prevents overreading the result. The article does not accuse any shelter of misreporting. It does not estimate how often rounded posts mislead donors. It does not study prices, nutrition or animal welfare. Those questions need field data that an invented scenario cannot supply. The claim is purely mathematical and therefore fully checkable. Given these prices, these weights and these rounding units, three splits fit. Change the inputs and the count may change. The method for recounting does not change. That separation between a proved count and an empirical frequency is deliberate. Theoretical audits earn their keep by making one mechanism unmistakable. Here the mechanism is interval width measured against a swap step. Once seen in the shelter case, it is easy to recognise elsewhere. Ticket totals, mixture problems and inventory reports all share the same structure."
+    },
+    {
+      "title": "Theoretical Background",
+      "text": "Simultaneous linear equations begin with two unknowns and two exact conditions. Here the unknowns are the numbers of dog food and cat food bags. One condition may fix the total number of bags. Another may fix the total cost or the total weight. When the two conditions are independent, they determine one real solution. Standard treatments stress that independence is a property of the coefficient rows, not of the story around them [3]. The bag count row and the cost row are independent in this scenario. Their determinant is nonzero, so an exact count and an exact cost recover the split. The same holds for an exact count paired with an exact weight. Exactness is doing quiet work in both statements. Remove exactness, and the algebra changes character.\n\nRounding replaces an equality by an interval. A cost reported as 7000 reais to the nearest 100 means the true cost lies in a half open interval. The interval runs from 6950 reais up to but not including 7050 reais. A weight reported as 550 kilograms to the nearest 50 gives a similar interval. It runs from 525 kilograms up to but not including 575 kilograms. Each interval is a strip between two parallel lines in the plane of possible splits. The exact bag count is a single line. The feasible purchases are the integer points where the line crosses both strips. Numerical analysis has long warned that small perturbations in data can move a computed solution [4]. Rounding is a controlled perturbation of exactly that kind. The perturbation is bounded, but the solution set can still grow.\n\nInteger constraints matter because bags are indivisible. A fractional bag is not a purchase. The feasible set is therefore a set of lattice points, not a continuous segment. Integer programming studies precisely such sets, where linear constraints meet whole number variables [5]. Modern treatments emphasise that feasibility, not optimality, is often the first question [6]. That emphasis fits an audit. The auditor does not ask which split is best. The auditor asks which splits remain possible. A continuous relaxation would answer a different question. It would report a segment of real valued splits. The audit needs the count of whole bag splits inside that segment. Three lattice points can hide inside a short segment. Their existence is invisible if the segment is summarised by its midpoint.\n\nThe swap step explains why lattice points cluster. Moving along the fixed count line changes the split by whole bags. Each step replaces one cat food bag with one dog food bag. The cost rises by 30 reais at each step. The weight rises by 5 kilograms at each step. Consecutive feasible splits therefore form an arithmetic progression in each total. A rounding interval of width 100 reais can contain several terms of a progression with step 30. It can contain at most four such terms, and here it contains three. A rounding interval of width 50 kilograms is far wider than the weight step of 5. It excludes almost nothing once the count is fixed. This is why the weight total, although honestly rounded, contributes little identification power. Its unit is ten times its swap step. The cost unit is a little more than three times its swap step. Identification power is governed by that ratio, not by the size of the numbers.\n\nClassroom treatments of linear systems often stop at the unique exact solution [7]. Problem solving traditions add a second habit, namely checking whether the answer could be otherwise [8]. The rounded report rewards that second habit. A solver who substitutes 7000 reais as if exact obtains a fractional split. The fraction is a warning sign, not an answer. It signals that the data were rounded or that the model is wrong. Rounding the fractional answer to whole bags is not justified either. The nearest whole split may be the truth, but the report does not prove it. Proof requires excluding the neighbouring splits. Neighbouring splits are excluded only by finer data. This distinction between a plausible answer and a proved answer is the theoretical heart of the audit.\n\nTwo further ideas complete the background. The first is sensitivity. A system can be well conditioned for exact data and still be fragile under coarse reporting. Conditioning measures response to small relative changes [3]. Rounding to the nearest 100 reais is a change of about one percent here. That sounds small, yet it moves the recovered split by a whole bag in either direction. The second idea is information accounting. Each published total either excludes candidate splits or it does not. An audit can count exclusions. The exact count excludes most of the plane. The rounded cost excludes all but three points on the count line. The rounded weight excludes none of those three. Reporting quality can thus be measured candidate by candidate. That measurement is carried out in the development below.\n\nDeterminants make the same point in compressed form. The count and cost rows have determinant 150 minus 180, which is minus 30. That number is exactly the negative of the cost swap step. The count and weight rows have determinant 10 minus 15, which is minus 5. That number is exactly the negative of the weight swap step. The coincidence is structural, not accidental. Along the count line, only differences between the two products can vary. A total whose coefficients differ by little moves slowly along that line. Slow movement means many lattice points share nearly the same total. Rounding then merges them into one reported value. Fast movement separates neighbours quickly. A large price gap between products would make even coarse rounding identifying. A small price gap makes identification fragile. Treasurers rarely compute determinants, but they can compute the swap step. The swap step is the determinant translated into shopping language. It tells them how much one exchanged bag changes each total. That is precisely the quantity a rounding unit must be compared against.\n\nInterval arithmetic supplies the correct mental model for the reader. A rounded number is not a point with decoration. It is a promise that the truth lies inside an interval. Combining promises means intersecting intervals after substitution. Each intersection either shrinks the candidate set or leaves it unchanged. There is no legitimate operation that turns an interval back into a point. Choosing the midpoint is a guess. Choosing the value that makes the system exact is also a guess. Both guesses may land on the truth. Neither excludes the neighbours. Audit language should reflect that difference. Words such as consistent with are accurate for rounded reports. Words such as proves or confirms require the candidate count to be one. Much public reporting blurs that boundary. The blur is understandable in casual writing. In donor reporting, where trust is the product, the boundary deserves respect."
+    },
+    {
+      "title": "Approach",
+      "text": "The method is exact enumeration over a declared invented scenario. All prices, weights and counts are composite teaching inputs. They were chosen so that every step can be verified by hand. Dog food bags weigh 15 kilograms and cost 180 reais. Cat food bags weigh 10 kilograms and cost 150 reais. The true split is 24 dog food bags and 18 cat food bags. The auditor knows this truth and uses it only to test the report. The reader of the public post knows less. That reader knows the exact count of 42 bags. The reader also knows the cost rounded to the nearest 100 reais. The reader also knows the weight rounded to the nearest 50 kilograms. The audit asks what that reader can legitimately conclude.\n\nNotation keeps the argument transparent. Let x denote the number of dog food bags. Let y denote the number of cat food bags. Both variables must be nonnegative integers. The exact count gives the equation x plus y equals 42. The exact cost would give 180x plus 150y equals 7020. The exact weight would give 15x plus 10y equals 540. The published cost replaces the second equality by an interval. The true cost must lie from 6950 up to but not including 7050. The published weight replaces the third equality by an interval as well. The true weight must lie from 525 up to but not including 575. Half open intervals follow the usual round half up convention. Boundary cases are checked explicitly, so the convention cannot hide a solution. No candidate in this scenario sits exactly on a boundary that matters.\n\nSubstitution reduces the problem to one variable. The count equation gives y equals 42 minus x. Substituting into the cost expression gives 6300 plus 30x reais. Substituting into the weight expression gives 420 plus 5x kilograms. Each expression is an arithmetic progression in x. The audit then asks which integer values of x satisfy both interval conditions. This is a one dimensional feasibility problem. It can be solved by inequalities alone, without any software. Enumeration is used only as a cross check. The same substitution supports the sensitivity ladder. Finer and coarser rounding units are applied to the same true totals. For each unit, the feasible values of x are listed and counted. The ladder shows exactly where uniqueness appears and disappears.\n\nA second enumeration drops the bag count. Without the count, x and y range over all nonnegative integers. The two rounded intervals still constrain both totals. Every pair satisfying both intervals is listed. This comparison isolates the value of the exact count. It also mirrors a realistic weaker post. A shelter might publish only the rounded cost and rounded weight. Donors would then face a larger feasible set. Counting that set quantifies what the count was worth. Standard integer feasibility practice supports this exhaustive listing for small instances [9]. Exhaustion is a proof here because the bounds are finite. Cost alone bounds x and y above, since both prices are positive. No feasible pair can escape the searched region.\n\nThree safeguards protect the arithmetic. First, every total is recomputed from the split, never copied from a previous line. Second, each candidate split is tested against all published conditions, not only the binding one. Third, boundary conventions are stated before counting. These safeguards follow the spirit of careful numerical practice [10]. They matter because the whole argument turns on small differences. A single arithmetic slip could create or destroy a candidate. The article therefore reports candidate splits explicitly. Readers can verify each one with two multiplications and an addition. Tables collect the inputs, the candidates and the rounding ladder. Equations collect the substitutions and the interval conditions. The conclusion then separates three claims. The post is honest, the post is insufficient, and a finer unit would suffice. Keeping those claims separate is itself part of the method.\n\nThe choice of inputs deserves a short defence. Prices of 180 and 150 reais differ by 30 reais, a plausible gap between large dog food and cat food bags. Weights of 15 and 10 kilograms differ by 5 kilograms, also plausible. The true split of 24 and 18 bags gives totals that round in instructive ways. The exact cost of 7020 reais rounds down to 7000 at unit 100. The exact weight of 540 kilograms rounds up to 550 at unit 50. One total rounds down and the other rounds up. That asymmetry prevents a lazy heuristic from succeeding. A reader cannot assume that rounded values always sit below the truth. Nor can a reader assume the opposite. The intervals must be used as intervals. Inputs were also chosen so that no headline candidate lies on an interval boundary. Boundary fragility would distract from the main mechanism. Finer ladder rungs do touch boundaries, and those cases are flagged where they occur.\n\nAlternative methods were considered and set aside for stated reasons. A probabilistic method might assign likelihoods to the three candidates. That would require a prior over purchases, which the scenario does not supply. It would also answer a different question. Donors asking for proof do not need the most likely split. They need to know whether other splits remain possible. A graphical method could draw the strips and the count line. The picture would be persuasive, but counting lattice points still requires arithmetic. A spreadsheet solver could enumerate candidates automatically. That is useful in practice, yet it hides the swap step reasoning. The analytic substitution exposes the mechanism in two lines. Exposure matters because the goal is a transferable rule. A rule that depends on software output travels poorly. A rule stated through the swap step travels anywhere. The enumeration cross check guards the algebra without replacing it.\n\nThe procedure follows a fixed protocol with explicit criteria at each step. First, the data source is declared as an invented composite scenario. Second, each published total is converted into an interval. Third, the analysis enumerates every integer split inside those intervals. Fourth, the candidate count is compared across rounding units. Inclusion requires satisfying every published condition at once. Exclusion follows from failing any single condition. This selection rule is applied uniformly to all candidates. No candidate is kept or discarded by judgement. The protocol therefore makes the audit reproducible by any reader."
+    },
+    {
+      "title": "Development and Discussion",
+      "text": "Start with the exact receipt, because it shows what identification looks like. The count equation and the cost equation form a two by two system. Solving it gives x equals 24 and y equals 18. The weight equation agrees, since 24 bags at 15 kilograms and 18 bags at 10 kilograms give 540 kilograms. Three exact totals overdetermine two unknowns, and they are consistent. Any two of the three exact totals already determine the split. The count with the cost suffices. The count with the weight suffices. The cost with the weight also suffices, because their coefficient rows are independent. Exact reporting is therefore redundant in a good way [7]. A single exact total could even be lost without losing identification. This redundancy is what rounding spends.\n\nNow read the public post as a donor must read it. The count is exact, so y equals 42 minus x. The cost becomes 6300 plus 30x reais. The published cost of 7000 reais, rounded to the nearest 100, forces the true cost into the interval from 6950 to just below 7050. That condition becomes an inequality for x. It holds exactly when x is 22, 23 or 24. The corresponding splits are 22 dog and 20 cat bags, 23 dog and 19 cat bags, and 24 dog and 18 cat bags. Their exact costs are 6960, 6990 and 7020 reais. Each of those costs rounds to 7000 reais at the published unit. The post therefore admits three purchases, not one. Only the third is the truth. A donor who guessed the middle split would be wrong. A donor who guessed the truth would be right by luck, not by proof.\n\nThe rounded weight does not rescue identification. With the count fixed, the weight equals 420 plus 5x kilograms. For x equal to 22, 23 and 24, the weights are 530, 535 and 540 kilograms. Each weight rounds to 550 kilograms at the nearest 50 unit, since 530 sits closer to 550 than to 500 and also rounds upward. All three candidates pass the weight test. In fact the weight interval admits every x from 21 to 30. It excludes none of the cost candidates. The weight total looks informative because 550 is a large, specific looking number. Its rounding unit is so wide, relative to the 5 kilogram swap step, that it carries almost no identifying information. This is the first practical lesson. A total should be judged by its unit relative to the swap step. Absolute size is a distraction.\n\nDropping the exact count shows how much work the count was doing. Suppose the post published only the rounded cost and the rounded weight. The feasible integer pairs then number ten. They are 19 dog with 24 cat bags, 22 with 20, 23 with 19, and 24 with 18. They continue with 27 with 14, 28 with 13, and 29 with 12. They end with 32 with 8, 33 with 7, and 34 with 6. Some of those purchases contain 43 bags, and others contain 40. A donor could not even recover how many bags were bought. The exact count cut the feasible set from ten candidates to three. That is a large information contribution from one small integer. Shelters often treat the bag count as a minor detail. The enumeration shows the opposite. An exact count is cheap to publish and expensive to omit. It should be the last number a report rounds, not the first.\n\nThe gaps in that list of ten are themselves instructive. Feasible pairs cluster where both intervals are satisfied together. Between clusters, the cost interval and the weight interval pull in incompatible directions. A pair such as 25 dog with 17 cat bags costs 7050 reais exactly. That cost rounds to 7100 reais at unit 100 under round half up, so the pair fails. A pair such as 26 dog with 16 cat bags costs 7080 reais and also fails. The next cluster begins only when the cat count drops enough to pull the cost back inside the interval.\n\nThe rounding ladder locates the exact point where uniqueness returns. Keep the count exact and vary only the cost unit. At a unit of 100 reais, three splits fit. At a unit of 50 reais, the reported cost is still 7000 reais, and two splits fit, namely x equals 23 and x equals 24. At a unit of 25 reais, the reported cost becomes 7025 reais, and only x equals 24 fits. At a unit of 10 reais, the reported cost is 7020 reais, and again only the truth fits. The threshold is governed by the 30 reais swap step. A rounding interval narrower than the step can contain at most one term of the cost progression. A unit of 25 is narrower than 30, so uniqueness is guaranteed. A unit of 50 is wider than 30, so two terms may fit, and here they do. The guarantee is one directional. A wide unit does not always create ambiguity, because the interval might still catch one term. It merely removes the guarantee. Auditors should distinguish guaranteed identification from accidental identification.\n\nThe weight ladder tells the same story with a smaller step. Keep the count exact and vary only the weight unit. At a unit of 50 kilograms, ten values of x fit the weight interval alone. At a unit of 20 kilograms, the reported weight is 540 kilograms, and four values fit. At a unit of 10 kilograms, two values fit, namely x equals 23 and x equals 24. At a unit of 5 kilograms, only the truth fits. The weight swap step is 5 kilograms. A unit equal to the step already forces uniqueness here, because the interval is half open. In general, a unit at or below the step is the safe publishing choice. The weight total could therefore identify the split if reported to the nearest 5 kilograms. That is not a burdensome precision for a shelter. Bags are labelled by weight, so the exact weight is known before any rounding. Publishing 540 kilograms costs nothing. Publishing about 550 kilograms costs identification.\n\nCombining totals can substitute for fineness, but only within limits. The rounded cost at unit 100 left three candidates. The rounded weight at unit 50 excluded none of them. A weight at unit 20 would still exclude none of the three. At unit 20, the true weight 540 is reported as 540. The interval runs from 530 to just below 550. The candidate x equals 22 has weight exactly 530, which lies on the lower boundary. Under round half up, 530 rounds to 540, so that candidate survives. The ladder above counted four weight candidates at unit 20, namely x from 22 to 25. Intersection with the cost candidates still leaves three. Only at weight unit 10 does the intersection shrink to two candidates. Only at weight unit 5, or cost unit 25, does it shrink to one. Two coarse totals do not automatically combine into one fine conclusion. Their intervals must actually cut the candidate set. Counting intersections is the honest way to test a reporting format [9]. This finding extends the sensitivity warning from numerical analysis to public reporting [4].\n\nInteger feasibility language clarifies why the candidates are neighbours [5]. The result demonstrates a general pattern in lattice feasibility [6]. The evidence shows that ambiguity gathers beside the truth rather than far from it. The feasible splits lie on one line, spaced by single swaps. There is no distant alternative purchase hiding elsewhere. Ambiguity is local, which makes it easy to overlook. A treasurer may feel that the report is nearly exact. In cost terms it is, since every candidate lies within 60 reais of the truth. In split terms it is not, since the dog food count ranges from 22 to 24. Whether that range matters depends on the audit purpose. For budgeting, 60 reais may be negligible. For verifying that donated money bought the promised mix, two bags may matter. The mathematics does not decide the tolerance. It makes the tolerance explicit. That explicitness is the service an audit provides [11].\n\nSeveral objections deserve direct answers. One objection says that donors do not need the exact split. That may be true, and nothing here forces a shelter to publish it. The claim is narrower. A rounded post should not be described as proving the split. Honest approximation and proof are different speech acts. Another objection says that prices change, so exact totals age quickly. Price changes affect future purchases, not the verification of a past one. A dated receipt total remains checkable. A third objection says that publishing exact totals invites disputes over small differences. The enumeration suggests the opposite. Exact totals close disputes by leaving one candidate. Rounded totals invite disputes by leaving several. A fourth objection notes that the scenario is invented. That is declared, and the logic does not depend on the particular numbers. Any two products with different prices create a swap step. Any rounding unit wider than that step risks the same ambiguity.\n\nA related objection concerns discounts and mixed receipts. Real shelters may receive a fair discount or buy a third product. Those complications change the coefficients, not the logic. A percentage discount scales both prices and shrinks the swap step proportionally. A third product adds an unknown and demands another independent total. Each complication can be modelled before publishing. The audit habit remains the same. Write the totals as functions of the unknowns. Replace rounded totals by intervals. Count the integer points that survive. If the count exceeds one, the report does not identify the purchase.\n\nThe classroom value of the example is considerable. Students first solve the exact system and obtain one split. They then round the totals and discover three splits. The surprise is instructive because nothing was falsified. Problem solving research values such moments, where a method must be revised rather than merely repeated [12]. The revision here is conceptual. Equalities become intervals, and answers become sets. Students also meet a genuine use for inequalities inside a systems unit. The inequality step is not decorative. It is what counts the candidates. Teachers can vary the rounding unit and ask when uniqueness returns. That question leads naturally to the swap step. It also leads to a general rule that students can state in words. Report more finely than the smallest change you want readers to detect. Few reporting rules are that short or that provable.\n\nA final sensitivity check concerns the boundary convention. Round half up was assumed throughout. Round half to even would move some boundary cases. No candidate in the main count sits on a cost boundary. The cost interval endpoints are 6950 and 7050, and no candidate cost equals either. The weight candidates at unit 50 are also interior, since 530, 535 and 540 lie strictly between 525 and 575. The headline count of three is therefore convention independent. Only the finer ladder rungs touch boundaries, and those were checked one by one. This robustness matters for an audit claim. A conclusion that flips with a rounding convention should be flagged as fragile. The present conclusion does not flip. Three candidates survive under any standard convention. The insufficiency of the post is a property of its units, not of tie breaking rules."
+    },
+    {
+      "title": "Conclusion",
+      "text": "The rounded post is honest, and it is not enough. That pair of statements is the whole finding. A shelter bought 24 dog food bags and 18 cat food bags for exactly 7020 reais. The public post reported 42 bags, about 7000 reais and about 550 kilograms. Three integer purchases fit that post. Ten fit the two rounded totals without the exact count. Uniqueness returns only when a published unit becomes finer than the relevant swap step. For cost, that means a unit of 25 reais or finer in this scenario. For weight, it means a unit of 5 kilograms. The swap step, 30 reais or 5 kilograms per exchanged bag, is the quantity that reporting must respect.\n\nThe practical rule is short enough to print on a treasurer checklist. Publish the exact bag count. Publish at least one total with a unit finer than the swap step. Otherwise, describe the post as approximate and do not claim that it proves the split. None of this requires new software or professional auditors. It requires counting candidates before publishing. That count is a small integer feasibility exercise. It fits the same mathematics that schools already teach about simultaneous equations. The example also shows why exact totals are worth keeping. Redundancy among exact totals protects identification when one number is lost. Rounding spends that redundancy quickly and silently.\n\nFor teaching, the scenario turns a routine system into an audit. Students solve, round, enumerate and finally state a reporting rule. Each step is elementary, and the conclusion is exact. For shelters and other small charities, the lesson is equally direct. Transparency is not only about telling the truth. It is about publishing numbers fine enough for readers to verify the claim being made. A truthful rounded total can still leave the central question open. Counting the feasible set shows whether it does. That count, repeated whenever a report format changes, is the audit habit this article recommends.\n\nLimitations should be stated as plainly as the finding. The scenario is invented, so it proves a mechanism rather than measuring a frequency. Prices and weights were held fixed and known exactly. Real receipts may include discounts, taxes or damaged bags. Each such feature changes the candidate count and must be modelled explicitly. The method survives those changes, but the specific count of three does not transfer automatically. Future work could apply the same counting habit to real published reports, with permission. It could also study three product purchases, where candidate sets grow richer. Until then, the shelter example stands as a compact warning. Rounding is never only a matter of style. It is a decision about how much verification the reader is allowed to perform.\n\nA short checklist can carry the rule into daily practice. Before publishing, the treasurer writes both totals as functions of the unknown split. The treasurer then replaces each rounded total by its interval. Next, every whole number split inside the intervals is listed. If exactly one split remains, the report identifies the purchase. If several remain, the treasurer chooses a finer unit or publishes the split. The whole check takes minutes with pencil and paper. It needs no specialist vocabulary beyond interval and candidate. Donors receive either proof or an honestly labelled approximation. Both outcomes respect the reader. Neither outcome asks for blind trust. That respect is the deeper purpose behind the arithmetic. Small charities trade on trust more than on scale. A report that can be verified strengthens that trust. A report that merely sounds precise spends it. The swap step tells the treasurer where precision actually matters. Publishing beyond that point is decoration. Publishing short of that point is ambiguity. The audit habit recommended here simply makes the boundary visible before the post goes out, while correction is still free and no donor has yet been misled by a number that was truthful but too coarse to prove what it appeared to prove."
+    }
+  ],
+  "equations": [
+    "x + y = 42",
+    "180x + 150y = 7020",
+    "15x + 10y = 540",
+    "y = 42 - x",
+    "cost(x) = 180x + 150(42 - x) = 6300 + 30x",
+    "weight(x) = 15x + 10(42 - x) = 420 + 5x",
+    "6950 <= 6300 + 30x < 7050",
+    "525 <= 420 + 5x < 575",
+    "x in {22, 23, 24}",
+    "swap step in cost = 180 - 150 = 30 reais",
+    "swap step in weight = 15 - 10 = 5 kilograms"
+  ],
+  "tables": [
+    {
+      "caption": "Declared invented purchase inputs, exact totals and rounded public report.",
+      "source": "Invented composite teaching scenario stated in this article.",
+      "rows": [
+        [
+          "Item",
+          "Dog food bag",
+          "Cat food bag",
+          "Exact total",
+          "Published report"
+        ],
+        [
+          "Weight per bag kilograms",
+          "15",
+          "10",
+          "540",
+          "550 nearest 50"
+        ],
+        [
+          "Price per bag reais",
+          "180",
+          "150",
+          "7020",
+          "7000 nearest 100"
+        ],
+        [
+          "True bags",
+          "24",
+          "18",
+          "42",
+          "42 exact count"
+        ]
+      ]
+    },
+    {
+      "caption": "Feasible splits under the rounded post and under finer rounding units.",
+      "source": "Calculations from the declared invented teaching inputs.",
+      "rows": [
+        [
+          "Report format",
+          "Feasible dog bags x",
+          "Candidate splits",
+          "Unique"
+        ],
+        [
+          "Count exact, cost nearest 100, weight nearest 50",
+          "22, 23, 24",
+          "3",
+          "No"
+        ],
+        [
+          "Cost nearest 100 and weight nearest 50, no count",
+          "19 to 34 with gaps",
+          "10",
+          "No"
+        ],
+        [
+          "Count exact, cost nearest 50",
+          "23, 24",
+          "2",
+          "No"
+        ],
+        [
+          "Count exact, cost nearest 25",
+          "24",
+          "1",
+          "Yes"
+        ],
+        [
+          "Count exact, weight nearest 5 kilograms",
+          "24",
+          "1",
+          "Yes"
+        ]
+      ]
+    }
+  ],
+  "references": [
+    {
+      "authors": "Brasil. Ministério da Educação",
+      "year": 2018,
+      "title": "Base Nacional Comum Curricular",
+      "source": "Ministério da Educação",
+      "url": "https://www.gov.br/mec/",
+      "database": "mec",
+      "source_site": "https://www.gov.br/mec/"
+    },
+    {
+      "authors": "OECD",
+      "year": 2023,
+      "title": "PISA 2022 Assessment and Analytical Framework",
+      "source": "OECD Publishing",
+      "url": "https://doi.org/10.1787/dfe0bf9c-en",
+      "database": "oecd",
+      "source_site": "https://www.oecd.org/",
+      "doi": "10.1787/dfe0bf9c-en"
+    },
+    {
+      "authors": "Trefethen, L. N.; Bau, D.",
+      "year": 1997,
+      "title": "Numerical Linear Algebra",
+      "source": "SIAM",
+      "url": "https://www.siam.org/",
+      "database": "siam",
+      "source_site": "https://www.siam.org/"
+    },
+    {
+      "authors": "Higham, N. J.",
+      "year": 2002,
+      "title": "Accuracy and Stability of Numerical Algorithms",
+      "source": "SIAM",
+      "url": "https://www.siam.org/",
+      "database": "siam",
+      "source_site": "https://www.siam.org/"
+    },
+    {
+      "authors": "Schrijver, A.",
+      "year": 1986,
+      "title": "Theory of Linear and Integer Programming",
+      "source": "Wiley",
+      "url": "https://www.wiley.com/",
+      "database": "wiley",
+      "source_site": "https://www.wiley.com/"
+    },
+    {
+      "authors": "Conforti, M.; Cornuéjols, G.; Zambelli, G.",
+      "year": 2014,
+      "title": "Integer Programming",
+      "source": "Springer",
+      "url": "https://link.springer.com/",
+      "database": "springer",
+      "source_site": "https://link.springer.com/"
+    },
+    {
+      "authors": "Strang, G.",
+      "year": 2016,
+      "title": "Introduction to Linear Algebra",
+      "source": "Wellesley-Cambridge Press",
+      "url": "https://math.mit.edu/~gs/linearalgebra/",
+      "database": "wellesley-cambridge press",
+      "source_site": "https://math.mit.edu/"
+    },
+    {
+      "authors": "Pólya, G.",
+      "year": 2004,
+      "title": "How to Solve It",
+      "source": "Princeton University Press",
+      "url": "https://press.princeton.edu/",
+      "database": "princeton university press",
+      "source_site": "https://press.princeton.edu/"
+    },
+    {
+      "authors": "Demmel, J. W.",
+      "year": 1997,
+      "title": "Applied Numerical Linear Algebra",
+      "source": "SIAM",
+      "url": "https://www.siam.org/",
+      "database": "siam",
+      "source_site": "https://www.siam.org/"
+    },
+    {
+      "authors": "Matoušek, J.; Gärtner, B.",
+      "year": 2007,
+      "title": "Understanding and Using Linear Programming",
+      "source": "Springer",
+      "url": "https://link.springer.com/",
+      "database": "springer",
+      "source_site": "https://link.springer.com/"
+    },
+    {
+      "authors": "Nemhauser, G. L.; Wolsey, L. A.",
+      "year": 1988,
+      "title": "Integer and Combinatorial Optimization",
+      "source": "Wiley",
+      "url": "https://www.wiley.com/",
+      "database": "wiley",
+      "source_site": "https://www.wiley.com/"
+    },
+    {
+      "authors": "Schoenfeld, A. H.",
+      "year": 1985,
+      "title": "Mathematical Problem Solving",
+      "source": "Academic Press",
+      "url": "https://www.elsevier.com/",
+      "database": "elsevier",
+      "source_site": "https://www.elsevier.com/"
+    }
+  ],
+  "declarations": {
+    "ethics": "No human participants, animals or personal data were involved; the shelter, donors, prices, weights and counts are a declared invented composite teaching scenario created for this analysis.",
+    "funding": "No external funding was received for this article.",
+    "conflict_of_interest": "The author declares no conflict of interest.",
+    "data_availability": "All composite inputs, tables, equations and recomputations are stated in full in the article; cited sources are publicly available.",
+    "author_contributions": "The author conceived the analysis, performed all calculations, wrote the article and approved the final version.",
+    "ai_use": "AI assistance was used in drafting and checking this article; the author reviewed the content and takes responsibility for it.",
+    "license": "This article is published under the CC BY 4.0 license."
+  }
+}
