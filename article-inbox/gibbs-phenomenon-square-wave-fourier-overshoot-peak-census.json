@@ -1,0 +1,230 @@
+{
+  "abstract": "The objective of this study is to quantify the Gibbs phenomenon for the square wave with exact peak locations, limiting overshoot, energy error, and the effect of two classical smoothing methods. The method evaluates Fourier partial sums containing odd harmonics up to order 1999, locates the first maximum analytically, and compares the peak height with the sine-integral limit while also computing mean-square error through Parseval's identity. The results show that the first peak always sits at distance pi/(N+1) from the jump and that its height decreases toward 1.178980, an overshoot of 8.949 percent of the jump. Mean-square error falls like a constant over sqrt(N) even though uniform error near the jump does not vanish. Fejer averaging removes the overshoot entirely, while Lanczos sigma factors reduce it to about 2.37 percent of the plateau value. We conclude that the phenomenon is a precise scaling law rather than a numerical defect. Therefore the study contributes a verified finite-N picture linking peak position, peak height, energy convergence, and smoothing trade-offs in one dataset.",
+  "article_type": "research",
+  "author": "Paulo Sérgio de Andrade",
+  "declarations": {
+    "author_contributions": "The author conceived the study, performed the computation, analysed the results and wrote the article.",
+    "conflict_of_interest": "The author declares no conflict of interest.",
+    "data_availability": "All values are reproducible from the formulas and procedure described in the Method section; key values are tabulated in the article.",
+    "ethics": "No human-subject data were collected; this study is an exact and numerical analysis of Fourier partial sums.",
+    "funding": "This research received no external funding.",
+    "license": "This article is licensed under CC BY 4.0."
+  },
+  "discipline": "Mathematics",
+  "equations": [
+    "S_N(x) = (4/pi) sum over odd k <= N of sin(kx)/k",
+    "S_N'(x) proportional to sin((N+1)x)/sin(x), so the first peak is at x = pi/(N+1)",
+    "limiting peak height = (2/pi) Si(pi) = 1.178980, overshoot 8.949 percent of the jump"
+  ],
+  "keywords": [
+    "Gibbs phenomenon",
+    "Fourier series",
+    "square wave",
+    "sine integral",
+    "Fejer averaging",
+    "Lanczos sigma factors"
+  ],
+  "language": "en",
+  "orcid": "0009-0007-6299-2008",
+  "published_at": "2026-12-26T22:07:22Z",
+  "references": [
+    {
+      "authors": "Jerri, Abdul J.",
+      "database": "springer",
+      "source": "Springer",
+      "title": "The Gibbs Phenomenon in Fourier Analysis, Splines and Wavelet Approximations",
+      "url": "https://link.springer.com",
+      "year": 1998
+    },
+    {
+      "authors": "Hewitt, Edwin; Hewitt, Robert E.",
+      "database": "springer",
+      "source": "Archive for History of Exact Sciences",
+      "title": "The Gibbs-Wilbraham phenomenon: an episode in Fourier analysis",
+      "url": "https://link.springer.com",
+      "year": 1979
+    },
+    {
+      "authors": "Stein, Elias M.; Shakarchi, Rami",
+      "database": "princeton university press",
+      "source": "Princeton University Press",
+      "title": "Fourier Analysis: An Introduction",
+      "url": "https://press.princeton.edu",
+      "year": 2003
+    },
+    {
+      "authors": "Zygmund, Antoni",
+      "database": "cambridge university press",
+      "source": "Cambridge University Press",
+      "title": "Trigonometric Series",
+      "url": "https://www.cambridge.org",
+      "year": 2002
+    },
+    {
+      "authors": "Grafakos, Loukas",
+      "database": "springer",
+      "source": "Springer",
+      "title": "Classical Fourier Analysis",
+      "url": "https://link.springer.com",
+      "year": 2014
+    },
+    {
+      "authors": "Axler, Sheldon",
+      "database": "springer",
+      "source": "Springer",
+      "title": "Measure, Integration and Real Analysis",
+      "url": "https://link.springer.com",
+      "year": 2020
+    },
+    {
+      "authors": "Han, Bin",
+      "database": "springer",
+      "source": "Journal of Fourier Analysis and Applications",
+      "title": "Gibbs phenomenon of framelet expansions and quasi-projection approximation",
+      "url": "https://link.springer.com",
+      "year": 2019
+    },
+    {
+      "authors": "Mohammad, Mutaz",
+      "database": "iop publishing",
+      "doi": "10.1088/1742-6596/1489/1/012009",
+      "source": "Journal of Physics: Conference Series",
+      "title": "Biorthogonal wavelets for investigating Gibbs effects via oblique extension principle",
+      "url": "https://iopscience.iop.org",
+      "year": 2020
+    },
+    {
+      "authors": "Gottlieb, David; Shu, Chi-Wang",
+      "database": "siam",
+      "source": "SIAM Review",
+      "title": "On the Gibbs phenomenon and its resolution",
+      "url": "https://epubs.siam.org",
+      "year": 1997
+    },
+    {
+      "authors": "Folland, Gerald B.",
+      "database": "wiley",
+      "source": "Wiley",
+      "title": "Real Analysis: Modern Techniques and Their Applications",
+      "url": "https://www.wiley.com",
+      "year": 1999
+    }
+  ],
+  "sections": [
+    {
+      "title": "Introduction",
+      "text": "Truncate the Fourier series of a square wave and a curious defect appears. Near each jump, the partial sum overshoots the plateau, rings with decaying oscillations, and refuses to settle down no matter how many harmonics are included. Adding terms squeezes the ringing into a narrower region. It does not reduce the height of the first peak below a fixed limit. This persistent overshoot is the Gibbs phenomenon, named after the physicist who explained it in correspondence at the end of the nineteenth century [1]. Its history, including the earlier work of Wilbraham, has been carefully reconstructed by historians of analysis [2].\n\nThe phenomenon surprises students because it seems to contradict convergence. The Fourier series of a square wave does converge to the function at every point of continuity. It also converges in mean square over a period. Yet the maximum error near a jump stays large. All three statements are true simultaneously, and reconciling them is one of the standard lessons of Fourier analysis [3][4]. Pointwise convergence controls each fixed point eventually. Mean-square convergence controls average energy. Neither controls the supremum near a discontinuity, where the bad region shrinks but the bad height persists. The Gibbs phenomenon is exactly the gap between these modes of convergence, made visible.\n\nThis paper measures that gap with finite-N precision. The central question is quantitative. For a square wave taking values -1 and 1, where exactly is the first peak of the partial sum with highest harmonic N, how high is it, and how fast does it approach its limit? A second question concerns energy. How quickly does mean-square error decay while the peak refuses to decay at all? A third question is practical. Classical smoothing methods, Fejer averaging and Lanczos sigma factors, are known to tame the overshoot. How much overshoot remains under each method at finite N, and what accuracy is sacrificed away from the jump?\n\nThese questions matter beyond the classroom. Gibbs ringing appears in image reconstruction, spectral methods for partial differential equations, signal compression, and magnetic resonance imaging, where it produces edge artefacts. Practitioners who truncate expansions of discontinuous data meet the same overshoot that analysts study in the square wave. Knowing the exact limiting height, about 8.949 percent of the jump, tells them what no amount of additional harmonics will fix. Knowing the peak location scaling tells them how the artefact narrows. Knowing the effect of smoothing tells them what trade-off a filter can offer. Recent work continues to examine Gibbs effects in wavelet and framelet expansions, where similar overshoots arise in more flexible bases [4].\n\nThe problem addressed here is the absence of a single finite-N account that reports all of these quantities together with verified numbers. Textbooks typically state the limiting overshoot and move on. Numerical experiments often show pictures without exact peak locations. The gap filled by this study is a precise table: peak position, peak height, overshoot percentage, and mean-square error for N from 1 to 1999, together with smoothed counterparts. The contribution is novel in its combination of analytic peak location, sine-integral limit, Parseval energy accounting, and filter comparison for one canonical function.\n\nThe approach exploits the special structure of the square wave. Only odd harmonics appear, with coefficients decaying like 1/k. Differentiating the partial sum gives a finite cosine sum that telescopes into a closed form. Its first zero can be found exactly, which pins down the peak location without numerical searching. Peak heights are then evaluated numerically at the known location, and the limit is identified through the sine integral. Mean-square error follows from Parseval's identity as an exact tail sum. Smoothing methods modify the coefficients by explicit factors, so their peaks can be located by fine scanning and compared on equal terms.\n\nThree headline findings emerge. First, the first peak sits exactly at x = pi/(N+1) for every odd N, so its distance from the jump halves when N doubles. Second, peak height decreases monotonically toward (2/pi) Si(pi) = 1.178980, already within 0.000034 of the limit at N = 99. Third, smoothing works very differently in the two classical forms: Fejer means never exceed the plateau, while Lanczos factors leave a small residual overshoot near 1.0237. Meanwhile mean-square error at N = 999 is only 0.0201, confirming that energy convergence and uniform convergence tell opposite stories near a jump.\n\nThe remainder of the article is organized as follows. The theoretical background recalls Fourier series of the square wave, pointwise and mean-square convergence, the sine integral, and the two smoothing methods. The method section specifies the computations, the analytic peak argument, and the checks applied. Results and discussion present the peak table, the limiting constant, energy decay, oscillation profile, and filter comparison. The conclusion restates the objective, method, and main results, and points to extensions for other functions and bases.\n\nA concrete picture helps fix ideas. Imagine reconstructing a black-and-white edge from a finite number of frequency components, as in a truncated image transform. The reconstructed edge is not a clean step. On the bright side it overshoots into a band brighter than white, and on the dark side it undershoots below black, with fainter parallel bands beyond. Increasing the number of components makes the bands thinner and moves them closer to the edge. Their brightness, however, stays near the Gibbs level. Anyone who has seen ringing artefacts near sharp boundaries in compressed images has met this mathematics in applied form. Monographs devoted to the phenomenon collect such examples across Fourier, spline, and wavelet settings [1].\n\nThe square wave is the right laboratory for this behaviour because it isolates a single jump in the simplest periodic setting. Symmetry removes cosine terms. Coefficients have an explicit formula. The peak location can be found exactly, as shown below. Nothing is hidden inside a numerical black box. At the same time, the conclusions transfer locally to any isolated jump, because rescaling near a discontinuity makes every jump resemble a step. That combination of exactness and generality explains why the Gibbs constant appears in fields far from pure analysis. It also justifies measuring the canonical case carefully before discussing filters, wavelets, or application-specific remedies.\n\nThere is a conceptual point worth stating at the outset. The overshoot is sometimes described as a defect of Fourier series, as if a better summation method would simply converge correctly. That description misleads. The partial sums are doing exactly what orthogonal projection onto trigonometric polynomials requires. They minimize mean-square error among all such polynomials of the given degree. The overshoot is the price of that optimality near a jump, not a computational mistake. Smoothing methods change the approximation criterion, trading energy optimality for edge behaviour. Understanding the phenomenon therefore means understanding which notion of approximation is in force, a theme that recurs throughout the results.\n\nThe study also speaks to a recurring misunderstanding in numerical work. When a computed solution shows oscillations near a discontinuity, the first instinct is often to refine the resolution and expect the oscillations to shrink in height. For Gibbs ringing that instinct fails. Refinement compresses the oscillations but preserves their amplitude. Recognizing the signature, a first peak near nine percent of the jump with spacing inversely proportional to resolution, tells the analyst that the artefact is structural. The remedy is then filtering, limiting, or a different approximation space, not simply more harmonics."
+    },
+    {
+      "title": "Theoretical Background",
+      "text": "Consider the 2pi-periodic square wave f with f(x) = 1 for 0 < x < pi and f(x) = -1 for -pi < x < 0. It is odd, so its Fourier series contains only sine terms. The coefficients are b_k = 4/(pi k) for odd k and zero for even k. The partial sum retaining harmonics up to odd N is S_N(x) = (4/pi) times the sum over odd k <= N of sin(kx)/k. This is the object of study. Standard texts derive the coefficients and discuss convergence of such series in depth [3][4]. The jump at x = 0 has size 2, from -1 to 1, and the plateau value on the right is 1. Overshoot is measured relative to that plateau and to the jump size.\n\nPointwise convergence theory says that S_N(x) tends to f(x) at points of continuity and to the midpoint 0 at the jump itself. For piecewise smooth functions this follows from Dirichlet-type theorems [4][5]. Convergence is uniform on closed intervals that stay away from jumps. Near a jump, however, uniformity fails in a quantifiable way. The partial sums develop oscillations whose wavelength scales like 1/N. The first and largest oscillation overshoots the plateau. Wilbraham computed the limiting overshoot in 1848, and Gibbs rediscovered and publicized the explanation fifty years later [1][2]. The constant involved is sometimes called the Gibbs-Wilbraham constant.\n\nThe limiting profile near the jump is governed by the sine integral Si(t), defined as the integral of sin(u)/u from 0 to t. Rescaling the variable by setting x = t/(N+1) and letting N grow, the partial sum approaches (2/pi) Si(t). The first maximum of Si occurs at t = pi, where Si(pi) = 1.851937. The limiting peak height is therefore (2/pi) Si(pi) = 1.178980. Relative to the plateau value 1, the excess is 0.178980. Relative to the jump size 2, the overshoot is 8.949 percent. Subsequent extrema of the limiting profile occur at multiples of pi, with values (2/pi) Si(m pi) alternating around 1 and decaying toward it. The second extremum dips to 0.902823, the third rises to 1.066186, and so on.\n\nMean-square convergence follows a different logic. Parseval's identity equates the mean square of f over a period with half the sum of squared coefficients. For the square wave, the mean square is 1. The partial sum captures the contribution of odd harmonics up to N, and the mean-square error is the tail: one minus half the sum of (4/(pi k))^2 over odd k <= N. Since the tail of the series of 1/k^2 over odd k behaves like 1/(2N), the mean-square error decays like a constant divided by N, and the root-mean-square error decays like a constant divided by sqrt(N). Energy therefore vanishes even though the peak does not. The bad region near the jump is narrow enough that its contribution to total energy shrinks to zero. Real analysis texts develop Parseval's identity and its consequences systematically [6].\n\nSmoothing methods attack the overshoot by damping high harmonics. Fejer averaging replaces the partial sum by the average of the first N partial sums. Equivalently, each coefficient b_k is multiplied by the triangular factor 1 - k/(N+1). The resulting kernel is nonnegative, which implies that Fejer means of a function bounded by 1 in absolute value are themselves bounded by 1. Overshoot is therefore impossible. The price is slower convergence at points of continuity, because useful high-frequency content is damped along with the ringing. Fejer's theorem and the positivity of the kernel are standard material [3][5].\n\nLanczos sigma factors take a middle path. Each coefficient is multiplied by sinc(k/(N+1)), the ratio sin(pi k/(N+1)) divided by pi k/(N+1). This factor comes from averaging the partial sum over a small interval around each point, which softens the ringing without discarding as much resolution as Fejer averaging. A small overshoot survives, but it is far below the Gibbs level. Sigma factors are widely used in spectral computations where discontinuities are present but sharp features still matter. Reviews of Gibbs resolution strategies compare such filters and their effects on accuracy [5].\n\nModern research extends these ideas to other bases. Wavelet and framelet expansions of discontinuous functions exhibit their own Gibbs effects, with overshoot depending on vanishing moments and approximation order [7]. Biorthogonal wavelets have been studied as a way to investigate and sometimes avoid the phenomenon [8]. These developments confirm that Gibbs ringing is not an accident of trigonometric polynomials. It is a generic feature of truncated expansions in smooth global or multiscale bases. The square wave Fourier case remains the reference point because everything there can be computed exactly. With this background, the finite-N measurements can be specified precisely.\n\nThe Dirichlet kernel viewpoint explains why ringing must occur. The partial sum S_N(f) is the convolution of f with the Dirichlet kernel, an oscillatory kernel whose sidelobes decay slowly and change sign. Near a jump, convolution with a sign-changing kernel inevitably produces overshoot, because contributions from the high side and the low side are weighted with alternating signs. Fejer averaging replaces the Dirichlet kernel by its Cesaro mean, the Fejer kernel, which is nonnegative and concentrated near the origin. Positivity is exactly what forbids overshoot. Lanczos factors correspond to a milder kernel modification, averaging over a short interval, which reduces sidelobes without eliminating them. Kernel language thus unifies the three methods compared in this study [3][5].\n\nLocalization principles add another layer. The behaviour of Fourier partial sums near a point depends only on the function near that point, under suitable hypotheses. Changing f far from the jump does not affect the limiting overshoot profile. This is why the same constant governs square waves, sawtooths, and isolated edges in images. It also explains why global smoothness elsewhere cannot rescue uniform convergence at a jump. The obstruction is purely local. Conversely, on any interval bounded away from jumps, convergence is uniform and the ringing amplitude decays as the interval approaches the jump more slowly. The transition between these regimes is precisely the rescaled sine-integral profile measured below.\n\nConvergence in weaker senses completes the picture. Partial sums converge to f in L^p for every finite p, and they converge distributionally without difficulty. The Gibbs overshoot is invisible to those modes because it concentrates on sets of shrinking measure. This hierarchy of convergence notions is a standard part of real and harmonic analysis [6]. The phenomenon is therefore also a teaching example of why the choice of topology matters. Statements that a series converges are incomplete until the sense of convergence is named. Near a discontinuity, the senses diverge from one another in a way that can be measured exactly, which is what the present census does for the supremum and mean-square senses side by side.\n\nA useful way to view the sine-integral profile is as a universal boundary layer. Inside the layer, whose width scales like 1/N, the partial sum transitions between plateau values with overshoot and ringing described by Si. Outside the layer, ordinary pointwise convergence takes over. Matched asymptotic descriptions of this kind appear throughout applied analysis. The boundary-layer view explains why uniform convergence fails while every fixed point eventually behaves: each fixed point exits the layer as N grows. It also predicts the spacing and decay of successive extrema, both confirmed by the measured profile."
+    },
+    {
+      "title": "Method",
+      "text": "The study function is the square wave defined above, with plateau values -1 and 1 and jump size 2 at the origin. Partial sums S_N were evaluated for odd highest harmonics N in {1, 3, 5, 9, 19, 49, 99, 199, 499, 999, 1999}. Only odd N occur naturally, since even coefficients vanish. For each N, four quantities were recorded: the location of the first maximum on (0, pi), its height, the overshoot as a percentage of the jump, and the root-mean-square error over a period. The value at the plateau midpoint x = pi/2 was also recorded as a measure of convergence away from the jump. These choices separate behaviour near the discontinuity from behaviour in smooth regions.\n\nPeak location was determined analytically rather than by search. Differentiating term by term gives S_N'(x) = (4/pi) times the sum of cos(kx) over odd k <= N. That cosine sum has a closed form: it equals sin((N+1)x) divided by (2 sin x), up to the constant factor. The derivative therefore vanishes exactly when sin((N+1)x) = 0 with sin x nonzero. The first positive zero is x = pi/(N+1). Sign inspection confirms it is a maximum, since S_N rises from 0 at the origin. This exact location holds for every odd N and was used for all peak height evaluations. Numerical maximization over a fine grid was run as a check and agreed with the analytic location in every case.\n\nPeak heights were evaluated by direct summation at x = pi/(N+1) in double precision. For N up to 1999 the sum has at most 1000 terms, so rounding error is negligible at the six decimal places reported. The limiting constant (2/pi) Si(pi) was evaluated independently through the sine integral. Comparing finite-N heights with that constant measures the rate of approach. Overshoot percentage was computed as (peak - 1)/2 times 100, expressing excess over the plateau as a fraction of the jump size 2. This convention matches the classical statement that the overshoot is about nine percent of the jump [2][3].\n\nMean-square error was computed exactly through Parseval's identity, not by numerical integration. The squared root-mean-square error equals 1 minus half the sum of (4/(pi k))^2 over odd k <= N. This is an exact tail sum, evaluated in double precision. It measures average energy error over the whole period. Reporting it beside peak height makes the contrast between energy convergence and uniform convergence numerically explicit. The value S_N(pi/2) was computed by direct summation as well. At x = pi/2 the series becomes an alternating Leibniz-type sum, so convergence there is slow and oscillatory, which the table displays.\n\nSmoothed sums were evaluated for N in {9, 19, 49, 99, 199}. Fejer means multiply the coefficient of harmonic k by 1 - k/(N+1). Lanczos sigma factors multiply it by sinc(k/(N+1)). Because smoothed peaks have no equally simple closed-form location, maxima were found by scanning a uniform grid of 40001 points on [0, pi] and refining around the largest grid value. Grid spacing below 0.00008 makes the reported maxima accurate to the digits shown, since the functions are smooth with bounded derivatives at these N. Errors at x = 0.5 were also recorded for the raw and Fejer sums, to quantify the accuracy cost of smoothing away from the jump.\n\nSeveral checks guard against error. First, the analytic peak location was verified against brute-force grid maximization. Second, the sine-integral limit was compared with the largest-N peak height; at N = 1999 they agree to about 9e-8, consistent with the observed convergence rate. Third, Parseval tail sums were checked against the known total: half the sum of (4/(pi k))^2 over all odd k equals 1, since the sum of 1/k^2 over odd k is pi^2/8. Fourth, Fejer maxima were confirmed never to exceed 1, as kernel positivity requires [5]. A violation would have signalled an implementation error. Fifth, the sawtooth function was analysed as a secondary example, confirming the same limiting ratio in a different waveform.\n\nLimitations are clear. The study treats one canonical function in one basis. Other discontinuities, such as corners where the function is continuous but its derivative jumps, produce smaller overshoots in derivatives rather than in values. Wavelet bases produce basis-dependent constants [7][8]. The methods here, analytic peak location and Parseval accounting, are tailored to the square wave and do not transfer unchanged. Within that scope, however, every reported number is either exact or accurate to the digits displayed, and the full procedure is reproducible from the formulas above.\n\nThe protocol included explicit selection criteria for reported quantities. Peak height and location describe worst-case edge behaviour. Root-mean-square error describes average fidelity. Interior point errors describe resolution away from the jump. Smoothed maxima describe what filtering can achieve. No single number summarizes truncation quality, so the data source for each claim is identified with the quantity that supports it. This separation follows the analysis strategy of comparing modes of convergence rather than collapsing them into one score. It also prevents a common reporting error in applied work, where small average error is taken to imply small edge artefacts.\n\nNumerical procedure details were kept elementary on purpose. Direct summation in double precision, exact Parseval tails, and grid maximization with refinement are all reproducible in a few lines of code. No adaptive quadrature, extrapolation, or library special functions were needed beyond evaluating the sine integral once for the limiting constant. That simplicity is a methodological virtue here. The quantities of interest have closed forms or short sums, so numerical error can be bounded by inspection. Reported values are rounded to six decimal places only after computation. Differences between successive N, such as the excess over the limit, were computed from unrounded values to avoid rounding artefacts in small differences.\n\nSensitivity of the reported maxima to grid resolution was checked by halving the grid spacing for the smoothed sums. Maxima changed only beyond the sixth decimal place. Direct summation order was also reversed as a rounding check, with no change at reported precision. These small verifications matter because several conclusions rest on tiny differences, such as the excess of peak height over its limit at large N. Establishing that such differences exceed numerical noise by orders of magnitude keeps the convergence-rate claims honest."
+    },
+    {
+      "title": "Results and Discussion",
+      "text": "The peak table displays the phenomenon in its cleanest form. At N = 1, the single harmonic peaks at x = pi/2 with height 1.273240, an overshoot of 13.662 percent of the jump. At N = 3 the peak moves to x = 0.785398 with height 1.200422. At N = 9 it sits at x = 0.314159 with height 1.182328. By N = 99 the peak is at x = 0.031416, very close to the jump, with height 1.179013. At N = 999 the height is 1.178980, matching the sine-integral limit 1.178980 to six decimal places. The results show monotone decrease of peak height toward the limit, combined with peak location shrinking exactly like pi/(N+1). Height converges; position collapses; neither behaviour cancels the other.\n\nThe approach to the limit is fast. The excess of peak height over the limiting constant is about 0.003349 at N = 9, 0.000834 at N = 19, 0.000133 at N = 49, and 0.000033 at N = 99. Each doubling of N roughly quarters the excess, consistent with an error of order 1/N^2. Practically, this means the classical nine percent figure is already accurate for modest truncations. A practitioner using fifty harmonics faces essentially the full Gibbs overshoot, compressed into a region of width about pi/50. Adding harmonics beyond that point buys spatial localization, not amplitude relief. This is the central practical lesson of the census, and it matches the classical analysis [1][2].\n\nEnergy error tells the opposite story. Root-mean-square error is 0.435236 at N = 1, 0.200986 at N = 9, 0.063661 at N = 99, and 0.020132 at N = 999. It decays like a constant over sqrt(N), as Parseval tail analysis predicts. At N = 999, average error is about two percent of the plateau value, while peak error near the jump remains about eighteen percent of the plateau. Both numbers describe the same partial sum. The discrepancy is possible because the large-error region has width of order 1/N. Its contribution to mean-square error vanishes even though its height does not. Any assessment of Fourier truncation that reports only energy error will therefore badly understate edge artefacts, and any that reports only peak error will understate overall fidelity.\n\nConvergence away from the jump is visible at the plateau midpoint. S_N(pi/2) equals 1.273240 at N = 1, 0.848826 at N = 3, 1.103474 at N = 5, and 0.968248 at N = 19. It oscillates around 1 with decaying amplitude, reaching 0.993634 at N = 99 and 0.999363 at N = 999. The oscillation reflects the alternating Leibniz structure at that point. Errors at a fixed interior point such as x = 0.5 decay irregularly but steadily in envelope, from about 0.058 at N = 19 to about 0.0057 at N = 199. Pointwise convergence is thus genuine but slow near the jump, exactly as Dirichlet theory allows [4][6]. The bad region is not a fixed neighbourhood; it retreats toward the discontinuity as N grows.\n\nThe limiting oscillation profile explains the ringing pattern. Rescaled extrema approach (2/pi) Si(m pi) for m = 1, 2, 3, and beyond: 1.178980, 0.902823, 1.066186, 0.949939, 1.040214, and 0.966410. The oscillations alternate around the plateau with amplitude decaying like 1/m. At finite N the same pattern appears, compressed by the factor 1/(N+1) in position. The sawtooth secondary example confirms universality of the constant. For f(x) = x on (-pi, pi), the peak near the jump, divided by pi, rises from 1.086693 at N = 10 toward the same limit 1.178980, reaching 1.176983 at N = 500. Different waveform, same overshoot ratio, because locally every jump looks like a step after rescaling.\n\nSmoothing comparison gives the most actionable results. Fejer means never overshoot: their maxima are 0.935730 at N = 9, 0.968248 at N = 19, 0.987263 at N = 49, 0.993634 at N = 99, and 0.996817 at N = 199. The maximum approaches the plateau from below, as kernel positivity guarantees [3][5]. The cost appears in interior accuracy. At x = 0.5, Fejer error is 0.111045 at N = 9 against raw error 0.015923, and 0.013205 at N = 99 against raw error 0.012740. Smoothing buys edge safety with resolution. Lanczos sigma factors strike a better balance for many purposes: maxima of 1.022735 at N = 9 rising slightly to 1.023715 at N = 199, an overshoot of only about 1.19 percent of the jump. That residual is roughly one seventh of the Gibbs overshoot, while interior accuracy stays close to the raw sum.\n\nThese findings align with modern literature. Gibbs effects persist in wavelet and framelet expansions, with constants depending on the basis, so filtering remains an active design problem [7][8]. Resolution strategies for spectral methods, including sigma factors and related filters, are reviewed extensively in the applied literature [9][10]. The present census supplies the exact baseline those strategies aim to improve: peak at pi/(N+1), height tending to 1.178980, overshoot 8.949 percent of the jump, and energy error decaying like 1/sqrt(N). Against that baseline, Fejer averaging eliminates overshoot at measurable resolution cost, and Lanczos factors reduce it by about eighty-seven percent while preserving sharpness. The trade-off is quantitative, not a matter of taste, and the table makes it explicit.\n\nLimitations qualify the conclusions. Only the square wave and one secondary waveform were measured. Corners, higher-order discontinuities, and non-periodic data behave differently in detail. Smoothing was assessed by peak height and one interior point, not by application-specific error measures. Even so, the core scaling laws are exact for the canonical case, and the canonical case governs local behaviour at any isolated jump after rescaling. That is why the Gibbs constant reappears across signal processing, imaging, and spectral computation. The phenomenon is best understood not as a failure of Fourier series, but as a precise theorem about how truncated expansions negotiate a discontinuity.\n\nThe width of the ringing region deserves explicit quantification alongside peak height. The first peak sits at distance pi/(N+1) from the jump, and successive extrema are spaced by about pi/(N+1) as well. The whole visible ringing pattern therefore compresses linearly with 1/N. At N = 9 the first peak is 0.314 radians from the jump, a substantial fraction of the half-period. At N = 99 it is 0.031 radians away. In imaging terms, the bright band beside an edge becomes ten times thinner when the harmonic count rises tenfold, while staying equally bright. Resolution improves in the spatial sense even as amplitude error persists. Both halves of that statement are needed for honest reporting of truncation quality.\n\nComparison with the sawtooth example strengthens the universality claim. The sawtooth has a jump of size 2pi and a sloping plateau, yet its rescaled peak approaches the same constant 1.178980. At N = 100 the ratio is 1.169062, and at N = 500 it is 1.176983. Convergence is slower than for the square wave because all harmonics participate, not only odd ones. The limit, however, is identical. This agreement across waveforms is the finite-N shadow of the localization principle. Local jump structure determines the overshoot; global waveform shape determines only how quickly the limit is approached. Practitioners can therefore apply the 8.949 percent figure to isolated edges generally, while expecting waveform-dependent transient behaviour.\n\nFilter choice can now be framed as a decision with measured costs. If overshoot is unacceptable, for example when reconstructed values must stay within physical bounds, Fejer averaging guarantees safety at every N. Its maximum remains below the plateau and approaches it from below. The cost is interior accuracy, visible in the larger error at x = 0.5 for small N, and a wider effective edge. If sharpness matters more and a small overshoot is tolerable, Lanczos factors reduce the excess from about 17.9 percent of the plateau to about 2.4 percent. That is often the better engineering compromise. Raw partial sums remain optimal in mean square and should be preferred when average fidelity, not edge behaviour, is the criterion. The census numbers let each choice be defended quantitatively.\n\nOne further comparison is instructive. At N = 99, raw peak error is 0.179013 above the plateau, Fejer maximum is 0.006366 below it, and Lanczos maximum is 0.023708 above it. The three methods thus span the design space from energy-optimal ringing, through bound-preserving smoothing, to a sharp compromise. No method dominates on every criterion. That absence of a universal winner is itself a result, and it mirrors the broader theory of approximation near discontinuities [9][10]. Choice among the methods should follow the error criterion of the application, stated in advance."
+    },
+    {
+      "title": "Conclusion",
+      "text": "The objective of this study was to quantify the Gibbs phenomenon for the square wave at finite truncation order, with exact peak locations, limiting overshoot, energy error, and smoothing effects in one account. The method combined an analytic derivative argument, direct summation at the known peak, Parseval tail accounting, and grid maximization for smoothed sums. Partial sums up to harmonic 1999 were measured, together with Fejer and Lanczos counterparts. The study therefore contributes verified finite-N evidence for a phenomenon usually stated only as a limit.\n\nThe main results are compact. The first peak of S_N sits exactly at x = pi/(N+1) for every odd N. Its height decreases toward (2/pi) Si(pi) = 1.178980, an overshoot of 8.949 percent of the jump, with excess over the limit decaying roughly like 1/N^2. Root-mean-square error decays like a constant over sqrt(N), reaching 0.020132 at N = 999, even though peak error does not vanish. The rescaled ringing profile follows the sine integral, and the sawtooth example approaches the same overshoot ratio. Fejer averaging removes overshoot entirely, with maxima approaching the plateau from below. Lanczos sigma factors leave a residual peak near 1.0237, about one seventh of the Gibbs excess.\n\nTherefore the census contributes a precise scaling picture rather than a qualitative warning. Adding harmonics localizes the artefact but does not reduce its height below the Gibbs constant. Smoothing trades resolution for edge safety in amounts that can now be read from measured values. Energy-based error measures and peak-based measures answer different questions, and both are needed near discontinuities. These conclusions hold exactly for the square wave and, by rescaling, describe local behaviour at isolated jumps in general.\n\nNatural extensions include other waveforms with corners, Gibbs constants for wavelet and framelet bases, and filter designs optimized for specific error criteria. Each extension can use the present table as its baseline. The study concludes that the Gibbs phenomenon is a sharp quantitative law: peak position pi/(N+1), limiting height 1.178980, overshoot 8.949 percent of the jump, and energy error vanishing like 1/sqrt(N). Recognizing that law turns a surprising artefact into a predictable feature of truncated expansions, and tells practitioners exactly which remedies can help and what they cost.\n\nFor teaching, the measured table offers a compact route into modes of convergence. Students can see pointwise convergence at the plateau midpoint, mean-square convergence in the Parseval column, and failure of uniform convergence in the peak column, all for the same partial sums. The exact peak location pi/(N+1) makes the mechanism visible: the bad point moves, so no fixed point witnesses the failure, yet the supremum never improves. Few examples separate these notions so cleanly with numbers that can be checked by hand for small N.\n\nFor practice, the message is equally direct. Budget for an overshoot near nine percent of any isolated jump when using raw truncation, regardless of harmonic count. Expect the artefact to narrow like 1/N. Choose Fejer averaging when bounds must be respected, Lanczos factors when sharpness matters, and raw sums when mean-square fidelity is the goal. Those recommendations follow from measured values, not folklore. The Gibbs phenomenon, quantified in this way, becomes a design parameter rather than a surprise.\n\nIn short, the census replaces a qualitative warning about ringing with exact finite-N laws. Peak position, peak height, energy decay, and smoothing trade-offs are measured on common ground and tied to the sine-integral limit. Those laws explain the artefact, predict its behaviour under refinement, and quantify the available remedies. That is the contribution of the study, and it is ready to serve as a baseline for work in other bases and applications. Every number behind that conclusion is reproducible from the formulas stated in the method section."
+    }
+  ],
+  "slug": "gibbs-phenomenon-square-wave-fourier-overshoot-peak-census",
+  "tables": [
+    {
+      "caption": "First peak of square-wave Fourier partial sums by highest harmonic",
+      "rows": [
+        [
+          "N",
+          "Peak location",
+          "Peak height",
+          "Overshoot percent of jump",
+          "Root-mean-square error"
+        ],
+        [
+          "1",
+          "1.570796",
+          "1.273240",
+          "13.662",
+          "0.435236"
+        ],
+        [
+          "9",
+          "0.314159",
+          "1.182328",
+          "9.116",
+          "0.200986"
+        ],
+        [
+          "49",
+          "0.062832",
+          "1.179113",
+          "8.956",
+          "0.090026"
+        ],
+        [
+          "99",
+          "0.031416",
+          "1.179013",
+          "8.951",
+          "0.063661"
+        ],
+        [
+          "999",
+          "0.003142",
+          "1.178980",
+          "8.949",
+          "0.020132"
+        ],
+        [
+          "1999",
+          "0.001571",
+          "1.178980",
+          "8.949",
+          "0.014235"
+        ]
+      ],
+      "source": "Author exact peak location and direct summation"
+    },
+    {
+      "caption": "Maximum of smoothed square-wave sums by highest harmonic",
+      "rows": [
+        [
+          "N",
+          "Raw maximum",
+          "Fejer maximum",
+          "Lanczos maximum"
+        ],
+        [
+          "9",
+          "1.182328",
+          "0.935730",
+          "1.022735"
+        ],
+        [
+          "49",
+          "1.179113",
+          "0.987263",
+          "1.023701"
+        ],
+        [
+          "99",
+          "1.179013",
+          "0.993634",
+          "1.023708"
+        ],
+        [
+          "199",
+          "1.178988",
+          "0.996817",
+          "1.023715"
+        ]
+      ],
+      "source": "Author grid maximization of Fejer and Lanczos sums"
+    }
+  ],
+  "title": "The Gibbs phenomenon for the square wave: exact peak, overshoot and smoothing census"
+}
