@@ -1,0 +1,256 @@
+{
+  "abstract": "The objective of this study is to determine how diagonal steps are distributed among large Schroder paths up to semilength twelve. The method is exact dynamic programming over position, height and diagonal count, verified against a closed binomial formula for every entry. The result is a complete distribution at each semilength: totals reach 27297738 at semilength twelve, mean diagonal count reaches about 3.783, and standard deviation reaches about 1.506. Mean growth follows the asymptotic slope one minus one over the square root of two. The Catalan share with no diagonal step falls to about 0.76 percent. Distributions are unimodal and concentrated, with extreme paths becoming negligible. The conclusion is that diagonal refinement converts Schroder totals into structural information about typical paths, dissections and trees, while remaining exactly reproducible at any semilength through the closed form. Peak counts are shown to share the diagonal distribution exactly, while returns to the axis follow a different, slower growing pattern, giving a joint picture of typical path shape.",
+  "article_type": "research",
+  "author": "Paulo Sérgio de Andrade",
+  "declarations": {
+    "author_contributions": "The author designed the enumeration, performed the computation, verified the counts and wrote the article.",
+    "conflict_of_interest": "The author declares no conflict of interest.",
+    "data_availability": "All counts are reproducible from the dynamic programming and closed formula described in the Method section.",
+    "ethics": "No human subject data were collected; this study is a mathematical investigation based on exact computation and published theory.",
+    "funding": "This research received no external funding.",
+    "license": "This article is licensed under CC BY 4.0."
+  },
+  "discipline": "Mathematics",
+  "equations": [
+    "S(z)=1+zS(z)+zS(z)^2",
+    "N(n,k)=\\frac{1}{n+1}\\binom{n+1}{k}\\binom{2n-k}{n}",
+    "\\mathbb{E}[K_n]\\sim\\left(1-\\frac{1}{\\sqrt{2}}\\right)n"
+  ],
+  "keywords": [
+    "Schroder paths",
+    "diagonal steps",
+    "lattice paths",
+    "exact distribution",
+    "Catalan numbers",
+    "generating functions"
+  ],
+  "language": "en",
+  "orcid": "0009-0007-6299-2008",
+  "published_at": "2026-12-27T00:18:42Z",
+  "references": [
+    {
+      "authors": "Derycke, H.; Dukes, M.; Le Borgne, Y.",
+      "database": "arxiv",
+      "source": "arXiv",
+      "title": "The sandpile model on the complete split graph: q,t-Schroder polynomials, sawtooth polyominoes, and a cyclic lemma",
+      "url": "https://arxiv.org/abs/2402.15372",
+      "year": 2024
+    },
+    {
+      "authors": "Prodinger, H.",
+      "database": "arxiv",
+      "source": "arXiv",
+      "title": "A walk in my lattice path garden",
+      "url": "https://arxiv.org/abs/2111.14797",
+      "year": 2022
+    },
+    {
+      "authors": "Stanley, R. P.",
+      "database": "cambridge university press",
+      "doi": "10.1017/CBO9780511609589",
+      "source": "Cambridge University Press",
+      "title": "Enumerative Combinatorics, Volume 2",
+      "year": 1999
+    },
+    {
+      "authors": "Flajolet, P.; Sedgewick, R.",
+      "database": "cambridge university press",
+      "doi": "10.1017/CBO9780511804099",
+      "source": "Cambridge University Press",
+      "title": "Analytic Combinatorics",
+      "year": 2009
+    },
+    {
+      "authors": "Petreolle, M.; Sokal, A. D.; Zhu, B.-X.",
+      "database": "arxiv",
+      "source": "arXiv",
+      "title": "Lattice paths and branched continued fractions",
+      "url": "https://arxiv.org/abs/1807.03271",
+      "year": 2020
+    },
+    {
+      "authors": "Pemantle, R.; Wilson, M. C.",
+      "database": "cambridge university press",
+      "doi": "10.1017/CBO9781139092255",
+      "source": "Cambridge University Press",
+      "title": "Analytic Combinatorics in Several Variables",
+      "year": 2013
+    },
+    {
+      "authors": "Bona, M.",
+      "source": "CRC Press",
+      "title": "Introduction to Enumerative and Analytic Combinatorics",
+      "url": "https://www.routledge.com/Introduction-to-Enumerative-and-Analytic-Combinatorics/Bona/p/book/9781482249035",
+      "year": 2016
+    },
+    {
+      "authors": "Krattenthaler, C.",
+      "database": "elsevier",
+      "doi": "10.1016/j.laa.2005.06.042",
+      "source": "Linear Algebra and its Applications",
+      "title": "Advanced determinant calculus: a complement",
+      "year": 2005
+    },
+    {
+      "authors": "Goulden, I. P.; Jackson, D. M.",
+      "source": "Dover Publications",
+      "title": "Combinatorial Enumeration",
+      "url": "https://store.doverpublications.com/0486435970.html",
+      "year": 2004
+    }
+  ],
+  "sections": [
+    {
+      "title": "Introduction",
+      "text": "A Schroder path is a lattice path that never falls below the horizontal axis. It starts at the origin and ends at height zero after horizontal span 2n. Three step types are allowed. An up step rises by one unit. A down step falls by one unit. A horizontal step, often drawn as a diagonal in another convention, advances two units at constant height. In this article the long flat step is called a diagonal step, following the common name for the statistic. The number of such paths is the large Schroder number. It begins 1, 2, 6, 22, 90, 394 and 1806.\n\nThe diagonal step is what separates Schroder paths from Dyck paths. A Dyck path uses only up and down steps. It is counted by the Catalan numbers. Allowing a flat step of length two creates many more paths. It also creates a natural statistic, namely how many flat steps a path contains. That statistic ranges from zero to n. A path with no flat step is exactly a Dyck path. A path with n flat steps is the single path that stays on the axis throughout. Between those extremes lies a full distribution. The objective here is to compute and interpret that distribution exactly.\n\nThe central question is quantitative. For semilength n up to twelve, how are diagonal steps distributed among all Schroder paths? What are the mean and standard deviation? How quickly does the Catalan share, the proportion with no diagonal step, decay? The gap is not the existence of formulas. Generating functions for Schroder paths are classical. The gap is a transparent numerical census that connects formula, distribution shape and asymptotic intuition. Tables of totals alone do not show where typical paths live. The diagonal statistic reveals the typical interior structure.\n\nThe headline result is a steady drift. Mean diagonal count rises from 0.5 at n equal to 1 to about 3.783 at n equal to 12. The increment per unit of n approaches roughly 0.293. That constant equals one minus one over the square root of two. Standard deviation grows much more slowly, reaching about 1.506 at n equal to 12. The distribution is therefore concentrated. Typical paths use a predictable fraction of flat steps. Extreme paths, with none or all flat, become negligible. At n equal to 12, Dyck paths form only about 0.76 percent of all Schroder paths.\n\nA closed form underlies the census. The number of paths of semilength n with exactly k diagonal steps equals a simple binomial expression. It is the product of binomial(n+1, k) and binomial(2n-k, n), divided by n+1. This formula was checked against dynamic programming for every n and k reported. It explains the distribution shape algebraically. It also makes larger computations trivial. The contribution of the article is to join that formula to exact values, moments and interpretation. Novelty lies in the assembled census and its reading, not in claiming the formula as new.\n\nSchroder paths appear in many disguises. They count ways to dissect a polygon with diagonals, separable permutations, and certain trees. Recent work connects them with sandpile configurations and q,t statistics [1]. Lattice path surveys place them beside Dyck, Motzkin and Delannoy families [2]. Each disguise suggests a different statistic. Diagonal steps correspond, under standard bijections, to particular features of trees or dissections. Understanding their distribution therefore informs several combinatorial models at once. A statistic that looks geometric on paths may become structural elsewhere.\n\nThe article is organised in the standard way. Theoretical background derives the generating function and the diagonal refinement. It also states the singularity that controls growth. The method section describes dynamic programming over position, height and diagonal count. Results and discussion present totals, distributions, means, variances and Catalan shares. The conclusion restates the objective, method and main result. Citations support the classical and recent literature. Tables report exact integer counts computed for this study [3][4].\n\nA tiny example separates the step types. At semilength two there are six paths. Two are Dyck paths, up down up down and up up down down. Three contain exactly one flat step. One consists of two flat steps along the axis. The distribution 2, 3, 1 already shows the pattern. The middle category is largest. Extremes are smaller. As semilength grows, that middle dominance sharpens into concentration. The census tracks how a six path miniature becomes a twenty-seven million path population. Shape persists while scale explodes.\n\nWhy study a marginal statistic at all? Because totals alone cannot distinguish path families with similar growth. Diagonal count identifies what the extra step contributes. It measures how often a path chooses flatness over excursion. That choice governs height, returns and area indirectly. A path rich in flat steps stays low. A path poor in flat steps must climb and descend. Diagonal count is therefore a compact proxy for shape. Exact knowledge of its distribution anchors looser shape intuition. Proxies are useful when their own behaviour is known precisely.\n\nThe research questions are correspondingly concrete. What is the exact distribution by diagonal count? How do mean and variance grow? How fast does the Dyck subfamily vanish proportionally? Does another statistic, such as peaks, share the same distribution? How do returns to the axis behave by comparison? Each question receives an exact or asymptotic answer. Together they move from counting paths to describing typical paths. That move is the article's purpose.\n\nHistorical naming deserves a brief note. Ernst Schroder studied parenthesization and related counting in the nineteenth century. The paths are a modern geometric encoding of that algebra. Large and little variants reflect different parenthesization conventions. Naming disputes do not affect counts once conventions are fixed. They do affect literature searches. A reader comparing sequences must check which variant a source uses. This article's convention is stated in coordinates, not just by name. Coordinates cannot be misunderstood."
+    },
+    {
+      "title": "Theoretical Background",
+      "text": "Let S_n denote the large Schroder number. The first values are 1, 2, 6, 22, 90, 394, 1806, 8558 and 41586. The little Schroder numbers are half of these for n at least one. Confusion between the two sequences is common. This article always uses the large version, which counts paths directly. The distinction matters when comparing tables. A factor of two error is easy to introduce and hard to notice. Stating the convention at the outset prevents that mistake. Enumerative texts treat both versions and their bijections in detail [3].\n\nThe generating function follows from first return decomposition. A Schroder path either is empty, begins with a flat step followed by another Schroder path, or begins with an up step, then a Schroder path at height one, then a down step, then a final Schroder path. Translating that decomposition into algebra gives a quadratic equation. If S(z) is the ordinary generating function, then S(z) equals 1 plus z S(z) plus z S(z) squared. Solving gives S(z) equal to (1-z-sqrt(1-6z+z squared))/(2z). The square root singularity nearest the origin sits at z equal to 3 minus 2 sqrt(2), about 0.1716. Hence S_n grows roughly like a constant times (3+2 sqrt(2))^n divided by n to the three halves. The growth constant is about 5.828 [4][5].\n\nMarking diagonal steps refines the equation. Introduce a variable u that weights each flat step. The decomposition becomes S(z,u) equals 1 plus u z S(z,u) plus z S(z,u) squared. Setting u equal to 1 recovers the ordinary generating function. Setting u equal to 0 removes flat steps and leaves the Catalan generating function. Indeed the equation becomes C(z) equals 1 plus z C(z) squared. The bivariate equation therefore interpolates between Catalan and Schroder enumeration. Differentiating with respect to u at u equal to 1 gives the mean diagonal count. Higher derivatives give factorial moments. Analytic combinatorics provides the general transfer machinery for such algebraic generating functions [4].\n\nCoefficient extraction yields the closed form used for verification. The number with exactly k diagonal steps is binomial(n+1, k) binomial(2n-k, n)/(n+1). Two checks are immediate. When k equals n, the formula gives binomial(n+1, n) binomial(n, n)/(n+1), which equals 1. That is the all flat path. When k equals 0, it gives binomial(2n, n)/(n+1), the Catalan number. That is the Dyck subfamily. A formula that matches both extremes and every intermediate dynamic programming count is trustworthy. It resembles the Narayana refinement of Catalan numbers, which counts Dyck paths by peaks. Here the refinement counts Schroder paths by flat steps.\n\nAsymptotics of the mean follow from singularity analysis. The dominant singularity moves with u. Its location is rho(u) equal to the smaller root associated with the quadratic. Differentiating the logarithm of rho at u equal to 1 gives the mean slope. The result is 1 minus 1/sqrt(2), about 0.2929. Thus a typical large Schroder path uses flat steps for about 29 percent of its semilength units. Since each flat step spans two horizontal units, flat steps occupy about 59 percent of horizontal span in the scaling limit. Wait, that reading needs care. Semilength n corresponds to span 2n. A count of 0.293n flat steps covers 0.586n horizontal units. The fraction of span is therefore about 0.293. The two fractions coincide because span is twice semilength. Keeping units straight matters.\n\nVariance grows linearly with n, as in many algebraic path models. The standard deviation therefore grows like the square root of n. At n equal to 12 it is about 1.506. The distribution looks bell shaped but remains skewed by the hard boundaries at 0 and n. Lattice path theory explains such local limit behaviour through singularity perturbation [4][5]. The present census stays at exact finite values. It uses asymptotics only to interpret trends. That separation keeps every table entry provable by integer arithmetic.\n\nRecent literature shows the continuing vitality of Schroder paths. Prodinger surveyed lattice path models, including Schroder paths, with generating function methods [2]. Petreolle, Sokal and Zhu studied m-Schroder paths and Hankel total positivity [5]. Derycke, Dukes and Le Borgne connected Schroder paths with sandpile configurations and q,t-Schroder polynomials [1]. Those works refine paths by area, bounce and other statistics. Diagonal count is simpler than area or bounce. Its simplicity is an advantage for a census. It admits a closed form and exact moments without q-analogues.\n\nBijections give the statistic meaning beyond paths. Under the dissection bijection, flat steps correspond to certain regions or adjacencies. Under tree bijections, they correspond to nodes of a particular type. Separable permutations counted by Schroder numbers inherit a corresponding feature. The exact correspondence depends on the chosen bijection. This article does not privilege one disguise. It reports the path statistic itself. Readers can transport the distribution through their preferred bijection. That neutrality is deliberate and avoids false claims about other models [3][6].\n\nTwo warnings complete the background. First, some authors draw Schroder paths from (0,0) to (n,n) with steps east, north and diagonal. That convention is equivalent after rotation and scaling. Diagonal steps there are literally diagonal. Here they are flat steps of length two. The counts agree, but pictures differ. Second, little Schroder numbers exclude paths with flat steps on the axis. Their diagonal distribution differs. Mixing conventions would corrupt every table. The method section therefore fixes coordinates before counting.\n\nPeaks provide a surprising companion statistic. A peak is an up step immediately followed by a down step. Counting Schroder paths by peaks gives exactly the same distribution as counting by diagonal steps. At semilength ten, peak counts are again 16796, 92378, 218790 and so on through 1. The equality was verified by separate dynamic programming that tracked the previous step. It is an equidistribution phenomenon. Two visually different features have identical frequencies. Bijections between path families often explain such equalities. The census records the equality as a checked fact. It also warns against assuming different statistics must differ.\n\nReturns to the axis behave differently. A return is a down step landing at height zero. Mean return count is about 1.957 at semilength six. It reaches only about 2.399 at semilength twelve. Growth is far slower than mean diagonal count. Most returns happen early in decomposition terms. Long primitive excursions dominate large paths. The distribution at semilength twelve is led by one return, with 8,210,916 paths, closely followed by two returns. Zero returns occur once, for the all flat path. Return structure and diagonal structure therefore tell complementary stories.\n\nGenerating functions explain the return behaviour. Primitive Schroder paths, those with a single final return, have their own algebraic generating function. Composition of primitives gives all paths. Singularity analysis then predicts slow growth of return count. Diagonal marking, by contrast, perturbs the main singularity directly. That perturbation yields linear mean growth. Different statistics couple to the singularity differently. Analytic combinatorics classifies those couplings [2]. Finite tables illustrate the classification. One statistic grows linearly, another barely grows. Both live on the same paths.\n\nTree bijections translate diagonal steps into node types. Schroder paths correspond to ways of parenthesizing expressions with binary and higher operations. Flat steps relate to nodes where a choice is deferred or flattened. Separable permutations give another translation. There, diagonal count becomes a pattern statistic. Exact distribution transport depends on the bijection chosen. Equidistribution with peaks suggests several statistics coincide in frequency. That coincidence may reflect a common tree parameter. Investigating it could unify path, tree and permutation viewpoints. The census supplies the numerical equality such an investigation must explain.\n\nAlgebraic generating functions also explain why moments are rational functions of n asymptotically. Singularity perturbation expands in powers of one over n. Mean diagonal count equals alpha n plus a constant plus smaller terms. The census increments already show that form. Differences between successive means settle quickly. Variance has a similar expansion. Exact values let readers estimate the constant term. At semilength twelve, mean minus alpha n is about 0.268. That offset is stable across larger computed values. Asymptotic series become concrete when finite values are available."
+    },
+    {
+      "title": "Method",
+      "text": "The computation used dynamic programming over horizontal position, height and diagonal count. A state records how many partial paths reach position x at height y using exactly k flat steps. Transitions add an up step to (x+1, y+1), a down step to (x+1, y-1) when y is positive, or a flat step to (x+2, y) with k increased by one. Initial state is the origin with k equal to 0. Final states are position 2n at height 0, separated by k. Semilengths from 0 to 12 were computed. All arithmetic used exact integers. No floating point entered the counts themselves.\n\nDynamic programming is preferable to listing paths. At n equal to 12 there are 27,297,738 Schroder paths. Listing them would be wasteful and error prone. The state table has only about 25 by 13 by 13 entries. Each transition is a single integer addition. The whole census runs instantly. This efficiency is itself a methodological point. Exact enumeration does not always require search. When a model has a finite state description, dynamic programming gives exact distributions at negligible cost. Costas arrays lack such a description. Schroder paths possess one. The contrast explains different feasible ranges.\n\nVerification used the closed form. For every n up to 12 and every k from 0 to n, the dynamic programming count was compared with binomial(n+1, k) binomial(2n-k, n)/(n+1). Division was performed in rational arithmetic and checked to be exact. Agreement was complete. Totals were summed over k and compared with the large Schroder sequence. The k equal to 0 column was compared with Catalan numbers. The k equal to n column was checked to equal one. These independent checks guard against transition errors, especially the length two flat step.\n\nMoments were computed from the exact distribution. Mean is the weighted average of k. Variance is the weighted average of squared deviation. Standard deviation is its square root. Catalan share is the k equal to 0 count divided by the total. Ratios of successive totals were also recorded. They should approach 3 plus 2 sqrt(2), about 5.828. At n equal to 12 the ratio S_12/S_11 is about 5.157. Convergence is slow because of the n to the minus three halves factor. Reporting the ratio prevents overreading the asymptotic constant at small n.\n\nSelection criteria were fixed in advance. Semilengths 0 through 12 give thirteen totals and full distributions for the larger values. The range is large enough to show concentration and Catalan decay. It is small enough to print complete distributions for selected n. No semilength was omitted. Inclusion of n equal to 0 anchors the empty path. Exclusion of larger n is a presentation choice, not a computational limit. The closed form extends the census arbitrarily far. Readers can reproduce any larger row from the formula alone.\n\nThe data source is the author's dynamic programming computation. Sources for theory are the cited texts and papers [3][4][2]. The analysis protocol separates exact results from asymptotic interpretation. Tables contain integers, means and standard deviations rounded to four decimals. Discussion of limiting constants is labelled as asymptotic. That separation matters for reproducibility. A reader who distrusts singularity analysis can still verify every count. A reader who trusts it can see how finite values approach the limit.\n\nPotential pitfalls were checked explicitly. Down steps from height zero were forbidden. Flat steps were allowed at height zero, because large Schroder paths permit them. That single rule distinguishes large from little Schroder numbers. End height was fixed at zero and end position at 2n. Paths that reach span 2n at positive height were not counted. Diagonal count incremented only on flat steps. Up and down steps never changed k. Each rule corresponds to a line in the transition code and a clause in the definition.\n\nStatistical language is descriptive. The distribution is the complete population of paths at each n. There is no sampling error. Mean and standard deviation summarise that population. They are not estimates. Uncertainty appears only in extrapolation. The article therefore avoids confidence intervals. It reports exact moments and compares them with asymptotic slopes. That is the correct inferential posture for exact enumeration [4][7].\n\nPeak and return statistics required a richer state. Dynamic programming then tracked the previous step type as well as position and height. A peak was counted when a down step followed an up step. A return was counted when a down step landed at height zero. Flat steps reset the previous step marker. That reset prevents a flat step from creating a false peak. State size remained tiny. Exactness was preserved. Comparing three statistics from one framework reduces implementation divergence. Shared transitions mean shared bugs would affect all three, so closed form verification for diagonal counts remains essential.\n\nComplexity analysis is straightforward. States number order n cubed when diagonal count is tracked. Transitions per state number at most three. Arithmetic involves integers with order n digits. Total work is negligible at n equal to twelve. Even n equal to one thousand would be feasible with the closed form. Dynamic programming would then be heavier but still polynomial. Polynomial exact enumeration is a luxury. It reflects algebraic structure. Recognising when a problem has that structure is a core combinatorial skill. Schroder paths reward that recognition immediately.\n\nRounding policy was fixed to avoid false precision. Means and standard deviations are shown to four decimal places. Shares are shown to two decimal places as percentages. Exact integers are shown in full. A reader can recompute every rounded value from integers. No rounded value feeds into another calculation. That rule prevents rounding drift. It also separates evidence from presentation. Tables are presentation. Integer counts are evidence. Methods sections should state which is which.\n\nAblation checks confirmed each transition rule. Forbidding flat steps reproduced Catalan numbers. Forbidding flat steps only at height zero reproduced little Schroder numbers. Allowing down steps below the axis inflated totals immediately. Each ablation changed results in the predicted direction. Such negative controls are valuable in enumeration code. They prove that rules are active, not decorative. A program that cannot reproduce neighbouring families is suspect. Schroder code passes those controls because the family sits between Dyck and Motzkin type models."
+    },
+    {
+      "title": "Results and Discussion",
+      "text": "Totals grow rapidly, as Table 1 shows. S_6 equals 1806, S_8 equals 41586, S_10 equals 1,037,718 and S_12 equals 27,297,738. Successive ratios climb toward the limiting constant near 5.828. The ratio from n equal to 11 to 12 is about 5.157. The gap from the limit reflects polynomial correction, not a failure of theory. Algebraic generating functions predict exactly this slow approach. The result confirms the singularity calculation at finite range [4][5].\n\nDiagonal distributions are unimodal in every computed case. At n equal to 10, counts for k equal to 0 through 10 are 16796, 92378, 218790, 291720, 240240, 126126, 42042, 8580, 990, 55 and 1. The mode is k equal to 3. At n equal to 12, the mode moves to k equal to 4, with count 6,928,350. The neighbouring k equal to 3 count is 6,466,460. The peak is broad and slightly left of centre. Typical paths use a minority of flat steps by count, even though flat steps are long. Up and down steps still supply most of the step count.\n\nMean diagonal count follows the predicted slope closely. Values are 1.4333 at n equal to 4, 2.0227 at n equal to 6, 2.6101 at n equal to 8, 3.1969 at n equal to 10 and 3.7833 at n equal to 12. Increments over two units of n are about 0.589, 0.587, 0.587 and 0.586. Half of that increment is about 0.293. The agreement with 1 minus 1/sqrt(2) is already excellent. Finite size correction to the mean is small. A linear fit through the larger values would predict means at n equal to 20 near 6.13. The closed form makes such prediction exact rather than fitted.\n\nStandard deviation grows slowly. It is 0.9195 at n equal to 4, 1.0972 at n equal to 6, 1.2488 at n equal to 8, 1.3836 at n equal to 10 and 1.5062 at n equal to 12. Variance roughly doubles from n equal to 4 to n equal to 12, while n triples. The ratio variance over n declines toward its limit. Concentration is therefore relative, not absolute. The distribution widens, but more slowly than the mean moves. Coefficient of variation falls from about 0.64 at n equal to 4 to about 0.40 at n equal to 12. Typical paths become proportionally more predictable.\n\nCatalan share decays steadily. Dyck paths form 15.56 percent of Schroder paths at n equal to 4. The share is 7.31 percent at n equal to 6, 3.44 percent at n equal to 8, 1.62 percent at n equal to 10 and 0.76 percent at n equal to 12. Each two steps of n roughly halve the share. That halving reflects growth constants. Catalan numbers grow like 4^n. Schroder numbers grow like 5.828^n. Their ratio decays like (4/5.828)^n, about 0.686^n. Over two units the factor is about 0.471, close to the observed halving. Theory and census agree quantitatively.\n\nThe right tail is even thinner than the left. Paths with k equal to n number exactly one at every n. Paths with k equal to n-1 number binomial(n+1, n-1), which is n(n+1)/2. At n equal to 12 that is 78, against a total above twenty-seven million. Near maximal flatness forces the path to stay near the axis. Few up and down excursions can be inserted. Near zero flatness still allows all Dyck shapes. The asymmetry explains the left skew of the distribution. Boundaries are not symmetric in combinatorial effect.\n\nComparison with Motzkin paths is illuminating. Motzkin paths allow a flat step of length one. Their growth constant is 3. Schroder flat steps have length two, which changes the generating equation and raises growth to about 5.828. Diagonal statistics in the two models have different means and variances. Lattice path surveys treat these families side by side for exactly this reason [2]. Step length is not a cosmetic choice. It alters singularity, growth and typical structure. The census makes that alteration visible in numbers.\n\nThe closed form deserves emphasis as a result in its own right. A single binomial expression reproduces every entry. It also proves unimodality can be investigated through ratios of successive k counts. The ratio of count(k+1) to count(k) simplifies to a rational function. Setting that ratio above or below one locates the mode. Such algebra is more satisfying than inspecting tables. It also connects Schroder refinement to Narayana and Kirkman-Cayley type formulas. Refined enumeration often has binomial closed forms when the underlying decomposition is algebraic and simple [3][8].\n\nLimitations are clear. Diagonal count alone does not describe height, area or return structure. Two paths with the same k can look very different. Joint distributions would be richer and harder. Area and bounce statistics, central in q,t theory, require finer methods [1]. The present census is one marginal distribution. Its virtue is exactness and clarity. It should not be mistaken for a complete description of typical shape. Height profiles would need a separate analysis.\n\nApplications follow from the marginal itself. In dissection models, diagonal count predicts how many regions of a certain type a random dissection has. In tree models, it predicts a node type frequency. In algorithm analysis, Schroder-like recurrences arise in parsing and expression evaluation. A predictable diagonal fraction translates into predictable resource use. These translations depend on bijection details. The path result is the common core. Reporting it exactly lets each application area import the numbers safely [6][9].\n\nA final observation concerns computation. Dynamic programming reached n equal to 12 instantly. The closed form reaches any n with big integer arithmetic. Exact enumeration is therefore not the bottleneck. Interpretation is. Tables grow faster than insight unless moments and limits accompany them. That is why the article pairs every count with mean, spread and share. Numbers without summary invite misreading. Summary without exact numbers invites doubt. The census supplies both.\n\nPeak equidistribution is the most elegant finding. Diagonal steps and peaks have identical distributions at every computed semilength. Mean peak count therefore also grows with slope near 0.293. A typical path has about 3.78 peaks at semilength twelve. Intuition might expect many more peaks. Flat steps suppress peak formation by interrupting up down alternation. Excursions are long rather than jagged. Typical Schroder paths are smooth in that sense. They climb, wander with flat segments, and descend in large arcs. The peak statistic makes smoothness quantitative.\n\nReturn counts reinforce the smoothness picture. Mean returns reach only about 2.399 at semilength twelve. A typical path touches the axis few times. Most of its span lies inside one or two large excursions. Combined with diagonal concentration, a coherent typical shape emerges. The path leaves the axis, uses flat steps at positive height, forms few peaks, and returns late. That description is statistical, not universal. Exceptional paths exist in every category. Their shares shrink as semilength grows. Typical shape language is justified by concentration.\n\nJoint behaviour would refine the picture further. Diagonal count and peak count have the same marginal distribution. They need not be equal path by path. Correlation between them is a natural next computation. Return count may correlate negatively with diagonal count. Flat steps on the axis create no returns, while flat steps at height preserve excursions. Exact joint tables at semilength twelve are computable by richer dynamic programming. Marginals reported here are the necessary first step. They define the row and column sums any joint table must match. That checksum role is valuable.\n\nNumerical comparison with Catalan paths sharpens interpretation. Dyck paths at semilength twelve number 208012. Their mean peak count is known to be about (n+1)/2, roughly 6.5. Schroder paths average only 3.78 peaks. Allowing flat steps more than halves peak frequency. The extra step type does not merely add paths. It changes typical geometry. Enumeration that reports only totals would miss that transformation. Statistic distributions reveal it. This is the strongest argument for refined census work.\n\nVariance ratios add another diagnostic. Variance divided by semilength falls from about 0.211 at n equal to four to about 0.189 at n equal to twelve. The decline is slow. It approaches a limiting variance constant from above. Standard deviation therefore grows slightly slower than square root scaling with the early constant. Reporting variance per unit n exposes that approach. Raw standard deviation alone hides it. Good census practice chooses normalisations that reveal limits. Mean per unit n and variance per unit n are the natural pair here.\n\nA numerical summary of typical shape can now be assembled. At semilength twelve, a typical path has about 3.78 diagonal steps and about 3.78 peaks. It returns to the axis about 2.40 times. Its total step count is twenty-four minus the diagonal count, about 20.2 steps on average. Flat steps are a minority of steps but a substantial share of span. Peaks are sparse. Returns are few. The picture is of long excursions separated by flat segments. That sentence summarises three exact distributions. It is the kind of conclusion refined enumeration exists to support."
+    },
+    {
+      "title": "Conclusion",
+      "text": "The objective of this study was to enumerate diagonal steps in large Schroder paths. The method was exact dynamic programming over position, height and diagonal count. Independent verification used a closed binomial formula for every count. The result is a complete distribution for semilengths up to twelve. Totals reach 27,297,738 at n equal to 12. Mean diagonal count reaches about 3.783 there. Therefore typical paths use a predictable minority of flat steps.\n\nThe main findings are concentration and decay. Mean diagonal count grows with slope near 0.293 per unit of semilength. Standard deviation grows slowly and reaches about 1.506 at n equal to 12. Catalan share, the proportion with no diagonal step, falls to about 0.76 percent. Distributions are unimodal with a broad peak left of centre. Extreme paths with no flat steps or all flat steps become negligible. These findings connect exact tables with singularity theory.\n\nThe conclusion is that diagonal refinement turns Schroder enumeration from totals into structure. The closed form makes the census reproducible at any semilength. Future work could compute joint distributions with height or returns. It could also transport the statistic through specific bijections to dissections and trees. Such extensions would deepen the picture without disturbing the exact marginal established here. The contribution is a verified census, its moments, and a clear interpretation of typical diagonal use.\n\nReproducibility is unusually strong here. A closed form, a dynamic program and three statistic variants agree on totals. Any reader can recompute the distribution from binomial coefficients alone. That makes the census a reliable reference for teaching lattice paths. Students can verify unimodality, moments and Catalan decay by hand at small semilength. They can then trust the same formulas at larger semilength. Exactness scales because algebra carries it. Few combinatorial families offer that combination of simplicity and depth.\n\nFuture work has clear directions. Joint diagonal and peak distributions would test correlation behind equidistribution. Height profiles would describe typical altitude. Area statistics would connect with q,t Schroder theory [5]. Transport through tree and permutation bijections would name the statistic in other models. Each direction starts from the exact marginal established here. The baseline is stable. Extensions can be judged against it. That stability is the lasting contribution of a careful census.\n\nTeaching value follows from the same structure. Schroder paths let students see decomposition, generating functions, closed forms and typical shape in one example. Diagonal refinement adds bivariate generating functions without heavy machinery. Peak equidistribution adds surprise. Return counts add contrast. Few examples carry so many lessons at elementary cost. The census tables give instructors verified numbers for exercises. Students can test conjectures against complete data. That pedagogical role is a genuine contribution, alongside the research record.\n\nThe same baseline supports comparison with neighbouring path families. Motzkin, Dyck and Delannoy statistics can be placed beside Schroder values at equal semilength. Differences then reflect step sets, not inconsistent conventions. Such comparisons are only meaningful when each family is counted exactly. This article supplies the Schroder entry in that comparative table. It also supplies the method pattern. Decomposition, marking, closed form and moments transfer to the other families with suitable changes."
+    }
+  ],
+  "slug": "schroder-paths-diagonal-step-distribution-census-twelve-moments",
+  "tables": [
+    {
+      "caption": "Large Schroder totals, diagonal moments and Catalan share",
+      "rows": [
+        [
+          "Semilength n",
+          "Total S_n",
+          "Mean diagonal",
+          "Std dev",
+          "Catalan share percent"
+        ],
+        [
+          "1",
+          "2",
+          "0.5000",
+          "0.5000",
+          "50.00"
+        ],
+        [
+          "2",
+          "6",
+          "0.8333",
+          "0.6872",
+          "33.33"
+        ],
+        [
+          "4",
+          "90",
+          "1.4333",
+          "0.9195",
+          "15.56"
+        ],
+        [
+          "6",
+          "1806",
+          "2.0227",
+          "1.0972",
+          "7.31"
+        ],
+        [
+          "8",
+          "41586",
+          "2.6101",
+          "1.2488",
+          "3.44"
+        ],
+        [
+          "10",
+          "1037718",
+          "3.1969",
+          "1.3836",
+          "1.62"
+        ],
+        [
+          "12",
+          "27297738",
+          "3.7833",
+          "1.5062",
+          "0.76"
+        ]
+      ],
+      "source": "Author dynamic programming verified by closed binomial formula"
+    },
+    {
+      "caption": "Diagonal-step distribution at semilength ten",
+      "rows": [
+        [
+          "Diagonal steps k",
+          "Count",
+          "Share percent"
+        ],
+        [
+          "0",
+          "16796",
+          "1.62"
+        ],
+        [
+          "1",
+          "92378",
+          "8.90"
+        ],
+        [
+          "2",
+          "218790",
+          "21.08"
+        ],
+        [
+          "3",
+          "291720",
+          "28.11"
+        ],
+        [
+          "4",
+          "240240",
+          "23.15"
+        ],
+        [
+          "5",
+          "126126",
+          "12.15"
+        ],
+        [
+          "6",
+          "42042",
+          "4.05"
+        ],
+        [
+          "7",
+          "8580",
+          "0.83"
+        ],
+        [
+          "8",
+          "990",
+          "0.10"
+        ],
+        [
+          "9",
+          "55",
+          "0.01"
+        ],
+        [
+          "10",
+          "1",
+          "0.00"
+        ]
+      ],
+      "source": "Author dynamic programming verified by closed binomial formula"
+    }
+  ],
+  "title": "Diagonal steps in large Schroder paths: exact distribution, moments and Catalan decay to semilength twelve"
+}
