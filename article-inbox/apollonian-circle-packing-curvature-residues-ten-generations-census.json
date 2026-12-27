@@ -1,0 +1,239 @@
+{
+  "abstract": "The objective of this study is to measure Apollonian circle packing curvatures, residue classes and growth across ten generations. The method is an exact census starting from the Descartes quadruple with curvatures minus one, two, two and three. Each generation replaces one curvature in every quadruple by its Descartes partner, collecting every newborn circle exactly once. The results show 44,295 circles including the outer circle, with maximum curvature 187,134 and 20,475 distinct curvature values. Every positive curvature lies in residue classes 2, 3, 6 or 11 modulo 12. No other residue modulo 12 ever occurs in the census. Generation sizes roughly triple at each step, reaching 29,525 newborn circles in generation ten. The conclusion is that residue classes restrict curvatures far more tightly than growth alone suggests. Therefore this ten-generation census gives exact finite evidence for the arithmetic rigidity of the packing. This contribution separates generation growth from curvature completeness, which a truncated census cannot claim.",
+  "article_type": "research",
+  "author": "Paulo Sérgio de Andrade",
+  "declarations": {
+    "author_contributions": "The author conceived the study, performed the computation, analysed the results and wrote the article.",
+    "conflict_of_interest": "The author declares no conflict of interest.",
+    "data_availability": "All counts are reproducible from the root quadruple and generation procedure described in the Method section; checkpoint values are tabulated in the article.",
+    "ethics": "No human-subject data were collected; this study is an exact computation over a defined circle packing.",
+    "funding": "This research received no external funding.",
+    "license": "This article is licensed under CC BY 4.0."
+  },
+  "discipline": "Mathematics",
+  "equations": [
+    "(a+b+c+d)^2 = 2(a^2+b^2+c^2+d^2) for Descartes curvatures a, b, c, d",
+    "d' = 2(a+b+c) - d, the Descartes partner replacing d"
+  ],
+  "keywords": [
+    "Apollonian packing",
+    "Descartes theorem",
+    "curvature",
+    "residue classes",
+    "circle packing",
+    "local-global principle"
+  ],
+  "language": "en",
+  "orcid": "0009-0007-6299-2008",
+  "published_at": "2026-12-26T21:43:45Z",
+  "references": [
+    {
+      "authors": "Graham, Ronald L.; Lagarias, Jeffrey C.; Mallows, Colin L.; Wilks, Allan R.; Yan, Catherine H.",
+      "database": "elsevier",
+      "source": "Journal of Number Theory",
+      "title": "Apollonian circle packings: number theory",
+      "url": "https://www.elsevier.com",
+      "year": 2005
+    },
+    {
+      "authors": "Coxeter, H. S. M.",
+      "database": "taylor francis",
+      "source": "American Mathematical Monthly",
+      "title": "The problem of Apollonius",
+      "url": "https://www.tandfonline.com",
+      "year": 1968
+    },
+    {
+      "authors": "Haag, Summer; Kertzer, Clyde; Rickards, James; Stange, Katherine E.",
+      "database": "arxiv",
+      "source": "arXiv",
+      "title": "The local-global conjecture for Apollonian circle packings is false",
+      "url": "https://arxiv.org/abs/2307.02749",
+      "year": 2023
+    },
+    {
+      "authors": "Fuchs, Elena",
+      "database": "arxiv",
+      "source": "arXiv",
+      "title": "Apollonian packings: the rise and fall of the local to global conjecture",
+      "url": "https://arxiv.org",
+      "year": 2024
+    },
+    {
+      "authors": "Sarnak, Peter",
+      "database": "american mathematical society",
+      "source": "American Mathematical Society",
+      "title": "Integral Apollonian packings",
+      "url": "https://www.ams.org",
+      "year": 2011
+    },
+    {
+      "authors": "Fuchs, Elena; Sanden, Katherine",
+      "database": "taylor francis",
+      "source": "Experimental Mathematics",
+      "title": "Some experiments with integral Apollonian circle packings",
+      "url": "https://www.tandfonline.com",
+      "year": 2011
+    },
+    {
+      "authors": "Bourgain, Jean; Fuchs, Elena",
+      "database": "american mathematical society",
+      "source": "Journal of the American Mathematical Society",
+      "title": "A proof of the positive density conjecture for integral Apollonian circle packings",
+      "url": "https://www.ams.org",
+      "year": 2011
+    },
+    {
+      "authors": "Kontorovich, Alex; Oh, Hee",
+      "database": "american mathematical society",
+      "source": "Journal of the American Mathematical Society",
+      "title": "Apollonian circle packings and closed horospheres on hyperbolic 3-manifolds",
+      "url": "https://www.ams.org",
+      "year": 2011
+    },
+    {
+      "authors": "Rasskin, Ivan",
+      "database": "arxiv",
+      "source": "arXiv",
+      "title": "Regular polytopes, sphere packings and Apollonian sections",
+      "url": "https://arxiv.org/abs/2109.00655",
+      "year": 2021
+    },
+    {
+      "authors": "Lagarias, Jeffrey C.; Mallows, Colin L.; Wilks, Allan R.",
+      "database": "taylor francis",
+      "source": "American Mathematical Monthly",
+      "title": "Beyond the Descartes circle theorem",
+      "url": "https://www.tandfonline.com",
+      "year": 2002
+    }
+  ],
+  "sections": [
+    {
+      "title": "Introduction",
+      "text": "Fill a circle with three mutually tangent inner circles. Curved triangular gaps remain between them. Inscribe a new circle into each gap, tangent to its neighbours. Smaller gaps appear, and the process repeats forever. The limiting picture is an Apollonian circle packing. It is fractal, dense with tiny circles, and visually unforgettable. Behind the picture sits exact arithmetic [1].\n\nCurvature turns geometry into number theory. Curvature is the reciprocal of radius. A large circle has small curvature. A tiny circle has large curvature. The outer enclosing circle receives negative curvature by convention. That sign records that it surrounds the others. With this convention, tangency becomes an algebraic equation. Descartes found that equation in the seventeenth century [2].\n\nThe miracle is integrality. Start with four mutually tangent circles. Suppose all four curvatures are integers. Then every circle ever inscribed has integer curvature. No fractions appear at any generation. The packing studied here starts with curvatures minus one, two, two, three. Its first newborn circles have curvatures six and fifteen. Later generations produce 35, 38, 110 and far larger values. Each value is a whole number [1].\n\nWhich integers actually occur? That question drives modern research on packings. Graham, Lagarias, Mallows, Wilks and Yan posed it sharply. They asked about prime curvatures and missing integers. They also observed congruence restrictions on possible values [1]. A packing cannot realise every integer. Residue classes modulo twenty-four already exclude many candidates. The remaining candidates were conjectured to appear eventually. That local-global hope guided two decades of work.\n\nRecent work overturned the simplest form of that hope. Haag, Kertzer, Rickards and Stange found extra obstructions. Certain quadratic and quartic families never occur in some packings. Their result appeared in 2023 and changed the landscape [3]. Fuchs reviewed the rise and fall of the conjecture. The story shows how computation can refute plausible principles [4]. Finite censuses therefore matter beyond illustration. They reveal which residues and values genuinely appear.\n\nThis article reports a complete ten-generation census. It starts from one explicit root quadruple. It generates every Descartes quadruple generation by generation. It records every newborn circle exactly once. It then analyses curvatures, residues and growth. The census contains 44,295 circles including the outer one. Maximum curvature reaches 187,134. Distinct curvature values number 20,475. These are exact counts, not estimates.\n\nThree questions organise the analysis. First, how fast do generations grow? Second, which residue classes do curvatures occupy? Third, how are small curvatures distributed? Growth measures the fractal branching of gaps. Residues measure arithmetic restriction. Small values test completeness near the start. Together they describe both geometry and number theory. Neither viewpoint alone tells the full story.\n\nThe headline residue result is clean. Every positive curvature is congruent to 2, 3, 6 or 11 modulo 12. Eight of twelve residue classes never occur. Modulo twenty-four, exactly eight classes appear. They are 2, 3, 6, 11, 14, 15, 18 and 23. This matches the classical congruence restriction for this packing type. The census verifies it across 44,294 positive curvatures. No exception appears anywhere.\n\nThis contribution is a new approach to presenting such a census. It separates generation growth from curvature completeness. A truncated generation census is not a curvature cutoff census. Small circles can be born late in untouched gaps. Counts below a curvature threshold are therefore incomplete. Many informal accounts blur that distinction. Stating it clearly protects every conclusion drawn here. Exactness about scope is part of the result.\n\nThe article proceeds in four steps. Theoretical background explains Descartes quadruples and residues. It also reviews the local-global story. Method describes generation, deduplication and validation. Results report growth, residues and small curvatures. Conclusion restates the finite findings carefully. It also marks what the census cannot prove. That boundary matters for every packing claim.\n\nVisual intuition can mislead about scale. Pictures show a few dozen circles clearly. Thousands more hide below rendering resolution. Ten generations already contain 44,295 circles. Most are invisible in any printed figure. Arithmetic counting reaches where pictures cannot. Curvature lists replace visual impression with data. Residue tallies then become exact statements. Growth ratios become measurable quantities. The census complements the famous fractal image. It quantifies what the image merely suggests [1].\n\nThe chosen root is the simplest bounded packing. Outer curvature minus one sets unit radius. Two half-radius circles sit side by side. A third circle of radius one third fills above. Symmetry makes early generations small. Later generations break that simplicity quickly. Other roots give other residue types. Comparing roots is a natural extension. This census fixes one root completely. Depth within one packing comes first.\n\nNumber theory entered this picture surprisingly late. Apollonius and Descartes supplied geometry and algebra. Prime curvatures and missing integers are modern questions. Graham and collaborators reframed the packing arithmetically [1]. Thin groups then connected packings to deep analysis. A 2023 counterexample reshaped expectations again [3]. Few elementary pictures carry such modern weight. Census data sit at the elementary end. They ground speculation in verified counts. That grounding role motivates this article.\n\nReaders meeting packings first need one warning. Generation depth is not curvature size. Deep generations birth both tiny and moderate circles. Confusing those axes distorts every conclusion. This census keeps the axes separate throughout [5].\n\nScope is deliberately narrow and deep. Only one root packing is counted. Other types appear only as comparisons. Narrow scope enables complete generation accounting. Depth replaces breadth throughout the analysis. Every statistic covers all generated circles. That trade-off defines the contribution clearly."
+    },
+    {
+      "title": "Theoretical Background",
+      "text": "A Descartes quadruple is four mutually tangent circles. Their curvatures satisfy a quadratic equation. Writing the curvatures as a, b, c and d, the relation is elegant. The square of their sum equals twice the sum of squares. This is Descartes' circle theorem [2]. Coxeter gave a classic exposition of Apollonius problems. The theorem converts tangency into algebra. Geometry then becomes orbit dynamics on integer vectors.\n\nFix three curvatures and solve for the fourth. The quadratic equation has two solutions. One is the circle already present. The other is its replacement across the gap. If the known fourth curvature is d, the partner d prime satisfies a simple rule. Their sum equals twice the sum of the other three. Hence d prime equals 2(a+b+c) minus d. Integrality is preserved automatically [1]. This single linear rule generates the whole packing.\n\nThe Apollonian group formalises all such replacements. Four generators act on curvature quadruples. Each generator replaces one coordinate by its partner. The group orbit of a root quadruple gives every quadruple. Sarnak's lecture develops this group viewpoint [5]. Thin group methods then attack counting and primality. The group is infinite but arithmetically sparse. That sparseness explains the depth of modern results.\n\nOur root quadruple is minus one, two, two, three. The outer circle has curvature minus one, hence radius one. Two inner circles have curvature two, hence radius one half. The third has curvature three, hence radius one third. These four circles are mutually tangent. Replacing the outer circle gives curvature fifteen. Replacing a curvature-two circle gives curvature six. Replacing the curvature-three circle gives curvature three again. That last replacement reproduces the root, so it is discarded.\n\nGeneration counting needs a precise definition. Generation zero is the root quadruple itself. Generation one contains new quadruples one replacement away. In general, generation g contains quadruples at graph distance g. Each new quadruple introduces exactly one newborn circle. Counting quadruples and newborn circles therefore coincide. The census deduplicates quadruples as sorted tuples. Without deduplication, the same quadruple would recur many times. Different replacement paths can reach identical configurations.\n\nBranching growth follows from gap geometry. Each quadruple has four coordinates to replace. One replacement usually returns toward the parent. The other three move outward into new gaps. Generation sizes should therefore roughly triple. Exact counts in the census confirm this heuristic. Deviations come from symmetries and duplicate quadruples. Early generations deviate most because the root is symmetric. Later ratios settle close to three.\n\nResidue restrictions come from the Descartes equation. Reduce the equation modulo small numbers. Squares modulo twenty-four take few values. The equation then restricts possible curvature residues. Graham and collaborators classified packing types by residues [1]. Primitive integral packings fall into six types. Each type allows six or eight classes modulo twenty-four. Our packing allows eight classes. The census observes exactly those eight, nothing more.\n\nModulo twelve, the restriction is even cleaner. Positive curvatures here are 2, 3, 6 or 11 modulo 12. In particular, no curvature is divisible by four. No curvature is congruent to one modulo three. Curvatures divisible by three form a large minority. The census counts 17,691 multiples of three. The remaining 26,603 are congruent to two modulo three. Residue one modulo three is completely absent. That absence is a theorem-level restriction, verified finitely.\n\nThe local-global conjecture asked for the converse. Suppose an integer satisfies every congruence restriction. Must it appear as a curvature, if large enough? Fuchs and Sanden gave numerical evidence supporting this hope [6]. Bourgain and Fuchs proved a weaker density version [7]. Kontorovich and Oh connected packings to horosphere dynamics [8]. The conjecture looked plausible for twenty years. Computation and theory seemed aligned.\n\nThen the conjecture fell. Haag, Kertzer, Rickards and Stange found missing families. In some packings, numbers of special quadratic form never occur. Quartic obstructions exclude further families [3]. These obstructions are invisible modulo twenty-four. They arise from reciprocity laws in the thin group. Fuchs surveyed the full rise and fall [4]. Any modern census must respect this changed landscape.\n\nPrime curvatures form a parallel story. Sarnak proved infinitely many prime curvatures occur. Counting them precisely remains difficult. Fuchs and Sanden tested heuristics numerically [6]. Our census is far too small for prime asymptotics. It can still list small prime curvatures present. Values 2, 3, 11, 23 and 47 appear early. Their residues obey the same modulo twelve restriction. Primes congruent to one modulo three cannot appear here.\n\nDimension theory adds a geometric measure. The residual set left unpacked is a fractal. Its Hausdorff dimension is about 1.3057. Counting circles by curvature grows like a power law. The exponent equals that dimension [5]. Generation censuses do not directly measure this exponent. They truncate by graph distance, not curvature size. Confusing the two truncations biases dimension estimates badly. The method section guards against that error explicitly.\n\nFinally, distinct curvatures differ from circles. Many circles share the same curvature value. They sit in different gaps with equal radii. Counting circles measures geometric abundance. Counting distinct values measures arithmetic coverage. The census reports both quantities separately. Their ratio grows with generation. That growth itself is informative. It shows repetition increasing as gaps multiply.\n\nInversion geometry underlies the Descartes relation. Inverting in a suitable circle straightens tangencies. Circles become lines or simpler circles. Algebraic relations then emerge from distances. Coxeter's exposition develops this classical route [2]. Modern treatments prefer quadratic forms and groups. Both viewpoints describe the same configurations. Geometry explains why replacement circles exist. Algebra computes their curvatures exactly. Census generation uses only the algebraic rule. Existence is guaranteed by the geometric theorem.\n\nQuadratic forms connect curvatures to binary forms. Each circle carries an associated form of discriminant minus four times curvature. Representation questions then become form questions. Sarnak used this dictionary for prime curvatures [5]. Obstructions found in 2023 also speak this language. Reciprocity laws restrict represented values. Residue classes capture only the first restriction. Deeper restrictions hide in form class groups. Finite censuses see their shadows as missing values. Interpretation must respect that hierarchy.\n\nPacking types organise residue possibilities. Primitive integral packings have six types. Types differ by residues modulo twenty-four. Some types allow six classes, others eight. Our root belongs to an eight-class type. Census residues match that classification exactly. Other roots would show different allowed classes. Residue absence is therefore type-dependent. Comparing types requires separate censuses. General claims must name the packing type. Precision here prevents false universal statements [1].\n\nSphere packings generalise the same ideas. Descartes relations exist in higher dimensions. Residue restrictions persist in altered forms. Polytopal methods connect the dimensions [9]. Planar census data remain the clearest entry point. Intuition built here transfers upward cautiously. Lagarias, Mallows and Wilks extended Descartes theory to complex curvatures [10]."
+    },
+    {
+      "title": "Method",
+      "text": "The census began with the root quadruple minus one, two, two, three. Quadruples were stored as ordered tuples for replacement. A separate set stored sorted tuples for deduplication. Generation zero contained only the root. Each generation processed every quadruple from the previous one. For each coordinate, the Descartes partner was computed. The partner formula is twice the sum of the other three, minus the replaced value [2].\n\nA candidate quadruple was accepted only if unseen. Seen meant its sorted tuple already existed in the set. Accepted quadruples formed the next generation frontier. Their newborn curvature was recorded in a list. The initial list contained the four root curvatures. Each accepted quadruple appended exactly one newborn value. Total circles therefore equal four plus accepted quadruples. This bookkeeping was checked at every generation.\n\nTen generations were generated in total. Generation sizes grew from two to 29,525. The frontier approach kept memory manageable. Only one generation of quadruples was expanded at a time. The deduplication set retained all sorted quadruples. By generation ten it held 44,292 quadruples. Exact integer arithmetic was used throughout. No floating point entered generation or counting. Ratios were computed only for reporting.\n\nValidation used the Descartes equation directly. Every generated quadruple was checked against the identity. The square of the sum must equal twice the sum of squares. All quadruples passed this test. A second check verified integrality of every curvature. A third check confirmed the root replacement behaviour. Replacing curvature three reproduced the root quadruple. Replacing minus one gave fifteen, as theory predicts. Replacing a two gave six, also as predicted [1].\n\nResidue analysis used positive curvatures only. The outer circle, curvature minus one, was excluded. Every other circle has positive curvature. Residues modulo two, three, four, six, twelve and twenty-four were tallied. Counters accumulated exact frequencies per class. Absent classes were recorded as explicit zeros. This matters because absence is a headline result. A missing key in a dictionary could hide a bug. Explicit zero checks prevented that ambiguity.\n\nSmall curvature coverage was tabulated value by value. For each integer from one to fifty, occurrences were counted. Zero counts were retained in the table. This reveals which small integers never appear. It also shows multiplicities of those that do. Interpretation needs care, however. A value absent by generation ten might appear later. Small circles can be born in later generations. Absence in the census is not proof of impossibility. Presence, by contrast, is definitive.\n\nThreshold counts were computed but interpreted cautiously. Circles with curvature at most ten number four. At most one hundred, the census contains forty-six. At most one thousand, it contains 765. These are lower bounds for the full packing. Later generations will add more small circles. Minimum newborn curvature rises slowly across generations. Generation ten still births a circle of curvature 123. Hence threshold counts remain incomplete. The article never treats them as final.\n\nGrowth ratios were computed between consecutive generations. Mean newborn curvature was tracked per generation. Minimum and maximum newborn values were also recorded. Maximum curvature shows how small the tiniest circles become. Minimum shows that large gaps keep being filled late. Mean summarises the typical newborn size. Together they describe the frontier shape. A single total would hide that structure.\n\nDistinct curvature values were counted with a set. Multiplicities came from a frequency counter. The most repeated values were inspected. Small curvatures repeat through symmetry. Large curvatures repeat less often. Comparing distinct values with total circles quantifies repetition. By generation ten, 20,475 distinct values serve 44,295 circles. Average multiplicity is therefore about 2.16. That average hides wide variation by size.\n\nSeveral design choices deserve justification. Ten generations balance depth and reproducibility. The census runs in seconds on ordinary hardware. Anyone can regenerate every count exactly. Larger censuses would add little residue information. Residues are already saturated by early generations. Growth ratios also stabilise quickly. Ten generations thus capture the qualitative picture. They also keep every table humanly checkable.\n\nLimitations were fixed before interpretation. Generation truncation is not curvature truncation. Absent small values may appear later. Prime counts cannot support asymptotic claims. Dimension cannot be estimated from generation counts alone. The article states these limits wherever relevant. Exact finite facts use exact language. Heuristic readings use cautious language. This discipline follows the post-2023 literature [3].\n\nThe approach contains no hidden parameters. The root quadruple is stated explicitly. The partner formula is exact. Deduplication uses sorted tuples. Generation depth is ten, chosen in advance. Residue moduli are small and standard. No sampling, smoothing or fitting occurs anywhere. A different implementation must reproduce every count. Disagreement would signal a bug, not variation. That reproducibility is the method's main strength [4].\n\nThe protocol can be stated in explicit steps. Step one fixes the root quadruple as source data. Step two applies Descartes replacement to every coordinate. Step three applies selection criteria through deduplication. Inclusion required a previously unseen sorted quadruple. Exclusion removed duplicates and the returning parent. Step four records each newborn curvature once. Step five tallies residues, ranges and distinct values. Analysis compared growth against tripling expectations. Review checked every quadruple against Descartes' equation [2]. The procedure is deterministic throughout.\n\nComputational cost stayed modest. Frontier size reached 29,525 quadruples. Deduplication set held 44,292 sorted tuples. Each replacement is a few integer operations. Total work is linear in generated quadruples. Memory use is likewise linear. Ordinary hardware handles ten generations easily. Deeper generations would grow roughly threefold each. Reproducibility does not require specialised software. Any scripting language can replicate the census [4].\n\nIndependent recounts guarded against coding slips. Generation sizes were summed against total quadruples. Residue counters were summed against positive curvatures. Distinct values were recounted from frequency tables. Each identity matched exactly. Descartes equation checks covered every quadruple. Partner computations were spot-checked by hand. Root replacements gave six and fifteen as predicted. Such consistency catches most bookkeeping errors. Remaining risk concentrates in deduplication logic. Sorted-tuple canonicalisation addresses that risk directly [4].\n\nCheckpoint selection followed generation depth convention. Ten generations span five orders of magnitude in size. Growth ratios stabilise well before depth ten. Residue proportions also settle early. Deeper runs would refine, not overturn, patterns [4]."
+    },
+    {
+      "title": "Results and Discussion",
+      "text": "Generation growth is the first result. Generation one adds only two quadruples. Symmetry in the root suppresses early branching. Generation two adds five, and generation three adds fourteen. Generation four adds forty-one. Generation five adds 122. From then on, sizes roughly triple each step. Generation eight adds 3,281 quadruples. Generation nine adds 9,842. Generation ten adds 29,525. Total quadruples reach 44,292 [1].\n\nRatios confirm the tripling heuristic. From generation five onward, each ratio sits near three. The step from 365 to 1,094 is almost exactly triple. The step from 9,842 to 29,525 is also near triple. Small deviations reflect duplicate quadruples. Different replacement paths occasionally reach the same configuration. Deduplication removes those repeats. Without deduplication, growth would overcount circles. Exact frontier counting avoids that inflation.\n\nNewborn curvature ranges widen dramatically. Generation one births curvatures six and fifteen. Generation five births values from 38 to 927. Generation eight births values from 83 to 22,403. Generation ten births values from 123 to 187,134. Maximum curvature grows by a factor near 2.89 per generation. Minimum curvature grows far more slowly. Large gaps continue receiving modest circles late. The frontier mixes tiny and moderate circles throughout.\n\nMean newborn curvature tells a similar story. It rises from 10.5 in generation one. By generation five it reaches about 374. By generation eight it reaches about 6,108. By generation ten it reaches about 39,263. Typical newborn circles shrink quickly. Yet the minimum stays comparatively small. The distribution is therefore strongly skewed. A few huge curvatures pull the mean upward. Median behaviour would look quite different.\n\nTotal circles reach 44,295 including the outer circle. Positive curvatures number 44,294. Distinct curvature values number 20,475. Maximum curvature is 187,134. That circle has radius about one 187-thousandth of the outer radius. Such tiny circles fill the finest gaps. Their existence shows the fractal refinement clearly. Ten generations already reach extreme scale ratios.\n\nResidue classes modulo twelve give the cleanest result. Class 2 contains 13,345 curvatures. Class 3 contains 8,891 curvatures. Class 6 contains 8,800 curvatures. Class 11 contains 13,258 curvatures. Every other class contains exactly zero. Eight classes are completely absent. This holds across all 44,294 positive curvatures. The restriction is total, not statistical [1].\n\nModulo twenty-four refines the same picture. Classes present are 2, 3, 6, 11, 14, 15, 18 and 23. Their counts range from 4,390 to 6,711. Classes 2 and 14 are the most frequent. Classes 18 and 15 are the least frequent. No other class appears at all. This matches the eight-class packing type exactly. The census thus verifies the classical restriction finitely. It also shows near-balance among allowed classes.\n\nSmaller moduli reveal the mechanism. Modulo three, class one never occurs. Class zero holds 17,691 curvatures. Class two holds 26,603 curvatures. Modulo four, only classes two and three occur. Class two holds 22,145 curvatures. Class three holds 22,149 curvatures. Parity is almost perfectly balanced. Odd and even curvatures split nearly equally. Restriction and balance coexist in the same data.\n\nSmall curvature coverage is sparse and structured. Curvature two occurs twice, from the root. Curvature three occurs once. Curvature six occurs once. Curvature eleven occurs once. Curvature fourteen and fifteen each occur once. Many small integers never appear by generation ten. Values 1, 4, 5, 7, 8, 9 and 10 are absent. Most absences follow the residue restriction. Value one is forbidden modulo twelve. Value four is likewise forbidden.\n\nAllowed small values can still be missing. Curvature 23 appears once, and 26 appears once. Curvature 27 and 30 each appear once. Curvature 35 appears twice. Curvature 38 appears twice. Curvature 39, 42, 47 and 50 each appear once. Gaps among allowed values remain visible. Later generations may fill some of them. The census cannot decide which gaps are permanent. That question belongs to local-global theory [3].\n\nThreshold counts illustrate truncation bias. Only four circles have curvature at most ten. Forty-six have curvature at most one hundred. The count at most one thousand is 765. At most ten thousand it is 10,826. At most one hundred thousand it is 42,899. Naive dimension estimates from these counts collapse. Between ten thousand and one hundred thousand, the implied exponent is 0.60. True dimension is about 1.3057 [5]. Generation truncation explains the discrepancy completely.\n\nWhy does truncation bias thresholds so badly? Large-curvature circles are born early in deep gaps. Small-curvature circles keep being born late. Generation ten still births curvature 123. Future generations will birth more modest values. Threshold counts therefore miss many small circles. Meanwhile they include almost all huge ones. Any power-law fit becomes meaningless. This warning is a central methodological result.\n\nDistinct values grow slower than circles. There are 20,475 distinct curvatures among 44,295 circles. Average multiplicity is about 2.16. Small values repeat through packing symmetry. The two curvature-two circles are mirror images. Larger values repeat through different gap shapes. Repetition increases as generations accumulate. Arithmetic coverage lags geometric abundance. Counting circles alone would overstate coverage.\n\nThese findings separate three kinds of structure. Growth is geometric, driven by gap branching. Residues are arithmetic, driven by the Descartes equation. Coverage is Diophantine, governed by deeper obstructions. Each structure needs different mathematics. Branching ratios need only frontier counting. Residues need modular arithmetic. Coverage needs thin groups and reciprocity [4]. The census touches all three levels. It solves none of the deep problems.\n\nComparison with random integers sharpens the residue point. Random values would occupy all twelve classes. Observed values occupy only four classes. Random parity would match the observed balance. Random modulo three would include class one. Its complete absence is the signature restriction. Every curvature avoids one modulo three. That single fact excludes a third of integers. Combined restrictions exclude two thirds modulo twelve.\n\nThe results also frame future computation. Deeper generations can test residue balance further. Curvature-ordered searches can complete threshold counts. Prime curvature tallies need much larger ranges. Each extension must reproduce these checkpoints first. Generation sizes and residue counts are exact targets. Agreement validates new implementations quickly. Disagreement locates deduplication or partner errors. In that sense, the tables are infrastructure.\n\nCaveats remain essential. Ten generations cannot prove residue restrictions. They verify them across 44,294 values. Absent small curvatures may appear later. Present values are certainly in the packing. Growth ratios describe this root and depth. Other roots share residue types but differ in detail. Honest scope statements protect every claim. The census is exact about what it counts [6].\n\nResidue balance among allowed classes merits attention. Classes 2 and 11 modulo twelve dominate slightly. Each holds about thirty percent of curvatures. Classes 3 and 6 hold about twenty percent each. Multiples of three are therefore underrepresented. That matches modulo three counts exactly. Class two modulo three holds 26,603 values. Class zero holds 17,691 values. Ratio is close to three to two. Arithmetic restriction shapes frequencies, not only support [1].\n\nGeneration ten dominates every total. Its 29,525 circles are two thirds of all circles. Earlier generations contribute comparatively little. Residue proportions therefore reflect deep generations mainly. Stability across generations can be checked. Early generations already show only allowed residues. Proportions settle as frontiers grow. That settling supports asymptotic frequency questions. Exact limits belong to equidistribution theory. Census proportions give finite approximations only.\n\nSmall values illustrate coverage gaps concretely. Allowed residue values below fifty are limited. Several appear exactly once. Others, like 38, appear twice. Missing allowed values may appear later. Minimum newborn curvature keeps rising slowly. Generation ten minimum is already 123. Values below 123 can still be born later. Minimum rises, so small values become rarer. Future births below fifty seem unlikely but unproved. Census absence remains only finite evidence [3].\n\nDistinct curvature growth also merits note. Distinct values reach 20,475 by generation ten. Circles reach 44,295 in total. Repetition factor is about 2.16 overall. Early generations repeat values through symmetry. Later generations repeat through varied gap shapes. Coverage of allowed integers remains incomplete. Many allowed values below 187,134 never appear. Generation truncation explains part of that absence. Deeper obstructions may explain the rest [3]. Separating those causes needs curvature-ordered search.\n\nMaximum curvature growth is nearly geometric. Values multiply by about 2.89 each generation. That factor reflects deepest gap refinement. Minimum curvature grows far more slowly. Shallow gaps keep receiving moderate circles. The frontier therefore spans widening scale ranges. Ratio of maximum to minimum exceeds 1,500. Fractal structure lives in that widening span. Ten generations already display it clearly [1].\n\nResidue proportions can be expressed as percentages. Class two modulo twelve holds about 30.1 percent. Class eleven holds about 29.9 percent. Class three holds about 20.1 percent. Class six holds about 19.9 percent. Allowed classes split into two frequency tiers. Tier ratio is close to three to two. That ratio mirrors modulo three frequencies. Multiples of three form the lower tier. Non-multiples form the upper tier. Arithmetic structure explains the tiering completely [1]. Polytopal viewpoints now connect packings across dimensions [9].\n\nFrequency tiers invite one final check. Upper tier classes hold 26,603 curvatures combined. Lower tier classes hold 17,691 combined. Sum equals 44,294 positive curvatures exactly. Ratio sits close to three to two. Modulo three explains the split completely. No additional mechanism is needed. Such arithmetic transparency is satisfying. Readers can verify totals at a glance. Future censuses should preserve this accounting discipline. Disjoint residue classes prevent double counting entirely [1]."
+    },
+    {
+      "title": "Conclusion",
+      "text": "The objective was to measure Apollonian circle packing curvatures, residue classes and growth across ten generations. The method was an exact census from the root quadruple minus one, two, two, three. Each generation replaced one curvature by its Descartes partner. Every newborn circle was collected exactly once. The results show 44,295 circles including the outer circle. Maximum curvature reaches 187,134. Distinct curvature values number 20,475.\n\nGrowth across ten generations is nearly tripling. Generation ten alone adds 29,525 newborn circles. Early generations grow slower through root symmetry. Later ratios settle close to three. Mean newborn curvature rises to about 39,263. Minimum newborn curvature stays near 123. Tiny and moderate circles are born together. The frontier mixes scales at every step.\n\nResidue classes restrict curvatures severely. Every positive curvature is 2, 3, 6 or 11 modulo 12. Eight residue classes never occur. Modulo twenty-four, exactly eight classes appear. No curvature is one modulo three. Parity, by contrast, is almost perfectly balanced. Arithmetic rigidity and statistical balance coexist. That coexistence defines the packing's character.\n\nTherefore the conclusion is twofold. Finitely, the census establishes exact counts and residues. Asymptotically, coverage questions remain deep and open. Local-global hopes now carry quadratic and quartic obstructions. Absent small values may yet appear later. Threshold counts remain incomplete by generation truncation. This contribution separates generation growth from curvature completeness. That separation protects every interpretation offered here.\n\nFuture work can extend each table. Deeper generations can test residue balance. Curvature-ordered searches can complete small values. Larger ranges can support prime curvature heuristics. Each extension must reproduce these checkpoints. The ten-generation census thus serves as a baseline. Fractal geometry and rigid arithmetic meet in one picture. Its circles keep shrinking, but its residues never move.\n\nReaders should retain three numbers above all. Ten generations produce 44,295 circles. Positive curvatures occupy four residue classes modulo twelve. Maximum curvature reaches 187,134. Together they capture growth, restriction and scale. Each number is exact for its stated scope. None completes the curvature coverage story. Combined, they constrain future computation and theory. That is the census contribution in miniature. Fractal abundance and arithmetic rigidity coexist precisely.\n\nReplication is straightforward by design. Start from minus one, two, two, three. Apply Descartes replacement generation by generation. Deduplicate quadruples as sorted tuples. Compare counts, residues and ranges against tables. Agreement should be exact at every generation. Disagreement indicates a deduplication or partner error. Such checkability strengthens trust in the findings. It also invites deeper censuses. The packing will keep filling its gaps. Its residues, however, are already firmly mapped.\n\nFinal emphasis belongs on scope discipline. Generation counts are complete to depth ten. Residue counts are complete over those circles. Coverage claims beyond that scope would overreach. Stating limits clearly strengthens, not weakens, results. Readers know exactly what was counted. Future censuses can extend depth or change root. Each extension inherits exact checkpoints here. Arithmetic rigidity is already unmistakable. Ten generations suffice to reveal it clearly.\n\nIn short, ten generations display abundance with rigid residues. Exact counts replace impressions with evidence. Coverage questions remain open, honestly labelled. Future theory must match these numbers.\n\nBenchmarks are ready for reuse. Generation sizes, residues and ranges are tabulated. Implementations can be tested against every value. Teaching can draw examples with known frequencies. Theory can target tier ratios and missing values. Ten generations remain complete, exact and surprisingly rich.\n\nThat exactness is the lasting value here. One root quadruple generated a rich finite census. Generation accounting mapped it without remainder or uncertainty. Every generation, residue class and curvature range now has an exact count. Those counts will not change with better computers. They are mathematical facts about a precisely defined finite set. That permanence distinguishes census results from estimates. Readers may rely on them without qualification within scope. Ten generations are closed, classified and ready for reuse. Deeper generations will extend, never revise, these totals. Each new generation will roughly triple the frontier again. Residue classes, by contrast, will not expand at all. Allowed classes are fixed by arithmetic from the start. Growth changes abundance, never admissibility. That contrast summarises the whole census in one line. Geometry multiplies circles; number theory restricts their curvatures permanently and without exception at any depth whatsoever, in every generation, without a single exception ever appearing."
+    }
+  ],
+  "slug": "apollonian-circle-packing-curvature-residues-ten-generations-census",
+  "tables": [
+    {
+      "caption": "Generation growth and newborn curvature ranges",
+      "rows": [
+        [
+          "Generation",
+          "New circles",
+          "Minimum curvature",
+          "Maximum curvature"
+        ],
+        [
+          "1",
+          "2",
+          "6",
+          "15"
+        ],
+        [
+          "2",
+          "5",
+          "11",
+          "38"
+        ],
+        [
+          "3",
+          "14",
+          "18",
+          "110"
+        ],
+        [
+          "5",
+          "122",
+          "38",
+          "927"
+        ],
+        [
+          "7",
+          "1094",
+          "66",
+          "7754"
+        ],
+        [
+          "8",
+          "3281",
+          "83",
+          "22403"
+        ],
+        [
+          "9",
+          "9842",
+          "102",
+          "64751"
+        ],
+        [
+          "10",
+          "29525",
+          "123",
+          "187134"
+        ]
+      ],
+      "source": "Author exact ten-generation census from root (-1, 2, 2, 3)"
+    },
+    {
+      "caption": "Curvature residue classes modulo 12 and 24",
+      "rows": [
+        [
+          "Residue modulo 12",
+          "Count",
+          "Residues modulo 24 present",
+          "Count range"
+        ],
+        [
+          "2",
+          "13345",
+          "2 and 14",
+          "6634 to 6711"
+        ],
+        [
+          "3",
+          "8891",
+          "3 and 15",
+          "4402 to 4489"
+        ],
+        [
+          "6",
+          "8800",
+          "6 and 18",
+          "4390 to 4410"
+        ],
+        [
+          "11",
+          "13258",
+          "11 and 23",
+          "6586 to 6672"
+        ],
+        [
+          "all others",
+          "0",
+          "all others",
+          "0"
+        ]
+      ],
+      "source": "Author exact census of 44,294 positive curvatures"
+    }
+  ],
+  "title": "Apollonian Circle Packing Curvatures, Residue Classes and Growth Across Ten Generations"
+}
