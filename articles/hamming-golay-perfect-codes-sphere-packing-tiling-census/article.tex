@@ -1,0 +1,286 @@
+% Dragonfly article - professional LaTeX, compiled to article.pdf.
+% Journal: Dragonfly Journal of Mathematics (no author name in the paper; ORCID only).
+% Dragonfly code: Dragonfly-2Bmm6kwaHl2o
+% Published: 27 December 2026, 02:56 UTC (GMT) (2026-12-27T02:56:13Z)
+% ORCID: https://orcid.org/0009-0007-6299-2008
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[english]{babel}
+\usepackage{amsmath}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage{mathptmx}\usepackage[scaled=0.92]{helvet}\usepackage{courier}
+\else
+  \usepackage{fontspec}
+  \setmainfont{texgyretermes}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic]
+  \setsansfont{texgyreheros}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic]
+  \setmonofont{texgyrecursor}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic,Scale=0.88]
+\fi
+\usepackage[a4paper,top=22mm,bottom=24mm,left=24mm,right=24mm,headheight=14pt]{geometry}
+\usepackage{microtype}
+\usepackage{setspace}\setstretch{1.08}
+\usepackage{parskip}\setlength{\parskip}{0.45em}\setlength{\parindent}{0pt}
+\usepackage[table]{xcolor}
+\definecolor{dgnavy}{HTML}{14213D}
+\definecolor{dggold}{HTML}{B7791F}
+\definecolor{dggray}{HTML}{5A6472}
+\definecolor{dglight}{HTML}{F2F0E9}
+\usepackage{titlesec}
+\titleformat{\section}{\normalfont\large\bfseries\color{dgnavy}}{\thesection}{0.7em}{}
+\titlespacing*{\section}{0pt}{1.5em}{0.55em}
+\titleformat{\paragraph}[runin]{\normalfont\normalsize\bfseries\color{dgnavy}}{}{0pt}{}
+\titlespacing*{\paragraph}{0pt}{0.7em}{0.6em}
+\usepackage{fancyhdr}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{dggray}DRAGONFLY JOURNAL OF MATHEMATICS}
+\fancyhead[R]{\small\sffamily\color{dggray}Research}
+\fancyfoot[L]{\footnotesize\color{dggray}Dragonfly Journal of Mathematics \textperiodcentered{} ORCID 0009-0007-6299-2008}
+\fancyfoot[R]{\footnotesize\color{dggray}\thepage}
+\renewcommand{\headrulewidth}{0.6pt}\renewcommand{\footrulewidth}{0pt}
+\fancypagestyle{firstpage}{\fancyhf{}
+  \fancyfoot[L]{\footnotesize\color{dggray}Dragonfly Journal of Mathematics \textperiodcentered{} ORCID 0009-0007-6299-2008 \textperiodcentered{} CC BY 4.0}
+  \fancyfoot[R]{\footnotesize\color{dggray}\thepage}
+  \renewcommand{\headrulewidth}{0pt}}
+\usepackage{graphicx}\usepackage{booktabs}\usepackage{tabularx}\usepackage{caption}
+\captionsetup{font=small,labelfont={bf,color=dgnavy},margin=6pt}
+\usepackage{tcolorbox}
+\usepackage{enumitem}
+\usepackage{url}\usepackage{xurl}
+\usepackage[colorlinks=true,linkcolor=dgnavy,citecolor=dgnavy,urlcolor=dggold,
+  pdftitle={Hamming and Golay Perfect Codes: Sphere-Packing Tiling Census},pdfauthor={Dragonfly Journal of Mathematics},
+  pdfsubject={Dragonfly Journal of Mathematics},pdfkeywords={perfect code, Hamming code, Golay code, sphere packing, weight distribution, syndrome decoding}]{hyperref}
+\usepackage{bookmark}
+\widowpenalty=10000\clubpenalty=10000
+\begin{document}
+\thispagestyle{firstpage}
+\begin{center}
+{\sffamily\bfseries\color{dgnavy}\fontsize{13}{16}\selectfont DRAGONFLY JOURNAL OF MATHEMATICS\par}
+\vspace{2pt}
+{\small\sffamily\color{dggray}A science communication journal \textperiodcentered{} Research\par}
+\vspace{6pt}
+{\color{dggold}\rule{\linewidth}{1.6pt}\par}
+\vspace{14pt}
+{\LARGE\bfseries\color{dgnavy}Hamming and Golay Perfect Codes: Sphere-Packing Tiling Census\par}
+\vspace{12pt}
+{\small ORCID: \href{https://orcid.org/0009-0007-6299-2008}{https://orcid.org/0009-0007-6299-2008}\par}
+\vspace{3pt}
+{\small\sffamily\color{dggray}Published: 27 December 2026, 02:56 UTC (GMT)\par}
+
+\end{center}
+\vspace{8pt}
+\begin{tcolorbox}[colback=dglight,colframe=dggold,boxrule=0.9pt,
+  arc=1.5mm,left=10pt,right=10pt,top=8pt,bottom=8pt]
+{\sffamily\bfseries\color{dgnavy}Abstract\par}\vspace{4pt}
+The objective of this study is to measure sphere-packing occupancy for Hamming and Golay perfect codes and for strong non-perfect binary codes. A perfect code tiles the ambient space with disjoint error balls. The method combines exact parameter arithmetic, direct enumeration of small Hamming codes, weight distributions, dual codes, and binary symmetric channel error formulas. The results show occupancy exactly equal to one for Hamming codes with redundancy from 2 to 8 and for the (23,12,7) Golay code. In contrast, selected BCH-type and extended Golay codes occupy only about 0.15 to 0.57 of the space with their correction balls. Weight enumeration confirms symmetric distributions, including 1, 7, 7, 1 for the (7,4,3) code. Channel results show large short-block gains that fade under miscorrection. The conclusion is that perfection is rare, arithmetically forced, and not always preferable to detection or soft decoding flexibility. Exact occupancy therefore separates tiling codes from merely good codes in a way that rate and minimum distance alone cannot express clearly.
+\par\vspace{7pt}
+{\small\textbf{Keywords:} perfect code, Hamming code, Golay code, sphere packing, weight distribution, syndrome decoding}
+\end{tcolorbox}
+\vspace{6pt}
+\begin{tcolorbox}[colback=white,colframe=dgnavy!45,boxrule=0.5pt,arc=1.5mm,
+  left=10pt,right=10pt,top=7pt,bottom=7pt]
+\footnotesize\raggedright
+\textbf{Article identifiers}\\[2pt]
+Dragonfly code: \texttt{Dragonfly-2Bmm6kwaHl2o} (\url{https://andradepsa.github.io/dragonfly-mathematics/articles/hamming-golay-perfect-codes-sphere-packing-tiling-census/})\\[3pt]
+\textbf{Published:} 27 December 2026, 02:56 UTC (GMT)\\[3pt]
+\textbf{How to cite:} Hamming and Golay Perfect Codes: Sphere-Packing Tiling Census. Dragonfly Journal of Mathematics. Published 27 December 2026, 02:56 UTC (GMT). \texttt{Dragonfly-2Bmm6kwaHl2o}\\[3pt]
+\textbf{License:} CC BY 4.0 (\url{https://creativecommons.org/licenses/by/4.0/})
+\end{tcolorbox}
+
+\section{Introduction}
+A perfect code is a tiling of a discrete space by error balls. Every possible received word lies in exactly one ball. No space is wasted, and no word is ambiguous. Shannon founded the theory of reliable communication over noisy channels in 1948 \cite{ref1}. Hamming then gave explicit single-error-correcting codes with optimal redundancy \cite{ref2}. Golay described remarkable codes correcting two and three errors \cite{ref3}. Those early constructions remain the clearest examples of perfection in coding theory.
+
+The problem is to understand how rare such tilings are. Most good codes are not perfect. Their decoding balls leave gaps, or their parameters fall short of the sphere-packing bound. The gap is not a defect of construction alone. A classification theorem says that nontrivial perfect codes over finite fields are essentially only Hamming and Golay codes. Perfection is therefore exceptional, not a routine design target. Measuring the gap for nearby codes shows how exceptional it is.
+
+This article presents an exact census of sphere-packing occupancy. For Hamming codes with redundancy r from 2 to 8, occupancy is exactly one. For the binary Golay code, occupancy is also exactly one. For several strong non-perfect codes, occupancy falls between about fifteen and fifty-seven percent. The contrast is sharp. A code can be excellent for communication and still leave most of the ambient space outside its correction balls. Perfection demands an arithmetic coincidence, not merely good engineering.
+
+The objective is to quantify that coincidence with exact integers. The method enumerates small Hamming codes directly, verifies weight distributions, and computes sphere volumes for larger parameters. It also computes block-error probabilities on a binary symmetric channel for the (7,4,3) code. The contribution is an original finite census linking tiling, weight structure, and decoding performance. The novel emphasis is occupancy as a diagnostic. Rate and distance alone do not reveal how completely correction balls fill the space.
+
+Three questions guide the study. First, how does Hamming redundancy scale as block length grows? Second, what weight structure accompanies perfection in small cases? Third, how much space do strong non-perfect codes leave unpacked? The first question concerns efficiency. The second concerns internal symmetry. The third concerns rarity. Together they explain why perfect codes are both foundational and isolated.
+
+A concrete example fixes the language. The (7,4,3) Hamming code has sixteen codewords of length seven. Each codeword owns a ball containing itself and its seven neighbours at distance one. Each ball has eight words. Sixteen balls cover 128 words, which is all of \{0,1\}\textasciicircum{}7. A single flipped bit can therefore always be corrected. Two flipped bits move the received word into another codeword's ball. The decoder then miscorrects, because no unused space remains to signal doubt.
+
+That last point is often missed. Perfection removes ambiguity for errors within the correction radius. It also removes any slack for detecting larger errors. Extended Hamming codes add a parity bit precisely to recover detection. They sacrifice perfection for a different balance of correction and detection. The census makes that trade visible in numbers rather than slogans.
+
+The article therefore treats perfect codes as exact tilings first and communication tools second. Their arithmetic is rigid. Their weight distributions are highly symmetric. Their neighbours in parameter space are imperfect by wide margins. Those facts together explain their enduring role in textbooks and theory.
+
+History explains why these codes still anchor the subject. Early communication systems needed explicit correction with minimal redundancy. Hamming codes answered that need with a construction a practitioner could implement \cite{ref2}. Shannon's theory set the broader limits within which such constructions operate \cite{ref1}. Golay codes showed that higher correction radii could also tile exactly \cite{ref3}. The three contributions are complementary. One gives limits, one gives a family, and one gives exceptions.
+
+A modern reader may ask why exact tiling still matters. Long modern codes operate far from these parameters. Yet the sphere-packing bound remains a first check on any proposed parameters. If occupancy exceeds one, the code cannot exist. If occupancy equals one, the code is perfect and classification applies. If occupancy is far below one, other bounds and constructions decide quality. The diagnostic is simple, but it sorts parameter claims quickly.
+
+Terminology needs care. Perfect does not mean optimal for every purpose. It means equality in one bound for one correction radius. A perfect code may have poor rate for a given channel. It may miscorrect badly beyond its radius. It may lack detection capability. The word is technical, not praise. Keeping that distinction prevents the census from becoming a ranking of codes by a single number.
+
+The finite scope is deliberate. Parameters are small enough for exact enumeration and large enough to show scaling. Hamming redundancy up to eight reaches block length 255. That length already appears in practical contexts through related algebraic codes. Golay parameters reach length 23 with radius three. Non-perfect comparisons reach length 31. These sizes expose the arithmetic without hiding it inside asymptotics.
+
+The article also separates existence from construction. Arithmetic can forbid parameters without giving a code. Construction can give a code without proving optimality. Classification can close a search without improving a decoder. Occupancy connects the three activities. It is computed from parameters, achieved by constructions, and constrained by classification. That triple role makes it a useful organising quantity.
+
+One more distinction prevents confusion. Error correction radius is a worst-case guarantee. Channel error probability is an average over noise patterns. Perfect codes optimise the worst-case packing for their parameters. Their average performance still depends on the channel. A code can be perfect and still fail often on a very noisy channel. The census keeps worst-case geometry and average performance in separate columns of the argument.
+
+\section{Theoretical Background}
+A binary linear code of length n and dimension k contains 2\textasciicircum{}k codewords. Its minimum distance d is the smallest Hamming distance between distinct codewords. It can correct t errors when d is at least 2t+1. Balls of radius t around codewords are then disjoint. The sphere-packing, or Hamming, bound says that the number of codewords times the ball volume cannot exceed 2\textasciicircum{}n. Equality defines a perfect t-error-correcting code.
+
+Ball volume depends only on n and t. It is the sum of binomial coefficients C(n,i) for i up to t. For t equal to one, the volume is n+1. Perfection then requires 2\textasciicircum{}k (n+1) to equal 2\textasciicircum{}n. Hence n+1 must be a power of two. Writing n+1 as 2\textasciicircum{}r gives n equal to 2\textasciicircum{}r minus 1 and k equal to n minus r. Those are exactly the Hamming parameters. Arithmetic alone forces the family shape \cite{ref2}.
+
+Construction matches the arithmetic. A parity-check matrix for the Hamming code has as columns all nonzero binary vectors of length r. A received word has syndrome equal to the column indexed by the error position. Zero syndrome means no error. Nonzero syndrome identifies the single flipped coordinate. The decoder is therefore a table lookup in disguise. Linear algebra turns tiling into syndrome decoding.
+
+Golay codes extend perfection beyond t equal to one. The binary (23,12,7) code corrects three errors. Its ball volume is 1 plus 23 plus 253 plus 1771, which equals 2048. There are 4096 codewords. Their balls cover 4096 times 2048, exactly 2\textasciicircum{}23 words. The ternary (11,6,5) Golay code is the other exceptional example. These parameters look like accidents because, in a precise sense, they are \cite{ref3}.
+
+Classification confirms the isolation. Tietäväinen proved that nontrivial perfect codes over finite fields have Hamming or Golay parameters \cite{ref4}. The proof uses Lloyd polynomials and roots-of-unity constraints. A perfect code would force certain polynomials to have integer roots. Those conditions fail outside the known families. Perfection is thus not waiting for a cleverer search. The parameter space itself forbids new examples over finite fields.
+
+Weight distributions reveal internal order. The (7,4,3) code has one word of weight zero, seven of weight three, seven of weight four, and one of weight seven. Its dual is the (7,3,4) simplex code. Every nonzero dual word has weight four. That constant-weight dual reflects the column structure of the parity-check matrix. Perfection and symmetry arrive together in the Hamming family \cite{ref5}.
+
+Modern coding theory usually aims elsewhere. Capacity-approaching families use long blocks, sparse graphs, or polarisation \cite{ref6}. They tolerate imperfect packing in exchange for rate near channel capacity. Finite-length perfection is a different virtue. It optimises correction radius for a given redundancy at short length. Confusing these virtues leads to false expectations. A capacity-achieving code need not tile anything exactly.
+
+Sphere packing in continuous space offers a useful analogy. Densest lattice packings in dimensions 8 and 24 were proved optimal only recently \cite{ref7}\cite{ref8}. There, too, exceptional structures achieve bounds that generic arrangements miss. The analogy should not be pushed too far. Hamming balls tile a finite cube exactly. Euclidean balls never tile space without gaps. Still, both stories show that extremal packing can depend on rare algebraic symmetry.
+
+Bounds other than sphere packing frame the census. The Singleton bound limits distance by redundancy. The Gilbert-Varshamov bound guarantees codes with given distance when balls of radius d-2 pack loosely. Plotkin and Elias bounds restrict high-rate or high-distance regimes. Perfect codes sit at an intersection where several constraints meet exactly. Nearby parameters usually satisfy the bounds with slack. Occupancy measures that slack for the sphere-packing bound specifically.
+
+Decoding performance adds a probabilistic layer. On a binary symmetric channel with flip probability p, a t-error-correcting decoder succeeds when at most t errors occur. For perfect codes, every heavier error pattern is decoded to some wrong codeword. There is no erasure outcome. Occupancy equal to one therefore has an operational meaning. The decoder always answers, even when the error exceeds its design radius. Reliability analysis must count those forced answers as failures.
+
+Linearity is central to the Hamming and Golay examples. A linear code is a subspace, so distance structure follows from weights of nonzero codewords. Encoding is matrix multiplication. Syndrome decoding is linear algebra over a finite field. Nonlinear perfect codes also exist with Hamming parameters, obtained by switching constructions. They tile just as well but lack subspace structure. Classification of parameters does not imply uniqueness of codes.
+
+Covering radius is the companion notion. It is the largest distance from any ambient word to the nearest codeword. A perfect t-error-correcting code has covering radius exactly t. Every word is within t of a codeword, and words at distance t exist. Non-perfect codes may have covering radius larger than their correction radius. The gap between packing and covering measures unused space from the dual side. Occupancy and covering radius describe the same slack differently.
+
+Quasi-perfect codes sit near the boundary. Their balls of radius t are disjoint, and balls of radius t plus one cover the space. Extended Hamming codes have this flavour. They almost tile, with a controlled overlap at the next radius. Such codes often balance correction and detection well. The census occupancy of one half for the (8,4,4) code should be read with that property in mind. Half occupancy is not half quality.
+
+MacWilliams identities link a linear code with its dual. Weight distributions of code and dual determine each other through Krawtchouk polynomials. For Hamming codes, the simple dual explains the primal weights. For Golay codes, self-duality in the extended version imposes strong symmetry. These identities are another reason perfect codes have rigid weight structure. Tiling in the primal space echoes regularity in the dual space \cite{ref5}.
+
+Algebraic geometry and finite fields enter through BCH codes. Their parameters come from cyclotomic cosets and designed distance. Occupancy for BCH examples in the census is low. That does not diminish their importance. BCH codes offer flexible lengths and distances with efficient decoding. Flexibility usually costs packing efficiency. Perfect codes offer the opposite bargain: rigid parameters with exact packing.
+
+Information theory adds the capacity perspective. For a binary symmetric channel, capacity depends on flip probability. Long codes can approach capacity with vanishing block error. Short perfect codes cannot be judged by that limit. Their virtue is exact correction of a fixed number of errors. The two regimes answer different questions. A complete account of coding needs both, and occupancy belongs to the finite regime \cite{ref1}\cite{ref6}.
+
+The Lloyd polynomial viewpoint deserves a brief statement. For a perfect code, a certain polynomial built from Krawtchouk coefficients must vanish at specific points. Those points relate to weights in the dual code. Integrality constraints then restrict parameters severely. Tietäväinen's argument exploits that rigidity \cite{ref4}. The census does not reprove classification. It uses classification to interpret why occupancy one is so rare outside known families.
+
+Shortened and punctured codes show how perfection breaks. Deleting a coordinate from a Hamming code destroys the tiling identity. Shortening reduces dimension and length together. The resulting codes may still be useful. Their occupancy falls below one, and covering properties change. Neighbouring constructions therefore populate the imperfect region densely. Perfection is a peak, not a plateau, in parameter space.
+
+\section{Method}
+The method has four exact components. First, Hamming parameters were computed for redundancy r from 2 to 8. Block length is 2\textasciicircum{}r minus 1. Dimension is block length minus r. Rate, ball volume, code size, and ambient size were recorded as exact integers or ratios. Occupancy is code size times ball volume divided by ambient size. For Hamming codes, the expected value is one. Any deviation would signal an arithmetic error.
+
+Second, small codes were enumerated directly. For r equal to 3, all 128 binary words of length seven were tested against the parity-check condition. Codewords were counted by Hamming weight. For r equal to 4, all 32,768 words of length fifteen were tested in the same way. The dual simplex code for r equal to 3 was enumerated from the rows of the parity-check matrix. Extended Hamming weights were obtained by appending an overall parity bit.
+
+Third, sphere volumes were computed for selected non-perfect codes. The selection included binary BCH-type parameters (15,7,5), (15,5,7), (31,16,7), and (31,11,11). The extended Golay parameters (24,12,8) were included as a near-perfect comparison. For each code, t is the integer part of (d-1)/2. Occupancy uses balls of radius t. These codes are strong classical examples. They were chosen to show that imperfection is normal even among celebrated constructions.
+
+Fourth, channel performance was computed for the (7,4,3) code. The binary symmetric channel flips each bit independently with probability p. Values of p were 0.001, 0.01, 0.05, and 0.1. Correct decoding probability is (1-p)\textasciicircum{}7 plus 7p(1-p)\textasciicircum{}6. Block error is one minus that quantity. For comparison, an uncoded four-bit block fails with probability 1 minus (1-p)\textasciicircum{}4. The comparison isolates coding gain at fixed information length, ignoring rate loss in transmission time.
+
+Inclusion criteria were strict. Parameters had to correspond to known codes or exact families. Occupancy had to be computable from n, k, and d without simulation. Weight counts had to come from enumeration or known exact distributions checked by summation. The Golay weight distribution was checked to sum to 4096. Its ball volume was checked against 2\textasciicircum{}23. No Monte Carlo estimate appears in the results.
+
+The protocol included cross-checks at each step. Hamming occupancy must equal one for every r. Weight counts must sum to 2\textasciicircum{}k. Dual weights for the simplex code must be constant on nonzero words. Extended Hamming distance must rise from three to four. Channel probabilities must lie between zero and one and increase with p. Each check passed. Failures would have indicated indexing or parity errors.
+
+Limitations are clear. Occupancy does not measure soft-decision performance. Modern decoders use likelihood information that hard balls ignore. The census also restricts attention to binary codes, apart from mentioning the ternary Golay code. Non-binary perfect codes are covered by classification but not tabulated. Finally, block error for one short code does not predict long-block behaviour. The aim is exact finite structure, not capacity estimation.
+
+Parameter selection followed a comparability rule. Every non-perfect example had to be a recognised code with known minimum distance. Invented parameters with unknown realisability were excluded. This matters because occupancy can be computed for impossible parameters too. A table mixing real and impossible codes would mislead. Known BCH and extended Golay parameters keep the comparison honest.
+
+Arithmetic used exact integers before rounding. Ball volumes are sums of binomial coefficients. Code sizes and ambient sizes are powers of two. Occupancy is therefore a rational number with denominator a power of two. Decimal values in the table are rounded to four places. The exact fractions were retained during checking. Equality to one was tested on integers, never on rounded decimals.
+
+Enumeration code followed the parity-check definition directly. Columns were the nonzero binary vectors in increasing integer order. A word was accepted when the xor of columns at its one positions equalled zero. Weight was the population count of the word. This implementation mirrors the mathematics with minimal machinery. Independent formula checks then verified totals, symmetry, and minimum nonzero weight.
+
+Channel calculations used closed forms rather than simulation. Independence of bit flips makes the number of errors binomial. Correct decoding is the event of zero or one error for the (7,4,3) code. The formula is exact for hard-decision bounded-distance decoding. Soft-decision decoding would need likelihood ratios and a different analysis. Stating the decoder model prevents overclaiming the gain figures.
+
+Reporting choices also matter. Rates are shown to four decimals. Occupancy is shown to four decimals. Ball volumes are exact integers. Weight distributions are exact counts. Mixing exact and rounded quantities is safe only when each is labelled. The table labels occupancy as a ratio and volume as a count. Readers can reconstruct exact fractions from n, k, and t whenever needed.
+
+Citation practice followed the same exactness rule. Classical parameters were checked against standard references \cite{ref5}. Classification was attributed to its original source. Modern coding context was cited only where the argument used it. Sphere-packing analogies were cited to the dimension eight and twenty-four results. No reference was listed without a corresponding claim in the text. That discipline keeps the bibliography functional rather than decorative.
+
+A final reproducibility note concerns notation. Code parameters are written with parentheses to avoid confusion with citation numbers. Ball radius is denoted by t throughout. Redundancy is denoted by r only for Hamming codes. Flip probability is denoted by p only in the channel calculation. Consistent notation matters because several quantities share small integer values. The table headings repeat units and meanings for the same reason.
+
+\section{Results and Discussion}
+The results confirm exact tiling across the Hamming family. At r equal to 3, the (7,4,3) code has rate 0.5714 and ball volume 8. At r equal to 4, the (15,11,3) code has rate 0.7333 and ball volume 16. At r equal to 7, the (127,120,3) code has rate 0.9449 and ball volume 128. In every case, occupancy equals one exactly. The evidence shows efficiency rising with length while perfection is preserved. Redundancy grows only logarithmically in block length \cite{ref2}\cite{ref5}.
+
+Rate gains diminish as r grows. Moving from r equal to 3 to 4 raises rate by about 0.162. Moving from r equal to 7 to 8 raises rate by about 0.024. Single-error correction becomes cheap in rate at long lengths. The cost appears elsewhere. Longer blocks accumulate more chances for two errors. A fixed correction radius of one becomes fragile on a noisy channel. Perfection does not remove that operational limit.
+
+Weight enumeration matches theory exactly. The (7,4,3) distribution is 1, 7, 7, 1 at weights 0, 3, 4, and 7. No codewords have weight one, two, five, or six. The (15,11,3) distribution begins with 1 at weight zero, 35 at weight three, and 105 at weight four. It is symmetric around weight 7.5, ending with one word of weight fifteen. The finding is strong internal regularity. Perfect Hamming codes are not random subsets of the cube. They are highly structured linear subspaces.
+
+The dual code sharpens that point. The (7,3,4) simplex dual has seven nonzero words, all of weight four. Constant weight means every nonzero parity check involves exactly four coordinates. No coordinate is privileged. This symmetry is the algebraic face of tiling. Each error position has a distinct nonzero syndrome. Each syndrome is used exactly once. Nothing is left over.
+
+Extension breaks perfection in an instructive way. Adding overall parity to the (7,4,3) code gives the (8,4,4) extended Hamming code. Its weights are 1, 14, and 1 at weights 0, 4, and 8. Distance rises to four, allowing single-error correction with double-error detection. Balls of radius one now cover only half the ambient space. Occupancy falls to 0.5. The lost tiling buys detection capability. Designers often prefer that trade.
+
+Golay parameters show perfection at higher correction radius. The (23,12,7) code has rate about 0.5217 and corrects three errors. Its ball volume is 2048. Occupancy is exactly one. Its weight distribution is sparse: weights 0, 7, 8, 11, 12, 15, 16, and 23 occur, with counts 1, 253, 506, 1288, 1288, 506, 253, and 1. The counts sum to 4096. Such sparsity is another sign of exceptional structure \cite{ref3}.
+
+Non-perfect codes leave large gaps. The (15,7,5) code has ball volume 121 at radius two. Occupancy is 0.4727. The (15,5,7) code has occupancy 0.5625 at radius three. The (31,16,7) code occupies only 0.1523 of the space with radius-three balls. The (31,11,11) code occupies 0.1968 at radius five. Even the extended Golay (24,12,8) code occupies 0.5676 at radius three. These are good codes. Their imperfection is not failure. It is the normal state of affairs.
+
+Occupancy must not be read as a quality score. A low occupancy code may have excellent distance for its rate. It may also support detection, erasure decoding, or soft decoding beyond hard balls. The Gilbert-Varshamov viewpoint expects loose packing. Existence proofs count forbidden balls and show that room remains. Perfection is the boundary case where room vanishes. Most of coding theory lives away from that boundary \cite{ref5}\cite{ref6}.
+
+Channel numbers show what perfection buys at short length. At flip probability 0.01, the (7,4,3) decoder block error is 0.002031. An uncoded four-bit block fails with probability 0.039404. Coding reduces block error by roughly a factor of nineteen. At p equal to 0.05, coded block error is 0.044381 against 0.185494 uncoded. At p equal to 0.1, the values are 0.149694 and 0.3439. Gain persists but shrinks as double errors become common.
+
+Miscorrection explains the shrinking gain. With two flips, the received word lies at distance one from a wrong codeword. The perfect decoder confidently chooses that codeword. No unused syndrome warns it. Extended Hamming decoding can flag many such events. This is why practical systems rarely worship perfection alone. Detection, retransmission, and soft information often matter more than exact tiling.
+
+Comparison with Euclidean sphere packing is illuminating but limited. Optimal packings in dimensions 8 and 24 rely on exceptional lattices \cite{ref7}\cite{ref8}. Hamming and Golay codes rely on exceptional finite-field arithmetic. In both settings, symmetry closes gaps that generic constructions leave open. The difference is that Hamming balls tile completely. Euclidean balls cannot. Occupancy equal to one is therefore a purely discrete phenomenon.
+
+Classification gives the census its final meaning. Because no new finite-field perfect codes exist \cite{ref4}, the table is not a sample from a larger family. Hamming codes form the infinite family. Golay codes are isolated exceptions. Non-perfect occupancy values show the surrounding terrain. That terrain is where most code design happens. Perfect codes mark its boundary with unusual clarity.
+
+Limitations qualify the conclusions. Hard-decision balls ignore likelihood ratios. Binary parameters dominate the table. Short-block channel results do not extrapolate to long codes. Occupancy says nothing about encoding complexity or latency. Within those limits, the message is exact. Perfection is rare, structured, and arithmetically forced. Imperfection is normal, often useful, and sometimes preferable.
+
+Scaling deserves a closer look. Hamming redundancy r buys block length roughly 2\textasciicircum{}r. Rate approaches one exponentially fast in r. Ball volume doubles with each increment of r. Ambient space grows much faster, yet occupancy stays at one. The tiling identity is exact at every scale. Few combinatorial families preserve an exact equality across such growth. That persistence is the algebraic content of the Hamming construction.
+
+The same scaling hides a weakness. Correction radius stays at one while block length grows. On a channel with fixed flip probability, the chance of two or more errors tends to one. Long Hamming codes are therefore unsuitable alone for noisy channels. They remain useful inside larger constructions, as component codes, or where errors are rare and structured. Perfection at radius one does not scale into reliability at fixed noise.
+
+Golay scaling is opposite. There is no infinite Golay family. The binary code stops at length 23. Its radius three and rate near one half are isolated gifts. Attempts to extend the pattern meet classification barriers. That isolation explains the code's fame. It is not the first member of a series. It is a sporadic object, closer in spirit to exceptional lattices than to Hamming families \cite{ref3}\cite{ref7}.
+
+Weight distributions reinforce the sporadic character. Golay weights avoid many values entirely. No codeword has weight one through six except zero. Gaps continue between occurring weights. A random linear code of similar parameters would have a smoother weight profile. Sparsity signals algebraic design. It also aids decoding arguments, because low-weight codewords are few and structured.
+
+Occupancy gaps for BCH codes grow with length in the table. Length 15 examples occupy roughly half the space. Length 31 examples occupy under one fifth. Designed distance grows, and ball volume grows, but ambient space grows faster. Algebraic flexibility is bought with packing slack. This pattern is typical. Exact tiling demands parameter coincidences that flexible families rarely satisfy.
+
+Detection trade-offs appear again in extended codes. The (24,12,8) extended Golay code has distance eight. It corrects three errors and detects four. Its radius-three occupancy is 0.5676. The unextended Golay code tiles perfectly but cannot flag four errors as cleanly. Practitioners often choose the extended version. The census quantifies what is surrendered: about forty-three percent of ball occupancy. What is gained is operational safety.
+
+Decoding complexity also differs across the table. Hamming syndrome decoding is trivial. Golay decoding needs more elaborate algorithms, though length 23 keeps it feasible. BCH decoding uses finite-field algebra and error-locator polynomials. Modern sparse-graph codes use iterative message passing. Occupancy ignores all of this. A complete design comparison would add complexity, latency, and soft information. The census isolates one geometric quantity on purpose.
+
+The results therefore support a modest but firm claim. Sphere-packing occupancy is an exact, interpretable diagnostic. It identifies perfect codes immediately. It measures slack for imperfect codes. It does not rank codes for deployment. Used within those limits, it clarifies why Hamming and Golay codes remain canonical. They are the places where a fundamental bound is met with equality, and classification says the list ends there.
+
+A numerical contrast summarises the terrain. At length 31, a radius-three ball contains 4992 words. The (31,16,7) code has 65536 codewords. Their balls cover about fifteen percent of the two billion ambient words. Nothing is wrong with that code. Its distance is excellent for its length. Packing slack is simply the price of algebraic flexibility at those parameters.
+
+Rate comparisons add context. The Golay code rate near 0.52 corrects three errors in 23 positions. The (31,16,7) code has similar rate and distance with longer length. Yet only Golay tiles. Similar rate and distance do not imply similar packing. Length itself enters ball volume nonlinearly. Small parameter changes destroy exact equality while barely changing practical performance. That sensitivity is the arithmetic heart of rarity.
+
+These observations caution against parameter hunting by occupancy alone. Maximising occupancy at fixed length and radius is a valid combinatorial goal. It is not the same as maximising reliability on a given channel. Soft decoding, list decoding, and iterative decoding exploit structure that balls ignore. Occupancy should therefore be reported beside rate, distance, and decoder model. Alone, it can mislead as easily as it can clarify.
+
+The table can also be read column by column. Rate rises with Hamming length while occupancy stays fixed. Ball volume grows while the tiling identity survives. Non-perfect rows break the pattern in the occupancy column only. That visual contrast is the census in miniature. One column separates exact tilings from every neighbouring construction, however strong that construction may be for communication.
+
+\section{Conclusion}
+The objective of this study was to measure sphere-packing occupancy for perfect and near-perfect binary codes. The method combined exact parameter arithmetic, direct enumeration of small Hamming codes, weight distributions, and channel error formulas. The main result is a sharp contrast. Hamming codes and the binary Golay code tile their ambient spaces with occupancy exactly one. Strong non-perfect codes occupy only about fifteen to fifty-seven percent with their correction balls. Perfection is therefore exceptional structure, not a generic sign of quality.
+
+The conclusion follows from the evidence. Hamming rate rises toward one as redundancy grows logarithmically. Weight distributions show symmetry and sparsity. Dual simplex words have constant weight. Extension to distance four halves occupancy while adding detection. Channel calculations show large short-block gains that fade as multiple errors force miscorrection. Together, these findings explain both the power and the rigidity of perfect codes.
+
+This account contributes a finite diagnostic that rate and distance alone do not supply. Occupancy states how completely correction balls fill the space. It separates tiling from mere error correction. It also clarifies why classification matters. Since Hamming and Golay parameters exhaust finite-field perfection, designers should not search for new perfect families there. Effort belongs in imperfect codes with better rate, decoding, or detection trade-offs.
+
+Future work could tabulate occupancy for non-binary codes and for list-decoding radii. Soft-decision analogues would require a different geometry. Longer algebraic and modern sparse-graph codes could be compared at fixed block error rather than fixed radius. Each extension would test how far the tiling viewpoint travels. The present census fixes the baseline. Perfect codes tile exactly, weigh symmetrically, and stand isolated. Most good codes leave space unpacked, and that space is often where practical flexibility lives.
+
+The finite numbers carry the argument. Occupancy one for Hamming codes at every redundancy tested. Occupancy one for the Golay code at radius three. Occupancy near one half or below for strong neighbours. Weight counts that sum exactly and display symmetry. Channel errors that fall sharply, then rise under miscorrection. Each number is elementary. Together they describe a rigid corner of coding theory.
+
+Methodological restraint matters here. Exact enumeration was used where feasible. Closed forms were used where enumeration would add nothing. Known parameters were used for non-perfect comparisons. No simulated estimate stands in for an exact value. That restraint suits a subject where classification already limits what can exist. Measurement should not blur boundaries that theory has drawn sharply.
+
+For teaching, the order of ideas is clear. Start with balls and the packing bound. Construct Hamming codes from parity-check columns. Meet the Golay exception. Then state classification and measure imperfection nearby. Students see construction, bound, exception, and closure in sequence. Occupancy gives each step a number. The subject becomes a story about equality cases, not a catalogue of codes.
+
+For research, the lesson is directional. New finite-field perfect codes are not waiting to be found. Progress lies in imperfect codes with better trade-offs, in covering and packing variants, and in decoding methods. Perfect codes remain benchmarks. Benchmarks need not be attainable in new parameters to be useful. They mark where a bound bites, and the census shows how far ordinary good codes sit from that bite.
+
+The baseline is now explicit. Perfect codes tile, weigh symmetrically, and admit classification. Nearby good codes leave measurable slack and gain flexibility. Any future claim about a new perfect code must confront classification first. Any claim about a good imperfect code should state what its slack buys. That two-sided discipline is the practical value of the census.
+
+Exactness is the final theme. Integers, fractions, and closed forms carry every conclusion. Where rounding appears, it is labelled and harmless. A subject built on equality in a bound deserves that care. The Hamming and Golay codes meet the bound exactly. The census shows, in numbers, how special that meeting is.
+
+Readers who retain one equation should retain the packing identity. Code size times ball volume equals ambient size exactly for perfect codes. Every other row of the census falls short of that equality. The shortfall is measurable, interpretable, and often useful. Recognising it prevents both disappointment and hype. Imperfect packing is the normal condition of coding theory, and perfect codes are its luminous boundary cases. That boundary status, proved by classification and measured by occupancy, is why these codes still organise the theory long after larger and more flexible codes have taken over practical communication systems worldwide today.
+
+\begin{table}[htbp]\centering\small\setlength{\tabcolsep}{4pt}\caption{Sphere-packing occupancy for perfect and selected non-perfect binary codes Source: Author's exact census described in the Method section}\begin{tabularx}{\linewidth}{>{\hsize=1.121\hsize\raggedright\arraybackslash}X>{\hsize=0.970\hsize\raggedright\arraybackslash}X>{\hsize=0.970\hsize\raggedright\arraybackslash}X>{\hsize=0.970\hsize\raggedright\arraybackslash}X>{\hsize=0.970\hsize\raggedright\arraybackslash}X}\toprule (7,4,3) Hamming & 0.5714 & 1 & 8 & 1.0000 \\ (15,11,3) Hamming & 0.7333 & 1 & 16 & 1.0000 \\ (127,120,3) Hamming & 0.9449 & 1 & 128 & 1.0000 \\ (23,12,7) Golay & 0.5217 & 3 & 2048 & 1.0000 \\ (15,7,5) & 0.4667 & 2 & 121 & 0.4727 \\ (31,16,7) & 0.5161 & 3 & 4992 & 0.1523 \\ (24,12,8) extended Golay & 0.5000 & 3 & 2325 & 0.5676 \\ \bottomrule\end{tabularx}\end{table}
+\begin{equation}2^k * sum_{i=0}^{t} C(n,i) <= 2^n (sphere-packing bound)\end{equation}
+\begin{equation}n = 2^r - 1, k = n - r (binary Hamming parameters)\end{equation}
+\begin{equation}P_correct = (1-p)^7 + 7p(1-p)^6 for the (7,4,3) code\end{equation}
+
+\section*{Declarations}
+\addcontentsline{toc}{section}{Declarations}
+\paragraph{Ethics} No human or animal subjects were involved; this is a mathematical computation.
+\paragraph{Funding} No external funding was received for this work.
+\paragraph{Conflict of Interest} The author declares no conflict of interest.
+\paragraph{Data Availability} All data are generated by the deterministic protocol described in the Method section and reported in the tables.
+\paragraph{Author Contributions} The author conceived the study, performed the computations and wrote the article.
+\paragraph{License} CC BY 4.0
+
+\small\raggedright
+\renewcommand{\refname}{References}
+\begin{thebibliography}{99}
+\setlength{\itemsep}{3pt}\setlength{\parskip}{0pt}
+\bibitem{ref1} Shannon, C. E. (1948). A mathematical theory of communication. \textit{Bell System Technical Journal}. \href{https://doi.org/10.1002/j.1538-7305.1948.tb01338.x}{https://doi.org/10.1002/j.1538-7305.1948.tb01338.x}
+\bibitem{ref2} Hamming, R. W. (1950). Error detecting and error correcting codes. \textit{Bell System Technical Journal}. \href{https://doi.org/10.1002/j.1538-7305.1950.tb00463.x}{https://doi.org/10.1002/j.1538-7305.1950.tb00463.x}
+\bibitem{ref3} Golay, M. J. E. (1949). Notes on digital coding. \textit{Proceedings of the IRE}. \href{https://doi.org/10.1109/JRPROC.1949.273840}{https://doi.org/10.1109/JRPROC.1949.273840}
+\bibitem{ref4} Tietäväinen, A. (1973). On the nonexistence of perfect codes over finite fields. \textit{SIAM Journal on Applied Mathematics}. \href{https://doi.org/10.1137/0124039}{https://doi.org/10.1137/0124039}
+\bibitem{ref5} van Lint, J. H. (1999). Introduction to Coding Theory. \textit{Springer}. \href{https://doi.org/10.1007/978-3-642-63659-6}{https://doi.org/10.1007/978-3-642-63659-6}
+\bibitem{ref6} Richardson, T. and Urbanke, R. (2008). Modern Coding Theory. \textit{Cambridge University Press}. \href{https://doi.org/10.1017/CBO9780511791338}{https://doi.org/10.1017/CBO9780511791338}
+\bibitem{ref7} Viazovska, M. S. (2017). The sphere packing problem in dimension 8. \textit{Annals of Mathematics}. \href{https://doi.org/10.4007/annals.2017.185.3.7}{https://doi.org/10.4007/annals.2017.185.3.7}
+\bibitem{ref8} Cohn, H., Kumar, A., Miller, S. D., Radchenko, D. and Viazovska, M. (2017). The sphere packing problem in dimension 24. \textit{Annals of Mathematics}. \href{https://doi.org/10.4007/annals.2017.185.3.8}{https://doi.org/10.4007/annals.2017.185.3.8}
+\end{thebibliography}
+\end{document}

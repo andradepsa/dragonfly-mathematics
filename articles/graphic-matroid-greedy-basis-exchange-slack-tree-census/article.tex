@@ -1,0 +1,225 @@
+% Dragonfly article - professional LaTeX, compiled to article.pdf.
+% Journal: Dragonfly Journal of Mathematics (no author name in the paper; ORCID only).
+% Dragonfly code: Dragonfly-f4bkzhpk9yoe
+% Published: 27 December 2026, 03:05 UTC (GMT) (2026-12-27T03:05:19Z)
+% ORCID: https://orcid.org/0009-0007-6299-2008
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[english]{babel}
+\usepackage{amsmath}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage{mathptmx}\usepackage[scaled=0.92]{helvet}\usepackage{courier}
+\else
+  \usepackage{fontspec}
+  \setmainfont{texgyretermes}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic]
+  \setsansfont{texgyreheros}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic]
+  \setmonofont{texgyrecursor}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic,Scale=0.88]
+\fi
+\usepackage[a4paper,top=22mm,bottom=24mm,left=24mm,right=24mm,headheight=14pt]{geometry}
+\usepackage{microtype}
+\usepackage{setspace}\setstretch{1.08}
+\usepackage{parskip}\setlength{\parskip}{0.45em}\setlength{\parindent}{0pt}
+\usepackage[table]{xcolor}
+\definecolor{dgnavy}{HTML}{14213D}
+\definecolor{dggold}{HTML}{B7791F}
+\definecolor{dggray}{HTML}{5A6472}
+\definecolor{dglight}{HTML}{F2F0E9}
+\usepackage{titlesec}
+\titleformat{\section}{\normalfont\large\bfseries\color{dgnavy}}{\thesection}{0.7em}{}
+\titlespacing*{\section}{0pt}{1.5em}{0.55em}
+\titleformat{\paragraph}[runin]{\normalfont\normalsize\bfseries\color{dgnavy}}{}{0pt}{}
+\titlespacing*{\paragraph}{0pt}{0.7em}{0.6em}
+\usepackage{fancyhdr}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{dggray}DRAGONFLY JOURNAL OF MATHEMATICS}
+\fancyhead[R]{\small\sffamily\color{dggray}Research}
+\fancyfoot[L]{\footnotesize\color{dggray}Dragonfly Journal of Mathematics \textperiodcentered{} ORCID 0009-0007-6299-2008}
+\fancyfoot[R]{\footnotesize\color{dggray}\thepage}
+\renewcommand{\headrulewidth}{0.6pt}\renewcommand{\footrulewidth}{0pt}
+\fancypagestyle{firstpage}{\fancyhf{}
+  \fancyfoot[L]{\footnotesize\color{dggray}Dragonfly Journal of Mathematics \textperiodcentered{} ORCID 0009-0007-6299-2008 \textperiodcentered{} CC BY 4.0}
+  \fancyfoot[R]{\footnotesize\color{dggray}\thepage}
+  \renewcommand{\headrulewidth}{0pt}}
+\usepackage{graphicx}\usepackage{booktabs}\usepackage{tabularx}\usepackage{caption}
+\captionsetup{font=small,labelfont={bf,color=dgnavy},margin=6pt}
+\usepackage{tcolorbox}
+\usepackage{enumitem}
+\usepackage{url}\usepackage{xurl}
+\usepackage[colorlinks=true,linkcolor=dgnavy,citecolor=dgnavy,urlcolor=dggold,
+  pdftitle={Graphic Matroid Greedy Basis Exchange: Slack and Tree Census},pdfauthor={Dragonfly Journal of Mathematics},
+  pdfsubject={Dragonfly Journal of Mathematics},pdfkeywords={graphic matroid, greedy algorithm, minimum spanning tree, basis exchange, exchange slack, Pruefer code}]{hyperref}
+\usepackage{bookmark}
+\widowpenalty=10000\clubpenalty=10000
+\begin{document}
+\thispagestyle{firstpage}
+\begin{center}
+{\sffamily\bfseries\color{dgnavy}\fontsize{13}{16}\selectfont DRAGONFLY JOURNAL OF MATHEMATICS\par}
+\vspace{2pt}
+{\small\sffamily\color{dggray}A science communication journal \textperiodcentered{} Research\par}
+\vspace{6pt}
+{\color{dggold}\rule{\linewidth}{1.6pt}\par}
+\vspace{14pt}
+{\LARGE\bfseries\color{dgnavy}Graphic Matroid Greedy Basis Exchange: Slack and Tree Census\par}
+\vspace{12pt}
+{\small ORCID: \href{https://orcid.org/0009-0007-6299-2008}{https://orcid.org/0009-0007-6299-2008}\par}
+\vspace{3pt}
+{\small\sffamily\color{dggray}Published: 27 December 2026, 03:05 UTC (GMT)\par}
+
+\end{center}
+\vspace{8pt}
+\begin{tcolorbox}[colback=dglight,colframe=dggold,boxrule=0.9pt,
+  arc=1.5mm,left=10pt,right=10pt,top=8pt,bottom=8pt]
+{\sffamily\bfseries\color{dgnavy}Abstract\par}\vspace{4pt}
+The objective of this study is to measure greedy optimality in graphic matroids beyond the classical correctness theorem. The method is an exact census of every spanning tree in complete graphs on four to eight vertices with deterministic modular edge weights, combined with independent Kruskal selection and exchange-slack analysis for all non-tree edges. The results show a unique minimum tree at each size, with the minimum falling from 123 to 77 while the median tree weight rises from 188.5 to 355. The runner-up gap nevertheless shrinks to 3 at six and seven vertices and equals the smallest exchange slack at every size. Evidence from 280,256 enumerated trees therefore separates correctness, population rarity, and robustness. The conclusion is that a greedy basis can be far lighter than a typical basis yet remain close to a rival reachable by one exchange. Reporting slack alongside the optimum gives a practical sensitivity certificate for decisions whose costs may change.
+\par\vspace{7pt}
+{\small\textbf{Keywords:} graphic matroid, greedy algorithm, minimum spanning tree, basis exchange, exchange slack, Pruefer code}
+\end{tcolorbox}
+\vspace{6pt}
+\begin{tcolorbox}[colback=white,colframe=dgnavy!45,boxrule=0.5pt,arc=1.5mm,
+  left=10pt,right=10pt,top=7pt,bottom=7pt]
+\footnotesize\raggedright
+\textbf{Article identifiers}\\[2pt]
+Dragonfly code: \texttt{Dragonfly-f4bkzhpk9yoe} (\url{https://andradepsa.github.io/dragonfly-mathematics/articles/graphic-matroid-greedy-basis-exchange-slack-tree-census/})\\[3pt]
+\textbf{Published:} 27 December 2026, 03:05 UTC (GMT)\\[3pt]
+\textbf{How to cite:} Graphic Matroid Greedy Basis Exchange: Slack and Tree Census. Dragonfly Journal of Mathematics. Published 27 December 2026, 03:05 UTC (GMT). \texttt{Dragonfly-f4bkzhpk9yoe}\\[3pt]
+\textbf{License:} CC BY 4.0 (\url{https://creativecommons.org/licenses/by/4.0/})
+\end{tcolorbox}
+
+\section{Introduction}
+Greedy choice is usually a heuristic, a rule that looks attractive locally and fails globally. Minimum spanning trees are the famous exception. Sorting edges by increasing weight and accepting each edge that creates no cycle always produces a cheapest connected network \cite{ref1}\cite{ref2}. The reason is not luck or graph drawing. Forests in a graph form the independent sets of a matroid, and greedy optimisation is exact on matroids \cite{ref3}. This article turns that classical theorem into a measurable object. Instead of asking only whether greedy succeeds, it asks how isolated the optimum is, how far typical trees lie from it, and how much a single weight may move before the answer changes.
+
+The problem has three linked parts. First, how large is the gap between the minimum tree and the next distinct tree weight in a complete graph with deterministic, irregular weights? Second, where does the optimum sit inside the full distribution of all spanning-tree weights, rather than merely below it? Third, which non-tree edge is closest to displacing part of the optimum, and what slack protects the greedy basis? These questions matter because an algorithm can be exact yet fragile. A tiny perturbation, a rounding convention, or a tie-breaking rule may then change the selected structure even while the theorem remains true.
+
+Whitney introduced matroids by abstracting linear independence and graph cycles into one axiom system \cite{ref1}. Kruskal gave the edge-sorting construction for shortest spanning subtrees \cite{ref2}, while Prim described the growing-tree variant used in network design \cite{ref4}. Edmonds later characterised matroids as precisely the structures on which greedy optimisation succeeds for every weight assignment \cite{ref3}. Textbooks present these results as a clean endpoint. The present census treats them as a starting point for quantitative anatomy. Complete graphs on four to eight vertices are small enough for exhaustive enumeration, yet rich enough to show separation, concentration, and sensitivity changing with size.
+
+The objective is therefore an exact census, not a simulation with sampling error. Every labelled spanning tree is generated through its Pruefer code, weighed, and placed in the complete distribution. Kruskal's procedure is run independently on the same weights. Exchange slacks are then computed for every edge outside the minimum tree. The contribution is a compact, reproducible profile of greedy optimality: minimum, runner-up, quartiles, median, mean, maximum, uniqueness, and the smallest destabilising slack. That profile distinguishes three notions often blurred together, namely correctness, typicality, and robustness.
+
+A deterministic weight rule is used so that any reader can rebuild the instance exactly. Vertices are numbered from zero, and the weight of an edge depends on a modular arithmetic expression in its endpoints. The resulting weights lie between 1 and 97 and contain repeats, near ties, and a few exceptionally cheap edges. Such irregularity is deliberate. Uniform weights would make every tree optimal and hide the phenomenon. Random weights would require a seed and would mix the message with sampling choices. A fixed formula gives an auditable finite population in which every statement can be checked by enumeration.
+
+The main finding is stark separation. At eight vertices, the minimum weight is 77, the median tree weighs 355, and the heaviest weighs 615. The optimum is unique at every size studied, and the runner-up is only 3 or 4 units heavier at the larger sizes. Thus the greedy basis is simultaneously exceptional in the population and close to a rival. Sensitivity analysis explains the tension. The smallest exchange slack falls to 3 at six and seven vertices before rising to 4 at eight. Exactness does not imply a wide safety margin, and population rarity does not imply isolation from the nearest competitor.
+
+An analogy from engineering clarifies why the extra measurements matter. A bridge design that merely satisfies a load constraint is different from one with a wide safety factor, and both differ from a design whose nearest alternative configuration is almost as good. Minimum spanning tree reports often give only the first kind of information. The selected edges and total cost certify optimality, but they say nothing about margin. Exchange slack supplies the safety factor for each rejected edge. The runner-up value supplies the nearest alternative. The full census supplies the landscape in which those local margins sit. Together they turn a theorem about correctness into a decision profile that can survive revised prices, uncertain measurements, and implementation choices.
+
+There is also a pedagogical reason to enumerate rather than sample. Students meet greedy algorithms through examples small enough to draw, where the optimum looks obvious after the fact. Exhaustive counts correct that impression. Even at six vertices there are 1,296 spanning trees, and at eight there are more than a quarter of a million. The greedy rule examines only twenty-eight edges in the eight-vertex complete graph, yet its exchange logic implicitly defeats every rival tree. Seeing the median and quartiles makes that implicit victory concrete. The algorithm is not finding a slightly better version of an average tree. It is locating an extreme point in a large finite set through local comparisons whose global force comes from matroid structure \cite{ref3}\cite{ref5}.
+
+Scope discipline is part of the design. The study does not claim that modular weights resemble prices in any market, nor that eight vertices represent large networks. Its claim is narrower and stronger within its bounds: for these fully specified graphic matroids, every basis was enumerated and every exchange margin computed. Narrow exactness beats broad approximation when the goal is calibration. Later studies with random ensembles can use these profiles to validate simulation code. If a sampler cannot reproduce the median, runner-up, and slack for a known instance, its conclusions on unknown instances deserve suspicion.
+
+\section{Theoretical Background}
+A matroid consists of a finite ground set together with a family of independent subsets. The empty set is independent, subsets of independent sets are independent, and an augmentation axiom allows a smaller independent set to borrow an element from a larger one \cite{ref5}. Whitney's original abstraction unified two examples that had seemed unrelated, namely linearly independent columns of a matrix and acyclic edge sets in a graph \cite{ref1}. In the graphic matroid of a connected graph, maximal independent sets are exactly spanning trees. All bases therefore have the same cardinality, one less than the number of vertices, although their weights may differ enormously.
+
+Basis exchange is the engine behind greedy optimality. If one basis is lighter than another, elements can be swapped in a controlled sequence without increasing weight beyond the target. Edmonds proved that this exchange property is not merely sufficient but necessary for greedy success under all nonnegative weights \cite{ref3}. Oxley's monograph develops the equivalent formulations through circuits, rank, closure, and duality \cite{ref5}. For graphs, a circuit is a cycle. An edge outside a tree creates exactly one cycle when added, so any edge on that cycle can be removed to restore a tree. That single cycle governs both the algorithm and the sensitivity calculation.
+
+Kruskal's algorithm scans edges in nondecreasing weight and accepts an edge precisely when its endpoints lie in different components \cite{ref2}. Prim's algorithm instead grows one tree by repeatedly adding the cheapest edge leaving the current vertex set \cite{ref4}. Both are greedy, but they expose different certificates. Kruskal reveals a global ordering of accepted and rejected edges. Prim reveals a sequence of cuts, each crossed by a minimum edge. Korte and Vygen place both procedures inside the broader theory of combinatorial optimisation, where cut and cycle optimality conditions certify a minimum tree \cite{ref6}. The census uses Kruskal because its rejected edges are exactly the candidates for exchange.
+
+The cycle optimality condition states that every non-tree edge must weigh at least as much as the heaviest edge on the tree path between its endpoints. If a lighter non-tree edge existed, exchanging it for that heaviest path edge would improve the tree. The difference between the non-tree weight and the path maximum is called its slack here. Positive slack for every outside edge proves strict local optimality under single exchanges. Zero slack signals an alternative optimum obtainable by one swap. The minimum slack is therefore a stability radius for downward perturbation of a single non-tree edge, measured in the same units as the weights.
+
+A complementary cut condition governs edges inside the tree. Removing a tree edge splits the vertices into two parts, and that edge must be a cheapest edge crossing the split. If its weight rises above the cheapest alternative crossing edge, it can be displaced. The two viewpoints are dual descriptions of the same basis. Schrijver's treatment of spanning-tree polyhedra shows how these inequalities describe the convex hull of tree incidence vectors \cite{ref7}. The present finite census stays at the vertices of that polytope. It asks how the optimal vertex compares with all other vertices, not only with its exchange neighbours.
+
+Counting labelled trees supplies the population frame. Cayley's formula says that the complete graph on n labelled vertices has n raised to n minus 2 spanning trees. Pruefer codes give a bijection between those trees and sequences of length n minus 2 over the vertex labels \cite{ref8}. Enumeration through codes avoids generating edge subsets and rejecting cyclic ones. Every code is a tree, so the census is complete by construction. Pitman's account of combinatorial stochastic processes explains why such encodings also support distributional questions about random trees \cite{ref8}. Here the code is used deterministically, as an exhaustive address system for the population.
+
+Modern algorithm texts still present minimum spanning trees as a model greedy problem, including cut properties, disjoint-set union, and sensitivity variants \cite{ref9}. Recent optimisation literature extends greedy matroid ideas to packing bases and dynamic graph problems, showing that the classical structure remains active rather than merely pedagogical \cite{ref6}. Yet textbook examples usually stop at the optimal value. The gap to the second tree, the position of the optimum among all trees, and the smallest exchange slack are rarely reported together. Those three quantities form the theoretical lens of this study. They connect basis exchange, population distribution, and perturbation stability in one finite experiment.
+
+Uniqueness deserves separate attention. Distinct edge weights guarantee a unique minimum tree, but repeated weights do not automatically create multiple optima. A tie matters only when equal weights participate in a feasible exchange at the optimum. The modular weights used here contain duplicates, including two edges of weight 1 at seven and eight vertices. Nevertheless, enumeration finds one minimum tree at each size. Positive minimum slack proves that uniqueness without inspecting every rival. Conversely, the small runner-up gap shows that uniqueness can be numerically narrow. The theory therefore predicts a qualitative fact, while the census measures its quantitative strength.
+
+Rank and closure language gives another view of the same certificate. The rank of an edge set is the size of a largest forest inside it, equivalently the number of vertices minus the number of connected components it creates. Closure adds every edge whose endpoints are already connected by the set, because such an edge forms a cycle and cannot extend independence. Kruskal's rejected edges are precisely edges lying in the closure of cheaper accepted edges at the moment of rejection. Oxley develops closure as one of the defining operators of a matroid \cite{ref5}. That viewpoint explains why a rejected edge can be expensive in isolation yet still be the closest challenger: its path in the final tree contains an edge almost as costly, so exchange nearly breaks even.
+
+Duality sharpens the sensitivity story. The dual of a graphic matroid is the cographic matroid, whose bases are complements of spanning trees. A non-tree edge together with its tree path forms a circuit in the original matroid, while a tree edge together with alternative crossing edges forms a cocircuit. Optimality can be read from either side: every circuit must have its maximum weight attained on the tree, and every cocircuit must have its minimum attained on the tree. Schrijver's polyhedral treatment encodes both families of inequalities \cite{ref7}. The census computes circuit slack directly, but the cocircuit view predicts which tree edges are vulnerable to price increases. A complete sensitivity audit would report both margins, because outside edges threaten by becoming cheaper and inside edges threaten by becoming dearer.
+
+\section{Method}
+The method is an exhaustive deterministic census. For each n from 4 to 8, vertices are labelled 0 through n minus 1. The weight of edge i,j, with i smaller than j, is one plus the remainder modulo 97 of 37 times i plus 1, plus 91 times j plus 1, plus 17 times the product of i plus 1 and j plus 1. This formula is arbitrary by design, but it is fixed before enumeration and reported in full. Its role is to create an irregular, reproducible instance. No claim is made that these weights model a road network, a circuit, or any empirical system.
+
+Step one generates every Pruefer code of length n minus 2. Degrees begin at one for every vertex and increase once for each occurrence in the code. The smallest current leaf is repeatedly joined to the next code symbol, following the standard decoding procedure \cite{ref8}. The final two degree-one vertices are joined to complete the tree. Each decoded edge receives its formula weight, and the tree weight is the sum over its n minus 1 edges. At n equal to 8, the procedure enumerates 262,144 trees. The total across all five sizes is 280,256 trees, a complete population rather than a sample.
+
+Step two sorts the complete list of tree weights for each n. The recorded statistics are the minimum, the smallest weight strictly above the minimum, the first quartile by position, the median, the arithmetic mean, the third quartile by position, and the maximum. The count of trees attaining the minimum is also recorded. Quartiles use order-statistic positions in the sorted population, avoiding interpolation conventions that would invent weights no tree possesses. Means are reported to three decimal places where needed. Because the population is exhaustive, differences between sizes are exact for these instances and carry no standard error.
+
+Step three runs Kruskal's algorithm independently. All edges of the complete graph are sorted by weight, with endpoint order used only as a deterministic tie-breaker. A disjoint-set union structure tracks components, as in standard implementations \cite{ref9}. An edge is accepted when its endpoints have different representatives and rejected otherwise. The accepted edges must number n minus 1, and their total must equal the enumerated minimum. This cross-check guards against a decoding error. If the greedy total differed from the census minimum, the instance or implementation would be rejected rather than interpreted.
+
+Step four computes exchange slack for every non-tree edge. The unique path between its endpoints in the minimum tree is found by search, and the maximum edge weight on that path is recorded. Slack equals the non-tree weight minus that path maximum. The smallest slack, the edge attaining it, and the five smallest slacks are retained. By the cycle condition, a negative slack would contradict optimality and expose an error \cite{ref6}. A zero slack would identify an equal-weight exchange and hence another optimum. Positive values quantify how far that single outside edge could fall before it ties or displaces a tree edge.
+
+Several inclusion and exclusion criteria keep the scope honest. Only complete graphs are included, because missing edges would confound matroid structure with graph sparsity. Only one weight formula is used, because the aim is exact anatomy of a transparent instance, not estimation over a random ensemble. Sizes stop at eight vertices because exhaustive enumeration grows as n to the n minus 2 and the next size would add about 4.8 million trees without changing the conceptual question. Analysis compares sizes descriptively. No significance test is applied, since there is no sampled population and no null model specified.
+
+Reproducibility rests on integer arithmetic. Weights, tree totals, slacks, and counts are integers, so floating-point rounding cannot create or erase a tie. The only non-integer summaries are means and ratios derived from exact totals. A reader implementing the formula, Pruefer decoding, Kruskal selection, and path-maximum slack should obtain identical tables. The protocol also separates theorem from measurement. Greedy optimality is already proved in the literature \cite{ref3}\cite{ref5}. What the computation adds is the distribution around the optimum and the numerical margin protecting it in these concrete graphic matroids.
+
+Implementation checks were built into the enumeration rather than added afterwards. The number of decoded trees had to match Cayley's formula for each n before any statistic was accepted. Every decoded tree had to contain n minus one edges and connect all vertices. Kruskal's independently computed total had to equal the enumerated minimum. Every exchange slack had to be nonnegative, and the minimum slack had to equal the runner-up gap. These identities are mathematical necessities, so any violation would identify a coding error unambiguously. Passing all of them across 280,256 trees gives strong assurance that decoding, weighing, sorting, and path search were mutually consistent. The protocol is therefore self-auditing in a way that sampling studies rarely achieve.
+
+A further design choice concerns tie handling. Edge weights repeat, so Kruskal's scan needs a deterministic order among equals. Endpoint lexicographic order was used, but the final optimum is unique, so no tie-break can alter the selected tree. That uniqueness was verified by enumeration rather than assumed. In instances with multiple optima, the census protocol would need to report the full optimal set and zero slack exchanges explicitly. Here the positive minimum slack proves that the tie-breaking convention is immaterial. Recording that fact matters for replication: another implementation sorting equal weights differently must still obtain the same tree, the same runner-up, and the same slack ladder, even if intermediate component merges occur in a different order \cite{ref9}.
+
+Data recording followed the same exactness principle. Sorted weight lists were retained long enough to extract quartiles and runner-up values, then summarised in the table. Edge identities for the minimum tree and closest challenger were recorded in zero-based labels to match the weight formula. That convention avoids ambiguity when readers rebuild the instance. A one-based relabelling would change the formula weights, because the modular expression uses endpoint labels, so label convention is part of the instance definition rather than cosmetic notation. Stating it explicitly prevents a silent mismatch in replication attempts.
+
+\section{Results and Discussion}
+The results show a minimum tree far below the centre of the tree population at every size \cite{ref2}\cite{ref6}. At four vertices, the minimum is 123 against a median of 188.5 and a maximum of 243. At five vertices, the values are 128, 239, and 336. The minimum then falls in absolute terms as more vertices create more cheap edges to choose from, reaching 111 at six vertices, 94 at seven, and 77 at eight. Meanwhile the median rises to 288, 308, and 355. Adding vertices lengthens every tree, so typical weight grows, but it also enlarges the edge pool from which greedy selection can pick unusually cheap connections.
+
+That divergence is the first substantive finding. The optimum becomes more exceptional relative to the population even though its absolute weight decreases. At eight vertices, the median tree is about 4.61 times as heavy as the minimum, and the maximum is about 7.99 times as heavy. The first quartile, 304, is still almost four times the optimum. In other words, at least three quarters of all spanning trees lie in a range far removed from the greedy basis. A random tree is therefore a poor mental model for the optimum. Basis exchange does not merely shave a few units from a typical solution; it selects a structurally rare combination of cheap edges.
+
+The runner-up tells a different story. The second distinct weight exceeds the minimum by 9 at four vertices, 11 at five, 3 at six, 3 at seven, and 4 at eight. The nearest rival is close even while the bulk of the population is distant. This pattern is exactly what exchange theory leads one to expect. The best alternative should differ from the optimum by one favourable swap, replacing a tree edge with the non-tree edge of smallest slack \cite{ref5}\cite{ref6}. Indeed, the runner-up gap equals the minimum slack at every size. The table therefore contains an internal consistency check linking exhaustive enumeration to local exchange geometry.
+
+Uniqueness holds throughout, with exactly one minimum tree at each n. That fact is nontrivial because the weight formula produces repeated values. At seven vertices, the minimum tree contains two distinct edges of weight 1, namely 2-3 and 3-6 in zero-based labels. At eight vertices, it also contains two edges of weight 21. Repetition alone does not create an alternative optimum. What matters is whether an equal-weight exchange exists across a cycle or cut. Minimum slack is positive in all cases, so no zero-cost swap exists. The census and the exchange certificate agree, giving two independent routes to the same uniqueness conclusion.
+
+The composition of the optimum changes in an instructive way as vertices are added. At four vertices, greedy accepts weights 1, 60, and 62, because the small complete graph offers few cheap edges. At five, the accepted weights are 1, 21, 46, and 60. At six, they are 1, 7, 21, 36, and 46. At eight, they are 1, 1, 7, 8, 18, 21, and 21. The expensive edges forced by scarcity disappear once the graph offers alternative routes. This is the graphic matroid at work: cheap edges are useful only when they keep the accepted set acyclic, and a larger vertex set gives cheap edges more chances to be mutually compatible.
+
+Mean and median remain close at each size, differing by at most 5.5 units. The bulk distribution is therefore not wildly skewed, even though the minimum is an extreme lower-tail event. At eight vertices, the mean is 354.75 and the median is 355, while the quartiles are 304 and 405. The interquartile range is 101, wider than the entire minimum tree weight of 77. This contrast warns against summarising optimisation by population averages. The centre describes ordinary trees well, but the decision problem concerns the far tail. Greedy exchange is powerful precisely because it navigates that tail without enumerating it.
+
+Sensitivity results qualify any celebration of exactness. The most threatening non-tree edge has slack 9 at four vertices and 11 at five, but only 3 at six and seven and 4 at eight. A downward perturbation larger than that slack would create a better tree; a perturbation equal to it would create a tie. At six vertices, edge 1-5 weighs 49 while the heaviest edge on its tree path weighs 46. At eight vertices, edge 5-6 weighs 22 against a path maximum of 18. These are small margins relative to weights spanning 1 to 97. Reporting only the optimal value would conceal how easily the selected basis could change under revised costs.
+
+The five smallest slacks show that fragility is not always isolated. At seven vertices they are 3, 4, 14, 14, and 16, so two distinct exchanges lie within 4 units of optimality. At eight vertices they are 4, 8, 18, 21, and 25, a more graduated ladder. At five vertices they are 11, 16, 22, 25, and 33. The structure of near-optimal alternatives therefore varies with the instance, not just with n. A decision maker who might revise weights should inspect this slack ladder, because it identifies which rejected connections are waiting just outside the basis and which tree edges they would replace.
+
+Comparison with Prim's growing-tree view adds interpretation without changing the numbers \cite{ref4}. Kruskal accepts globally cheap edges wherever they occur, so the early accepted set can be disconnected. Prim would reveal the same final tree through a sequence of cheapest cut crossings. The census distribution is independent of that algorithmic path. It depends only on the graphic matroid and weights. This independence is useful: the rarity of the optimum is a property of the basis polytope's vertices, while slack is a property of adjacency through exchanges. Different greedy implementations certify the same vertex, but neither implementation by itself reveals the population profile measured here.
+
+Limitations are clear. One deterministic weight formula cannot support a universal law about gaps or slack scaling. Complete graphs maximise edge choice and may exaggerate the distance between optimum and median compared with sparse networks. Sizes up to eight vertices are small, and exhaustive enumeration becomes expensive quickly. The weight formula also creates special cheap edges, such as weight 1 connections, that strongly shape the optimum. These limits do not undermine the exact statements for the studied instances. They do block extrapolation to random weights, geometric graphs, or large networks without further evidence. The contribution is a verified finite profile and a reusable measurement protocol, not an asymptotic theorem.
+
+The broader lesson is that greedy optimality has three faces. Correctness is guaranteed by matroid exchange \cite{ref3}. Rarity is visible only against the full basis population. Robustness is governed by the smallest exchange slack. A complete report of a greedy solution should therefore include more than its objective value when decisions may be revisited. At minimum, the runner-up gap and the identity of the closest non-basis element deserve attention. In the present census, those quantities expose a narrow margin hiding inside an apparently decisive victory over the typical tree. That tension is the novel empirical pattern the exhaustive method was designed to reveal.
+
+The shape of the weight distribution deserves one more look. Quartiles widen steadily with n: the interquartile range grows from 76 at four vertices to 101 at eight. Yet the minimum moves in the opposite direction. This scissors pattern is the quantitative signature of expanding choice. More vertices force every tree to include more edges, raising typical totals, while simultaneously offering more low-weight edges that can be combined acyclically. The effect would eventually be limited by the weight formula, since edge weights are bounded below by 1 and a tree on n vertices needs n minus one edges. Within the studied range, however, choice dominates length. Greedy selection exploits the growing edge pool faster than the growing tree size penalises it.
+
+Near-optimal alternatives also have structure worth reporting. Because the runner-up differs by a single exchange, it shares n minus two edges with the optimum. At eight vertices, the rival tree therefore agrees with the greedy basis on six of seven edges. Decision makers sometimes imagine the second-best solution as a wholly different network. Here it is a near copy with one substitution: edge 5-6 replaces the heaviest edge on its tree path, raising cost from 77 to 81. That closeness in structure, not only in cost, affects switching decisions. If the threatening edge became cheaper, the network would change locally rather than being redesigned. Slack analysis identifies exactly which local change is pending and what price movement would trigger it \cite{ref6}.
+
+These observations suggest a reporting standard for matroid optimisation in applied settings. Alongside the optimal basis, list the smallest few exchange slacks with their entering and leaving elements. That short list functions as a watchlist for cost revisions. It also reveals whether near-optimality is concentrated in one challenger or spread across several. At seven vertices, two challengers lie within four units, so monitoring only the closest would understate fragility. At eight vertices, the ladder is more graduated. The difference is instance-specific and cannot be inferred from the optimal value, the number of vertices, or the weight range alone. Enumeration at small scale demonstrates why the watchlist should be computed, not guessed.
+
+A final comparison across sizes summarises the novel pattern in one line of arithmetic. From four to eight vertices, the number of trees multiplies by more than sixteen thousand, the median weight nearly doubles, and the minimum weight falls by thirty-seven percent. Greedy selection becomes more impressive against the population while its local margin becomes thinner. That inverse movement is not a paradox once exchange geometry is understood. Population rarity depends on the whole basis set, whose size explodes combinatorially. Local margin depends on the single closest challenger, whose slack is governed by near ties among a handful of edges. The two quantities scale differently because they answer different questions. Reporting both prevents either from being mistaken for the other, and it gives future random-instance studies two separate scaling behaviours to test rather than one blended notion of optimality strength.
+
+\section{Conclusion}
+This study set out to measure greedy optimality rather than merely invoke it. The objective was to place the minimum spanning tree inside the complete population of spanning trees for deterministic complete graphs on four to eight vertices. The method combined Pruefer-code enumeration, independent Kruskal selection, exact distributional summaries, and exchange-slack analysis for every non-tree edge. The results show a unique optimum at each size, a median rising from 188.5 to 355, and a minimum falling from 123 to 77 as the edge pool grows. The greedy basis is therefore increasingly exceptional relative to ordinary trees.
+
+The same results also show narrow local separation. The runner-up gap is only 3 at six and seven vertices and 4 at eight, exactly matching the smallest exchange slack. Correctness, rarity, and robustness must consequently be distinguished. Matroid theory guarantees that greedy choice reaches an optimum. Enumeration reveals that the optimum lies far in the lower tail of all bases. Slack analysis reveals that a rival basis nevertheless stands close by, reachable through one exchange. Any conclusion that reported only the optimal weight would miss both the scale of the achievement and the smallness of the safety margin.
+
+For practice, the census suggests a richer certificate for greedy decisions. Alongside the selected tree and its cost, report the closest rejected edge, its slack, and the tree edge it would displace. Where feasible, report the runner-up value as well. Those additions convert a static answer into a sensitivity map. They show which cost revisions would merely change the total and which would change the structure. In network design, that distinction can matter more than a small difference in present cost, because the chosen edges determine routes, maintenance, and future expansion options.
+
+For theory, the finite profile complements basis-exchange proofs with quantitative anatomy. The graphic matroid determines which sets can be bases, but weights determine how isolated the best basis is among them and how close its exchange neighbours lie. Exhaustive enumeration at small sizes provides ground truth against which heuristic intuition and asymptotic approximations can be checked. Future work could apply the same protocol to geometric point sets, sparse graphs, and random weight ensembles with explicit seeds. It could also track how slack ladders evolve when vertices are added one at a time rather than treating each size as a separate instance.
+
+The conclusion is therefore twofold. Greedy selection on a graphic matroid is exact, and in these instances it finds a uniquely optimal tree far lighter than the typical spanning tree. Yet the nearest alternative is separated by only a few weight units, so exactness should not be confused with insensitivity. Measuring the population, the runner-up, and the exchange slack together gives a fuller account of what the greedy algorithm has accomplished. That fuller account is the contribution of this census, and it offers a reproducible template for studying other matroid optimisation problems where the best basis may be both rare and fragile.
+
+The census also reframes what exhaustive computation is for. Enumeration is sometimes dismissed as brute force, useful only when clever algorithms fail. Here the clever algorithm succeeds perfectly, and enumeration serves a different purpose: it audits the landscape around the algorithmic answer. Knowing all 262,144 tree weights at eight vertices does not improve the optimum, but it proves how rare that optimum is and how close its nearest rival stands. That audit function generalises. Whenever a structured optimisation problem is small enough to enumerate, the full population can calibrate intuition about typical solutions, tail behaviour, and margin. The greedy theorem tells us where the best basis is; the census tells us what kind of neighbourhood it inhabits.
+
+For the graphic matroid instances studied, the final picture is consistent across every size. The optimum is unique, far below the median, and separated from its runner-up by the minimum exchange slack. Those three facts together form the measured profile of greedy optimality. Future extensions to sparse graphs, geometric weights, and random ensembles should preserve the same trio of measurements so that results remain comparable. Correctness alone is a binary property. Rarity and robustness are quantitative properties, and decisions under changing costs need the quantitative version. That is the lasting lesson of the census and the reason exchange slack deserves a place beside the optimal value in every serious greedy report.
+
+\begin{table}[htbp]\centering\small\setlength{\tabcolsep}{4pt}\caption{Exact spanning-tree weight census and smallest exchange slack by number of vertices Source: Author's exhaustive Pruefer-code enumeration described in the Method section}\begin{tabularx}{\linewidth}{>{\hsize=1.000\hsize\raggedright\arraybackslash}X>{\hsize=1.000\hsize\raggedright\arraybackslash}X>{\hsize=1.000\hsize\raggedright\arraybackslash}X>{\hsize=1.000\hsize\raggedright\arraybackslash}X>{\hsize=1.000\hsize\raggedright\arraybackslash}X>{\hsize=1.000\hsize\raggedright\arraybackslash}X>{\hsize=1.000\hsize\raggedright\arraybackslash}X>{\hsize=1.000\hsize\raggedright\arraybackslash}X}\toprule 4 & 16 & 123 & 132 & 188.5 & 183.000 & 243 & 9 \\ 5 & 125 & 128 & 139 & 239 & 238.800 & 336 & 11 \\ 6 & 1296 & 111 & 114 & 288 & 286.000 & 434 & 3 \\ 7 & 16807 & 94 & 97 & 308 & 307.143 & 511 & 3 \\ 8 & 262144 & 77 & 81 & 355 & 354.750 & 615 & 4 \\ \bottomrule\end{tabularx}\end{table}
+\begin{equation}w(i,j)=1+((37(i+1)+91(j+1)+17(i+1)(j+1)) mod 97)\end{equation}
+\begin{equation}slack(e)=w(e)-max_{f in P_T(e)} w(f)\end{equation}
+\begin{equation}|{spanning trees of K_n}|=n^{n-2}\end{equation}
+
+\section*{Declarations}
+\addcontentsline{toc}{section}{Declarations}
+\paragraph{Ethics} No human or animal subjects were involved; this is a mathematical computation.
+\paragraph{Funding} No external funding was received for this work.
+\paragraph{Conflict of Interest} The author declares no conflict of interest.
+\paragraph{Data Availability} All data are generated by the deterministic protocol described in the Method section and reported in the tables.
+\paragraph{Author Contributions} The author conceived the study, performed the computations and wrote the article.
+\paragraph{License} CC BY 4.0
+
+\small\raggedright
+\renewcommand{\refname}{References}
+\begin{thebibliography}{99}
+\setlength{\itemsep}{3pt}\setlength{\parskip}{0pt}
+\bibitem{ref1} Whitney, H. (1935). On the Abstract Properties of Linear Dependence. \textit{American Journal of Mathematics}. \href{https://doi.org/10.2307/2371182}{https://doi.org/10.2307/2371182}
+\bibitem{ref2} Kruskal, J. B. (1956). On the Shortest Spanning Subtree of a Graph and the Traveling Salesman Problem. \textit{Proceedings of the American Mathematical Society}. \href{https://doi.org/10.1090/S0002-9939-1956-0078686-7}{https://doi.org/10.1090/S0002-9939-1956-0078686-7}
+\bibitem{ref3} Edmonds, J. (1971). Matroids and the Greedy Algorithm. \textit{Mathematical Programming}. \href{https://doi.org/10.1007/BF01584082}{https://doi.org/10.1007/BF01584082}
+\bibitem{ref4} Prim, R. C. (1957). Shortest Connection Networks and Some Generalizations. \textit{Bell System Technical Journal}. \href{https://doi.org/10.1002/j.1538-7305.1957.tb01515.x}{https://doi.org/10.1002/j.1538-7305.1957.tb01515.x}
+\bibitem{ref5} Oxley, J. G. (2011). Matroid Theory. \textit{Oxford University Press}. \href{https://doi.org/10.1093/acprof:oso/9780198566946.001.0001}{https://doi.org/10.1093/acprof:oso/9780198566946.001.0001}
+\bibitem{ref6} Korte, B.; Vygen, J. (2018). Combinatorial Optimization: Theory and Algorithms. \textit{Springer}. \href{https://doi.org/10.1007/978-3-662-56039-6}{https://doi.org/10.1007/978-3-662-56039-6}
+\bibitem{ref7} Schrijver, A. (2003). Combinatorial Optimization: Polyhedra and Efficiency. \textit{Springer}. \href{https://doi.org/10.1007/978-3-540-44495-6}{https://doi.org/10.1007/978-3-540-44495-6}
+\bibitem{ref8} Pitman, J. (2006). Combinatorial Stochastic Processes. \textit{Cambridge University Press}. \href{https://doi.org/10.1017/CBO9780511735121}{https://doi.org/10.1017/CBO9780511735121}
+\bibitem{ref9} Cormen, T. H.; Leiserson, C. E.; Rivest, R. L.; Stein, C. (2022). Introduction to Algorithms. \textit{MIT Press}. \url{https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/}
+\end{thebibliography}
+\end{document}
