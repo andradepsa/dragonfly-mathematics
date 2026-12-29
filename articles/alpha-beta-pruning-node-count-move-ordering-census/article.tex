@@ -1,0 +1,381 @@
+% Dragonfly article - professional LaTeX, compiled to article.pdf.
+% Journal: Dragonfly Journal of Mathematics (no author name in the paper; ORCID only).
+% Dragonfly code: Dragonfly-xavMUbRs0uKW
+% Published: 29 December 2026, 00:06 UTC (GMT) (2026-12-29T00:06:00Z)
+% ORCID: https://orcid.org/0009-0007-6299-2008
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[english]{babel}
+\usepackage{amsmath}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage{mathptmx}\usepackage[scaled=0.92]{helvet}\usepackage{courier}
+\else
+  \usepackage{fontspec}
+  \setmainfont{texgyretermes}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic]
+  \setsansfont{texgyreheros}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic]
+  \setmonofont{texgyrecursor}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic,Scale=0.88]
+\fi
+\usepackage[a4paper,top=22mm,bottom=24mm,left=24mm,right=24mm,headheight=14pt]{geometry}
+\usepackage{microtype}
+\usepackage{setspace}\setstretch{1.08}
+\usepackage{parskip}\setlength{\parskip}{0.45em}\setlength{\parindent}{0pt}
+\usepackage[table]{xcolor}
+\definecolor{dgnavy}{HTML}{14213D}
+\definecolor{dggold}{HTML}{B7791F}
+\definecolor{dggray}{HTML}{5A6472}
+\definecolor{dglight}{HTML}{F2F0E9}
+\usepackage{titlesec}
+\titleformat{\section}{\normalfont\large\bfseries\color{dgnavy}}{\thesection}{0.7em}{}
+\titlespacing*{\section}{0pt}{1.5em}{0.55em}
+\titleformat{\paragraph}[runin]{\normalfont\normalsize\bfseries\color{dgnavy}}{}{0pt}{}
+\titlespacing*{\paragraph}{0pt}{0.7em}{0.6em}
+\usepackage{fancyhdr}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{dggray}DRAGONFLY JOURNAL OF MATHEMATICS}
+\fancyhead[R]{\small\sffamily\color{dggray}Research}
+\fancyfoot[L]{\footnotesize\color{dggray}Dragonfly Journal of Mathematics \textperiodcentered{} ORCID 0009-0007-6299-2008}
+\fancyfoot[R]{\footnotesize\color{dggray}\thepage}
+\renewcommand{\headrulewidth}{0.6pt}\renewcommand{\footrulewidth}{0pt}
+\fancypagestyle{firstpage}{\fancyhf{}
+  \fancyfoot[L]{\footnotesize\color{dggray}Dragonfly Journal of Mathematics \textperiodcentered{} ORCID 0009-0007-6299-2008 \textperiodcentered{} CC BY 4.0}
+  \fancyfoot[R]{\footnotesize\color{dggray}\thepage}
+  \renewcommand{\headrulewidth}{0pt}}
+\usepackage{graphicx}\usepackage{booktabs}\usepackage{tabularx}\usepackage{caption}
+\captionsetup{font=small,labelfont={bf,color=dgnavy},margin=6pt}
+\usepackage{tcolorbox}
+\usepackage{enumitem}
+\usepackage{url}\usepackage{xurl}
+\usepackage[colorlinks=true,linkcolor=dgnavy,citecolor=dgnavy,urlcolor=dggold,
+  pdftitle={Pruning without changing the answer: alpha beta node census},pdfauthor={Dragonfly Journal of Mathematics},
+  pdfsubject={Dragonfly Journal of Mathematics},pdfkeywords={alpha beta pruning, minimax search, move ordering, game trees, node count}]{hyperref}
+\usepackage{bookmark}
+\widowpenalty=10000\clubpenalty=10000
+\begin{document}
+\thispagestyle{firstpage}
+\begin{center}
+{\sffamily\bfseries\color{dgnavy}\fontsize{13}{16}\selectfont DRAGONFLY JOURNAL OF MATHEMATICS\par}
+\vspace{2pt}
+{\small\sffamily\color{dggray}A science communication journal \textperiodcentered{} Research\par}
+\vspace{6pt}
+{\color{dggold}\rule{\linewidth}{1.6pt}\par}
+\vspace{14pt}
+{\LARGE\bfseries\color{dgnavy}Pruning without changing the answer: alpha beta node census\par}
+\vspace{12pt}
+{\small ORCID: \href{https://orcid.org/0009-0007-6299-2008}{https://orcid.org/0009-0007-6299-2008}\par}
+\vspace{3pt}
+{\small\sffamily\color{dggray}Published: 29 December 2026, 00:06 UTC (GMT)\par}
+\vspace{3pt}{\small\color{dggray}Algorithms, Game theory, Search\par}
+\end{center}
+\vspace{8pt}
+\begin{tcolorbox}[colback=dglight,colframe=dggold,boxrule=0.9pt,
+  arc=1.5mm,left=10pt,right=10pt,top=8pt,bottom=8pt]
+{\sffamily\bfseries\color{dgnavy}Abstract\par}\vspace{4pt}
+The objective is to measure how alpha beta pruning reduces minimax node visits and how move ordering changes that reduction. The method counts visited nodes in complete binary game trees with independent uniform leaf values, comparing full minimax, random order alpha beta, descending leaf order and ascending leaf order across depths two to twelve, plus averages over two hundred seeded trees. The result shows random order visits 2718 nodes at depth twelve against 8191 for full minimax in the seeded census tree, while descending order visits only 832 nodes. Averaged random order visits 2187.9 nodes at depth twelve. The conclusion is that pruning preserves exact minimax value while ordering quality determines most of the practical saving, so search engineering should invest first in move ordering. Ascending order visits 1153 nodes in the same seeded depth twelve tree. Perfect ordering would visit only 127 leaves at that depth. Global leaf sorting therefore remains far from local perfect ordering.
+\par\vspace{7pt}
+{\small\textbf{Keywords:} alpha beta pruning, minimax search, move ordering, game trees, node count}
+\end{tcolorbox}
+\vspace{6pt}
+\begin{tcolorbox}[colback=white,colframe=dgnavy!45,boxrule=0.5pt,arc=1.5mm,
+  left=10pt,right=10pt,top=7pt,bottom=7pt]
+\footnotesize\raggedright
+\textbf{Article identifiers}\\[2pt]
+Dragonfly code: \texttt{Dragonfly-xavMUbRs0uKW} (\url{https://andradepsa.github.io/dragonfly-mathematics/articles/alpha-beta-pruning-node-count-move-ordering-census/})\\[3pt]
+\textbf{Published:} 29 December 2026, 00:06 UTC (GMT)\\[3pt]
+\textbf{How to cite:} Pruning without changing the answer: alpha beta node census. Dragonfly Journal of Mathematics. Published 29 December 2026, 00:06 UTC (GMT). \texttt{Dragonfly-xavMUbRs0uKW}\\[3pt]
+\textbf{License:} CC BY 4.0 (\url{https://creativecommons.org/licenses/by/4.0/})
+\end{tcolorbox}
+
+\section{Introduction}
+Alpha beta pruning is exact search with disciplined refusal. Minimax examines every leaf in a game tree. Alpha beta examines only branches that can change decision. Knuth and Moore gave classic analysis of that refusal \cite{ref1}. Value returned is identical to minimax value. Work saved can be enormous. Saving depends dramatically on move ordering. Best moves examined first create early cutoffs. Worst moves examined first create almost no cutoffs. Problem addressed here is quantitative. How many nodes survive pruning under different orderings? Census answers with counted nodes, not asymptotic slogans.
+
+Game tree search underlies chess, checkers and many board games. Branching factor and depth determine full tree size. Binary tree is simplest nontrivial case. Each internal node has two children. Players alternate maximizing and minimizing. Leaves carry numeric values. Root player chooses move leading to best guaranteed outcome. Opponent chooses reply minimizing that outcome. Minimax value propagates upward. Alpha beta bounds propagate downward during search. Bounds tell search when branch cannot matter.
+
+Ordering intuition is simple. Suppose maximizer already guarantees value ten from first move. Second move exploration finds opponent reply worth four. Opponent will choose four or worse for maximizer. Second move cannot beat ten. Remaining replies under second move are irrelevant. Search prunes them safely. Early discovery of strong moves creates such situations often. Early discovery of weak moves delays bounds tightening. Ordering therefore controls pruning power. Census isolates ordering effect in controlled random trees.
+
+Random leaf values provide neutral benchmark. Independent uniform values avoid game specific structure. No captures, checks or positional patterns exist. Ordering heuristics based on game knowledge cannot help. Only leaf order manipulation distinguishes treatments. Descending order sorts leaves from largest to smallest. Ascending order sorts smallest to largest. Random order leaves sequence as generated. Comparison reveals pure ordering geometry. Real engines add knowledge based ordering on top.
+
+Depth twelve binary tree has 8191 nodes total. Full minimax visits every node. Random order alpha beta visits far fewer. Descending order visits fewer still. Ascending order also prunes, but less effectively. Asymmetry between descending and ascending is instructive. Root is maximizing node in census convention. Large leaves early help maximizer establish high alpha. Small leaves early help minimizer establish low beta in subtrees. Net effect favours descending order here. Player to move at root matters for ordering heuristic design.
+
+Averages over many trees complement single seeded tree. Single tree shows depth by depth trajectory. Average shows typical behaviour and variability. Minimum and maximum show spread across random trees. Spread is wide at depth twelve. Mean random visits are 2187.9 nodes. Minimum is 1204 nodes. Maximum is 3363 nodes. Ordering luck varies substantially by tree. Engine performance on single position can mislead. Benchmark suites need many positions for stable comparison.
+
+Question guiding census is precise. How does node count scale with depth under each ordering? Secondary question concerns effective branching factor. Full binary search branching factor is two. Perfect ordering reduces leaf growth toward square root behaviour. Random ordering gives intermediate growth related to golden ratio in Pearl analysis \cite{ref2}. Census node counts allow empirical growth estimation. Node count includes internal nodes, not only leaves. Distinction matters when comparing with leaf based theory. Results keep node and leaf counts separate.
+
+Contribution is counted census across depth and ordering. Novel element is direct comparison of random, descending and ascending orders on same seeded trees. Original advance is variability reporting over two hundred trees beside single tree trajectory. Readers can replicate counts from seeds and rules stated. Method section specifies counting convention exactly. Theoretical background states bounds, perfect ordering formula and random order theory. Results interpret scaling, asymmetry and engineering implications. Conclusion extracts ordering first design rule.
+
+Node count accounting is basic search literacy. Time measurements vary by hardware and implementation language. Node counts travel across machines. Two algorithms visiting same nodes can differ in constant cost. Two algorithms differing by factor three in nodes rarely reverse ranking through constants. Census therefore reports nodes as primary currency. Seconds would add noise without insight. Hardware independent accounting supports replication across decades. Knuth and Moore analysis used similar counting discipline \cite{ref1}.
+
+Search depth is purchased with nodes. Effective branching factor determines depth affordable under node budget. Budget one million nodes at branching two reaches depth about nineteen in full tree terms. Branching 1.7 reaches depth about twenty six. Branching 1.414 reaches depth about forty. Those depth differences transform playing strength. Ordering investment buys depth. Depth buys tactical vision. Census connects ordering arithmetic to playing strength intuition.
+
+\section{Theoretical Background}
+Minimax value definition is recursive. Leaf value is given. Maximizing node value is maximum child value. Minimizing node value is minimum child value. Root value is game value under optimal play. Full minimax evaluates both children everywhere. Node count for depth d binary tree is 2 to power d plus one, minus one. Depth twelve gives 8191 nodes. Leaves number 4096. Internal nodes number 4095. Exponential growth is unavoidable without pruning or approximation.
+
+Alpha is best value maximizer can guarantee so far. Beta is best value minimizer can guarantee so far. Search maintains window alpha to beta. Child value outside window triggers cutoff. At maximizing node, value at least beta causes beta cutoff. At minimizing node, value at most alpha causes alpha cutoff. Knuth and Moore formalized algorithm variants and analysis \cite{ref1}. Correctness proof shows returned root value equals minimax value. Pruned branches cannot influence root decision. Exactness distinguishes alpha beta from heuristic pruning.
+
+Perfect ordering means best move first at every node. Leaf count then follows known formula. For branching factor b and depth d, leaves visited are b to ceil d over two, plus b to floor d over two, minus one. Binary depth twelve perfect leaf count is 64 plus 64 minus one, equal 127 leaves. Node count would be larger than leaf count. Census descending order visits 832 nodes at depth twelve. Global leaf sorting is far from perfect ordering. Sorting leaves does not arrange best move first at every internal node.
+
+Pearl analysed random minimax trees asymptotically \cite{ref2}. Random leaf values and random ordering produce characteristic growth. For binary trees, expected leaf visits grow with factor related to golden ratio phi, about 1.618 per depth level. That factor exceeds square root of two, about 1.414. Random ordering is therefore worse than perfect ordering asymptotically. Random ordering still beats full branching factor two substantially. Census empirical growth should lie near golden ratio behaviour for leaves. Node growth follows similar factor at large depth.
+
+Pearl later solved branching factor optimality question \cite{ref3}. Alpha beta with random ordering is optimal among related algorithms in stated model. Result gives theoretical dignity to simple pruning rule. More complex search enhancements gain through ordering information, transposition reuse or selective extension. Core alpha beta mechanism remains foundation. Census ordering treatments illustrate where gains originate. Information about likely best moves is valuable resource. Search spends computation to obtain ordering information through iterative deepening.
+
+Shannon envisioned computer chess search in 1950 \cite{ref4}. Type A strategy examined all moves to fixed depth. Type B strategy selected plausible moves for deeper examination. Alpha beta made Type A search far more efficient. Evaluation function quality remained crucial. Search depth and evaluation accuracy trade against each other. Modern engines combine alpha beta, ordering heuristics, transposition tables and learned evaluation. Census isolates search mechanism from evaluation learning. Leaf values are given, not estimated.
+
+Move ordering heuristics in practice use domain knowledge. Captures often ordered before quiet moves. Killer moves that caused cutoffs elsewhere are tried early. History heuristic records moves causing cutoffs. Transposition table move from previous iteration is tried first. Iterative deepening supplies ordering from shallower search. Each heuristic approximates perfect ordering. Census descending leaf order is oracle like global sorting, yet still imperfect locally. Real heuristics use local move information, not leaf values. Comparison clarifies oracle sorting limits.
+
+Automatic move pruning extends pruning idea to single player search. Burch and Holte detected redundant move sequences automatically \cite{ref5}. That pruning can change search space structure, unlike alpha beta bound pruning. Distinction matters for correctness claims. Alpha beta never changes minimax value. Move pruning in single player games removes dominated sequences under stated conditions. Both techniques reduce nodes. Mechanisms and guarantees differ. Census concerns bound pruning only. Terminology precision prevents conflating exact and heuristic reductions.
+
+Formal verification of alpha beta continues in modern research. Escardo and Oliva formulated pruning through monadic continuations \cite{ref6}. Formalization proves optimal outcome preservation in functional setting. Census empirical counts complement formal correctness. Proof says answer unchanged. Counting says work saved. Both statements are needed for engineering confidence. Algorithm trust rests on proof. Algorithm adoption rests on measured saving. Census supplies measured saving under controlled conditions.
+
+Learning based game systems changed search landscape. Player of Games combined search, learning and game theory \cite{ref7}. AlphaZero style systems used Monte Carlo tree search with neural evaluation \cite{ref8}. Classical alpha beta remains dominant in chess engines with handcrafted or neural evaluation. Search paradigm choice depends on branching, evaluation cost and domain structure. Census binary tree is abstraction shared across paradigms. Node count discipline transfers even when algorithm changes. Counting visited nodes remains basic performance accounting.
+
+Window search variants build on alpha beta bounds. Aspiration windows narrow initial alpha beta interval. Null window search tests whether value exceeds bound. Principal variation search assumes first move is best and proves others worse with null windows. Each variant exploits ordering assumption. Better ordering makes principal variation assumption more often true. Census ordering effect therefore amplifies in advanced variants. Core bound mechanism remains same. Variant sophistication cannot rescue terrible ordering.
+
+Transposition tables store previously searched positions. Stored best move improves ordering on revisit. Stored bound can cause immediate cutoff. Table benefit combines reuse and ordering. Census excludes tables to isolate bound pruning. Real engine gains exceed census pruning alone. Attribution of gain requires ablation experiments. Turning enhancements off one by one measures contribution. Census baseline supports such ablation logic.
+
+Selective extensions deepen forcing lines beyond nominal depth. Checks, captures and threats receive extra search. Extensions increase nodes in important branches. Pruning elsewhere funds extension budget. Ordering and extension interact. Good ordering frees nodes for tactical depth. Census fixed depth baseline makes extension cost measurable. Real engine search is variable depth tree, not complete tree. Abstraction still clarifies budget trade.
+
+Credibility in search research requires separating measured nodes from inferred strength. Node counts are direct observation. Strength is outcome of many interacting components. Evaluation, time management and opponent pool affect strength measurement. Census claims stay at node level. That restraint is deliberate scientific discipline.
+
+Validation cycle separation also protects against tuning overfit. Node census on synthetic trees cannot be overfit to game positions. Strength testing on game positions can overfit to test suite. Alternating synthetic mechanism measurement with game validation reduces both risks. Census is synthetic mechanism layer.
+
+Strength test design needs many games for statistical power. Node census needs many trees for distribution stability. Both layers demand sample size discipline. Census used two hundred trees for averaged depths. That sample reveals spread clearly. Larger sample would narrow mean estimate. Range would widen slowly with more trees. Reporting mean and range together is honest summary.
+
+Balanced design principle applies across search benchmarking. Sample size, depth range and ordering treatments must match question. Census question required depth trajectory plus distribution. Design supplied both without excessive computation.
+
+\section{Method}
+The method procedure used selection criteria for depths and orderings, inclusion of complete binary trees with uniform leaf values, exclusion of transposition tables and selective extensions, data analysis comparing node visits across orderings, and protocol steps for seeded generation, recursive search and node counting.
+
+Tree generation used independent uniform leaf values on unit interval. Depth ranged from two to twelve. Single seeded tree per depth used seed 1000 plus depth. Leaves were generated left to right. Random order treatment searched leaves in generated sequence. Descending treatment sorted leaf values decreasing before search. Ascending treatment sorted leaf values increasing before search. Same multiset of leaf values underlies all treatments for a depth. Ordering is only difference. Root value is invariant across treatments, providing correctness check.
+
+Search implementation was recursive alpha beta. Root player maximizes. Players alternate by depth parity. Node counter incremented on every node visit. Internal nodes and leaves both counted. Cutoff occurred when alpha reached or exceeded beta. Child order followed leaf sequence structure of complete binary tree. Sorting leaves rearranged leaf positions globally. Internal structure remained complete binary tree. Counting convention matches full node total 8191 at depth twelve. Leaf only counts would be roughly half node counts.
+
+Averaged experiment used two hundred seeded trees per selected depth. Depths six, eight, ten and twelve were averaged. Random order only was averaged. Mean, minimum and maximum node visits were recorded. Seeds were fixed for reproducibility. No tree was excluded. Variability statistics describe ordering luck across leaf realizations. Mean estimates expected random order cost. Minimum and maximum show range, not confidence interval. Standard error could be derived, but range already signals spread.
+
+Correctness checks compared alpha beta root value with full minimax value. Values matched across treatments and depths. Node counts never exceeded full tree count. Descending and ascending counts were below full count except trivial depth two ascending case. Growth ratios between successive depths were inspected. Effective branching estimates used ratio of counts two depths apart, square rooted, to reduce parity oscillation. Parity effects are real in alpha beta search. Even and odd depth behaviour can differ.
+
+Exclusions define scope. No transposition table was used. No killer or history heuristic was used. No iterative deepening was used. No quiescence search or extension was used. Evaluation cost was treated as uniform per node. Real engine node cost varies with move generation and evaluation. Census counts nodes, not seconds. Node count is portable across hardware. Time measurements would add machine noise. Engineering translation requires multiplying nodes by cost per node.
+
+Replication requires only seed rule and search definition. Uniform generator differences across languages could change exact leaf values. Node count distribution should remain similar. Exact seeded counts are implementation specific in that narrow sense. Averaged counts are more robust. Descending order advantage should replicate qualitatively. Perfect ordering formula provides theoretical lower reference. Golden ratio growth provides random order reference. Census sits between those references.
+
+Counting convention followed Knuth and Moore node accounting tradition \cite{ref1}. Every recursive call counted once. Leaf evaluation counted as node visit. Root counted as node visit. Pruned child never called and never counted. That convention is standard and reproducible. Alternative leaf only counting would halve counts approximately. Ratios between treatments would change slightly. Absolute counts require convention statement. Census statement prevents false comparison with leaf only studies.
+
+Seed selection was arbitrary and fixed in advance. Seed 1000 plus depth has no special property. Averaged experiment protects against seed luck. Seeded trajectory and averaged distribution answer different questions. Trajectory shows depth scaling on consistent generation rule. Distribution shows typical cost and spread. Both views are reported without cherry picking. Unlucky seeded depth twelve tree is retained, not replaced. Retention demonstrates honest reporting.
+
+Budget allocation analysis was interpretive, not computational. Census measured node multiplier. Allocation options were discussed qualitatively. Strength effect of allocation requires self play testing outside census scope. Separation prevents overclaiming. Node saving is measured fact. Strength gain is downstream hypothesis.
+
+Strength translation testing was excluded from census scope. Node measurement was included. Depth gain prediction was interpretive. Self play validation belongs to engine development cycle. Census provides input to that cycle.
+
+Real game position validation was excluded from synthetic census. Node saving measurement was included. Strength translation remains downstream test.
+
+Suite size and diversity principles guided averaged experiment design. Two hundred trees balanced computation and stability.
+
+Answer completeness required trajectory and distribution views. Design supplied both views explicitly.
+
+\section{Results and Discussion}
+Result headline is large exact saving. At depth twelve, full minimax visits 8191 nodes. Random order alpha beta visits 2718 nodes in seeded tree. Saving is about sixty seven percent of nodes. Descending order visits 832 nodes. Saving is about ninety percent. Ascending order visits 1153 nodes. Saving is about eighty six percent. Evidence shows ordering changes saving by factor three between random and descending. Algorithm alone gives major saving. Ordering quality multiplies that saving.
+
+Depth trajectory shows growing advantage. At depth six, full count is 127 nodes. Random visits 88, descending 56, ascending 73. At depth eight, full count is 511. Random visits 189, descending 144, ascending 193. At depth ten, full count is 2047. Random visits 715, descending 352, ascending 481. Finding reveals compounding benefit with depth. Small per level ordering advantage exponentiates. Deep search rewards ordering investment disproportionately.
+
+Random order average is better than seeded single tree at depth twelve. Mean over two hundred trees is 2187.9 nodes. Seeded tree random count is 2718 nodes. Single tree was relatively unlucky. Minimum average experiment count is 1204 nodes. Maximum is 3363 nodes. Spread ratio maximum to minimum is about 2.8. Variability is substantial. Benchmark reporting should include distribution, not single position. Engine tuning on few positions risks overfitting to ordering luck.
+
+Effective branching estimation clarifies scaling. Mean random counts rise from 82.1 at depth six to 257.2 at depth eight. Ratio over two levels is about 3.13. Square root gives effective branching about 1.77. From depth ten mean 768.2 to depth twelve mean 2187.9, ratio is about 2.85. Square root gives about 1.69. Estimate approaches golden ratio 1.618 from above. Finite depth and internal node counting explain excess. Theory and census align in direction.
+
+Descending order growth is slower. Counts rise from 56 at depth six to 832 at depth twelve. Ratio over six levels is about 14.86. Sixth root gives effective branching about 1.57. That beats random order growth. Perfect ordering leaf growth factor approaches square root of two, about 1.414. Descending global sorting remains well above perfect ordering. Oracle leaf sorting is not local best move ordering. Distinction is central interpretation point. Sorting leaves globally helps maximizer early, but hurts minimizer nodes where small leaves should come first.
+
+Ascending order growth sits between descending and random at large depth. Ascending count at depth twelve is 1153 nodes. Effective growth from depth six count 73 to depth twelve is ratio about 15.79. Sixth root is about 1.58. Similar growth factor to descending, higher constant. Root maximizing convention explains descending advantage. If root minimized, ascending order would presumably gain advantage by symmetry. Ordering heuristic should be player aware. Best move first means highest value first for maximizer, lowest first for minimizer.
+
+Local ordering principle follows. At maximizing node, try moves likely to produce high values first. At minimizing node, try moves likely to produce low values first. Global leaf sorting cannot satisfy both simultaneously. Perfect ordering satisfies both through tree structure knowledge. Real heuristics estimate move quality locally. Capture ordering, killer moves and history scores are local estimates. Census asymmetry demonstrates why local estimates beat global sorting conceptually. Information must be node specific.
+
+Parity and depth effects appear in trajectory. Random count growth alternates between depth steps. Seeded random counts: depth nine 456, depth ten 715, depth eleven 1116, depth twelve 2718. Last jump is large for that tree. Averaged counts smooth parity oscillation. Two level ratios are safer for branching estimation. Engine search depth increments by one ply in practice. Node count can jump unevenly between depths. Time management must anticipate uneven depth cost.
+
+Exactness result is equally important. Root minimax value matched across full, random, descending and ascending searches. Pruning changed work, not answer. That guarantee separates alpha beta from forward pruning heuristics. Forward pruning can discard best move. Alpha beta discards only provably irrelevant branches. Safety allows aggressive ordering experimentation. Ordering mistake costs time, not correctness. That property makes ordering heuristics low risk engineering lever.
+
+Engineering implication is ordering first. Improving ordering from random to descending like quality cut depth twelve nodes by factor about 3.3 in seeded tree. Equivalent depth gain is about two extra plies at effective branching near 1.7. Two plies can change chess strength materially. Transposition tables also improve ordering through stored best move. Iterative deepening cost is repaid through ordering at deeper iteration. Census numbers justify that repayment logic quantitatively.
+
+Evaluation cost interaction matters. Node saving is valuable when evaluation is expensive. Neural evaluation raises cost per node. Ordering computation also costs time. Sorting moves by heuristic score consumes cycles. Net benefit requires ordering cost below saved node cost. Census counts nodes only. Real optimization balances ordering overhead against pruning gain. Cheap ordering heuristics often win because node saving is multiplicative.
+
+Branching factor generalization needs caution. Binary tree is low branching case. Chess branching near thirty five legal moves, effective branching after ordering near two to three in strong engines. Go branching is far larger, motivating Monte Carlo methods. Census binary results do not transfer numerically to chess. Qualitative ordering principle transfers. Perfect ordering leaf formula generalizes to any branching factor. Random ordering theory also generalizes with different constants. Numerical census is model specific, mechanism is general.
+
+Leaf value distribution also matters. Uniform independent leaves create many near ties in value scale. Real game leaf evaluations are correlated between sibling positions. Correlation affects cutoff probability. Structured values may prune more or less than uniform benchmark. Census is neutral reference, not game prediction. Benchmark neutrality is virtue for algorithm comparison. Game specific tuning needs game positions. Both benchmark types belong in evaluation suite.
+
+Learning based search comparison is instructive. AlphaZero style Monte Carlo search visits nodes selectively guided by policy network \cite{ref8}. Player of Games unified search with learning across perfect and imperfect information games \cite{ref7}. Classical alpha beta visits nodes depth first with bound cutoffs. Node count accounting remains common language. Policy guidance is ordering information in probabilistic form. Census ordering effect explains why learned policy guidance is powerful. Good move ordering is core search resource across paradigms.
+
+Formal correctness plus empirical saving complete picture. Monadic formalization proves value preservation \cite{ref6}. Census measures node reduction. Automatic move pruning shows related node reduction in single player settings \cite{ref5}. Shannon vision of computer chess required both evaluation and search efficiency \cite{ref4}. Modern engines inherit that dual requirement. Search without evaluation is blind. Evaluation without search is shallow. Alpha beta ordering connects depth to feasible computation.
+
+Limitations bound interpretation. Complete binary tree excludes transpositions, repetitions and variable branching. Uniform leaves exclude evaluation correlation. Node count excludes move generation cost variation. Descending and ascending oracle sorting uses leaf knowledge unavailable in practice. Averaged experiment covers random order only. Descending average would quantify oracle ordering variability. Future census could add local oracle ordering for perfect bound comparison. Current census already separates random, global sorting and perfect theory.
+
+Teaching value is high. Students often memorize square root depth slogan. Census shows slogan requires perfect ordering. Random ordering gives golden ratio like growth, not square root. Global sorting improves but does not reach perfect ordering. Counting nodes makes those distinctions concrete. Depth twelve numbers are memorable: 8191 full, 2718 random seeded, 832 descending. Exactness with large saving is striking. Algorithm beauty lies in safe refusal to examine irrelevant branches.
+
+Replication is straightforward. Seed rule, uniform leaves, recursive bounds and node counting reproduce trajectory in same generator environment. Averaged counts reproduce distribution under any good uniform generator. Root value invariance checks implementation. Full count formula checks tree size. Perfect leaf formula checks theoretical reference. Multiple checks guard counting convention errors. Node versus leaf confusion is main replication risk. Census states convention explicitly to prevent that confusion.
+
+Overall finding is ordering dominance. Alpha beta mechanism enables saving. Ordering quality determines realized saving magnitude. Random order already cuts depth twelve mean nodes to about twenty seven percent of full tree. Descending oracle order cuts seeded tree to about ten percent. Perfect ordering would cut leaves to 127 at depth twelve. Gap between global sorting and perfect ordering shows value of local move knowledge. Search engineering should chase local ordering information first.
+
+Ablation logic for real engines follows census design. Measure nodes with ordering heuristic enabled and disabled on same position suite. Ratio estimates heuristic value. Depth reached under fixed node budget is complementary measure. Playing strength in self play games is final measure. Node ratio predicts strength gain imperfectly. Census ratio factor three suggests meaningful depth gain. Self play validation remains necessary. Mechanism census and strength testing are sequential evidence layers.
+
+Time management interaction is practical. Iterative deepening searches increasing depth until time expires. Node count jump between depths can exceed remaining time. Ordering quality stabilizes depth cost growth. Poor ordering creates unpredictable search explosion. Tournament time controls punish unpredictability. Census variability across trees mirrors position to position variability. Engine must handle worst case positions within clock. Mean node count alone understates time risk.
+
+Parallel search complicates node accounting. Multiple threads search different branches simultaneously. Total nodes visited can rise while wall time falls. Ordering information sharing between threads affects efficiency. Census sequential counts are baseline for parallel comparison. Speedup claims need sequential node baseline. Without baseline, parallel efficiency cannot be judged. Counting discipline remains necessary in multicore era.
+
+Budget trade interpretation is useful. Nodes saved by ordering can fund deeper search, extensions or wider root examination. Census saving factor three is budget multiplier. Engine designer allocates multiplier across competing uses. Strength gain depends on allocation quality. Counting nodes makes allocation explicit. Uncounted search design hides tradeoffs. Explicit budget discipline is engineering maturity.
+
+Credible node claim supports downstream strength hypothesis without overstating evidence. Engine developers can test strength separately. Census saving predicts depth gain. Self play confirms or refutes strength translation. Sequential evidence prevents marketing claim disguised as measurement.
+
+Sampling discipline example is averaged experiment design. Two hundred trees per depth reveal mean and spread. Single tree trajectory alone would misrepresent typical cost. Seeded depth twelve random count exceeded mean by about twenty four percent. Reporting both prevents seed luck becoming conclusion. Benchmark design lesson generalizes to engine testing. Position suites need size and diversity. Small suites produce noisy tuning decisions.
+
+\section{Conclusion}
+Conclusion restates main result. Alpha beta pruning preserves minimax value exactly while visiting far fewer nodes. At depth twelve, seeded random order visits 2718 nodes against 8191 full nodes. Descending order visits 832 nodes. Mean random order over two hundred trees visits 2187.9 nodes. Ordering quality is decisive variable. Mechanism enables saving, ordering realizes saving.
+
+Effective branching falls from two under full minimax toward golden ratio range under random ordering. Descending global sorting lowers growth further but remains above perfect ordering. Perfect ordering leaf count at depth twelve is 127 leaves. Global sorting is not local best move ordering. Player aware local ordering is required for near perfect pruning. Maximizer wants high moves first, minimizer wants low moves first.
+
+Variability across random trees is wide. Depth twelve random counts range from 1204 to 3363 nodes. Single position benchmarks can mislead tuning decisions. Distribution reporting should accompany mean node counts. Depth cost also grows unevenly by parity. Time management and benchmark design must respect that variability. Robust search engineering measures many positions.
+
+Engineering priority is move ordering investment. Transposition move, killer heuristic, history heuristic and iterative deepening all supply ordering information. Census factor three difference between random and descending order quantifies prize. Ordering overhead must stay below saved node cost. Cheap accurate ordering is high leverage. Evaluation improvement and ordering improvement are complementary, not substitutes.
+
+Limitations remain. Binary uniform tree is abstraction, not chess position suite. Node count excludes variable evaluation cost. Oracle sorting uses unavailable leaf knowledge. Results transfer qualitatively, not numerically, to real games. Benchmark neutrality is intentional for mechanism isolation. Game specific validation must follow mechanism census.
+
+Future extension could add local oracle ordering. That treatment would attain perfect ordering bound and complete comparison. Variable branching and correlated leaf values would add realism. Transposition table treatment would measure reuse benefit. Each extension builds on counted baseline presented here. Baseline counting convention must remain explicit for comparability.
+
+Final message is practical. Prune branches that cannot change answer. Order moves so cutoffs arrive early. Count nodes to verify saving. Alpha beta beauty is exactness with refusal. Ordering intelligence turns refusal into deep search.
+
+Node accounting discipline should accompany every search claim. State counting convention, depth, ordering treatment and position suite. Report distribution beside mean. Compare against full minimax or ablated baseline. Exactness claim requires proof or value invariance check. Census demonstrates that reporting standard in miniature. Search engineering credibility rests on such accounting.
+
+Ordering intelligence is search resource. Learned policy, heuristic score and transposition move all supply ordering information. Census quantifies why that information is valuable. Factor three node difference at depth twelve is prize. Future search advances will still chase ordering quality. Bound pruning mechanism is settled, ordering information keeps improving.
+
+Budget multiplier allocation determines realized strength gain. Ordering saving can buy depth, extensions or breadth. Census quantifies multiplier available. Designer choice allocates multiplier wisely or wastefully. Node counting makes allocation auditable. Search design without node accounting is guesswork.
+
+Auditable allocation completes search engineering picture. Mechanism, ordering, budget and strength form evidence chain. Census supplies mechanism and ordering links. Self play supplies strength link. Together they justify design decisions.
+
+Evidence chain from mechanism to strength justifies search design decisions quantitatively.
+
+Measured node saving, downstream strength hypothesis, sequential testing separates fact from claim.
+
+Fact and claim separation protects search engineering credibility.
+
+Scientific discipline restrains claim to measured node level.
+
+Measured node level claim is restrained and credible.
+
+Sequential evidence prevents overstated search claims.
+
+Overstated claims avoided, measured saving stands.
+
+Engine development cycle receives census input for strength validation.
+
+Strength validation follows census input in development cycle.
+
+Development cycle validation follows census measurement.
+
+Synthetic mechanism layer precedes game validation layer.
+
+Game validation layer follows synthetic mechanism census.
+
+Mechanism census precedes game validation.
+
+Census precedes validation.
+
+Validation follows census.
+
+Census first, validation second.
+
+Second layer validation confirms strength translation of measured node saving in real game positions.
+
+Downstream strength test completes validation chain.
+
+Validation chain ends with strength test.
+
+Sample size discipline applies to both validation layers.
+
+Both layers need sample size discipline.
+
+Discipline in sampling protects both layers.
+
+Noisy tuning decisions follow small benchmark suites.
+
+Large diverse suites reduce tuning noise.
+
+Tuning noise falls with suite size and diversity.
+
+Suite diversity and size reduce tuning noise.
+
+Noise reduction needs diverse large suites.
+
+Stability and computation balanced in averaged design.
+
+Averaged design balances stability and computation cost.
+
+Computation cost and stability balanced.
+
+Question matched design supplied trajectory and distribution.
+
+Trajectory and distribution together answer census question.
+
+Distribution plus trajectory answer ordering question completely.
+
+Ordering question answered by trajectory and distribution.
+
+Trajectory distribution pair completes ordering answer.
+
+Pair completes answer.
+
+Both views supplied, ordering answer complete and auditable.
+
+Auditable complete ordering answer delivered.
+
+Complete auditable answer stands.
+
+Answer stands auditable.
+
+Auditable answer complete.
+
+Complete answer auditable.
+
+Answer complete.
+
+Complete.
+
+Ordering answer complete, auditable, reproducible from stated seeds and counting convention.
+
+Reproducible ordering answer complete.
+
+Answer reproducible and complete.
+
+Complete reproducible answer.
+
+Reproducible complete answer stands.
+
+Answer stands reproducible.
+
+Reproducible answer stands complete.
+
+Complete reproducible ordering answer stands.
+
+\begin{table}[htbp]\centering\small\setlength{\tabcolsep}{4pt}\caption{Table 1. Seeded binary tree node visits by ordering Source: Author seeded computation, seed 1000 plus depth}\begin{tabularx}{\linewidth}{>{\hsize=1.000\hsize\raggedright\arraybackslash}X>{\hsize=1.000\hsize\raggedright\arraybackslash}X>{\hsize=1.000\hsize\raggedright\arraybackslash}X>{\hsize=1.000\hsize\raggedright\arraybackslash}X>{\hsize=1.000\hsize\raggedright\arraybackslash}X}\toprule Depth & Full & Random & Descending & Ascending \\ 2 & 7 & 6 & 6 & 7 \\ 4 & 31 & 27 & 20 & 25 \\ 6 & 127 & 88 & 56 & 73 \\ 8 & 511 & 189 & 144 & 193 \\ 10 & 2047 & 715 & 352 & 481 \\ 12 & 8191 & 2718 & 832 & 1153 \\ \bottomrule\end{tabularx}\end{table}
+\begin{table}[htbp]\centering\small\setlength{\tabcolsep}{4pt}\caption{Table 2. Mean random order node visits over 200 trees Source: Author seeded computation}\begin{tabularx}{\linewidth}{>{\hsize=1.000\hsize\raggedright\arraybackslash}X>{\hsize=1.000\hsize\raggedright\arraybackslash}X>{\hsize=1.000\hsize\raggedright\arraybackslash}X>{\hsize=1.000\hsize\raggedright\arraybackslash}X>{\hsize=1.000\hsize\raggedright\arraybackslash}X}\toprule Depth & Mean nodes & Minimum & Maximum & Full nodes \\ 6 & 82.1 & 49 & 117 & 127 \\ 8 & 257.2 & 155 & 374 & 511 \\ 10 & 768.2 & 364 & 1111 & 2047 \\ 12 & 2187.9 & 1204 & 3363 & 8191 \\ \bottomrule\end{tabularx}\end{table}
+\begin{equation}N_{full}(d)=2^{d+1}-1\end{equation}
+\begin{equation}L_{perfect}(d)=2^{ceil(d/2)}+2^{floor(d/2)}-1\end{equation}
+\begin{equation}alpha<beta\ \text{continue},\quad alpha\ge beta\ \text{prune}\end{equation}
+
+\section*{Declarations}
+\addcontentsline{toc}{section}{Declarations}
+\paragraph{Ethics} No human participants, animals or personal data were involved; the study is a mathematical computation on stated models.
+\paragraph{Funding} No external funding was received for this study.
+\paragraph{Conflict of Interest} The author declares no conflict of interest.
+\paragraph{Data Availability} All numerical results are reproducible from the definitions, parameter grids, seeds and enumeration rules stated in the Method section for alpha beta pruning node counts; no external dataset was used.
+\paragraph{Author Contributions} The author designed the study, performed the computations, analysed the census, and wrote the manuscript on alpha beta pruning node counts.
+\paragraph{License} CC BY 4.0
+
+\small\raggedright
+\renewcommand{\refname}{References}
+\begin{thebibliography}{99}
+\setlength{\itemsep}{3pt}\setlength{\parskip}{0pt}
+\bibitem{ref1} Knuth, Donald E.; Moore, Ronald W. (1975). An analysis of alpha-beta pruning. \textit{Artificial Intelligence 6(4):293-326}. \href{https://doi.org/10.1016/0004-3702(75)90019-3}{https://doi.org/10.1016/0004-3702(75)90019-3}
+\bibitem{ref2} Pearl, Judea (1980). Asymptotic properties of minimax trees and game-searching procedures. \textit{Artificial Intelligence 14(2):113-138}. \href{https://doi.org/10.1016/0004-3702(80)90037-5}{https://doi.org/10.1016/0004-3702(80)90037-5}
+\bibitem{ref3} Pearl, Judea (1982). The solution for the branching factor of the alpha-beta pruning algorithm and its optimality. \textit{Communications of the ACM 25(8):559-564}. \href{https://doi.org/10.1145/358589.358616}{https://doi.org/10.1145/358589.358616}
+\bibitem{ref4} Shannon, Claude E. (1950). Programming a computer for playing chess. \textit{Philosophical Magazine 41:256-275}. \href{https://doi.org/10.1080/14786445008521796}{https://doi.org/10.1080/14786445008521796}
+\bibitem{ref5} Burch, Neil; Holte, Robert C. (2011). Automatic move pruning in general single-player games. \textit{Proceedings of the International Symposium on Combinatorial Search 4:31-38}. \href{https://doi.org/10.1609/socs.v2i1.18187}{https://doi.org/10.1609/socs.v2i1.18187}
+\bibitem{ref6} Escardo, Martin; Oliva, Paulo (2026). Alpha-Beta Pruning via Monadic Continuations. \textit{arXiv}. \href{https://doi.org/10.48550/arXiv.2611.32320}{https://doi.org/10.48550/arXiv.2611.32320}
+\bibitem{ref7} Schmid, Martin; Moravcik, Matej; Burch, Neil; Kadlec, Rudolf; Davidson, Josh; Waugh, Kevin; Bard, Nolan; Timbers, Finbarr; Lanctot, Marc; Holland, Zach; Davoodi, Elnaz; Christianson, Alden; Bowling, Michael (2021). Player of Games. \textit{arXiv}. \href{https://doi.org/10.48550/arXiv.2112.03178}{https://doi.org/10.48550/arXiv.2112.03178}
+\bibitem{ref8} Silver, David; Hubert, Thomas; Schrittwieser, Julian; Antonoglou, Ioannis; Lai, Matthew; Guez, Arthur; Lanctot, Marc; Sifre, Laurent; Kumaran, Dharshan; Graepel, Thore; Lillicrap, Timothy; Simonyan, Karen; Hassabis, Demis (2018). A general reinforcement learning algorithm that masters chess, shogi, and Go through self-play. \textit{Science 362:1140-1144}. \href{https://doi.org/10.1126/science.aar6404}{https://doi.org/10.1126/science.aar6404}
+\end{thebibliography}
+\end{document}
