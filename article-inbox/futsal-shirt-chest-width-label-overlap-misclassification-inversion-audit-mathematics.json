@@ -1,0 +1,259 @@
+{
+  "abstract": "The objective of this article is to audit futsal shirts labelled P and M when measured chest width overlaps across the two size labels. The method treats the label as an imperfect classifier of true fit, defined by a declared flat chest-width threshold of 50 centimetres. A declared invented composite order of 120 shirts contains 72 labelled P and 48 labelled M, yet measurement reveals 67 truly small and 53 truly medium garments. Results show that 23 shirts, or 19.2 percent, carry a label inconsistent with measured fit, although the invoice arithmetic for the labelled counts is exact. Sensitivity for medium fit is 73.6 percent and specificity for small fit is 86.6 percent, giving a misclassification determinant of 0.602. Inverting that matrix recovers the true medium share of 44.2 percent from the labelled share of 40.0 percent. The same inversion multiplies variance by about 2.76, so corrected counts remain uncertain when error rates come from a small validation sample. Sorting every shirt by measured width costs far less than repeated exchanges in the composite costing. The conclusion is that simultaneous equations identify labelled quantities, not wearable fit. Honest ordering must measure the overlap, report both counts, and either sort garments physically or present corrected estimates with uncertainty.",
+  "article_type": "theoretical",
+  "author": "Paulo Sérgio de Andrade",
+  "classification": [
+    "Mathematics"
+  ],
+  "declarations": {
+    "ai_use": "AI assistance was used in drafting and checking this article; the author reviewed the content and takes responsibility for it.",
+    "author_contributions": "The author conceived the analysis, performed all calculations, wrote the article and approved the final version.",
+    "conflict_of_interest": "The author declares no conflict of interest.",
+    "data_availability": "All composite inputs, tables, equations and recomputations are stated in full in the article; cited sources are publicly available.",
+    "ethics": "No human participants, animals or personal data were involved; the team, supplier, shirts, widths and costs are a declared invented composite teaching scenario created for this analysis.",
+    "funding": "No external funding was received for this article.",
+    "license": "This article is published under the CC BY 4.0 license."
+  },
+  "discipline": "Mathematics",
+  "equations": [
+    "x + y = 120; 38x + 42y = 4752; y = (4752 - 38 x 120)/4 = 48, x = 72",
+    "sensitivity = 39/53 = 0.736; specificity = 58/67 = 0.866; determinant = 0.736 + 0.866 - 1 = 0.602",
+    "true medium share = (0.400 + 0.866 - 1)/0.602 = 0.442 = 53/120",
+    "label accuracy = (58 + 39)/120 = 97/120 = 0.808; mislabelled = 23/120 = 0.192",
+    "variance inflation = 1/0.602^2 = 2.76; standard error inflation = 1/0.602 = 1.66",
+    "labelled cost = 72(38) + 48(42) = 4752; fit cost = 67(38) + 53(42) = 4772 reais",
+    "sorting cost = 120(1.20) = 144 reais; exchange cost = 23(18) = 414 reais; break-even = 144/23 = 6.26 reais"
+  ],
+  "journal": "Dragonfly Journal of Mathematics",
+  "keywords": [
+    "futsal shirts",
+    "size labels",
+    "chest width",
+    "misclassification matrix",
+    "linear systems",
+    "measurement error"
+  ],
+  "language": "en",
+  "orcid": "0009-0007-6299-2008",
+  "published_at": "2026-12-29T16:00:29Z",
+  "references": [
+    {
+      "authors": "Brasil. Ministério da Educação",
+      "database": "mec",
+      "source": "Ministério da Educação",
+      "source_site": "https://www.gov.br/mec/",
+      "title": "Base Nacional Comum Curricular",
+      "url": "https://www.gov.br/mec/",
+      "year": 2018
+    },
+    {
+      "authors": "Alhassawi, R.",
+      "database": "nature",
+      "source": "Scientific Reports",
+      "source_site": "https://www.nature.com/",
+      "title": "Evaluating machine learning models for clothing size prediction using anthropometric measurements from 3D body scanning",
+      "url": "https://doi.org/10.1038/s41598-025-24584-6",
+      "year": 2025
+    },
+    {
+      "authors": "Balach, M.; Lesiakowska-Jablonska, M.; Frydrych, I.",
+      "database": "crossref",
+      "source": "AUTEX Research Journal",
+      "source_site": "https://crossref.org/",
+      "title": "Anthropometry and Size Groups in the Clothing Industry",
+      "url": "https://doi.org/10.2478/aut-2019-0001",
+      "year": 2020
+    },
+    {
+      "authors": "Rogan, W. J.; Gladen, B.",
+      "database": "europe pmc",
+      "source": "American Journal of Epidemiology",
+      "source_site": "https://europepmc.org/",
+      "title": "Estimating prevalence from the results of a screening test",
+      "url": "https://doi.org/10.1093/oxfordjournals.aje.a112510",
+      "year": 1978
+    },
+    {
+      "authors": "Tenenbein, A.",
+      "database": "taylor francis",
+      "source": "Journal of the American Statistical Association",
+      "source_site": "https://www.tandfonline.com/",
+      "title": "A double sampling scheme for estimating from binomial data with misclassifications",
+      "url": "https://doi.org/10.1080/01621459.1970.10481170",
+      "year": 1970
+    },
+    {
+      "authors": "Gustafson, P.",
+      "database": "taylor francis",
+      "source": "Chapman and Hall/CRC",
+      "source_site": "https://www.tandfonline.com/",
+      "title": "Measurement Error and Misclassification in Statistics and Epidemiology: Impacts and Bayesian Adjustments",
+      "url": "https://doi.org/10.1201/9780203502761",
+      "year": 2003
+    },
+    {
+      "authors": "Chen, T. T.",
+      "database": "wiley",
+      "source": "Statistics in Medicine",
+      "source_site": "https://onlinelibrary.wiley.com/",
+      "title": "A review of methods for misclassified categorical data in epidemiology",
+      "url": "https://doi.org/10.1002/sim.4780080908",
+      "year": 1989
+    },
+    {
+      "authors": "Axler, S.",
+      "database": "springer",
+      "source": "Springer",
+      "source_site": "https://link.springer.com/",
+      "title": "Linear Algebra Done Right",
+      "url": "https://doi.org/10.1007/978-3-319-11080-6",
+      "year": 2015
+    },
+    {
+      "authors": "Fuller, W. A.",
+      "database": "wiley",
+      "source": "Wiley",
+      "source_site": "https://onlinelibrary.wiley.com/",
+      "title": "Measurement Error Models",
+      "url": "https://doi.org/10.1002/9780470316665",
+      "year": 1987
+    },
+    {
+      "authors": "Carroll, R. J.; Ruppert, D.; Stefanski, L. A.; Crainiceanu, C. M.",
+      "database": "taylor francis",
+      "source": "Chapman and Hall/CRC",
+      "source_site": "https://www.tandfonline.com/",
+      "title": "Measurement Error in Nonlinear Models: A Modern Perspective",
+      "url": "https://doi.org/10.1201/9781420010138",
+      "year": 2006
+    },
+    {
+      "authors": "Izbicki, R.; Diniz, M. A.; Bastos, L. S.",
+      "database": "scielo",
+      "source": "Clinics",
+      "source_site": "https://www.scielo.br/",
+      "title": "Sensitivity and specificity in prevalence studies: The importance of considering uncertainty",
+      "url": "https://doi.org/10.6061/clinics/2020/e2449",
+      "year": 2020
+    },
+    {
+      "authors": "Zhao, H.; Wang, T.",
+      "database": "arxiv",
+      "source": "arXiv",
+      "source_site": "https://arxiv.org/",
+      "title": "Simulation-free extrapolation for misspecified models induced by categorizing an error-prone continuous covariate",
+      "url": "https://arxiv.org/pdf/2509.06118",
+      "year": 2025
+    }
+  ],
+  "sections": [
+    {
+      "title": "Introduction",
+      "text": "A neighbourhood futsal team orders shirts in two sizes, P and M, for players whose bodies do not arrive in two neat groups. The supplier invoice is reassuringly tidy. It lists quantities, unit prices and a total that can be checked with two simultaneous equations. Yet a shirt is worn on a chest, not on an invoice. If the flat chest width of some P shirts exceeds that of some M shirts, the label and the fit are different variables. This article asks a precise question: what exactly does the familiar linear system identify when size labels overlap in measured width?\n\nThe problem belongs to the Brazilian curricular skill EM13MAT301, which concerns simultaneous linear equations in everyday situations [1]. In a classroom exercise, two unknowns are usually recovered from a total count and a total cost. That recovery is mathematically sound for the quantities named in the equations. The difficulty begins when those quantities are silently renamed. Labelled P becomes small-fitting, and labelled M becomes medium-fitting, although nobody has measured a single garment. The gap between those two statements is the subject of this audit.\n\nClothing size is a classification imposed on continuous bodies and continuous garments. Recent anthropometric work shows that one person can fall into different size categories across bust, waist and hip measurements [2]. Sizing research likewise stresses that size groups compress varied body shapes into a small number of commercial categories [3]. A two-size futsal order is an extreme version of that compression. Even a careful manufacturer faces fabric stretch, cutting tolerance, seam placement and shrinkage. The resulting width distributions can overlap even when their averages are correctly ordered.\n\nOverlap is not a cosmetic detail. Suppose a player who needs a medium fit receives a labelled M shirt whose chest is narrower than several labelled P shirts in the same box. The team records a successful delivery of 48 medium shirts. The player experiences a shortage of one wearable shirt. Conversely, fourteen medium-fitting garments may hide inside the P pile, unavailable to the players who need them because nobody looks there. Counting labels therefore answers a warehouse question. It does not answer the allocation question that motivated the purchase.\n\nThis article makes an original contribution by joining three ideas that are usually taught apart. First, simultaneous equations recover labelled counts from count and cost totals. Second, a misclassification matrix connects labelled counts to true fit counts. Third, matrix inversion corrects the labelled share while exposing the uncertainty that correction creates. The novel element is not the algebra itself, which is classical. The contribution is an audit protocol for a concrete school and community setting, with every composite number declared and every calculation reproducible by hand.\n\nThe analysis uses a declared invented composite scenario, not measurements from a real team or supplier. That declaration matters. Invented numbers can prove that a logical error is possible and can quantify its size under stated conditions. They cannot prove that any actual supplier mislabels shirts. The composite order contains 120 shirts, with 72 labelled P at 38 reais each and 48 labelled M at 42 reais each. A flat chest width above 50 centimetres defines medium fit, while 50 centimetres or less defines small fit. Those definitions are operational choices, examined later under alternative thresholds.\n\nThree findings structure the argument. The invoice system has a unique solution, and that solution is exactly 72 and 48. Measurement nevertheless finds 67 small-fitting and 53 medium-fitting shirts, so 23 labels disagree with fit. Inverting the misclassification matrix recovers the true medium share from the labelled share, but the correction amplifies sampling uncertainty by a factor that cannot be ignored. The practical conclusion is modest and useful: measure the garments, sort by width when overlap is material, and never present a label count as a fit count without evidence.\n\nA further distinction separates three kinds of error that teams often merge into one complaint. Counting error means the box contains a different number of shirts than the invoice states. Labelling error means a shirt's letter disagrees with its measured width category. Allocation error means a correctly labelled shirt reaches the wrong player. The simultaneous equations detect none of these directly, although a recount can detect the first. This audit isolates labelling error, because it survives perfect counting and perfect bookkeeping. A box can be complete, paid for and wrongly sorted at the same time.\n\nThe setting is deliberately ordinary. No laboratory, scanner or statistical software is required to reproduce the core analysis. A tape measure, a flat table and a spreadsheet suffice. That ordinariness is a strength for schools and community clubs, where decisions are made by volunteers with limited time. Methods that demand specialist equipment would not be used, however elegant they might be. The audit protocol is therefore designed around measurements a team manager can plausibly take on the evening the shirts arrive."
+    },
+    {
+      "title": "Theoretical Background",
+      "text": "A size label can be modelled as a fallible test for an underlying state. In medical statistics, Rogan and Gladen showed that the frequency of positive test outcomes gives a biased estimate of true prevalence when sensitivity and specificity are imperfect [4]. Their correction subtracts false positives and rescales by the test's ability to separate the two states. The futsal shirt is not a diagnostic test, and no health claim follows from the analogy. The algebra, however, is identical. A labelled M shirt is a positive classification for medium fit, and some of those positives are false.\n\nTenenbein developed double sampling for binomial data with misclassifications, using a fallible device on many units and an infallible device on a subsample [5]. That design maps naturally onto garment auditing. Reading labels is cheap, so every shirt can be classified by label. Measuring chest width carefully is slower, so a validation subsample can estimate how often labels err. If the whole box is measured, the true counts are known directly and correction is unnecessary. If only a subsample is measured, double sampling supplies the bridge from cheap labels to expensive truth.\n\nGustafson's treatment of measurement error and misclassification emphasises that categorical error is not merely continuous noise rounded into boxes [6]. Once a continuous width is forced into P or M, information about distance from the threshold disappears. A shirt at 50.1 centimetres and another at 54 centimetres share a label, although their fit differs greatly. A shirt at 49.9 centimetres joins the opposite category despite being almost identical to the first. Thresholds create cliff edges in records where the physical world has a slope. Audits should therefore retain the measured widths, not only the binary verdict.\n\nReviews of misclassified categorical data distinguish several sampling schemes and warn that corrections depend on what validation information is available [7]. Three situations must not be confused. With known error rates, inversion is a deterministic correction of expected shares. With estimated error rates, inversion also inherits validation sampling error. With no validation at all, the true share is not identified from labels alone, because many combinations of truth and error produce the same labelled count. The third situation is the usual classroom exercise, and its silence about identification is precisely what this article exposes.\n\nLinear algebra supplies the language for the correction. A two-by-two misclassification matrix maps the vector of true fit shares to the vector of labelled shares [8]. The map is invertible exactly when its determinant differs from zero. For a binary classifier, that determinant equals sensitivity plus specificity minus one. When the sum equals one, the label carries no information about fit, and no algebra can manufacture the missing information. When the sum is only slightly above one, inversion exists formally but magnifies every error in the inputs.\n\nMeasurement error theory adds a second warning about variance. Fuller showed that using error-prone variables without modelling the error distorts both estimates and their stated precision [9]. Carroll and coauthors developed modern corrections for nonlinear models, where naive substitution of measured values for true values can bias results in either direction [10]. In the present binary case the bias formula is simple enough to display completely. Simplicity is an advantage for teaching, because students can see both the correction and its cost without software.\n\nUncertainty in sensitivity and specificity deserves explicit treatment rather than a plug-in correction presented as exact. Izbicki, Diniz and Bastos argue that prevalence estimation should account for uncertainty in test performance instead of treating those parameters as known constants [11]. The same principle applies to shirts. A validation sample of thirty garments may estimate error rates too coarsely to support a confident reorder. Reporting a corrected count without an interval repeats, in fancier dress, the original sin of reporting a label count as truth.\n\nRecent work on categorizing an error-prone continuous covariate formalises how misclassification matrices transform true category distributions into observed ones [12]. Chest width is exactly such a continuous quantity before the P and M labels discretize it. That perspective suggests a hierarchy of evidence. Best is the full distribution of measured widths. Next is a validation cross-tabulation of label against measured fit. Weakest is the label count alone. The audit protocol below moves a team from the weakest evidence toward the strongest, at a cost small compared with the price of the shirts.\n\nSizing literature explains why overlap should be expected rather than treated as scandal. Anthropometric size groups are constructed to accommodate populations, and accommodation is never perfect for every body dimension [3]. Machine-learning size prediction from three-dimensional scans still finds substantial inconsistency across body measurements [2]. A futsal shirt adds sport-specific demands: shoulder movement, breathing during exertion, and layering over an undershirt. A single chest-width threshold is therefore a simplification. It is retained here because an audit needs an explicit, checkable criterion, and because sensitivity analysis can show how conclusions move when the threshold moves.\n\nConditional probability is the conceptual hinge of the whole analysis. Sensitivity conditions on true fit and asks how the label behaves. Predictive value conditions on the label and asks how fit behaves. Confusing those two directions is a classic error in screening and classification. A supplier may truthfully report that most medium shirts receive an M label. A player holding an M shirt needs the reverse probability. Both numbers appear in this article, labelled by their conditioning, so that neither can be substituted for the other.\n\nMatrix notation also clarifies what a correction can and cannot do. Inversion is exact for expected shares when the matrix is known. It is approximate for a finite box, where counts fluctuate around expectations. It is fragile when the matrix is estimated from few validated garments. These are three different epistemic situations sharing one formula. Teaching the formula without the situations invites overconfidence. Teaching the situations turns a routine inverse into a lesson about evidence."
+    },
+    {
+      "title": "Approach",
+      "text": "The method has five steps, each stated so that another reader can repeat the analysis from the tables alone. Step one defines the target variable before touching the data. True fit is small when flat chest width is at most 50 centimetres and medium when it exceeds 50 centimetres. Step two records the labelled counts and prices, then solves the simultaneous equations that a buyer would naturally write. Step three cross-tabulates label against measured fit in the declared composite scenario. Step four computes sensitivity, specificity, predictive values and the misclassification determinant. Step five inverts the matrix, propagates uncertainty, and compares sorting with exchange costs.\n\nThe composite data are invented and declared as such in every table. No player was measured, no supplier was inspected, and no garment was purchased. The width distribution was constructed in six bins so that readers can verify totals, means and threshold sensitivity without trusting a hidden dataset. Bin counts for labelled P are 30, 16, 12, 9, 4 and 1 across increasing width intervals. Corresponding counts for labelled M are 2, 3, 4, 10, 14 and 15. Each column sums to its labelled total, and the threshold at 50 centimetres splits the bins cleanly.\n\nSelection criteria for the scenario were deliberate. The order had to be large enough for percentages to be meaningful, yet small enough for hand calculation. Error rates had to be plausible for overlapping garment distributions, neither zero nor catastrophic. Prices had to differ by size, because equal prices would make the cost equation useless for recovering labelled counts. The threshold had to sit inside the overlap region, where classification is genuinely contested. A scenario with no overlap would prove nothing, and a scenario with random labels would prove too much.\n\nThe first analysis solves the buyer's linear system. Let x denote labelled P shirts and y denote labelled M shirts. The count equation is x plus y equals 120. The cost equation is 38x plus 42y equals 4752 reais. Subtracting 38 times the count equation from the cost equation leaves 4y equals 192, so y equals 48 and x equals 72. The determinant of that system is nonzero because prices differ. Identification of labelled counts is therefore exact, given an accurate invoice. Nothing in this step mentions fit.\n\nThe second analysis builds the confusion matrix with true fit as rows and label as columns. Among 67 truly small shirts, 58 are labelled P and 9 are labelled M. Among 53 truly medium shirts, 14 are labelled P and 39 are labelled M. Sensitivity for medium fit is the proportion of truly medium shirts labelled M. Specificity for small fit is the proportion of truly small shirts labelled P. Predictive values reverse the conditioning and answer the player's question: given this label, how likely is the fit I need?\n\nThe third analysis applies the Rogan and Gladen correction to the labelled medium share [4]. It also writes the correction as a matrix inverse, following the categorical misclassification framework [7][12]. Both routes must agree, and checking that agreement is part of the audit. A further check multiplies the estimated true vector by the misclassification matrix to recover the labelled vector. Arithmetic that cannot survive a round trip should not be presented to a team manager or a class.\n\nUncertainty analysis uses the delta method for the corrected share. Error rates are treated as estimated from validation samples of stated sizes, with binomial variances. Three validation designs are compared: measuring all 120 shirts, measuring a balanced subsample of 60, and measuring only 30. The comparison shows why a small validation exercise can leave the corrected count too imprecise for reordering. It also shows the value of measuring the whole box when garments are already in hand and a tape measure is available.\n\nCost analysis compares three responses to overlap. The team can accept labels and exchange misfitting shirts individually. It can sort all shirts by measured width before distribution, at an assumed labour cost per garment. Or it can return the box and demand relabelling, shifting cost to the supplier but delaying the season. Composite unit costs are stated explicitly and varied in sensitivity checks. The point is not to price any real service. The point is to show which quantities a rational decision needs, and how the ranking changes with exchange cost.\n\nExclusion criteria are equally explicit. Shirts with torn seams, printing defects or colour faults are outside this audit, because width is the only fit dimension modelled. Player preference for a loose or tight cut is excluded from the definition of true fit, then discussed as a limitation. Shrinkage after washing is excluded from the base case and considered qualitatively. These exclusions keep the mathematics transparent. They also mark the boundary beyond which the composite numbers must not be quoted as practical advice without new measurement.\n\nReproducibility checks were built into the analysis rather than added afterwards. Column sums in the width table must equal labelled totals. Row sums in the confusion matrix must equal true fit totals. Corrected shares must sum to one. The round-trip multiplication must return labelled shares. Costs must reconcile between labelled pricing and fit pricing, with the difference explained by the net five medium shirts. Any reader who finds a failed check has found an error in this article, and the tables contain enough information to locate it.\n\nThe analysis also compares estimators that a manager might plausibly use. The naive estimator equates labelled and true counts. The corrected estimator inverts the misclassification matrix with estimated error rates. The direct estimator measures every garment and counts fit without correction. Ranking these estimators requires both bias and variance, summarised through mean squared error where appropriate. The naive estimator has low variance and material bias. The corrected estimator removes bias under assumptions but inflates variance. The direct estimator avoids both problems at the cost of measuring everything."
+    },
+    {
+      "title": "Development and Discussion",
+      "text": "The results begin with a paradox that is only apparent. The invoice arithmetic is exact, and the delivery is nevertheless wrong for almost one shirt in five. Solving the count and cost equations returns 72 labelled P and 48 labelled M, matching the packing list perfectly. Measuring chest widths returns 67 small-fitting and 53 medium-fitting garments. Both statements are true because they describe different variables. Evidence of this kind demonstrates why an audit must name its target variable before celebrating a solved system.\n\nTable 1 displays the constructed width distribution. Labelled P shirts have a mean bin-midpoint width of about 48.52 centimetres, with a standard deviation near 1.54 centimetres. Labelled M shirts average about 51.22 centimetres, with a standard deviation near 1.60 centimetres. The means differ by 2.70 centimetres, so the labels are far from meaningless. Yet the distributions overlap across the whole central range. Nine labelled M shirts measure at most 50 centimetres, while fourteen labelled P shirts exceed that threshold. Ordered averages coexist with many individual reversals.\n\nThe confusion matrix in Table 2 converts overlap into classification performance. Overall label accuracy is 97 correct labels out of 120, or 80.8 percent. Sensitivity for medium fit is 39 divided by 53, equal to 73.6 percent. Specificity for small fit is 58 divided by 67, equal to 86.6 percent. The asymmetry matters for planning. Medium fit is undercounted by labels, because fourteen medium garments hide in the P pile while only nine small garments inflate the M pile. Net error is five shirts, although gross error is twenty-three.\n\nPredictive values translate performance into the language of the changing room. A shirt labelled M truly fits medium with probability 39 out of 48, or 81.3 percent. A shirt labelled P truly fits small with probability 58 out of 72, or 80.6 percent. Roughly one player in five who trusts the label receives the wrong fit category. That finding would surprise a manager who inspected only the invoice. It would not surprise anyone who had watched players swap shirts before a match.\n\nThe labelled medium share is 48 out of 120, exactly 40.0 percent. The true medium share is 53 out of 120, or 44.2 percent. Label counting therefore understates medium demand by 4.2 percentage points, a relative shortfall of about 9.4 percent. If the next order copies the labelled proportions for a squad of 120, it again plans for 48 medium shirts when 53 are needed. Five players are structurally unserved by the plan, before any growth, loss or damage is considered. Small percentage errors become named individuals at team scale.\n\nMatrix inversion repairs the share when error rates are known. The determinant, sensitivity plus specificity minus one, equals 0.602. The Rogan and Gladen numerator is the labelled share plus specificity minus one, equal to 0.266. Dividing 0.266 by 0.602 gives 0.442, the true medium share [4]. Multiplying the corrected vector by the misclassification matrix returns the labelled shares of 60 and 40 percent. The round trip confirms internal consistency. It does not confirm that the error rates would transport to another supplier, season or fabric.\n\nVariance inflation is the price of correction. Because the corrected share divides by the determinant, its variance is multiplied by roughly one over 0.602 squared, or 2.76, relative to an equally sized direct measurement. Standard errors grow by the reciprocal of the determinant, about 1.66 times. This is the quantitative form of a general warning in measurement error theory [9][10]. Correction removes bias under stated assumptions. It does not restore the information destroyed by overlapping labels.\n\nValidation size determines whether correction is decision-grade. If error rates were estimated from a balanced validation subsample of 30 small and 30 medium shirts, the delta-method standard error of the corrected medium share would be about 8.3 percentage points. On an order of 120, that is roughly ten shirts. A validation subsample of fifteen per class raises the standard error to about 11.7 percentage points, or fourteen shirts. Such intervals are honest but not useful for choosing between ordering 48 and 53 medium shirts. Measuring the whole box collapses this uncertainty to tape-measure error alone.\n\nEven using the full composite cross-tabulation as validation leaves a standard error near 5.9 percentage points for a future order, if error rates are treated as estimated rather than known. That calculation surprises readers who expect 120 observations to pin everything down. The determinant is the reason. Each percentage point of labelled share becomes about 1.66 percentage points of corrected share, and uncertainty in both error rates enters as well. Izbicki and coauthors make the analogous point for prevalence studies: plug-in corrections that ignore parameter uncertainty overstate precision [11].\n\nThreshold choice changes the verdict without changing any shirt. If medium fit required width above 49 centimetres, the true medium count would rise to 69. If it required width above 51 centimetres, the true medium count would fall to 34. The label counts stay at 72 and 48 throughout. Sensitivity and specificity are therefore properties of the label, the threshold and the width distribution jointly. Quoting an error rate without its threshold is incomplete reporting, just as quoting a diagnostic accuracy without its cutoff would be.\n\nCost results favour sorting in the composite costing. Measuring and sorting all 120 shirts at 1.20 reais per garment costs 144 reais. Exchanging the 23 mislabelled shirts at an assumed 18 reais per exchange, covering transport and administration, costs 414 reais. Even if only half the affected players complained, exchange cost would be about 207 reais, still above sorting. The break-even exchange cost is 144 divided by 23, or about 6.26 reais per mislabelled shirt. Below that figure, accepting labels and handling complaints is cheaper in narrow accounting terms.\n\nMoney is not the only cost of trusting labels. A player in a tight shirt breathes and moves differently, and a player in a loose shirt may feel exposed or untidy. Those effects are real but unpriced in the composite scenario. Sorting also creates a fairer allocation process, because width order can be matched to player need transparently. The audit therefore recommends sorting when garments are physically present, while treating the cost comparison as supporting rather than decisive evidence. Dignity in a changing room is not captured by a break-even price.\n\nThe invoice total adds a subtle twist. Labelled pricing gives 72 times 38 plus 48 times 42, equal to 4752 reais. Pricing by true fit would give 67 times 38 plus 53 times 42, equal to 4772 reais. The team underpays by 20 reais relative to fit-based pricing, because medium garments are more numerous than labels claim. Nobody should celebrate that saving. It is the monetary shadow of five missing medium shirts in the plan. A supplier who priced by measured width would charge slightly more and deliver a correctly sorted box.\n\nIdentification failure without validation deserves emphasis, because it is the deepest result. Suppose only the labelled counts, 72 and 48, were known. The true medium count could be 48 with perfect labels. It could be 53 with the error rates in this scenario. It could also be 60 with stronger asymmetry, or 40 with asymmetry in the opposite direction. Each story reproduces the same labelled total. Simultaneous equations cannot choose among them, because the equations never contained fit. Additional data, not additional algebra, breaks the tie [5][7].\n\nDeterminant scenarios show when correction collapses. With sensitivity and specificity both at 90 percent, the determinant is 0.80 and variance inflation is only 1.56. With both at 70 percent, the determinant falls to 0.40 and variance inflation reaches 6.25. With both at 55 percent, the determinant is 0.10 and variance inflation is 100. At that point the label is barely better than a coin toss, and corrected estimates swing wildly with small input changes. A responsible audit reports the determinant beside every corrected count.\n\nClassroom implications follow directly. Students can solve the invoice system in minutes, then measure shirts or paper strips and discover that the solution names labels rather than fit. The surprise creates a genuine need for conditional probability, matrices and sampling uncertainty. That sequence respects the curricular goal of simultaneous equations [1] while refusing to let a tidy system impersonate reality. It also teaches a transferable habit: ask what the unknown denotes, how it was measured, and what error the measurement carries.\n\nSeveral limitations bound the conclusions. The scenario is invented, so its error rates describe no real supplier. Chest width alone ignores length, shoulder shape, elasticity and player preference. The threshold of 50 centimetres is an audit convention, not a physiological standard. Bin midpoints approximate means and standard deviations. Costs are assumed, not surveyed. None of these limitations weakens the logical result, which is that label counts and fit counts differ whenever overlap exists. They do forbid quoting 19.2 percent as an empirical mislabelling rate for futsal shirts in general.\n\nFuture empirical work could measure garments from several suppliers with a preregistered width protocol. Repeated measurement would separate tape error from genuine overlap. Player trials would test whether width categories predict comfort and movement. Washing cycles would reveal whether shrinkage moves shirts across the threshold over a season. Such a study would turn this theoretical audit into evidence about a market. Until then, the composite scenario serves its declared purpose: it proves possibility, quantifies mechanisms, and specifies exactly which measurements a real audit must collect.\n\nMean squared error sharpens the estimator comparison. For the medium count, the naive label count misses the truth by five shirts in this scenario, contributing a squared bias of 25 before sampling variation is considered. A corrected estimate based on a balanced validation sample of sixty garments carries a standard error near ten shirts, for a variance near 100. On that criterion, the biased label count can beat the corrected estimate when validation is thin. This uncomfortable result is well known in measurement error work: correction is not automatically improvement [6][9]. The remedy is better validation or full measurement, not blind faith in inversion.\n\nDirect measurement changes the decision completely. Once every shirt is measured, the team knows that 53 garments fit medium and can allocate them to the 53 players who need that fit, assuming demand matches the composite supply. The fourteen medium shirts hiding in the P pile become assets rather than surprises. The nine small shirts in the M pile join the small allocation. Sorting converts a labelling problem into a simple ordering problem. Width ranks can even support finer matching within categories, giving the widest medium shirts to the broadest players.\n\nDemand mismatch is a separate risk that sorting cannot cure. If sixty players need medium fit and only fifty-three garments provide it, seven players remain unserved however carefully the box is sorted. The audit's contribution is to reveal that shortage before match day, while exchanges or supplementary orders are still possible. Label counting would have hidden the shortage behind a reassuring total of 120 shirts. Early knowledge of a shortfall is valuable even when the shortfall itself is unwelcome. Surprises at the changing-room door are the most expensive kind.\n\nShrinkage could move the boundary during a season. If every shirt lost one centimetre of flat width after repeated washing, garments initially just above 50 centimetres would cross into small fit. In the binned distribution, the 50 to 51 centimetre interval contains nineteen shirts, so even partial migration would matter. A supplier specification should therefore state whether width tolerances apply before or after washing. Teams that measure only on delivery may still face drift. Re-measuring a sample mid-season is a cheap safeguard against silent category migration.\n\nElasticity complicates the width criterion in the opposite direction. A stretch fabric measuring 49 centimetres flat may fit a chest comfortably, while a rigid fabric at 51 centimetres may feel restrictive. Flat width is a proxy for worn fit, not fit itself. Player trials remain the final arbiter for individual allocation. The audit uses width because it is objective, repeatable and available before players arrive. Its categories should guide sorting, not overrule a player who reports discomfort. Measurement informs judgement; it does not replace the person wearing the shirt."
+    },
+    {
+      "title": "Conclusion",
+      "text": "The objective of this article was to audit futsal shirts labelled P and M when measured chest width overlaps across size labels. The method treated the label as an imperfect classifier of true fit and inverted the resulting misclassification matrix. In the declared composite order, invoice equations recover 72 labelled P and 48 labelled M exactly. Measurement instead finds 67 small-fitting and 53 medium-fitting shirts. In short, the linear system names labelled quantities rather than wearable fit.\n\nResults show 23 mislabelled shirts, sensitivity of 73.6 percent for medium fit, and specificity of 86.6 percent for small fit. The determinant of 0.602 allows inversion to move from a 40.0 percent labelled share to a 44.2 percent true medium share. That correction multiplies variance by about 2.76. Corrected counts therefore need uncertainty intervals, especially when error rates come from a small validation sample. A point correction without an interval would repeat the false precision of the invoice.\n\nThe practical recommendation is to measure and sort garments by chest width when overlap is material. Sorting costs 144 reais in the composite costing, against 414 reais for exchanging every mislabelled shirt. Teams should report labelled counts and measured fit counts side by side. Suppliers should state width tolerances for each size, not only letter labels. Teachers should use the contrast to show students that a solved system answers only the question its variables actually pose.\n\nThis contribution extends a standard simultaneous-equations exercise into measurement, classification and uncertainty. Its numbers are invented and declared, so they estimate no real supplier's performance. The mechanism, however, is general wherever labels discretize a continuous quantity with overlap. Honest ordering must measure the overlap, state the threshold, and either sort physically or present corrected estimates with uncertainty. When the label lies about fit, a tape measure is not pedantry. It is the missing equation [4].\n\nFor classroom use, the sequence matters as much as the result. Students first solve the invoice system and feel the satisfaction of a unique answer. They then confront measured widths and discover that uniqueness was purchased by naming the unknowns narrowly. Finally, they repair the estimate with a misclassification matrix and learn why the repair carries uncertainty. That arc teaches algebra, probability and intellectual honesty in one setting. It also honours the everyday spirit of the curricular skill from which the problem began.\n\nFor team managers, the checklist is short. Define the fit criterion before opening the box. Measure widths or validate a subsample large enough to matter. Report the determinant with any corrected count. Sort physically when garments are in hand. Reorder from measured demand, not from label proportions. None of these steps requires advanced mathematics, although each is justified by it. Together they prevent a tidy invoice from masquerading as a wearable kit."
+    }
+  ],
+  "slug": "futsal-shirt-chest-width-label-overlap-misclassification-inversion-audit-mathematics",
+  "tables": [
+    {
+      "caption": "Declared invented composite chest-width distribution of futsal shirts by size label.",
+      "rows": [
+        [
+          "Flat chest width (cm)",
+          "Labelled P",
+          "Labelled M",
+          "Total"
+        ],
+        [
+          "up to 48",
+          "30",
+          "2",
+          "32"
+        ],
+        [
+          "48 to 49",
+          "16",
+          "3",
+          "19"
+        ],
+        [
+          "49 to 50",
+          "12",
+          "4",
+          "16"
+        ],
+        [
+          "50 to 51",
+          "9",
+          "10",
+          "19"
+        ],
+        [
+          "51 to 52",
+          "4",
+          "14",
+          "18"
+        ],
+        [
+          "above 52",
+          "1",
+          "15",
+          "16"
+        ],
+        [
+          "Total",
+          "72",
+          "48",
+          "120"
+        ]
+      ],
+      "source": "Invented composite teaching scenario stated in this article."
+    },
+    {
+      "caption": "Confusion matrix of size label against measured fit at the 50 centimetre threshold.",
+      "rows": [
+        [
+          "True fit",
+          "Labelled P",
+          "Labelled M",
+          "Total"
+        ],
+        [
+          "Small (up to 50 cm)",
+          "58",
+          "9",
+          "67"
+        ],
+        [
+          "Medium (above 50 cm)",
+          "14",
+          "39",
+          "53"
+        ],
+        [
+          "Total",
+          "72",
+          "48",
+          "120"
+        ]
+      ],
+      "source": "Calculations from the declared invented composite inputs in this article."
+    }
+  ],
+  "title": "When the Label Lies About Fit: Chest-Width Overlap and Misclassification Inversion for Futsal Shirts in Sizes P and M"
+}

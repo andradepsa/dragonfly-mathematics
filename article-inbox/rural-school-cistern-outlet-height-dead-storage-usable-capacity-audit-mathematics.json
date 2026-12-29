@@ -1,0 +1,265 @@
+{
+  "abstract": "The objective of this article is to audit the usable capacity of a rural school rainwater cistern whose outlet sits above its floor. The method uses a declared invented composite cylindrical tank, exact volume arithmetic, sensitivity checks, and a level-to-volume conversion that separates dead storage, gravity-draw storage, and headspace below the overflow. The composite tank has an internal diameter of 3.20 metres, an internal height of 2.00 metres, an outlet invert 0.25 metres above the floor, and an overflow invert at 1.90 metres. Results show a geometric volume of 16,085 litres but only 13,270 litres that can leave by gravity before the overflow level is reached. Dead storage below the outlet holds 2,011 litres, while headspace above the overflow holds another 804 litres. At a composite school demand of 360 litres per day, the nominal 16,000-litre label promises 44.4 days, whereas usable storage supports 36.9 days. The conclusion is that cistern capacity should be reported as usable capacity between outlet and overflow, with dead storage stated separately, because a single nominal number overstates the water a school can actually draw.",
+  "article_type": "theoretical",
+  "author": "Paulo Sérgio de Andrade",
+  "classification": [
+    "Mathematics"
+  ],
+  "declarations": {
+    "ai_use": "AI assistance was used in drafting and checking this article; the author reviewed the content and takes responsibility for it.",
+    "author_contributions": "The author conceived the analysis, performed all calculations, wrote the article and approved the final version.",
+    "conflict_of_interest": "The author declares no conflict of interest.",
+    "data_availability": "All composite inputs, tables, equations and recomputations are stated in full in the article; cited sources are publicly available.",
+    "ethics": "No human participants, animals or personal data were involved; the school, cistern, roof, rainfall event, demand and cost are a declared invented composite teaching scenario created for this analysis.",
+    "funding": "No external funding was received for this article.",
+    "license": "This article is published under the CC BY 4.0 license."
+  },
+  "discipline": "Mathematics",
+  "equations": [
+    "A = pi(3.20/2)^2 = pi(1.60)^2 = 8.042 m^2",
+    "V_geometric = 8.042 x 2.00 = 16.085 m^3 = 16,085 L",
+    "V_dead = 8.042 x 0.25 = 2.011 m^3 = 2,011 L",
+    "V_usable = 8.042 x (1.90 - 0.25) = 8.042 x 1.65 = 13.270 m^3 = 13,270 L",
+    "V_headspace = 8.042 x (2.00 - 1.90) = 0.804 m^3 = 804 L",
+    "Autonomy_usable = 13,270 / 360 = 36.9 school days; Autonomy_nominal = 16,000 / 360 = 44.4 school days",
+    "Storm inflow = 180 x 25 x 0.85 = 3,825 L; space to overflow = 8.042 x 0.30 x 1000 = 2,413 L; overflow = 1,412 L",
+    "V_remaining(h) = 8,042 x max(0, min(h, 1.90) - 0.25) litres, for h in metres"
+  ],
+  "journal": "Dragonfly Journal of Mathematics",
+  "keywords": [
+    "rainwater cistern",
+    "dead storage",
+    "usable capacity",
+    "outlet height",
+    "rural school",
+    "volume audit"
+  ],
+  "language": "en",
+  "orcid": "0009-0007-6299-2008",
+  "published_at": "2026-12-29T15:54:55Z",
+  "references": [
+    {
+      "authors": "Brasil. Ministério da Educação",
+      "database": "mec",
+      "source": "Ministério da Educação",
+      "source_site": "https://www.gov.br/mec/",
+      "title": "Base Nacional Comum Curricular",
+      "url": "https://www.gov.br/mec/",
+      "year": 2018
+    },
+    {
+      "authors": "de Sousa Filho, J. F.; de Araújo, W. A.; Sebastião, M.; Fonseca, A.; Tourinho, R.; et al.",
+      "database": "europe pmc",
+      "source": "Annals of Global Health",
+      "source_site": "https://europepmc.org/",
+      "title": "Water, Health, and Social Technologies: One Million Cisterns Programme Case Study",
+      "url": "https://doi.org/10.5334/aogh.4754",
+      "year": 2025
+    },
+    {
+      "authors": "Araujo, J. F.; Gadéa, A.; Souza, A. C.; Cohim, E.",
+      "database": "scielo",
+      "source": "Engenharia Sanitária e Ambiental",
+      "source_site": "https://www.scielo.br/",
+      "title": "Optimum dimensions of the sidewalk cistern in the semi-arid: agriculture and livestock",
+      "url": "https://doi.org/10.1590/S1413-415220220136",
+      "year": 2023
+    },
+    {
+      "authors": "Semaan, M.; Day, S. D.; Garvin, M.; Ramakrishnan, N.; Pearce, A.",
+      "database": "elsevier",
+      "source": "Resources, Conservation and Recycling: X",
+      "source_site": "https://www.sciencedirect.com/",
+      "title": "Optimal sizing of rainwater harvesting systems for domestic water usages: A systematic literature review",
+      "url": "https://doi.org/10.1016/j.rcrx.2020.100033",
+      "year": 2020
+    },
+    {
+      "authors": "Fewkes, A.; Butler, D.",
+      "database": "sage journals",
+      "source": "Building Services Engineering Research and Technology",
+      "source_site": "https://journals.sagepub.com/",
+      "title": "Simulating the performance of rainwater collection and reuse systems using behavioural models",
+      "url": "https://doi.org/10.1177/014362440002100204",
+      "year": 2000
+    },
+    {
+      "authors": "Hanson, L. S.; Vogel, R. M.",
+      "database": "iop publishing",
+      "source": "Environmental Research Letters",
+      "source_site": "https://iopscience.iop.org/",
+      "title": "Generalized storage-reliability-yield relationships for rainwater harvesting systems",
+      "url": "https://doi.org/10.1088/1748-9326/9/7/075007",
+      "year": 2014
+    },
+    {
+      "authors": "Pelak, N.; Porporato, A.",
+      "database": "elsevier",
+      "source": "Journal of Hydrology",
+      "source_site": "https://www.sciencedirect.com/",
+      "title": "Sizing a rainwater harvesting cistern by minimizing costs",
+      "url": "https://doi.org/10.1016/j.jhydrol.2016.08.036",
+      "year": 2016
+    },
+    {
+      "authors": "Brandão, J. L. B.; Marcon, P.",
+      "database": "scielo",
+      "source": "Engenharia Sanitária e Ambiental",
+      "source_site": "https://www.scielo.br/",
+      "title": "Analysis of the rainwater tank sizing methods suggested by NBR 15527/07 through daily simulation",
+      "url": "https://doi.org/10.1590/S1413-41522018129228",
+      "year": 2018
+    },
+    {
+      "authors": "Shadeed, S.; Alawna, S.",
+      "database": "mdpi",
+      "source": "Water",
+      "source_site": "https://www.mdpi.com/",
+      "title": "Optimal Sizing of Rooftop Rainwater Harvesting Tanks for Sustainable Domestic Water Use in the West Bank, Palestine",
+      "url": "https://doi.org/10.3390/w13040573",
+      "year": 2021
+    },
+    {
+      "authors": "Londra, P. A.; Gkolfinopoulou, P.; Mponou, A.; Theocharis, A. T.",
+      "database": "mdpi",
+      "source": "Hydrology",
+      "source_site": "https://www.mdpi.com/",
+      "title": "Effect of Rainfall Regime on Rainwater Harvesting Tank Sizing for Greenhouse Irrigation Use",
+      "url": "https://doi.org/10.3390/hydrology9070122",
+      "year": 2022
+    },
+    {
+      "authors": "Istchuk, R. N.; Ghisi, E.",
+      "database": "elsevier",
+      "source": "Journal of Environmental Management",
+      "source_site": "https://www.sciencedirect.com/",
+      "title": "Influence of rainfall time series indicators on the performance of residential rainwater harvesting systems",
+      "url": "https://doi.org/10.1016/j.jenvman.2022.116163",
+      "year": 2022
+    },
+    {
+      "authors": "Carollo, M.; Butera, I.; Revelli, R.",
+      "database": "plos one",
+      "source": "PLOS ONE",
+      "source_site": "https://journals.plos.org/",
+      "title": "Water savings and urban storm water management: Evaluation of the potentiality of rainwater harvesting systems from the building to the city scale",
+      "url": "https://doi.org/10.1371/journal.pone.0278107",
+      "year": 2022
+    }
+  ],
+  "sections": [
+    {
+      "title": "Introduction",
+      "text": "A cistern is often introduced by one reassuring number. A school is told that it has a 16,000-litre tank, and that number enters budgets, drought plans, and promises to families. The number may describe the geometric volume inside the walls. It may also be a rounded commercial label. Neither meaning guarantees that 16,000 litres can leave through the tap. Water below the outlet cannot flow upward by gravity. Water above the overflow invert cannot be retained when more rain arrives. The useful reservoir is therefore a slice of the cylinder, not necessarily the whole cylinder.\n\nThis distinction matters in rural schools that depend on harvested rain. Brazilian curricular guidance expects students to connect measurement, volume, capacity, and community problems rather than treat formulas as isolated exercises [1]. Cisterns in Brazil are also social technologies embedded in public programmes, local maintenance, and household or institutional routines [2]. A mathematical audit should respect that context. It should ask which litres are present, which litres are reachable, and which litres are only implied by a label.\n\nThe problem addressed here is precise. How much capacity disappears between a nominal cistern volume and the volume that can actually be drawn by gravity? A related question concerns reporting. What simple statement would prevent a school from planning around water that remains trapped below an outlet? These questions are narrower than the general problem of sizing a rainwater system. Catchment area, rainfall timing, demand, cost, and reliability all matter in complete design studies [3][4]. The present audit isolates one geometric correction that should be applied before those wider calculations begin.\n\nThe gap is easy to miss because tank sizing literature usually begins with a storage capacity variable. That variable is then used in a water balance, a reliability calculation, or an optimisation model. If the capacity inserted into the model is nominal rather than usable, every later result inherits the error. Autonomy in days becomes too long. Reliability becomes too optimistic. Cost per usable litre becomes too low. A small vertical distance near the floor can therefore distort decisions far beyond geometry.\n\nThe contribution of this article is a transparent audit framework for that correction. It defines dead storage, usable gravity-draw storage, and overflow headspace as separate quantities. It derives the affine relationship between water level and remaining usable litres. It also shows why a percentage gauge can mislead when its zero and full marks refer to the whole tank rather than the drawable slice. The contribution is deliberately elementary. Its value lies in making an elementary error impossible to hide.\n\nA declared invented composite scenario carries the numerical work. No real school was visited, measured, or identified. The tank dimensions, outlet height, overflow height, roof area, rainfall event, demand, and cost are invented for teaching and checking. Because the truth is known by construction, every percentage and every day of autonomy can be recomputed by a reader. This design follows the logic of an audit rather than a field survey. It tests the arithmetic of a claim under stated assumptions.\n\nThe composite cistern is cylindrical, with an internal diameter of 3.20 metres. Its internal height is 2.00 metres, so its geometric volume is slightly above 16 cubic metres. The outlet invert is 0.25 metres above the internal floor. The overflow invert is 1.90 metres above the floor, leaving 0.10 metres of headspace below the rim. Those four measurements are enough to expose the central issue. A tank advertised around 16,000 litres offers only about 13,270 litres between outlet and overflow.\n\nThat difference is not a rounding error. It is 2,730 litres below the rounded nominal label. It equals about one sixth of the label. At a modest school demand of 360 litres per day, it represents roughly seven and a half days of expected supply. A drought plan built on the label would therefore fail more than a week earlier than promised. The water would still be visible inside the tank, which makes the failure especially confusing for users.\n\nVisibility is part of the problem. A caretaker may open an inspection hatch and see water at the bottom. A level gauge may still show one eighth of the tank height. Yet the tap may already have stopped because the surface has reached the outlet. Without a dead-storage explanation, the school may suspect a blocked pipe or a broken valve. The correct explanation may be simpler. The remaining water is real, but gravity cannot deliver it through that outlet.\n\nThe article proceeds from theory to a reproducible audit protocol. The theoretical background places usable capacity inside rainwater harvesting models and measurement mathematics. The approach states the composite inputs, equations, checks, and sensitivity tests. The development works through autonomy, storm inflow, gauge readings, outlet relocation, measurement uncertainty, and cost per usable litre. The conclusion proposes a three-number reporting rule that a school, builder, or student group can apply with a tape measure and a calculator."
+    },
+    {
+      "title": "Theoretical Background",
+      "text": "Rainwater harvesting design is fundamentally a storage problem. Rain arrives in events, demand occurs between events, and the tank mediates the mismatch. Behavioural models simulate that mediation through a repeated water balance [5]. In each time step, inflow is added, demand is withdrawn, storage is capped by capacity, and any excess becomes overflow. The sequence of operations matters, especially when a large storm and a large demand occur in the same interval. Fewkes and Butler showed why behavioural assumptions must be explicit in such simulations [5].\n\nThe capacity cap in a behavioural model should represent water that can participate in the balance. If part of the geometric volume lies below the outlet, it does not participate in gravity supply. It may participate after pumping, siphoning, or manual bailing, but those are different operating regimes. A model that silently includes dead storage assumes an extraction mechanism that the installation may not have. The correction is therefore not cosmetic. It defines the state variable of the model.\n\nStorage, reliability, and yield are linked in reservoir theory. Hanson and Vogel developed generalised storage-reliability-yield relationships for rainwater harvesting systems across many rainfall regimes [6]. Their framework makes clear that a larger effective storage can support a larger yield at a chosen reliability. The converse also holds. If effective storage is smaller than the value entered into a relationship, the promised yield or reliability is not actually available. Dead storage thus acts like an unreported reduction in tank size.\n\nCost optimisation leads to the same conclusion from another direction. Pelak and Porporato formulated cistern sizing by balancing construction costs against externally supplied water under random rainfall [7]. In that formulation, volume has value because it changes the partitioning of rainfall among use, overflow, and unmet demand. A litre trapped below the outlet does not change that partitioning under gravity operation. Paying for nominal volume without asking where the outlet sits can therefore purchase geometry without purchasing service.\n\nBrazilian studies show that sizing methods can produce very different tank volumes. Brandão and Marcon compared methods suggested by the Brazilian standard NBR 15527/07 through daily simulation [8]. They found that method choice strongly affected supply guarantee. The present audit adds a prior question to that comparison. Before asking which sizing method is best, one should ask whether the resulting capacity denotes geometric, nominal, or usable volume. Otherwise, two methods may appear to disagree when they are merely counting different slices of the same tank.\n\nOptimised dimensions in the Brazilian semi-arid illustrate the practical scale of the issue. Araujo and colleagues optimised catchment area and cistern volume for agricultural and livestock uses under a minimum service efficiency [3]. Their work treats volume as part of a system that must meet demand with stated performance. A school cistern deserves the same discipline. Its service volume is the portion that can be withdrawn when demand occurs, not every litre enclosed by concrete or plastic.\n\nSystematic reviews of domestic rainwater harvesting also identify storage sizing as a central optimisation objective [4]. Semaan and colleagues emphasised that undersizing reduces reliability, while oversizing raises capital cost with limited marginal benefit [4]. Dead storage creates a hidden form of undersizing inside an apparently adequate tank. The structure may be large, the invoice may be correct, and the label may match the mould. The service can still be undersized because the outlet converts part of the structure into permanent residue.\n\nGeometry gives the correction a simple form for a vertical cylinder. Cross-sectional area is constant with height, so volume is proportional to depth. Each centimetre of depth in the composite tank contains about 80.4 litres. That constant makes the audit unusually accessible. A student can mark outlet and overflow heights on a vertical scale and multiply each band by the same area. The mathematics is proportional reasoning, but the interpretation requires care about which band serves which purpose.\n\nThree bands should be distinguished. The bottom band, from floor to outlet invert, is dead storage under gravity operation. The middle band, from outlet invert to overflow invert, is usable storage. The top band, from overflow invert to rim, is headspace that protects against surcharge but cannot be counted as retained supply. These bands sum to geometric volume. Only the middle band should enter an autonomy calculation for a gravity tap.\n\nThe distinction also clarifies the role of sediment. Sediment may occupy part of the bottom band and may justify keeping an outlet above the floor. A raised outlet can reduce the entry of grit into pipes and taps. It can also leave a reserve that is accessible only during cleaning or emergency pumping. Those may be legitimate design reasons. They do not convert the bottom band into ordinary supply. Good design can defend dead storage, but honest reporting must still name it.\n\nLevel measurement introduces an affine rather than purely proportional relationship. Remaining usable volume equals area multiplied by height above the outlet, within the usable band. The graph crosses zero at the outlet, not at the floor. A gauge that reports percentage of total height therefore has the wrong intercept for supply planning. At one quarter of total height, the composite tank still contains about 4,021 litres geometrically. Only about 2,011 litres remain drawable, because half of that depth lies below the outlet.\n\nOverflow creates a second intercept at the top. Once the surface reaches the overflow invert, additional inflow is discharged rather than stored. The tank may momentarily contain water above that level during intense inflow, depending on pipe capacity and hydraulics. For capacity accounting, however, retained storage should be capped at the overflow level. Counting headspace as supply would assume that the overflow does not perform its intended function. The usable band is bounded at both ends.\n\nDemand converts volume into time. Dividing usable litres by litres per day gives days of autonomy under a constant-demand assumption. Real school demand varies with attendance, cleaning, gardening, flushing, and holidays. That variability does not weaken the audit. It means autonomy should be reported for stated demand scenarios rather than as a single promise. The geometric correction remains multiplicative. Whatever daily demand is chosen, using nominal instead of usable volume inflates autonomy by the same ratio.\n\nRainfall inflow converts roof area and depth into litres. One millimetre of rain over one square metre yields one litre before losses. A runoff coefficient then accounts for wetting, splashing, gutter losses, and diversion. This conversion is standard in rainwater harvesting calculations [5][8]. In the present audit, inflow is used only to test overflow behaviour. The main question is not whether the roof can fill the tank. It is how much of a storm can be retained from a stated starting level.\n\nMeasurement uncertainty must also be separated from definitional error. A tape error of one centimetre in outlet height changes usable volume by about 80 litres in the composite tank. That is worth recording, but it is much smaller than the 2,011 litres of dead storage. Confusing these categories would be a mistake. Dead storage is not uncertainty about the volume. It is a known volume assigned to the wrong purpose.\n\nThe theoretical claim can now be stated compactly. Nominal capacity is a property of a container. Usable capacity is a property of a container, an outlet, an overflow, and an extraction method. Rainwater models require the second quantity. Public reporting should provide both, together with dead storage, so that users can see the difference. The rest of the article turns that claim into numbers, checks, and a field-ready audit sequence."
+    },
+    {
+      "title": "Approach",
+      "text": "The study is a declared invented composite teaching scenario. No school, cistern, roof, or water sample was measured for this article. All numerical inputs were invented so that the correct answer is known and every calculation can be checked. The scenario represents a rural school using harvested rain for non-potable purposes such as cleaning, flushing, and garden watering. It does not assess potability, microbiological safety, structural strength, or legal compliance.\n\nThe composite tank is a vertical circular cylinder. Its internal diameter is 3.20 metres and its internal height is 2.00 metres. The outlet invert, meaning the lowest internal edge of the outlet opening, is 0.25 metres above the floor. The overflow invert is 1.90 metres above the floor. A sediment layer of 0.04 metres is assumed for discussion, but it lies inside the dead band and does not change the gravity-draw calculation. The rounded nominal label is 16,000 litres.\n\nThe first step computes cross-sectional area from the internal diameter. The second step multiplies area by total height to obtain geometric volume. The third step multiplies area by each vertical band to obtain dead, usable, and headspace volumes. The fourth step compares usable volume with the rounded nominal label. The fifth step converts both quantities into days of autonomy under three demand scenarios. These steps use only circle area, proportional volume, subtraction, division, and percentages.\n\nDemand scenarios are 250, 360, and 450 litres per school day. The central value represents ninety people using an average of four litres each for the stated non-potable purposes. The lower and upper values test quieter and heavier use without pretending to forecast behaviour. Demand is held constant inside each scenario. That simplification is appropriate because the audit compares two capacity definitions under identical demand. Any demand pattern applied to both definitions would preserve the direction of the correction.\n\nA storm test examines the upper boundary of the usable band. The composite roof catchment is 180 square metres. A rainfall depth of 25 millimetres and a runoff coefficient of 0.85 produce 3,825 litres of inflow. The tank starts at a water level of 1.60 metres. Space remaining to the overflow is therefore 0.30 metres of depth. The test asks how much storm water can be retained and how much must overflow, ignoring demand during the storm.\n\nA gauge test examines the lower boundary. Water levels from the floor to the rim are converted into geometric volume and remaining usable volume. Particular attention is given to levels at the outlet, at one quarter of total height, at half height, and at overflow. This test exposes the intercept problem in percentage reporting. It also provides a conversion table that a caretaker could adapt after measuring a real tank.\n\nAn outlet-relocation test asks what would happen if the outlet were lower. Alternative outlet inverts at 0.05, 0.10, 0.15, and 0.40 metres are compared with the composite value of 0.25 metres. The overflow remains at 1.90 metres in every case. This is a geometric sensitivity test, not a construction recommendation. Lowering an outlet can affect sediment entry, pipe slope, tap height, leakage risk, and cleaning practice. Those issues require site inspection before any physical change.\n\nA measurement-uncertainty test varies the inputs by plausible tape-reading amounts. Diameter is varied by plus or minus 0.02 metres. Outlet height is varied by plus or minus 0.01 metres. The resulting usable-volume changes are compared with the dead-storage correction. This step prevents a common evasion. A critic cannot dismiss a two-thousand-litre definitional gap by pointing to a few centimetres of measurement doubt.\n\nA cost test uses an invented installed cost of 18,000 cost units. Cost per nominal litre divides that amount by 16,000 litres. Cost per usable litre divides it by 13,270 litres. The currency is intentionally generic because the scenario is composite. The ratio between the two unit costs is the informative result. It shows how a capacity definition changes value-for-money comparisons among tanks with different outlet positions.\n\nThe audit criteria were fixed before interpreting the results. First, the three vertical bands must sum to geometric volume within rounding. Second, usable volume must be calculated between outlet and overflow, not from the floor or rim. Third, autonomy must use the same demand for nominal and usable capacities. Fourth, storm retention cannot exceed space below overflow. Fifth, every percentage must state its denominator. These criteria guard against the most likely arithmetic and reporting errors.\n\nReference selection followed the same discipline. Sources were chosen because they address rainwater storage, sizing, reliability, cost, or Brazilian cistern context [2][3][5][6][7][8]. Recent sizing studies from other climates were included to test whether the capacity definition travels beyond one region [9][10]. Work on rainfall time series and urban rainwater potential was reserved for the discussion of model inputs and scale [11][12]. No reference is used to claim that the composite school exists.\n\nRounding is reported openly. Volumes are rounded to the nearest litre in tables, although the inputs justify only approximate precision. Percentages are generally given to one decimal place. Days of autonomy are given to one decimal place. Small differences caused by rounding do not affect the conclusion. The exact band shares are especially clear because usable depth is 1.65 metres out of a total height of 2.00 metres.\n\nThe method has clear limits. A real cistern may be rectangular, tapered, partially buried, or divided by internal structures. Its outlet may be a pump suction rather than a gravity tap. Its overflow may be undersized, blocked, or set at a different height from the drawing. Each feature changes the conversion from level to usable volume. The audit framework still applies, but the area function and extraction rule must match the real installation.\n\nA second limit concerns water quality. Water near the floor may contain sediment and may be unsuitable for some uses even if a pump can reach it. Counting pumped bottom water as equivalent to clear gravity-draw water could create a health or maintenance problem. The article therefore treats extraction method and quality as separate questions. A litre is not automatically usable merely because a device can move it.\n\nA third limit concerns time. The audit is static, while rain and demand unfold over days and seasons. Behavioural simulation would be needed to estimate reliability for a real school [5][6]. The static correction should be inserted into such a simulation as the capacity cap. It should not replace the simulation. This boundary keeps the claim modest and defensible.\n\nThe approach can be replicated with four measurements and a calculator. Measure internal diameter or plan dimensions, internal height, outlet invert height, and overflow invert height. Compute area, multiply by each band, and report the three resulting volumes. Then divide usable volume by stated daily demand. That sequence is the practical core of the article."
+    },
+    {
+      "title": "Development and Discussion",
+      "text": "The composite tank has a cross-sectional area of 8.042 square metres. Multiplying by the total internal height of 2.00 metres gives 16.085 cubic metres, or 16,085 litres. The rounded label of 16,000 litres is therefore reasonable as a geometric description. The problem begins when that label is treated as drawable supply. Geometry alone does not know where the outlet and overflow are located.\n\nThe bottom band is 0.25 metres deep. It contains 2,011 litres below the outlet invert. The middle band is 1.65 metres deep and contains 13,270 litres. The top band is 0.10 metres deep and contains 804 litres above the overflow invert. The three bands sum to 16,085 litres, satisfying the first audit criterion. Their shares of geometric volume are 12.5 percent, 82.5 percent, and 5.0 percent respectively.\n\nUsable capacity is thus 82.5 percent of geometric capacity. Compared with the rounded 16,000-litre label, the shortfall is 2,730 litres. That shortfall is 17.1 percent of the label. Equivalently, the label overstates usable capacity by 20.6 percent when usable capacity is the denominator. Both percentages are correct, but they answer different questions. Reporting the denominator prevents a second layer of confusion.\n\nAutonomy makes the consequence tangible. At 250 litres per day, the label implies 64.0 days, while usable storage provides 53.1 days. At 360 litres per day, the values are 44.4 and 36.9 days. At 450 litres per day, they are 35.6 and 29.5 days. The absolute gap shrinks as demand rises, from 10.9 days to 6.1 days. The relative inflation remains the same because both calculations share the same demand denominator.\n\nA school planning a dry-season reserve would feel that gap as a date error. Suppose the tank is full to overflow at the start of a rainless period. Suppose also that demand averages 360 litres per school day. The tap reaches the outlet after about thirty-seven school days, not after forty-four. More than two thousand litres remain below the outlet, plus any water that entered after the starting point. The visible residue may look like a reserve, but it cannot serve the gravity system.\n\nThis result aligns with storage-reliability theory. Hanson and Vogel showed that yield and reliability depend on effective storage relative to demand and rainfall behaviour [6]. Entering 16,000 litres instead of 13,270 litres into such a relationship would shift the school to a more favourable curve than it actually occupies. The error is not caused by climate uncertainty. It is caused by misnaming the storage variable before climate enters the calculation.\n\nThe storm test shows the opposite boundary. A 25-millimetre event over a 180-square-metre roof, with a runoff coefficient of 0.85, delivers 3,825 litres. Starting at a level of 1.60 metres leaves only 2,413 litres of space below overflow. About 1,412 litres must overflow if demand during the storm is ignored. That is 36.9 percent of the storm inflow. A report that counts headspace as capacity would understate this loss.\n\nOverflow is not necessarily a design failure. It protects the tank and directs excess water away from foundations. The audit point is narrower. Headspace should not be sold or planned as retained supply. In a behavioural model, storage must be capped at the overflow level, and excess inflow must leave the balance [5]. Otherwise, the model invents water that the installation deliberately discharges.\n\nThe gauge test reveals why users may be surprised. At a water level of 0.50 metres, the tank is at one quarter of its total height. Geometric volume is 4,021 litres, which sounds like a quarter of the nominal label. Remaining usable volume is only 2,011 litres. Half of the water present lies below the outlet. A gauge marked in percentage of height would therefore give a dangerously generous impression of remaining supply.\n\nAt half height, the level is 1.00 metre and geometric volume is 8,042 litres. Remaining usable volume is 6,032 litres. The drawable share of water present has risen to 75 percent. At overflow, geometric volume is 15,281 litres and usable volume is 13,270 litres, or 86.8 percent of the water present. The drawable share changes with level because dead storage is a fixed offset. This is the practical meaning of an affine conversion.\n\nA better gauge would mark zero at the outlet invert and full at the overflow invert. Its percentage would then describe remaining usable storage directly. A separate mark could show the floor and rim for maintenance purposes. Such a gauge would not change the tank, but it would change decisions. Cleaning, rationing, and emergency purchases could begin when usable storage, rather than total depth, reached a chosen threshold.\n\nOutlet relocation has a large geometric effect. Lowering the outlet invert from 0.25 to 0.10 metres would raise usable volume from 13,270 to 14,476 litres. The gain is 1,206 litres, or about 3.4 extra days at 360 litres per day. Lowering it to 0.05 metres would give 14,879 litres, a gain of 1,609 litres. Raising it to 0.40 metres would reduce usable volume to 12,064 litres. Each centimetre of outlet movement changes capacity by about 80 litres.\n\nThose gains must not be read as instructions to drill a new hole. A lower outlet may draw sediment, complicate pipe fall, or place a tap where containers cannot fit. It may also weaken a wall if poorly executed. The correct inference is that outlet height is a design variable with measurable value. It should be chosen deliberately and reported, rather than treated as a plumbing afterthought.\n\nPumping changes the extraction rule and therefore changes usable capacity. A suction intake near 0.05 metres could, in geometric terms, access much of the bottom band. Yet sediment, priming, power supply, pump failure, and water quality then become part of the service definition. A school with a reliable pump may legitimately report a larger usable volume than a school relying on gravity. The report must state the extraction method so that the numbers remain comparable.\n\nMeasurement uncertainty is comparatively small. If the true diameter were 3.22 rather than 3.20 metres, usable volume would rise by about 166 litres. If it were 3.18 metres, usable volume would fall by about 165 litres. A one-centimetre error in outlet height changes usable volume by about 80 litres. These uncertainties matter for a careful inventory. They do not explain away a dead band of 2,011 litres.\n\nCost per litre changes by the same definitional ratio. With an invented installed cost of 18,000 cost units, nominal cost is 1.125 units per litre. Usable cost is 1.356 units per litre. The usable figure is 20.6 percent higher. A procurement comparison based only on nominal litres could favour a tank with a high outlet over a slightly smaller tank that delivers more water. Cost optimisation should therefore price service volume, as the logic of Pelak and Porporato suggests [7].\n\nRegional sizing studies reinforce the need to state assumptions. Shadeed and Alawna found that optimal rooftop tank size varied strongly by governorate, roof area, family size, and demand scenario [9]. Londra and colleagues showed that rainfall regime and dry-period length changed the tank size needed for a stated reliability [10]. Those findings concern how large a tank should be. The present audit concerns what the chosen size means after construction. Both questions must be answered before a capacity claim is trustworthy.\n\nRainfall data choices add another layer. Istchuk and Ghisi demonstrated that indicators from rainfall time series influence simulated rainwater harvesting performance [11]. If a model already faces uncertainty from rainfall representation, it should not add avoidable error through capacity misdefinition. Carollo and colleagues likewise evaluated rainwater harvesting from building to city scale, where aggregated potential depends on consistent system boundaries [12]. A dead-storage correction at each tank can accumulate when many installations are summed.\n\nBrazilian evidence makes the reporting rule especially relevant. Cistern programmes operate at large social scale, and their value depends on water actually available to users [2]. Optimisation studies in the semi-arid already balance catchment, volume, cost, and service efficiency [3]. Adding outlet and overflow heights to routine records would be inexpensive. It would also allow students to audit a real installation using the measurement and volume skills expected by the curriculum [1].\n\nSeveral objections should be considered. One objection is that everyone understands nominal capacity to be approximate. Approximation, however, usually suggests a small rounding difference. A 17.1 percent shortfall against the label is large enough to change drought planning. Another objection is that dead water can be recovered in an emergency. That may be true, but emergency recovery is a different service with different labour, equipment, and quality risks. It should be reported as contingent reserve, not ordinary supply.\n\nA third objection is that sediment requires a raised outlet. The audit agrees that a raised outlet may be sensible. It disagrees only with counting the protected bottom band as drawable. A fourth objection is that overflow headspace may briefly hold water during a storm. Brief surcharge is not retained capacity for the following dry week. Each objection identifies a real feature. None justifies a single ambiguous capacity number.\n\nThe evidence therefore supports a three-number rule. Report geometric or nominal capacity, usable capacity between outlet and overflow, and dead storage below the outlet. State the extraction method beside usable capacity. For the composite tank, the statement is 16,085 litres geometric, 13,270 litres usable by gravity, and 2,011 litres dead storage. Headspace of 804 litres can be added when overflow behaviour matters. That sentence is longer than a label, but it prevents a week of false confidence.\n\nThe rule also improves teaching. Students can measure a model tank, mark the three bands, and test predictions by draining it. They can see why a graph of remaining usable volume does not pass through the origin of total depth. They can compare percentage of height, percentage of geometric volume, and percentage of usable volume. The activity joins geometry, proportional reasoning, data reporting, and community water planning in one concrete system.\n\nLimitations remain important. The composite tank is cylindrical and vertical, so area is constant. Tapered or irregular tanks need a level-area function. The demand scenarios are constant, while real demand varies. The storm test ignores demand and hydraulic limits during inflow. Water quality, structural safety, and maintenance are outside the scope. These limits affect application to a real school, but they do not weaken the arithmetic identity at the centre of the audit.\n\nFuture work could combine the correction with daily behavioural simulation for a measured school. Rainfall, roof area, demand, outlet height, overflow height, and extraction method would be recorded together. Reliability could then be calculated with usable capacity as the storage cap. A second study could compare gauge designs and user decisions. A third could examine when pumping bottom water is safe and economical. Each extension would build on the same definitional foundation."
+    },
+    {
+      "title": "Conclusion",
+      "text": "The objective of this article was to audit the usable capacity of a rural school rainwater cistern. The method separated a declared invented composite cylinder into dead storage, gravity-draw storage, and overflow headspace. That separation showed why nominal capacity can mislead even when the geometric calculation is correct. A tank label describes the container. Usable capacity describes the service available through a stated outlet and extraction method.\n\nThe main result is numerical and practical. The composite tank holds 16,085 litres geometrically, but only 13,270 litres lie between the outlet invert at 0.25 metres and the overflow invert at 1.90 metres. Dead storage below the outlet is 2,011 litres, and headspace above overflow is 804 litres. Against a rounded 16,000-litre label, the usable shortfall is 2,730 litres, or 17.1 percent of the label.\n\nAutonomy translates that shortfall into time. At 360 litres per school day, nominal capacity promises 44.4 days, while usable capacity supports 36.9 days. The difference is about seven and a half days. Similar corrections appear at lower and higher demand because the capacity ratio remains unchanged. A drought plan, rationing rule, or emergency purchase date should therefore be based on usable litres.\n\nThe conclusion is that cistern capacity should be reported in three numbers. Geometric capacity states the size of the container. Usable capacity states the water available between outlet and overflow under a named extraction method. Dead storage states the water trapped below the outlet during ordinary gravity operation. Headspace should be added when storm retention or overflow is being discussed. This reporting rule is simple enough for a school record and precise enough for a simulation model [5][6].\n\nThe contribution extends beyond one composite tank. It gives builders a reason to treat outlet height as a capacity decision. It gives buyers a fairer basis for cost per usable litre. It gives caretakers a gauge whose zero and full marks match the water they can actually draw. It gives students a measurement problem in which algebra, geometry, and public responsibility meet [1].\n\nFuture audits should measure real tanks without assuming that drawings match construction. Diameter, height, outlet invert, overflow invert, sediment depth, and extraction method should be recorded together. Daily rainfall and demand simulation can then use usable capacity as the storage cap [8][11]. Until such data are available, the composite result stands as a warning. Water that remains visible below an outlet is not the same as water available at the tap."
+    }
+  ],
+  "slug": "rural-school-cistern-outlet-height-dead-storage-usable-capacity-audit-mathematics",
+  "tables": [
+    {
+      "caption": "Declared invented composite cistern bands between floor, outlet, overflow and rim.",
+      "rows": [
+        [
+          "Band",
+          "Height interval in metres",
+          "Depth in metres",
+          "Volume in litres",
+          "Share of geometric volume"
+        ],
+        [
+          "Dead storage below outlet",
+          "0.00 to 0.25",
+          "0.25",
+          "2,011",
+          "12.5%"
+        ],
+        [
+          "Usable gravity-draw storage",
+          "0.25 to 1.90",
+          "1.65",
+          "13,270",
+          "82.5%"
+        ],
+        [
+          "Headspace above overflow",
+          "1.90 to 2.00",
+          "0.10",
+          "804",
+          "5.0%"
+        ],
+        [
+          "Geometric total",
+          "0.00 to 2.00",
+          "2.00",
+          "16,085",
+          "100.0%"
+        ]
+      ],
+      "source": "Invented composite teaching scenario stated in this article."
+    },
+    {
+      "caption": "Autonomy and outlet-height sensitivity for the declared invented composite cistern.",
+      "rows": [
+        [
+          "Scenario",
+          "Capacity basis",
+          "Volume in litres",
+          "Demand or outlet",
+          "Result"
+        ],
+        [
+          "Nominal label autonomy",
+          "Rounded label",
+          "16,000",
+          "360 L per day",
+          "44.4 days"
+        ],
+        [
+          "Usable autonomy",
+          "Outlet to overflow",
+          "13,270",
+          "360 L per day",
+          "36.9 days"
+        ],
+        [
+          "Lower outlet sensitivity",
+          "Outlet to overflow",
+          "14,476",
+          "Outlet at 0.10 m",
+          "40.2 days at 360 L per day"
+        ],
+        [
+          "Higher outlet sensitivity",
+          "Outlet to overflow",
+          "12,064",
+          "Outlet at 0.40 m",
+          "33.5 days at 360 L per day"
+        ],
+        [
+          "Storm retention test",
+          "Space below overflow",
+          "2,413 retained",
+          "3,825 L inflow",
+          "1,412 L overflow"
+        ]
+      ],
+      "source": "Calculations from the declared invented composite inputs in this article."
+    }
+  ],
+  "title": "The Water Below the Tap: Outlet Height, Dead Storage and Usable Capacity in a Rural School Cistern"
+}
