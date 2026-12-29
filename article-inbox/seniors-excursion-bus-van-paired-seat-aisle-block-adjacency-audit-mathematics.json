@@ -1,0 +1,300 @@
+{
+  "abstract": "The objective of this article is to audit paired-seat adjacency on a seniors club bus and van excursion with nine spare seats. The method treats each aisle block as a two-seat resource beside the single seats. It solves simultaneous equations for the hired fleet from declared invented composite invoice totals. It then compares the stated seating list with pairs-first and consolidated-single policies. The results show a fleet of two buses and three vans carrying 124 passengers in 133 seats. Those vehicles contain 59 pair blocks and 15 single seats for 46 companion pairs and 32 single passengers. Capacity therefore looks comfortable, with nine spare seats after boarding. Yet 21 scattered single passengers leave only 38 intact blocks in the stated list. Eight companion pairs are consequently split, although a rearrangement seats every pair together. Moving eight single passengers repairs the list without hiring another vehicle. One extra van still leaves only 43 intact blocks, so it cannot repair that same list. The conclusion is that seat totals alone cannot certify adjacency. Organisers should count pair blocks, limit scattered singles, and protect priority pairs before departure. This audit contributes a small checkable test for excursion planning and classroom modelling.",
+  "article_type": "theoretical",
+  "author": "Paulo Sérgio de Andrade",
+  "classification": [
+    "Mathematics"
+  ],
+  "declarations": {
+    "ai_use": "AI assistance was used in drafting and checking this article; the author reviewed the content and takes responsibility for it.",
+    "author_contributions": "The author conceived the analysis, performed all calculations, wrote the article and approved the final version.",
+    "conflict_of_interest": "The author declares no conflict of interest.",
+    "data_availability": "All composite inputs, tables, equations and recomputations are stated in full in the article; cited sources are publicly available.",
+    "ethics": "No human participants, animals or personal data were involved; the club, passengers, vehicles, layouts, prices and seating list are a declared invented composite teaching scenario created for this analysis.",
+    "funding": "No external funding was received for this article.",
+    "license": "This article is published under the CC BY 4.0 license."
+  },
+  "discipline": "Mathematics",
+  "equations": [
+    "44x + 15y = 133; 2400x + 950y = 7650",
+    "det = 44(950) - 15(2400) = 41800 - 36000 = 5800; x = 11600/5800 = 2, y = 3",
+    "P = 22x + 5y = 44 + 15 = 59 pair blocks; S = 5y = 15 single seats; 2P + S = 133",
+    "passengers = 2(46) + 32 = 124; spare seats = 133 - 124 = 9",
+    "block surplus = P - p = 59 - 46 = 13; split pairs = max(0, s - 13) = 21 - 13 = 8",
+    "intact blocks = P - s = 59 - 21 = 38; minimum moves = 8 = 4 single seats + 4 shared blocks",
+    "extra van: intact blocks = 38 + 5 = 43 < 46; two extra vans: 38 + 10 = 48 >= 46",
+    "cost per passenger = 7650/124 = 61.69 reais; cost per hired seat = 7650/133 = 57.52 reais"
+  ],
+  "journal": "Dragonfly Journal of Mathematics",
+  "keywords": [
+    "paired-seat adjacency",
+    "seniors excursion",
+    "simultaneous equations",
+    "vehicle routing",
+    "bin packing",
+    "integer feasibility"
+  ],
+  "language": "en",
+  "orcid": "0009-0007-6299-2008",
+  "published_at": "2026-12-29T16:24:32Z",
+  "references": [
+    {
+      "authors": "Brasil. Ministério da Educação",
+      "database": "mec",
+      "source": "Ministério da Educação",
+      "source_site": "https://www.gov.br/mec/",
+      "title": "Base Nacional Comum Curricular",
+      "url": "https://www.gov.br/mec/",
+      "year": 2018
+    },
+    {
+      "authors": "Musselwhite, C.",
+      "database": "elsevier",
+      "source": "Journal of Transport & Health",
+      "source_site": "https://www.sciencedirect.com/",
+      "title": "Prioritising transport barriers and enablers to mobility in later life: A case study from Greater Manchester in the United Kingdom",
+      "url": "https://doi.org/10.1016/j.jth.2021.101085",
+      "year": 2021
+    },
+    {
+      "authors": "Dantzig, G. B.; Ramser, J. H.",
+      "database": "crossref",
+      "source": "Management Science",
+      "source_site": "https://doi.org/10.1287/mnsc.6.1.80",
+      "title": "The Truck Dispatching Problem",
+      "url": "https://doi.org/10.1287/mnsc.6.1.80",
+      "year": 1959
+    },
+    {
+      "authors": "Clarke, G.; Wright, J. W.",
+      "database": "crossref",
+      "source": "Operations Research",
+      "source_site": "https://doi.org/10.1287/opre.12.4.568",
+      "title": "Scheduling of Vehicles from a Central Depot to a Number of Delivery Points",
+      "url": "https://doi.org/10.1287/opre.12.4.568",
+      "year": 1964
+    },
+    {
+      "authors": "Laporte, G.",
+      "database": "crossref",
+      "source": "Transportation Science",
+      "source_site": "https://doi.org/10.1287/trsc.1090.0301",
+      "title": "Fifty Years of Vehicle Routing",
+      "url": "https://doi.org/10.1287/trsc.1090.0301",
+      "year": 2009
+    },
+    {
+      "authors": "Toth, P.; Vigo, D. (eds.)",
+      "database": "siam",
+      "source": "SIAM",
+      "source_site": "https://www.siam.org/",
+      "title": "Vehicle Routing: Problems, Methods, and Applications",
+      "url": "https://doi.org/10.1137/1.9781611973594",
+      "year": 2014
+    },
+    {
+      "authors": "Nemhauser, G. L.; Wolsey, L. A.",
+      "database": "wiley",
+      "source": "Wiley",
+      "source_site": "https://onlinelibrary.wiley.com/",
+      "title": "Integer and Combinatorial Optimization",
+      "url": "https://doi.org/10.1002/9781118627372",
+      "year": 2014
+    },
+    {
+      "authors": "Kramer, R. H. F. R.; Subramanian, A.; Penna, P. H. V.",
+      "database": "scielo",
+      "source": "Gestao & Producao",
+      "source_site": "https://www.scielo.br/",
+      "title": "Asymmetric vehicle routing problem with heterogeneous limited fleet: a case study in a beverage industry",
+      "url": "https://doi.org/10.1590/0104-530X1442-14",
+      "year": 2016
+    },
+    {
+      "authors": "Coffman, E. G., Jr.; Csirik, J.; Galambos, G.; Martello, S.; Vigo, D.",
+      "database": "springer",
+      "source": "Handbook of Combinatorial Optimization, Springer",
+      "source_site": "https://link.springer.com/",
+      "title": "Bin Packing Approximation Algorithms: Survey and Classification",
+      "url": "https://doi.org/10.1007/978-1-4419-7997-1_35",
+      "year": 2013
+    },
+    {
+      "authors": "Coffman, E. G., Jr.; Garey, M. R.; Johnson, D. S.",
+      "database": "springer",
+      "source": "Algorithm Design for Computer System Design, Springer",
+      "source_site": "https://link.springer.com/",
+      "title": "Approximation Algorithms for Bin-Packing: An Updated Survey",
+      "url": "https://doi.org/10.1007/978-3-7091-4338-4_3",
+      "year": 1984
+    },
+    {
+      "authors": "Vidal, T.",
+      "database": "elsevier",
+      "source": "Computers & Operations Research",
+      "source_site": "https://www.sciencedirect.com/",
+      "title": "Hybrid Genetic Search for the CVRP: Open-Source Implementation and SWAP* Neighborhood",
+      "url": "https://doi.org/10.1016/j.cor.2021.105643",
+      "year": 2022
+    },
+    {
+      "authors": "OECD",
+      "database": "oecd",
+      "source": "OECD Publishing",
+      "source_site": "https://www.oecd.org/",
+      "title": "PISA 2022 Assessment and Analytical Framework",
+      "url": "https://doi.org/10.1787/dfe0bf9c-en",
+      "year": 2023
+    }
+  ],
+  "sections": [
+    {
+      "title": "Introduction",
+      "text": "The excursion list looked reassuring on the morning of departure. It named 124 passengers and 133 hired seats. Nine seats would remain empty after everyone boarded. A club secretary could reasonably call that margin comfortable. Yet eight companion pairs still faced the journey in separate places. The problem was not a shortage of seats. The problem was the shape of the seats that remained usable together. This article asks a precise question about that mismatch. When does a fleet with spare seats still fail the people who need to sit side by side? The answer depends on aisle blocks, booking order, and one simple threshold. It does not depend on hiring a larger fleet first.\n\nBrazilian upper-secondary mathematics includes simultaneous linear equations in everyday situations [1]. The catalogue theme behind this article is exactly passengers divided between bus and van. A standard school exercise would solve for the two vehicle counts. It might then stop, satisfied that the equations have a neat integer answer. This audit continues past that point. It asks what the recovered fleet can actually do for paired passengers. The extension is novel in a modest and practical sense. It joins invoice algebra, integer feasibility, and seat-block fragmentation in one checkable case. The contribution is a threshold that organisers can test before departure.\n\nThe setting is a seniors club excursion divided between buses and vans. Some passengers travel as spouses, friends, neighbours, or carer and member. Their wish to sit together is part of the excursion, not decoration after transport. Research on later-life travel stresses practical, social, and confidence needs together [2]. A separated carer may be unable to help with medication, hearing, or anxiety. A separated friend may simply lose the conversation that made the trip attractive. Either way, adjacency is a service requirement with a countable structure. Counting only bodies and seats hides that requirement completely.\n\nVehicle problems have a long mathematical history. Dantzig and Ramser formulated truck dispatching as an optimisation problem in 1959 [3]. Clarke and Wright soon gave a savings procedure for vehicle scheduling [4]. Those classics concern routes, capacities, and delivery points. A club excursion is much smaller than a freight network. Still, the same warning applies at small scale. Capacity is a constraint, not a complete description of feasibility. Two fleets with equal seats can offer very different usable structures. Two seating lists inside one fleet can also differ sharply. The audit below separates those layers instead of blending them.\n\nAll numerical inputs here form a declared invented composite scenario. No real club, passenger, invoice, or vehicle was observed. The numbers were chosen so every step can be recomputed by hand. Buses have 44 seats in eleven rows of two plus two. Vans have 15 seats in five rows of two plus one. The invoice annex states 133 booked seats and a hire cost of 7,650 reais. A bus costs 2,400 reais and a van costs 950 reais. The venue permits at most two buses in this composite case. That cap matters later when cheaper fleets are compared.\n\nThe passenger list contains 46 companion pairs and 32 single passengers. Eighteen pairs are priority pairs, including carer and member combinations. The other 28 pairs strongly prefer adjacency without a care requirement. In the stated seating list, 21 single passengers each occupy one seat in a distinct pair block. Eleven further singles occupy single seats in the vans. That innocent-looking list is the object of the audit. It was produced by booking order, not by malice or incompetence. Early singles chose window seats in empty blocks. Later pairs inherited the fragmentation those choices created.\n\nThree results organise the argument. First, the invoice equations recover two buses and three vans uniquely. Second, those vehicles contain 59 pair blocks, more than the 46 pairs require. Third, the stated list nevertheless splits eight pairs. The repair is surprisingly small. Moving eight single passengers restores every pair without extra hire cost. By contrast, one extra van does not repair the unchanged list. That contrast is the heart of the audit. Money spent on capacity cannot always undo a fragmented assignment. A short rearrangement sometimes solves what another vehicle cannot.\n\nThe article proceeds from theory to a transparent audit protocol. It then works through fleet recovery, block counting, policy comparison, and sensitivity checks. Fleet alternatives show why the venue cap changes the cheapest feasible answer. Waitlist and return-leg cases test whether spare seats cure fragmentation. They do not, unless the scattered singles themselves move or leave. The conclusion gives a departure checklist for organisers and teachers. Its central rule can be stated before the details. Count seats, count pair blocks, and count scattered singles. All three counts must pass before anyone promises companions a shared seat."
+    },
+    {
+      "title": "Theoretical Background",
+      "text": "Simultaneous equations identify a fleet only when their coefficients carry independent information. Here one equation counts seats and the other counts hire cost. A bus supplies 44 seats for 2,400 reais. A van supplies 15 seats for 950 reais. Cost per seat therefore differs between the vehicle types. That difference makes the determinant nonzero and the solution unique. If cost were exactly proportional to seats, the invoice would not identify the fleet. Many bus and van combinations would then match both totals. Identifiability is thus an algebraic property before it is a practical one. The audit checks it explicitly rather than assuming neat numbers prove uniqueness.\n\nInteger feasibility adds a second layer beyond real-number algebra. A solution with fractional vehicles would be arithmetically valid and operationally useless. Negative vehicles would be worse than useless. Fleet counts must be nonnegative integers satisfying every stated cap. Laporte's fifty-year review shows how vehicle routing grew around such constraints [5]. Toth and Vigo likewise treat vehicle routing as a family of constrained problems [6]. In this small case, enumeration is easy enough to display completely. That transparency is an advantage for teaching. Students can see why a cheaper fleet may be excluded by a venue cap. They can also see why a seat-feasible fleet may fail adjacency.\n\nInteger and combinatorial optimisation supplies the language for those distinctions [7]. Variables count indivisible objects such as vehicles, blocks, and passengers. Constraints encode capacities, caps, and service requirements. An objective may minimise cost, moves, or split pairs. Changing the objective changes what counts as a good answer. The cheapest fleet, the least disruptive seating list, and the fairest list need not coincide. A responsible audit therefore states its objective before ranking alternatives. Here the first objective is zero split pairs. The second is minimum passenger moves. Hire cost enters after those service conditions are met.\n\nHeterogeneous fleets complicate every one of those steps. Buses and vans differ in seats, cost, layout, and access. A Brazilian case study of heterogeneous limited fleets illustrates that modelling burden [8]. In the present composite, heterogeneity is deliberately simple. Buses contribute only pair blocks, while vans contribute blocks and single seats. That single structural difference drives the whole adjacency analysis. It also explains why replacing vans with buses changes more than capacity. Layout is part of the resource being purchased. An invoice that records only seats discards layout information. The audit restores that information from the stated vehicle plans.\n\nBin packing offers a useful analogy for fragmentation. Items of different sizes must fit into containers with limited space. Approximation surveys show how greedy placement can waste capacity [9]. Earlier surveys already emphasised worst-case behaviour of simple packing rules [10]. A companion pair resembles an item of size two. A single passenger resembles an item of size one. A pair block is a container of size two. A single seat is a container of size one. The analogy is exact for counting, although people deserve more care than parcels. It predicts the observed failure mode precisely. Size-one items scattered into size-two containers can block later size-two items. Total free space may remain positive while no container fits the next pair.\n\nThe analogy also identifies the correct lower bounds. Total passenger seats must not exceed total vehicle seats. Companion pairs must not exceed available pair blocks. Those two conditions are necessary for any seating plan. Together, in this block model, they are also sufficient. Pairs can be placed first into distinct blocks. Singles then fill single seats and the remaining block seats. Seat counting guarantees enough room for those singles. This constructive proof matters because it separates fleet feasibility from list quality. If both bounds pass, some list seats every pair together. A bad list is then an assignment failure, not a fleet failure. The remedy should target assignment before procurement.\n\nBooking order can destroy that constructive arrangement without violating capacity. Suppose single passengers arrive first and spread across empty blocks. Each such passenger converts an intact block into a half-used block. Call those passengers scattered singles. If their number exceeds the surplus of blocks over pairs, splits follow. The surplus here is 59 minus 46, namely 13 blocks. Up to 13 scattered singles can be absorbed without splitting any pair. The fourteenth scattered single begins to consume a block that a pair needs. Every further scattered single splits one additional pair, within the stated ranges. This threshold is the theoretical centre of the article. It converts a vague worry about fragmentation into an auditable inequality.\n\nPriority pairs refine the objective without changing the arithmetic. Not every split pair carries the same human cost. Carer pairs may need adjacency for safety and communication. Friendship pairs may value adjacency for pleasure and reassurance. Later-life mobility research supports treating those needs seriously [2]. An audit should therefore report both total splits and priority splits. A list splitting eight preference pairs differs from one splitting eight carer pairs. Protecting priority pairs first is a defensible rule. It does not excuse avoidable splits among other pairs. It only orders the repair when time or cooperation is limited. Fairness also requires explaining moves to passengers who are asked to change seats.\n\nAdjacency itself needs an operational definition. In this article, companions are adjacent only inside the same aisle block. Seats across an aisle do not count as adjacent. That definition matches the need to talk quietly, share items, and assist quickly. It is stricter than merely riding in the same vehicle. A club could adopt a weaker definition for preference pairs. The counts would then change, and the audit would need new block data. Definitions must therefore precede counting, not follow disappointment. The same discipline applies to single seats beside a driver. Such seats are excluded here because the stated plans contain none. Every excluded seat should be named in a real audit. Hidden exclusions are a common source of false capacity.\n\nThe theory yields three testable claims for the development section. First, the invoice should recover exactly two buses and three vans. Second, both feasibility bounds should pass with room to spare. Third, 21 scattered singles should split exactly eight pairs. A fourth claim concerns repair cost. Eight moves should restore adjacency, while one extra van should not. These claims are small enough to verify by hand. Their value lies in the general threshold behind them. Any excursion with pair blocks can apply the same test. The numbers will change, but the inequality will not."
+    },
+    {
+      "title": "Approach",
+      "text": "The method is an audit of a declared invented composite scenario. Its inputs are stated in full so readers can recompute every result. No fieldwork, interviews, or passenger records were used. That limitation is intentional and disclosed from the start. The article tests a decision rule, not the behaviour of a real club. Composite data also protect privacy while preserving realistic structure. Vehicle layouts, prices, and passenger counts are plausible teaching values. They should not be quoted as market prices or observed demand. The conclusions concern the logic of counting under stated assumptions.\n\nThe first step recovers the fleet from two invoice totals. Let x denote buses and y denote vans. Seat capacity gives 44x plus 15y equals 133. Hire cost gives 2,400x plus 950y equals 7,650 reais. Solving the system yields the candidate fleet. The determinant is computed to confirm that the equations are independent. Integer and cap checks then confirm operational meaning. A candidate failing those checks would end the audit immediately. Here the candidate passes, so layout counting can begin. This sequence mirrors good modelling practice in school mathematics [1]. Algebra proposes an answer, and context judges whether it can stand.\n\nThe second step converts vehicle layouts into block resources. Each bus has 22 pair blocks and no single seats. Each van has five pair blocks and five single seats. Multiplying by the recovered fleet gives total blocks and singles. A seat check confirms that twice the blocks plus singles equals capacity. Passenger composition receives the same treatment. Twice the companion pairs plus single passengers must equal total passengers. Spare seats are capacity minus passengers. These identities guard against silent arithmetic slips. They also expose the difference between seats and blocks. That difference is invisible in a simple headcount.\n\nThe third step applies the two feasibility bounds. Total passengers are compared with total seats. Companion pairs are compared with total pair blocks. Passing both bounds proves that a fully adjacent list exists. The proof is constructive rather than merely numerical. Pairs occupy distinct blocks first. Singles then occupy single seats and leftover block seats. If either bound failed, no rearrangement could seat every pair. Procurement or list changes would then be unavoidable. Passing bounds shift attention to the actual assignment. That shift is where the stated list fails.\n\nThe fourth step measures fragmentation in the stated seating list. A scattered single is a lone passenger occupying one seat of a pair block. The audit counts those passengers directly from the composite list. Intact blocks equal total blocks minus scattered singles. Pairs seated together cannot exceed intact blocks. Split pairs equal companion pairs minus intact blocks, when positive. Equivalently, splits equal scattered singles minus the block surplus. Both formulas are computed and compared. Agreement between them checks the counting. Priority pairs are then examined inside the split total. That examination shows who bears the cost of fragmentation.\n\nThe fifth step compares seating policies under the same fleet. A pairs-first policy assigns companion pairs before singles. A consolidated policy keeps singles in single seats and shared blocks. The stated booking-order policy spreads early singles across empty blocks. A worst-spread policy scatters every single passenger into a distinct block. Each policy reports intact blocks, split pairs, and spare seats. Spare seats stay constant across policies because passengers and fleet do not change. Only assignment changes. That controlled comparison isolates the effect of seating order. Modern routing heuristics likewise compare candidate solutions under fixed constraints [11]. Here exact counting replaces heuristic search because the structure is simple.\n\nThe sixth step prices repairs and alternatives. Minimum moves are counted before any extra vehicle is considered. A move means one single passenger changing seat before departure. Destinations must exist in single seats or beside other singles. Extra vans and buses are then tested against the unchanged list. Fleet alternatives under the venue cap are enumerated by bus count. For each bus count, the smallest van count meeting seat demand is found. Block feasibility and hire cost are reported for every alternative. The excluded three-bus fleet is shown separately for transparency. Hiding it would make the cap look like a mathematical necessity. Showing it reveals a policy question for the venue and club.\n\nThe seventh step stress-tests the result. Waitlist pairs are added until seat capacity binds. Return-leg departures remove singles in different positions. Invoice errors perturb seat and cost totals. Each case recomputes splits rather than assuming spare seats help. Sensitivity analysis distinguishes robust conclusions from fragile ones. The threshold rule should survive small perturbations. Exact split counts may move when inputs move. Mathematical modelling frameworks value that distinction between model and world [12]. A classroom audit can ask students which inputs deserve verification first. Invoice totals and scattered singles will usually top that list.\n\nSeveral exclusions bound the method. Wheelchair bays, driver seats, luggage, and boarding time are outside the model. Seat pitch, legroom, motion sickness, and toilet access are also excluded. Those factors matter greatly on real excursions. They require additional data and additional constraints. The present audit isolates adjacency so its threshold stays exact. A real organiser should layer the other constraints afterwards. Layering must not silently delete pair blocks. Every removed block reduces the surplus and tightens the threshold. The method therefore ends with a recount rule. Whenever layout, list, or fleet changes, count again before promising adjacency."
+    },
+    {
+      "title": "Development and Discussion",
+      "text": "Fleet recovery comes first because every later count depends on it. The seat equation is 44x plus 15y equals 133. The cost equation is 2,400x plus 950y equals 7,650. Their determinant is 44 times 950 minus 15 times 2,400. That product difference equals 41,800 minus 36,000, namely 5,800. A nonzero determinant proves that the invoice identifies one real solution. Solving gives x equals 11,600 divided by 5,800. Hence x equals exactly two buses. Substitution then gives 88 plus 15y equals 133. Therefore 15y equals 45 and y equals three vans. Both counts are nonnegative integers under the two-bus venue cap. The invoice and the stated fleet agree completely [1].\n\nCost per seat explains why identification works here. A bus seat costs 2,400 divided by 44, about 54.55 reais. A van seat costs 950 divided by 15, about 63.33 reais. Vans are dearer per seat in this composite price list. That premium may reflect access, flexibility, or small-vehicle operation. The audit does not need to justify the premium. It only needs the coefficients to differ. If both vehicle types cost the same per seat, cost would add no information. Seat totals alone would admit several integer fleets. Organisers should therefore keep itemised invoices, not only grand totals. Itemisation protects both accounting and later operational audits.\n\nLayout counting converts the recovered fleet into adjacency resources. Two buses contribute 22 pair blocks each, giving 44 blocks. Three vans contribute five pair blocks each, giving 15 more blocks. Total pair blocks therefore equal 59. The vans also contribute five single seats each. Total single seats therefore equal 15. Twice 59 plus 15 equals 133, matching hired capacity. Passenger composition gives twice 46 plus 32, namely 124. Spare seats equal 133 minus 124, namely nine. Every identity closes without rounding or hidden seats. The fleet looks generous by both seat and block counts.\n\nThe two feasibility bounds both pass clearly. Passengers use 124 of 133 seats, leaving nine spare. Companion pairs need 46 of 59 blocks, leaving 13 surplus blocks. A fully adjacent seating list therefore exists. Construct it by placing all 46 pairs into distinct blocks. Thirteen blocks and 15 single seats remain for 32 singles. Those remaining places hold 26 plus 15, namely 41 people. Singles need only 32 of those 41 places. Nine places stay empty, exactly matching spare seats. No pair needs to split in that construction. Fleet procurement is not the binding problem.\n\nThe stated list tells a different story. Twenty-one singles each occupy one seat in a distinct pair block. Those scattered singles reduce intact blocks from 59 to 38. Only 38 companion pairs can then sit inside intact blocks. The remaining eight pairs must split across half-used blocks or single seats. The threshold formula gives the same answer directly. Block surplus is 59 minus 46, namely 13. Scattered singles exceed that surplus by 21 minus 13. The excess is eight, matching the split-pair count. Two independent counts agree, as the protocol required. Nine spare seats coexist with eight split pairs.\n\nSeat accounting inside the stated list also closes. Eleven singles occupy 11 of the 15 single seats. Twenty-one scattered singles occupy one seat in 21 blocks. Thirty-eight intact blocks hold 38 pairs, namely 76 people. Subtotal occupancy is 11 plus 21 plus 76, namely 108 people. Sixteen people from eight split pairs remain to seat. Free places are 21 half-block seats plus four single seats. That total is 25 free places for 16 people. Nine places remain empty after everyone sits down. The arithmetic is consistent and still unsatisfactory. Consistency is not the same as service quality.\n\nPriority analysis shows who bears that unsatisfactory result. Eighteen priority pairs can all fit inside 38 intact blocks. A careful organiser would protect those pairs first. The eight split pairs would then come from 28 preference pairs. That is 28.6 percent of preference pairs split. Protecting priority pairs is necessary but not sufficient. More than one in four preference pairs still loses adjacency. Without priority protection, carer pairs could be among the eight. The composite list does not specify which pairs split. That omission itself is an audit finding. A seating list should record priority status beside each pair. Otherwise fairness depends on memory at the departure gate.\n\nRepair by rearrangement is small and exact. Intact blocks must rise from 38 to at least 46. Eight pair blocks must therefore be vacated completely. Eight scattered singles need to move before departure. Four can move into the four empty single seats. Four can move beside four other scattered singles. Those destinations exist inside the current fleet. After the moves, scattered singles fall from 21 to 13. Thirteen equals the block surplus, so splits fall to zero. No vehicle is added and no passenger is removed. The only costs are explanation, consent, and a few minutes. That repair dominates every procurement alternative considered below.\n\nExtra capacity performs surprisingly poorly against the unchanged list. One extra van adds five pair blocks and five single seats. Intact blocks rise only from 38 to 43. Forty-six pairs still exceed 43 intact blocks. Three pairs remain split after spending 950 reais. Two extra vans add ten blocks and finally reach 48 intact blocks. Their combined hire cost is 1,900 reais. One extra bus adds 22 blocks for 2,400 reais. It also breaches the two-bus venue cap. Procurement can eventually overwhelm fragmentation, but wastefully. Rearrangement attacks the cause rather than the symptom. Bin-packing theory predicts exactly this pattern [9][10].\n\nFleet alternatives under the venue cap confirm the current choice. With zero buses, nine vans provide 135 seats for 8,550 reais. Their 45 pair blocks fall short of 46 companion pairs. That fleet is seat-feasible but adjacency-infeasible. With one bus, six vans provide 134 seats for 8,100 reais. Their blocks total 22 plus 30, namely 52 blocks. Adjacency is feasible, but cost exceeds the current fleet. With two buses, three vans provide 133 seats for 7,650 reais. Their 59 blocks give the largest surplus among capped options. The current fleet is therefore cheapest among capped feasible fleets. Heterogeneous fleet choice rewards counting layout, not seats alone [8].\n\nThe excluded three-bus fleet deserves explicit mention. Three buses provide 132 seats and 66 pair blocks. Their hire cost is 7,200 reais, saving 450 reais. Adjacency would be easy with 20 surplus blocks. Only the venue cap excludes that fleet. The cap may reflect parking, turning space, or neighbourhood rules. Those reasons could be entirely legitimate. Still, the audit prices the cap at 450 reais plus tighter adjacency. Decision makers can then judge whether the cap is worth keeping. Hidden constraints become visible policy choices. That visibility is a strength of enumeration over intuition [6][7].\n\nPolicy comparison isolates booking order as the failure mechanism. Pairs-first seating splits zero pairs with nine spare seats. Consolidated singles also split zero pairs. In that policy, 15 singles fill single seats first. Seventeen remaining singles occupy nine blocks, eight full and one half. Only one scattered single remains, far below the threshold of 13. The stated list splits eight pairs under identical capacity. Worst-spread seating scatters all 32 singles into distinct blocks. Intact blocks fall to 27 and split pairs rise to 19. Spare seats remain nine in every policy. Assignment quality, not capacity, explains the entire range. Heuristic search would find the same lesson at larger scale [11].\n\nWaitlist growth tightens the threshold quickly. Adding four companion pairs raises pairs to 50. Passengers rise to 132, leaving one spare seat. Block surplus falls from 13 to nine. The stated 21 scattered singles would then split 12 pairs. Even a repaired list could tolerate only nine scattered singles. Adding a fifth waitlist pair breaks seat capacity. Passengers would reach 134 against 133 seats. Blocks would still suffice, since 51 pairs fit into 59 blocks. Seat capacity binds before block capacity in that direction. Growth planning must watch both margins separately. A single spare-seat figure cannot summarise both risks.\n\nReturn-leg departures show the opposite asymmetry. Suppose six singles return home by family car. Passengers fall to 118 and spare seats rise to 15. If those six occupied single seats, scattered singles stay at 21. Split pairs remain eight despite six extra spare seats. If eight scattered singles leave instead, the count falls to 13. Splits then disappear without any reseating. Position matters more than departure count. Organisers should ask which seats departing passengers occupied. A manifest that records only names cannot answer that question. Seat-level records turn return planning into simple recounting.\n\nInvoice sensitivity checks whether small errors overturn the fleet. A cost error of 100 reais changes the real solution measurably. Buses shift by minus 1,500 divided by 5,800, about minus 0.26. Vans shift by 4,400 divided by 5,800, about plus 0.76. Rounding to nearest integers would suggest two buses and four vans. That rounded fleet would not match the seat total. The mismatch would expose the invoice error during checking. A one-seat error shifts buses by about plus 0.16. It shifts vans by about minus 0.41. Integer rounding then recovers two buses and three vans. Exact totals remain preferable to rounded reconstruction. Sensitivity analysis tells auditors where verification effort pays [12].\n\nUnit costs put the repair decision in perspective. Hire cost per passenger is 7,650 divided by 124, about 61.69 reais. Hire cost per hired seat is about 57.52 reais. Nine spare seats represent about 517.66 reais at that average rate. That figure is an accounting allocation, not a refund claim. Still, it shows that slack already exists inside the purchase. Spending 950 reais on another van buys more slack of the wrong shape. Moving eight passengers uses slack already paid for. The economic argument aligns with the combinatorial argument. Both point toward reseating before procurement. Later-life travel quality also favours calm, planned reseating [2].\n\nA general rule emerges for any similar excursion. Let P denote pair blocks and p denote companion pairs. Let s denote scattered singles in the proposed list. Adjacency survives exactly when s does not exceed P minus p. Split pairs equal the positive part of s minus that surplus. Minimum reseating moves equal the same positive excess. Those formulas assume destinations exist for moved singles. Seat and block feasibility guarantee suitable destinations in this model. The rule fits on an index card at the departure gate. It also fits a classroom lesson on simultaneous equations [1]. Students solve for vehicles, count blocks, and test the list. Mathematics then judges a real service promise, not only an equation.\n\nLimitations remain important. The composite excludes wheelchair bays and transfer seats. It excludes boarding assistance, luggage, and journey duration. It treats every pair block as equally desirable. Front seats, rear seats, and motion comfort may differ sharply. Some singles may have medical reasons to keep a chosen seat. Moves must therefore be negotiated, never imposed silently. The threshold counts feasibility, not consent or comfort. A real audit would add those constraints and recount blocks. Added constraints can only tighten the surplus. They cannot make a fragmented list less fragmented. The present result is thus a best-case adjacency test. Failing it is decisive, while passing it begins further checks."
+    },
+    {
+      "title": "Conclusion",
+      "text": "The objective was to audit paired-seat adjacency on a seniors club excursion. The method counted aisle blocks beside single seats. It solved simultaneous equations for the hired bus and van fleet. It compared the stated seating list with alternative policies. The results recover two buses and three vans. Those vehicles carry 124 passengers in 133 seats. Nine spare seats remain after boarding. Their 59 pair blocks exceed the 46 companion pairs. A fully adjacent list therefore exists inside the hired fleet. Capacity and layout both pass their feasibility tests.\n\nThe stated list nevertheless splits eight companion pairs. Twenty-one scattered singles leave only 38 intact blocks. Block surplus is only 13, so the excess is eight. That excess equals both split pairs and minimum repair moves. Moving eight singles restores adjacency without extra hire cost. One extra van leaves three pairs split. Two extra vans cost 1,900 reais to overwhelm fragmentation. Rearrangement is cheaper, faster, and fairer when handled with consent. Spare seats alone cannot certify that companions will sit together. Seat totals must never be quoted as an adjacency promise.\n\nOrganisers should apply a short departure checklist. First, confirm vehicle layouts, not only vehicle capacities. Second, count pair blocks and single seats separately. Third, count companion pairs and mark priority pairs. Fourth, count scattered singles in the proposed list. Fifth, compare that count with the block surplus. Sixth, reseat singles before considering another vehicle. Seventh, recount after every waitlist or return-leg change. Those steps require arithmetic, not specialist software. They protect carer pairs and friendship pairs alike. They also respect the social purpose of a seniors excursion [2].\n\nTeachers can use the case beyond routine equation solving. Students first recover the fleet from invoice totals [1]. They then discover that a correct fleet can host a bad list. Threshold reasoning turns that surprise into a general inequality. Fleet enumeration adds integer feasibility and a venue cap. Policy comparison shows how booking order creates fragmentation. Sensitivity cases separate robust rules from fragile counts. The lesson joins algebra, combinatorics, and service design. It also teaches that modelling choices must be declared. Composite data, adjacency definitions, and exclusions all shape conclusions. Honest modelling is part of the mathematics, not an afterthought.\n\nThe audit contributes a small checkable test for excursion planning. Its novelty lies in joining invoice algebra to block fragmentation. Vehicle routing and bin packing supply the wider theory [6][9]. The excursion supplies a human reason to count carefully. Future work could add wheelchair bays and boarding assistance. It could also model seat preferences and negotiated moves. Each addition should preserve the recount discipline shown here. Count seats, count blocks, and count scattered singles. Protect priority pairs before departure. Then nine spare seats can finally mean what passengers hope.\n\nA final caution concerns promises made before the count. Clubs often promise companions shared seats during booking. That promise should stay conditional until layouts and lists are checked. Conditional wording protects trust when a vehicle substitution changes block counts. A substituted van may match seat capacity while offering fewer pair blocks. The threshold test catches that substitution in one subtraction. Drivers and guides should receive the repaired list before boarding begins. Passengers asked to move deserve a clear reason and a suitable alternative seat. Small courtesy preserves the social purpose that adjacency was meant to serve. The arithmetic is simple, but its disciplined use prevents a familiar disappointment.\n\nRecords should preserve the final block count beside the final passenger count. That pair of numbers lets the next organiser repeat the audit quickly. It also prevents a successful trip from becoming an unverifiable memory. Good records turn one repaired excursion into a reusable club routine. That routine costs minutes and protects companions on every future club journey together."
+    }
+  ],
+  "slug": "seniors-excursion-bus-van-paired-seat-aisle-block-adjacency-audit-mathematics",
+  "tables": [
+    {
+      "caption": "Declared invented composite excursion inputs by vehicle and passenger type.",
+      "rows": [
+        [
+          "Item",
+          "Count",
+          "Seats or people",
+          "Pair blocks",
+          "Single seats",
+          "Hire cost reais"
+        ],
+        [
+          "Bus",
+          "2",
+          "88 seats",
+          "44",
+          "0",
+          "4800"
+        ],
+        [
+          "Van",
+          "3",
+          "45 seats",
+          "15",
+          "15",
+          "2850"
+        ],
+        [
+          "Fleet total",
+          "5 vehicles",
+          "133 seats",
+          "59",
+          "15",
+          "7650"
+        ],
+        [
+          "Companion pairs",
+          "46 pairs",
+          "92 people",
+          "46 needed",
+          "0",
+          "not applicable"
+        ],
+        [
+          "Single passengers",
+          "32 people",
+          "32 people",
+          "21 scattered",
+          "11 seated",
+          "not applicable"
+        ]
+      ],
+      "source": "Invented composite teaching scenario stated in this article."
+    },
+    {
+      "caption": "Seating policies and fleet alternatives for 124 passengers with 46 companion pairs.",
+      "rows": [
+        [
+          "Policy or fleet",
+          "Scattered singles",
+          "Intact blocks",
+          "Split pairs",
+          "Spare seats",
+          "Extra cost reais"
+        ],
+        [
+          "Pairs first",
+          "0",
+          "59",
+          "0",
+          "9",
+          "0"
+        ],
+        [
+          "Consolidated singles",
+          "1",
+          "58",
+          "0",
+          "9",
+          "0"
+        ],
+        [
+          "Stated booking-order list",
+          "21",
+          "38",
+          "8",
+          "9",
+          "0"
+        ],
+        [
+          "Stated list after 8 moves",
+          "13",
+          "46",
+          "0",
+          "9",
+          "0"
+        ],
+        [
+          "Worst-spread singles",
+          "32",
+          "27",
+          "19",
+          "9",
+          "0"
+        ],
+        [
+          "Stated list plus one van",
+          "21",
+          "43",
+          "3",
+          "24",
+          "950"
+        ],
+        [
+          "Stated list plus two vans",
+          "21",
+          "48",
+          "0",
+          "39",
+          "1900"
+        ]
+      ],
+      "source": "Calculations from the declared invented composite inputs in this article."
+    }
+  ],
+  "title": "Nine Spare Seats, Eight Split Pairs: A Paired-Seat Adjacency Audit of a Seniors Club Bus and Van Excursion"
+}
