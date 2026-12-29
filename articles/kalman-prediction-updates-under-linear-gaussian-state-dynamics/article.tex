@@ -42,7 +42,7 @@
   \fancyfoot[L]{\footnotesize\color{dggray}Dragonfly Journal of Mathematics \textperiodcentered{} ORCID 0009-0007-6299-2008 \textperiodcentered{} CC BY 4.0}
   \fancyfoot[R]{\footnotesize\color{dggray}\thepage}
   \renewcommand{\headrulewidth}{0pt}}
-\usepackage{graphicx}\usepackage{booktabs}\usepackage{caption}
+\usepackage{graphicx}\usepackage{booktabs}\usepackage{tabularx}\usepackage{caption}
 \captionsetup{font=small,labelfont={bf,color=dgnavy},margin=6pt}
 \usepackage{tcolorbox}
 \usepackage{enumitem}
@@ -66,7 +66,7 @@
 {\small ORCID: \href{https://orcid.org/0009-0007-6299-2008}{https://orcid.org/0009-0007-6299-2008}\par}
 \vspace{3pt}
 {\small\sffamily\color{dggray}Published: 22 December 2026, 15:05 UTC (GMT)\par}
-\vspace{3pt}{\small\color{dggray}BNCC EM13MAT201 · Mathematics, Review, BNCC EM13MAT201\par}
+\vspace{3pt}{\small\color{dggray}Mathematics, Review, BNCC EM13MAT201\par}
 \end{center}
 \vspace{8pt}
 \begin{tcolorbox}[colback=dglight,colframe=dggold,boxrule=0.9pt,
@@ -81,7 +81,7 @@ The objective of this study is to examine kalman prediction updates under linear
   left=10pt,right=10pt,top=7pt,bottom=7pt]
 \footnotesize\raggedright
 \textbf{Article identifiers}\\[2pt]
-Dragonfly code: \texttt{Dragonfly-Sd2B0UMFonxY} (\url{https://d-fly.pages.dev/r/Dragonfly-Sd2B0UMFonxY})\\[3pt]
+Dragonfly code: \texttt{Dragonfly-Sd2B0UMFonxY} (\url{https://andradepsa.github.io/dragonfly-mathematics/articles/kalman-prediction-updates-under-linear-gaussian-state-dynamics/})\\[3pt]
 \textbf{Published:} 22 December 2026, 15:05 UTC (GMT)\\[3pt]
 \textbf{How to cite:} Kalman prediction updates under linear Gaussian state dynamics. Dragonfly Journal of Mathematics. Published 22 December 2026, 15:05 UTC (GMT). \texttt{Dragonfly-Sd2B0UMFonxY}\\[3pt]
 \textbf{License:} CC BY 4.0 (\url{https://creativecommons.org/licenses/by/4.0/})
@@ -162,7 +162,7 @@ Overall, process noise covariance emerges as the organizing quantity linking obs
 
 Restating the development findings, effects, evidence, behaviour, predicted, across, and controlled remain the quantities to watch in applications. Restating the development findings, direction, values, estimates, breaks, diagnostics, and scales remain the quantities to watch in applications. Restating the development findings, stays, separates, variation, provided, underline, and decouple remain the quantities to watch in applications.
 
-\begin{table}[htbp]\centering\caption{Calculated scales linking state transition matrix with process noise covariance across the parameter range discussed in the text. Source: Calculated in the text from the stated relations for state transition matrix; values are illustrative and reproducible from the formulas given.}\begin{tabular}{llll}\toprule parameter & primary quantity & secondary quantity & reading \\ 2 & 1.414 & 1.937 & scale 1 for state transition matrix \\ 4 & 2.000 & 2.740 & scale 2 for process noise covariance \\ 8 & 2.828 & 3.875 & scale 3 for observation matrix and noise \\ 16 & 4.000 & 5.480 & scale 4 for prediction covariance growth \\ 32 & 5.657 & 7.750 & scale 5 for Kalman gain weighting \\ \bottomrule\end{tabular}\end{table}
+\begin{table}[htbp]\centering\small\setlength{\tabcolsep}{4pt}\caption{Calculated scales linking state transition matrix with process noise covariance across the parameter range discussed in the text. Source: Calculated in the text from the stated relations for state transition matrix; values are illustrative and reproducible from the formulas given.}\begin{tabularx}{\linewidth}{>{\hsize=0.860\hsize\raggedright\arraybackslash}X>{\hsize=0.860\hsize\raggedright\arraybackslash}X>{\hsize=0.860\hsize\raggedright\arraybackslash}X>{\hsize=1.421\hsize\raggedright\arraybackslash}X}\toprule parameter & primary quantity & secondary quantity & reading \\ 2 & 1.414 & 1.937 & scale 1 for state transition matrix \\ 4 & 2.000 & 2.740 & scale 2 for process noise covariance \\ 8 & 2.828 & 3.875 & scale 3 for observation matrix and noise \\ 16 & 4.000 & 5.480 & scale 4 for prediction covariance growth \\ 32 & 5.657 & 7.750 & scale 5 for Kalman gain weighting \\ \bottomrule\end{tabularx}\end{table}
 \begin{equation}x_{t|t-1} = A x_{t-1|t-1}, P_{t|t-1} = A P A^T + Q\end{equation}
 \begin{equation}K = P H^T (H P H^T + R)^{-1}\end{equation}
 \begin{equation}x_{t|t} = x_{t|t-1} + K (y_t - H x_{t|t-1})\end{equation}
@@ -181,13 +181,13 @@ Restating the development findings, effects, evidence, behaviour, predicted, acr
 \renewcommand{\refname}{References}
 \begin{thebibliography}{99}
 \setlength{\itemsep}{3pt}\setlength{\parskip}{0pt}
-\bibitem{ref1} Grimmett, G. R., and Stirzaker, D. R. (2020). Probability and Random Processes. \textit{Oxford University Press}. \url{https://academic.oup.com/}
-\bibitem{ref2} Durrett, R. (2019). Probability Theory and Examples. \textit{Cambridge University Press}. \url{https://www.cambridge.org/}
-\bibitem{ref3} Revuz, D., and Yor, M. (1999). Continuous Martingales and Brownian Motion. \textit{Springer}. \url{https://link.springer.com/}
-\bibitem{ref4} Hastie, T., Tibshirani, R., and Friedman, J. (2009). The Elements of Statistical Learning. \textit{Springer}. \url{https://link.springer.com/}
-\bibitem{ref5} Lawler, G. F., and Limic, V. (2010). Random Walk A Modern Introduction. \textit{Cambridge University Press}. \url{https://www.cambridge.org/}
-\bibitem{ref6} Norris, J. R. (1997). Markov Chains. \textit{Cambridge University Press}. \url{https://www.cambridge.org/}
-\bibitem{ref7} Billingsley, P. (1995). Probability and Measure. \textit{Wiley}. \url{https://onlinelibrary.wiley.com/}
-\bibitem{ref8} Karatzas, I., and Shreve, S. E. (1991). Brownian Motion and Stochastic Calculus. \textit{Springer}. \url{https://link.springer.com/}
+\bibitem{ref1} de Jong, P.; Zehnwirth, B. (1983). Claims reserving, state-space models and the Kalman filter. \textit{Journal of the Institute of Actuaries}. \href{https://doi.org/10.1017/s0020268100041287}{https://doi.org/10.1017/s0020268100041287}
+\bibitem{ref2} Zaki Guirguis, M. (2024). Application of A Linear Gaussian State Space Model and The Kalman Filter in Estimating Expectations of The Natural Logarithmic Monthly Returns of Shiba Cryptocurrency. \textit{Elsevier BV}. \href{https://doi.org/10.2139/ssrn.4768987}{https://doi.org/10.2139/ssrn.4768987}
+\bibitem{ref3} Nurminen, H.; Piche, R.; Godsill, S. (2017). Gaussian flow sigma point filter for nonlinear Gaussian state-space models. \textit{2017 20th International Conference on Information Fusion (Fusion)}. \href{https://doi.org/10.23919/icif.2017.8009682}{https://doi.org/10.23919/icif.2017.8009682}
+\bibitem{ref4} Jana, C. (2022). A study of non-linear Langevin dynamics under non-Gaussian noise with quartic cumulant. \textit{Journal of Statistical Mechanics: Theory and Experiment}. \href{https://doi.org/10.1088/1742-5468/ac4aef}{https://doi.org/10.1088/1742-5468/ac4aef}
+\bibitem{ref5} Sun, X.; Jin, L.; Xiong, M. (2008). Extended Kalman Filter for Estimation of Parameters in Nonlinear State-Space Models of Biochemical Networks. \textit{PLoS ONE}. \href{https://doi.org/10.1371/journal.pone.0003758}{https://doi.org/10.1371/journal.pone.0003758}
+\bibitem{ref6} Yang, B.; Huang, H.; Cao, L. (2022). Centered Error Entropy-Based Sigma-Point Kalman Filter for Spacecraft State Estimation with Non-Gaussian Noise. \textit{Space: Science \&amp; Technology}. \href{https://doi.org/10.34133/2022/9854601}{https://doi.org/10.34133/2022/9854601}
+\bibitem{ref7} Triantafyllopoulos, K. (2021). Non-Linear and Non-Gaussian State Space Models. \textit{Springer Texts in Statistics}. \href{https://doi.org/10.1007/978-3-030-76124-0\_6}{https://doi.org/10.1007/978-3-030-76124-0\_6}
+\bibitem{ref8} Stoffer, D.; Wall, K. (1991). Bootstrapping State-Space Models: Gaussian Maximum Likelihood Estimation and the Kalman Filter. \textit{Journal of the American Statistical Association}. \href{https://doi.org/10.1080/01621459.1991.10475148}{https://doi.org/10.1080/01621459.1991.10475148}
 \end{thebibliography}
 \end{document}
