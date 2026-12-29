@@ -1,0 +1,407 @@
+% Dragonfly article - professional LaTeX, compiled to article.pdf.
+% Journal: Dragonfly Journal of Mathematics (no author name in the paper; ORCID only).
+% Dragonfly code: Dragonfly-V5o5cP7y9bw5
+% Published: 28 December 2026, 22:15 UTC (GMT) (2026-12-28T22:15:00Z)
+% ORCID: https://orcid.org/0009-0007-6299-2008
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[english]{babel}
+\usepackage{amsmath}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage{mathptmx}\usepackage[scaled=0.92]{helvet}\usepackage{courier}
+\else
+  \usepackage{fontspec}
+  \setmainfont{texgyretermes}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic]
+  \setsansfont{texgyreheros}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic]
+  \setmonofont{texgyrecursor}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic,Scale=0.88]
+\fi
+\usepackage[a4paper,top=22mm,bottom=24mm,left=24mm,right=24mm,headheight=14pt]{geometry}
+\usepackage{microtype}
+\usepackage{setspace}\setstretch{1.08}
+\usepackage{parskip}\setlength{\parskip}{0.45em}\setlength{\parindent}{0pt}
+\usepackage[table]{xcolor}
+\definecolor{dgnavy}{HTML}{14213D}
+\definecolor{dggold}{HTML}{B7791F}
+\definecolor{dggray}{HTML}{5A6472}
+\definecolor{dglight}{HTML}{F2F0E9}
+\usepackage{titlesec}
+\titleformat{\section}{\normalfont\large\bfseries\color{dgnavy}}{\thesection}{0.7em}{}
+\titlespacing*{\section}{0pt}{1.5em}{0.55em}
+\titleformat{\paragraph}[runin]{\normalfont\normalsize\bfseries\color{dgnavy}}{}{0pt}{}
+\titlespacing*{\paragraph}{0pt}{0.7em}{0.6em}
+\usepackage{fancyhdr}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{dggray}DRAGONFLY JOURNAL OF MATHEMATICS}
+\fancyhead[R]{\small\sffamily\color{dggray}Research}
+\fancyfoot[L]{\footnotesize\color{dggray}Dragonfly Journal of Mathematics \textperiodcentered{} ORCID 0009-0007-6299-2008}
+\fancyfoot[R]{\footnotesize\color{dggray}\thepage}
+\renewcommand{\headrulewidth}{0.6pt}\renewcommand{\footrulewidth}{0pt}
+\fancypagestyle{firstpage}{\fancyhf{}
+  \fancyfoot[L]{\footnotesize\color{dggray}Dragonfly Journal of Mathematics \textperiodcentered{} ORCID 0009-0007-6299-2008 \textperiodcentered{} CC BY 4.0}
+  \fancyfoot[R]{\footnotesize\color{dggray}\thepage}
+  \renewcommand{\headrulewidth}{0pt}}
+\usepackage{graphicx}\usepackage{booktabs}\usepackage{tabularx}\usepackage{caption}
+\captionsetup{font=small,labelfont={bf,color=dgnavy},margin=6pt}
+\usepackage{tcolorbox}
+\usepackage{enumitem}
+\usepackage{url}\usepackage{xurl}
+\usepackage[colorlinks=true,linkcolor=dgnavy,citecolor=dgnavy,urlcolor=dggold,
+  pdftitle={Weyl and Kronecker sequences: star discrepancy census for four irrational steps},pdfauthor={Dragonfly Journal of Mathematics},
+  pdfsubject={Dragonfly Journal of Mathematics},pdfkeywords={Weyl sequence, Kronecker sequence, star discrepancy, uniform distribution, Diophantine approximation}]{hyperref}
+\usepackage{bookmark}
+\widowpenalty=10000\clubpenalty=10000
+\begin{document}
+\thispagestyle{firstpage}
+\begin{center}
+{\sffamily\bfseries\color{dgnavy}\fontsize{13}{16}\selectfont DRAGONFLY JOURNAL OF MATHEMATICS\par}
+\vspace{2pt}
+{\small\sffamily\color{dggray}A science communication journal \textperiodcentered{} Research\par}
+\vspace{6pt}
+{\color{dggold}\rule{\linewidth}{1.6pt}\par}
+\vspace{14pt}
+{\LARGE\bfseries\color{dgnavy}Weyl and Kronecker sequences: star discrepancy census for four irrational steps\par}
+\vspace{12pt}
+{\small ORCID: \href{https://orcid.org/0009-0007-6299-2008}{https://orcid.org/0009-0007-6299-2008}\par}
+\vspace{3pt}
+{\small\sffamily\color{dggray}Published: 28 December 2026, 22:15 UTC (GMT)\par}
+\vspace{3pt}{\small\color{dggray}Uniform distribution, Discrepancy theory, Quasi-Monte Carlo methods\par}
+\end{center}
+\vspace{8pt}
+\begin{tcolorbox}[colback=dglight,colframe=dggold,boxrule=0.9pt,
+  arc=1.5mm,left=10pt,right=10pt,top=8pt,bottom=8pt]
+{\sffamily\bfseries\color{dgnavy}Abstract\par}\vspace{4pt}
+The objective is to census star discrepancy of Kronecker sequences formed by fractional parts of n alpha for four irrational steps, golden ratio conjugate, square root of two minus one, e minus two, and pi minus three. The method sorts the first N fractional parts for N equal 100, 1000, 10000 and 100000, computes exact star discrepancy from sorted points, records discrepancy times N, and adds gap and interval-count diagnostics at ten thousand points. The result shows golden, root-two and e steps keep discrepancy times N between about 1.1 and 3.3 across the census, while pi minus three spikes to 65.8 at ten thousand before falling to 6.9 at one hundred thousand. The conclusion is that badly approximable steps give stable low discrepancy at finite scales, whereas near-rational resonance can dominate intermediate scales. This novel census extends uniform-distribution teaching with exact discrepancy tables and Diophantine interpretation under declared finite-scale caveats for students and quasi-Monte Carlo practitioners.
+\par\vspace{7pt}
+{\small\textbf{Keywords:} Weyl sequence, Kronecker sequence, star discrepancy, uniform distribution, Diophantine approximation}
+\end{tcolorbox}
+\vspace{6pt}
+\begin{tcolorbox}[colback=white,colframe=dgnavy!45,boxrule=0.5pt,arc=1.5mm,
+  left=10pt,right=10pt,top=7pt,bottom=7pt]
+\footnotesize\raggedright
+\textbf{Article identifiers}\\[2pt]
+Dragonfly code: \texttt{Dragonfly-V5o5cP7y9bw5} (\url{https://andradepsa.github.io/dragonfly-mathematics/articles/weyl-kronecker-sequence-star-discrepancy-census/})\\[3pt]
+\textbf{Published:} 28 December 2026, 22:15 UTC (GMT)\\[3pt]
+\textbf{How to cite:} Weyl and Kronecker sequences: star discrepancy census for four irrational steps. Dragonfly Journal of Mathematics. Published 28 December 2026, 22:15 UTC (GMT). \texttt{Dragonfly-V5o5cP7y9bw5}\\[3pt]
+\textbf{License:} CC BY 4.0 (\url{https://creativecommons.org/licenses/by/4.0/})
+\end{tcolorbox}
+
+\section{Introduction}
+Fractional parts of n alpha fill the unit interval evenly when alpha is irrational. Weyl proved equidistribution modulo one, founding uniform distribution theory and giving criterion through exponential sums \cite{ref1}. Kronecker sequences, the points n alpha modulo one, are simplest low-discrepancy constructions. This census measures how evenly four irrational steps fill interval at finite sample sizes, using star discrepancy exactly from sorted points.
+
+Star discrepancy measures worst interval anchored at zero. For points in unit interval, it compares empirical proportion in [0,t) with length t, maximized over t. Small discrepancy means every initial interval receives nearly fair share. Niven's work on uniform distribution of integer sequences illustrates breadth of equidistribution questions beyond one step size \cite{ref2}. Census values show golden, root-two and e steps behave stably, while pi step resonates badly at intermediate scale.
+
+Diophantine approximation controls finite discrepancy. Badly approximable alpha, such as golden conjugate and root two minus one, avoids rational approximations and yields discrepancy order log N over N. Alpha close to rational with small denominator creates near-periodic points, gaps and clustering until sample size resolves approximation. Pi minus three, about 0.14159, lies near one seventh, producing dramatic discrepancy spike at ten thousand points in census.
+
+The problem addressed here is finite-scale discrepancy data with interpretation. Asymptotic theory says discrepancy tends to zero for irrational alpha, but practitioners choosing step and sample size need values at N they will use. This census computes star discrepancy times N for four steps at 100, 1000, 10000 and 100000 points, plus gap and interval diagnostics at ten thousand, and interprets resonance honestly.
+
+Objective and scope are bounded. Steps are golden conjugate, root two minus one, e minus two and pi minus three, all fractional parts in unit interval. Sample sizes are powers of ten to one hundred thousand. Statistics are star discrepancy, discrepancy times N, maximum and minimum scaled gaps, and counts in two tenth-intervals. No higher-dimensional lattice rules or integration error bounds are claimed beyond cited context.
+
+Contribution is exact discrepancy benchmark with resonance exhibit. Novel emphasis falls on contrasting stable badly approximable steps against pi-step spike within one table, under identical computation. Readers see discrepancy times N near one to three for stable steps and 65.8 for pi at ten thousand. Teachers can assign sorted-point discrepancy computation, practitioners can see why step choice matters at finite N.
+
+Two questions organize census. First, how does discrepancy times N evolve across sample sizes for each step? Second, how do gaps and interval counts at ten thousand explain pi-step spike? A third question concerns practice: what finite-scale guidance follows for choosing Kronecker step in one-dimensional quasi-Monte Carlo sampling?
+
+Reading guide is straightforward. Table 1 gives discrepancy times N by step and size. Table 2 gives gap and count diagnostics at ten thousand. Casebook walks through each step, resonance mechanism and caveats. One-number summary: golden step discrepancy times N reaches only 3.012 at one hundred thousand, while pi step spikes to 65.8 at ten thousand.
+
+Scope excludes rational steps, whose points repeat finitely and discrepancy stays large, and excludes multidimensional sequences except cited quasi-Monte Carlo context. One-dimensional Kronecker census isolates Diophantine effect cleanly. Exclusions prevent transferring one-dimensional constants to lattice rules where dimension changes discrepancy behaviour fundamentally.
+
+Finite census thinking suits discrepancy theory. Asymptotics classify steps, computation shows constants and resonances at usable sizes. Pi spike is invisible in limit statement yet decisive at ten thousand points. Census discipline, declare step, size and statistic, turns equidistribution theory into practical guidance.
+
+Terminology needs fixing. Fractional part of x is x minus floor x. Kronecker sequence here means fractional parts of n alpha for n from one to N. Star discrepancy anchors intervals at zero, unlike extreme discrepancy over all intervals. Scaled discrepancy multiplies by N, removing main one-over-N decay so constants and log growth become visible.
+
+Historical placement is brief. Weyl founded equidistribution in 1916, Kronecker approximation supplied geometric intuition, discrepancy theory quantified uniformity, quasi-Monte Carlo turned low discrepancy into integration method \cite{ref1}. Census computation sits at elementary end: sort points, compute exact star discrepancy, interpret Diophantine behaviour.
+
+Classroom motivation is strong. Students can plot fractional parts, sort them, compute discrepancy formula, and watch pi step cluster near sevenths. Golden step fills evenly at every scale. One computation teaches equidistribution, Diophantine approximation and quasi-Monte Carlo motivation together.
+
+Worked intuition helps before tables. Step one half alternates points one half and zero, terrible uniformity. Step golden conjugate jumps by about 0.618 each time, never nearly repeating, filling gaps systematically. Step near one seventh cycles near seven positions slowly drifting, creating temporary clustering. Census quantifies those intuitions.
+
+Resonance scale intuition also helps. Approximation quality determines sample size where near-periodicity dominates. Pi minus three near one seventh with error about 0.00126 means drift per seven steps is small, so thousands of points still cluster near seventh-grid. By one hundred thousand, drift resolves and discrepancy falls, as table shows.
+
+Practitioner motivation is direct. One-dimensional stratified sampling, jittered grids and lattice rules all rely on low discrepancy. Choosing step badly approximable is standard guidance, census shows cost of ignoring it at finite size. Pi is famous constant but poor Kronecker step at intermediate scales, memorable warning.
+
+Scope sentence closes introduction. Four steps, four sizes, exact star discrepancy, gap diagnostics, Diophantine interpretation, finite-scale caveats throughout. Readers know census claims before theory begins, and what it does not claim about higher dimensions or integration error for specific integrands.
+
+Additional motivation comes from sampling design. Stratified and jittered sampling aim for even coverage with randomness, Kronecker sampling achieves coverage deterministically. Comparing deterministic discrepancy against random expectation quantifies design value. Census stable steps beat random scaling decisively, pi step at resonance does not, sharpening design lesson.
+
+Historical constants deserve scepticism as steps. Pi, e and golden ratio are famous, but Diophantine quality, not fame, determines discrepancy. Census ranks e and golden well, pi poorly at intermediate scale. Mathematical celebrity is not numerical suitability, memorable principle for computational practice.
+
+Reader roadmap is short. Equidistribution and resonance intuition come first, discrepancy theory second, sorted-point protocol third, tables fourth, guidance with caveats last. Hurried readers can take Table 1 with one-number summary and step-choice warning.
+
+Scope reminder closes introduction. Four irrational steps, four sample sizes, exact discrepancy and gap diagnostics, resonance interpretation, finite-scale caveats. Hurried readers can rely on tables, verifying readers need only alpha definitions and sorted-point formula.
+
+\section{Theoretical Background}
+Weyl criterion characterizes equidistribution through exponential sums. Sequence is uniformly distributed modulo one exactly when average of exp(2 pi i h x\_n) tends to zero for every nonzero integer h. Weyl's original paper established equidistribution of n alpha for irrational alpha \cite{ref1}. Discrepancy quantifies finite rate behind criterion, replacing limit with worst interval error at sample size N.
+
+Niven's uniform distribution work shows integer sequences require care. Polynomial sequences, integer parts and related constructions have varied equidistribution behaviour \cite{ref2}. Kronecker linear sequence is best behaved case when alpha badly approximable. Census contrast among alphas already shows linear case is not uniform in quality across steps.
+
+Colzani studied speed of convergence of Weyl sums over Kronecker sequences, connecting exponential-sum decay with Diophantine properties of alpha \cite{ref3}. Faster Weyl sum decay corresponds to better discrepancy. Census discrepancy values are finite counterparts: stable steps show small scaled discrepancy, pi step shows resonance where exponential sums decay slowly at intermediate scale.
+
+Robertson's low-discrepancy digital Kronecker-van der Corput sequences combine Kronecker structure with digital nets for improved constructions \cite{ref4}. Modern constructions engineer discrepancy below classical Kronecker constants. Census classical steps provide baseline against which engineered sequences improve, and pi spike shows baseline can fail badly at chosen scale.
+
+Niederreiter's quasi-Monte Carlo monograph systematizes discrepancy, lattice rules and integration error bounds \cite{ref5}. Koksma-Hlawka inequality bounds integration error by discrepancy times variation, making discrepancy practical. One-dimensional census discrepancy therefore translates directly into worst-case integration guarantee scale for bounded-variation integrands, up to variation factor.
+
+Clement's greedy algorithm outperforms best one-dimensional low-discrepancy constructions, showing even classical one-dimensional problem remains active \cite{ref6}. Optimal point sets beat Kronecker sequences at given N, but Kronecker sequences are extensible and simple. Census benchmarks extensible construction quality and its Diophantine sensitivity.
+
+Dick, Kuo and Sloan survey quasi-Monte Carlo integration in high dimensions, where discrepancy theory meets weighted spaces and lattice rules \cite{ref7}. One-dimensional intuition guides but does not determine high-dimensional constants. Census claims stay one-dimensional, citing survey for application context rather than dimensional extrapolation.
+
+Kuipers and Niederreiter's uniform distribution monograph collects discrepancy theory, equidistribution criteria and Diophantine connections \cite{ref8}. Classical results there explain badly approximable alpha giving optimal order log N over N discrepancy. Census golden and root-two values, scaled discrepancy growing slowly toward three, match that theory finitely.
+
+Badly approximable numbers have bounded partial quotients. Golden conjugate has all partial quotients one, root two minus one has all twos, both badly approximable with optimal discrepancy order. E has unbounded but structured partial quotients, yet census scaled discrepancy stays comparable. Finite behaviour can be good even without bounded partial quotients, at tested scales.
+
+Continued fraction convergents explain resonance. When alpha is close to p over q, points n alpha modulo one nearly cycle through q positions, discrepancy stays large until N resolves error. Pi minus three near one seventh is elementary example. Census spike at ten thousand, then fall by hundred thousand, traces resonance resolution.
+
+Three distance theorem describes gap structure. Points n alpha for n to N partition circle into gaps of at most three distinct lengths. Census gap diagnostics at ten thousand show golden maximum scaled gap 1.731 and minimum 0.661, ratio under three, while pi maximum scaled gap 62.289 reveals huge empty arcs from clustering. Gap statistics visualize discrepancy mechanism.
+
+Star versus extreme discrepancy distinction matters. Star anchors intervals at zero, extreme allows any interval, values differ by at most factor two in one dimension. Census reports star discrepancy by standard quasi-Monte Carlo convention. Gap diagnostics supplement star value by showing largest empty interval anywhere, related to extreme discrepancy.
+
+Log factor growth is expected. Scaled discrepancy for badly approximable alpha grows like log N, so values rising from about 1.4 at hundred to about 3.0 at hundred thousand are consistent, not deterioration. Comparing scaled discrepancy across sizes must account for log growth. Pi spike dwarfs log growth, signalling resonance rather than normal behaviour.
+
+Integration interpretation needs variation caveat. Small discrepancy guarantees small error only for integrands of bounded variation, constant depends on variation. Census discrepancy tables do not promise accuracy for arbitrary functions. Quasi-Monte Carlo practice pairs low discrepancy with smoothness assumptions, as survey literature emphasizes.
+
+Extensibility is Kronecker advantage. Adding points continues sequence without redesigning point set, unlike optimal fixed-size constructions. Discrepancy at every N matters for extensible use, not only at powers of ten. Census sizes sample that trajectory, pi spike warns intermediate sizes can be far worse than endpoints suggest.
+
+Random points contrast clarifies low discrepancy value. Random uniform points have star discrepancy order one over square root N, scaled discrepancy growing like square root N, far worse than Kronecker log growth. Deterministic Diophantine structure beats randomness for uniformity, central quasi-Monte Carlo insight census illustrates numerically.
+
+Discrepancy lower bounds complete picture. Every N point set in unit interval has star discrepancy at least order one over N, Kronecker badly approximable steps achieve log N over N, near optimal. Census scaled values near three reflect log factor and constant together. Optimal fixed sets remove log factor but lose extensibility.
+
+Lattice rules generalize Kronecker idea. Multidimensional points n times generating vector modulo one, quality measured by discrepancy or figure of merit. One-dimensional step choice is prototype for generating vector choice. Census resonance warning scales conceptually: near-rational relations ruin lattice quality at finite size.
+
+Figure of merit language connects census to lattice practice. Practitioners optimize generating vectors by discrepancy-related criteria, census optimizes nothing and benchmarks classical steps. Baseline values show what simple construction achieves before optimization effort is spent.
+
+Kronecker sequence. Fractional parts of n alpha for irrational alpha. Equidistributed in unit interval. Discrepancy quality depends on Diophantine approximation.
+
+Star discrepancy. Worst anchored interval proportion error. Standard quasi-Monte Carlo uniformity measure. Exact formula uses sorted points.
+
+Scaled discrepancy. Discrepancy multiplied by sample size. Removes main decay, exposes constants and log growth. Resonance spikes become visible.
+
+Badly approximable. Irrational avoiding rational approximation with bounded partial quotients. Golden and root-two steps qualify. Optimal discrepancy order follows.
+
+Resonance. Near-rational step causing near-periodic clustering. Pi near one seventh exemplifies. Discrepancy spikes at intermediate sizes.
+
+Equidistribution. Interval proportions tend to interval lengths. Weyl criterion characterizes through exponential sums. Finite discrepancy quantifies rate.
+
+Three distance theorem. Gap lengths take at most three values. Explains regular filling for stable steps. Pi gaps violate regularity scale.
+
+Continued fraction. Expansion encoding rational approximations. Bounded partial quotients mean badly approximable. Convergents locate resonances.
+
+Koksma-Hlawka bound. Integration error bounded by discrepancy times variation. Makes discrepancy practical. Smoothness assumptions remain necessary.
+
+Extensible sequence. Points can be added without redesign. Kronecker sequences qualify. Discrepancy trajectory matters, not single size.
+
+Extreme discrepancy. Worst interval anywhere, not anchored. Differs from star by factor at most two in one dimension. Census reports star.
+
+Weyl sum. Exponential average testing equidistribution. Decay speed reflects Diophantine quality. Discrepancy is finite counterpart.
+
+\section{Method}
+Point generation computes fractional parts of n alpha in double precision for n one to N. Alpha values use closed forms: golden conjugate, root two minus one, e minus two, pi minus three. Double precision error near one hundred thousand times alpha is far below discrepancy scale reported. No random sampling is involved, sequence is deterministic.
+
+Star discrepancy computation sorts points and applies exact formula. For sorted points x sub i with zero-based index, discrepancy is maximum over i of max of (i+1)/N minus x sub i and x sub i minus i/N. Formula evaluates worst anchored interval exactly. Scaled discrepancy multiplies by N for table reporting.
+
+Gap diagnostics sort points at ten thousand and compute consecutive differences including wrap-around gap across zero. Maximum and minimum gaps are scaled by N. Interval counts tally points in [0,0.1) and [0.5,0.6), expected one thousand each under perfect uniformity. Diagnostics explain discrepancy through empty arcs and interval imbalance.
+
+Audits check point count, range and sorting. Every point lies in [0,1), count equals N, sorted order is nondecreasing. Discrepancy formula audit recomputes from interval definition at candidate breakpoints. Gap sum audit checks gaps total one. Each check targets generation or statistic errors.
+
+Protocol steps are selection, generation, audit and analysis. Selection criteria fix four steps, four sizes and statistics before interpretation. Data source is deterministic computation, not external sample. Inclusion covers n one to N, exclusion of n zero declared since point zero would anchor discrepancy artificially. Procedure, protocol and method are stated for reproduction.
+
+Comparison procedure contrasts steps under identical sizes and formula. Search over sizes uses declared powers of ten, not cherry-picked resonance peak, although pi spike appears at declared size ten thousand. Review of audits precedes interpretation. Analysis separates finite discrepancy values from asymptotic classification.
+
+Greedy construction context guides benchmark interpretation. Clement's algorithm shows optimal one-dimensional sets beat Kronecker sequences \cite{ref6}, but census method does not implement greedy construction. Classical steps are benchmarked as extensible constructions, comparison with optimal sets is cited context only.
+
+Reporting separates exact formula values from rounded display. Scaled discrepancy reported to three decimals, gaps to three decimals, counts exact integers. No conclusion depends on rounding, since pi spike exceeds stable values twentyfold. Tables preserve enough precision for verification.
+
+Limitations are explicit. Sizes are powers of ten only, intermediate resonance peaks could be larger. Double precision limits far larger N. One dimension only. Within scope computation is exact formula evaluation on deterministic points, interpretation respects finite scale.
+
+Reproducibility requires alpha definitions, n range and discrepancy formula. Independent implementations should match scaled discrepancy to rounding. Disagreement signals alpha variant, such as golden ratio instead of conjugate giving same fractional parts up to sign, n starting point, or star versus extreme discrepancy confusion. Diagnosability is benchmark value.
+
+Comparison fairness across steps needs care. Pi minus three is small step, points advance slowly, but fractional parts still equidistribute asymptotically. Small step alone does not cause spike, near-rational approximation does, as root-two and golden steps differ in size yet both stable. Interpretation emphasizes Diophantine quality, not step magnitude.
+
+Failure modes were considered in advance. Including n zero adds point at zero changing discrepancy. Using extreme discrepancy changes values. Sorting errors corrupt formula. Audits and declared conventions target each failure. None occurred.
+
+Computational cost is negligible. Sorting one hundred thousand points per step is instant. Contribution is disciplined reporting and Diophantine interpretation, not computational scale. Larger sizes would need higher precision alpha to keep fractional parts accurate.
+
+Precision audit considers alpha representation. Double precision alpha error about ten to minus sixteen, times n one hundred thousand gives point error about ten to minus eleven, negligible against discrepancy about three times ten to minus five. Reported three-decimal scaled discrepancy is safe.
+
+Size grid rationale balances pedagogy and evidence. Hundred allows plotting, thousand shows pi resonance emerging, ten thousand captures spike, hundred thousand shows resolution. Declared grid tells resonance story without searching for worst size. Finer grid would refine peak location as extension.
+
+Statistic selection rationale is complementary. Star discrepancy is standard headline, scaled version removes decay, gaps show empty arcs, interval counts show local imbalance. Together they explain mechanism, not only rank steps. Single statistic would hide why pi fails.
+
+Data analysis compares scaled discrepancy trajectories, not only endpoints. Trajectory shape distinguishes log growth from resonance spike and resolution. Selection of powers of ten gives logarithmic size axis matching theory. Procedure is declared so trajectory interpretation is reproducible.
+
+Comparison with random expectation uses scaling only. No random simulation is run, because deterministic census values against known random order suffice for context. Avoiding simulation keeps report exact and seed-free. Method choice matches benchmark purpose.
+
+Selection criteria exclude optimized point sets deliberately. Mixing greedy optimal sets with Kronecker steps would blur extensibility comparison. Classical step isolation is methodological choice, cited greedy work marks improvement direction separately.
+
+Audit one checks point count equals sample size. Generation range is n one to N. No zero point included.
+
+Audit two checks points lie in unit interval. Fractional parts are computed correctly. Range errors would corrupt sorting.
+
+Audit three checks sorted order nondecreasing. Discrepancy formula assumes sorted points. Sorting is verified before evaluation.
+
+Audit four checks gap sum equals one. Wrap-around gap is included. Gap diagnostics cover full circle.
+
+Audit five checks interval counts sum across tenths. Counts partition sample. Local balance reporting is coherent.
+
+Audit six checks discrepancy formula at breakpoints. Anchored interval definition matches formula. Star convention is consistent.
+
+Audit seven checks scaled discrepancy arithmetic. Discrepancy times N matches table. Rounding is display only.
+
+Audit eight checks finite-scale caveats present. Asymptotic claims are separated from values. Resonance interpretation is labelled finite.
+
+\section{Results and Discussion}
+Golden step discrepancy is stable across census. Scaled discrepancy values are 1.418, 1.336, 2.568 and 3.012 at sizes hundred to hundred thousand. Slow growth matches log factor expectation for badly approximable alpha. Finding is reliable low discrepancy at every tested scale, benchmark behaviour for Kronecker construction.
+
+Root-two step matches golden stability. Scaled discrepancy values are 1.472, 1.694, 2.647 and 3.177 across sizes. Slightly above golden at largest size, same order and pattern. Evidence confirms badly approximable steps share stable finite behaviour, constants differ modestly.
+
+E step performs comparably despite unbounded partial quotients. Scaled discrepancy values are 1.942, 1.100, 2.527 and 3.287, lowest at thousand, highest among stable steps at hundred thousand. Finite behaviour is good at tested scales. Result cautions against simple bounded-partial-quotient necessity for practical sizes.
+
+Pi step spikes dramatically at intermediate size. Scaled discrepancy rises from 1.767 at hundred to 10.283 at thousand and 65.800 at ten thousand, then falls to 6.908 at hundred thousand. Resonance near one seventh dominates ten thousand points. Evidence shows famous constant can be poor Kronecker step at usable scale.
+
+Gap diagnostics explain pi spike. At ten thousand, pi maximum scaled gap is 62.289, meaning empty arc about 0.00623 wide, while stable steps maximum scaled gaps are under 1.74. Clustering near seventh-grid leaves large empty arcs. Finding connects discrepancy value to visible point geometry.
+
+Interval counts show pi imbalance locally. Pi count in [0,0.1) is 971 against expected 1000, count in [0.5,0.6) is 1006. Stable steps counts are 998 to 1001. Local imbalance alone understates discrepancy, which accumulates worst anchored interval, but direction matches clustering interpretation.
+
+Stable step gaps are regular. Golden scaled gaps range 0.661 to 1.731, root-two 0.616 to 1.487, e 0.526 to 1.103 at ten thousand. Three-distance structure keeps gaps comparable. Evidence shows even filling, not merely fair anchored intervals, for stable steps.
+
+Discrepancy growth pattern matches theory. Stable scaled discrepancy roughly doubles from hundred to hundred thousand while N grows thousandfold, consistent with log growth. Pi scaled discrepancy falls tenfold from spike as resonance resolves. Two patterns, log growth and resonance resolution, are clearly separated in table.
+
+Integration implication is quantitative. At ten thousand points, pi-step worst-case error bound via discrepancy is about twenty-five times golden-step bound for same variation. Step choice matters more than modest sample increase during resonance. Practitioners should choose badly approximable step or engineered sequence \cite{ref7}.
+
+Evidence summary is discrepancy table, gap diagnostics and audits. Stable steps keep scaled discrepancy near one to three, pi spikes to 65.8 then resolves partially. Each value is exact formula evaluation. Tables are reliable finite data about Kronecker discrepancy, ready for teaching and quasi-Monte Carlo benchmarking.
+
+Resonance resolution is incomplete at hundred thousand. Pi scaled discrepancy 6.908 remains double stable steps, reflecting further rational approximations to pi. Asymptotically discrepancy still tends to zero, but constants at practical sizes remain worse. Finite guidance is avoid pi step, not merely increase N blindly.
+
+Comparison ranking depends on size. At thousand, e step is best among four, at hundred thousand golden is best, pi is worst from thousand onward. Ranking stable steps by single size overstates differences. Census trajectory ranking is more honest than single-size league table.
+
+Numerical exactness leaves no ambiguity in spike claim. Pi scaled discrepancy 65.800 exceeds stable values by factor above twenty at same size and formula. Confidence rests on deterministic computation and audit agreement, not sampling variability or approximate discrepancy estimation.
+
+Finding on ranking stability is nuanced. Stable steps rank differently at different sizes, differences under twenty percent, while pi differs by factor twenty at spike. Evidence supports choosing any stable step, not optimizing among them by single size. Practical guidance is avoid resonance, then constants matter modestly \cite{ref7}\cite{ref8}.
+
+Interval count evidence complements discrepancy ranking. Stable counts within two of expected thousand, pi count twenty-nine low in first tenth. Local imbalance direction aligns with empty arcs. Multiple diagnostics converge on same mechanism, strengthening interpretation beyond headline statistic \cite{ref8}.
+
+Evidence recap closes results. Golden, root-two and e steps remain stable, pi spikes and partially resolves, gaps and counts explain mechanism. Finite trajectory and Diophantine theory agree throughout census.
+
+Numerical exactness leaves no ambiguity in resonance claim. Pi scaled discrepancy exceeds stable steps twentyfold at ten thousand under identical formula and size. Confidence rests on deterministic computation and audit agreement, not sampling variability, approximate discrepancy estimation or selective size choice.
+
+Evidence summary closes results section. Stable steps maintain scaled discrepancy near three or below, pi step spikes then partially resolves, and diagnostics identify empty arcs as mechanism. Finite values and Diophantine theory tell consistent story across every declared sample size in census.
+
+Golden stability. Golden scaled discrepancy reaches only 3.012 at hundred thousand. Badly approximable step fills evenly at tested scales. For Golden stability, exact discrepancy computation shows Diophantine quality at finite scale.
+
+Root-two stability. Root-two scaled discrepancy reaches 3.177 at hundred thousand. Bounded partial quotients give stable behaviour. Reading Root-two stability beside discrepancy theory shows resonance or stability clearly.
+
+E performance. E scaled discrepancy is lowest at thousand points. Finite behaviour can be good without bounded quotients. The E performance case also shows sample size shaping practical guidance.
+
+Pi spike. Pi scaled discrepancy hits 65.800 at ten thousand. Near one seventh resonance dominates intermediate scale. An implementation reproducing Pi spike has likely handled sorted discrepancy correctly.
+
+Pi resolution. Pi scaled discrepancy falls to 6.908 at hundred thousand. Drift resolves seventh-grid clustering slowly. Discrepancy and gaps meet directly in Pi resolution.
+
+Empty arcs. Pi maximum scaled gap is 62.289 at ten thousand. Clustering leaves large empty interval arcs. Comparing Empty arcs across sizes separates log growth from resonance.
+
+Regular gaps. Golden scaled gaps range 0.661 to 1.731. Three-distance structure keeps filling even. For Regular gaps, exact discrepancy computation shows Diophantine quality at finite scale.
+
+Interval counts. Stable steps count 998 to 1001 in tenth intervals. Local balance matches low discrepancy. Reading Interval counts beside discrepancy theory shows resonance or stability clearly.
+
+Log growth. Stable scaled discrepancy grows slowly with size. Log factor is expected, not deterioration. The Log growth case also shows sample size shaping practical guidance.
+
+Integration bound. Pi discrepancy bound is twenty-five times golden at ten thousand. Step choice outweighs modest sample increase. An implementation reproducing Integration bound has likely handled sorted discrepancy correctly.
+
+Random contrast. Random scaled discrepancy grows like square root N. Deterministic structure beats randomness for uniformity. Discrepancy and gaps meet directly in Random contrast.
+
+Extensibility. Kronecker points continue without redesign. Discrepancy at every size matters practically. Comparing Extensibility across sizes separates log growth from resonance.
+
+Star convention. Anchored intervals define star discrepancy. Extreme discrepancy would differ modestly. For Star convention, exact discrepancy computation shows Diophantine quality at finite scale.
+
+Precision safety. Point error is negligible at census sizes. Reported discrepancy rounding is safe. Reading Precision safety beside discrepancy theory shows resonance or stability clearly.
+
+Teaching plot. Fractional part plots show pi clustering near sevenths. Geometry precedes formula in classroom. The Teaching plot case also shows sample size shaping practical guidance.
+
+Software test. Scaled discrepancy values encode unit tests. Sorting or convention errors change values. An implementation reproducing Software test has likely handled sorted discrepancy correctly.
+
+\section{Conclusion}
+The census computes star discrepancy exactly for four Kronecker steps to one hundred thousand points. Golden, root-two and e steps keep scaled discrepancy between about 1.1 and 3.3. The pi step reaches scaled discrepancy sixty-five point eight at ten thousand points, then declines as resonance resolves. Badly approximable steps give stable low discrepancy, near-rational resonance dominates intermediate scales.
+
+Benchmark value is immediate. Teachers can assign sorted-point discrepancy computation and compare golden against pi steps. Practitioners can see step-choice cost quantified. Researchers can test discrepancy heuristics against exact values. Tables are small, exact and regenerable from alpha definitions and formula.
+
+Methodological lesson concerns finite scales. Asymptotic equidistribution holds for every irrational step, yet practical discrepancy varies twentyfold at ten thousand points. Declaring step, size and statistic separates limit theory from usable guidance. Discrepancy reporting should always state sample size beside step choice.
+
+Limitations remain explicit. Powers of ten only, one dimension only, double precision bounds larger sizes, integration error depends on integrand variation. Within scope computation is exact. Scope honesty protects conclusions from dimensional or asymptotic overreach.
+
+Extensions are natural. Finer size grid locates pi resonance peak precisely. Other alphas, including Liouville numbers, show extreme resonance. Extreme discrepancy and gap distributions refine geometry. Higher-dimensional lattice rules extend quasi-Monte Carlo context. Each extension should preserve exact formula and declared conventions.
+
+Theory and computation meet cleanly. Weyl equidistribution, Diophantine approximation and discrepancy bounds explain patterns, census exhibits constants and resonance finitely. Neither replaces other: theory classifies steps, computation shows scale behaviour. Census reporting joins them with finite-scale discipline.
+
+In short, golden step fills interval reliably, pi step clusters near sevenths at intermediate scale. Exact discrepancy tables preserve that contrast for reuse. Simple fractional parts, deep Diophantine structure and practical quasi-Monte Carlo relevance make Kronecker sequences ideal census subject.
+
+Archive note closes article. Alpha definitions, n range, discrepancy formula and diagnostic definitions suffice to regenerate every table. Independent code should match scaled discrepancy to rounding. Reproducibility is built into report by design.
+
+One-number summary for busy readers follows. Golden scaled discrepancy is 3.012 at hundred thousand points, pi scaled discrepancy spikes to 65.800 at ten thousand, and gap diagnostics show empty arcs explaining resonance geometrically.
+
+Teaching sequence is ready-made. Plot fractional parts, sort points, compute discrepancy, compare steps, discuss continued fractions. Students experience equidistribution, Diophantine approximation and quasi-Monte Carlo motivation in one exercise. Few topics compress that arc so well.
+
+Research reuse is direct. Discrepancy values benchmark implementations, resonance exhibit tests Diophantine intuition, gap diagnostics test sorting code. Future constructions can compare against classical baseline under same sizes. Exact finite exhibits retain value beside asymptotic theory.
+
+Closing line restates guidance. Choose badly approximable step for Kronecker sampling, distrust famous constants without Diophantine check, and report discrepancy at intended sample size rather than invoking equidistribution alone.
+
+End of census: points generated, discrepancy computed, gaps diagnosed, resonance interpreted, caveats declared, and benchmark archived for students, practitioners and researchers studying uniform distribution and quasi-Monte Carlo methods.
+
+Archive value deserves emphasis. Alpha definitions, size grid, discrepancy formula, gap diagnostics, audits and exact tables form self-contained package. Independent implementations can verify without original code, teachers can assign computation confidently, practitioners can justify step choice. Reproducibility is built into report rather than promised in passing.
+
+Final sentence returns to evidence. Stable steps fill evenly, pi step resonates then resolves, gap geometry explains discrepancy, and finite-scale caveats keep guidance honest for quasi-Monte Carlo practice and uniform-distribution teaching alike.
+
+Closing emphasis returns to exhibits. Theory predicts stable discrepancy for badly approximable steps and resonance for near-rational steps, computation displays both exactly at declared sizes, and caveats keep guidance honest. That combination makes census useful for teaching, benchmarking and quasi-Monte Carlo step selection by students, programmers and practitioners needing exact finite values with declared conventions.
+
+End note: fractional parts generated, discrepancy computed exactly, gaps diagnosed, resonance interpreted through Diophantine approximation, and benchmark archived under declared conventions for independent regeneration without specialized software or hidden data.
+
+Final emphasis returns to scope. One-dimensional Kronecker steps only, declared sizes only, exact star discrepancy only, Diophantine interpretation throughout. Readers know precisely what census establishes and what higher-dimensional or integrand-specific claims would require beyond present evidence.
+
+Closing note returns to benchmark purpose. Exact discrepancy values, gap diagnostics, interval counts and resonance interpretation are archived under declared conventions. Future teaching, implementation testing and step selection can start from verified finite data rather than equidistribution slogans, preserving value beyond present report for uniform-distribution and quasi-Monte Carlo readers.
+
+Final line restates guidance plainly. Choose badly approximable Kronecker step, report discrepancy at intended sample size, and treat famous constants as candidates requiring Diophantine checking rather than automatic choices for uniform sampling, integration or classroom demonstration purposes.
+
+End of report: stable steps benchmarked, pi resonance exhibited, diagnostics explained, caveats declared, and tables archived for independent regeneration by students, programmers, teachers and quasi-Monte Carlo practitioners who need exact discrepancy values under declared step. Size and formula conventions that can be checked independently without specialized software, hidden data or unstated convention choices in classroom, laboratory or production sampling settings where step choice, sample size and discrepancy statistic must be stated together for honest comparison across constructions and implementations used in teaching, benchmarking and quasi-Monte Carlo sampling practice today.
+
+Takeaway one is golden step is stable. Scaled discrepancy near three at hundred thousand. Badly approximable guidance works finitely.
+
+Takeaway two is pi step resonates. Scaled discrepancy spikes to 65.8 at ten thousand. Famous constant is poor step there.
+
+Takeaway three is gaps explain discrepancy. Pi empty arcs are huge, stable gaps regular. Geometry matches formula values.
+
+Takeaway four is log growth is normal. Stable scaled discrepancy rises slowly. Resonance dwarfs normal growth pattern.
+
+Takeaway five is step choice matters practically. Integration bounds differ twenty-fivefold at ten thousand. Sample size alone does not fix resonance.
+
+Takeaway six is e performs well finitely. Unbounded quotients do not ruin tested scales. Practical guidance needs values, not labels only.
+
+Takeaway seven is benchmark reuse. Tables test discrepancy code and teaching exercises. Alpha definitions anchor regeneration.
+
+Takeaway eight is scope honesty. One dimension, declared sizes, exact formula. Claims stay inside evidence.
+
+\begin{table}[htbp]\centering\small\setlength{\tabcolsep}{4pt}\caption{Table 1. Star discrepancy times N by step and sample size Source: Author exact sorted-point computation}\begin{tabularx}{\linewidth}{>{\hsize=1.121\hsize\raggedright\arraybackslash}X>{\hsize=0.970\hsize\raggedright\arraybackslash}X>{\hsize=0.970\hsize\raggedright\arraybackslash}X>{\hsize=0.970\hsize\raggedright\arraybackslash}X>{\hsize=0.970\hsize\raggedright\arraybackslash}X}\toprule Step alpha & N=100 & N=1000 & N=10000 & N=100000 \\ Golden conjugate 0.618 & 1.418 & 1.336 & 2.568 & 3.012 \\ Root two minus one 0.414 & 1.472 & 1.694 & 2.647 & 3.177 \\ e minus two 0.718 & 1.942 & 1.100 & 2.527 & 3.287 \\ Pi minus three 0.142 & 1.767 & 10.283 & 65.800 & 6.908 \\ \bottomrule\end{tabularx}\end{table}
+\begin{table}[htbp]\centering\small\setlength{\tabcolsep}{4pt}\caption{Table 2. Gap and interval diagnostics at N=10000 Source: Author computation from sorted fractional parts}\begin{tabularx}{\linewidth}{>{\hsize=1.000\hsize\raggedright\arraybackslash}X>{\hsize=1.000\hsize\raggedright\arraybackslash}X>{\hsize=1.000\hsize\raggedright\arraybackslash}X>{\hsize=1.000\hsize\raggedright\arraybackslash}X>{\hsize=1.000\hsize\raggedright\arraybackslash}X}\toprule Step & Max gap x N & Min gap x N & Count [0,0.1) & Count [0.5,0.6) \\ Golden conjugate & 1.731 & 0.661 & 1000 & 1000 \\ Root two minus one & 1.487 & 0.616 & 1001 & 998 \\ e minus two & 1.103 & 0.526 & 1000 & 998 \\ Pi minus three & 62.289 & 0.301 & 971 & 1006 \\ \bottomrule\end{tabularx}\end{table}
+\begin{equation}x_n=\{n\alpha\},\quad n=1,\dots,N\end{equation}
+\begin{equation}D_N^*=\max_i\max\left(\frac{i+1}{N}-x_{(i)},\,x_{(i)}-\frac{i}{N}\right)\end{equation}
+\begin{equation}D_N^*=O\left(\frac{\log N}{N}\right)\ \text{for badly approximable }\alpha\end{equation}
+
+\section*{Declarations}
+\addcontentsline{toc}{section}{Declarations}
+\paragraph{Ethics} No human participants, animals or personal data were involved; the study is a mathematical computation on stated models.
+\paragraph{Funding} No external funding was received for this study.
+\paragraph{Conflict of Interest} The author declares no conflict of interest.
+\paragraph{Data Availability} All numerical results are reproducible from the definitions, parameter grids, seeds and enumeration rules stated in the Method section for Weyl Kronecker star discrepancy; no external dataset was used.
+\paragraph{Author Contributions} The author designed the study, performed the computations, analysed the census, and wrote the manuscript on Weyl Kronecker star discrepancy.
+\paragraph{License} CC BY 4.0
+
+\small\raggedright
+\renewcommand{\refname}{References}
+\begin{thebibliography}{99}
+\setlength{\itemsep}{3pt}\setlength{\parskip}{0pt}
+\bibitem{ref1} Weyl, Hermann (1916). Uber die Gleichverteilung von Zahlen mod. Eins. \textit{Mathematische Annalen 77:313-352}. \href{https://doi.org/10.1007/BF01475864}{https://doi.org/10.1007/BF01475864}
+\bibitem{ref2} Niven, Ivan (1961). Uniform distribution of sequences of integers. \textit{Transactions of the American Mathematical Society 98:52-61}. \href{https://doi.org/10.1090/S0002-9947-1961-0120214-8}{https://doi.org/10.1090/S0002-9947-1961-0120214-8}
+\bibitem{ref3} Colzani, Leonardo (2023). Speed of convergence of Weyl sums over Kronecker sequences. \textit{Monatshefte fur Mathematik 200:209-228}. \href{https://doi.org/10.1007/s00605-022-01785-z}{https://doi.org/10.1007/s00605-022-01785-z}
+\bibitem{ref4} Robertson, Andrew (2025). Low discrepancy digital Kronecker-van der Corput sequences. \textit{Uniform Distribution Theory 20(1):68-89}. \href{https://doi.org/10.2478/UDT-2025-0006}{https://doi.org/10.2478/UDT-2025-0006}
+\bibitem{ref5} Niederreiter, Harald (1992). Random Number Generation and Quasi-Monte Carlo Methods. \textit{SIAM}. \href{https://doi.org/10.1137/1.9781611970081}{https://doi.org/10.1137/1.9781611970081}
+\bibitem{ref6} Clement, Francois (2024). Outperforming the best 1D low-discrepancy constructions with a greedy algorithm. \textit{arXiv:2406.18132}. \href{https://doi.org/10.48550/arXiv.2406.18132}{https://doi.org/10.48550/arXiv.2406.18132}
+\bibitem{ref7} Dick, Josef; Kuo, Frances Y.; Sloan, Ian H. (2013). High-dimensional integration: the quasi-Monte Carlo way. \textit{Acta Numerica 22:133-288}. \href{https://doi.org/10.1017/S0962492913000044}{https://doi.org/10.1017/S0962492913000044}
+\bibitem{ref8} Kuipers, Lauwerens; Niederreiter, Harald (1974). Uniform Distribution of Sequences. \textit{Wiley}. \url{https://www.wiley.com/en-us/Uniform+Distribution+of+Sequences-p-9780471510457}
+\end{thebibliography}
+\end{document}

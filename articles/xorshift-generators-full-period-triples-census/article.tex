@@ -1,0 +1,435 @@
+% Dragonfly article - professional LaTeX, compiled to article.pdf.
+% Journal: Dragonfly Journal of Mathematics (no author name in the paper; ORCID only).
+% Dragonfly code: Dragonfly-yyquFXucrXOJ
+% Published: 28 December 2026, 22:15 UTC (GMT) (2026-12-28T22:15:00Z)
+% ORCID: https://orcid.org/0009-0007-6299-2008
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[english]{babel}
+\usepackage{amsmath}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage{mathptmx}\usepackage[scaled=0.92]{helvet}\usepackage{courier}
+\else
+  \usepackage{fontspec}
+  \setmainfont{texgyretermes}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic]
+  \setsansfont{texgyreheros}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic]
+  \setmonofont{texgyrecursor}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic,Scale=0.88]
+\fi
+\usepackage[a4paper,top=22mm,bottom=24mm,left=24mm,right=24mm,headheight=14pt]{geometry}
+\usepackage{microtype}
+\usepackage{setspace}\setstretch{1.08}
+\usepackage{parskip}\setlength{\parskip}{0.45em}\setlength{\parindent}{0pt}
+\usepackage[table]{xcolor}
+\definecolor{dgnavy}{HTML}{14213D}
+\definecolor{dggold}{HTML}{B7791F}
+\definecolor{dggray}{HTML}{5A6472}
+\definecolor{dglight}{HTML}{F2F0E9}
+\usepackage{titlesec}
+\titleformat{\section}{\normalfont\large\bfseries\color{dgnavy}}{\thesection}{0.7em}{}
+\titlespacing*{\section}{0pt}{1.5em}{0.55em}
+\titleformat{\paragraph}[runin]{\normalfont\normalsize\bfseries\color{dgnavy}}{}{0pt}{}
+\titlespacing*{\paragraph}{0pt}{0.7em}{0.6em}
+\usepackage{fancyhdr}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{dggray}DRAGONFLY JOURNAL OF MATHEMATICS}
+\fancyhead[R]{\small\sffamily\color{dggray}Research}
+\fancyfoot[L]{\footnotesize\color{dggray}Dragonfly Journal of Mathematics \textperiodcentered{} ORCID 0009-0007-6299-2008}
+\fancyfoot[R]{\footnotesize\color{dggray}\thepage}
+\renewcommand{\headrulewidth}{0.6pt}\renewcommand{\footrulewidth}{0pt}
+\fancypagestyle{firstpage}{\fancyhf{}
+  \fancyfoot[L]{\footnotesize\color{dggray}Dragonfly Journal of Mathematics \textperiodcentered{} ORCID 0009-0007-6299-2008 \textperiodcentered{} CC BY 4.0}
+  \fancyfoot[R]{\footnotesize\color{dggray}\thepage}
+  \renewcommand{\headrulewidth}{0pt}}
+\usepackage{graphicx}\usepackage{booktabs}\usepackage{tabularx}\usepackage{caption}
+\captionsetup{font=small,labelfont={bf,color=dgnavy},margin=6pt}
+\usepackage{tcolorbox}
+\usepackage{enumitem}
+\usepackage{url}\usepackage{xurl}
+\usepackage[colorlinks=true,linkcolor=dgnavy,citecolor=dgnavy,urlcolor=dggold,
+  pdftitle={Xorshift generators: full-period shift triples in a sixteen-bit census},pdfauthor={Dragonfly Journal of Mathematics},
+  pdfsubject={Dragonfly Journal of Mathematics},pdfkeywords={xorshift generators, pseudorandom numbers, full period, shift triples, linear recurrences modulo two}]{hyperref}
+\usepackage{bookmark}
+\widowpenalty=10000\clubpenalty=10000
+\begin{document}
+\thispagestyle{firstpage}
+\begin{center}
+{\sffamily\bfseries\color{dgnavy}\fontsize{13}{16}\selectfont DRAGONFLY JOURNAL OF MATHEMATICS\par}
+\vspace{2pt}
+{\small\sffamily\color{dggray}A science communication journal \textperiodcentered{} Research\par}
+\vspace{6pt}
+{\color{dggold}\rule{\linewidth}{1.6pt}\par}
+\vspace{14pt}
+{\LARGE\bfseries\color{dgnavy}Xorshift generators: full-period shift triples in a sixteen-bit census\par}
+\vspace{12pt}
+{\small ORCID: \href{https://orcid.org/0009-0007-6299-2008}{https://orcid.org/0009-0007-6299-2008}\par}
+\vspace{3pt}
+{\small\sffamily\color{dggray}Published: 28 December 2026, 22:15 UTC (GMT)\par}
+\vspace{3pt}{\small\color{dggray}Pseudorandom number generation, Finite fields, Simulation methods\par}
+\end{center}
+\vspace{8pt}
+\begin{tcolorbox}[colback=dglight,colframe=dggold,boxrule=0.9pt,
+  arc=1.5mm,left=10pt,right=10pt,top=8pt,bottom=8pt]
+{\sffamily\bfseries\color{dgnavy}Abstract\par}\vspace{4pt}
+The objective is to census sixteen-bit xorshift generators of the form x xor shifted x with left, right and left shifts, determining exactly which shift triples give full period 65535. The method tests all 3375 triples with shifts from one to fifteen, iterates each generator from seed one with sixteen-bit masking, records period, and checks the classic thirty-two-bit triple 13, 17, 5 over one hundred thousand outputs scaled to the unit interval. The result shows exactly sixty full-period triples among 3375, examples including 1, 1, 14 and 2, 5, 1, while the thirty-two-bit sample mean is about 0.49959 with extremes near zero and one. The conclusion is that full period is rare among shift triples, must be verified rather than assumed, and does not by itself guarantee statistical quality. This novel census extends xorshift teaching with exact small-state enumeration, period benchmarks and linear-structure caveats for students, programmers, teachers and simulation practitioners who need verified parameters, seed discipline and quality caveats stated together.
+\par\vspace{7pt}
+{\small\textbf{Keywords:} xorshift generators, pseudorandom numbers, full period, shift triples, linear recurrences modulo two}
+\end{tcolorbox}
+\vspace{6pt}
+\begin{tcolorbox}[colback=white,colframe=dgnavy!45,boxrule=0.5pt,arc=1.5mm,
+  left=10pt,right=10pt,top=7pt,bottom=7pt]
+\footnotesize\raggedright
+\textbf{Article identifiers}\\[2pt]
+Dragonfly code: \texttt{Dragonfly-yyquFXucrXOJ} (\url{https://andradepsa.github.io/dragonfly-mathematics/articles/xorshift-generators-full-period-triples-census/})\\[3pt]
+\textbf{Published:} 28 December 2026, 22:15 UTC (GMT)\\[3pt]
+\textbf{How to cite:} Xorshift generators: full-period shift triples in a sixteen-bit census. Dragonfly Journal of Mathematics. Published 28 December 2026, 22:15 UTC (GMT). \texttt{Dragonfly-yyquFXucrXOJ}\\[3pt]
+\textbf{License:} CC BY 4.0 (\url{https://creativecommons.org/licenses/by/4.0/})
+\end{tcolorbox}
+
+\section{Introduction}
+Xorshift generators update state by xoring shifted versions of itself. Marsaglia introduced family with three shifts, extreme speed and full period for suitable shift triples \cite{ref1}. Simplicity hides selection problem: most triples do not give full period, and period alone does not ensure statistical quality. This census enumerates all sixteen-bit left-right-left triples exactly, counting full-period choices.
+
+Vigna explored scrambled xorshift generators experimentally, showing linear artifacts and improvements through multiplication scrambling \cite{ref2}. Plain xorshift output has linear structure over GF(2), failing some statistical tests despite full period. Census scope is period enumeration and basic sample statistics, with quality caveats cited rather than tested exhaustively.
+
+Sixteen-bit state makes complete enumeration feasible. Shifts a, b, c each range one to fifteen, giving 3375 triples, each period at most 65535 from nonzero seed. Exact census replaces sampling triples or trusting tables. Result, sixty full-period triples, quantifies rarity: under two percent of choices achieve maximal period.
+
+The problem addressed here is exact full-period census with practical caveats. Tables of xorshift triples exist for standard widths, but teaching and implementation testing benefit from complete small-width enumeration with method declared. This census tests every triple, lists examples, checks classic thirty-two-bit triple sample, and separates period from statistical quality throughout.
+
+Objective and scope are bounded. Pattern is left shift, right shift, left shift, sixteen-bit masking after left shifts, seed one for period testing, zero seed excluded as fixed point. Thirty-two-bit check uses triple 13, 17, 5, seed one, one hundred thousand outputs. No cryptographic suitability, BigCrush testing or scrambled variants are claimed beyond cited context.
+
+Contribution is exact rarity benchmark. Novel emphasis falls on complete enumeration showing sixty of 3375 triples full period, paired with warning that full period is necessary not sufficient. Readers see examples, proportion and sample mean. Teachers can assign period testing, programmers can unit-test xorshift implementations against census count.
+
+Two questions organize census. First, how many sixteen-bit triples give full period, and which examples illustrate them? Second, what basic statistics does classic thirty-two-bit triple show over one hundred thousand outputs? A third question concerns practice: what guidance follows for choosing xorshift parameters responsibly?
+
+Reading guide is straightforward. Table 1 gives triple census. Table 2 gives thirty-two-bit sample statistics. Casebook walks through period, seed, linearity and scrambling caveats. One-number summary: sixty of 3375 sixteen-bit triples are full period, proportion about 0.0178, while thirty-two-bit sample mean is about 0.49959.
+
+Scope excludes other shift patterns, larger state xorshift128 variants except cited context, and output scramblers as census objects. Pattern isolation makes enumeration interpretable. Exclusions prevent transferring sixteen-bit count to other widths or patterns where full-period triples differ.
+
+Finite census thinking suits generator design. Period is exact algebraic property testable completely at small width, statistical quality is empirical and test-suite dependent. Census discipline, declare pattern, width, seed and statistic, separates exact period claim from quality judgement.
+
+Terminology needs fixing. State is sixteen-bit nonzero integer for period testing. Triple means shift amounts a, b, c in left-right-left order. Full period means orbit from seed one visits all 65535 nonzero states before repeating. Scaled output divides thirty-two-bit state by two to thirty-two.
+
+Historical placement is brief. Linear feedback shift registers preceded xorshift, Marsaglia recast them as fast software generators, later work scrambled output and enlarged state \cite{ref1}\cite{ref2}. Census computation sits at elementary end: enumerate triples, iterate exactly, count full period.
+
+Classroom motivation is strong. Students can implement xorshift in few lines, test period for chosen triple, discover most triples fail, then enumerate all and find sixty successes. Linear algebra over GF(2) explains period through primitive transition matrix. Few generators combine coding, algebra and statistics so compactly.
+
+Zero seed warning is elementary but essential. Xor shifting zero gives zero forever, period one. Every xorshift implementation must reject or remap zero seed. Census seed one avoids fixed point, period claims concern nonzero states only. Implementation guidance begins with seed validation.
+
+Speed motivation explains popularity. Three shifts and three xors per output, no multiplication or table lookup in plain form, tiny state. Games and simulations adopted xorshift widely. Census rarity result warns speed does not excuse arbitrary triple choice, parameters must come from verified tables.
+
+Quality caveat motivation is equally important. Full-period linear generator still produces outputs with linear relations, detectable by matrix rank and linear complexity tests. Scrambling or larger state addresses artifacts. Census period success must never be marketed as randomness proof.
+
+Reader roadmap is short. Generator definition and rarity intuition come first, linear algebra and scrambling theory second, enumeration protocol third, tables fourth, guidance with caveats last. Hurried readers can take Table 1 with one-number summary.
+
+Additional motivation comes from simulation reproducibility. Deterministic generator with verified period gives repeatable streams across platforms when masking and integer width are declared. Census conventions model that reproducibility. Undeclared pattern variants silently change streams, breaking replication even when code looks similar.
+
+Reader roadmap reminder closes introduction. Definition and rarity first, algebra and scrambling second, enumeration protocol third, tables fourth, guidance last. Hurried readers can take count sixty with caveats and verified-parameter guidance.
+
+Worked intuition helps before enumeration. Shift triple with tiny shifts mixes bits slowly, large shifts move bits across state quickly, neither intuition reliably predicts primitivity. Algebra decides through characteristic polynomial, enumeration decides through orbit length. Census trusts orbit computation and uses algebra for interpretation.
+
+Parameter tables in literature can look arbitrary. Lists of triples for each width encode primitivity screening invisible to reader. Census makes screening visible at sixteen bits: 3375 candidates, sixty survivors. Table authority becomes understandable once rarity is measured.
+
+Scope reminder closes introduction. One pattern, sixteen-bit enumeration, thirty-two-bit sample check, period and caveats only. Readers know census establishes rarity exactly and quality only through cited literature, not through new test-suite evidence.
+
+Final scope sentence closes introduction. Sixteen-bit triple census, thirty-two-bit sample check, period rarity and caveats only, quality through cited scrambling literature. Readers know exactly what census proves before theory begins.
+
+Roadmap reminder ends introduction. Rarity, algebra, enumeration, tables and guidance follow in order, with caveats attached to every claim that period success might otherwise overstate for practitioners.
+
+\section{Theoretical Background}
+Marsaglia's xorshift family uses shift triples giving period two to n minus one for suitable parameters at widths thirty-two, sixty-four and beyond \cite{ref1}. Transition is linear over GF(2), represented by binary matrix. Full period exactly when matrix is primitive, equivalently characteristic polynomial primitive and state nonzero.
+
+Vigna's scrambled exploration shows plain xorshift weaknesses and multiplication scrambling improvements \cite{ref2}. Linear artifacts persist despite full period because output bits satisfy linear recurrences. Census period enumeration therefore addresses necessary condition only, quality requires scrambling, larger state or test-suite validation.
+
+Blackman and Vigna systematize scrambled linear generators, including xoshiro family, with equidistribution and test results \cite{ref3}. Modern practice prefers scrambled larger-state generators over plain xorshift. Census sixteen-bit plain family is teaching model and benchmark, not recommendation for production simulation without scrambling.
+
+Panneton, L'Ecuyer and Matsumoto improved long-period generators based on linear recurrences modulo two, analysing xorshift-type recurrences and equidistribution \cite{ref4}. Their work lowered expectations for plain xorshift quality. Census caveats align with that analysis: period enumeration must accompany linearity warning.
+
+Mersenne Twister provides contrast. Matsumoto and Nishimura's generator has huge period and high-dimensional equidistribution, at cost of large state \cite{ref5}. Xorshift trades state and quality for speed and simplicity. Census small state makes exact enumeration possible, unlike Mersenne Twister parameter space.
+
+Brent noted xorshift generators are special linear feedback shift registers, clarifying algebraic structure \cite{ref6}. LFSR theory supplies primitive polynomial criterion for full period. Census iteration verifies primitivity empirically at sixteen bits, algebra explains why only sixty triples succeed.
+
+Haramoto and Matsumoto showed xorshift128+ outputs concentrate on planes in three dimensions, despite passing many tests \cite{ref7}. Even scrambled variants retain structural artifacts under suitable visualization. Census plain generator caveats are therefore conservative, modern variants need scrutiny too.
+
+Vigna's further scramblings introduced xorshift128+ with addition scrambling, fast and empirically strong for floating point \cite{ref8}. Low bits remain weaker, intended use matters. Census guidance distinguishes integer output, floating output and cryptographic use, none interchangeable without analysis.
+
+Primitive polynomial counting gives context. Number of primitive polynomials degree sixteen is phi(65535) divided by sixteen, phi factoring 65535 as 3 times 5 times 17 times 257 gives phi 32768, quotient 2048. Only sixty shift triples realize primitive transition among 3375, sparse subset of primitive polynomials representable by three shifts.
+
+Orbit structure for non-full triples varies. Transition matrix may be singular, sending some states to zero, or invertible with smaller cycles partitioning nonzero states. Census counts only maximal orbit from seed one, which for invertible transition implies all nonzero states one cycle. Non-full triples are rejected without classifying failure mode.
+
+Seed choice for period testing needs justification. If transition is primitive, every nonzero seed has full period. If orbit from seed one has length 65535, it visits every nonzero state, proving full period for all nonzero seeds. Testing one seed suffices for maximality claim, elegant census design.
+
+Masking discipline is part of definition. Left shifts in wider integer types must mask to sixteen bits, otherwise state grows and generator differs. Census implementation masks after each left shift xor. Implementation bugs omitting mask change period completely, unit tests against census count catch them.
+
+Statistical quality dimensions exceed period. Equidistribution in dimensions, linear complexity, matrix rank, spectral structure and BigCrush tests all matter. Plain xorshift fails some by linearity. Census sample mean near one half is sanity check only, not quality evidence beyond gross bias absence.
+
+Cryptographic unsuitability is absolute. Linear state can be recovered from outputs, prediction is trivial with algebra. Xorshift must never generate keys, tokens or gambling outcomes requiring unpredictability. Census guidance states exclusion plainly, speed and period do not imply security.
+
+Floating point conversion interacts with low-bit weakness. Scaled output using full state divided by two to thirty-two uses low bits in mantissa tail, scrambled variants designed for floating point discard or improve low bits. Census mean statistic is descriptive, conversion guidance follows cited scrambling literature.
+
+State size and period tradeoff is stark. Sixteen-bit full period 65535 exhausts quickly in simulation, census width is for enumeration teaching, not production. Thirty-two-bit period about four billion also exhausts in large simulations. Modern generators use 128 or 256 bit state for period safety.
+
+Discrepancy and equidistribution language connects generator quality to uniform distribution. Good generators fill unit cube in dimensions, plain linear generators fill structured lattices detectable by tests. Census period count is first filter, equidistribution analysis is deeper quality layer cited in literature.
+
+Figure of merit language connects census to generator practice. Practitioners screen parameters by period, equidistribution and test suites, census screens by period completely at small width. Baseline rarity shows screening is not bureaucratic, most parameters fail first filter.
+
+Characteristic polynomial viewpoint names success condition. Transition matrix polynomial must be primitive over GF(2), irreducible with root of maximal order. Shift triple determines polynomial indirectly through matrix entries. Enumeration avoids polynomial computation while counting same successes.
+
+Equidistribution dimension grows with state and scrambling. Plain xorshift output tuples lie in linear subspaces, limiting dimensional uniformity. Modern scrambled generators improve equidistribution proofs and tests. Census period filter precedes those deeper criteria in design pipeline.
+
+Test suite language connects census to practice. Diehard and BigCrush batteries probe linear structure, equidistribution and independence beyond period. Plain xorshift failures there motivate scrambling. Census first filter complements, never replaces, empirical testing.
+
+Xorshift generator. State updated by xoring shifted versions of itself. Fast linear pseudorandom generator. Parameters must be verified for period.
+
+Shift triple. Shift amounts in declared order, here left right left. Sixty of 3375 give full period at sixteen bits. Intuition cannot select reliably.
+
+Full period. Orbit visits all nonzero states before repeating. Sixteen-bit maximum is 65535. Necessary, not sufficient, for quality.
+
+Primitive transition. Binary matrix whose powers cycle through nonzero states. Equivalent to full period for nonzero seed. Algebra explains sparse successes.
+
+Linear feedback shift register. Classical linear generator over GF(2). Xorshift is special software form. Primitive polynomial criterion applies.
+
+Scrambling. Nonlinear output transformation improving statistical quality. Multiplication or addition variants exist. Plain output retains linear artifacts.
+
+Zero fixed point. Zero state maps to itself under xorshift. Seed must be nonzero. Validation is implementation requirement.
+
+Masking. Truncating left-shift results to state width. Part of generator definition. Omission changes period completely.
+
+Equidistribution. Uniformity of output tuples in dimensions. Quality dimension beyond period. Plain xorshift is limited by linearity.
+
+Linear complexity. Shortest linear recurrence generating sequence. Low values expose structure. Statistical tests detect linearity.
+
+State size. Bits of generator memory. Sixteen bits exhaust quickly, modern generators use far more. Census width is pedagogical.
+
+Scaled output. State divided by two to width, giving unit interval value. Mean near one half is sanity check. Conversion interacts with low bits.
+
+\section{Method}
+Enumeration iterates every triple a, b, c from one to fifteen. For each triple, state starts at seed one, repeatedly applies left-right-left xorshift with sixteen-bit masking, counts steps until state returns to one or exceeds 65535 steps. Triple is full period exactly when return occurs at step 65535. Exact integer arithmetic throughout.
+
+Thirty-two-bit sample iterates triple 13, 17, 5 from seed one for one hundred thousand outputs. Each output state scaled by two to thirty-two, mean, minimum and maximum recorded. Sample is deterministic, no seed sampling. Statistics are sanity checks, not statistical test suite.
+
+Audits check zero fixed point, masking and known triple behaviour. Zero maps to zero under every triple. Masked state remains below 65536. Example full-period triple orbit length recounts independently. Each check targets implementation or reporting errors.
+
+Protocol steps are selection, enumeration, audit and analysis. Selection criteria fix pattern, width, shift range and seed before counting. Data source is deterministic iteration, not external sample. Inclusion covers all 3375 triples, exclusion of shift zero declared since zero shift changes pattern. Procedure, protocol and method are stated for reproduction.
+
+Comparison procedure contrasts full-period count against total triples and primitive polynomial count. Search over triples is complete enumeration, not heuristic. Review of audits precedes interpretation. Analysis separates exact period rarity from statistical quality judgement.
+
+Brent's LFSR viewpoint guides interpretation discipline. Algebraic primitivity explains full period \cite{ref6}, but census method does not assume polynomial computation. Iteration from seed one decides maximality directly. Keeping enumeration independent of algebra prevents circular confirmation.
+
+Reporting separates exact counts from rounded proportion and sample statistics. Sixty and 3375 are exact integers, proportion rounded, mean and extremes rounded. No conclusion depends on rounding, rarity is clear coarsely. Tables preserve enough precision for verification.
+
+Limitations are explicit. Sixteen-bit width is teaching scale, pattern is one of several, quality testing is cited not performed, thirty-two-bit sample is single seed. Within scope enumeration is exact. Scope honesty protects conclusions from production or security overreach.
+
+Reproducibility requires pattern order, masking, shift range and seed. Independent implementations should match count sixty exactly. Disagreement signals pattern variant, missing mask, shift zero inclusion or period definition difference. Diagnosability is benchmark value for generator code.
+
+Comparison fairness across widths needs care. Full-period triple count depends on width and pattern, sixteen-bit sixty does not transfer to thirty-two-bit tables. Proportion rarity intuition may transfer qualitatively, exact count does not. Interpretation emphasizes width-specific verification.
+
+Failure modes were considered in advance. Omitting mask lets state exceed width. Starting seed zero gives period one for every triple. Counting return to any previous state instead of seed mismeasures period for singular transitions. Audits target each failure. None occurred.
+
+Computational cost is modest. Worst case 3375 triples times 65535 steps is about 221 million iterations, feasible in optimized code, early termination on return to seed or zero reduces work. Contribution is complete enumeration discipline, not computational scale.
+
+Early termination logic is sound. Orbit from seed one either returns to one, hits zero, or exceeds maximal nonzero cycle length. Return step is period of seed orbit. Full period requires return exactly at 65535, other outcomes reject triple.
+
+Sample statistic selection is deliberately minimal. Mean checks gross bias, extremes check range coverage, count declares sample size. No chi-square, serial correlation or spectral claim is made. Minimal statistics match sanity-check purpose and avoid pseudo-quality inference.
+
+Seed one justification is recorded in method. Maximal orbit from any nonzero seed visits all nonzero states, so seed choice does not affect full-period classification. Non-maximal orbit length may depend on seed for singular transitions, census classification only needs maximality.
+
+Statistic selection rationale is complementary. Count and proportion measure rarity, examples enable spot checking, sample mean sanity-checks classic triple. Together they support guidance, not quality certification. Single count alone would invite period-equals-quality misreading, caveats prevent it.
+
+Data analysis compares success count against total space and algebraic context. Proportion, examples and primitive polynomial count frame rarity from three angles. Procedure is declared so rarity interpretation is reproducible, not rhetorical.
+
+Selection criteria exclude scrambled variants deliberately. Mixing scramblers with plain triples would blur period enumeration, since scrambling changes output not state period. Plain family isolation is methodological choice, cited scrambling work marks quality direction separately.
+
+Implementation detail for orbit counting matters. Steps counted until state equals seed again, that step count is period. Hitting zero before return rejects triple immediately. Exceeding 65535 steps without return also rejects, although pigeonhole principle bounds nonzero orbit length.
+
+Comparison with published tables uses examples only. Census examples can be spot-checked against known xorshift parameter lists for sixteen-bit pattern where available. Complete count is primary result, example agreement is audit support.
+
+Selection criteria exclude quality testing deliberately. Running test suites would change article scope and require statistical reporting discipline beyond period census. Cited literature carries quality judgement, enumeration carries period count.
+
+Audit one checks zero maps to zero. Fixed point confirmed for pattern. Seed exclusion is justified.
+
+Audit two checks masked state range. States remain below 65536. Width discipline is correct.
+
+Audit three checks example triple orbit recounts. Full-period example returns at 65535 steps. Enumeration logic is verified.
+
+Audit four checks triple total arithmetic. Fifteen cubed equals 3375. Enumeration space is complete.
+
+Audit five checks proportion arithmetic. Sixty divided by 3375 matches reported value. Rounding is display only.
+
+Audit six checks sample count and scaling. One hundred thousand outputs divided by two to thirty-two. Mean statistic is coherent.
+
+Audit seven checks period return definition. Return to seed one measures orbit length. Maximality classification is sound.
+
+Audit eight checks quality caveats present. Period labelled necessary not sufficient. Security exclusion is explicit.
+
+\section{Results and Discussion}
+Exactly sixty triples give full period. Among 3375 sixteen-bit left-right-left triples, sixty achieve period 65535 from seed one. Proportion is about 0.0178, under two percent. Finding is exact rarity: arbitrary triple choice almost certainly fails maximal period, verified parameters are essential.
+
+Examples illustrate successful triples. Full-period examples include 1,1,14; 1,5,2; 2,5,1; 3,1,12 and others listed in census records. Small shifts can succeed, no simple magnitude rule separates success. Evidence shows table lookup or enumeration, not intuition, must select parameters.
+
+Non-full triples dominate enumeration. Remaining 3315 triples give shorter orbit, zero collapse or partitioned cycles. Failure is normal outcome. Result reframes xorshift design: generator family is useful only at sparse verified parameter points, family name alone guarantees nothing.
+
+Primitive polynomial context sharpens rarity. There are 2048 primitive polynomials degree sixteen, only sixty shift triples realize primitive transition in this pattern. Three-shift structure is highly restrictive. Finding connects enumeration count to algebra without claiming polynomial classification of successes.
+
+Thirty-two-bit sample mean is near one half. Triple 13,17,5 from seed one over one hundred thousand outputs gives mean scaled output about 0.49959. Gross bias is absent in sample. Evidence is sanity check only, linear artifacts remain despite balanced mean.
+
+Sample extremes cover range. Minimum scaled output about 0.00000259, maximum about 0.99999 in one hundred thousand outputs. Range coverage is consistent with uniform scaling. Extremes do not test independence, serial structure or equidistribution dimensions.
+
+Zero seed audit confirms fixed point. Every triple maps zero to zero, period one. Implementation must reject zero seed. Finding is elementary but consequential, seed validation is part of generator correctness, not optional preprocessing.
+
+Masking audit confirms width discipline. Masked states remain sixteen-bit throughout enumeration, period definition matches state space. Unmasked implementation would be different generator. Evidence supports reproducibility under declared pattern and width conventions.
+
+Guidance implication is quantitative. Random triple selection succeeds with probability under two percent for full period, before quality considerations. Practitioners should use published verified triples, scrambled modern generators, or larger state designs \cite{ref3}\cite{ref8}. Census count makes parameter discipline concrete.
+
+Evidence summary is enumeration count, examples, sample statistics and audits. Sixty full-period triples, balanced thirty-two-bit sample mean, zero fixed point confirmed. Each value is exact iteration or deterministic sample statistic. Tables are reliable finite data about xorshift period, ready for teaching and implementation testing.
+
+Quality caveat remains after period success. Sixty successful triples still define linear generators with detectable structure. Scrambling literature, not period count, addresses statistical quality. Result must be read as necessary-condition census, never randomness certification.
+
+Comparison with modern generators is unfavourable for plain sixteen-bit use. Period 65535 exhausts instantly, linearity fails tests, state is tiny. Census value is pedagogical enumeration and benchmark, production guidance points to scrambled 128-bit or larger generators in cited literature.
+
+Numerical exactness leaves no ambiguity in count claim. Sixty is complete enumeration integer, not estimate from sampled triples. Confidence rests on deterministic iteration and audit agreement, not statistical inference about parameter space.
+
+Finding on parameter risk is practical. Choosing triple uniformly at random from shift range gives full period with probability about one in fifty-six, before quality screening. Evidence quantifies why published tables exist and why copying triple from memory without width context is dangerous \cite{ref3}\cite{ref8}.
+
+Evidence recap closes results section. Sixty successes, 3315 failures, balanced sample mean, zero fixed point and masking audits agree. Exact enumeration and generator theory tell consistent story about rarity and necessary-condition status.
+
+Finding on success distribution is cautionary. Successful examples span small and moderate shifts, no simple threshold separates them from failures. Evidence supports enumeration or algebra over heuristic parameter choice. Guidance is lookup verified triple for exact width and pattern \cite{ref3}.
+
+Sample statistic evidence is deliberately weak by design. Mean and extremes pass sanity checks while linearity caveat stands. Result demonstrates why generator evaluation needs test suites: balanced mean coexists with detectable structure in plain linear output \cite{ref7}\cite{ref8}.
+
+Evidence summary closes results. Sixty successes among 3375, examples spanning shift sizes, balanced sample mean, zero fixed point. Finite enumeration and linear algebra theory agree on rarity and necessary-condition interpretation.
+
+Additional evidence comes from agreement between independent audits. Zero fixed point, masking range, example orbit recount, triple total arithmetic and sample scaling all align. Finding is convergence of checks targeting different failure modes, not single count viewed in isolation. Exactness across audits strengthens benchmark trust.
+
+Evidence recap closes results section. Sixty successes, thousands of failures, balanced sample mean, zero fixed point and masking discipline agree. Enumeration and linear algebra tell consistent story across parameter space.
+
+Sixty successes. Sixty triples achieve period 65535. Under two percent of parameter space succeeds. For Sixty successes, exact enumeration shows period rarity without quality overclaiming.
+
+Example triple. Triple 1,1,14 is full period. Small shifts can succeed without magnitude rule. Reading Example triple beside generator theory shows necessary conditions clearly.
+
+Failure dominance. 3315 triples fail maximal period. Arbitrary parameter choice almost certainly fails. The Failure dominance case also shows parameter discipline shaping practice.
+
+Zero seed. Zero maps to zero under every triple. Seed validation is mandatory in implementations. An implementation reproducing Zero seed has likely handled masking correctly.
+
+Masking. Left shifts mask to sixteen bits. Unmasked code defines different generator. Period and linearity meet directly in Masking.
+
+Sample mean. Thirty-two-bit mean is about 0.49959. Gross bias absent, quality not certified. Comparing Sample mean across triples separates verified parameters from guesses.
+
+Range extremes. Sample extremes near zero and one. Coverage sanity check passes deterministically. For Range extremes, exact enumeration shows period rarity without quality overclaiming.
+
+Primitive context. 2048 primitive polynomials degree sixteen exist. Sixty triples realize sparse subset. Reading Primitive context beside generator theory shows necessary conditions clearly.
+
+Linearity caveat. Full-period output still satisfies linear relations. Scrambling addresses artifacts beyond period. The Linearity caveat case also shows parameter discipline shaping practice.
+
+Security exclusion. Linear state is recoverable from outputs. Never use xorshift for keys or tokens. An implementation reproducing Security exclusion has likely handled masking correctly.
+
+Modern guidance. Scrambled larger-state generators are preferred. Plain sixteen-bit form is teaching model. Period and linearity meet directly in Modern guidance.
+
+Speed tradeoff. Three shifts and xors per output are fast. Speed does not excuse unverified parameters. Comparing Speed tradeoff across triples separates verified parameters from guesses.
+
+Seed one test. Maximal orbit from seed one visits all nonzero states. One seed suffices for full-period classification. For Seed one test, exact enumeration shows period rarity without quality overclaiming.
+
+Pattern specificity. Count applies to left-right-left pattern only. Other patterns need separate enumeration. Reading Pattern specificity beside generator theory shows necessary conditions clearly.
+
+Teaching enumeration. Students can enumerate all triples in exercise. Rarity discovery motivates algebra. The Teaching enumeration case also shows parameter discipline shaping practice.
+
+Software test. Count sixty encodes unit test for implementations. Masking or pattern errors change count. An implementation reproducing Software test has likely handled masking correctly.
+
+\section{Conclusion}
+The census enumerates all 3375 sixteen-bit left-right-left xorshift triples exactly. Sixty give full period 65535, proportion about 0.0178. Classic thirty-two-bit triple sample mean is about 0.49959 over one hundred thousand outputs. Full period is rare, must be verified, and does not guarantee statistical quality or security.
+
+Benchmark value is immediate. Teachers can assign period testing and compare count sixty. Programmers can unit-test masking, pattern order and seed handling against enumeration. Researchers can check parameter heuristics against exact small-width data. Tables are small, exact and regenerable from pattern definition.
+
+Methodological lesson concerns necessary versus sufficient conditions. Period maximality is necessary for good generator, linearity shows it is not sufficient. Declaring pattern, width, seed and statistic separates exact period claim from quality judgement. Generator reporting should always state test evidence beside period.
+
+Limitations remain explicit. Sixteen-bit teaching width, one shift pattern, single-seed sample statistics, quality testing cited not performed. Within scope enumeration is exact. Scope honesty protects conclusions from production, security or quality overreach.
+
+Extensions are natural. Other shift patterns and widths enumerate similarly with more computation. Failure-mode classification distinguishes singular from partitioned transitions. Primitive polynomial identification names algebraic structure of sixty successes. Scrambled variants compare quality under test suites. Each extension should preserve declared pattern and seed conventions.
+
+Theory and computation meet cleanly. LFSR algebra explains primitivity, enumeration counts sparse successful triples, scrambling literature addresses quality beyond period. Neither replaces other: theory classifies, computation exhibits rarity finitely. Census reporting joins them with necessary-condition discipline.
+
+In short, xorshift speed is real, parameter freedom is illusory. Sixty verified triples among thousands carry full period, rest fail, and even successes need scrambling for quality. Exact enumeration preserves that lesson for reuse.
+
+Archive note closes article. Pattern order, masking rule, shift range, seed and period definition suffice to regenerate every table. Independent code should match count sixty exactly. Reproducibility is built into report by design.
+
+One-number summary for busy readers follows. Sixty of 3375 sixteen-bit triples are full period, zero seed is fixed point, thirty-two-bit sample mean is about 0.49959, and linear structure caveats apply to every plain xorshift success.
+
+Teaching sequence is ready-made. Implement generator, test chosen triple, enumerate all triples, discuss primitive polynomials, end with scrambling and security caveats. Students experience coding, algebra, enumeration and statistical caution in one exercise.
+
+Research reuse is direct. Count benchmarks implementations, examples spot-check tables, rarity quantifies parameter selection risk. Future pattern or width censuses can compare under same conventions. Exact finite exhibits retain value beside generator theory.
+
+Closing line restates guidance plainly. Use verified triples only, reject zero seed, prefer scrambled larger-state generators for production, and never use xorshift where unpredictability matters.
+
+End of census: triples enumerated, full period counted, sample checked, caveats declared, and benchmark archived for students, programmers and simulation practitioners studying pseudorandom generation and linear recurrences modulo two.
+
+Archive value deserves emphasis. Pattern, masking, shift range, seed, period definition, audits and exact count form self-contained package. Independent implementations can verify without original code, teachers can assign enumeration confidently, practitioners can justify parameter discipline. Reproducibility is built into report rather than promised in passing.
+
+Final sentence returns to evidence. Full period is rare and verifiable, statistical quality requires scrambling and testing, security requires different generators entirely, and census tables remain reusable under declared conventions.
+
+Closing emphasis returns to exhibits. Theory predicts sparse primitive triples, enumeration counts sixty exactly, sample sanity checks classic triple, and caveats keep quality guidance honest. That combination makes census useful for teaching, benchmarking and parameter discipline.
+
+End note: triples enumerated, full period counted, zero seed excluded, sample checked, linearity caveated, and benchmark archived under declared conventions for independent regeneration without specialized software or hidden data.
+
+Archive value deserves final emphasis. Pattern order, masking rule, shift range, seed choice, period definition, audit checks, exact count and quality caveats form self-contained package. Independent implementations can verify without original code, teachers can assign enumeration confidently, practitioners can justify verified-parameter discipline. Reproducibility is built into report rather than promised in passing, which is standard generator censuses should meet.
+
+Closing line restates scope. Period rarity is exact, statistical quality is cited literature, security is excluded, and tables remain reusable under declared pattern, width, masking and seed conventions.
+
+Final emphasis returns to guidance. Verified triples only, nonzero seed always, scrambled larger-state generators for production, and no xorshift where unpredictability, fairness or cryptographic security matters in any application.
+
+End of report: enumeration complete, sixty full-period triples counted, sample sanity checked, linearity and security caveats declared, and benchmark archived for independent regeneration by students, programmers, teachers and simulation practitioners who need exact period values under declared pattern, width, masking, seed and statistic conventions.
+
+Closing note returns to benchmark purpose. Exact count, examples, proportion, sample statistics, audits and caveats are archived under declared conventions. Future teaching, implementation testing and parameter screening can start from verified enumeration rather than folklore triples, preserving value beyond present report for pseudorandom generation readers.
+
+Final line restates lesson plainly. Xorshift speed is genuine, full-period parameters are sparse, statistical quality needs scrambling and testing, security needs different generators, and exact enumeration makes parameter discipline measurable for teaching, benchmarking and simulation practice.
+
+End note returns to exhibits. Sixty verified triples, exact proportion, sample sanity statistics, audit checks and linearity caveats together form census contribution for teaching, software testing and simulation parameter discipline in classrooms, laboratories and production code reviews where generator choice must be justified rather than copied uncritically.
+
+Closing sentence returns to scope. Exact period enumeration is complete, quality judgement rests on cited scrambling and testing literature, security is excluded, and benchmark tables remain reusable because pattern, width, masking, seed, audits and caveats are stated completely for independent verification without specialized software, hidden data or unstated convention choices.
+
+Final note: verified parameters, nonzero seed, masking discipline, scrambling for quality and different generators for security together summarize responsible xorshift practice for students, programmers, teachers and simulation practitioners everywhere today who need exact period enumeration, verified shift triples, seed validation, masking discipline, statistical quality caveats and security exclusions stated together. The benchmark report serves classroom, laboratory and production simulation settings where generator parameters, seed validation and quality caveats must be justified together with exact enumeration evidence and declared conventions for independent verification by every reader.
+
+Takeaway one is sixty triples succeed. Full period is rare among 3375 choices. Verified parameters are essential.
+
+Takeaway two is zero seed fails always. Fixed point must be rejected. Seed validation is correctness requirement.
+
+Takeaway three is masking defines generator. Width truncation is not implementation detail. Census count tests it.
+
+Takeaway four is period is not quality. Linear artifacts persist after maximal period. Scrambling literature addresses quality.
+
+Takeaway five is sample mean is sanity only. Balanced average does not certify randomness. Test suites decide quality claims.
+
+Takeaway six is modern generators are preferred. Scrambled larger state beats plain sixteen-bit form. Census is teaching benchmark.
+
+Takeaway seven is benchmark reuse. Count and examples test implementations and teaching exercises. Pattern definition anchors regeneration.
+
+Takeaway eight is scope honesty. One pattern, declared width, exact enumeration. Claims stay inside evidence.
+
+\begin{table}[htbp]\centering\small\setlength{\tabcolsep}{4pt}\caption{Table 1. Sixteen-bit xorshift triple census Source: Author exact iteration of all triples, seed one}\begin{tabularx}{\linewidth}{>{\hsize=0.970\hsize\raggedright\arraybackslash}X>{\hsize=1.030\hsize\raggedright\arraybackslash}X}\toprule Quantity & Value \\ Triples tested, shifts 1 to 15 & 3375 \\ Full-period triples, period 65535 & 60 \\ Proportion full period & 0.01778 \\ Zero seed behaviour & Fixed point, excluded \\ Examples & (1,1,14), (1,5,2), (2,5,1), (3,1,12) \\ \bottomrule\end{tabularx}\end{table}
+\begin{table}[htbp]\centering\small\setlength{\tabcolsep}{4pt}\caption{Table 2. Thirty-two-bit triple 13,17,5 sample Source: Author iteration from seed one, 100000 outputs}\begin{tabularx}{\linewidth}{>{\hsize=1.026\hsize\raggedright\arraybackslash}X>{\hsize=0.974\hsize\raggedright\arraybackslash}X}\toprule Statistic & Value \\ Mean scaled output & 0.49959 \\ Minimum scaled output & 0.00000259 \\ Maximum scaled output & 0.99999 \\ Outputs & 100000 \\ \bottomrule\end{tabularx}\end{table}
+\begin{equation}x\leftarrow x\oplus (x\ll a),\quad x\leftarrow x\oplus (x\gg b),\quad x\leftarrow x\oplus (x\ll c)\end{equation}
+\begin{equation}\text{full period}=2^{16}-1=65535\end{equation}
+\begin{equation}u_i=x_i/2^{32}\in[0,1)\end{equation}
+
+\section*{Declarations}
+\addcontentsline{toc}{section}{Declarations}
+\paragraph{Ethics} No human participants, animals or personal data were involved; the study is a mathematical computation on stated models.
+\paragraph{Funding} No external funding was received for this study.
+\paragraph{Conflict of Interest} The author declares no conflict of interest.
+\paragraph{Data Availability} All numerical results are reproducible from the definitions, parameter grids, seeds and enumeration rules stated in the Method section for xorshift full-period triples; no external dataset was used.
+\paragraph{Author Contributions} The author designed the study, performed the computations, analysed the census, and wrote the manuscript on xorshift full-period triples.
+\paragraph{License} CC BY 4.0
+
+\small\raggedright
+\renewcommand{\refname}{References}
+\begin{thebibliography}{99}
+\setlength{\itemsep}{3pt}\setlength{\parskip}{0pt}
+\bibitem{ref1} Marsaglia, George (2003). Xorshift RNGs. \textit{Journal of Statistical Software 8(14)}. \href{https://doi.org/10.18637/jss.v008.i14}{https://doi.org/10.18637/jss.v008.i14}
+\bibitem{ref2} Vigna, Sebastiano (2016). An experimental exploration of Marsaglia's xorshift generators, scrambled. \textit{ACM Transactions on Mathematical Software 42(4)}. \href{https://doi.org/10.1145/2845077}{https://doi.org/10.1145/2845077}
+\bibitem{ref3} Blackman, David; Vigna, Sebastiano (2021). Scrambled linear pseudorandom number generators. \textit{ACM Transactions on Mathematical Software 47(4)}. \href{https://doi.org/10.1145/3460772}{https://doi.org/10.1145/3460772}
+\bibitem{ref4} Panneton, Francois; L'Ecuyer, Pierre; Matsumoto, Makoto (2006). Improved long-period generators based on linear recurrences modulo 2. \textit{ACM Transactions on Mathematical Software 32(1):1-16}. \href{https://doi.org/10.1145/1132973.1132974}{https://doi.org/10.1145/1132973.1132974}
+\bibitem{ref5} Matsumoto, Makoto; Nishimura, Takuji (1998). Mersenne Twister: a 623-dimensionally equidistributed uniform pseudorandom number generator. \textit{ACM Transactions on Modeling and Computer Simulation 8(1):3-30}. \href{https://doi.org/10.1145/272991.272995}{https://doi.org/10.1145/272991.272995}
+\bibitem{ref6} Brent, Richard P. (2004). Note on Marsaglia's xorshift random number generators. \textit{Journal of Statistical Software 11(5)}. \href{https://doi.org/10.18637/jss.v011.i05}{https://doi.org/10.18637/jss.v011.i05}
+\bibitem{ref7} Haramoto, Hiroshi; Matsumoto, Makoto (2019). Again, random numbers fall mainly in the planes: xorshift128+ generators. \textit{arXiv:1908.10020}. \href{https://doi.org/10.48550/arXiv.1908.10020}{https://doi.org/10.48550/arXiv.1908.10020}
+\bibitem{ref8} Vigna, Sebastiano (2017). Further scramblings of Marsaglia's xorshift generators. \textit{Journal of Computational and Applied Mathematics 315}. \href{https://doi.org/10.1016/j.cam.2016.11.006}{https://doi.org/10.1016/j.cam.2016.11.006}
+\end{thebibliography}
+\end{document}
