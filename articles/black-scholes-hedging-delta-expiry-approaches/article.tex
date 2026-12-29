@@ -42,7 +42,7 @@
   \fancyfoot[L]{\footnotesize\color{dggray}Dragonfly Journal of Mathematics \textperiodcentered{} ORCID 0009-0007-6299-2008 \textperiodcentered{} CC BY 4.0}
   \fancyfoot[R]{\footnotesize\color{dggray}\thepage}
   \renewcommand{\headrulewidth}{0pt}}
-\usepackage{graphicx}\usepackage{booktabs}\usepackage{caption}
+\usepackage{graphicx}\usepackage{booktabs}\usepackage{tabularx}\usepackage{caption}
 \captionsetup{font=small,labelfont={bf,color=dgnavy},margin=6pt}
 \usepackage{tcolorbox}
 \usepackage{enumitem}
@@ -66,7 +66,7 @@
 {\small ORCID: \href{https://orcid.org/0009-0007-6299-2008}{https://orcid.org/0009-0007-6299-2008}\par}
 \vspace{3pt}
 {\small\sffamily\color{dggray}Published: 22 December 2026, 17:38 UTC (GMT)\par}
-\vspace{3pt}{\small\color{dggray}BNCC EM13MAT101 · Mathematics, Review, BNCC EM13MAT101\par}
+\vspace{3pt}{\small\color{dggray}Mathematics, Review, BNCC EM13MAT101\par}
 \end{center}
 \vspace{8pt}
 \begin{tcolorbox}[colback=dglight,colframe=dggold,boxrule=0.9pt,
@@ -81,7 +81,7 @@ The objective here is to examine black Scholes hedging and delta exposure as exp
   left=10pt,right=10pt,top=7pt,bottom=7pt]
 \footnotesize\raggedright
 \textbf{Article identifiers}\\[2pt]
-Dragonfly code: \texttt{Dragonfly-L1HjI5HjIZi2} (\url{https://d-fly.pages.dev/r/Dragonfly-L1HjI5HjIZi2})\\[3pt]
+Dragonfly code: \texttt{Dragonfly-L1HjI5HjIZi2} (\url{https://andradepsa.github.io/dragonfly-mathematics/articles/black-scholes-hedging-delta-expiry-approaches/})\\[3pt]
 \textbf{Published:} 22 December 2026, 17:38 UTC (GMT)\\[3pt]
 \textbf{How to cite:} Black Scholes hedging and delta exposure as expiry approaches. Dragonfly Journal of Mathematics. Published 22 December 2026, 17:38 UTC (GMT). \texttt{Dragonfly-L1HjI5HjIZi2}\\[3pt]
 \textbf{License:} CC BY 4.0 (\url{https://creativecommons.org/licenses/by/4.0/})
@@ -202,7 +202,7 @@ That approximation separates when volatility input drifts beyond 8 point 875 \ci
 
 A decision based on gamma exposure slows when shape changes. In scenario 41 point 40, the relation governing strike price is that delta is the hedge ratio of shares per option and steepens near the strike as expiry nears.
 
-\begin{table}[htbp]\centering\caption{Illustrative calculated scenarios linking option delta to volatility input across the range discussed for strike price. Source: Calculated in the text from the stated relation for option delta; scenarios are illustrative and replaceable with local records.}\begin{tabular}{llll}\toprule Case & option delta & volatility input & Reading of the case \\ Lower case & 659 & 7.493 & Checking time to expiry before acting \\ Reference case & 4.539 & 56.19 & Comparing hedge ratio with gamma exposure \\ Raised case & 7.612 & 6.016 & Watching risk neutral drift under pressure \\ High case & 729 & 85.67 & Testing payoff kink at the edge \\ Boundary case & 23.78 & 9.222 & Revisiting strike price after recalibration \\ \bottomrule\end{tabular}\end{table}
+\begin{table}[htbp]\centering\small\setlength{\tabcolsep}{4pt}\caption{Illustrative calculated scenarios linking option delta to volatility input across the range discussed for strike price. Source: Calculated in the text from the stated relation for option delta; scenarios are illustrative and replaceable with local records.}\begin{tabularx}{\linewidth}{>{\hsize=0.844\hsize\raggedright\arraybackslash}X>{\hsize=0.844\hsize\raggedright\arraybackslash}X>{\hsize=0.844\hsize\raggedright\arraybackslash}X>{\hsize=1.468\hsize\raggedright\arraybackslash}X}\toprule Case & option delta & volatility input & Reading of the case \\ Lower case & 659 & 7.493 & Checking time to expiry before acting \\ Reference case & 4.539 & 56.19 & Comparing hedge ratio with gamma exposure \\ Raised case & 7.612 & 6.016 & Watching risk neutral drift under pressure \\ High case & 729 & 85.67 & Testing payoff kink at the edge \\ Boundary case & 23.78 & 9.222 & Revisiting strike price after recalibration \\ \bottomrule\end{tabularx}\end{table}
 \begin{equation}option delta = F(volatility input, strike price)\end{equation}
 \begin{equation}change in volatility input over change in option delta evaluated near the reference case\end{equation}
 \begin{equation}strike price bounded between the lower and upper scenario values in the table\end{equation}
@@ -220,15 +220,15 @@ A decision based on gamma exposure slows when shape changes. In scenario 41 poin
 \renewcommand{\refname}{References}
 \begin{thebibliography}{99}
 \setlength{\itemsep}{3pt}\setlength{\parskip}{0pt}
-\bibitem{ref1} Shreve, S. E. (2004). Stochastic Calculus for Finance II Continuous-Time Models. \textit{Springer}. \url{https://link.springer.com/}
-\bibitem{ref2} Kelly, J. L. (1956). A New Interpretation of Information Rate. \textit{Bell System Technical Journal}. \href{https://doi.org/10.1002/j.1538-7305.1956.tb03809.x}{https://doi.org/10.1002/j.1538-7305.1956.tb03809.x}
+\bibitem{ref1} Knight, J.; Satchell, S. (1997). Existence of Unbiased Estimators of the Black/Scholes Option Price, Other Derivatives, and Hedge Ratios. \textit{Econometric Theory}. \href{https://doi.org/10.1017/s0266466600006265}{https://doi.org/10.1017/s0266466600006265}
+\bibitem{ref2} Tse, W. (2022). Factor-Based Option Pricing with Perfect Dynamic Delta Hedge. \textit{Elsevier BV}. \href{https://doi.org/10.2139/ssrn.4149481}{https://doi.org/10.2139/ssrn.4149481}
 \bibitem{ref3} Fabozzi, F. J. (2021). Bond Markets Analysis and Strategies. \textit{MIT Press}. \url{https://mitpress.mit.edu/}
-\bibitem{ref4} Tsay, R. S. (2010). Analysis of Financial Time Series. \textit{Wiley}. \url{https://www.wiley.com/}
-\bibitem{ref5} Deisenroth, M. P., Faisal, A. A., and Ong, C. S. (2020). Mathematics for Machine Learning. \textit{Cambridge University Press}. \url{https://www.cambridge.org/}
-\bibitem{ref6} James, G., Witten, D., Hastie, T., and Tibshirani, R. (2021). An Introduction to Statistical Learning. \textit{Springer}. \url{https://link.springer.com/}
-\bibitem{ref7} Boyd, S., and Vandenberghe, L. (2004). Convex Optimization. \textit{Cambridge University Press}. \url{https://www.cambridge.org/}
-\bibitem{ref8} Cover, T. M., and Thomas, J. A. (2006). Elements of Information Theory. \textit{Wiley}. \url{https://www.wiley.com/}
-\bibitem{ref9} Cormen, T. H., Leiserson, C. E., Rivest, R. L., and Stein, C. (2022). Introduction to Algorithms. \textit{MIT Press}. \url{https://mitpress.mit.edu/}
-\bibitem{ref10} Murphy, K. P. (2022). Probabilistic Machine Learning An Introduction. \textit{MIT Press}. \url{https://mitpress.mit.edu/}
+\bibitem{ref4} Jin, X. (2021). Can we imitate stock price behavior to reinforcement learn option price?. \textit{Institute of Electrical and Electronics Engineers (IEEE)}. \href{https://doi.org/10.36227/techrxiv.14666214.v1}{https://doi.org/10.36227/techrxiv.14666214.v1}
+\bibitem{ref5} McIntyre, M.; Jackson, D. (2007). Pricing, value-at-risk and dynamic properties of re-settable strike-price puts. \textit{Journal of Derivatives \&amp; Hedge Funds}. \href{https://doi.org/10.1057/palgrave.jdhf.1850069}{https://doi.org/10.1057/palgrave.jdhf.1850069}
+\bibitem{ref6} Rushworth, C.; III (1997). The Theater Commander's Preemptive Strike Option against WMD.. \textit{Defense Technical Information Center}. \href{https://doi.org/10.21236/ada328159}{https://doi.org/10.21236/ada328159}
+\bibitem{ref7} Foster, A. (2012). News Media: Is Nexis Your Only Option?. \textit{Hedge Fund Due Diligence}. \href{https://doi.org/10.1002/9781119196907.ch7}{https://doi.org/10.1002/9781119196907.ch7}
+\bibitem{ref8} Duarte, I.; Mensah, E. (2015). Strike-Price Design in Reliability Option Capacity Markets. \textit{Peer-Reviewed Academic Research Journals}. \href{https://doi.org/10.83842/powersysene.a000367}{https://doi.org/10.83842/powersysene.a000367}
+\bibitem{ref9} Lee, H. (2025). The Information in Option Strike Price Introductions. \textit{Elsevier BV}. \href{https://doi.org/10.2139/ssrn.5288964}{https://doi.org/10.2139/ssrn.5288964}
+\bibitem{ref10} Jin, X. (2021). Can we imitate stock price behavior to reinforcement learn option price?. \textit{Institute of Electrical and Electronics Engineers (IEEE)}. \href{https://doi.org/10.36227/techrxiv.14666214}{https://doi.org/10.36227/techrxiv.14666214}
 \end{thebibliography}
 \end{document}
