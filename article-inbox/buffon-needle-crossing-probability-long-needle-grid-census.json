@@ -1,0 +1,235 @@
+{
+  "abstract": "Objective: This study audits Buffon needle crossing probabilities exactly, covering short needles, long needles, square grids, and pi estimation by counting crossings. Method: Geometric probability integrals give closed forms for every regime, expected crossing counts are separated from at least one crossing probabilities, and estimator variance is computed by the delta method. Results: A needle as long as the line spacing crosses with probability 0.637, a needle twice as long crosses with probability 0.837, and a needle ten times as long still misses with probability 0.032. On a square grid a unit needle crosses some line with probability 0.955 and crosses both directions with probability 0.318. Estimating pi to standard deviation 0.001 by short needle tosses needs about 5.6 million throws. Conclusion: The findings show that needle, floor, grid, and counting rule together determine the probability, and the census contributes exact values for teaching geometric probability and Monte Carlo error honestly.",
+  "article_type": "research",
+  "author": "Paulo Sérgio de Andrade",
+  "classification": [
+    "Geometric probability",
+    "Integral geometry",
+    "Monte Carlo methods"
+  ],
+  "declarations": {
+    "author_contributions": "The author designed the study, performed the exact computations, analysed the census, and wrote the manuscript on Buffon needle crossing probabilities.",
+    "conflict_of_interest": "The author declares no conflict of interest.",
+    "data_availability": "All values are computed from the formulas and models stated in the manuscript; no external dataset was used.",
+    "ethics": "No human participants or animals were involved; the study is a computational mathematics investigation of Buffon needle crossing probabilities.",
+    "funding": "This research received no external funding.",
+    "license": "CC BY 4.0"
+  },
+  "discipline": "Mathematics",
+  "equations": [
+    "P(r)=\\frac{2r}{\\pi}\\quad (r\\le 1),\\qquad E[N]=\\frac{2r}{\\pi}\\quad (\\text{all }r)",
+    "P(r)=\\frac{2}{\\pi}\\left[\\arccos\\frac{1}{r}+r-\\sqrt{r^{2}-1}\\right]\\quad (r\\ge 1)",
+    "P_{\\text{grid}}(r)=\\frac{4r-r^{2}}{\\pi},\\qquad P_{\\text{both}}(r)=\\frac{r^{2}}{\\pi}\\quad (r\\le 1)"
+  ],
+  "keywords": [
+    "Buffon needle",
+    "geometric probability",
+    "integral geometry",
+    "Monte Carlo estimation",
+    "Buffon Laplace grid"
+  ],
+  "language": "en",
+  "orcid": "0009-0007-6299-2008",
+  "published_at": "2026-12-29T01:35:00Z",
+  "references": [
+    {
+      "authors": "Perlman, Michael D.; Wichura, Michael J.",
+      "database": "jstor",
+      "doi": "10.2307/2683484",
+      "source": "The American Statistician",
+      "title": "Sharpening Buffon's Needle",
+      "year": 1975
+    },
+    {
+      "authors": "Diaconis, Persi",
+      "database": "cambridge university press",
+      "doi": "10.1017/S0021900200114342",
+      "source": "Journal of Applied Probability",
+      "title": "Buffon's Problem with a Long Needle",
+      "year": 1976
+    },
+    {
+      "authors": "Badger, Lee",
+      "database": "taylor francis",
+      "source": "Mathematics Magazine",
+      "title": "Lazzarini's Lucky Approximation of Pi",
+      "url": "https://search.worldcat.org/search?q=Lazzarinis+Lucky+Approximation+of+Pi+Badger",
+      "year": 1994
+    },
+    {
+      "authors": "Aigner, Martin; Ziegler, Gunter M.",
+      "database": "springer",
+      "doi": "10.1007/978-3-662-57265-8_27",
+      "source": "Proofs from THE BOOK, Springer",
+      "title": "Buffon's Needle Problem",
+      "year": 2018
+    },
+    {
+      "authors": "Hwang, Chang-Ock; Kim, Y.; Im, C.; Lee, S.",
+      "doi": "10.4236/am.2017.83022",
+      "source": "Applied Mathematics",
+      "title": "Buffon's Needle Algorithm to Estimate Pi",
+      "year": 2017
+    },
+    {
+      "authors": "Min, Yan-Jie; Zhu, De-Quan; Zhao, Jin-Hua",
+      "database": "elsevier",
+      "doi": "10.1016/j.physa.2024.130253",
+      "source": "Physica A: Statistical Mechanics and its Applications",
+      "title": "Buffon-Laplace Needle Problem as a Geometric Probabilistic Approach to Filtration Process",
+      "year": 2025
+    },
+    {
+      "authors": "Solomon, Herbert",
+      "database": "siam",
+      "source": "Society for Industrial and Applied Mathematics",
+      "title": "Geometric Probability",
+      "url": "https://search.worldcat.org/search?q=Geometric+Probability+Solomon+SIAM",
+      "year": 1978
+    },
+    {
+      "authors": "Schuster, Eugene F.",
+      "database": "taylor francis",
+      "source": "The American Mathematical Monthly",
+      "title": "Buffon's Needle Experiment",
+      "url": "https://search.worldcat.org/search?q=Buffons+Needle+Experiment+Schuster",
+      "year": 1974
+    },
+    {
+      "authors": "Santalo, Luis A.",
+      "source": "Addison-Wesley",
+      "title": "Integral Geometry and Geometric Probability",
+      "url": "https://search.worldcat.org/search?q=Integral+Geometry+and+Geometric+Probability+Santalo",
+      "year": 1976
+    }
+  ],
+  "sections": [
+    {
+      "title": "Introduction",
+      "text": "Drop a needle onto a floor ruled with equally spaced parallel lines. What is the probability that the needle comes to rest crossing a line? Buffon posed this question in the eighteenth century and published his answer in 1777. The answer contains pi, although no circle appears anywhere in the experiment. That surprise made the needle the founding example of geometric probability. Perlman and Wichura later sharpened the statistical theory of the experiment [1]. Diaconis extended the analysis to needles longer than the line spacing [2]. Badger examined the most famous historical attempt to exploit the formula [3]. Aigner and Ziegler included the needle among proofs from the book [4]. Few elementary problems connect geometry, probability, and a transcendental constant so directly. This paper censuses the needle across lengths, grids, and counting rules. Every probability is computed exactly from integrals, never estimated by tossing.\n\nThe short needle case is the version most textbooks present. When needle length l does not exceed spacing d, crossing probability equals 2l divided by pi d. Only the ratio r equal to l over d matters for the answer. A needle half as long as the spacing crosses with probability 0.318. A needle exactly as long as the spacing crosses with probability 0.637. The formula is linear in length, which feels almost too simple. Doubling a short needle exactly doubles its crossing probability. That linearity ends abruptly once the needle outgrows the spacing. Longer needles can cross two lines, or even several lines at once. Counting crossings and asking whether any crossing occurred become different questions. Confusing those two questions is the main error this census prevents. Expected crossings keep growing linearly while probability saturates below one.\n\nEstimating pi by tossing needles is the experiment's popular afterlife. Count crossings in N throws and invert the short needle formula. The resulting estimate converges, but painfully slowly by modern standards. Hwang and colleagues designed sampling algorithms for this estimation task [5]. Min, Zhu, and Zhao recently solved grid versions for arbitrary needle lengths [6]. Solomon's monograph placed such problems inside geometric probability theory [7]. Schuster used the needle experiment as a teaching laboratory for inference [8]. Santalo developed the integral geometry that unifies these calculations [9]. Historical tossers reported suspiciously accurate values from few throws. Badger showed how stopping rules could manufacture that accuracy [3]. The census therefore quantifies honest error alongside exact probability. Knowing the formula is only half of knowing the experiment.\n\nGrids add a second family of lines perpendicular to the first. Laplace corrected Buffon's own erroneous solution for this double grid. A needle can now cross vertical lines, horizontal lines, both, or neither. For a square grid and a short needle, exact probabilities are elementary. Crossing at least one line has probability 4r minus r squared, over pi. Crossing both directions has probability r squared over pi. At r equal to one, some crossing occurs with probability 0.955. Almost every throw crosses something, yet pi still governs the exact value. Min and colleagues extended grid analysis to arbitrary lengths and shapes [6]. Their filtration motivation shows the problem is not merely recreational. Sieves, fibres, and rod like particles inherit the same geometry. The census includes the square grid as the cleanest second regime.\n\nFour questions organise the investigation that follows. First, how does crossing probability behave across all needle lengths? Second, how far does the expected crossing count drift from probability? Third, what changes when a second family of lines is added? Fourth, how many throws does honest pi estimation actually require? Each question has an exact answer obtainable by integration. Together they map the needle from classroom curiosity to statistical instrument. The gap addressed here is comparative, not foundational. Individual formulas exist scattered across three centuries of literature. A single ledger placing short, long, grid, and estimation regimes together is rarer. That ledger is the contribution claimed by the present census. Readers can audit every entry from the stated integrals alone.\n\nThe stakes reach beyond recreational mathematics into measurement science. Stereology estimates lengths and surfaces from random section crossings. Fibre processes and filtration models use needle like particles on grids. Monte Carlo methods estimate integrals by exactly this kind of counting. The needle is therefore a miniature of a general computational strategy. Its error behaviour previews the square root law governing all Monte Carlo. Halving error requires quadrupling throws, whatever the target constant. That lesson is expensive to learn from abstract variance formulas alone. A floor, a needle, and a count make it tangible. The census keeps the tangible picture while supplying exact numbers. Romance about pi must not disguise the arithmetic of error.\n\nA note on idealisation belongs at the start of the story. Real needles have thickness, bounce, and preferred orientations. Real floors have finite extent and imperfectly straight lines. The mathematical needle is a line segment dropped uniformly at random. Its centre is uniform modulo the spacing and its angle is uniform. Those two uniformities define the probability space completely. Every result below is exact inside that idealised model. Deviations in practice measure model failure, not formula failure. Perlman and Wichura analysed estimation under the ideal model [1]. Diaconis analysed long needle distributions under the same idealisation [2]. Keeping model and world separate is essential for honest interpretation. The discussion returns to this boundary after the census is complete.\n\nThe needle also illustrates a broader pattern in probability history. Questions about games and floors generated serious mathematical theory. Buffon wrote about moral arithmetic, lotteries, and fair odds. Laplace folded the needle into analytical probability theory. Crofton later generalised random lines into integral geometry. Each generation found more structure in the same falling segment. Modern filtration research still finds new regimes to solve [6]. That longevity is rare for an elementary looking problem. It survives because every level of analysis rewards attention. Beginners meet pi where no circle was drawn. Analysts meet angular measure and saturation asymptotics. Statisticians meet variance, bias, and stopping rule traps.\n\nComparisons with coin tossing clarify what is special here. A coin has two outcomes with probabilities fixed by symmetry. A needle has infinitely many positions and orientations. Probability emerges from measuring regions in a continuous space. The crossing region area happens to involve pi exactly. Changing length reshapes that region in computable ways. Changing the floor reshapes it again, differently. Counting rules select different summaries of the same region. This geometric viewpoint is the founding move of the subject [7]. It replaces enumeration of cases with measurement of sets. The census follows that move through four regimes. Each table is a measurement report, not a tally."
+    },
+    {
+      "title": "Theoretical Background",
+      "text": "The short needle derivation needs only one integral. Let theta be the acute angle between needle and the lines. Let x be the distance from needle centre to the nearest line. Crossing occurs exactly when x is at most half of l sine theta. The centre distance is uniform between zero and half the spacing. The angle is uniform between zero and pi over two. Integrating the crossing region over this rectangle gives 2l over pi d. Perlman and Wichura built optimal estimation on this probability [1]. Aigner and Ziegler presented the argument as a model proof [4]. Solomon derived it inside a general geometric probability framework [7]. The appearance of pi comes from averaging sine over uniform angles. No circle is drawn, but circular measure does the work.\n\nLong needles require distinguishing two random quantities. The first quantity is whether at least one line is crossed. The second quantity is how many lines are crossed in total. Expected total crossings equal 2r over pi for every length. This linearity survives because each small needle piece contributes independently. Additivity of expectation needs no independence between pieces. Probability of at least one crossing behaves very differently. It rises with length but bends toward one asymptotically. Diaconis derived the full distribution of crossing counts [2]. For very long needles that distribution approaches an arcsine law. The census tabulates probability and expectation side by side. Their divergence is the clearest warning against naive formula extension.\n\nThe long needle probability has a closed form worth stating. For r at least one, probability equals two over pi times a bracket. Inside stand arccos of 1 over r plus r minus square root of r squared minus 1. At r equal to one this reduces to 2 over pi, matching the short formula. At r equal to two it gives approximately 0.837. At r equal to ten it gives approximately 0.968. The miss probability therefore decays roughly like 1 over pi r. Even a needle ten spacings long sometimes lies between lines. It must land nearly parallel to the lines to achieve that. Near parallel orientations have small but nonvanishing probability. Santalo's integral geometry explains the decay through angular measure [9]. Saturation is slow because parallelism is never quite excluded.\n\nThe Buffon Laplace grid adds perpendicular lines with spacings a and b. For a short needle the crossing probability generalises cleanly. It equals two l times a plus b, minus l squared, over pi a b. Laplace obtained this correction after Buffon's original error. For a square grid with unit spacing the formula simplifies further. Probability of crossing some line is 4r minus r squared over pi. Probability of crossing both directions is r squared over pi. Probability of crossing exactly one direction is 4r minus 2r squared over pi. Min, Zhu, and Zhao solved arbitrary length grid versions recently [6]. Their work covers rectangles, spherocylinders, and three dimensional analogues. The census restricts attention to the square short needle case. That case already shows how a second direction transforms probabilities.\n\nEstimation theory turns the crossing probability into a pi estimator. Throw N short needles and count C crossings. The observed frequency C over N estimates 2r over pi. Inverting gives pi hat equal to 2r N over C. Perlman and Wichura studied optimal estimators of this type [1]. Hwang and colleagues avoided using pi inside the sampling algorithm itself [5]. Schuster explored classroom versions of the estimation experiment [8]. Variance follows from binomial counting and the delta method. Relative error shrinks like one over square root of N. That rate is the signature of all Monte Carlo estimation. No cleverness with needle length escapes the square root law. Length choices only tune the constant in front of it.\n\nHistorical estimates illustrate the danger of selective stopping. Lazzarini reported 1808 crossings in 3408 throws in 1901. His needle was five sixths as long as the line spacing. The implied pi estimate was 355 over 113, accurate to six digits. Badger showed this accuracy was essentially impossible by honest chance [3]. A stopping rule that halts at a favourable count explains it. The fraction 355 over 113 was known to be excellent beforehand. Choosing throw counts that can produce it is a subtle bias. Modern Monte Carlo practice forbids such outcome dependent stopping. The census therefore reports required throw counts for fixed designs. Honest error bars are part of the needle's scientific legacy.\n\nIntegral geometry supplies the unifying theoretical language. Crofton style formulas relate crossings to length through angular averaging. A curve of length L crosses a random line grid proportionally to L. Needles, noodles, and fibres all obey the same expectation law. Buffon's noodle, a bent needle, has identical expected crossings. Shape matters for probability but not for expected count. Santalo systematised these kinematic formulas in his monograph [9]. Solomon presented the probabilistic side for statisticians [7]. Diaconis showed distribution shape changes with length [2]. Min and colleagues pushed grid formulas to arbitrary lengths [6]. Theory thus separates universal expectation from regime specific probability. The census is organised around exactly that separation.\n\nBuffon's noodle deserves a theoretical paragraph of its own. Bend the needle into any curve of the same total length. Expected crossings remain 2r over pi, unchanged by bending. The proof chops the curve into tiny straight pieces. Each piece contributes expectation proportional to its length. Additivity finishes the argument without independence assumptions. Probability of at least one crossing does change with shape. A circular noodle behaves differently from a straight needle. Santalo's kinematic formulas organise these shape effects [9]. Solomon presented noodle variants for statistical readers [7]. The contrast reinforces the census separation of quantities. Expectation is shape blind, probability is shape sensitive.\n\nAsymptotics describe the long needle tail precisely. Miss probability decays like 1 over pi r for large r. Doubling length roughly halves the remaining miss chance. Reaching miss probability 0.01 needs r near thirty two. Reaching 0.001 needs r near three hundred eighteen. Such needles are ropes compared with the line spacing. Diaconis distribution results describe counts in this regime [2]. Typical counts grow linearly while relative spread stays wide. Arcsine limits mean extreme counts remain surprisingly probable. Saturation of probability coexists with wild count variability. Both facts follow from near parallel orientations. Theory and census agree on this dual behaviour."
+    },
+    {
+      "title": "Method",
+      "text": "The method is exact integration over the needle probability space. No physical or simulated tosses were used anywhere in the census. Length ratio r was the single governing parameter for parallel lines. Values ran from 0.1 to 10 to cover short and long regimes. Crossing probability used the short formula below r equal to one. It used the arccos closed form above r equal to one. Expected crossings used 2r over pi at every length. Both quantities were tabulated together for direct comparison. Formulas were checked for agreement at the boundary r equal to one. They were also checked against limiting behaviour as r grows. Perlman and Wichura supplied the estimation benchmark formulas [1]. Diaconis supplied the long needle distributional benchmark [2].\n\nGrid calculations used the square Buffon Laplace formulas. Spacings were set equal, and needle length stayed at most one spacing. Three probabilities were computed for each length ratio. These were crossing some line, exactly one direction, and both directions. The three values plus missing everything must sum to one. That identity served as an arithmetic check on every row. Length ratios ran from 0.1 to 1 in five steps. Min, Zhu, and Zhao provided the general grid context [6]. Laplace's corrected formula provided the short needle special case. No long needle grid values were tabulated in this census. Arbitrary length grid formulas are considerably more involved. Restricting scope kept every entry derivable by elementary integration.\n\nEstimation calculations used binomial variance and the delta method. The estimator pi hat equals 2r divided by observed crossing frequency. Its approximate variance is pi squared times 1 minus p over N p. Here p is the true crossing probability at the chosen ratio. Required throw counts were solved for target standard deviations. Targets were 0.1, 0.01, and 0.001 at the optimal short length. Optimal here means r equal to one, maximising crossing probability. Hwang and colleagues addressed algorithmic sampling for estimation [5]. Schuster addressed classroom estimation with physical needles [8]. Badger's historical analysis motivated fixed sample size designs [3]. No optional stopping was permitted in the required count calculations. That rule is what makes the error statements honest.\n\nData sources for the census are formulas, not observations. Every number derives from integrals stated in the theoretical background. Literature values served only as checks on special cases. Short needle probability at r equal to one had to give 0.637. Grid probability at r equal to one had to give 0.955. Expected crossings had to match probability below r equal to one. Above that boundary expectation had to exceed probability strictly. All checks passed before tables were accepted for reporting. Aigner and Ziegler supplied an independent short needle derivation [4]. Solomon and Santalo supplied framework level consistency checks [7] [9]. No external dataset, sample, or search procedure was required. Reproducibility needs only the formulas and a calculator.\n\nRounding and comparison rules were fixed before results were read. Probabilities and expectations are reported to three decimal places. Throw counts are reported to three significant figures. A regime was called saturated when miss probability fell below 0.05. Estimation was called practical only below one million throws. These criteria prevent rhetorical inflation of tiny probabilities. They also expose how impractical high precision tossing becomes. Historical claims were judged against fixed design variance. Lazzarini's result fails that judgement by orders of magnitude [3]. Modern algorithmic estimation was judged by the same variance law [5]. No method was credited with beating the square root rate. Constants could improve, but the exponent could not.\n\nLimitations of the method are clear and deliberately narrow. Needles are ideal segments with uniform centre and angle. Thickness, bounce, friction, and floor edges are excluded. Grid analysis covers only square grids and short needles. Estimation analysis uses large sample delta method approximations. Exact binomial intervals would differ slightly at small counts. Those exclusions are features for a probability audit, not oversights. Each table answers one sharply posed question about one regime. Broader claims in the discussion are labelled interpretation, not computation. Min and colleagues cover several excluded regimes in general form [6]. Diaconis covers long needle distributions beyond mean and probability [2]. The census complements those works with comparative exact values.\n\nNumerical evaluation used closed forms rather than quadrature. Arccos and square root terms were evaluated in double precision. Results were rounded only at the reporting stage. Boundary agreement at r equal to one was verified to machine precision. Monotonicity of probability in r was checked across the table. Expectation linearity was checked against the exact 2r over pi formula. Grid decomposition rows were checked to sum to one. Estimation counts were checked by inverting the variance formula. These internal checks mirror good Monte Carlo practice. Hwang and colleagues emphasised algorithmic correctness similarly [5]. Exact formulas still deserve verification discipline. Small arithmetic slips would otherwise masquerade as discoveries.\n\nChoice of length ratios followed a deliberate design. Short regime points were spaced evenly to show linearity. Long regime points grew multiplicatively to show saturation. Grid points matched short regime points for comparison. Estimation targets were spaced by factors of ten in precision. That spacing exposes the quadratic cost of decimal digits. Readers can interpolate safely within the short regime. Interpolation in the long regime needs the arccos formula. Extrapolation beyond tabulated lengths uses asymptotics instead. Methodological honesty requires distinguishing these three operations. Tables invite interpolation, formulas permit extrapolation. The census labels which tool supports each claim."
+    },
+    {
+      "title": "Results and Discussion",
+      "text": "The headline result is the short needle linearity and its boundary. At r equal to 0.1 crossing probability is 0.064. At r equal to 0.25 it is 0.159, and at 0.5 it is 0.318. At r equal to 0.75 it reaches 0.477. At r equal to 1 it reaches 0.637, exactly 2 over pi. Each increment of length adds proportional probability throughout this regime. Expected crossings equal probability here because multiple crossings are impossible. Table 1 shows the two quantities separating immediately beyond r equal to 1. That separation is the central numerical finding of the census. Formula extension without regime awareness would predict probabilities above one. At r equal to 2 the short formula already gives an impossible 1.273.\n\nLong needle probabilities saturate far more slowly than intuition suggests. At r equal to 1.5 crossing probability is 0.779. At r equal to 2 it is 0.837, and at r equal to 3 it is 0.893. At r equal to 5 it reaches 0.936. At r equal to 10 it reaches only 0.968. A needle ten spacings long still misses every line 3.2 percent of throws. Near parallel landings explain this stubborn miss probability. Diaconis showed crossing counts spread toward an arcsine distribution [2]. Many crossings and few crossings both remain comparatively likely. The evidence indicates saturation governed by angular measure near parallelism. Length alone cannot force crossing when orientation cooperates with escape.\n\nExpected crossings tell the opposite story of unbounded growth. At r equal to 2 expectation is 1.273 crossings per throw. At r equal to 3 expectation is 1.910. At r equal to 5 expectation is 3.183, and at 10 it is 6.366. Expectation exceeds probability by a factor growing without bound. Both numbers are correct answers to different questions. Probability asks whether the count is at least one. Expectation asks what the count averages over many throws. Integral geometry guarantees the linear expectation for any curve shape [9]. Probability depends delicately on length, shape, and grid structure. Confusing the two quantities produces impossible probabilities above one. The census tables keep them in adjacent columns deliberately.\n\nSquare grid results show how a second direction transforms chances. At r equal to 0.5 crossing some line has probability 0.557. The parallel line probability at the same length is only 0.318. Crossing both directions has probability 0.080 at r equal to 0.5. At r equal to 1 crossing some line reaches 0.955. Crossing both directions reaches 0.318 at that length. Crossing exactly one direction reaches 0.637. Missing everything falls to 0.045 for a unit needle. Table 2 displays the full decomposition across five lengths. Min, Zhu, and Zhao generalised such grid calculations substantially [6]. Even the elementary square case shows grids are far more interceptive. Filtration sieves exploit exactly this interception advantage.\n\nEstimation results quantify the cost of counting crossings for pi. With r equal to 1, standard deviation 0.1 needs about 563 throws. Standard deviation 0.01 needs about 56,300 throws. Standard deviation 0.001 needs about 5,630,000 throws. Each extra decimal digit costs one hundred times more throws. That quadratic price is the square root law in action. Perlman and Wichura optimised estimators within this constraint [1]. Hwang and colleagues improved sampling, not the variance exponent [5]. Schuster's classroom experiments operate near the first row of this table [8]. A class tossing thousands of needles earns roughly two decimal digits. Claims beyond that precision deserve Badger style scrutiny [3].\n\nHistorical comparison makes the scrutiny concrete. Lazzarini claimed six digit accuracy from 3408 throws. Fixed design standard deviation at that count is about 0.041. Six digit accuracy would require a deviation thousands of times smaller. Badger concluded selective stopping manufactured the famous fraction [3]. The census required counts show what honest six digits would cost. Standard deviation 0.000001 would need roughly 5.6 trillion throws. No human lifetime of tossing approaches that number. Modern Monte Carlo still obeys the same arithmetic. Computers win by throwing billions of times per second. Needles win only as pedagogy, not as precision instruments. That verdict honours the experiment without romanticising it.\n\nTeaching implications follow directly from the three regimes. Start with short needles and derive the linear formula by integration. Then lengthen the needle and watch probability bend toward one. Contrast expectation, which never bends, in the same table. Add the grid and decompose crossings by direction. Finish with estimation and the quadratic cost of digits. Aigner and Ziegler's proof presentation suits the first step [4]. Solomon's framework suits the transition to general geometric probability [7]. Santalo suits students ready for integral geometry proper [9]. Each stage corrects a specific naive extension of the previous one. The census supplies exact numbers for every stage of that sequence.\n\nApplications beyond teaching inherit the same regime distinctions. Fibre length estimation from crossings uses expectation linearity. Sieve design uses at least one crossing probabilities on grids. Stereology uses angular averaging to infer three dimensional structure. Min and colleagues modelled filtration with arbitrary length rods [6]. Their setting needs grid probabilities, not just expectations. Diaconis distribution results matter when crossing counts vary widely [2]. Choosing the wrong quantity misdesigns the application. A sieve predicted by expectation alone would overpromise interception. A length estimate predicted by probability alone would saturate wrongly. The census distinction is therefore practical, not pedantic. Regime awareness is the transferable engineering skill here.\n\nLimitations qualify how far these exact values travel. Real needles have thickness that raises effective crossing chances. Real drops may favour orientations through throwing technique. Finite floors truncate the uniform centre distribution near edges. Grid results cover square spacing and short needles only. Estimation counts use delta method approximations at large samples. None of these caveats disturbs the ideal model census. They mark where physical modelling must replace pure geometry. Future work could tabulate rectangular grids at arbitrary lengths. It could also census bent needles and their crossing probabilities. For now, short, long, grid, and estimation regimes stand mapped. Probability saturates, expectation grows, grids intercept, and digits cost quadratically.\n\nVariance of crossing counts adds another informative contrast. For short needles the count is Bernoulli with variance p times 1 minus p. At r equal to one that variance is about 0.231. For long needles count variance grows with length. Diaconis derived approximate moments for large r [2]. Wide count spread coexists with high at least one probability. A throw can cross many lines or, rarely, none. Planning experiments around means alone ignores this spread. Filtration performance depends on tails, not only averages [6]. The census probability tables capture the lower tail directly. Miss probability is exactly the zero count tail. That is the quantity sieve designers actually fear.\n\nOptimal needle length for pi estimation is a subtle question. Longer short needles raise crossing probability toward 0.637. Higher probability lowers relative binomial variance. The delta method therefore favours r equal to one. Beyond unit length the estimator formula changes entirely. Long needle counts could estimate pi through expectation instead. Count based estimation uses mean crossings 2r over pi. Its variance grows with r, offsetting the larger mean. Perlman and Wichura analysed optimal needle estimation carefully [1]. Their sharpening concerned exactly these efficiency tradeoffs. The census fixed r equal to one for transparent counts. Optimality refinements change constants, never the square root law.\n\nClassroom tossing experiments can be designed from the tables. Five hundred throws give pi standard deviation near 0.106. Two thousand throws give standard deviation near 0.053. Ten thousand throws give standard deviation near 0.024. Students should predict intervals before tossing begins. Comparing outcomes with predictions teaches sampling variability honestly. Schuster used needle experiments for exactly this pedagogy [8]. Badger's Lazzarini analysis warns against post hoc stopping [3]. Pre registration of throw counts prevents manufactured accuracy. The census required counts make design choices explicit. A class can choose precision first and budget throws accordingly. That inversion is the essence of experimental design.\n\nA compact numerical summary spans all four regimes at once. Half length needles cross parallel lines with probability 0.318. Unit needles cross with probability 0.637 on parallel lines. Unit needles cross square grids with probability 0.955. Double length needles cross parallel lines with probability 0.837. Tenfold needles still miss with probability 0.032. Expected crossings at tenfold length reach 6.366 per throw. Pi estimation to 0.001 precision needs 5.6 million throws. These seven numbers encode linearity, saturation, interception, and cost. No single formula slogan survives across all seven. Regime labels must accompany every needle probability quoted. That habit is the practical output of this census."
+    },
+    {
+      "title": "Conclusion",
+      "text": "This study set out to audit needle, floor, grid, and counting rule together. The method was exact geometric probability integration for four regimes. Results give crossing probability 0.637 for a needle matching the spacing. Twice that length crosses with probability 0.837, not above one. Ten times that length still misses with probability 0.032. Square grids raise unit needle interception to 0.955. Estimating pi to standard deviation 0.001 needs about 5.6 million throws. Each number follows from stated integrals without simulation. The census contributes a complete comparative ledger for the needle. Short, long, grid, and estimation regimes now sit side by side.\n\nThe central lesson is regime awareness in geometric probability. Below unit length, probability and expectation coincide and grow linearly. Above unit length, probability saturates while expectation grows forever. Grids intercept far more aggressively than parallel lines alone. Estimation error obeys a square root law no protocol escapes. Historical accuracy claims collapse under fixed design variance checks. Teaching that moves through regimes in order prevents naive extension. Students see formulas bend, separate, and saturate with exact numbers. That movement teaches more than the famous short formula alone. Pi appears throughout, but probability structure is the real subject.\n\nFor practitioners, the practical rules are equally clear. Use expectation linearity for length inference from crossing counts. Use at least one crossing probability for interception and sieve design. Never extend the short needle formula beyond unit length. Budget Monte Carlo throws quadratically for each extra digit. Audit historical or classroom estimates against fixed design variance. Check whether stopping rules could have manufactured accuracy. These habits transfer to stereology, filtration, and simulation generally. The needle is small, but its error arithmetic is universal. Counting crossings rewards those who state the regime first.\n\nFuture extensions can widen the ledger without changing its method. Rectangular grids, long grid needles, and bent needles await tabulation. Thickness and orientation bias could be modelled as perturbations. Exact binomial estimation intervals could replace delta approximations. Until then, the four regimes already settle the core questions. A needle crosses with probability governed by length ratio and pi. Long needles saturate slowly because parallelism remains possible. Grids intercept almost everything at unit length. Digits of pi cost throws at a quadratic rate. That summary contains every result reported in this census.\n\nBuffon's needle endures because it joins elegance to honesty. The formula is beautiful, and the error bars are unforgiving. Both deserve equal prominence in teaching and application. Exact probability without variance invites Lazzarini style illusions. Variance without exact probability wastes the geometric insight. Together they form a complete miniature of Monte Carlo science. Drop the needle, count crossings, and state the regime. Pi will appear in the probability whether circles are drawn or not. The census leaves the numbers and the discipline behind.\n\nThe needle's four regimes can be remembered as four verbs. Short needles cross proportionally, long needles saturate slowly. Grids intercept aggressively, and estimation costs quadratically. Each verb corresponds to one table or formula here. Together they replace a single famous fraction with a map. Maps prevent travellers from extending roads beyond their end. Formula users need the same protection against regime errors. Buffon, Laplace, Diaconis, and modern grid analysts drew the map jointly. This census merely binds their results into one ledger. Future tabulations can extend the map to new geometries. The discipline of stating regimes should travel with every extension.\n\nA final word concerns the romance of pi estimation. Tossing needles to find pi is charming and inefficient. Both qualities can be acknowledged without contradiction. Charm motivates students to count carefully and honestly. Inefficiency teaches why variance formulas matter in practice. Historical fraud or self deception teaches stopping rule discipline. Exact probability teaches integral geometry in miniature. Few experiments deliver so many lessons per throw. The census preserves the charm while pricing the inefficiency. Readers should leave able to compute, not merely admire. That ability is the contribution this ledger aims to make. Needle, floor, grid, and counting rule together determine every probability reported in this census. Future experiments should state those four ingredients before quoting any crossing probability or pi estimate."
+    }
+  ],
+  "slug": "buffon-needle-crossing-probability-long-needle-grid-census",
+  "tables": [
+    {
+      "caption": "Table 1. Crossing probability versus expected crossings by length ratio",
+      "rows": [
+        [
+          "Ratio r",
+          "P(at least one)",
+          "Expected crossings"
+        ],
+        [
+          "0.10",
+          "0.064",
+          "0.064"
+        ],
+        [
+          "0.25",
+          "0.159",
+          "0.159"
+        ],
+        [
+          "0.50",
+          "0.318",
+          "0.318"
+        ],
+        [
+          "0.75",
+          "0.477",
+          "0.477"
+        ],
+        [
+          "1.00",
+          "0.637",
+          "0.637"
+        ],
+        [
+          "1.50",
+          "0.779",
+          "0.955"
+        ],
+        [
+          "2.00",
+          "0.837",
+          "1.273"
+        ],
+        [
+          "3.00",
+          "0.893",
+          "1.910"
+        ],
+        [
+          "5.00",
+          "0.936",
+          "3.183"
+        ],
+        [
+          "10.00",
+          "0.968",
+          "6.366"
+        ]
+      ],
+      "source": "Author exact computation from the short and long needle formulas"
+    },
+    {
+      "caption": "Table 2. Square grid crossing decomposition for short needles",
+      "rows": [
+        [
+          "Ratio r",
+          "Some line",
+          "Exactly one direction",
+          "Both directions"
+        ],
+        [
+          "0.10",
+          "0.124",
+          "0.121",
+          "0.003"
+        ],
+        [
+          "0.25",
+          "0.298",
+          "0.279",
+          "0.020"
+        ],
+        [
+          "0.50",
+          "0.557",
+          "0.477",
+          "0.080"
+        ],
+        [
+          "0.75",
+          "0.776",
+          "0.597",
+          "0.179"
+        ],
+        [
+          "1.00",
+          "0.955",
+          "0.637",
+          "0.318"
+        ]
+      ],
+      "source": "Author exact computation from the Buffon Laplace square grid formulas"
+    }
+  ],
+  "title": "A needle, a ruled floor, and pi: a Buffon census of short needles, long needles, and grids"
+}
