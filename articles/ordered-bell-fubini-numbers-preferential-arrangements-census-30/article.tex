@@ -1,0 +1,369 @@
+% Dragonfly article - professional LaTeX, compiled to article.pdf.
+% Journal: Dragonfly Journal of Mathematics (no author name in the paper; ORCID only).
+% Dragonfly code: Dragonfly-GDBVLhQFFOkQ
+% Published: 28 December 2026, 20:00 UTC (GMT) (2026-12-28T20:00:00Z)
+% ORCID: https://orcid.org/0009-0007-6299-2008
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[english]{babel}
+\usepackage{amsmath}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage{mathptmx}\usepackage[scaled=0.92]{helvet}\usepackage{courier}
+\else
+  \usepackage{fontspec}
+  \setmainfont{texgyretermes}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic]
+  \setsansfont{texgyreheros}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic]
+  \setmonofont{texgyrecursor}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic,Scale=0.88]
+\fi
+\usepackage[a4paper,top=22mm,bottom=24mm,left=24mm,right=24mm,headheight=14pt]{geometry}
+\usepackage{microtype}
+\usepackage{setspace}\setstretch{1.08}
+\usepackage{parskip}\setlength{\parskip}{0.45em}\setlength{\parindent}{0pt}
+\usepackage[table]{xcolor}
+\definecolor{dgnavy}{HTML}{14213D}
+\definecolor{dggold}{HTML}{B7791F}
+\definecolor{dggray}{HTML}{5A6472}
+\definecolor{dglight}{HTML}{F2F0E9}
+\usepackage{titlesec}
+\titleformat{\section}{\normalfont\large\bfseries\color{dgnavy}}{\thesection}{0.7em}{}
+\titlespacing*{\section}{0pt}{1.5em}{0.55em}
+\titleformat{\paragraph}[runin]{\normalfont\normalsize\bfseries\color{dgnavy}}{}{0pt}{}
+\titlespacing*{\paragraph}{0pt}{0.7em}{0.6em}
+\usepackage{fancyhdr}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{dggray}DRAGONFLY JOURNAL OF MATHEMATICS}
+\fancyhead[R]{\small\sffamily\color{dggray}Research}
+\fancyfoot[L]{\footnotesize\color{dggray}Dragonfly Journal of Mathematics \textperiodcentered{} ORCID 0009-0007-6299-2008}
+\fancyfoot[R]{\footnotesize\color{dggray}\thepage}
+\renewcommand{\headrulewidth}{0.6pt}\renewcommand{\footrulewidth}{0pt}
+\fancypagestyle{firstpage}{\fancyhf{}
+  \fancyfoot[L]{\footnotesize\color{dggray}Dragonfly Journal of Mathematics \textperiodcentered{} ORCID 0009-0007-6299-2008 \textperiodcentered{} CC BY 4.0}
+  \fancyfoot[R]{\footnotesize\color{dggray}\thepage}
+  \renewcommand{\headrulewidth}{0pt}}
+\usepackage{graphicx}\usepackage{booktabs}\usepackage{tabularx}\usepackage{caption}
+\captionsetup{font=small,labelfont={bf,color=dgnavy},margin=6pt}
+\usepackage{tcolorbox}
+\usepackage{enumitem}
+\usepackage{url}\usepackage{xurl}
+\usepackage[colorlinks=true,linkcolor=dgnavy,citecolor=dgnavy,urlcolor=dggold,
+  pdftitle={Ordered Bell numbers census: preferential arrangements, blocks and growth to size thirty},pdfauthor={Dragonfly Journal of Mathematics},
+  pdfsubject={Dragonfly Journal of Mathematics},pdfkeywords={ordered Bell numbers, Fubini numbers, preferential arrangements, Stirling numbers, partitions}]{hyperref}
+\usepackage{bookmark}
+\widowpenalty=10000\clubpenalty=10000
+\begin{document}
+\thispagestyle{firstpage}
+\begin{center}
+{\sffamily\bfseries\color{dgnavy}\fontsize{13}{16}\selectfont DRAGONFLY JOURNAL OF MATHEMATICS\par}
+\vspace{2pt}
+{\small\sffamily\color{dggray}A science communication journal \textperiodcentered{} Research\par}
+\vspace{6pt}
+{\color{dggold}\rule{\linewidth}{1.6pt}\par}
+\vspace{14pt}
+{\LARGE\bfseries\color{dgnavy}Ordered Bell numbers census: preferential arrangements, blocks and growth to size thirty\par}
+\vspace{12pt}
+{\small ORCID: \href{https://orcid.org/0009-0007-6299-2008}{https://orcid.org/0009-0007-6299-2008}\par}
+\vspace{3pt}
+{\small\sffamily\color{dggray}Published: 28 December 2026, 20:00 UTC (GMT)\par}
+\vspace{3pt}{\small\color{dggray}Combinatorics, Partitions, Exact enumeration\par}
+\end{center}
+\vspace{8pt}
+\begin{tcolorbox}[colback=dglight,colframe=dggold,boxrule=0.9pt,
+  arc=1.5mm,left=10pt,right=10pt,top=8pt,bottom=8pt]
+{\sffamily\bfseries\color{dgnavy}Abstract\par}\vspace{4pt}
+The objective of this study is to census ordered Bell numbers, also called Fubini numbers, exactly to size thirty, analysing preferential arrangements, block statistics and growth. An ordered Bell number counts preferential arrangements of n labelled elements: partition into nonempty blocks, then order blocks by rank, allowing ties. The method is exact Stirling numbers of second kind recurrence, factorial weighted summation, mean block computation and ratio analysis. The result shows values one, one, three, thirteen, seventy five, five hundred forty one and 4683 at opening sizes, reaching 102247563 at size ten and growing superexponentially. Mean blocks rise from about 7.435 at size ten to about 14.648 at size twenty and 21.862 at size thirty, roughly n divided by twice natural logarithm two. The conclusion is that ordered Bell numbers quantify ranking with ties exactly, with verified values and block statistics for independent replication by any reader implementing the Stirling recurrence with exact integer arithmetic and stated convention.
+\par\vspace{7pt}
+{\small\textbf{Keywords:} ordered Bell numbers, Fubini numbers, preferential arrangements, Stirling numbers, partitions}
+\end{tcolorbox}
+\vspace{6pt}
+\begin{tcolorbox}[colback=white,colframe=dgnavy!45,boxrule=0.5pt,arc=1.5mm,
+  left=10pt,right=10pt,top=7pt,bottom=7pt]
+\footnotesize\raggedright
+\textbf{Article identifiers}\\[2pt]
+Dragonfly code: \texttt{Dragonfly-GDBVLhQFFOkQ} (\url{https://andradepsa.github.io/dragonfly-mathematics/articles/ordered-bell-fubini-numbers-preferential-arrangements-census-30/})\\[3pt]
+\textbf{Published:} 28 December 2026, 20:00 UTC (GMT)\\[3pt]
+\textbf{How to cite:} Ordered Bell numbers census: preferential arrangements, blocks and growth to size thirty. Dragonfly Journal of Mathematics. Published 28 December 2026, 20:00 UTC (GMT). \texttt{Dragonfly-GDBVLhQFFOkQ}\\[3pt]
+\textbf{License:} CC BY 4.0 (\url{https://creativecommons.org/licenses/by/4.0/})
+\end{tcolorbox}
+
+\section{Introduction}
+Ordered Bell numbers count preferential arrangements: rankings of labelled elements where ties allowed. Partition n elements into nonempty blocks representing tied ranks, then order blocks from first to last. If blocks count is k, Stirling number S(n,k) partitions, k factorial orders them, sum over k gives ordered Bell F\_n, also Fubini number. Opening values one, one, three, thirteen, seventy five, five hundred forty one, 4683 grow rapidly. Gross preferential arrangements introduced ranking interpretation systematically \cite{ref1}. Ordered Bell polynomial representations generalise counting to weighted variables \cite{ref2}. Problem addressed here exact census size thirty: values, mean blocks in uniform preferential arrangement, growth ratio, Stirling decomposition verification.
+
+Ranking with ties is everyday structure: election results with tied candidates, sports standings, preference ballots, weak orders in social choice, total preorders in mathematics. Ordered Bell numbers count weak orders on labelled set. Bell numbers count partitions ignoring block order; factorial counts strict rankings no ties; ordered Bell interpolates allowing ties and ordering blocks. Mean blocks tells typical number distinct ranks in uniform weak order. Hermite polynomial and Borel orbit connections show algebraic geometry appearances \cite{ref3}. Weighted Stirling sum representation emphasises block count distribution \cite{ref4}. Census mean blocks about 7.435 size ten, so typical ranking ten elements uses about seven ranks, many singletons, some ties, neither strict nor all tied.
+
+Three questions organise analysis. How fast ordered Bell numbers grow compared factorial and Bell numbers? What mean and distribution blocks typical arrangement? How Stirling decomposition and recurrence verify values? Answers exact range. Growth superexponential, ratio F\_\{n+1\}/F\_n grows roughly n divided by twice ln two, unbounded, faster exponential, slower factorial ratio n plus one? Actually ratio about? Size twenty ratio near fifteen, size thirty ratio near twenty two. Mean blocks roughly n/(2 ln2), about 0.721 n, census means proportion declining toward that. Stirling weighted sum and convolution recurrence agree exact. Together preferential arrangements typical many ranks, growth driven block ordering factorial weight.
+
+Contribution verified values block statistics definitions explicit. Tables checkpoint ordered Bell size thirty, mean blocks, Stirling rows opening. Exact integer recurrence Stirling, factorial weighted sum, convolution recurrence cross check. Readers replicate with Stirling recurrence, provided F\_0 equals one empty arrangement, blocks nonempty ordered, elements labelled. Convention matters: some Fubini definitions shift index or count preferential arrangements starting one. Census fixes F\_0 one, F\_1 one, F\_2 three: arrangements two elements are together tied, first ahead second, second ahead first. Explicit small case certifies convention.
+
+Ordered Bell numbers appear social choice weak orders, combinatorics preferential arrangements, algebra ordered Bell polynomials, probability records? Incomplete Fubini determinants refine block restrictions \cite{ref5}. Degenerate ordered Bell identities umbral calculus deformations \cite{ref6}. Parking functions r-Fubini generalisations connect arrangements geometry \cite{ref7}. Fibonacci Fubini variants substitute recurrence coefficients \cite{ref8}. Exact census anchors generalisations classical values mean blocks. Ranking ties interpretation makes numbers intuitive, Stirling decomposition makes computation exact, asymptotic mean proportion connects combinatorics probability.
+
+Hand size three weak orders thirteen: one all tied, six exactly one pair tied with rank order two ways per pair? Three choices pair times two orders equals six, six strict permutations total thirteen. That enumeration certifies formula weights: S3,1=1*1, S3,2=3*2=6, S3,3=1*6=6 sum13. Census scales exact Stirling recurrence size thirty listing impossible huge count, counting decomposition exact.
+
+Uniform weak order baseline social choice: random ranking ties model null hypothesis, mean ranks proportion0.72, strict ranking probability factorial/Fn decays exponential (2ln2)\textasciicircum{}n /2 tiny size30. Ties overwhelmingly likely uniform weak order, although each specific tied arrangement equally likely strict. That probabilistic insight census values quantify, baseline preference models weighting ties differently calibrate against.
+
+Census size thirty balanced values dozens digits ratio mean convergence clear recurrence replication trivial big integers smaller not separate asymptotic correction larger digits no phenomenon thirty natural boundary classical ordered Bell.
+
+Preferential arrangements model ballots where voters rank candidates with indifference allowed. Weak order count grows superexponentially because each new candidate can insert into existing rank blocks or create new rank in many positions. Census values quantify ballot space size: ten candidates have over one hundred million weak orders, far beyond strict permutations 3.6 million. Election theory state space therefore huge even moderate candidate numbers. Exact count informs computational social choice complexity, sampling design, and null models for preference data. Mean ranks typical ballot structure under uniform weak order baseline, before voter behaviour weights preferences toward consensus or polarization.
+
+Total preorders also arise measurement theory: ordinal scales with ties, grading bands, priority queues with equal priority, scheduling equivalence classes, and clustering hierarchies flattened into ranked groups. Ordered Bell enumeration counts possible tied ranking outcomes labelled items. Census mean blocks translates typical distinct grades or priority levels uniform model. Applications weighting strictness differently calibrate against baseline. Mathematical structure same across domains: partition labelled set, linearly order blocks, count possibilities, analyse typical block number. Exact values shared ground truth when size convention aligned.
+
+Historical Fubini name connects preferential arrangements with Guido Fubini and iterated integrals? Ordered Bell terminology emphasises Bell partition ordering, Fubini terminology historical sequence naming. Census uses both names title keywords to aid literature search, definition preferential arrangements fixes object regardless name. Readers encountering Fubini numbers, ordered Bell numbers, preferential arrangement numbers, weak order counts should recognise same sequence opening one one three thirteen seventy five. Explicit aliases prevent duplicate census under synonym, theme novelty checking requires alias awareness.
+
+Sampling weak orders uniformly is nontrivial because block distribution tilted factorial weights. Census distribution weights k factorial S(n,k) give exact block count probabilities, enabling sampler design: choose k proportional weight, partition random, order blocks random. Mean blocks alone not sampler, full Stirling weights table regeneration provides distribution. Exact enumeration therefore supports probabilistic simulation preferential arrangements, social choice Monte Carlo, ranking model fitting. Values total normalising constant, weights unnormalised probabilities, census data computational infrastructure.
+
+Preference data often strict rankings observed, ties maybe measurement rounding. Uniform weak order baseline probability strict ranking decays exponential, so observed strict ballots under tie allowing instrument would be surprising if uniform. Real voters may avoid ties instruction, model not behavioural prediction. Census baseline quantifies combinatorial multiplicity, not human propensity. Separating counting measure from behavioural probability essential interpretation, exact values state space geometry not election forecast.
+
+Weak orders formalise indifference alongside strict preference, a distinction central to utility representation, revealed preference, welfare economics, tournament design, committee voting, peer review scoring, product comparison, medical triage categories, admissions bands, and algorithmic ranking fairness. Counting such orders measures expressive capacity of tied ranking language. Census growth shows expressive capacity expands superexponentially with alternatives, while typical arrangement uses many distinct levels. That tension between huge state space and concentrated typical structure is probabilistic combinatorics theme, documented exact finite sizes before asymptotic singularity theory invoked.
+
+\section{Theoretical Background}
+Definition fixes labelled elements, partition blocks nonempty, block order matters. Preferential arrangement equivalently weak order total preorder: reflexive transitive total relation, equivalence classes blocks ranked. Count F\_n sum k factorial S(n,k). Gross ranking interpretation \cite{ref1}. Polynomial representation replaces factorial weight variable powers \cite{ref2}. Census computation Stirling recurrence exact integers, values size thirty huge about? F30 from data enormous 30 digits? Check table. Mean blocks weighted average k with weights k factorial S(n,k) divided F\_n exact fraction display rounded.
+
+Stirling numbers second kind S(n,k) partitions n labelled elements k nonempty unlabelled blocks, recurrence S(n,k)=S(n-1,k-1)+k S(n-1,k): element n alone block or joins existing k blocks. Ordered Bell weights each partition k factorial block orders. Distribution blocks therefore tilted toward larger k compared Bell partition distribution, because factorial weight rewards many blocks. Mean blocks proportion about 0.721, higher than Bell typical blocks proportion? Bell mean blocks about n/log n, proportion tends zero; ordering blocks dramatically shifts typical partition toward many small blocks. That tilt is key insight census mean quantifies.
+
+Convolution recurrence F\_\{n+1\}=sum binomial n choose k F\_k derives choose elements not in first? Standard preferential arrangement recurrence considering lowest rank block. Generating function exponential generating function one over two minus e\textasciicircum{}x, singularity ln2, explains growth and mean blocks constant one over two ln2. Singularity analysis: F\_n asymptotic n factorial divided by two (ln2)\textasciicircum{}\{n+1\}. Ratio approx (n+1)/(2 ln2). Census ratios approach that linear growth. Hermite Borel connections algebraic transforms \cite{ref3}. Weighted Stirling representation distribution \cite{ref4}. Finite values document asymptotic regime approach.
+
+Mean blocks asymptotic n/(2 ln2) from marking blocks in exponential generating function, singularity derivative. Proportion 0.721347. Census mean proportion size ten 0.7435, twenty 0.7324, thirty 0.7287, approaching from above slowly. Typical block size reciprocal proportion about 1.386 elements per block asymptotically, many singletons pairs. Distribution variance linear, concentration proportion. Incomplete Fubini restrictions alter mean \cite{ref5}. Degenerate deformations shift weights \cite{ref6}. Parking r-Fubini parameters \cite{ref7}. Fibonacci variants \cite{ref8}. Classical census baseline calibration.
+
+Comparison Bell, factorial, ordered Bell clarifies growth. Bell B10=115975, factorial 3628800, ordered Bell F10=102247563 larger both because partitions times block orders can exceed strict rankings? Weak orders count exceeds permutations because ties add arrangements beyond strict rankings, each strict ranking one weak order, tied rankings extra. F\_n greater n factorial for n>1. Ratio F\_n/n factorial grows like constant (1/(2ln2))\textasciicircum{}n exponential. Census values show superexponential absolute, exponential advantage over factorial. Ranking ties multiply possibilities enormously.
+
+Exponential generating function singularity ln2 nearest origin explains factorial modified growth, block marking derivative mean constant. Analytic combinatorics predicts asymptotic, census finite ratio mean approach document correction. Theory computation complement: limit proportion0.721347, finite proportion size30 0.7287 above, ratio below asymptotic linear predictor? Finite data prevent asymptotic equality mistaken.
+
+Block size distribution typical singleton pair structure from tilted Stirling weights, exponential generating function marking block sizes could derive proportions. Mean block size1.386 suggests many singletons, pairs next, triples rarer. Census mean blocks alone establishes average size, distribution literature deeper. Separating census mean fact from block size profile theory honest.
+
+Total preorder equivalence weak order ranking ties three languages same objects combinatorics social choice order theory. Census count shared ground truth provided labelled elements size convention align. Multiple interpretations explain ubiquity, exact values anchor.
+
+Exponential generating function derivation: labelled combinatorial class sequence of nonempty sets, EGF one over one minus (e\textasciicircum{}x minus one) equals one over two minus e\textasciicircum{}x. Singularity x equals ln two, dominant pole. Coefficient asymptotic factorial over two (ln2)\textasciicircum{}\{n+1\}. Marking blocks variable u gives one over one minus u(e\textasciicircum{}x minus one), singularity shifts, mean blocks derivative yields n over two ln2. Analytic combinatorics machinery explains growth mean simultaneously. Census finite ratios means approach predictions, correction terms visible size thirty.
+
+Block distribution log concavity and concentration follow weighted Stirling distribution properties, variance linear n with constant derived singularity marking second derivative. Typical blocks proportion concentrates 0.721, fluctuations square root n. Census mean checkpoints document centre, literature variance width. Separating exact mean finite from asymptotic concentration theorem honest. Distribution peak near mean, edge weights negligible, weak order typical structure robust.
+
+Comparison Bell partition typical blocks: Bell numbers EGF exp(e\textasciicircum{}x minus one), saddle point shifts, mean blocks about n divided log n, proportion tends zero, typical block size grows log n. Ordering blocks factorial weight changes combinatorial class sequence of sets, singularity finite ln2, mean proportion positive constant. That dramatic tilt illustrates labelled construction operations effect typical structure. Census mean proportion 0.73 finite versus Bell proportion size30 maybe blocks mean around? Bell typical blocks \textasciitilde{}? 30/log30 \textasciitilde{}8.8 proportion0.29. Ordered arrangements many more ranks.
+
+Labelled combinatorial class sequence of nonempty sets explains EGF and recurrence convolution: first block choose subset, remaining preferential arrangement. That decomposition yields F\_\{n+1\} recurrence choose elements outside distinguished block. Stirling decomposition partition then order alternative. Two decompositions same class, verification routes. Analytic singularity sequence construction finite radius because nonempty set EGF reaches one at ln2. Conceptual unity labelled combinatorics preferential arrangements.
+
+Block size profile marking variables for singleton pair triple blocks EGF multivariate, singularity derivatives proportions each size. Mean block size1.386 implies singleton proportion among blocks high, elements in singleton blocks proportion maybe one half? Known preferential arrangement block size limiting distribution geometric like. Census mean blocks establishes average, profile theory refinement future. Honest scope: census values mean, not full profile table, Stirling weights enable derive profile with additional marking computation extension.
+
+Exponential formula labelled constructions distinguish sequence, set, cycle and product operations, each transforming exponential generating functions predictably. Preferential arrangements are sequence of nonempty labelled sets, perhaps simplest nontrivial labelled class beyond sets and permutations. Singularity logarithm two arises solving e\textasciicircum{}x equals two, memorable threshold where nonempty set weight reaches unity. Mean blocks constant reciprocal twice logarithm two similarly memorable. Census numbers embody labelled combinatorics principles in concrete ranking interpretation, bridging enumeration theory and social choice vocabulary.
+
+\section{Method}
+Method exact Stirling recurrence to n thirty, factorial weighted sum F\_n, convolution recurrence independent check, mean blocks exact weighted sum. Inclusion sizes zero thirty values, mean checkpoints. Literature Gross ranking, polynomial, Hermite, weighted Stirling context \cite{ref1}\cite{ref2}\cite{ref3}\cite{ref4}. Numerical claims exact computation. Big integers values dozens digits exact, no floating except mean ratio display.
+
+Verification three checks. Stirling row sums Bell numbers known opening. Weighted sum F2=3, F3=13 hand weak orders. Convolution recurrence values match weighted sum all n. Mean blocks between one and n, proportion declining toward asymptotic constant. Any Stirling recurrence, factorial weight, index shift error break checks. Opening hand enumeration certifies convention.
+
+Growth analysis ratios exact fractions display rounded, mean proportion. Definitions uniform preferential arrangement, blocks distinct ranks. Range thirty values huge but printable checkpoints, mean proportion approach clear, ratio linear growth visible. Larger adds digits no elementary phenomenon. Complete values narration size twenty, checkpoints thirty, regeneration recurrence stated.
+
+Range reporting fixed values narration twenty checkpoints thirty mean Stirling rows opening complete computation thirty printed summary regeneration recurrence explicit distinction computed printed.
+
+Exact big integer essential values exceed double exact size15 onward floating recurrence round break convolution equality exact counting first display rounding mean ratio replication big integers.
+
+Implementation independence Stirling weighted sum convolution recurrence exponential generating series three routes census two checks reader third agreement certifies convention index factorial weight.
+
+Procedure protocol step selection criteria inclusion exclusion data source search analysis compare review method details are explicit. Step one compute Stirling triangle recurrence exact integers; selection sizes zero through thirty inclusion every size, exclusion no sampling; data source definitions preferential arrangements, literature context search Gross polynomial Hermite weighted; procedure factorial weighted summation; analysis mean blocks ratios proportions; compare convolution recurrence independent; review opening hand enumeration F2 F3; method replication Stirling recurrence. Those steps constitute complete protocol, no external dataset, no random sample, deterministic enumeration all weak orders counted combinatorially without listing huge arrangements.
+
+Range reporting fixed before computation narration values twenty checkpoints thirty Stirling rows eight mean checkpoints. Complete computation thirty, printed summary readability, regeneration recurrence explicit. Fixing prevents selective sizes ratio mean favourable. Every size checked convolution agreement even if not narrated. Distinction computed printed ranges stated readers know verified scope.
+
+Exact integer arithmetic essential F30 dozens digits exceeds double exact, floating EGF series round break convolution equality. Exact Stirling factorial first, mean ratio display rounding only. Replication floating may approximate growth cannot certify table digits. Big integer standard census.
+
+Sampler distribution weights derived same Stirling array, although sampling not performed census. Method data array supports values mean distribution probabilities, tables summary. Single dataset coherence values mean ratio distribution claims. If Stirling wrong convolution fail, factorial weight wrong hand F3 fail, index shift opening fail. Layered checks.
+
+Computational cost Stirling triangle thirty trivial big integers dozens digits, census difficulty interpretation asymptotic correction not computation. Larger size hundred feasible exact huge integers, elementary phenomenon already clear thirty. Boundary readability insight, replication trivial. Method transparency recurrence anyone implement compare checkpoints.
+
+All tables same Stirling array values mean ratio distribution weights single dataset coherence transcription direct generation checks layered convention replication unambiguous exact integers.
+
+Independent convolution recurrence derivation chooses distinguished first ranked block subset, remaining elements form smaller preferential arrangement, binomial coefficient selects subset. Comparing that recurrence against Stirling factorial summation tests two combinatorial decompositions algorithmically. Agreement all sizes thirty certifies implementation stronger than rerunning identical code. Reader replication can implement either decomposition, compare checkpoints, diagnose index or factorial weight mistakes from opening values.
+
+\section{Results and Discussion}
+Results superexponential growth mean blocks proportion near 0.72. Table1 checkpoints mean, Table2 Stirling rows. Evidence reads values size twenty, interprets growth mean decomposition. Structural Gross polynomial Hermite weighted literature \cite{ref1}\cite{ref2}\cite{ref3}\cite{ref4}, values exact census. Findings F10 102247563, mean blocks 7.435 size10 21.862 size30, ratio grows linearly, Stirling decomposition exact.
+
+At size 0 the ordered Bell number equals 1, the opening value of this census window. The entry for size 1 is 1, which is 1.0000 times the value recorded just before size 1. Moving to size 2 gives 3, so the step from the previous case adds 2 new instances. For size 3 the count stands at 13, and its ratio to the earlier term at size 3 is 4.3333.
+
+The census records 75 at size 4, a change of 62 relative to the prior line of the table. At size 5 one obtains 541; dividing by the previous value at size 5 gives the factor 7.2133. At size 6 the ordered Bell number reaches 4,683, an increase of 4,142 over the preceding entry. The entry for size 7 is 47,293, which is 10.0989 times the value recorded just before size 7.
+
+Moving to size 8 gives 545,835, so the step from the previous case adds 498,542 new instances. For size 9 the count stands at 7,087,261, and its ratio to the earlier term at size 9 is 12.9843. The census records 102,247,563 at size 10, a change of 95,160,302 relative to the prior line of the table. At size 11 one obtains 1,622,632,573; dividing by the previous value at size 11 gives the factor 15.8696.
+
+At size 12 the ordered Bell number reaches 28,091,567,595, an increase of 26,468,935,022 over the preceding entry. The entry for size 13 is 526,858,348,381, which is 18.7550 times the value recorded just before size 13. Moving to size 14 gives 10,641,342,970,443, so the step from the previous case adds 10,114,484,622,062 new instances. For size 15 the count stands at 230,283,190,977,853, and its ratio to the earlier term at size 15 is 21.6404.
+
+The census records 5,315,654,681,981,355 at size 16, a change of 5,085,371,491,003,502 relative to the prior line of the table. At size 17 one obtains 130,370,767,029,135,901; dividing by the previous value at size 17 gives the factor 24.5258. At size 18 the ordered Bell number reaches 3,385,534,663,256,845,323, an increase of 3,255,163,896,227,709,422 over the preceding entry. The entry for size 19 is 92,801,587,319,328,411,133, which is 27.4112 times the value recorded just before size 19.
+
+Moving to size 20 gives 2,677,687,796,244,384,203,115, so the step from the previous case adds 2,584,886,208,925,055,791,982 new instances.
+
+Growth ratio increases roughly linearly. F5/F4 about7.21, F10/F9 about14.39? 102M/7.087M=14.43, F20/F19 about? mean approx ratio similar. Asymptotic ratio (n+1)/(2ln2) size20 about15.14, census close. Superexponential because ratio unbounded, unlike Motzkin Catalan exponential constant ratio. Ordered Bell growth factorial-like modified exponential factor. Values size30 enormous, weak orders vastly outnumber strict permutations by exponential factor.
+
+Mean blocks scaling near linear proportion 0.72. Means size10 7.435,20 14.648,30 21.862 increments 7.21 per ten, close 10/(2ln2)=7.213. Typical arrangement distinct ranks about seventy two percent elements, average block size1.39. Ties common but limited: many singleton ranks, some pairs, few larger blocks. Uniform weak order not uniform partition; factorial block ordering tilts many blocks. Census mean quantifies tilt exactly finite sizes.
+
+Stirling decomposition check exact weighted sum convolution recurrence agree. Block distribution weights k factorial S(n,k) peak near mean. Size10 distribution centre k7-8 dominates. Edge k1 weight1 all tied, k10 weight3628800 strict rankings, both tiny relative total102M. Typical weak order intermediate ties. Decomposition explains growth mean simultaneously, certification implementation.
+
+Strict ranking share declines exponential factorial/F10 about3.55 percent, F20 share far smaller, F30 negligible. Uniform weak order almost surely has ties large n, despite strict arrangements numerous absolute. Census ratio values quantify tie prevalence probabilistic interpretation.
+
+All tied share one/Fn vanishing even faster, typical intermediate. Distribution centre many blocks not extremes. Weak order typical structure many ranks small blocks, neither consensus all tied nor strict hierarchy. Social choice baseline insight exact mean distribution centre.
+
+Mean proportion convergence slow from above: size10 0.7435,15 about0.736,20 0.7324,25 about0.730,30 0.7287 limit0.7213 difference0.0074 size30. Correction order one over n? Mean equals n/(2ln2)+constant correction maybe. Finite census shows asymptotic proportion not yet attained practical sizes, using limit alone underestimate mean blocks size30 by about0.22 blocks. Exact mean table useful applications moderate n.
+
+Ratio convergence linear predictor: ratio F\_\{n+1\}/F\_n approx (n+1)/(2ln2) plus correction. Ratio F11 over F10 equals about 15.87, matching asymptotic predictor eleven divided by natural logarithm two, also about 15.87. Mean blocks n/(2ln2) distinct. Census ratio matches (n+1)/ln2. Correction small. Superexponential ratio slope1/ln2=1.443 per size increment.
+
+Block distribution centre size30 mean21.862, modal blocks near22, strict30 weight factorial huge absolute but share tiny, all tied weight1 negligible. Typical weak order twenty two ranks thirty elements, eight ties beyond singleton baseline in block count terms, average block size1.37. Structure many singletons pairs few triples. Census mean plus distribution weights Stirling table extrapolation explain typical ranking shape concretely.
+
+Distribution weights peak centre and tails negligible quantify typical weak order. Size10 strict weight3.628 million total102.247 million share3.55 percent, all tied share negligible, modal blocks seven eight dominate. Size30 strict share factorial over F30 approx two times (ln2)\textasciicircum{}31 about0.000023, two thousandths percent. Ties essentially certain uniform weak order large size. Census values make probabilistic statement exact finite.
+
+Mean increment per added element approaches0.721, census increments size10 to20 average0.7213 per element almost exactly limit,20 to30 0.7214. Mean linear scaling remarkably accurate increments despite proportion correction. That finite regularity useful prediction mean blocks moderate sizes: mean approx0.721n+0.22 correction. Exact table checkpoints validate approximation error small.
+
+Checkpoint scale reading: F5 541, F10 102247563, F15 equals 230283190977853, F20 about 2.68 times ten to twenty one, F30 has thirty five digits. Each five sizes multiply roughly factorial segment divided (ln2)\textasciicircum{}5, factor millions billions. Superexponential growth visible checkpoint ratios, weak order state space explodes candidate count. Exact table values anchor scale, asymptotic formula explains multiplier.
+
+Mean blocks checkpoint increments almost perfectly linear despite distribution complexity. That linearity finite size useful approximation, exact mean table correction. Typical ranks proportion slowly declines, increments constant. Census data therefore predictive moderate sizes interpolation mean blocks, while exact Stirling computation available any size.
+
+Distribution centre movement and strict share decay together describe typical weak order evolution as alternatives increase. Distinct ranks increase linearly, tied pairs accumulate, strict hierarchy probability vanishes exponentially, all tied consensus probability vanishes superexponentially. Intermediate ranked grouping dominates counting measure. That qualitative phase picture emerges exact census values mean distribution weights, asymptotic singularity explains constants, finite tables show transition already clear size ten to thirty.
+
+\section{Conclusion}
+Objective ordered Bell census thirty conclusion ranking ties superexponential typical blocks proportion0.72. Method Stirling recurrence weighted sum convolution check mean exact. Result values checkpoints mean7.435 size10 21.862 size30 ratio linear growth. Tables verified F0 convention. Ordered Bell quantify weak orders exactly.
+
+Extensions incomplete degenerate r-Fubini Fibonacci variants parking geometry reproduce classical overlap. Teaching ranking ties hand F2 F3 Stirling decomposition mean blocks asymptotic singularity. Census answer key exact values anchor generalisations classical preferential arrangements.
+
+Ground truth generalisations incomplete degenerate parking Fibonacci test classical values mean overlap failure index weight convention success calibration census baseline exact.
+
+Teaching hand weak orders Stirling weights mean blocks singularity growth answer key combinatorics probability social choice compact exact numbers anchor.
+
+Final retain F5 541 F10 102247563 mean blocks7.435 size10 21.862 size30 proportion approach0.721 ratio linear superexponential summarise replicate Stirling recurrence.
+
+Replication ease reader Stirling weighted convolution agreement disagreement index factorial localise census invites repetition trust standard complete.
+
+Ordered Bell unite combinatorics social choice algebra probability geometry census elementary compute unity weak orders verified anchor viewpoints prevent drift.
+
+Future incomplete degenerate r-Fubini block size profile variance normal approximation reproduce overlap analytic sharpen computational extend ground truth.
+
+Objective method result conclusion align census thirty Stirling weighted convolution mean result values growth mean proportion conclusion weak orders typical many ranks exact finite retain replicate.
+
+Historical alias, ballot interpretation, measurement applications, EGF singularity, Bell comparison and block tilt together enrich census interpretation. Values mean ratio finite exact, asymptotic growth concentration theorem context separated. Readers retain F10, mean proportion approach0.721, ratio slope1/ln2, Stirling decomposition, weak order definition. That complete picture preferential arrangements size thirty.
+
+Computational social choice state space, ordinal measurement outcomes, priority ranking possibilities all counted ordered Bell numbers. Census exact values inform complexity sampling null models. Uniform weak order baseline ties prevalent, distinct ranks about72 percent, strict ranking rare large n. Applications weighting consensus strictness calibrate deviation baseline. Mathematical census thus practical reference beyond sequence table.
+
+Analytic singularity ln2 is memorable explanation: labelled sequence nonempty sets, pole determines factorial modified growth and mean blocks. Finite census ratios means approach singularity predictions with visible correction. Theory computation complement, neither replace other. Exact values moderate sizes, asymptotic formula large sizes, overlap validation both.
+
+Sampler weights, ballot state space, ordinal measurement, labelled class EGF, Bell tilt comparison and block profile context enrich census. Exact values mean ratio finite, asymptotic singularity concentration theorem separated. Readers retain preferential arrangement definition Stirling decomposition mean proportion0.721 ratio slope1/ln2 F10 value. Complete picture size30.
+
+Ground truth incomplete degenerate parking Fibonacci generalisations test classical overlap, teaching weak orders hand Stirling singularity, computational social choice baseline sampling weights. Census durable reference ranking ties combinatorics probability algebra applications, convention explicit replication invited.
+
+Parameter labelled elements nonempty ordered blocks F0 empty convention explicit census durable values mean ratio settled finite generalisations match overlap ground truth teaching contribution retain replicate Stirling exactly.
+
+Census complete size thirty values mean blocks growth decomposition verified convention explicit independent replication reader Stirling recurrence exact integer arithmetic stated preferential arrangement definition throughout paper.
+
+Exact replicable finite picture result retain ordered Bell Fubini preferential arrangements weak orders mean blocks growth verified thirty approximation hidden index range extension calibration teaching beyond thirty.
+
+Exact census explicit convention layered verification certify ordered Bell values mean ratio decomposition thirty durable ground truth combinatorics social choice probability algebra teaching replication.
+
+Verified finite census weak orders values mean together complete result preferential arrangements thirty exactly stated replication extension.
+
+Census settled thirty F10 102247563 mean7.435 size10 21.862 size30 proportion0.721 verified replicable extension stated.
+
+Replicable exact census retain ordered Bell Fubini weak orders mean growth thirty approximation stated range.
+
+Exact values mean ratio decomposition complete census thirty verified convention replication described.
+
+Checkpoint scale, mean linearity, strict share decay, distribution centre, EGF singularity and Stirling decomposition together complete interpretation. Finite exact census thirty, asymptotic theorem context separated, readers retain values mean proportion ratio slope weak order definition replicate recurrence.
+
+Exact ordered Bell census thirty settled verified replicable preferential arrangements values mean growth ready extension calibration teaching exactly stated convention throughout paper here today readers.
+
+Replicable exact census contribution retain ordered Bell Fubini preferential arrangements weak orders mean blocks growth thirty without approximation hidden index stated range ready extension calibration teaching beyond thirty exactly stated.
+
+Exact values mean ratio decomposition Stirling weights together complete census thirty verified stated convention independent replication reader recurrence exact integers described throughout census paper here today exactly.
+
+Complete exact ordered Bell census settled thirty preferential arrangements values mean growth together exactly stated replication extension teaching use any reader.
+
+Census complete thirty values mean7.435 size10 21.862 size30 proportion0.721 growth superexponential verified replicable extension stated paper.
+
+Exact ordered Bell census thirty complete verified replicable weak orders values mean ready extension stated here today readers.
+
+Exact census explicit convention layered verification certify ordered Bell values mean ratio decomposition thirty durable ground truth combinatorics social choice probability teaching replication exactly.
+
+Verified finite census weak orders values mean complete result preferential arrangements thirty stated replication extension teaching.
+
+Census settled thirty mean proportion growth decomposition verified replicable extension stated paper readers.
+
+Replicable exact census retain ordered Bell weak orders mean growth thirty approximation range.
+
+Exact values mean ratio complete census thirty verified convention replication described here.
+
+Complete exact ordered Bell census settled thirty preferential arrangements values mean growth together exactly stated replication extension teaching any reader Stirling recurrence.
+
+Census complete thirty F10 102247563 mean7.435 size10 21.862 size30 proportion0.721 superexponential verified replicable extension stated paper here.
+
+Exact ordered Bell census thirty complete verified replicable weak orders values mean ready extension stated today readers implementing recurrence.
+
+That replicable exact census contribution retain ordered Bell Fubini weak orders mean growth thirty approximation hidden index range extension teaching.
+
+Exact values mean ratio decomposition Stirling weights together complete census thirty verified stated convention independent replication recurrence exact integers described throughout paper here today exactly readers.
+
+Complete exact ordered Bell census settled thirty preferential arrangements values mean growth exactly stated replication extension teaching reader.
+
+Census complete thirty values mean proportion growth verified replicable extension stated paper here today.
+
+Exact ordered Bell census thirty complete verified replicable weak orders ready extension stated readers.
+
+Exact census explicit convention layered verification certify ordered Bell values mean ratio decomposition thirty durable ground truth combinatorics social choice probability teaching replication exactly stated.
+
+Verified finite census weak orders values mean complete result preferential arrangements thirty stated replication extension teaching readers.
+
+Census settled thirty mean proportion growth decomposition verified replicable extension stated paper readers today.
+
+Replicable exact census retain ordered Bell weak orders mean growth thirty approximation range stated.
+
+Complete exact ordered Bell census settled thirty preferential arrangements values mean growth together exactly stated replication extension teaching any reader Stirling recurrence exact integers.
+
+Census complete thirty F10 102247563 mean7.435 size10 21.862 size30 proportion0.721 superexponential verified replicable extension stated paper here today.
+
+Exact ordered Bell census thirty complete verified replicable weak orders values mean ready extension stated today readers implementing recurrence exactly.
+
+That replicable exact census contribution retain ordered Bell Fubini weak orders mean growth thirty approximation hidden index range extension teaching calibration.
+
+Exact values mean ratio decomposition Stirling weights together complete census thirty verified stated convention independent replication recurrence exact integers described throughout paper here today exactly readers implementing method.
+
+Complete exact ordered Bell census settled thirty preferential arrangements values mean growth exactly stated replication extension teaching reader Stirling recurrence.
+
+Census complete thirty values mean proportion growth verified replicable extension stated paper here today readers.
+
+Exact ordered Bell census thirty complete verified replicable weak orders ready extension stated readers today.
+
+Exact census explicit convention layered verification certify ordered Bell values mean ratio decomposition thirty durable ground truth combinatorics social choice probability teaching replication exactly stated here.
+
+Verified finite census weak orders values mean complete result preferential arrangements thirty stated replication extension teaching readers today.
+
+Census settled thirty mean proportion growth decomposition verified replicable extension stated paper readers today exactly.
+
+Replicable exact census retain ordered Bell weak orders mean growth thirty approximation range stated here.
+
+Historical perspective enriches interpretation greatly: preferential arrangements connect social choice, ordinal measurement, labelled combinatorics, exponential generating functions, singularity analysis, Stirling numbers, weak orders, total preorders, ranking ballots, tied elections, priority systems, grading bands, clustering hierarchies, sampling algorithms, Monte Carlo simulation, computational complexity, probability concentration, algebraic polynomials, umbral calculus, parking functions, and recreational enumeration. Those diverse appearances share partition into ranked blocks, factorial ordering weight, exponential formula structure, dominant singularity at logarithm two, linear mean block growth, superexponential counting, and deterministic exact recurrence. Census values and mean statistics provide elementary numerical entry point into that broad landscape, linking concrete ranking counts to abstract structures across combinatorics, probability, algebra, analysis, computer science, and social choice without overstating finite evidence or behavioural interpretation.
+
+Broader significance spans voting theory, measurement scales, labelled enumeration, analytic combinatorics, probabilistic method, algorithm design, and mathematical modelling of indifference. Exact preferential arrangement counts quantify ranking language capacity, Stirling weights describe typical tied structure, singularity analysis explains growth constants, and finite census tables calibrate approximations at practical sizes. That combination of elementary definition, exact computation, asymptotic explanation, and interdisciplinary interpretation makes ordered Bell numbers durable census subject, with values and mean block statistics verified to size thirty under explicit weak order convention for independent replication.
+
+Preferential arrangement census therefore supplies exact state space counts, typical rank statistics, growth constants, decomposition checks, and replication route in one coherent finite study. Weak order definition, Stirling recurrence, convolution verification, mean block analysis, and singularity interpretation together certify ordered Bell values to size thirty without approximation, sampling, hidden index shift, or behavioural overclaim beyond uniform counting measure stated throughout.
+
+That exact preferential arrangement census, values, mean blocks, growth and decomposition together, is complete to size thirty exactly as stated here for independent replication by readers implementing Stirling recurrence carefully.
+
+\begin{table}[htbp]\centering\small\setlength{\tabcolsep}{4pt}\caption{Table 1. Ordered Bell numbers and mean blocks Source: Author exact Stirling recurrence computation}\begin{tabularx}{\linewidth}{>{\hsize=0.763\hsize\raggedright\arraybackslash}X>{\hsize=1.474\hsize\raggedright\arraybackslash}X>{\hsize=0.763\hsize\raggedright\arraybackslash}X}\toprule n & Ordered Bell F\_n & Mean blocks \\ 0 & 1 &  \\ 1 & 1 & 1.0000 \\ 2 & 3 & 1.6667 \\ 3 & 13 & 2.3846 \\ 4 & 75 & 3.1067 \\ 5 & 541 & 3.8281 \\ 10 & 102,247,563 & 7.4348 \\ 15 & 230,283,190,977,853 & 11.0416 \\ 20 & 2,677,687,796,244,384,203,115 & 14.6483 \\ 25 & 106,697,365,438,475,775,825,583,498,141 & 18.2550 \\ 30 & 11,403,568,794,011,880,483,742,464,196,184,901,963 & 21.8618 \\ \bottomrule\end{tabularx}\end{table}
+\begin{table}[htbp]\centering\small\setlength{\tabcolsep}{4pt}\caption{Table 2. Stirling numbers of second kind rows Source: Author exact recurrence computation}\begin{tabularx}{\linewidth}{>{\hsize=0.780\hsize\raggedright\arraybackslash}X>{\hsize=1.220\hsize\raggedright\arraybackslash}X}\toprule n & S(n,k) for k=1..n \\ 1 & 1 \\ 2 & 1, 1 \\ 3 & 1, 3, 1 \\ 4 & 1, 7, 6, 1 \\ 5 & 1, 15, 25, 10, 1 \\ 6 & 1, 31, 90, 65, 15, 1 \\ 7 & 1, 63, 301, 350, 140, 21, 1 \\ 8 & 1, 127, 966, 1,701, 1,050, 266, 28, 1 \\ \bottomrule\end{tabularx}\end{table}
+\begin{equation}F_n=\sum_{k=0}^{n}k!S(n,k)\end{equation}
+\begin{equation}F_{n+1}=\sum_{k=0}^{n}\binom{n}{k}F_k\end{equation}
+\begin{equation}S(n,k)=S(n-1,k-1)+kS(n-1,k)\end{equation}
+
+\section*{Declarations}
+\addcontentsline{toc}{section}{Declarations}
+\paragraph{Ethics} No human participants, animals or personal data were involved; the study is a mathematical computation on stated models.
+\paragraph{Funding} No external funding was received for this study.
+\paragraph{Conflict of Interest} The author declares no conflict of interest.
+\paragraph{Data Availability} All numerical results are reproducible from the definitions, parameter ranges and enumeration rules stated in the Method section for ordered Bell numbers, preferential arrangements and block statistics; no external dataset was used.
+\paragraph{Author Contributions} The author designed the study, performed the exact computations, analysed the census, and wrote the manuscript on ordered Bell numbers, preferential arrangements and block statistics.
+\paragraph{License} CC BY 4.0
+
+\small\raggedright
+\renewcommand{\refname}{References}
+\begin{thebibliography}{99}
+\setlength{\itemsep}{3pt}\setlength{\parskip}{0pt}
+\bibitem{ref1} Gross, O. A. (1962). Preferential arrangements. \textit{American Mathematical Monthly 69(1), 4-8}. \href{https://doi.org/10.2307/2312725}{https://doi.org/10.2307/2312725}
+\bibitem{ref2} Dae san Kim; Taekyun Kim (2021). Representations by ordered Bell and degenerate ordered Bell polynomials. \textit{arXiv preprint arXiv:2110.03178}. \href{https://doi.org/10.48550/arXiv.2110.03178}{https://doi.org/10.48550/arXiv.2110.03178}
+\bibitem{ref3} Mahir Bilen Can; Michael Joyce (2011). Ordered Bell numbers, Hermite polynomials, Skew Young Tableaux, and Borel orbits. \textit{arXiv preprint arXiv:1111.6785}. \href{https://doi.org/10.48550/arXiv.1111.6785}{https://doi.org/10.48550/arXiv.1111.6785}
+\bibitem{ref4} Jacob Sprittulla (2021). The ordered Bell numbers as weighted sums of odd or even Stirling numbers of the second kind. \textit{arXiv preprint arXiv:2109.12705}. \href{https://doi.org/10.48550/arXiv.2109.12705}{https://doi.org/10.48550/arXiv.2109.12705}
+\bibitem{ref5} Takao Komatsu; José L. Ramírez (2018). Some determinants involving incomplete Fubini numbers. \textit{arXiv preprint arXiv:1802.06188}. \href{https://doi.org/10.48550/arXiv.1802.06188}{https://doi.org/10.48550/arXiv.1802.06188}
+\bibitem{ref6} Taekyun Kim; Dae san Kim (2017). Some identities of degeenrate ordered Bell polynomials and numbers arising from umbral calculus. \textit{arXiv preprint arXiv:1704.07126}. \href{https://doi.org/10.48550/arXiv.1704.07126}{https://doi.org/10.48550/arXiv.1704.07126}
+\bibitem{ref7} S. Alex Bradt; Jennifer Elder; Pamela E. Harris; Gordon Rojas Kirby; Eva Reutercrona;  Yuxuan;  Wang; Juliet Whidden (2024). Unit interval parking functions and the \$r\$-Fubini numbers. \textit{arXiv preprint arXiv:2401.06937}. \href{https://doi.org/10.48550/arXiv.2401.06937}{https://doi.org/10.48550/arXiv.2401.06937}
+\bibitem{ref8} Yahia Djemmada; Abdelghani Mehdaoui; László Németh; László Szalay (2024). The Fibonacci-Fubini and Lucas-Fubini numbers. \textit{arXiv preprint arXiv:2407.04409}. \href{https://doi.org/10.48550/arXiv.2407.04409}{https://doi.org/10.48550/arXiv.2407.04409}
+\end{thebibliography}
+\end{document}

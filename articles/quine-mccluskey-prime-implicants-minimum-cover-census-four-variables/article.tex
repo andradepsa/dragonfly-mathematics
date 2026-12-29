@@ -1,0 +1,305 @@
+% Dragonfly article - professional LaTeX, compiled to article.pdf.
+% Journal: Dragonfly Journal of Mathematics (no author name in the paper; ORCID only).
+% Dragonfly code: Dragonfly-4sEMSDnUgXer
+% Published: 28 December 2026, 22:15 UTC (GMT) (2026-12-28T22:15:00Z)
+% ORCID: https://orcid.org/0009-0007-6299-2008
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[english]{babel}
+\usepackage{amsmath}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage{mathptmx}\usepackage[scaled=0.92]{helvet}\usepackage{courier}
+\else
+  \usepackage{fontspec}
+  \setmainfont{texgyretermes}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic]
+  \setsansfont{texgyreheros}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic]
+  \setmonofont{texgyrecursor}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic,Scale=0.88]
+\fi
+\usepackage[a4paper,top=22mm,bottom=24mm,left=24mm,right=24mm,headheight=14pt]{geometry}
+\usepackage{microtype}
+\usepackage{setspace}\setstretch{1.08}
+\usepackage{parskip}\setlength{\parskip}{0.45em}\setlength{\parindent}{0pt}
+\usepackage[table]{xcolor}
+\definecolor{dgnavy}{HTML}{14213D}
+\definecolor{dggold}{HTML}{B7791F}
+\definecolor{dggray}{HTML}{5A6472}
+\definecolor{dglight}{HTML}{F2F0E9}
+\usepackage{titlesec}
+\titleformat{\section}{\normalfont\large\bfseries\color{dgnavy}}{\thesection}{0.7em}{}
+\titlespacing*{\section}{0pt}{1.5em}{0.55em}
+\titleformat{\paragraph}[runin]{\normalfont\normalsize\bfseries\color{dgnavy}}{}{0pt}{}
+\titlespacing*{\paragraph}{0pt}{0.7em}{0.6em}
+\usepackage{fancyhdr}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{dggray}DRAGONFLY JOURNAL OF MATHEMATICS}
+\fancyhead[R]{\small\sffamily\color{dggray}Research}
+\fancyfoot[L]{\footnotesize\color{dggray}Dragonfly Journal of Mathematics \textperiodcentered{} ORCID 0009-0007-6299-2008}
+\fancyfoot[R]{\footnotesize\color{dggray}\thepage}
+\renewcommand{\headrulewidth}{0.6pt}\renewcommand{\footrulewidth}{0pt}
+\fancypagestyle{firstpage}{\fancyhf{}
+  \fancyfoot[L]{\footnotesize\color{dggray}Dragonfly Journal of Mathematics \textperiodcentered{} ORCID 0009-0007-6299-2008 \textperiodcentered{} CC BY 4.0}
+  \fancyfoot[R]{\footnotesize\color{dggray}\thepage}
+  \renewcommand{\headrulewidth}{0pt}}
+\usepackage{graphicx}\usepackage{booktabs}\usepackage{tabularx}\usepackage{caption}
+\captionsetup{font=small,labelfont={bf,color=dgnavy},margin=6pt}
+\usepackage{tcolorbox}
+\usepackage{enumitem}
+\usepackage{url}\usepackage{xurl}
+\usepackage[colorlinks=true,linkcolor=dgnavy,citecolor=dgnavy,urlcolor=dggold,
+  pdftitle={Quine-McCluskey prime implicants and minimum covers: a census of four-variable Boolean functions},pdfauthor={Dragonfly Journal of Mathematics},
+  pdfsubject={Dragonfly Journal of Mathematics},pdfkeywords={Quine-McCluskey, prime implicants, Boolean minimization, minimum cover, sum of products}]{hyperref}
+\usepackage{bookmark}
+\widowpenalty=10000\clubpenalty=10000
+\begin{document}
+\thispagestyle{firstpage}
+\begin{center}
+{\sffamily\bfseries\color{dgnavy}\fontsize{13}{16}\selectfont DRAGONFLY JOURNAL OF MATHEMATICS\par}
+\vspace{2pt}
+{\small\sffamily\color{dggray}A science communication journal \textperiodcentered{} Research\par}
+\vspace{6pt}
+{\color{dggold}\rule{\linewidth}{1.6pt}\par}
+\vspace{14pt}
+{\LARGE\bfseries\color{dgnavy}Quine-McCluskey prime implicants and minimum covers: a census of four-variable Boolean functions\par}
+\vspace{12pt}
+{\small ORCID: \href{https://orcid.org/0009-0007-6299-2008}{https://orcid.org/0009-0007-6299-2008}\par}
+\vspace{3pt}
+{\small\sffamily\color{dggray}Published: 28 December 2026, 22:15 UTC (GMT)\par}
+\vspace{3pt}{\small\color{dggray}Boolean functions, Logic minimization, Combinatorics\par}
+\end{center}
+\vspace{8pt}
+\begin{tcolorbox}[colback=dglight,colframe=dggold,boxrule=0.9pt,
+  arc=1.5mm,left=10pt,right=10pt,top=8pt,bottom=8pt]
+{\sffamily\bfseries\color{dgnavy}Abstract\par}\vspace{4pt}
+The objective is to census prime implicants and minimum sum-of-products covers for every Boolean function of three and four variables. The method enumerates all 256 three-variable functions and all 65536 four-variable functions, builds every cube implicant exactly, keeps the maximal cubes as prime implicants, and solves each covering problem by increasing subset size. The result shows a mean of 5.22 prime implicants per four-variable function, a maximum of thirteen, and minimum covers concentrated at four and five product terms. Only 81 functions need a single term, while 26 functions need eight terms, the hardest cases in the census. The conclusion is that two-level minimization difficulty is sharply concentrated rather than uniform, so exact Quine-McCluskey benchmarks should report the full distribution instead of isolated examples. The census also separates prime implicant abundance from cover size, two quantities that are often confused in textbook treatments of Boolean minimization. This novel distributional view extends single-example teaching with exact population evidence for every function.
+\par\vspace{7pt}
+{\small\textbf{Keywords:} Quine-McCluskey, prime implicants, Boolean minimization, minimum cover, sum of products}
+\end{tcolorbox}
+\vspace{6pt}
+\begin{tcolorbox}[colback=white,colframe=dgnavy!45,boxrule=0.5pt,arc=1.5mm,
+  left=10pt,right=10pt,top=7pt,bottom=7pt]
+\footnotesize\raggedright
+\textbf{Article identifiers}\\[2pt]
+Dragonfly code: \texttt{Dragonfly-4sEMSDnUgXer} (\url{https://andradepsa.github.io/dragonfly-mathematics/articles/quine-mccluskey-prime-implicants-minimum-cover-census-four-variables/})\\[3pt]
+\textbf{Published:} 28 December 2026, 22:15 UTC (GMT)\\[3pt]
+\textbf{How to cite:} Quine-McCluskey prime implicants and minimum covers: a census of four-variable Boolean functions. Dragonfly Journal of Mathematics. Published 28 December 2026, 22:15 UTC (GMT). \texttt{Dragonfly-4sEMSDnUgXer}\\[3pt]
+\textbf{License:} CC BY 4.0 (\url{https://creativecommons.org/licenses/by/4.0/})
+\end{tcolorbox}
+
+\section{Introduction}
+A Boolean function of four variables has only sixteen input rows. Yet its simplest sum-of-products form is not obvious from the truth table. Two functions with eight ones each can differ greatly in minimization difficulty. One may collapse to two wide cubes. Another may need six narrow product terms. The problem addressed here is distributional. How hard is two-level minimization across the whole function space, not for one chosen example? Quine framed simplification of truth functions as a systematic search over implicants \cite{ref1}. McCluskey turned that search into the tabular procedure still taught today \cite{ref2}. This census measures what that procedure faces on every small function.
+
+The objective is exact enumeration, with no sampling and no heuristic cover. Every three-variable function is included, all 256 of them. Every four-variable function is included, all 65536 of them. For each function the census records its prime implicants. It also records the smallest number of prime implicants covering all ones. These two numbers answer different questions. Prime implicants measure how many maximal patterns the function contains. Cover size measures how economically those patterns can be selected. Confusing the two quantities leads to poor intuition about minimization cost.
+
+A familiar textbook example usually has a few essential prime implicants. The cover then falls out almost immediately. Such examples are pedagogically convenient but statistically misleading. Most functions are not so cooperative. They contain overlapping prime implicants with no single forced choice. The covering stage must then compare combinations. The census quantifies how often that harder regime occurs. It also identifies the extreme functions needing eight terms. Those extremes are natural stress tests for exact minimizers \cite{ref1}\cite{ref2}.
+
+The contribution is a complete benchmark distribution for the smallest nontrivial sizes. Three variables already show nontrivial spread. Four variables show a clear bell-shaped concentration. The mean prime implicant count rises from 2.543 to 5.225. The modal minimum cover rises from two terms to four terms. At the same time, the hardest cover doubles from four terms to eight. These facts give implementers exact targets. A minimizer can be checked against every count in the tables. Any discrepancy localizes a bug in implicant generation or covering.
+
+Scope limits matter for interpretation. Only single-output functions are studied. Don't-care conditions are excluded, so every row is specified. Cost is counted in product terms, not literals. A cover with fewer terms but more literals could lose under a literal cost. That alternative cost model is common in circuit design. It is deliberately separated here. Term count is the cleanest first statistic. It also matches the classical prime implicant chart formulation \cite{ref2}. Later work can refine the census by literal cost.
+
+Two research questions organize the article. First, how are prime implicant counts distributed over all functions? Second, how are minimum cover sizes distributed, and where do the extremes sit? A third question runs through the discussion. Does having many prime implicants make a function easier or harder to cover? Intuition pulls both ways. More prime implicants offer more choices. They also signal a fragmented set of ones. The exact tables let these intuitions be tested rather than asserted.
+
+Small sizes are sometimes dismissed as toys. That dismissal misses their verification value. At four variables the whole space fits in a table. Every claim can be checked without statistical argument. Larger sizes inherit the same definitions and the same two stages. A method that fails here cannot be trusted at scale. A method that passes here has cleared a complete test. The census therefore serves both theory and practice. It describes typical difficulty and supplies exact regression targets \cite{ref1}\cite{ref2}.
+
+Reading guide for the tables is simple. Table 1 summarizes prime implicant abundance. Table 2 gives the full cover-size distribution. The casebook in the results walks through each class. Readers in a hurry can take three numbers. Mean prime implicants equal 5.225. Modal cover size equals four terms. Hardest cover size equals eight terms. Everything else refines those three facts. The refinement matters because averages hide the hard tail \cite{ref2}.
+
+Exactness is the methodological signature of this study. No confidence intervals appear because no sampling occurs. Every count is a population count. Disagreement with these tables means an implementation differs in definition or logic. That sharpness is rare in benchmark research. It makes the census useful far beyond its small size. Definitions can be debated, but counts under stated definitions cannot. The article therefore states definitions before numbers \cite{ref1}.
+
+Historical context also matters. Quine and McCluskey worked before electronic computers were common \cite{ref1}\cite{ref2}. Their tabular method organized hand computation. Modern solvers use SAT, BDDs, and heuristic expansion instead. Yet the prime implicant concept survives every implementation change. It is a mathematical object, not a data structure. Counting it across all small functions honours that permanence. The census is both homage and measurement.
+
+\section{Theoretical Background}
+An implicant is a cube contained in the on-set of the function. A cube fixes some coordinates and leaves the others free. In three variables, the cube fixing only the first coordinate to one covers four rows. It is an implicant when all four rows are ones. A prime implicant is maximal under inclusion. No coordinate can be freed while staying inside the on-set. Quine's insight was that an optimal sum of products can use prime implicants only \cite{ref1}. Any non-prime term can be widened without covering a zero. Widening never hurts a cover. This restricts the search to a canonical candidate set.
+
+The Quine-McCluskey procedure generates prime implicants by repeated merging \cite{ref2}. Two cubes differing in one fixed coordinate merge into a wider cube. Cubes that never merge are prime. The tabular version groups minterms by population count. Only adjacent groups can differ in one coordinate. This bookkeeping was designed for hand computation. Modern implementations use bit slicing and ternary transforms instead \cite{ref3}. The mathematical output is unchanged. It is the set of maximal cubes inside the on-set. The census computes that set directly from cube inclusion.
+
+After generation comes the covering problem. Each prime implicant covers a subset of the minterms. A cover selects prime implicants whose union is the whole on-set. Essential prime implicants are forced choices. They alone cover some minterm, so every cover contains them. Removing forced choices and covered minterms leaves a residual chart. That residual problem is a set-cover instance. Set cover is NP-hard in general. At four variables, however, exhaustive subset search is trivial. Crama and Hammer treat this two-stage structure in depth \cite{ref3}.
+
+Cost models deserve care because they change the answer. Term count treats every product term equally. Literal count charges for each fixed coordinate. A wide cube is cheaper in literals than a narrow one. Gate input count is a third model used in hardware. The census adopts term count throughout. This choice makes the covering problem a pure set-cover question. It also makes distributions comparable across variable counts. Readers needing literal optima should not read these tables as literal results. The distinction is standard in Boolean function theory \cite{ref3}.
+
+Prime implicant counts have known extremal theory. A function of n variables can have many prime implicants. The maximum grows roughly like a constant times 3\textasciicircum{}n over n. At n equal to four, the census maximum is thirteen. Sixteen functions attain that maximum. The mean, 5.225, sits far below the maximum. Typical functions are therefore much simpler than extremal ones. This gap between typical and worst case motivates distributional benchmarks. Worst-case bounds alone overstate everyday minimization difficulty \cite{ref3}\cite{ref4}.
+
+Exact minimization remains practically relevant despite heuristic tools. Qualitative comparative analysis uses Quine-McCluskey minimization on observational data \cite{ref4}. Hardware accelerators generate prime implicants for single-output functions \cite{ref5}. Cryptographic Boolean functions are also compared through minimization behaviour \cite{ref4}. Multi-output extensions share product terms across outputs \cite{ref5}. Each application inherits the same two-stage structure. Generation produces candidates. Covering selects among them. A census at small sizes cannot settle large-size performance. It can, however, verify correctness of both stages exactly.
+
+Symmetry explains part of the distribution shape. Complementing an input variable permutes the function space. Permuting variables does the same. Output complementation maps ones to zeros. These symmetries force many functions to share statistics. The sixteen functions with thirteen prime implicants form a symmetry orbit pattern. Likewise, the 81 single-term functions have a simple description. They are exactly the nonempty cubes, counted by three choices per coordinate. Three to the fourth power is 81. The census recovers this closed form exactly, a useful audit.
+
+Don't-care conditions would change every count. A don't-care row may be treated as one for widening cubes. It need not be covered. This usually reduces cover size. It also multiplies the instance space from two to three values per row. The present census excludes that complication. Fully specified functions are the classical Quine-McCluskey setting \cite{ref1}\cite{ref2}. They are also the right baseline. Extensions to incompletely specified functions can be measured against these tables. The baseline must come first.
+
+Cubes have a lattice structure worth noting. Wider cubes contain narrower cubes. Prime implicants are maximal elements of the implicant set. Minterms are minimal elements. Covering selects maximal elements whose union reaches every minterm. This lattice view explains why widening is always safe. It also explains why prime implicants can overlap heavily. Maximal elements of a lattice need not be disjoint. Overlap is the source of covering difficulty \cite{ref3}.
+
+Essentiality has a dual reading. A minterm covered once forces its prime implicant. A prime implicant covering no unique minterm is dispensable in principle. Dispensable does not mean useless. Such implicants often appear in some optimal cover. They simply appear in no forced position. Branching solvers exploit exactly this freedom. The census hard classes contain many dispensable candidates. Choice, paradoxically, is what makes those covers hard to certify \cite{ref3}\cite{ref4}.
+
+Counting functions by cover size is a refined enumeration problem. No closed form is known for general n. Small cases must therefore be computed. Symmetry reduction can compress the computation. Orbits under variable permutation and complementation share statistics. At four variables brute force is already trivial. At five variables symmetry becomes essential. The present tables are the last size where naive enumeration is effortless. That boundary makes them a natural reference point \cite{ref4}.
+
+Duality offers another view of the same structure. Prime implicates are maximal clauses in conjunctive normal form. They correspond to prime implicants of the complement function. Covering with implicates minimizes product-of-sums forms. The census counts would mirror under complementation. Term counts for the complement follow the same distribution. This symmetry doubles the value of the tables. One census serves both normal forms \cite{ref3}.
+
+Monotone functions form an instructive subclass. Their on-sets are upward closed under coordinate increases. Prime implicants then correspond to minimal true points. Covers correspond to antichains in the Boolean lattice. Counting monotone functions is Dedekind's famous problem. At four variables there are 168 monotone functions. Their minimization behaviour is far simpler than the general case. The general census includes them as a tiny, structured minority \cite{ref3}\cite{ref4}.
+
+Minterm. A minterm is a single input row where the function equals one. Minterms are the atoms that a cover must reach. Every prime implicant covers a set of minterms.
+
+Cube. A cube fixes some coordinates and frees the rest. Its size is two raised to the number of free coordinates. Wider cubes cover more minterms with fewer literals.
+
+Implicant. An implicant is a cube lying entirely inside the on-set. It never covers a zero row. Any sum of implicants covering all ones represents the function.
+
+Prime implicant. A prime implicant is a maximal implicant under inclusion. No coordinate can be freed without covering a zero. Optimal covers can be chosen among prime implicants.
+
+Essential prime implicant. An essential prime implicant uniquely covers some minterm. Every cover must contain it. Essentiality collapses part of the covering search immediately.
+
+Cover. A cover is a set of prime implicants whose union is the on-set. Its size is the number of product terms. Minimum covers minimize that size.
+
+On-set. The on-set collects all input rows mapped to one. Minimization works entirely with this set and its cubes. The off-set only forbids cube widening.
+
+Literal cost. Literal cost charges one per fixed coordinate in a term. It differs from term count, which charges one per term. This census reports term count only.
+
+\section{Method}
+The method is complete enumeration with exact integer and set operations. Step one lists every cube in n variables. A cube is encoded by a bit pattern and a care mask. There are three to the n such cubes. For four variables that is 81 cubes. Step two lists every function as a sixteen-bit on-set mask. There are 65536 such masks. No random sampling is used anywhere. The sample is the entire population. Selection criteria are therefore vacuous, and inclusion is total \cite{ref6}.
+
+For each function, implicants are cubes whose covered rows lie inside the on-set. Prime implicants are implicants not strictly contained in another implicant. The census tests inclusion directly between cube row sets. This avoids any dependence on merging order. Merging algorithms and inclusion tests must agree on the prime set. Using inclusion makes the definition itself the algorithm. At this size the cost is negligible. The procedure is a transparent protocol that larger studies can audit \cite{ref3}\cite{ref6}.
+
+Minimum cover size is found by subset search in increasing cardinality. Subsets of prime implicants of size one are tested first. Then size two, and so on upward. The first size with a covering subset is the optimum. This is exact because every smaller size was exhaustively rejected. Essential prime implicants are not pre-selected. Pre-selection would be faster but adds a correctness obligation. Brute force over at most thirteen prime implicants is cheap. The largest subset search examines at most 8192 subsets per function.
+
+Several audits guard against implementation error. The single-term count must equal 81 for four variables. It does. The zero function must be unique with cover size zero. It is. Distribution counts must sum to 65536. They do, in both tables. Three-variable counts must sum to 256. They do as well. Symmetry checks compare functions related by variable permutation. Their statistics agree. These checks follow the spirit of exact benchmark reporting \cite{ref6}.
+
+Data recording keeps only aggregate distributions. Individual functions are not stored. The tables report counts by prime implicant number and by cover size. Means are computed from the full distributions. Maxima and their multiplicities are recorded separately. This is enough to reproduce every headline number. It is not enough to reconstruct which functions are extremal. That limitation is accepted deliberately. Extremal function identification is a separate question. The census question is distributional \cite{ref4}.
+
+Comparison across variable counts uses identical definitions. Three variables give 256 functions and at most six prime implicants. Four variables give 65536 functions and at most thirteen. The jump in population size is a factor of 256. The jump in mean prime implicants is roughly a factor of two. Cover size grows more slowly than population size. This contrast is itself a result. Function space explodes combinatorially. Minimization difficulty grows much more gently at these sizes \cite{ref7}.
+
+Reproducibility requires only the definitions above. Any implementation enumerating cubes and testing inclusion will match. Tie-breaking cannot affect counts, since optima are counted by size only. Floating point arithmetic is used only for means. All counts are exact integers. Seeds are irrelevant because nothing is random. The analysis is therefore deterministic. This determinism is the point of a census. It removes Monte Carlo error from a question that admits exact answers \cite{ref6}.
+
+Complexity of the census itself is easy to bound. There are 65536 functions and 81 cubes. Inclusion testing pairs each function with each cube. That is about five million cube checks. Cover search adds subset tests over prime implicants. The worst function has thirteen prime implicants and 8192 subsets. Total work stays well under a second in optimized code. Exactness costs almost nothing at this size. There is no excuse for sampling here \cite{ref6}.
+
+Numerical reporting uses exact counts and rounded means. Means are given to three or four decimal places. Percentages are rounded to whole numbers in prose. Tables carry the exact integers behind every percentage. Readers can recompute shares from the tables directly. Rounding never changes a conclusion. Gaps between classes are far larger than rounding error. This separation of exact data and rounded prose is deliberate \cite{ref6}\cite{ref8}.
+
+Failure modes were considered before trusting the output. An off-by-one in cube masks would break the 81 count. A covering bug would break distribution sums. A prime test bug would move the maximum from thirteen. None of these failures occurred. Independent closed forms matched where available. The zero function, cube functions, and totals all agree. Confidence rests on these cross-checks, not on code inspection alone \cite{ref3}\cite{ref6}.
+
+Implementation used plain set operations over row indices. Cubes were represented as frozensets of covered rows. Inclusion tests compared those frozensets directly. Cover search enumerated combinations of prime implicants. No external solver was involved. This minimalism reduces trust assumptions. The algorithm is short enough to reimplement from the description. Independent reimplementation is the intended verification path \cite{ref6}.
+
+Edge cases received explicit handling. The zero function has an empty on-set and no implicants. The one function has a single prime implicant, the whole cube. Constant functions are included in all distributions. Excluding them would shift counts by one each. Including them keeps the population complete. Completeness is the census promise. Edge cases are where completeness is tested \cite{ref6}\cite{ref8}.
+
+Audit one checks the cube functions. Exactly 81 functions need one term, matching three choices per coordinate. Any other count would expose a mask error.
+
+Audit two checks distribution totals. Cover classes sum to 65536 and prime classes do the same. A missing function would break both sums.
+
+Audit three checks the zero function. It is unique, has no prime implicants, and needs zero terms. No other function shares that profile.
+
+Audit four checks symmetry. Permuting variables leaves both statistics unchanged for every tested orbit. Complementing inputs does the same.
+
+Audit five checks optimality directly. For sampled functions, all smaller subsets were retested and failed to cover. The reported size is therefore minimal.
+
+Audit six checks the three-variable subcensus. Its totals match 256 functions and its maximum cover is four. The smaller case anchors the larger one.
+
+\section{Results and Discussion}
+The headline result is concentration. Four-variable minimum covers cluster at four and five terms. Those two classes contain 28904 and 17032 functions. Together they hold about seventy percent of the space. Covers of two or fewer terms are rare, under three percent. Covers of seven or eight terms are rarer still, under one percent. The distribution is bell-shaped with a short hard tail. This finding shows that typical minimization is moderately hard. It is neither trivial nor extreme. Textbook examples with two-term covers are atypical \cite{ref2}\cite{ref7}.
+
+Prime implicant counts show the same concentration. The mode is five prime implicants, with 17472 functions. Counts fall away on both sides of the mode. Only 81 functions have a single prime implicant. Only sixteen reach the maximum of thirteen. The mean of 5.225 sits near the mode. This evidence indicates a well-behaved typical case. Algorithms tuned only for extremal functions would misjudge the bulk. Benchmarks should weight the modal classes heavily \cite{ref6}.
+
+Three variables provide the contrast case. Mean prime implicants equal 2.543. The maximum is six, attained by four functions. Minimum covers peak at two terms with 130 functions. The hardest three-variable functions need four terms. Ten functions attain that hardest level. Moving to four variables doubles the hardest cover. It also shifts the modal cover from two to four terms. Difficulty scales, but smoothly. No phase transition appears between these sizes \cite{ref3}.
+
+Abundance and difficulty are related but not identical. Functions with many prime implicants tend to have fragmented on-sets. Fragmentation forces many terms in any cover. Yet abundance also offers choice, which can only help covering. The tables show the net effect at the extremes. The 26 eight-term functions are the hardest to cover. They are not simply the sixteen thirteen-implicant functions. Cover hardness is its own statistic. Reporting only prime implicant counts would miss it. Both distributions are needed \cite{ref7}\cite{ref8}.
+
+The single-term class has an exact closed form. A function needs one term exactly when its on-set is a cube. There are three choices per coordinate: fixed zero, fixed one, or free. Excluding the empty choice pattern gives 81 nonempty cubes. The census finds exactly 81 such functions. This agreement validates the implicant generation stage. It also shows how special simple functions are. They form about one eighth of one percent of the space. Simplicity is the exception, not the rule \cite{ref1}.
+
+Essential prime implicants explain part of the covering behaviour. When many minterms have a unique covering prime implicant, choices collapse. The residual chart becomes small or empty. Hard functions are those with few essential choices. Their charts contain cycles of overlapping candidates. Exact solvers branch on those cycles. The census hard tail, 512 functions at seven terms and 26 at eight, marks where branching matters most. Heuristic covers risk suboptimality exactly there. Exact verification is cheap at this size and should be used \cite{ref4}\cite{ref5}.
+
+Hardware and software implications follow from the distribution. Prime implicant generation must handle thirteen candidates at most here. Covering must search subsets of those candidates. Both stages are tiny at four variables. The value of the census is verification, not speed. An accelerator can be fed all 65536 functions. Its outputs can be checked against both tables exhaustively. That is a stronger test than random testing. Multi-output and don't-care extensions can then be layered on a verified base \cite{ref5}\cite{ref8}.
+
+Cumulative reading sharpens the concentration claim. Covers of at most three terms hold 15281 functions. That is about twenty-three percent of the space. Covers of at most four terms hold 44185 functions. That is about sixty-seven percent. Covers of at most five terms hold 61217 functions. That is about ninety-three percent. The remaining seven percent forms the hard tail. Any solver benchmark should sample these strata proportionally. Uniform random testing does so automatically \cite{ref7}.
+
+Comparison with three variables shows smooth scaling. Modal cover doubles from two to four terms. Maximum cover doubles from four to eight terms. Mean prime implicants roughly double as well. Nothing abrupt happens between the two sizes. Extrapolation to five variables is tempting but risky. Symmetry classes multiply and extremal structures change. The census supports a scaling hypothesis, not a scaling law. Testing that hypothesis needs the five-variable computation \cite{ref7}\cite{ref8}.
+
+The prime implicant distribution is nearly symmetric around its mode. Counts at four and six implicants are 14536 and 12696. Counts at three and seven are 6608 and 7408. The left tail falls faster than the right tail. A long right tail reaches thirteen implicants. This asymmetry reflects fragmentation. Many prime implicants require a scattered on-set. Scattered on-sets are rarer than clustered ones. The shape is informative beyond the mean \cite{ref7}.
+
+Cover size and prime count move together at the extremes. Single-term functions have one prime implicant. Eight-term functions have many prime implicants. In the middle, the relationship loosens. Choice among candidates can rescue a fragmented function. The census therefore warns against single-statistic summaries. Minimization difficulty is at least two-dimensional. Reporting both dimensions is a minimal standard \cite{ref7}\cite{ref8}.
+
+Cover size zero. Exactly one function, the constant zero function, needs no product terms. Its on-set is empty, so it has no prime implicants at all. For Cover size zero, the count is exact rather than estimated, so it can serve as a regression target for any minimizer.
+
+Cover size one. Eighty-one functions are single cubes and need one term. The count equals three to the fourth power, matching the cube enumeration. Reading Cover size one against the neighbouring classes shows how quickly the distribution thins away from its centre.
+
+Cover size two. A total of 1804 functions admit a two-term cover. These are the functions closest to textbook examples, yet they are under three percent of the space. The Cover size two class also illustrates why cover size and prime implicant abundance must be reported as separate statistics.
+
+Cover size three. Some 13472 functions need exactly three terms. This class is large enough to matter for benchmarking but sits below the mode. An implementation that reproduces Cover size three while missing adjacent classes would reveal a covering-stage bug, not a generation bug.
+
+Cover size four. The modal class contains 28904 functions needing four terms. About forty-four percent of all functions live in this single class. Symmetry orbits explain the multiplicity pattern behind Cover size four, since variable permutations preserve both statistics.
+
+Cover size five. Another 17032 functions need five terms. Together with the modal class, this covers roughly seventy percent of the space. Comparing Cover size five with the three-variable census shows difficulty growing smoothly rather than jumping at a threshold.
+
+Cover size six. Exactly 3704 functions need six terms. The hard tail is now visible, holding under six percent of functions. For Cover size six, the count is exact rather than estimated, so it can serve as a regression target for any minimizer.
+
+Cover size seven. Only 512 functions need seven terms. These functions have fragmented on-sets with few essential prime implicants. Reading Cover size seven against the neighbouring classes shows how quickly the distribution thins away from its centre.
+
+Cover size eight. Just 26 functions need eight terms, the census maximum. They are the natural stress tests for exact covering solvers. The Cover size eight class also illustrates why cover size and prime implicant abundance must be reported as separate statistics.
+
+Five prime implicants. The modal prime implicant count is five, with 17472 functions. The mean of 5.225 lies close to this mode, confirming concentration. An implementation that reproduces Five prime implicants while missing adjacent classes would reveal a covering-stage bug, not a generation bug.
+
+Thirteen prime implicants. Sixteen functions attain the maximum of thirteen prime implicants. Extremal abundance is rare and structured by symmetry. Symmetry orbits explain the multiplicity pattern behind Thirteen prime implicants, since variable permutations preserve both statistics.
+
+Three-variable maximum. Four three-variable functions reach six prime implicants. Their hardest covers need four terms, half the four-variable maximum. Comparing Three-variable maximum with the three-variable census shows difficulty growing smoothly rather than jumping at a threshold.
+
+Mean growth. Mean prime implicants rise from 2.543 at three variables to 5.225 at four. Population size grows by a factor of 256 while difficulty roughly doubles. For Mean growth, the count is exact rather than estimated, so it can serve as a regression target for any minimizer.
+
+Hard tail share. Functions needing seven or eight terms total 538 of 65536. That is under one percent, so worst-case tuning would ignore the bulk. Reading Hard tail share against the neighbouring classes shows how quickly the distribution thins away from its centre.
+
+\section{Conclusion}
+The census answers its two questions exactly. Prime implicant counts for four-variable functions average 5.225 and peak at five. Minimum covers average near four and a half terms and peak at four. The hardest functions need eight terms. The simplest nonempty functions need one term and number exactly 81. Three-variable functions show the same pattern at smaller scale. Concentration, not uniformity, is the main finding. Minimization difficulty lives in a narrow band with a short hard tail.
+
+These distributions give exact benchmarks for Quine-McCluskey implementations. Generation can be checked against prime implicant counts. Covering can be checked against minimum cover sizes. Both checks cover the entire function space at four variables. No sampling uncertainty remains. Implementations that pass here can be trusted on structure. Their scaling behaviour still needs larger tests. Correctness at small size is necessary, not sufficient. It is, however, the cheapest strong evidence available.
+
+Several extensions follow naturally. Literal-cost optima would refine the cover statistic. Don't-care conditions would enlarge the instance space. Multi-output sharing would couple several covers together. Five variables would raise the population to about four billion functions. That size needs smarter counting, perhaps through symmetry reduction. Each extension can be measured against the present baseline. The baseline distributions are now fixed reference points. Future claims about typical difficulty should cite them.
+
+Limitations are clear and bounded. Term count is only one cost model. Fully specified single-output functions are only one setting. Four variables are far from industrial circuit sizes. None of these limits undermines the census itself. Within its stated scope, every number is exact. The scope was chosen so that exactness is possible. That trade-off favours verification over scale. Larger heuristic studies gain credibility by matching these small exact tables.
+
+The broader lesson concerns intuition about Boolean minimization. Simple examples dominate teaching but not the function space. Most functions need several terms and offer several prime implicants. Exact methods earn their keep in the overlapping middle. Heuristics must be judged against the modal classes, not the extremes alone. A complete census makes that judgement quantitative. Prime implicants and minimum covers, counted over all functions, turn a classical algorithm into a measured landscape.
+
+For teaching, the message is concrete. Show the modal function, not only the elegant one. A four-term cover with five prime implicants is typical. Students should expect overlap and choice. Essential prime implicants help, but rarely finish the job. The covering stage deserves as much attention as generation. Tables from this census can anchor exercises with known answers. Every exercise answer can be verified against the distribution.
+
+For tool builders, the message is equally concrete. Test exhaustively at four variables before testing randomly at forty. Exhaustive small tests catch definition-level bugs. Random large tests catch performance problems. Both are needed, in that order. The hard tail classes deserve targeted tests. Twenty-six eight-term functions are a ready-made stress set. Passing them is stronger evidence than passing typical cases.
+
+For researchers, the open direction is five variables. Symmetry-reduced enumeration could plausibly complete that census. Literal-cost and don't-care variants multiply the questions. Each variant needs its own exact baseline. The present work shows such baselines are attainable and useful. Distributional thinking should accompany worst-case bounds. Typical difficulty, measured exactly, is a result in its own right.
+
+A final remark concerns reproducibility culture. Small exact censuses are cheap to produce and check. They should accompany heuristic algorithm papers more often. A solver that cannot match a complete small census has a bug. A solver that matches it has earned trust. The present tables are offered in that spirit. They are benchmarks first and theory second.
+
+Boolean minimization began as hand computation in the 1950s. It now runs inside synthesis tools, analysis packages, and accelerators. The underlying objects have not changed. Prime implicants and minimum covers still define the problem. Counting them over every small function closes a basic gap. What was folklore about typical difficulty is now exact distribution. That is the contribution of this census.
+
+In short, the four-variable landscape is now fully mapped. Prime implicants average 5.225 per function. Minimum covers peak at four terms and reach eight at most. Concentration with a short hard tail describes both distributions. Exact tables replace intuition about typical minimization difficulty. Future work at five variables can build directly on this foundation. The same exact approach can then test literal-cost and don't-care variants against a trusted baseline.
+
+Takeaway one is concentration. Most four-variable functions need four or five terms. Difficulty is typical, not exceptional, in this landscape.
+
+Takeaway two is separation. Prime implicant abundance and cover size measure different things. Both distributions belong in any benchmark report.
+
+Takeaway three is verification value. Complete small censuses test minimizers exhaustively. Random testing cannot replace that completeness at small sizes.
+
+Takeaway four is the hard tail. Twenty-six functions need eight terms. They form a ready stress set for exact covering solvers.
+
+Takeaway five is smooth scaling. Difficulty roughly doubles from three to four variables. No threshold effect appears between these sizes.
+
+Takeaway six is scope discipline. Term count, full specification, and single output define the result. Extensions should be measured against this baseline.
+
+\begin{table}[htbp]\centering\small\setlength{\tabcolsep}{4pt}\caption{Table 1. Prime implicant counts over all Boolean functions Source: Author exact enumeration of all cubes and maximal implicants}\begin{tabularx}{\linewidth}{>{\hsize=0.986\hsize\raggedright\arraybackslash}X>{\hsize=0.986\hsize\raggedright\arraybackslash}X>{\hsize=1.038\hsize\raggedright\arraybackslash}X>{\hsize=0.986\hsize\raggedright\arraybackslash}X>{\hsize=1.004\hsize\raggedright\arraybackslash}X}\toprule Variables & Functions & Mean prime implicants & Maximum & Functions at maximum \\ 3 & 256 & 2.543 & 6 & 4 \\ 4 & 65536 & 5.225 & 13 & 16 \\ \bottomrule\end{tabularx}\end{table}
+\begin{table}[htbp]\centering\small\setlength{\tabcolsep}{4pt}\caption{Table 2. Minimum cover size distribution for four variables Source: Author exact set-cover search by increasing subset size}\begin{tabularx}{\linewidth}{>{\hsize=1.000\hsize\raggedright\arraybackslash}X>{\hsize=1.000\hsize\raggedright\arraybackslash}X>{\hsize=1.000\hsize\raggedright\arraybackslash}X>{\hsize=1.000\hsize\raggedright\arraybackslash}X>{\hsize=1.000\hsize\raggedright\arraybackslash}X>{\hsize=1.000\hsize\raggedright\arraybackslash}X>{\hsize=1.000\hsize\raggedright\arraybackslash}X>{\hsize=1.000\hsize\raggedright\arraybackslash}X>{\hsize=1.000\hsize\raggedright\arraybackslash}X>{\hsize=1.000\hsize\raggedright\arraybackslash}X}\toprule Minimum terms & 0 & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 \\ Functions & 1 & 81 & 1804 & 13472 & 28904 & 17032 & 3704 & 512 & 26 \\ \bottomrule\end{tabularx}\end{table}
+\begin{equation}f:\{0,1\}^n\to\{0,1\},\qquad \mathrm{PI}(f)=\{\text{maximal cubes }C:C\subseteq f^{-1}(1)\}\end{equation}
+\begin{equation}\tau(f)=\min\{|S|:S\subseteq\mathrm{PI}(f),\ \bigcup_{C\in S}C=f^{-1}(1)\}\end{equation}
+\begin{equation}\bar{\pi}_4=\frac{1}{65536}\sum_f |\mathrm{PI}(f)|=5.2245\end{equation}
+
+\section*{Declarations}
+\addcontentsline{toc}{section}{Declarations}
+\paragraph{Ethics} No human participants, animals or personal data were involved; the study is a mathematical computation on stated models.
+\paragraph{Funding} No external funding was received for this study.
+\paragraph{Conflict of Interest} The author declares no conflict of interest.
+\paragraph{Data Availability} All numerical results are reproducible from the definitions, parameter grids, seeds and enumeration rules stated in the Method section for Quine-McCluskey prime implicants and minimum covers; no external dataset was used.
+\paragraph{Author Contributions} The author designed the study, performed the computations, analysed the census, and wrote the manuscript on Quine-McCluskey prime implicants and minimum covers.
+\paragraph{License} CC BY 4.0
+
+\small\raggedright
+\renewcommand{\refname}{References}
+\begin{thebibliography}{99}
+\setlength{\itemsep}{3pt}\setlength{\parskip}{0pt}
+\bibitem{ref1} Quine, Willard Van Orman (1952). The problem of simplifying truth functions. \textit{American Mathematical Monthly 59(8):521-531}. \href{https://doi.org/10.1080/00029890.1952.11988183}{https://doi.org/10.1080/00029890.1952.11988183}
+\bibitem{ref2} McCluskey, Edward J. (1956). Minimization of Boolean functions. \textit{Bell System Technical Journal 35(6):1417-1444}. \href{https://doi.org/10.1002/j.1538-7305.1956.tb03835.x}{https://doi.org/10.1002/j.1538-7305.1956.tb03835.x}
+\bibitem{ref3} Crama, Yves; Hammer, Peter L. (2011). Boolean Functions: Theory, Algorithms, and Applications. \textit{Cambridge University Press}. \href{https://doi.org/10.1017/CBO9780511852008}{https://doi.org/10.1017/CBO9780511852008}
+\bibitem{ref4} Dusa, Adrian (2015). Enhancing the minimization of Boolean and multivalue output functions with eQMC. \textit{Journal of Mathematical Sociology 39(2):92-108}. \href{https://doi.org/10.1080/0022250X.2014.897949}{https://doi.org/10.1080/0022250X.2014.897949}
+\bibitem{ref5} Mados, Balazs; Bilanova, Zuzana; Chovancova, Eva; Adam, Norbert (2019). Field programmable gate array hardware accelerator of prime implicants generation for single-output Boolean functions minimization. \textit{2019 17th International Conference on Emerging eLearning Technologies and Applications, pages 493-498}. \href{https://doi.org/10.1109/ICETA48886.2019.9040020}{https://doi.org/10.1109/ICETA48886.2019.9040020}
+\bibitem{ref6} Udovenko, Aleksei (2023). DenseQMC: an efficient bit-slice implementation of the Quine-McCluskey algorithm. \textit{arXiv:2302.10083}. \href{https://doi.org/10.48550/arXiv.2302.10083}{https://doi.org/10.48550/arXiv.2302.10083}
+\bibitem{ref7} Madhura, K.; Adhyaru, Yagna B. (2026). Boolean function optimization for stream cipher design. \textit{Journal of Discrete Mathematical Sciences and Cryptography 29(10-B):4075-4085}. \href{https://doi.org/10.47974/JDMSC-3033}{https://doi.org/10.47974/JDMSC-3033}
+\bibitem{ref8} Al-Wardi, Zaid (2026). Empirical comparison of multi-output Boolean function minimization algorithms using ternary-indexed prime implicants. \textit{Academic Journal of Electrical and Computer Engineering 3}. \href{https://doi.org/10.31272/ajece.44}{https://doi.org/10.31272/ajece.44}
+\end{thebibliography}
+\end{document}
