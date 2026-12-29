@@ -1,0 +1,277 @@
+{
+  "abstract": "The objective of this article is to audit a river water sample taken only from the bank beside a road bridge. The method uses a declared invented composite cross-section with three flow-weighted strata, exact bias arithmetic, sensitivity bounds and alternative allocations. The near-bank stratum carries 20 percent of the flow and has a mean marker concentration of 18 milligrams per litre. The mid-channel and far-bank strata carry the remaining flow and pull the true cross-section mean down to 12.2 milligrams per litre. Results show a bank-only bias of 5.8 milligrams per litre, or 47.5 percent, although thirty-six bank bottles give a narrow interval around the wrong value. Quadrupling those bottles barely changes root mean square error, because weighting cannot repair strata with zero inclusion probability. Bounds stay wide unless strong assumptions are imposed on the unsampled water. A stratified design with the same thirty-six bottles is centred on the cross-section mean and has a standard error near 0.48 milligrams per litre. The conclusion is that one bank is not the river. Honest reporting must name the sampled stratum, state the missing flow share and either sample every stratum or present bounds instead of a single river mean.",
+  "article_type": "theoretical",
+  "author": "Paulo Sérgio de Andrade",
+  "classification": [
+    "Mathematics"
+  ],
+  "declarations": {
+    "ai_use": "AI assistance was used in drafting and checking this article; the author reviewed the content and takes responsibility for it.",
+    "author_contributions": "The author conceived the analysis, performed all calculations, wrote the article and approved the final version.",
+    "conflict_of_interest": "The author declares no conflict of interest.",
+    "data_availability": "All composite inputs, tables, equations and recomputations are stated in full in the article; cited sources are publicly available.",
+    "ethics": "No human participants, animals or personal data were involved; the river, bridge, strata, concentrations, flow shares and costs are a declared invented composite teaching scenario created for this analysis.",
+    "funding": "No external funding was received for this article.",
+    "license": "This article is published under the CC BY 4.0 license."
+  },
+  "discipline": "Mathematics",
+  "equations": [
+    "mu = 0.20(18.0) + 0.50(10.0) + 0.30(12.0) = 12.2 mg/L",
+    "bias = (1 - 0.20)(18.0 - 10.75) = 0.80(7.25) = 5.8 mg/L",
+    "SE_bank = 3.6/sqrt(36) = 0.60 mg/L; 95% interval = 18.0 +/- 1.96(0.60) = [16.82, 19.18]",
+    "bounds = 0.20(18.0) + 0.80[4, 24] = [6.8, 22.8] mg/L",
+    "MSE_bank = 5.8^2 + 0.60^2 = 34.00; RMSE_bank = 5.83 mg/L",
+    "Var_stratified = sum_h w_h^2 s_h^2/n_h = 0.2345; SE_stratified = 0.48 mg/L"
+  ],
+  "journal": "Dragonfly Journal of Mathematics",
+  "keywords": [
+    "river sampling",
+    "cross-section weighting",
+    "sampling bias",
+    "survey statistics",
+    "missing strata",
+    "sensitivity bounds"
+  ],
+  "language": "en",
+  "orcid": "0009-0007-6299-2008",
+  "published_at": "2026-12-29T01:38:34Z",
+  "references": [
+    {
+      "authors": "Brasil. Ministério da Educação",
+      "database": "mec",
+      "source": "Ministério da Educação",
+      "source_site": "https://www.gov.br/mec/",
+      "title": "Base Nacional Comum Curricular",
+      "url": "https://www.gov.br/mec/",
+      "year": 2018
+    },
+    {
+      "authors": "Cochran, W. G.",
+      "database": "wiley",
+      "source": "Wiley",
+      "source_site": "https://www.wiley.com/",
+      "title": "Sampling Techniques",
+      "url": "https://www.wiley.com/",
+      "year": 1977
+    },
+    {
+      "authors": "Lohr, S. L.",
+      "database": "taylor francis",
+      "source": "Taylor & Francis",
+      "source_site": "https://www.taylorfrancis.com/",
+      "title": "Sampling: Design and Analysis",
+      "url": "https://doi.org/10.1201/9780429298899",
+      "year": 2021
+    },
+    {
+      "authors": "Särndal, C.-E.; Swensson, B.; Wretman, J.",
+      "database": "springer",
+      "source": "Springer",
+      "source_site": "https://link.springer.com/",
+      "title": "Model Assisted Survey Sampling",
+      "url": "https://doi.org/10.1007/978-1-4612-4378-6",
+      "year": 1992
+    },
+    {
+      "authors": "Groves, R. M.; Fowler, F. J.; Couper, M. P.; Lepkowski, J. M.; Singer, E.; Tourangeau, R.",
+      "database": "wiley",
+      "source": "Wiley",
+      "source_site": "https://www.wiley.com/",
+      "title": "Survey Methodology",
+      "url": "https://www.wiley.com/",
+      "year": 2009
+    },
+    {
+      "authors": "Kish, L.",
+      "database": "wiley",
+      "source": "Wiley",
+      "source_site": "https://www.wiley.com/",
+      "title": "Survey Sampling",
+      "url": "https://www.wiley.com/",
+      "year": 1965
+    },
+    {
+      "authors": "Deville, J.-C.; Särndal, C.-E.",
+      "database": "taylor francis",
+      "source": "Journal of the American Statistical Association",
+      "source_site": "https://www.tandfonline.com/",
+      "title": "Calibration Estimators in Survey Sampling",
+      "url": "https://doi.org/10.1080/01621459.1992.10475217",
+      "year": 1992
+    },
+    {
+      "authors": "Little, R. J. A.; Rubin, D. B.",
+      "database": "wiley",
+      "source": "Wiley",
+      "source_site": "https://onlinelibrary.wiley.com/",
+      "title": "Statistical Analysis with Missing Data",
+      "url": "https://doi.org/10.1002/9781119482260",
+      "year": 2019
+    },
+    {
+      "authors": "Meng, X.-L.",
+      "database": "project euclid",
+      "source": "The Annals of Applied Statistics",
+      "source_site": "https://projecteuclid.org/",
+      "title": "Statistical Paradises and Paradoxes in Big Data (I): Law of Large Populations, Big Data Paradox, and the 2016 US Presidential Election",
+      "url": "https://doi.org/10.1214/18-AOAS1161SF",
+      "year": 2018
+    },
+    {
+      "authors": "Särndal, C.-E.; Lundström, S.",
+      "database": "wiley",
+      "source": "Wiley",
+      "source_site": "https://onlinelibrary.wiley.com/",
+      "title": "Estimation in Surveys with Nonresponse",
+      "url": "https://doi.org/10.1002/0470011351",
+      "year": 2005
+    },
+    {
+      "authors": "Valliant, R.; Dever, J. A.",
+      "database": "stata press",
+      "source": "Stata Press",
+      "source_site": "https://www.stata.com/",
+      "title": "Survey Weights: A Step-by-Step Guide to Calculation",
+      "url": "https://www.stata.com/bookstore/survey-weights/",
+      "year": 2018
+    },
+    {
+      "authors": "OECD",
+      "database": "oecd",
+      "source": "OECD Publishing",
+      "source_site": "https://www.oecd.org/",
+      "title": "PISA 2022 Assessment and Analytical Framework",
+      "url": "https://doi.org/10.1787/dfe0bf9c-en",
+      "year": 2023
+    }
+  ],
+  "sections": [
+    {
+      "title": "Introduction",
+      "text": "A bottle lowered from a bridge railing is easy to collect. The sampler stays dry, the road is close, and the bottle fills in seconds. Repeating that gesture thirty-six times produces a tidy column of numbers. A mean, a standard deviation and a confidence interval can all be computed. The difficult question is not how to average those bottles. The difficult question is what quantity the average estimates.\n\nThat question matters whenever a convenient location stands in for a larger whole. A river cross-section is not uniform from bank to bank. Current speed changes with depth and distance from the edges. A drain, a tributary or a shaded eddy can affect one side more than the other. Water near the accessible bank may therefore differ from water in mid-channel. It may also differ from water near the opposite bank. Convenience selects a stratum, even when nobody uses that word.\n\nBrazilian secondary mathematics explicitly asks students to inspect statistical samples for inadequacies. Skill EM13MAT102 concerns tables, graphs and samples that can induce mistaken interpretations [1]. A bridge-side river sample is a clean example of that danger. The arithmetic can be flawless while the target is wrong. Students often meet bias as a vague warning about unfair samples. This article turns the warning into exact numbers that can be checked line by line.\n\nThe problem has three linked parts. First, the estimand must be named before any estimator is praised. A near-bank mean and a flow-weighted cross-section mean are different quantities. Second, precision inside the sampled stratum must not be confused with accuracy for the whole river. Third, adjustment methods need observed information from every part of the target. Weighting formulas cannot manufacture observations that were never taken [2][3].\n\nA common reply is to collect more bottles from the same bank. That reply reduces random variation around the bank mean. It does nothing to the gap between the bank mean and the river mean. Another reply is to apply weights after collection. Weights can rebalance observed groups when their population shares are known. They cannot rebalance a group whose inclusion probability was zero. A third reply is to assume that unsampled water resembles sampled water. That assumption may sometimes be defensible, but it is an assumption. It should be priced openly through sensitivity bounds.\n\nThis article asks a precise question. How large can the error be when only the bridge-side bank is sampled? It also asks what extra information would make the answer honest. The setting is a declared invented composite, not a field measurement. Every input is stated, so every result can be recomputed with school algebra. The contribution is a novel audit that separates three ideas often merged in reports. Those ideas are sampling error, coverage bias and assumption-driven bounds. The audit extends the usual classroom warning with a decision threshold, cost comparison and clustered replicates.\n\nThe headline result is stark. The bank mean is 18.0 milligrams per litre. The flow-weighted river mean is 12.2 milligrams per litre. The difference is 5.8 milligrams per litre. Relative to the river mean, the overstatement is 47.5 percent. Yet the bank sample looks precise. Its standard error is only 0.60 milligrams per litre. A conventional interval sits far above the true cross-section value. Precision has been purchased for the wrong target.\n\nThe rest of the article proceeds in four moves. The theoretical background defines strata, inclusion probabilities, calibration and missing strata. The approach states the composite river, the audit criteria and the calculations. The development compares bank-only sampling with bounds and stratified alternatives. The conclusion gives a reporting rule for any sample taken from one convenient edge. Readers who only need the practical lesson can keep one sentence in mind. Name the water you sampled before naming the river you claim to describe.\n\nA bridge also creates a psychological frame. The sampler sees fast water below the railing and imagines the whole channel. Vision fills the missing strata with the visible edge. Numbers then appear to confirm that impression. The audit resists that visual shortcut by assigning each stratum a share. Once shares are written down, the missing 80 percent cannot hide. A table of shares is therefore a moral device as much as a mathematical one. It forces the report to show who was left out.\n\nThe same shortcut appears in many everyday statistics. A shop asks customers at the counter and calls them the market. A platform surveys active users and calls them the public. A school polls students present on Friday and calls them the cohort. Each frame is convenient, visible and incomplete. The river version is unusually transparent because flow shares can be measured. That transparency lets students see the exact cost of a convenient frame."
+    },
+    {
+      "title": "Theoretical Background",
+      "text": "Survey statistics begins with a target population and a frame. The frame is the set of units that can possibly be selected. Units outside the frame have no chance to appear, however large the sample becomes. Classical sampling theory therefore treats coverage as a design property, not as a cosmetic detail [4]. In the river setting, the target is a flow-weighted cross-section at one bridge. The frame created by standing on that bridge covers only near-bank water. Mid-channel and far-bank water are outside the frame.\n\nStratification divides a population into groups before selection. Each stratum receives its own sample, and stratum means are combined with known shares. The combined estimator is a weighted average of observed stratum means [2][3]. Its virtue is not the weighting symbol itself. Its virtue is that every stratum with positive share contributes data. If a stratum is missing, the weighted average has an empty term. Replacing that term by the observed stratum mean is an imputation choice.\n\nInclusion probability makes the point exact. In a probability design, each unit has a known positive chance of selection. Base weights are reciprocals of those chances [4]. A unit with probability zero would require an infinite weight. No finite adjustment can represent it from other units alone. This is why coverage error differs from ordinary nonresponse. A nonrespondent was selected but did not answer. An uncovered stratum was never eligible to answer.\n\nSurvey methodology separates coverage, sampling, nonresponse and measurement errors. Each error source has different remedies and different diagnostics [5]. More interviews can reduce sampling variance. Better instruments can reduce measurement error. Neither remedy repairs a frame that excludes part of the target. Kish likewise warns that a sample must be judged against the population it claims to represent [6]. A large sample from the wrong place remains a sample from the wrong place.\n\nCalibration adjusts weights so weighted sample totals match known population totals. Deville and Sarndal gave this idea a rigorous estimator framework [7]. Calibration is powerful when the calibration variables explain the outcome. It still operates on observed units. If all observed bottles come from one bank, calibrating their weights to total flow only rescales those bottles. Their weighted mean remains the bank mean. Matching a total is not the same as observing a missing stratum.\n\nMissing-data theory adds a useful vocabulary. Data can be missing completely at random, missing at random given observed variables, or missing not at random [8]. Bank-only sampling is stronger than ordinary missingness. The missing strata are missing by design, with probability one. Their values may be related to location, current and nearby inputs. Location is exactly the variable that determined observation. An assumption that missing water equals observed water is therefore substantive, not automatic.\n\nMeng formalised a related warning for large nonprobability datasets. Error can be decomposed into data quality, data quantity and problem difficulty [9]. Quantity alone does not guarantee accuracy when selection is correlated with the outcome. The river example is small, but the algebra is the same. Thirty-six bottles reduce the quantity term for the bank. They leave the quality term untouched. One hundred forty-four bottles do the same, only more expensively.\n\nBounds offer an honest alternative when identification fails. Instead of pretending that unsampled strata are known, the analyst states a plausible range for them. The overall mean is then reported as an interval implied by that range. Narrower bounds require stronger assumptions. A claim that unsampled water lies between 8 and 16 milligrams per litre is weaker than equality with the bank. It still excludes many possibilities, so it must be justified. Bounds make the price of ignorance visible.\n\nThe flow-weighted mean also deserves care. A cross-section mean can weight by area, volume or discharge. Those targets need not agree. For a pollutant load question, discharge weighting is natural because faster water carries more mass per unit time. For a habitat question, area weighting might be preferred. The audit uses discharge shares throughout. Changing the estimand would change the shares, but not the coverage lesson. Any positive share assigned to unsampled water creates the same identification problem.\n\nVariance formulas answer a narrower question than many reports admit. A standard error describes variation under repeated sampling from the same design. It does not include bias from excluded strata unless that bias is modelled. Mean square error combines both pieces. It equals squared bias plus variance. When bias is several times larger than the standard error, variance reduction has little value. That comparison is the mathematical heart of the audit.\n\nFinally, clustering can make even the bank interval too optimistic. Bottles taken on the same morning may share weather, flow and upstream conditions. Positive intracluster correlation reduces the effective sample size. The nominal count of bottles then overstates independent information. This effect is secondary here because coverage bias already dominates. It still matters for honest reporting. A design can be biased for the river and overconfident about the bank at the same time.\n\nDesign-based and model-based reasoning answer different questions here. Design-based inference asks what repeated sampling from a stated design would produce. Model-based inference asks what a model for unsampled values would imply. Bank-only data support design-based statements about the bank. Statements about the river require a model linking strata. That model may use distance, depth, flow or nearby land use. Its predictions should carry model uncertainty, not only sampling error. Mixing the two logics produces intervals that look design-based but rest on hidden models [4][8].\n\nAuxiliary information can help when it is measured for every stratum. Flow share is one such variable in this audit. Depth profiles, velocity readings and tributary locations could be others. A regression model could predict concentration from those variables. Calibration could then use their known totals [7]. The crucial condition remains observation across the range of the auxiliaries. A model fitted only at the bank must extrapolate to mid-channel. Extrapolation is where apparently technical adjustments become substantive claims."
+    },
+    {
+      "title": "Approach",
+      "text": "The study is a declared invented composite teaching scenario. No river was visited and no bottle was analysed. The composite was built so that the true answer is known. Knowing the truth allows bias to be measured rather than guessed. All concentrations refer to a generic marker in milligrams per litre. The marker could represent a dissolved substance, but no chemical claim is made.\n\nThe cross-section has three strata. The near-bank stratum beside the road bridge carries 20 percent of discharge. Its mean concentration is 18.0 and its standard deviation is 3.6. The mid-channel stratum carries 50 percent of discharge. Its mean is 10.0 and its standard deviation is 2.5. The far-bank stratum carries 30 percent of discharge. Its mean is 12.0 and its standard deviation is 3.0. These six numbers and three shares define the audit population.\n\nThe first procedure imitates convenience sampling. Thirty-six bottles are taken from the near bank only. Their sample mean is set equal to the stratum mean, 18.0. Their sample standard deviation is set equal to 3.6. This choice removes luck from the comparison. Any error that remains is structural, not a random accident. The standard error and normal interval are computed in the usual way.\n\nThe second procedure quadruples the bank sample to one hundred forty-four bottles. The mean and standard deviation stay unchanged. This step tests whether quantity repairs coverage. Mean square error is compared before and after quadrupling. Root mean square error is also reported because it uses concentration units. A percentage improvement shows how little the extra bottles buy.\n\nThe third procedure reports bounds instead of a point estimate. The unsampled strata together carry 80 percent of flow. Their combined mean is allowed to vary over stated ranges. A wide range from 4 to 24 shows near-ignorance. A narrower range from 8 to 16 shows a moderate assumption. A monotonicity range from 0 to 18 assumes the bank is the most concentrated stratum. Each range is converted into bounds for the river mean.\n\nSensitivity analysis then varies one assumption at a time. The ratio of unsampled mean to bank mean is varied. The difference between bank and unsampled means is varied. The near-bank flow share is varied while stratum means stay fixed. A decision threshold of 13 milligrams per litre is imposed. The audit asks how different unsampled water must be for the river to meet that threshold. This turns an abstract bias into a management-relevant number.\n\nAlternative designs use the same bottle count more wisely. Proportional allocation assigns bottles according to flow shares. Neyman allocation also uses stratum standard deviations. An equal split gives twelve bottles per stratum. Stratified variance is computed from shares, standard deviations and allocations. These designs are centred on the river mean by construction. Their standard errors can therefore be compared with bank-only root mean square error.\n\nCost is introduced through a simple budget. A bank bottle costs one unit. A mid-channel or far-bank bottle costs three units, reflecting boat or cable access. The budget is seventy-two units. One option buys seventy-two bank bottles. Another buys twelve near-bank, ten mid-channel and ten far-bank bottles. The comparison prevents a lazy conclusion that access is free. Even with triple cost, covering every stratum can win by a wide margin.\n\nSelection criteria for the audit are explicit. Inclusion requires a positive flow share and a stated stratum mean. Exclusion applies to any claim that needs unobserved values without an assumption. The protocol is deterministic arithmetic, not simulation. No random seed can hide a mistake. Each result is derived from the tabled inputs by a short formula. Readers can audit the analysis with a hand calculator.\n\nTwo references guide the adjustment discussion. Sarndal and Lundstrom treat estimation when part of the intended sample does not respond [10]. Valliant and Dever explain base weights, nonresponse adjustments and calibration steps [11]. The PISA framework is used only as a reminder that statistical literacy includes judging data quality [12]. None of these sources supplies the composite numbers. They supply the concepts used to interpret those numbers.\n\nThe analysis compares five quantities for each design. They are target, centre, standard error, bias and root mean square error. Bounds are judged by width and by whether they contain the threshold. Reporting quality is judged by whether a reader can tell what was sampled. A design that is precise but mislabelled fails the audit. A wider interval that names its assumptions can pass.\n\nTwo arithmetic checks guard against slips. First, the three flow shares sum to one. Second, the weighted stratum contributions sum to the stated river mean. Bias is computed in two independent ways. It is the estimate minus the truth, 18.0 minus 12.2. It is also missing share times stratum gap, 0.80 times 7.25. Both routes give 5.8. Bounds are checked by substituting each endpoint into the weighted mean. Allocation variances are checked term by term for each stratum.\n\nRounding follows a simple rule. Inputs keep one decimal place because they were invented at that precision. Derived means keep two decimal places when a threshold comparison needs them. Percentages keep one decimal place. Standard errors keep two decimal places. No result depends on hidden digits. A reader who rounds earlier may obtain 12.2, 5.8 and 47.5 percent by the same route. Reproducibility here means pencil reproducibility, not software dependence."
+    },
+    {
+      "title": "Development and Discussion",
+      "text": "The true flow-weighted mean is obtained by weighting each stratum mean by its discharge share. The near bank contributes 0.20 times 18.0, which is 3.6. Mid-channel contributes 0.50 times 10.0, which is 5.0. The far bank contributes 0.30 times 12.0, which is 3.6. The sum is 12.2 milligrams per litre. This is the quantity a report would mean by the river mean at the bridge. It is not close to the bank mean, because the bank carries only one fifth of the flow.\n\nThe unsampled water has a combined mean of 10.75 milligrams per litre. That value comes from dividing the unsampled contribution, 8.6, by its flow share, 0.80. The bank exceeds unsampled water by 7.25 milligrams per litre. Eighty percent of that gap becomes bias in the river estimate. The product is 5.8 milligrams per litre. This formula is worth memorising. Bias equals the missing share multiplied by the gap between observed and missing means.\n\nRelative bias makes the distortion easier to communicate. Dividing 5.8 by the true mean 12.2 gives 0.475. The bank-only estimate overstates the river mean by 47.5 percent. A manager reading 18.0 would imagine a much dirtier river. A student checking only the averaging step would find no arithmetic error. The error entered earlier, when the sampling frame was chosen. That is exactly the kind of inadequacy EM13MAT102 asks students to detect [1].\n\nThe bank sample nevertheless looks reassuring. With thirty-six bottles and standard deviation 3.6, the standard error is 0.60. A normal 95 percent interval runs from 16.82 to 19.18. The interval is narrow, symmetric and professionally formatted. It also excludes the true river mean by a wide margin. The truth lies 9.67 standard errors below the estimate. Such an interval is valid for repeated bank sampling. It is invalid as a statement about the whole cross-section.\n\nQuadrupling the bank sample sharpens the wrong answer. With one hundred forty-four bottles, the standard error falls to 0.30. The interval becomes 17.41 to 18.59. Bias remains 5.8, because the frame has not changed. Mean square error falls only from 34.00 to 33.73. Root mean square error falls from 5.83 to 5.81. The improvement is about 0.4 percent for four times the bottles. Quantity has been spent where the problem was quality [9].\n\nThis result exposes a common reporting trap. A smaller standard error is often read as a better study. Here it signals a more precise estimate of a narrower target. If the target label stays as the river, the study has barely improved. If the label changes to near-bank water, the larger sample is genuinely useful. Honest labelling can rescue the data. It cannot rescue the original claim.\n\nWeighting the bank bottles does not change their mean. Suppose each bottle receives a calibration weight so weights sum to total flow. The weighted average still averages only values near 18.0. Normalised weights sum to one, so the result remains the bank mean [7][11]. Post-stratification would need a mean for each stratum. Two of those means are missing. Substituting 18.0 for both is not weighting. It is an equality assumption disguised as arithmetic.\n\nBounds state that assumption openly. If unsampled water could range from 4 to 24, the river mean could range from 6.8 to 22.8. The width is 16.0 milligrams per litre. That interval contains the truth and almost every decision. It is honest but not useful for choosing an action. Its width is the price of sampling only 20 percent of the flow. No formula can shrink it without extra information.\n\nA moderate assumption narrows the bounds. If unsampled water lies between 8 and 16, the river mean lies between 10.0 and 16.4. The width is 6.4, still larger than the bank interval. The truth, 12.2, lies inside. So does the decision threshold of 13. A report using these bounds could not declare compliance or violation. It could only say that the bank data are compatible with both. That restraint is scientifically correct.\n\nMonotonicity alone is weaker than it sounds. Assume the accessible bank is the most concentrated stratum. Unsampled water then lies between 0 and 18. The river mean lies between 3.6 and 18.0. The upper bound merely repeats the bank mean. The lower bound is too low to guide action. Knowing the direction of bias does not reveal its size. Directional comfort should not be sold as estimation.\n\nRatio sensitivity gives a compact language for assumptions. Let r be the unsampled mean divided by the bank mean. The river mean equals 18 times the quantity 0.20 plus 0.80r. If r is 0.50, the river mean is 10.8. If r is 0.80, the river mean is 15.12. If r is 1.00, the river mean is 18.0. The composite truth corresponds to r near 0.597. A claim that the river mean is near 18 therefore claims r near one. That claim needs evidence from the unsampled strata.\n\nDifference sensitivity is even more direct. Let d be the bank mean minus the unsampled mean. The river mean equals 18 minus 0.80d. To bring the river mean down to the threshold 13, d must be at least 6.25. In words, unsampled water must average no more than 11.75. The composite unsampled mean is 10.75, so the river actually meets the threshold. The bank-only report would declare a violation. This is a false alarm created entirely by coverage.\n\nThe false alarm matters because decisions have costs. A false violation can trigger inspections, restrictions or public alarm. A false compliance would be equally serious in the opposite configuration. If the accessible bank were cleaner than the rest, the same design would understate the river. The sign of bias depends on local geography. The existence of bias depends only on missing share and stratum differences. Convenience sampling is a gamble on geography.\n\nFlow-share uncertainty adds another layer. Suppose the near-bank share is not exactly 20 percent. Keep the stratum means fixed and keep the mid-to-far ratio fixed. If the near share is 10 percent, the river mean is 11.48. If it is 30 percent, the river mean is 12.93. Even a large share error moves the truth by less than the bank bias. Measuring flow shares is valuable, but it cannot replace sampling the strata. Shares tell how much each stratum matters. Bottles tell what each stratum contains.\n\nStratified sampling with thirty-six bottles performs far better. Proportional allocation gives about seven near-bank, eighteen mid-channel and eleven far-bank bottles. Its variance is 0.2345, so its standard error is 0.48. The estimator is centred on 12.2. Its root mean square error is therefore about 0.48, not 5.83. The same bottle count produces a twelvefold improvement in accuracy. The improvement comes from coverage, not from clever mathematics after collection [2][3].\n\nNeyman allocation improves precision slightly. It assigns nine, sixteen and eleven bottles to the three strata. Variance falls to 0.2289 and standard error to 0.48 after rounding. Equal allocation assigns twelve bottles to each stratum. Its standard error is 0.49. These differences are small compared with the coverage effect. Allocation optimisation is a refinement. Covering every stratum is the decisive step.\n\nCost does not overturn the conclusion. With a budget of seventy-two units, bank-only sampling buys seventy-two bottles. Its standard error is 0.42, but root mean square error remains 5.82. A stratified option buys twelve near-bank, ten mid-channel and ten far-bank bottles. Boat access makes those bottles cost three units each. Total cost is still seventy-two units. Its standard error is 0.53 and it is centred on the river mean. Paying triple for access is worthwhile when the alternative is missing 80 percent of flow.\n\nClustering weakens the bank interval further. Imagine thirty-six bottles collected as six bottles on each of six mornings. With intracluster correlation 0.30, the design effect is 2.5. Effective sample size falls to 14.4 bottles. The bank standard error rises from 0.60 to 0.95. The interval widens to roughly 16.14 to 19.86. It still excludes the river mean. Clustering is therefore not the main villain. It merely removes some false confidence from an already biased design.\n\nA better field protocol is easy to state. Divide the cross-section into strata before sampling. Measure or estimate discharge shares for those strata. Allocate bottles to every stratum with positive share. Record depth, time and position for each bottle. Report stratum means beside the weighted river mean. If access fails for a stratum, report bounds and name the missing share. Do not silently replace the river with the bank.\n\nThe same protocol translates to classroom surveys. A class that interviews only students near the door has a frame problem. A school that surveys only third-year students cannot describe the whole school without assumptions. A gym that asks only morning users cannot describe evening users. The river is a physical version of those social examples. Water strata make the missing share measurable through flow. That measurability is why the example teaches so well.\n\nSeveral limitations should be kept in view. The composite strata are invented, so the exact bias is illustrative. Real rivers vary over time, depth and weather. Marker concentration may correlate with flow within a stratum. Discharge shares may shift during a storm. Laboratory error and bottle contamination are ignored. None of these limitations weakens the central identity. Missing share times stratum gap equals bias, whatever the field details.\n\nThe audit also does not claim that bank samples are useless. A bank sample can monitor near-bank exposure. It can detect a local drain or protect swimmers at that edge. It can serve as one stratum in a larger design. The failure occurs only when its label expands beyond its frame. Good statistics often begins by shrinking a claim to match the evidence. That shrinkage is not defeat. It is accuracy about what was measured.\n\nFor teaching, the numbers offer a sequence of checks. Students can compute the weighted mean from three strata. They can derive bias from missing share and gap. They can compare interval width with bias size. They can test how bounds change under assumptions. They can allocate thirty-six bottles in competing ways. Each step uses accessible arithmetic. Together, the steps show why sample design precedes data analysis [4][5][6].\n\nFor reporting, a minimum disclosure follows. State the sampled stratum and its flow share. State which strata were not sampled. State whether the headline number is a stratum mean, a weighted mean or a bound. State the assumption used for any unsampled stratum. State cost or access constraints that shaped the design. With those five disclosures, readers can judge the claim. Without them, a narrow interval can mislead more than no interval at all.\n\nA pilot study could estimate the stratum gap before committing the full budget. Even three bottles from each unsampled stratum would reveal whether equality is plausible. Those pilot bottles would not give a precise river mean. They would test the assumption on which bank-only reporting rests. In the composite, pilot means near 10 and 12 would immediately warn against 18. The warning would arrive before hundreds of bank bottles were collected. Sequential design therefore beats fixed convenience sampling. Spend early effort on coverage, then refine precision inside covered strata.\n\nTime sampling raises a parallel issue. Bottles taken only on dry weekday mornings miss storm flow and weekend discharges. A cross-section design can still have a time frame problem. The audit fixes one occasion to isolate spatial coverage. A full monitoring programme would stratify by season and flow regime as well. Each added dimension multiplies the strata that need coverage. The reporting rule scales with that complexity. Name every dimension along which selection was restricted.\n\nThe threshold example also shows why bounds belong in decisions. A bound from 10.0 to 16.4 crosses the limit of 13. That crossing is information, not failure. It tells the manager that current evidence cannot settle compliance. The next action should buy information about unsampled water. More bank bottles would narrow an interval that already excludes the truth. Decision theory and sampling theory point the same way. Reduce the uncertainty that can change the decision."
+    },
+    {
+      "title": "Conclusion",
+      "text": "The objective was to audit a river water sample taken only from the bank beside a road bridge. The method used a declared invented composite cross-section with three flow-weighted strata. Exact bias arithmetic, sensitivity bounds and alternative allocations supplied the evidence. The near-bank stratum carried 20 percent of the flow. Its mean marker concentration was 18 milligrams per litre. Mid-channel and far-bank water pulled the true cross-section mean to 12.2 milligrams per litre.\n\nThe bank-only bias reached 5.8 milligrams per litre in this composite. That bias equals 47.5 percent of the river mean. Thirty-six bank bottles produced a narrow interval around the wrong value. Quadrupling those bottles barely changed root mean square error. Weighting could not repair strata with zero inclusion probability. Bounds stayed wide unless strong assumptions were imposed on unsampled water. A stratified design with the same thirty-six bottles was centred on the cross-section mean. Its standard error was near 0.48 milligrams per litre.\n\nOne bank, in short, is not the river. Honest reporting must name the sampled stratum. It must state the missing flow share. It must either sample every stratum or present bounds. A single river mean needs evidence from the whole cross-section. Precision inside one stratum cannot substitute for coverage of the others [3][9].\n\nThe practical rule is short enough for a field notebook. Label the water you sampled. Weight only what you observed. Bound what you did not observe. Spend the next bottle where ignorance is largest, not where access is easiest. That rule protects managers from false alarms. It protects students from mistaking arithmetic for representativeness. It also protects good bank data from being discredited by an inflated claim.\n\nA bridge remains a useful place to begin. It offers access, safety and a fixed landmark. The mistake is to stop at the railing and call the result the river. Cross the section, or narrow the claim. Those are the two honest options.\n\nFor a teacher, the example fits one lesson and one homework. The lesson can compute the weighted mean and expose the bias. The homework can vary shares, gaps and allocations. Students who change the near-bank share will see bias shrink as coverage grows. Students who change the stratum gap will see bias grow with heterogeneity. Both experiments teach the same identity from opposite sides. Neither requires advanced software or a real river. A calculator, a table and honest labels are enough.\n\nFor a field team, the example fits one page of a sampling plan. Draw the cross-section before choosing bottle positions. Write the flow share beside each stratum. Mark which strata the budget will actually reach. If a stratum cannot be reached, write the bound that will be reported instead. That single page prevents the most expensive error in the audit. It prevents precise measurement of the wrong water.\n\nThe wider lesson extends beyond rivers. Every statistic has a frame, whether or not the frame is disclosed. Convenience frames are not automatically worthless. They become misleading when their labels claim a larger population. The remedy is rarely a more complicated estimator. Usually the remedy is broader coverage or a narrower claim. Mathematics can price the gap between frame and target. It cannot abolish that gap by notation alone.\n\nOne final check can be applied to any similar report. Ask what share of the target had a chance to be observed. Ask how different the unobserved share could plausibly be. Multiply those two answers before trusting the headline mean. If the product rivals the reported effect, coverage is the story. In this composite the product was 5.8 milligrams per litre. That number dwarfed the standard error and reversed the threshold decision. A reader equipped with that check needs no advanced theory. The check turns a vague suspicion about convenience sampling into arithmetic. It also tells the sampler exactly where the next bottle belongs. Put it in the water that has not yet spoken. That single placement decision can matter more than every later formula combined. Coverage first, precision second, labels always honest."
+    }
+  ],
+  "slug": "river-bank-only-sample-cross-section-weighting-bounds-audit-mathematics",
+  "tables": [
+    {
+      "caption": "Declared invented composite river cross-section inputs by stratum.",
+      "rows": [
+        [
+          "Stratum",
+          "Flow share",
+          "Mean mg/L",
+          "Standard deviation mg/L",
+          "Sampled by bank design"
+        ],
+        [
+          "Near bank beside bridge",
+          "0.20",
+          "18.0",
+          "3.6",
+          "Yes"
+        ],
+        [
+          "Mid-channel",
+          "0.50",
+          "10.0",
+          "2.5",
+          "No"
+        ],
+        [
+          "Far bank",
+          "0.30",
+          "12.0",
+          "3.0",
+          "No"
+        ],
+        [
+          "Flow-weighted cross-section",
+          "1.00",
+          "12.2",
+          "not applicable",
+          "Target"
+        ]
+      ],
+      "source": "Invented composite teaching scenario stated in this article."
+    },
+    {
+      "caption": "Design comparison for the composite river mean of 12.2 milligrams per litre.",
+      "rows": [
+        [
+          "Design",
+          "Bottles or budget",
+          "Centre mg/L",
+          "Standard error mg/L",
+          "Bias mg/L",
+          "RMSE mg/L"
+        ],
+        [
+          "Bank only",
+          "36 bottles",
+          "18.0",
+          "0.60",
+          "5.8",
+          "5.83"
+        ],
+        [
+          "Bank only quadrupled",
+          "144 bottles",
+          "18.0",
+          "0.30",
+          "5.8",
+          "5.81"
+        ],
+        [
+          "Stratified proportional",
+          "7/18/11 bottles",
+          "12.2",
+          "0.48",
+          "0",
+          "0.48"
+        ],
+        [
+          "Stratified Neyman",
+          "9/16/11 bottles",
+          "12.2",
+          "0.48",
+          "0",
+          "0.48"
+        ],
+        [
+          "Bank only by budget",
+          "72 cost units",
+          "18.0",
+          "0.42",
+          "5.8",
+          "5.82"
+        ],
+        [
+          "Stratified by budget",
+          "12/10/10, 72 units",
+          "12.2",
+          "0.53",
+          "0",
+          "0.53"
+        ]
+      ],
+      "source": "Calculations from the declared invented composite inputs in this article."
+    }
+  ],
+  "title": "One Bank Is Not the River: Cross-Section Weighting Bounds for a Bridge-Side Water Sample"
+}
