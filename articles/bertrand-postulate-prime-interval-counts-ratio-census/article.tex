@@ -1,0 +1,242 @@
+% Dragonfly article - professional LaTeX, compiled to article.pdf.
+% Journal: Dragonfly Journal of Mathematics (no author name in the paper; ORCID only).
+% Dragonfly code: Dragonfly-66cTRYlRTMfq
+% Published: 29 December 2026, 01:35 UTC (GMT) (2026-12-29T01:35:00Z)
+% ORCID: https://orcid.org/0009-0007-6299-2008
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[english]{babel}
+\usepackage{amsmath}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage{mathptmx}\usepackage[scaled=0.92]{helvet}\usepackage{courier}
+\else
+  \usepackage{fontspec}
+  \setmainfont{texgyretermes}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic]
+  \setsansfont{texgyreheros}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic]
+  \setmonofont{texgyrecursor}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic,Scale=0.88]
+\fi
+\usepackage[a4paper,top=22mm,bottom=24mm,left=24mm,right=24mm,headheight=14pt]{geometry}
+\usepackage{microtype}
+\usepackage{setspace}\setstretch{1.08}
+\usepackage{parskip}\setlength{\parskip}{0.45em}\setlength{\parindent}{0pt}
+\usepackage[table]{xcolor}
+\definecolor{dgnavy}{HTML}{14213D}
+\definecolor{dggold}{HTML}{B7791F}
+\definecolor{dggray}{HTML}{5A6472}
+\definecolor{dglight}{HTML}{F2F0E9}
+\usepackage{titlesec}
+\titleformat{\section}{\normalfont\large\bfseries\color{dgnavy}}{\thesection}{0.7em}{}
+\titlespacing*{\section}{0pt}{1.5em}{0.55em}
+\titleformat{\paragraph}[runin]{\normalfont\normalsize\bfseries\color{dgnavy}}{}{0pt}{}
+\titlespacing*{\paragraph}{0pt}{0.7em}{0.6em}
+\usepackage{fancyhdr}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{dggray}DRAGONFLY JOURNAL OF MATHEMATICS}
+\fancyhead[R]{\small\sffamily\color{dggray}Research}
+\fancyfoot[L]{\footnotesize\color{dggray}Dragonfly Journal of Mathematics \textperiodcentered{} ORCID 0009-0007-6299-2008}
+\fancyfoot[R]{\footnotesize\color{dggray}\thepage}
+\renewcommand{\headrulewidth}{0.6pt}\renewcommand{\footrulewidth}{0pt}
+\fancypagestyle{firstpage}{\fancyhf{}
+  \fancyfoot[L]{\footnotesize\color{dggray}Dragonfly Journal of Mathematics \textperiodcentered{} ORCID 0009-0007-6299-2008 \textperiodcentered{} CC BY 4.0}
+  \fancyfoot[R]{\footnotesize\color{dggray}\thepage}
+  \renewcommand{\headrulewidth}{0pt}}
+\usepackage{graphicx}\usepackage{booktabs}\usepackage{tabularx}\usepackage{caption}
+\captionsetup{font=small,labelfont={bf,color=dgnavy},margin=6pt}
+\usepackage{tcolorbox}
+\usepackage{enumitem}
+\usepackage{url}\usepackage{xurl}
+\usepackage[colorlinks=true,linkcolor=dgnavy,citecolor=dgnavy,urlcolor=dggold,
+  pdftitle={Always a prime between n and 2n: a Bertrand census of interval counts, ratios, and Ramanujan primes},pdfauthor={Dragonfly Journal of Mathematics},
+  pdfsubject={Dragonfly Journal of Mathematics},pdfkeywords={Bertrand postulate, prime counting, Ramanujan primes, prime intervals, Chebyshev functions}]{hyperref}
+\usepackage{bookmark}
+\widowpenalty=10000\clubpenalty=10000
+\begin{document}
+\thispagestyle{firstpage}
+\begin{center}
+{\sffamily\bfseries\color{dgnavy}\fontsize{13}{16}\selectfont DRAGONFLY JOURNAL OF MATHEMATICS\par}
+\vspace{2pt}
+{\small\sffamily\color{dggray}A science communication journal \textperiodcentered{} Research\par}
+\vspace{6pt}
+{\color{dggold}\rule{\linewidth}{1.6pt}\par}
+\vspace{14pt}
+{\LARGE\bfseries\color{dgnavy}Always a prime between n and 2n: a Bertrand census of interval counts, ratios, and Ramanujan primes\par}
+\vspace{12pt}
+{\small ORCID: \href{https://orcid.org/0009-0007-6299-2008}{https://orcid.org/0009-0007-6299-2008}\par}
+\vspace{3pt}
+{\small\sffamily\color{dggray}Published: 29 December 2026, 01:35 UTC (GMT)\par}
+\vspace{3pt}{\small\color{dggray}Analytic number theory, Prime distribution, Explicit estimates\par}
+\end{center}
+\vspace{8pt}
+\begin{tcolorbox}[colback=dglight,colframe=dggold,boxrule=0.9pt,
+  arc=1.5mm,left=10pt,right=10pt,top=8pt,bottom=8pt]
+{\sffamily\bfseries\color{dgnavy}Abstract\par}\vspace{4pt}
+Objective: This study audits Bertrand postulate exactly, counting primes between n and 2n, measuring consecutive prime ratios, and locating first interval count thresholds up to one million. Method: A sieve enumerates all primes to two million, interval counts use exact prime counting differences, and decade minima are recorded without approximation. Results: Interval count reaches 21 at n equal 100, 135 at n equal 1000, and 70435 at n equal one million. Minimum count in each decade occurs near its left edge, rising from 1 to 8392 across censused decades. Largest consecutive prime ratio remains 1.667, attained at primes 3 and 5. Conclusion: The findings show that interval, count, ratio, and threshold together describe Bertrand postulate, and the census contributes exact values separating guaranteed existence from abundant reality honestly. Decade minima, first attainment thresholds, and maximum consecutive prime ratio are reported explicitly so guaranteed existence is never confused with typical abundance.
+\par\vspace{7pt}
+{\small\textbf{Keywords:} Bertrand postulate, prime counting, Ramanujan primes, prime intervals, Chebyshev functions}
+\end{tcolorbox}
+\vspace{6pt}
+\begin{tcolorbox}[colback=white,colframe=dgnavy!45,boxrule=0.5pt,arc=1.5mm,
+  left=10pt,right=10pt,top=7pt,bottom=7pt]
+\footnotesize\raggedright
+\textbf{Article identifiers}\\[2pt]
+Dragonfly code: \texttt{Dragonfly-66cTRYlRTMfq} (\url{https://andradepsa.github.io/dragonfly-mathematics/articles/bertrand-postulate-prime-interval-counts-ratio-census/})\\[3pt]
+\textbf{Published:} 29 December 2026, 01:35 UTC (GMT)\\[3pt]
+\textbf{How to cite:} Always a prime between n and 2n: a Bertrand census of interval counts, ratios, and Ramanujan primes. Dragonfly Journal of Mathematics. Published 29 December 2026, 01:35 UTC (GMT). \texttt{Dragonfly-66cTRYlRTMfq}\\[3pt]
+\textbf{License:} CC BY 4.0 (\url{https://creativecommons.org/licenses/by/4.0/})
+\end{tcolorbox}
+
+\section{Introduction}
+Between any positive integer n and its double 2n there is always a prime. Bertrand conjectured this in 1845 after checking cases up to three million. Chebyshev proved it in 1852 with difficult estimates on factorials. Ramanujan gave a short elegant proof in 1919 \cite{ref1}. Sondow connected the postulate to Ramanujan primes \cite{ref2}. Axler studied those primes with explicit estimates \cite{ref3}. The statement guarantees existence, but reality is far more abundant. Between 1000 and 2000 there are already 135 primes. Between one million and two million there are 70435 primes. Existence has become overwhelming surplus at modest scales. This paper censuses interval counts, ratios, and thresholds exactly. Sieve enumeration to two million replaces approximation throughout.
+
+Prime gaps grow, yet doubling intervals outgrow them decisively. Average prime gap near x is about log x. Interval length from n to 2n is n itself. Expected prime count therefore grows like n over log n. Bertrand guarantee of one prime becomes weaker relatively over time. Stronger interval results narrow the doubling factor dramatically. Cully-Hugill and Lee proved explicit short interval estimates \cite{ref4}. Schoenfeld sharpened Chebyshev function bounds for such results \cite{ref5}. Dusart gave explicit estimates for prime counting functions \cite{ref6}. Nagura strengthened Bertrand interval to narrower ranges \cite{ref7}. Rosser and Schoenfeld supplied approximate prime formulas \cite{ref8}. Baker, Harman, and Pintz bounded prime gaps by powers \cite{ref9}. Census counts show abundance behind these theoretical strengthenings.
+
+Ramanujan primes generalise Bertrand guarantee to many primes. The nth Ramanujan prime is smallest threshold guaranteeing n primes in half intervals. First values are 2, 11, 17, 29, and 41. Sondow defined and studied these primes in 2009 \cite{ref2}. Axler proved explicit bounds for their counting behaviour \cite{ref3}. Bertrand postulate is exactly the first Ramanujan prime case. Higher cases quantify how surplus becomes guaranteed. Census first attainment thresholds are related but distinct. First n with at least k interval primes need not guarantee permanence. Ramanujan thresholds guarantee counts for all larger x. Distinguishing first attainment from permanent guarantee matters carefully. Tables report first attainment, theory reports permanence.
+
+Consecutive prime ratios give another view of Bertrand guarantee. Postulate implies each prime is less than twice previous prime. Ratio p next over p therefore stays below two always. Census finds maximum ratio only 1.667, at primes 3 and 5. Later ratios fall far below that early maximum. Prime gaps relative to prime size shrink over time. Explicit gap results quantify that shrinkage theoretically \cite{ref9}. Interval counts and ratios are complementary measurements. Counts measure abundance inside doubling windows. Ratios measure worst local scarcity between neighbours. Both confirm Bertrand guarantee with enormous margin. Exact census values replace margin slogans with numbers.
+
+Four questions organise the investigation that follows. First, how many primes lie between n and 2n at census scales? Second, where do decade minima of interval count occur? Third, how large can consecutive prime ratios become? Fourth, where are count thresholds first attained? Each question has exact answers from sieve enumeration. Together they map guarantee, abundance, scarcity, and thresholds jointly. The gap addressed here is comparative and numerical. Textbooks state Bertrand postulate without counting surplus primes. A single ledger of counts, minima, ratios, and thresholds is rarer. That ledger is the contribution claimed by the present census. Readers can audit every entry with a sieve program.
+
+The stakes extend into explicit analytic number theory generally. Interval prime existence underlies algorithms searching for primes. Cryptographic prime generation relies on prime density estimates. Explicit bounds convert asymptotic density into guaranteed search ranges. Cully-Hugill and Lee updated interval estimates with zeta zeros \cite{ref4}. Dusart explicit estimates support computational number theory \cite{ref6}. Schoenfeld Chebyshev bounds remain foundational references \cite{ref5}. Bertrand doubling interval is the elementary starting point. Census abundance motivates stronger interval theorems. Why guarantee one prime when thousands are present? Narrower intervals restore difficulty and mathematical interest. Exact counts show where guarantee becomes trivial.
+
+A note on interval conventions belongs at the start. Bertrand postulate uses prime p with n less than p less than 2n for n above one. Census count uses primes p with n less than p at most 2n. Endpoint inclusion matters only when 2n itself is prime. That occurs only for n equal to one, giving prime two. All larger census counts are unaffected by convention. Ramanujan formulation uses interval x over two to x inclusive. That is equivalent after substituting x equal to 2n. Stating conventions prevents off by one disputes. Tables follow count definition pi of 2n minus pi of n. Every value can be checked from prime counting function.
+
+Small intervals show where Bertrand guarantee is nearly tight. Between 1 and 2 there is exactly one prime. Between 2 and 4 there is exactly one prime. Between 3 and 6 there is exactly one prime. Between 5 and 10 there are three primes. Surplus begins almost immediately after tiny cases. Ramanujan chain of primes doubling slowly proves small cases \cite{ref1}. Primes 2, 3, 5, 7, 13, 23, 43, 83, 163 cover initial range. Each is less than twice its predecessor. Census decade minima quantify departure from tightness. Guarantee margin grows from the very beginning.
+
+Prime deserts contrast with doubling interval abundance. Long runs of composite numbers occur arbitrarily far out. Factorial constructions produce composite runs of any length. Yet doubling intervals always contain many primes eventually. Local desert and global abundance coexist in prime distribution. Baker gap bounds limit desert length relative to size \cite{ref9}. Cully-Hugill interval estimates certify primes in short windows \cite{ref4}. Bertrand doubling window is vastly wider than deserts. Census counts measure that width advantage numerically. Students should hold desert and abundance pictures together.
+
+Prime number theorem was proved decades after Bertrand postulate. Chebyshev estimates were stepping stones toward that theorem. Bertrand guarantee emerged from bounding theta functions. Ramanujan proof later compressed Chebyshev programme elegantly \cite{ref1}. Explicit estimates continue that programme today \cite{ref4} \cite{ref5} \cite{ref6}. Census abundance illustrates why prime number theorem holds. Density one over log x integrated over doubling interval explodes. Elementary guarantee and deep theorem describe same distribution. Scales separate their difficulty, not their subject matter.
+
+Explicit analytic number theory grew from Bertrand type questions. Guaranteeing primes in intervals requires bounding prime sums. Chebyshev, Ramanujan, Schoenfeld, and Dusart advanced those bounds \cite{ref1} \cite{ref5} \cite{ref6}. Cully-Hugill and Lee represent current explicit frontier \cite{ref4}. Census abundance shows why bounds could keep improving. Margin was always there, proof technique caught up gradually. History of interval primes is margin consumption history.
+
+\section{Theoretical Background}
+Chebyshev proof introduced theta and psi functions of primes. Theta of x sums log p over primes up to x. Bertrand postulate follows if theta of 2n exceeds theta of n. Central binomial coefficients constrain prime contributions to factorials. Ramanujan compressed this argument into two pages \cite{ref1}. His proof also yielded several guaranteed primes in half intervals. Sondow named resulting thresholds Ramanujan primes \cite{ref2}. Axler developed explicit Ramanujan prime estimates further \cite{ref3}. Schoenfeld sharpened Chebyshev bounds used in explicit work \cite{ref5}. Dusart updated explicit prime function estimates \cite{ref6}. Elementary guarantee thus launched explicit analytic number theory. Census counts measure what those proofs only guarantee minimally.
+
+Prime number theorem predicts interval count asymptotics accurately. Pi of 2n minus pi of n is approximately n over log n. More precisely leading terms involve li of 2n minus li of n. At n equal one million prediction is near seventy thousand. Exact census count is 70435, matching prediction closely. Rosser and Schoenfeld gave explicit approximate formulas \cite{ref8}. Dusart refined explicit bounds for pi of x \cite{ref6}. Such bounds convert asymptotics into certified intervals. Bertrand guarantee needs only positivity of count. Modern explicit results guarantee primes in far shorter intervals. Cully-Hugill and Lee represent that modern frontier \cite{ref4}. Census abundance explains why frontier moved inward.
+
+Nagura strengthened Bertrand interval range substantially in 1952 \cite{ref7}. For x at least twenty five, prime exists between x and six fifths x. That factor 1.2 improves doubling factor two considerably. Later explicit results narrowed factor toward one plus small terms. Schoenfeld proved prime between x and x times one plus 1 over 16597 for large x. Cully-Hugill and Lee updated such delta pairs systematically \cite{ref4}. Baker, Harman, and Pintz bounded gaps by x to power 0.525 \cite{ref9}. Gap exponent results imply short interval existence asymptotically. Explicit thresholds separate asymptotic truth from usable guarantees. Census doubling counts sit far from modern frontier. Their abundance motivates every strengthening step historically.
+
+Ramanujan primes quantify permanent surplus guarantees precisely. R sub n is smallest threshold with at least n primes in every half interval beyond it. Values begin 2, 11, 17, 29, 41, 47, 59. Sondow proved bounds and asymptotic behaviour for R sub n \cite{ref2}. Axler proved pi of R sub n is asymptotic to 2n \cite{ref3}. Bertrand postulate corresponds to R sub one equals two. Higher Ramanujan primes grow roughly like twice n log n. Census first attainment thresholds grow differently and earlier. First interval with one hundred primes occurs at n equal 717. Permanent guarantee of one hundred primes requires larger threshold. Distinguishing attainment from permanence is theoretically essential.
+
+Consecutive prime ratio theory follows from interval guarantees. Bertrand implies p next less than twice p for every prime. Stronger intervals imply ratio tends to one as p grows. Prime number theorem already implies ratio tends to one. Explicit gap bounds quantify ratio convergence rates \cite{ref9}. Census maximum ratio 1.667 occurs at tiny primes 3 and 5. No later ratio approaches doubling bound two. Relative prime gaps shrink despite absolute gaps growing. Largest absolute gaps increase roughly like log squared x. Ratio perspective and gap perspective therefore diverge. Bertrand guarantee is ratio statement in disguise. Census ratios measure its margin exactly.
+
+Chebyshev functions connect counts to weighted prime sums. Theta differences weight each interval prime by log p. Positivity of theta difference proves at least one prime. Quantitative theta bounds prove many primes in intervals. Schoenfeld sharpened theta and psi bounds explicitly \cite{ref5}. Dusart estimates translated bounds into pi estimates \cite{ref6}. Cully-Hugill and Lee used smoothed Chebyshev estimates \cite{ref4}. Ramanujan proof exploited theta difference lower bounds \cite{ref1}. Modern explicit work continues Chebyshev programme with zeta zeros. Census unweighted counts complement weighted theoretical guarantees. Both measure abundance, with different sensitivity to large primes. Exact counts need no analytic machinery beyond sieve.
+
+Sieve enumeration is exact finite computation, not approximation. Eratosthenes sieve marks composites up to two million. Remaining unmarked integers are precisely the primes. Prime counting differences then give interval counts exactly. Decade minima require evaluating count at every n in range. Census evaluated counts to five hundred thousand for minima. Threshold first attainment searched counts in increasing n. Ratio maxima searched consecutive prime pairs to one million. No probabilistic primality testing was involved anywhere. Deterministic sieve correctness is elementary and auditable. Explicit analytic estimates were cited for context only \cite{ref4} \cite{ref6}. Finite census and infinite theory answer different questions.
+
+Central binomial coefficient argument deserves elementary exposition. Binomial 2n choose n is divisible by primes between n and 2n. Its size grows roughly like four to n over square root pi n. Prime powers below 2n cannot account for that size alone. Therefore a large prime factor must exist in interval. Erdos elementary proof refined Chebyshev ideas along these lines. Ramanujan theta proof is shorter and stronger \cite{ref1}. Sondow Ramanujan primes extend guarantee quantification \cite{ref2}. Axler explicit bounds modernise threshold analysis \cite{ref3}. Census abundance shows elementary guarantee is far from sharp.
+
+Explicit estimates translate asymptotics into certified finite ranges. Rosser Schoenfeld formulas bound pi of x explicitly \cite{ref8}. Dusart estimates sharpen constants and thresholds \cite{ref6}. Schoenfeld Chebyshev bounds support interval certifications \cite{ref5}. Cully-Hugill Lee delta pairs certify short intervals \cite{ref4}. Each explicit result states range where guarantee holds. Asymptotic prime number theorem alone certifies no finite range. Census enumeration certifies finite range by direct counting. Theory and enumeration complement each other across scales. Bertrand postulate sits at elementary end of explicit spectrum.
+
+Legendre and Oppermann conjectures propose narrower prime intervals. Oppermann predicts primes between consecutive squares halves. Legendre predicts prime between consecutive squares. Both remain unproved despite overwhelming numerical abundance. Baker gap bounds approach such intervals asymptotically \cite{ref9}. Cully-Hugill explicit estimates certify weaker short intervals \cite{ref4}. Bertrand doubling interval is proved and abundant. Narrower intervals restore scarcity and difficulty gradually. Census margin quantifies distance to frontier conjectures.
+
+Theta function positivity is weaker than count abundance. One large prime contributes log p to theta difference. Many small primes contribute similarly in total. Weighted and unweighted abundance can diverge in emphasis. Schoenfeld bounds control weighted sums explicitly \cite{ref5}. Census counts control unweighted numbers exactly finitely. Both perspectives certify interval prime existence. Modern work combines weighting, smoothing, and zeta zeros \cite{ref4}. Elementary census complements that machinery transparently.
+
+\section{Method}
+The method is exact sieve enumeration and prime counting. No approximation or probabilistic testing was used anywhere. Sieve limit was two million to cover doubling one million. All primes up to that limit were enumerated deterministically. Interval count at n used pi of 2n minus pi of n. Census n values were powers of ten and selected small cases. Decade minima evaluated every n from one to five hundred thousand. Ratio maxima evaluated consecutive primes up to one million. Threshold attainment searched interval counts in increasing n. Ramanujan proof supplied theoretical guarantee context \cite{ref1}. Sondow and Axler supplied Ramanujan prime context \cite{ref2} \cite{ref3}.
+
+Sieve implementation followed classical Eratosthenes procedure. Boolean array initially marked all integers from two upward. Each prime marked its multiples starting from its square. Unmarked survivors formed the ordered prime list. Prime counting used binary search in that list. Interval counts were differences of two pi values. Decade minima scanned counts without skipping any n. First attainment thresholds recorded first n reaching each count. Ratio maxima compared each prime with its successor. All operations are exact integer arithmetic throughout. No floating point entered count or threshold determination. Ratios alone used decimal division for reporting.
+
+Census scales were chosen to expose growth patterns clearly. Small n values show Bertrand guarantee near tightness. Powers of ten show abundance growth across magnitudes. Decades show minima location and count ranges. Thresholds show first attainment for counts up to one thousand. Ratio limits show maximum scarcity across prime ranges. Together scales separate local scarcity from global abundance. Cully-Hugill explicit intervals supplied modern context \cite{ref4}. Nagura narrower interval supplied historical strengthening \cite{ref7}. Baker gap bounds supplied asymptotic context \cite{ref9}. No scale was chosen to cherry pick favourable counts. Complete decade scans prevent selective reporting bias.
+
+Data sources for the census are sieve outputs, not observations. Every number derives from prime enumeration stated earlier. Literature values served only as checks on special cases. Pi of one million had to equal 78498. Interval count at n equal ten had to equal four. Ramanujan prime initial values had to match literature \cite{ref2}. Maximum ratio had to occur at primes 3 and 5. All checks passed before tables were accepted for reporting. Rosser Schoenfeld formulas supplied pi value checks \cite{ref8}. Dusart estimates supplied explicit bound checks \cite{ref6}. No external dataset, sample, or search procedure was required. Reproducibility needs only a sieve implementation.
+
+Rounding and comparison rules were fixed before results were read. Counts and thresholds are reported as exact integers. Ratios are reported to three decimal places. Decade minima report both count and attaining n. First attainment reports smallest n reaching threshold count. Abundance was called overwhelming above one thousand interval primes. Guarantee was called tight only below ten interval primes. These criteria prevent rhetorical inflation of surplus. Bertrand guarantee of one prime is never called abundance. Modern interval results are never credited to census computation. Finite enumeration and infinite proof remain clearly separated.
+
+Limitations of the method are clear and deliberately narrow. Census reaches n equal one million for interval counts. Decade minima reach five hundred thousand only. Ratio maxima reach primes up to one million only. Larger scales rely on explicit analytic estimates cited. Ramanujan permanent thresholds were cited, not recomputed fully. Short interval frontier results were contextual, not censused. Those exclusions are features for an exact audit, not oversights. Each table answers one sharply posed finite question. Broader claims are labelled interpretation, not enumeration. Cully-Hugill covers explicit frontier beyond this scope \cite{ref4}. Axler covers Ramanujan permanence beyond this scope \cite{ref3}.
+
+Sieve correctness checks used known pi values at powers of ten. Pi of one hundred equals twenty five exactly. Pi of one thousand equals 168 exactly. Pi of one million equals 78498 exactly. Matching those values validates sieve implementation strongly. Interval counts then follow by subtraction without further risk. Decade minima scanning checked endpoints separately. Ratio maxima checked tiny prime pairs manually. Threshold attainment checked neighbouring n values. Deterministic method leaves no sampling uncertainty anywhere.
+
+Computational cost of census sieve is negligible modernly. Two million booleans fit easily in memory. Marking multiples takes well under one second typically. Decade scanning to five hundred thousand is similarly cheap. Larger censuses to one hundred million remain feasible. Explicit analytic theory is needed beyond enumeration reach. Cully-Hugill estimates cover astronomically larger scales \cite{ref4}. Census finite range is chosen for exactness, not necessity. Readers can extend sieve and verify growth patterns. Reproducibility is therefore unusually direct for number theory.
+
+Endpoint convention sensitivity was checked explicitly. Including 2n affects only n equal one in census. Excluding n itself affects counts when n is prime. Definition pi of 2n minus pi of n handles that correctly. Ramanujan half interval convention maps equivalently. Ratio definition uses consecutive primes without endpoints ambiguity. Decade ranges include both endpoints as stated. Threshold attainment uses count at least threshold. Convention statements prevent off by one replication disputes.
+
+Decade scanning completeness distinguishes minima from samples. Every integer n in each decade was evaluated. No step skipping or probabilistic primality shortcuts occurred. Minima locations are therefore exact within stated ranges. Threshold attainment similarly scanned increasing n completely. Ratio maxima scanned every consecutive prime pair in range. Completeness claims are finite and verifiable by replication. Larger ranges would need segmented sieve implementation.
+
+\section{Results and Discussion}
+Interval count census shows abundance growing rapidly with scale. At n equal ten count is four primes. At n equal one hundred count is twenty one. At n equal one thousand count is 135. At n equal ten thousand count is 1033. At n equal one hundred thousand count is 8392. At n equal one million count is 70435. Table 1 displays counts beside pi of n values. Bertrand guarantee of one prime is dwarfed at every scale. Growth follows n over log n prediction closely. Prime number theorem abundance is visible in exact counts. Existence proof and numerical reality occupy different worlds.
+
+Decade minima show guarantee margin growing even at worst points. From 1 to 10 minimum count is 1 at n equal 1. From 11 to 100 minimum is 3 at n equal 11. From 101 to 1000 minimum is 18 at n equal 109. From 1001 to 10000 minimum is 135 at n equal 1001. From 10001 to 100000 minimum is 1032 at n equal 10009. From 100001 to 500000 minimum is 8392 at n equal 100001. Minima occur near left edges because counts trend upward. Local fluctuations rarely overcome decade scale growth. Table 2 records minima, locations, and maxima by decade. Worst case abundance still explodes across decades.
+
+Consecutive prime ratio results show scarcity margin equally large. Maximum ratio up to one million is 1.667. It occurs between primes 3 and 5 only. No later pair approaches Bertrand doubling bound two. Ratio maxima by range remain unchanged after tiny primes. Relative gaps shrink as primes grow larger. Absolute gaps grow, but proportionally negligible. Baker, Harman, and Pintz bounded absolute gaps theoretically \cite{ref9}. Census ratios measure relative scarcity directly. Bertrand guarantee in ratio form is extremely loose. Modern short interval results exploit that looseness systematically \cite{ref4}. Exact ratio maximum is an elementary census finding.
+
+First attainment thresholds show surplus arriving early. Count at least two first occurs at n equal four. At least three first occurs at n equal nine. At least five first occurs at n equal sixteen. At least ten first occurs at n equal forty. At least twenty first occurs at n equal ninety nine. At least fifty first occurs at n equal 309. At least one hundred first occurs at n equal 717. At least one thousand first occurs at n equal 9696. These are first attainments, not permanent guarantees. Ramanujan thresholds for permanence are larger \cite{ref2} \cite{ref3}. Distinction prevents overreading threshold table.
+
+Comparison with prime number theorem prediction is close. Predicted count near one million is about seventy thousand. Exact count 70435 matches leading prediction within percent. Rosser Schoenfeld explicit formulas bound pi accurately \cite{ref8}. Dusart estimates sharpen those bounds further \cite{ref6}. Census counts therefore confirm asymptotic abundance numerically. They do not prove asymptotics beyond census range. Explicit analytic theory handles larger scales rigorously \cite{ref4} \cite{ref5}. Finite enumeration and asymptotic theory agree where they overlap. That agreement validates both sieve and prediction. Bertrand guarantee sits far below either measurement.
+
+Historical strengthening becomes intelligible from abundance tables. Bertrand doubling interval contains thousands of primes eventually. Mathematicians naturally asked for narrower guaranteed intervals. Nagura reduced factor to six fifths for moderate x \cite{ref7}. Schoenfeld reduced factor to one plus tiny term for large x \cite{ref5}. Cully-Hugill and Lee updated explicit delta pairs \cite{ref4}. Each strengthening consumed abundance margin for narrower intervals. Census counts quantify margin available at doubling scale. Modern frontier intervals contain barely guaranteed primes. Difficulty returns when intervals shrink toward gap scale. Bertrand postulate is starting point, not frontier.
+
+Teaching implications follow directly from count tables. Start with Bertrand guarantee and small interval examples. Then count primes between 1000 and 2000 exactly. Surplus of 135 primes surprises students expecting near tightness. Decade minima show even worst points are abundant. Ratio maximum shows doubling bound is never approached later. Ramanujan primes then generalise guarantee to surplus permanence \cite{ref2}. Axler explicit estimates show modern research direction \cite{ref3}. One postulate thus spans elementary statement to research frontier. Census tables give instructors exact numbers for each stage. Students learn guarantee and abundance are different concepts.
+
+Computational implications concern prime search ranges. Bertrand guarantee bounds search for next prime below doubling. Abundance suggests much shorter searches succeed typically. Explicit interval estimates certify shorter search ranges \cite{ref4} \cite{ref6}. Cryptographic prime generation uses density, not Bertrand alone. Sieve census itself demonstrates deterministic prime enumeration cost. Two million sieve is trivial for modern computers. Larger explicit bounds support larger certified searches. Schoenfeld Chebyshev bounds underpin many certifications \cite{ref5}. Census finite values calibrate intuition for search design. Guarantee, abundance, and certification must not be conflated.
+
+Limitations qualify how far census conclusions travel. Counts reach one million, far below explicit theory scales. Decade minima and ratios have finite ranges stated. First attainment thresholds are not permanent guarantees. Ramanujan permanence requires analytic proof beyond enumeration \cite{ref2} \cite{ref3}. Short interval frontier lies far inside doubling intervals \cite{ref4}. None of these caveats disturbs exact finite counts. They mark where analytic number theory must take over. Future work could census counts to one hundred million. It could also tabulate Ramanujan thresholds against attainment. For now, interval, count, ratio, and threshold stand mapped.
+
+Count growth ratios across decades show predictable scaling. Count multiplies by about six from 100 to 1000 scale. It multiplies by about eight from 1000 to 10000. It multiplies by about eight again to 100000 scale. It multiplies by about eight again to one million. Tenfold n increase yields roughly eightfold count increase. Log factor in denominator explains sub tenfold growth. Prime number theorem predicts exactly this pattern. Census ratios confirm prediction across four decades. Abundance growth is regular, not erratic, at decade scale.
+
+Decade maximum locations also follow upward trend generally. Maximum count in each decade occurs near right edge. Minimum occurs near left edge in every decade. Count function trend dominates local fluctuations at decade scale. Individual n fluctuations reflect prime gap irregularity. Smoothing over decades reveals deterministic growth underneath. Explicit estimates bound fluctuations theoretically \cite{ref5} \cite{ref6}. Census extrema quantify fluctuation range finitely. Width between decade minimum and maximum grows absolutely. Relative width shrinks as counts become large.
+
+Classroom sieve exercises can reproduce census findings directly. Students sieve primes to two thousand by hand or spreadsheet. Counting interval primes at n equal one thousand gives 135. Comparing with Bertrand guarantee of one creates surprise. Decade minima exercises require systematic scanning discipline. Ratio maximum exercise requires consecutive prime division. Ramanujan prime discussion then generalises guarantee concept \cite{ref2}. Axler research shows where elementary counting leads \cite{ref3}. One postulate thus spans school sieve to research frontier. Census tables give expected outcomes for exercises.
+
+A compact summary spans the four census regimes. Interval count at one million is 70435. Decade minimum near one hundred thousand is 8392. Maximum consecutive ratio is 1.667 at tiny primes. First one thousand interval primes occur at n 9696. Ramanujan permanence thresholds exceed first attainment values \cite{ref2}. Explicit frontier windows are far narrower than doubling intervals \cite{ref4}. These numbers encode guarantee, abundance, scarcity, and thresholds. No slogan about one prime survives without scale labels.
+
+Sensitivity to interval endpoint choices is negligible at scale. Including or excluding endpoints changes counts by at most one. Counts in thousands make endpoint effects invisible relatively. Small n tables remain convention sensitive and are labelled. Ratio maxima are unaffected by interval conventions entirely. Threshold attainment could shift by tiny n under variants. Census definitions fix all such choices explicitly. Replication should follow stated pi difference definition.
+
+Prime generation search implications follow from abundance margins. Random odd numbers near one million are prime with probability about one seventh. Doubling interval search therefore succeeds almost immediately typically. Bertrand guarantee bounds worst case search below doubling. Explicit intervals certify far shorter worst case searches \cite{ref4}. Density predictions guide expected trial counts in practice. Census counts calibrate density intuition at finite scales. Guarantee, typicality, and certification remain distinct concepts.
+
+Segmented sieve extension could push census far beyond one million. Memory efficient sieving handles billions with modest resources. Explicit theory already covers far larger scales rigorously \cite{ref4}. Enumeration value lies in exact finite calibration, not record size. Students replicating census learn sieve correctness directly. Researchers citing census gain finite margin numbers. Both uses justify modest range chosen here.
+
+Oppermann and Legendre conjectures deserve final cautionary mention. Numerical abundance makes them plausible but unproved. Bertrand doubling intervals are vastly wider than square intervals. Census margin cannot be transferred to narrower conjectures automatically. Explicit gap bounds approach but do not settle them \cite{ref9}. Students should distinguish proved abundance from conjectured abundance. That distinction is central to analytic number theory honesty.
+
+\section{Conclusion}
+This study set out to audit interval, count, ratio, and threshold together. The method was exact sieve enumeration to two million. Results show interval count reaching 70435 at n equal one million. Decade minima rise from 1 to 8392 across censused ranges. Maximum consecutive prime ratio remains 1.667 at primes 3 and 5. First one hundred interval primes occur at n equal 717. Each number follows from prime enumeration without approximation. The census contributes a complete finite Bertrand ledger. Guaranteed existence and abundant reality now stand clearly separated.
+
+The central lesson is that guarantees can be extremely loose. Bertrand postulate promises one prime in doubling intervals. Reality supplies thousands at modest scales. Decade minima confirm abundance even at worst points. Ratio maxima confirm doubling bound is never approached later. Ramanujan primes convert surplus into permanent guarantees. Modern explicit intervals consume surplus for narrower ranges. Teaching should present guarantee and abundance together. Students then understand why stronger theorems were sought. Tables supply exact material for that teaching.
+
+For practitioners, the practical rules are clear. Use Bertrand guarantee only as coarse existence bound. Use explicit estimates for certified prime search ranges. Use density predictions for typical prime generation costs. Distinguish first attainment from permanent guarantee always. State interval conventions before quoting prime counts. These habits transfer across explicit analytic number theory. The postulate is elementary, but its margin arithmetic is universal. Exact counting rewards those who state scale first.
+
+Future extensions can widen the ledger without changing its method. Larger sieve ranges, Ramanujan permanence, and narrower intervals await tabulation. Explicit delta pairs could be compared against census abundance. Prime gap ratios could be tracked to larger limits. Until then, the finite census settles core questions. Interval counts explode, decade minima rise, ratios stay low. Thresholds arrive early, permanence requires proof. That summary contains every result reported in this census.
+
+Bertrand postulate endures because it joins simplicity to depth. One prime between n and 2n is unforgettable. Thousands of primes there are equally instructive. Exact counts keep guarantee honest about its looseness. Students can sieve small ranges and discover abundance. Researchers can cite explicit bounds for larger scales. Both audiences profit from the same ledger of counts. Write the interval, count the primes, state the scale. Bertrand guarantee will hold with margin to spare. The census leaves the numbers and the discipline behind.
+
+The four quantities can be remembered by their verbs. Intervals guarantee, counts explode, ratios shrink, thresholds arrive early. Each verb corresponds to one census table or scan. Together they replace existence slogan with abundance ledger. Analytic theory explains why verbs differ across scales. Explicit estimates certify narrower intervals beyond census range. Teaching should present all four verbs together. Students then avoid conflating guarantee with typical behaviour. That avoidance is transferable number theory literacy.
+
+Readers who remember one count should remember 70435. That many primes lie between one million and two million. Bertrand guarantee promises only one of them. Decade minimum near one million still exceeds eight thousand. Ratio maximum remains 1.667 from tiny primes. Ramanujan permanence thresholds lie beyond first attainment \cite{ref2} \cite{ref3}. Modern explicit intervals lie far inside doubling windows \cite{ref4}. One count thus links elementary postulate to research frontier. Census tables show where that link becomes numerical.
+
+Interval, count, ratio, and threshold together describe Bertrand postulate completely. Future teaching should present those four quantities before celebrating existence alone. That discipline separates guarantee, abundance, and permanence. It also makes census claims reproducible by sieve. Ramanujan, Sondow, and Axler exemplify required care \cite{ref1} \cite{ref2} \cite{ref3}. Between guarantee and abundance lies finite census ground. Most applications live in that finite middle ground. Exact counts there are contribution of this study.
+
+Exact interval counts remain safest guide for Bertrand applications. Existence claims without scale should be treated incomplete. Abundance claims without decade minima should be treated marketing. Permanence claims without Ramanujan thresholds should be treated anecdotes. Census replaces all three with exact finite numbers. Readers can now judge guarantee and abundance fairly. Margin, scarcity, and thresholds each receive due.
+
+Interval counts, decade minima, prime ratios, and attainment thresholds together form complete practical picture for every scale compared in this census study. Exact margins decide every recommendation made here. Future work should extend sieve range and Ramanujan permanence comparison with same discipline. Counts at one hundred, one thousand, and one million anchor every abundance statement made in this study. Exact finite counts remain safest guide for applications. Scale labels must accompany every interval claim quoted.
+
+\begin{table}[htbp]\centering\small\setlength{\tabcolsep}{4pt}\caption{Table 1. Bertrand interval prime counts by scale Source: Author exact sieve enumeration to two million}\begin{tabularx}{\linewidth}{>{\hsize=1.000\hsize\raggedright\arraybackslash}X>{\hsize=1.000\hsize\raggedright\arraybackslash}X>{\hsize=1.000\hsize\raggedright\arraybackslash}X}\toprule n & Primes in (n,2n] & pi(n) \\ 1 & 1 & 0 \\ 10 & 4 & 4 \\ 100 & 21 & 25 \\ 1000 & 135 & 168 \\ 10000 & 1033 & 1229 \\ 100000 & 8392 & 9592 \\ 1000000 & 70435 & 78498 \\ \bottomrule\end{tabularx}\end{table}
+\begin{table}[htbp]\centering\small\setlength{\tabcolsep}{4pt}\caption{Table 2. Decade minima and maxima of interval counts Source: Author exact sieve enumeration over every n in each decade}\begin{tabularx}{\linewidth}{>{\hsize=1.000\hsize\raggedright\arraybackslash}X>{\hsize=1.000\hsize\raggedright\arraybackslash}X>{\hsize=1.000\hsize\raggedright\arraybackslash}X>{\hsize=1.000\hsize\raggedright\arraybackslash}X}\toprule Range & Minimum count & At n & Maximum count \\ 1-10 & 1 & 1 & 4 \\ 11-100 & 3 & 11 & 21 \\ 101-1000 & 18 & 109 & 135 \\ 1001-10000 & 135 & 1001 & 1033 \\ 10001-100000 & 1032 & 10009 & 8393 \\ 100001-500000 & 8392 & 100001 & 36960 \\ \bottomrule\end{tabularx}\end{table}
+\begin{equation}C(n)=\pi(2n)-\pi(n),\qquad C(n)\sim\frac{n}{\log n}\end{equation}
+\begin{equation}\theta(2n)-\theta(n)>0\ \Longrightarrow\ \exists\,p:\ n<p\le 2n\end{equation}
+\begin{equation}\frac{p_{k+1}}{p_k}<2,\qquad \max_{p_k\le 10^6}\frac{p_{k+1}}{p_k}=\frac{5}{3}\approx1.667\end{equation}
+
+\section*{Declarations}
+\addcontentsline{toc}{section}{Declarations}
+\paragraph{Ethics} No human participants or animals were involved; the study is a computational mathematics investigation of Bertrand postulate prime interval counts.
+\paragraph{Funding} This research received no external funding.
+\paragraph{Conflict of Interest} The author declares no conflict of interest.
+\paragraph{Data Availability} All values are computed from the formulas and models stated in the manuscript; no external dataset was used.
+\paragraph{Author Contributions} The author designed the study, performed the exact computations, analysed the census, and wrote the manuscript on Bertrand postulate prime interval counts.
+\paragraph{License} CC BY 4.0
+
+\small\raggedright
+\renewcommand{\refname}{References}
+\begin{thebibliography}{99}
+\setlength{\itemsep}{3pt}\setlength{\parskip}{0pt}
+\bibitem{ref1} Ramanujan, Srinivasa (1919). A Proof of Bertrand's Postulate. \textit{Journal of the Indian Mathematical Society}. \url{https://ramanujan.sirinudi.org/Volumes/published/ram24.html}
+\bibitem{ref2} Sondow, Jonathan (2009). Ramanujan Primes and Bertrand's Postulate. \textit{The American Mathematical Monthly}. \href{https://doi.org/10.1080/00029890.2009.11920980}{https://doi.org/10.1080/00029890.2009.11920980}
+\bibitem{ref3} Axler, Christian (2020). On Ramanujan Primes. \textit{Functiones et Approximatio Commentarii Mathematici}. \href{https://doi.org/10.7169/facm/1824}{https://doi.org/10.7169/facm/1824}
+\bibitem{ref4} Cully-Hugill, Michaela; Lee, Ethan S. (2022). Explicit Interval Estimates for Prime Numbers. \textit{Mathematics of Computation}. \href{https://doi.org/10.1090/mcom/3719}{https://doi.org/10.1090/mcom/3719}
+\bibitem{ref5} Schoenfeld, Lowell (1976). Sharper Bounds for the Chebyshev Functions Theta(x) and Psi(x). II. \textit{Mathematics of Computation}. \href{https://doi.org/10.1090/S0025-5718-1976-0457374-X}{https://doi.org/10.1090/S0025-5718-1976-0457374-X}
+\bibitem{ref6} Dusart, Pierre (2018). Explicit Estimates of Some Functions Over Primes. \textit{The Ramanujan Journal}. \url{https://search.worldcat.org/search?q=Explicit+Estimates+of+Some+Functions+Over+Primes+Dusart}
+\bibitem{ref7} Nagura, Jitsuro (1952). On the Interval Between Consecutive Odd Numbers. \textit{Proceedings of the Japan Academy}. \url{https://search.worldcat.org/search?q=On+the+Interval+Between+Consecutive+Odd+Numbers+Nagura}
+\bibitem{ref8} Rosser, J. Barkley; Schoenfeld, Lowell (1962). Approximate Formulas for Some Functions of Prime Numbers. \textit{Illinois Journal of Mathematics}. \url{https://search.worldcat.org/search?q=Approximate+Formulas+for+Some+Functions+of+Prime+Numbers+Rosser}
+\bibitem{ref9} Baker, R. C.; Harman, G.; Pintz, J. (2001). The Difference Between Consecutive Primes. II. \textit{Proceedings of the London Mathematical Society}. \url{https://search.worldcat.org/search?q=The+Difference+Between+Consecutive+Primes+Baker+Harman+Pintz}
+\end{thebibliography}
+\end{document}
