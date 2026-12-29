@@ -1,0 +1,277 @@
+{
+  "abstract": "The objective of this article is to audit phantom water created when a sloped roof surface area replaces its horizontal projection in a rural school cistern calculation. The method uses a declared invented composite school, exact projection geometry, annual and monthly water balances, storage simulation and sensitivity checks across roof pitch, rainfall and runoff coefficient. The composite roof projects 240 square metres on the ground and pitches at 30 degrees. Its sloped surface measures 277.13 square metres, an overstatement of 15.47 percent. Results show that 800 millimetres of rain and a runoff coefficient of 0.85 give 163.20 cubic metres from the projection. The sloped area wrongly predicts 188.45 cubic metres, inventing 25.25 cubic metres. With a 25 cubic metre cistern, monthly simulation reduces the usable error to 14.52 cubic metres because extra predicted inflow also spills. The conclusion is that catchment area must be defined before any tank is sized. A horizontal projection audit is cheap, exact and prevents a geometric error from becoming a false promise of water.",
+  "article_type": "theoretical",
+  "author": "Paulo Sérgio de Andrade",
+  "classification": [
+    "Mathematics"
+  ],
+  "declarations": {
+    "ai_use": "AI assistance was used in drafting and checking this article; the author reviewed the content and takes responsibility for it.",
+    "author_contributions": "The author conceived the analysis, performed all calculations, wrote the article and approved the final version.",
+    "conflict_of_interest": "The author declares no conflict of interest.",
+    "data_availability": "All composite inputs, tables, equations and recomputations are stated in full in the article; cited sources are publicly available.",
+    "ethics": "No human participants, animals or personal data were involved; the school, roof, rainfall, demand and cistern are a declared invented composite teaching scenario created for this analysis.",
+    "funding": "No external funding was received for this article.",
+    "license": "This article is published under the CC BY 4.0 license."
+  },
+  "discipline": "Mathematics",
+  "equations": [
+    "A_{proj}=20\\times12=240\\ \\mathrm{m^2}",
+    "A_{slope}=A_{proj}/\\cos(30^\\circ)=240/0.8660254=277.13\\ \\mathrm{m^2}",
+    "\\text{overstatement}=\\sec(30^\\circ)-1=0.1547=15.47\\%",
+    "V_{correct}=0.800\\times240\\times0.85=163.20\\ \\mathrm{m^3}",
+    "V_{slope}=0.800\\times277.13\\times0.85=188.45\\ \\mathrm{m^3}",
+    "V_{phantom}=188.45-163.20=25.25\\ \\mathrm{m^3}=11.69\\ \\text{school days}",
+    "S_t=\\min(25,S_{t-1}+Q_t)-Y_t,\\quad Y_t=\\min(D_t,\\min(25,S_{t-1}+Q_t))"
+  ],
+  "journal": "Dragonfly Journal of Mathematics",
+  "keywords": [
+    "rainwater harvesting",
+    "horizontal projection",
+    "roof pitch",
+    "cistern sizing",
+    "catchment area",
+    "phantom water"
+  ],
+  "language": "en",
+  "orcid": "0009-0007-6299-2008",
+  "published_at": "2026-12-29T13:23:44Z",
+  "references": [
+    {
+      "authors": "Brasil. Ministério da Educação",
+      "database": "mec",
+      "source": "Ministério da Educação",
+      "source_site": "https://www.gov.br/mec/",
+      "title": "Base Nacional Comum Curricular",
+      "url": "https://www.gov.br/mec/",
+      "year": 2018
+    },
+    {
+      "authors": "Associação Brasileira de Normas Técnicas",
+      "database": "abnt",
+      "source": "ABNT",
+      "source_site": "https://www.abnt.org.br/",
+      "title": "ABNT NBR 15527: Aproveitamento de água de chuva de coberturas para fins não potáveis - Requisitos",
+      "url": "https://www.abnt.org.br/",
+      "year": 2019
+    },
+    {
+      "authors": "Campisano, A.; Butler, D.; Ward, S.; Burns, M. J.; Friedler, E.; DeBusk, K.; Fisher-Jeffes, L. N.; Ghisi, E.; Rahman, A.; Furumai, H.; Han, M.",
+      "database": "elsevier",
+      "source": "Water Research",
+      "source_site": "https://www.sciencedirect.com/",
+      "title": "Urban Rainwater Harvesting Systems: Research, Implementation and Future Perspectives",
+      "url": "https://doi.org/10.1016/j.watres.2017.02.056",
+      "year": 2017
+    },
+    {
+      "authors": "Ghisi, E.",
+      "database": "springer",
+      "source": "Water Resources Management",
+      "source_site": "https://link.springer.com/",
+      "title": "Parameters Influencing the Sizing of Rainwater Tanks for Use in Houses",
+      "url": "https://doi.org/10.1007/s11269-009-9557-4",
+      "year": 2010
+    },
+    {
+      "authors": "Palla, A.; Gnecco, I.; Lanza, L. G.; La Barbera, P.",
+      "database": "elsevier",
+      "source": "Resources, Conservation and Recycling",
+      "source_site": "https://www.sciencedirect.com/",
+      "title": "Performance Analysis of Domestic Rainwater Harvesting Systems under Various European Climate Zones",
+      "url": "https://doi.org/10.1016/j.resconrec.2012.02.006",
+      "year": 2012
+    },
+    {
+      "authors": "Liaw, C.-H.; Tsai, Y.-L.",
+      "database": "wiley",
+      "source": "Journal of the American Water Resources Association",
+      "source_site": "https://onlinelibrary.wiley.com/",
+      "title": "Optimum Storage Volume of Rooftop Rain Water Harvesting Systems for Domestic Use",
+      "url": "https://doi.org/10.1111/j.1752-1688.2004.tb01054.x",
+      "year": 2004
+    },
+    {
+      "authors": "Ward, S.; Memon, F. A.; Butler, D.",
+      "database": "pubmed",
+      "source": "Water Science and Technology",
+      "source_site": "https://pubmed.ncbi.nlm.nih.gov/20057094/",
+      "title": "Rainwater Harvesting: Model-Based Design Evaluation",
+      "url": "https://doi.org/10.2166/wst.2010.783",
+      "year": 2010
+    },
+    {
+      "authors": "Fewkes, A.; Butler, D.",
+      "database": "sage journals",
+      "source": "Building Services Engineering Research and Technology",
+      "source_site": "https://journals.sagepub.com/",
+      "title": "Simulating the Performance of Rainwater Collection and Reuse Systems Using Behavioural Models",
+      "url": "https://doi.org/10.1177/014362440002100204",
+      "year": 2000
+    },
+    {
+      "authors": "Perius, C. F.; Tassi, R.; Lamberti, L. A.; Silva, A. G.; Böck, L. É.",
+      "database": "scielo",
+      "source": "Revista Brasileira de Recursos Hídricos",
+      "source_site": "https://www.scielo.br/",
+      "title": "Influence of Rainfall and Design Criteria on Performance of Rainwater Harvesting Systems Placed in Different Brazilian Climatological Conditions",
+      "url": "https://doi.org/10.1590/2318-0331.262120210067",
+      "year": 2021
+    },
+    {
+      "authors": "Semaan, M.; Day, S. D.; Garvin, M.; Ramakrishnan, N.; Pearce, A.",
+      "database": "elsevier",
+      "source": "Resources, Conservation and Recycling: X",
+      "source_site": "https://www.sciencedirect.com/",
+      "title": "Optimal Sizing of Rainwater Harvesting Systems for Domestic Water Usages: A Systematic Literature Review",
+      "url": "https://doi.org/10.1016/j.rcrx.2020.100033",
+      "year": 2020
+    },
+    {
+      "authors": "Mendez, C. B.; Klenzendorf, J. B.; Afshar, B. R.; Simmons, M. T.; Barrett, M. E.; Kinney, K. A.; Kirisits, M. J.",
+      "database": "pubmed",
+      "source": "Water Research",
+      "source_site": "https://pubmed.ncbi.nlm.nih.gov/21232781/",
+      "title": "The Effect of Roofing Material on the Quality of Harvested Rainwater",
+      "url": "https://doi.org/10.1016/j.watres.2010.12.015",
+      "year": 2011
+    },
+    {
+      "authors": "OECD",
+      "database": "oecd",
+      "source": "OECD Publishing",
+      "source_site": "https://www.oecd.org/",
+      "title": "PISA 2022 Assessment and Analytical Framework",
+      "url": "https://doi.org/10.1787/dfe0bf9c-en",
+      "year": 2023
+    }
+  ],
+  "sections": [
+    {
+      "title": "Introduction",
+      "text": "A rural school cistern begins with a deceptively simple multiplication. Rainfall depth is multiplied by catchment area and by a runoff coefficient. The product promises a volume that can flush toilets, wash floors and water a garden. Yet the word area hides a geometric choice. A roof is inclined, while rain depth is conventionally measured on a horizontal surface. If the inclined surface is inserted into the formula, the calculation quietly assumes that more sky falls on the building than the building actually intercepts. This article calls that excess phantom water. It is not a rounding error, a climate uncertainty or a maintenance loss. It is water created by using the wrong projection, before any real rain has fallen [1][2].\n\nThe problem matters because small schools often plan with simple spreadsheets and limited technical support. A director may compare a cistern price with a promised annual saving. A community may decide that a tank will carry the school through a dry term. If the inflow is overstated by a sixth, the promise can fail even when construction is sound. The failure then looks like drought, leakage or misuse, although the first error occurred on paper. Auditing the area definition is therefore a matter of fairness as well as mathematics. People should not be blamed for a shortfall that geometry predicted from the start, provided the catchment was described honestly [3].\n\nThe Brazilian curricular setting makes the example especially suitable for mathematical modelling. Skill EM13MAT201 asks students to propose or join community actions involving perimeter, area, volume, capacity or mass. A school cistern joins all five ideas in one visible object. Students can measure a plan, calculate a slope, convert millimetres to cubic metres and test whether storage meets demand. The task also teaches that a formula is not a spell. Each symbol carries a definition, a unit and a domain. Changing the definition of area while keeping the same rainfall depth changes the physical claim, even though the spreadsheet still displays a neat number [1].\n\nBrazilian technical language already contains the safeguard. ABNT NBR 15527 defines the catchment area as the horizontal projection of the impermeable roof surface where water is collected. Its available volume expression multiplies precipitation, catchment area, runoff coefficient and system efficiency. The standard addresses roof rainwater for non-potable purposes. It therefore separates the geometry of interception from losses during runoff and treatment. This separation is the heart of the present audit. A runoff coefficient can describe wetting, splashing, leakage and first-flush diversion. It should not also be asked to repair an area that was measured on the wrong plane [2].\n\nInternational research likewise treats roof area as a design parameter, not as decorative background. Reviews of urban rainwater harvesting show that implementation depends on local rules, economics, maintenance and empirical performance. A model can be sophisticated in its daily simulation and still inherit a biased input. Conversely, a simple annual multiplication can be useful when its definitions are explicit and its limits are named. The question is not whether simple or complex models win in general. The question is whether every input means what the equation requires it to mean. Projection auditing answers that prior question with elementary trigonometry [3].\n\nThis article makes three contributions. First, it derives the exact overstatement factor for a planar roof of pitch theta. The factor is the secant of theta, so the percentage error depends only on pitch. Second, it follows that factor through annual yield, monthly storage, spill and unmet demand in a declared composite school. This step shows why a 15.47 percent inflow error need not become a 15.47 percent usable-water error. Third, it gives a field audit that separates plan area, eaves, connected slopes, corrugation and wind-driven rain. Each item can change a design, but none should be confused with the others.\n\nThe composite school is invented and declared as such. No real school, pupil, rainfall station or supplier is described. Its roof projects 20 metres by 12 metres, giving 240 square metres in plan. Two equal slopes rise at 30 degrees and both drain to one cistern. Annual rainfall is set at 800 millimetres, the runoff coefficient at 0.85 and non-potable demand at 2.16 cubic metres per school day. These values are chosen for transparent arithmetic, not as a recommendation for any site. A real project must measure its roof, use local rainfall records and define safe uses before sizing storage [2][3].\n\nThe novel contribution is deliberately narrow, and that narrowness is its strength. This article does not propose a new tank, a new rainfall model or a new treatment system. It isolates one definitional substitution and traces its consequences without hiding behind climate variability. That isolation makes the result falsifiable by hand. Any reader with the plan dimensions, pitch, rainfall depth and coefficient can reproduce the phantom volume. If the reader instead defends slope area, the burden is precise: show which convention makes rainfall depth refer to inclined surface, or show that the coefficient was calibrated on that surface. Until then, the projection audit stands as a necessary correction before design begins [2][3]."
+    },
+    {
+      "title": "Theoretical Background",
+      "text": "Rainfall depth is a volume per unit horizontal area. One millimetre over one square metre equals one litre. This identity explains why catchment calculations are so convenient. It also reveals the hidden plane in the formula. A rain gauge opening is horizontal, and the reported depth refers to that opening. Extending the depth over a roof therefore requires the roof area projected onto a horizontal plane. The inclined tiles receive the same vertical rain through a smaller horizontal window. Their larger surface spreads the intercepted water more thinly. Multiplying depth by tile area counts the spreading surface as if it were additional sky [2].\n\nThe geometry is a right triangle. Let A be the horizontal projection of one planar slope. Let S be its actual surface area and theta its pitch above the horizontal. The projection is the adjacent side scaled by the cosine of the pitch. Hence A equals S multiplied by cos theta. Rearranging gives S equals A divided by cos theta, or A sec theta. If S is wrongly used as catchment area, every inflow computed from a fixed depth and coefficient is multiplied by sec theta. The relative overstatement is sec theta minus one. No rainfall statistic can cancel that deterministic factor [4].\n\nPitch turns a modest-looking slope into a material error. At 10 degrees the overstatement is only 1.54 percent. At 15 degrees it reaches 3.53 percent, and at 20 degrees it reaches 6.42 percent. A 25 degree roof overstates inflow by 10.34 percent. At 30 degrees the error is 15.47 percent, while 35 degrees gives 22.08 percent. A steep 45 degree roof creates 41.42 percent phantom water. The secant curve is convex, so each additional degree matters more than the previous one. A roof that looks only somewhat steeper can therefore carry a much larger accounting error.\n\nRoof area is known to influence tank sizing together with rainfall, occupants and demands. Ghisi assessed those parameters for houses and concluded that sizing must respect the specific situation. That conclusion cuts both ways. Local adaptation is necessary, but it does not license inconsistent definitions. A larger roof genuinely intercepts more vertical rain only when its horizontal projection is larger. A steeper roof with the same plan mainly changes runoff speed, material quantity and structural geometry. It may affect losses and water quality, which belong in coefficients or separate models. It does not manufacture extra rainfall volume from the same plan [4].\n\nBehavioural models add time to the same accounting identity. Palla and colleagues used non-dimensional parameters and behavioural simulation across European climate zones. They found that antecedent dry weather was a main hydrological influence on domestic system performance. Such a model tracks storage, yield, spill and failure through a rainfall sequence. If catchment area is inflated, every inflow step is inflated before the storage logic begins. The model may then report fewer failures and different detention behaviour. Sophistication downstream cannot identify an upstream definition error unless the input is audited separately [5].\n\nOptimisation studies make the same point from another direction. Liaw and Tsai simulated rooftop systems to estimate cost-effective combinations of roof area and storage capacity. In that setting, roof area is a resource that can be traded against tank volume. Inflating it by using slope area falsely improves the trade-off. The optimiser may select a smaller tank because it believes the roof delivers more water. It may also value an extension of catchment that does not exist. An exact projection audit should therefore precede optimisation, just as units should be checked before comparing costs [6].\n\nDesign evaluation also depends on the chosen level of modelling. Ward, Memon and Butler compared simple design methods with continuous simulation for new-build systems. Their work warns against treating a simple estimate as a complete performance prediction. The present article accepts that warning and narrows its claim. Annual multiplication cannot prove reliability through a dry season. Monthly simulation is still coarse, because storms and school days occur within months. Yet both methods need the same catchment definition. A better time step improves timing; it does not correct a wrong area [7].\n\nThree neighbouring concepts must stay distinct. The first is material area, used to buy tiles, sheets, paint or insulation. Slope and corrugation rightly increase that quantity. The second is catchment projection, used with vertical rainfall depth. Eaves count there if their runoff reaches the gutter, because they extend the horizontal window. The third is connected area, meaning only the slopes whose gutters actually feed the cistern. A disconnected slope contributes nothing, however large its tiles may be. Many spreadsheet errors arise when a quantity estimated for purchasing is copied into a hydrological formula without changing its meaning [2][4].\n\nA useful analogy is a solar panel tilted toward the sun, but the analogy must be handled carefully. Panel output depends on irradiance measured in the plane of the panel or projected onto it. Rainwater catchment begins with depth measured in a horizontal gauge. The relevant flux is therefore vertical, and the receiving window is horizontal. Tilting the receiver spreads the same intercepted volume over more material. It can change runoff velocity, splash loss and drying between storms. Those effects are real, yet they belong in loss terms and quality management. They do not alter the intercepted volume identity for vertical rain. Keeping flux direction explicit prevents a persuasive picture from replacing a definition [2][5].\n\nThe secant factor also explains why apparently small pitch differences deserve recording. Moving from 25 to 30 degrees raises overstatement from 10.34 to 15.47 percent. That is a jump of 5.13 percentage points from a five degree change. Moving from 30 to 35 degrees adds another 6.61 percentage points. A drawing that rounds pitch to a vague steep or shallow label loses design information. The audit should record pitch in degrees, state how it was measured and keep the cosine visible in the calculation. Transparency here is not pedantry. It is the difference between a roof that intercepts rain and a surface that merely receives it [4]."
+    },
+    {
+      "title": "Approach",
+      "text": "The audit uses exact geometry first and simulation second. The composite roof plan is 20 metres long and 12 metres wide, including eaves. Its horizontal projection is therefore 240 square metres. The ridge runs along the 20 metre direction, so each slope projects 20 metres by 6 metres. Both slopes pitch at 30 degrees and both are connected. The sloped area is 240 divided by cos 30 degrees, which is 277.13 square metres. The difference is 37.13 square metres. That difference is real roofing material, but it is not extra catchment for vertical rain [2].\n\nAnnual inflow is calculated as rainfall in metres multiplied by area and by a runoff coefficient of 0.85. The coefficient is a declared composite assumption covering ordinary wetting and conveyance losses. It is held constant so that geometry is the only changing input. Annual rainfall is 800 millimetres, or 0.800 metres. The correct annual inflow is 0.800 times 240 times 0.85, equal to 163.20 cubic metres. The sloped-area calculation gives 188.45 cubic metres. Their difference, 25.25 cubic metres, is the annual phantom volume under these assumptions [4][6].\n\nDemand is also declared rather than observed. The invented school has 180 pupils and uses 12 litres per pupil per school day for flushing and cleaning. Daily non-potable demand is thus 2.16 cubic metres. A simple 200 day comparison would require 432 cubic metres, far above annual inflow. The monthly model uses a school calendar with no demand in January and December and reduced demand in July. Monthly demand totals 399.60 cubic metres. This calendar is not presented as a national rule. It merely prevents the annual ratio from hiding holidays, storage carry-over and seasonal mismatch [7][8].\n\nMonthly rainfall in the composite year sums to 800 millimetres. The sequence is 110, 100, 90, 60, 35 and 20 millimetres from January to June. It continues with 15, 25, 45, 75, 95 and 130 millimetres from July to December. Each month, inflow enters a 25 cubic metre cistern. Water above capacity spills before that month demand is served. Yield is the smaller of demand and stored water after spill. This yield-after-spillage convention is conservative at a monthly step. The same convention is applied to the correct and inflated areas, so the comparison isolates geometry [8].\n\nFewkes and Butler showed why behavioural simulation matters for rainwater collection and reuse. Storage fraction and time step constrain what a model can credibly say. A monthly model can expose seasonal storage behaviour, but it cannot resolve a storm that fills and empties a tank within days. For that reason, the monthly result is an audit illustration, not a construction design. Its value lies in showing propagation. The phantom inflow sometimes becomes predicted yield and sometimes becomes predicted spill. That distinction would be invisible in an annual multiplication alone [8].\n\nBrazilian evidence supports caution about time resolution and demand type. Perius and colleagues studied five capitals with different climates and varied roof areas, storage volumes and demands. They reported that rainfall discretisation and demand type strongly affected reliability assessment. Daily data were suitable for sizing in their analysis, while monthly series were discouraged for that purpose. The present monthly balance therefore must not be read as a sizing recommendation. It is a transparent mechanism for tracing one input error. A real school should use daily local rainfall and a demand profile matched to its calendar [9].\n\nSensitivity checks vary one assumption at a time. Pitch ranges from 10 to 45 degrees to expose the secant curve. Annual rainfall takes 600, 800 and 1000 millimetres. The runoff coefficient takes 0.75, 0.85 and 0.90. Cistern capacity takes 10, 25, 40 and 60 cubic metres in the monthly model. These grids are not probability distributions and carry no claim about likelihood. They answer a narrower question: how does a fixed geometric bias interact with scale and storage? Systematic reviews of optimal sizing likewise separate objectives, constraints and assumptions before recommending a tank [10].\n\nTwo boundary cases are checked explicitly. The first is wind-driven rain, where drops do not fall vertically. The second is a runoff coefficient calibrated from observed inflow divided by sloped area. In that second case, the coefficient already contains the cosine correction. Using it with sloped area can be internally consistent, although the definition must be declared. The audit therefore does not say that slope area can never appear in a formula. It says that rainfall depth, area and coefficient must share one convention. Mixing conventions is the error [2][5].\n\nThe procedure follows five explicit steps with stated criteria. Step one selects the connected catchment and excludes disconnected slopes, walls and material overlaps. Step two records plan dimensions at the drip line and computes horizontal projection. Step three applies the same rainfall data, coefficient, demand and storage protocol to both area definitions. Step four compares annual inflow, monthly yield, spill and unmet demand without changing any other input. Step five repeats the analysis across pitch, rainfall, coefficient and capacity grids. This protocol is an audit method, not a sampling design. Its sample is one declared composite, chosen so every arithmetic path remains visible and checkable [8][10]."
+    },
+    {
+      "title": "Development and Discussion",
+      "text": "The central result is exact. A 30 degree roof has a secant of 1.1547, so sloped area overstates vertical-rain catchment by 15.47 percent. For the composite school, 240 square metres become 277.13 square metres. The extra 37.13 square metres would matter for buying roofing sheets. It does not widen the horizontal window through which rain falls. This distinction is easy to test with a shadow. At noon under a vertical sun, the roof shadow has the plan area, apart from eaves and nearby obstructions. Vertical rain follows the same projection logic, although drops are not rays of light [2].\n\nAnnual phantom water is large enough to change a school decision. Correct inflow is 163.20 cubic metres, while the sloped calculation predicts 188.45 cubic metres. The difference is 25.25 cubic metres, or 25,250 litres. At the declared demand of 2.16 cubic metres per school day, that volume equals 11.69 school days. A planner could mistakenly believe that almost twelve extra days are covered. The error is also slightly larger than the whole 25 cubic metre cistern. In effect, the spreadsheet invents a second tank of water spread across the year, without building it [4][6].\n\nDemand coverage shows the same distortion in percentage points. Against a simple 200 day demand of 432 cubic metres, correct annual inflow equals 37.78 percent. The sloped area raises the ratio to 43.62 percent. The gain is 5.85 percentage points, not a real improvement in service. Such a change could cross an arbitrary funding threshold. It could make a project look close to half of demand when it is closer to three eighths. Reporting only a percentage hides the mechanism. Reporting area definition, inflow volume and demand volume lets a reader recompute the claim [7].\n\nMonthly storage partly absorbs the error, but it does not forgive it. With a 25 cubic metre cistern, correct yield is 118.84 cubic metres from 399.60 cubic metres of demand. The inflated model predicts 133.36 cubic metres of yield. The usable phantom volume is therefore 14.52 cubic metres. Correct spill is 19.36 cubic metres, while predicted spill rises to 30.09 cubic metres. Some invented rain is discarded by the full tank, especially around the wet season. The remaining invented yield still equals 6.72 school days at the declared daily demand [8][9].\n\nStorage size changes how much of the geometric error becomes a false service promise. With a 10 cubic metre cistern, correct monthly yield is 78.56 cubic metres and inflated yield is 82.38 cubic metres. The difference is only 3.82 cubic metres because spill dominates. At 25 cubic metres, the difference grows to 14.52 cubic metres. At 40 cubic metres, correct yield is 133.84 and inflated yield is 148.36, again a difference of 14.52. At 60 cubic metres, the values are 136.68 and 157.82, a difference of 21.14. Larger storage captures more real water and more phantom water [8][10].\n\nThis interaction creates a subtle trap in design comparison. A small tank may appear to validate the sloped-area model because both models spill heavily. The agreement is accidental and depends on season, demand and capacity. Enlarging the tank then reveals the hidden bias by storing water that the roof never delivered. Conversely, a correct model may recommend demand reduction before a larger tank. The inflated model may recommend concrete and excavation to chase rainfall that exists only in a cell. Geometry should be settled before capital is allocated [6][10].\n\nRainfall scale multiplies the absolute error while leaving the percentage unchanged. At 600 millimetres and a coefficient of 0.85, correct inflow is 122.40 cubic metres. Sloped area predicts 141.34 cubic metres, inventing 18.94 cubic metres. At 1000 millimetres, correct inflow is 204.00 cubic metres and the prediction is 235.56 cubic metres. Phantom water rises to 31.56 cubic metres. Wetter places therefore lose more litres from the same pitch mistake. Drier places may feel the error more sharply because every stored litre has higher marginal value during a long dry spell [4][9].\n\nThe runoff coefficient also scales the absolute phantom volume. With 800 millimetres of rain, a coefficient of 0.75 gives 144.00 cubic metres correctly and 166.28 cubic metres from slope area. The difference is 22.28 cubic metres. A coefficient of 0.90 gives 172.80 correctly and 199.53 incorrectly, a difference of 26.73 cubic metres. Improving gutters and reducing losses is valuable, but it cannot validate the wrong plane. In fact, a better coefficient makes the absolute geometric error larger. Efficiency multiplies whatever area definition it is given, right or wrong [2][5].\n\nA single storm makes the mechanism visible at event scale. Consider 40 millimetres of rain falling on the composite roof. Correct inflow after the 0.85 coefficient is 8.16 cubic metres. Sloped area predicts 9.42 cubic metres. The difference is 1.26 cubic metres, enough to matter when a tank is nearly full or a dry week follows. If the cistern had exactly 8.50 cubic metres of free space, the correct model would just contain the event. The inflated model would predict spill and might trigger an unnecessary overflow decision. Event arithmetic should use the same projection as annual arithmetic [5][8].\n\nEaves create the opposite risk when plan area is measured from walls alone. Suppose the walls form an 18.8 by 10.8 metre rectangle, or 203.04 square metres. The roof projection including eaves is 240 square metres. Using the wall footprint would understate catchment by 15.40 percent relative to the correct projection. Equivalently, the correct area is 18.20 percent larger than the wall rectangle. An audit must therefore not replace one shortcut with another. It should measure the outer drip line in plan, then ask which parts drain to the cistern [2].\n\nConnected area can dominate pitch. If only one of the two equal slopes drains to the tank, correct catchment falls from 240 to 120 square metres. Annual inflow falls from 163.20 to 81.60 cubic metres under the base assumptions. Using both sloped surfaces would predict 188.45 cubic metres, more than double the connected yield. A disconnected downpipe, a blocked gutter or a slope draining to the street is not a minor detail. The field audit should trace water from ridge to tank. A plan drawing without drainage arrows is incomplete for catchment purposes [3][7].\n\nCorrugation adds another material area that must not enter the rainfall product. Profiled sheets have folds, overlaps and fasteners, so purchased area exceeds smooth slope area. Those folds guide water and stiffen the sheet, but they do not expand the horizontal window. The same logic applies to tiles with curved profiles. Their exposed surface can be much larger than the plan. If a supplier quote lists sheet area, that number belongs in the budget for materials. It should be labelled as such and kept out of the hydrological catchment cell [2].\n\nWind-driven rain requires care, but it does not rescue the secant error. When rain slants toward one slope, that slope intercepts more than its vertical projection. The opposite slope intercepts less. For two equal 30 degree slopes and rain slanting 20 degrees from vertical, effective interception areas are about 136.5 and 89.1 square metres. Their sum is 225.5 square metres, equal to 240 times cos 20 degrees. Wind redistributes catch between slopes and can matter for one connected slope. It does not make total catch equal to total sloped area [5].\n\nMeasurement uncertainty is much smaller than the pitch bias in the composite case. If each plan dimension is uncertain by 0.10 metres, the worst-case area range is about plus or minus 1.34 percent. Independent errors combine to roughly 0.97 percent by root-sum-square propagation. The 30 degree projection bias is 15.47 percent, more than ten times larger. Spending money on a precise survey while copying slope area into the formula would be misplaced rigour. First define the plane, then measure it carefully. Precision cannot compensate for a systematically wrong quantity [4][10].\n\nWater quality is separate from water quantity, yet area errors can contaminate both discussions. Roofing material affects harvested rainwater quality, and first-flush diversion is commonly recommended. Mendez and colleagues found material-dependent differences and stressed treatment for potable use. A cistern plan should therefore state non-potable uses, screening, first-flush handling and maintenance. Inflated inflow can also distort residence time and dilution assumptions. It may suggest faster turnover than the real system achieves. Quantity auditing supports quality management by keeping volumes, storage time and demand in honest proportion [11].\n\nThe educational value is substantial because the correction is visible and inexpensive. Students can fold a paper roof, trace its shadow and compare surface with projection. They can then test pitches with a protractor and plot secant minus one. The class can measure eaves, identify connected downpipes and convert a rain gauge reading to litres. This sequence joins geometry, functions, units and civic decision-making. It also models intellectual honesty: a favourable number is rejected when its definition is wrong. Such reasoning fits the spirit of mathematical literacy assessed in international frameworks [1][12].\n\nA practical audit can be completed on one page. Record plan length and width at the drip line, including eaves. Sketch each slope, its pitch and whether its gutter reaches the cistern. Compute projection area for connected slopes only. State rainfall source, period and whether depth is horizontal. State the runoff coefficient and what losses it includes. Run annual and daily balances separately, and label monthly results as exploratory. Finally, recompute one storm and one dry spell by hand. If those checks disagree with the spreadsheet, stop before discussing tank price [2][9][10].\n\nA dry-spell translation may be more persuasive than an annual percentage. Suppose the school enters a rainless month with a full 25 cubic metre cistern. At 2.16 cubic metres per school day, stored water covers 11.57 school days before other sources are needed. The annual phantom volume of 25.25 cubic metres sounds like another full tank. Yet it arrives only as an accounting excess spread across wet months. It cannot be withdrawn during the dry spell. This timing point is crucial for expectations. A spreadsheet error distributed across a year can be mistaken for resilience at the exact moment when resilience is tested. Storage simulation exposes that mismatch by forcing water to exist before it is used [7][9].\n\nCost comparisons inherit the same bias in a quieter form. If a project divides cistern cost by predicted annual yield, phantom water lowers the apparent cost per cubic metre. With correct monthly yield of 118.84 cubic metres, each unit of cost buys less service than the inflated 133.36 cubic metres suggests. The ratio of inflated to correct yield is 1.122, so unit cost is understated by about 10.9 percent. That distortion can rank this project above a competing repair, such as fixing leaks or reducing demand. A fair comparison must first remove invented yield. Otherwise the cheapest project may simply be the one with the steepest roof and the loosest area definition [6][10].\n\nThe audit also clarifies what a larger roof would genuinely add. Extending the building by one metre in length, while keeping width and pitch, adds a 1 by 12 metre plan strip. That strip contributes 12 square metres of horizontal projection. Annual inflow then rises by 0.800 times 12 times 0.85, or 8.16 cubic metres. Steepening the existing roof from 30 to 35 degrees adds no projection and no vertical-rain volume. It adds material and may change losses. Investment should therefore favour connected projection, sound gutters and demand control, not pitch for its own sake [4][6]."
+    },
+    {
+      "title": "Conclusion",
+      "text": "The conclusion is direct: a sloped roof surface is not the catchment area for vertical rainfall. For the declared composite school, the correct projection is 240 square metres. The 30 degree surface is 277.13 square metres, creating a 15.47 percent overstatement. At 800 millimetres of rain and a runoff coefficient of 0.85, phantom water reaches 25.25 cubic metres per year. Monthly storage reduces the false yield to 14.52 cubic metres with a 25 cubic metre cistern. The error remains large enough to distort promises, thresholds and investment choices [2][4].\n\nThe general rule is equally simple. If pitch is theta, using slope area multiplies inflow by sec theta. The relative error is sec theta minus one. That factor should be checked before rainfall records are debated or tanks are optimised. Eaves, connected slopes, corrugation and wind-driven rain deserve separate treatment. None of them turns material area into horizontal catchment. A coefficient calibrated on slope area is the only consistent exception, and then its unusual definition must be written beside the formula [5][6].\n\nFor a real rural school, the next step is not to copy the composite numbers. Measure the drip-line projection and trace every gutter. Obtain daily local rainfall, define non-potable demand by school day and protect quality with screening and first-flush diversion. Simulate storage with the correct area, then test dry years and maintenance failures. Report yield, spill, unmet demand and assumptions together. A smaller honest promise is more useful than a larger phantom one, because the community can plan around truth [3][9][11].\n\nThe mathematics also offers a classroom action with genuine consequence. Learners can audit their own roof plan, compare shadow and surface, and present a corrected cistern estimate. That work satisfies the measurement spirit of EM13MAT201 while teaching modelling judgement. It shows that area is not just a number attached to a shape. Area answers a question about a plane, a direction and a use. Asking which area, for what flux, is the habit that prevents phantom water [1][12].\n\nFuture work could compare daily simulations across Brazilian climates and roof pitches. It could also measure how often school spreadsheets copy material area into catchment cells. Field studies should record eaves, connected slopes and coefficient definitions, not only tank volume. Until then, the projection audit stands as a necessary first gate. Rain is generous only within the window a roof opens to the sky. Counting the tiles instead of the window invents water that no cistern can store.\n\nThe practical message can be written on the first page of any school proposal. Catchment area means horizontal projection of connected roof, including eaves that drain to the gutter. Slope area means material to purchase and maintain. Rainfall depth means volume per horizontal square metre. A runoff coefficient means losses after interception, unless its calibration convention says otherwise. When those four sentences are present, the rest of the design can be debated on honest terms. When they are absent, even a careful simulation may only process phantom water with great precision [2][8].\n\nThat discipline protects both money and trust. A community can accept that rain was scarce in a particular year. It is harder to accept that the promised water never existed because tiles were counted as sky. The correction costs a tape measure, a sketch and one cosine. Few improvements in rainwater planning offer so much certainty for so little expense. Audit the projection first, then size the cistern, then make the promise.\n\nA final check is to ask who benefits from the larger number. Phantom water can help a proposal pass a threshold, justify a smaller tank or postpone demand reduction. Those benefits are temporary, while the shortfall arrives in public and during scarcity. The honest projection may make the project look modest, but modesty is information. It tells the school to repair gutters, connect both slopes, protect the first flush, reduce wasteful demand or phase storage as funds allow. Each response addresses a real constraint. None requires pretending that inclination creates rain. That is why the audit belongs at the start, before enthusiasm hardens into concrete [3][10]."
+    }
+  ],
+  "slug": "rural-school-cistern-sloped-roof-area-projection-overstatement-audit-mathematics",
+  "tables": [
+    {
+      "caption": "Declared invented composite rural school cistern inputs and area audit.",
+      "rows": [
+        [
+          "Quantity",
+          "Correct projection",
+          "Sloped-area error",
+          "Unit or note"
+        ],
+        [
+          "Catchment area",
+          "240.00",
+          "277.13",
+          "square metres"
+        ],
+        [
+          "Roof pitch",
+          "30",
+          "30",
+          "degrees"
+        ],
+        [
+          "Annual rainfall",
+          "800",
+          "800",
+          "millimetres"
+        ],
+        [
+          "Runoff coefficient",
+          "0.85",
+          "0.85",
+          "dimensionless"
+        ],
+        [
+          "Annual inflow",
+          "163.20",
+          "188.45",
+          "cubic metres"
+        ],
+        [
+          "Phantom water",
+          "0",
+          "25.25",
+          "cubic metres per year"
+        ],
+        [
+          "Daily demand",
+          "2.16",
+          "2.16",
+          "cubic metres per school day"
+        ]
+      ],
+      "source": "Invented composite teaching scenario stated in this article."
+    },
+    {
+      "caption": "Monthly storage comparison by cistern capacity for the composite school.",
+      "rows": [
+        [
+          "Cistern capacity m3",
+          "Correct yield m3",
+          "Inflated yield m3",
+          "False yield m3",
+          "Correct spill m3"
+        ],
+        [
+          "10",
+          "78.56",
+          "82.38",
+          "3.82",
+          "74.64"
+        ],
+        [
+          "25",
+          "118.84",
+          "133.36",
+          "14.52",
+          "19.36"
+        ],
+        [
+          "40",
+          "133.84",
+          "148.36",
+          "14.52",
+          "2.84"
+        ],
+        [
+          "60",
+          "136.68",
+          "157.82",
+          "21.14",
+          "0.00"
+        ],
+        [
+          "Annual inflow only",
+          "163.20",
+          "188.45",
+          "25.25",
+          "not applicable"
+        ]
+      ],
+      "source": "Calculations from the declared invented composite inputs in this article."
+    }
+  ],
+  "title": "Phantom Water on a Sloped Roof: Horizontal Projection Auditing for a Rural School Cistern"
+}

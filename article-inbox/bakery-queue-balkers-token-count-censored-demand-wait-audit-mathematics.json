@@ -1,0 +1,291 @@
+{
+  "abstract": "The objective of this article is to audit a bakery morning queue counted only by numbered tokens. The method uses a declared invented composite frequency table from opening to noon, door approaches, balking counts, utilisation arithmetic, Erlang C waiting calculations, Wilson intervals and sensitivity bounds for censored demand. The results show that 408 tokens hide 467 potential arrivals, because 59 people saw the queue and left without joining. In the peak hour, 96 tokens suggest exactly full use of two attendants, while 120 approaches imply an unstable load. Adding a third attendant in that hour gives an Erlang C wait probability of 0.702 and a mean queue wait of 1.76 minutes. The conclusion is that token frequency tables measure served intention, not demand, whenever balking is possible. A short door count therefore changes both the staffing decision and the estimated value of lost sales. The audit is designed for transparent replication by students, managers and small service teams using only aggregate tally counts.",
+  "article_type": "theoretical",
+  "author": "Paulo Sérgio de Andrade",
+  "classification": [
+    "Mathematics"
+  ],
+  "declarations": {
+    "ai_use": "AI assistance was used in drafting and checking this article; the author reviewed the content and takes responsibility for it.",
+    "author_contributions": "The author conceived the analysis, performed all calculations, wrote the article and approved the final version.",
+    "conflict_of_interest": "The author declares no conflict of interest.",
+    "data_availability": "All composite inputs, tables, equations and recomputations are stated in full in the article; cited sources are publicly available.",
+    "ethics": "No human participants, animals or personal data were involved; the bakery, counts, prices, margins and costs are a declared invented composite teaching scenario created for this analysis.",
+    "funding": "No external funding was received for this article.",
+    "license": "This article is published under the CC BY 4.0 license."
+  },
+  "discipline": "Mathematics",
+  "equations": [
+    "lambda_potential = lambda_joined / (1 - b) = 96 / (1 - 0.20) = 120 approaches per hour",
+    "mu = 60 / 1.25 = 48 customers per hour per attendant; capacity(c) = 48c",
+    "rho_peak,potential(c=2) = 120 / 96 = 1.25; rho_peak,potential(c=3) = 120 / 144 = 0.833",
+    "C(3, 2.50) = 0.702; Wq = 0.702 / (144 - 120) = 0.0293 hours = 1.76 minutes",
+    "Lq = lambda Wq = 120 x 0.0293 = 3.51 customers waiting on average",
+    "break-even recoveries = ceil(50.00 / (18.00 x 0.35)) = ceil(7.94) = 8 customers"
+  ],
+  "journal": "Dragonfly Journal of Mathematics",
+  "keywords": [
+    "bakery queue",
+    "balking",
+    "censored demand",
+    "frequency table",
+    "Erlang C",
+    "queue staffing"
+  ],
+  "language": "en",
+  "orcid": "0009-0007-6299-2008",
+  "published_at": "2026-12-29T13:21:05Z",
+  "references": [
+    {
+      "authors": "Brasil. Ministério da Educação",
+      "database": "mec",
+      "source": "Ministério da Educação",
+      "source_site": "https://www.gov.br/mec/",
+      "title": "Base Nacional Comum Curricular",
+      "url": "https://www.gov.br/mec/",
+      "year": 2018
+    },
+    {
+      "authors": "Little, J. D. C.",
+      "database": "jstor",
+      "source": "Operations Research",
+      "source_site": "https://www.jstor.org/",
+      "title": "A Proof for the Queuing Formula: L = λW",
+      "url": "https://doi.org/10.1287/opre.9.3.383",
+      "year": 1961
+    },
+    {
+      "authors": "Inoue, Y.; Ravner, L.; Mandjes, M.",
+      "database": "crossref",
+      "source": "Stochastic Systems",
+      "source_site": "https://pubsonline.informs.org/",
+      "title": "Estimating Customer Impatience in a Service System With Unobserved Balking",
+      "url": "https://doi.org/10.1287/stsy.2022.0101",
+      "year": 2023
+    },
+    {
+      "authors": "Jones, L. K.",
+      "database": "crossref",
+      "source": "Operations Research",
+      "source_site": "https://pubsonline.informs.org/",
+      "title": "Inferring Balking Behavior From Transactional Data",
+      "url": "https://doi.org/10.1287/opre.47.5.778",
+      "year": 1999
+    },
+    {
+      "authors": "Hassin, R.; Haviv, M.",
+      "database": "springer",
+      "source": "Springer",
+      "source_site": "https://link.springer.com/",
+      "title": "To Queue or Not to Queue: Equilibrium Behavior in Queueing Systems",
+      "url": "https://doi.org/10.1007/978-1-4615-0359-0",
+      "year": 2003
+    },
+    {
+      "authors": "Larson, R. C.",
+      "database": "jstor",
+      "source": "Management Science",
+      "source_site": "https://www.jstor.org/",
+      "title": "The Queue Inference Engine: Deducing Queue Statistics from Transactional Data",
+      "url": "https://doi.org/10.1287/mnsc.36.5.586",
+      "year": 1990
+    },
+    {
+      "authors": "Naor, P.",
+      "database": "jstor",
+      "source": "Econometrica",
+      "source_site": "https://www.jstor.org/",
+      "title": "The Regulation of Queue Size by Levying Tolls",
+      "url": "https://doi.org/10.2307/1909200",
+      "year": 1969
+    },
+    {
+      "authors": "Shortle, J. F.; Thompson, J. M.; Gross, D.; Harris, C. M.",
+      "database": "wiley",
+      "source": "Wiley",
+      "source_site": "https://onlinelibrary.wiley.com/",
+      "title": "Fundamentals of Queueing Theory",
+      "url": "https://doi.org/10.1002/9781119453765",
+      "year": 2018
+    },
+    {
+      "authors": "Janssen, A. J. E. M.; van Leeuwaarden, J. S. H.",
+      "database": "springer",
+      "source": "Queueing Systems",
+      "source_site": "https://link.springer.com/",
+      "title": "A Lower Bound for the Erlang C Formula in the Halfin-Whitt Regime",
+      "url": "https://doi.org/10.1007/s11134-011-9244-z",
+      "year": 2011
+    },
+    {
+      "authors": "Guo, P.; Zipkin, P.",
+      "database": "crossref",
+      "source": "Management Science",
+      "source_site": "https://pubsonline.informs.org/",
+      "title": "Analysis and Comparison of Queues with Different Levels of Delay Information",
+      "url": "https://doi.org/10.1287/mnsc.1060.0686",
+      "year": 2007
+    },
+    {
+      "authors": "OECD",
+      "database": "oecd",
+      "source": "OECD Publishing",
+      "source_site": "https://www.oecd.org/",
+      "title": "PISA 2022 Assessment and Analytical Framework",
+      "url": "https://doi.org/10.1787/dfe0bf9c-en",
+      "year": 2023
+    },
+    {
+      "authors": "Asanjarani, A.; Nazarathy, Y.; Taylor, P.",
+      "database": "springer",
+      "source": "Queueing Systems",
+      "source_site": "https://link.springer.com/",
+      "title": "A Survey of Parameter and State Estimation in Queues",
+      "url": "https://doi.org/10.1007/s11134-021-09688-w",
+      "year": 2021
+    },
+    {
+      "authors": "Haviv, M.; Ravner, L.",
+      "database": "springer",
+      "source": "Queueing Systems",
+      "source_site": "https://link.springer.com/",
+      "title": "A Survey of Queueing Systems with Strategic Timing of Arrivals",
+      "url": "https://doi.org/10.1007/s11134-021-09717-8",
+      "year": 2021
+    }
+  ],
+  "sections": [
+    {
+      "title": "Introduction",
+      "text": "A numbered token looks like a complete record of a bakery queue. Each customer takes a slip, waits for a call, and leaves a countable trace. The manager can tabulate tokens by hour and identify the busiest period before noon. That table is useful, but it has a silent boundary. It records only people who decided that joining was worthwhile. A person who sees twelve neighbours at the counter and walks away produces no token. The queue has influenced behaviour, yet the record contains no event.\n\nThis omission is the problem examined here. Frequency tables are a standard way to organise sampled observations in school mathematics [1]. Queueing theory likewise begins by separating arrivals, service capacity, waiting and departures [2]. Those categories become ambiguous when an arrival can refuse the queue. Is the person who turns at the door an arrival, a lost sale, or no observation at all? The answer depends on the decision that the table is meant to support. For staffing, potential demand matters even when some demand is currently deterred.\n\nThe research question is therefore precise. How badly can a token-only frequency table distort peak load, waiting and staffing in a small bakery? A second question follows from the first. What inexpensive extra count would reveal the distortion without tracking identities or installing surveillance? These questions matter because the busiest hour is exactly where balking should be most common. Congestion creates the missing data that then makes congestion look smaller. This feedback is known as censoring in service systems with unobserved balking [3].\n\nThe setting is a declared invented composite, not a real bakery. Its numbers were chosen so that every calculation can be checked by hand. Between six in the morning and noon, the token counts are 42, 78, 96, 84, 60 and 48. A parallel door count records 45, 84, 120, 100, 66 and 52 approaches. The differences are people who approached, judged the line, and left before taking a token. They are called balkers in the queueing literature [4]. No names, images, payment records or personal characteristics are involved.\n\nTwo attendants staff the counter in the composite scenario. Mean service takes 1.25 minutes per customer, including choosing, weighing, bagging and paying. One attendant therefore serves 48 customers per hour on average. Two attendants provide a mean capacity of 96 customers per hour. The peak token count is also 96, which creates a deceptively neat result. A token-only audit might report one hundred percent utilisation and recommend no change. The door count shows 120 potential arrivals in that same hour. Capacity has not changed, but the demand statement has changed completely.\n\nThe contribution of this article is a small audit protocol with exact arithmetic. It combines a frequency table, a balking fraction, utilisation ratios, Erlang C waiting probabilities and a break-even calculation. It also states bounds for cases where only tokens are available. The approach extends the familiar school task of reading hourly frequencies [1]. Instead of asking merely which hour is busiest, it asks which customers the table cannot see. That shift is original in this bakery setting, although the underlying queueing ideas are established [5].\n\nThree distinctions organise the analysis. First, joined demand differs from potential demand. Second, mean capacity differs from a guarantee that nobody waits. Third, a stable queue differs from an attractive queue. A system can be mathematically stable while still deterring many customers. Conversely, a short observed line may reflect either good service or strong deterrence. Without a door count, those explanations cannot be separated from tokens alone. Inference from transactional records faces the same identification challenge in larger systems [6].\n\nThe article proceeds from theory to a reproducible audit. The next section explains balking, utilisation, Little's law and Erlang C in elementary terms. The approach section defines the composite inputs, counting rules and sensitivity scenarios. Development and discussion then recompute every hour and test alternative balk fractions. A financial illustration estimates lost margin and the recovery rate needed for extra staffing. The conclusion returns to the token table and states what should be reported beside it."
+    },
+    {
+      "title": "Theoretical Background",
+      "text": "Balking means declining to join a queue after observing its length or expected delay. It differs from reneging, where a customer joins and later abandons the line. It also differs from blocking, where a finite waiting room physically prevents entry. Naor's classic model showed that customers compare service value with waiting cost [7]. A threshold rule can therefore arise naturally. People join when the visible line is short enough and leave when it is not. Different patience levels soften that threshold into a joining probability.\n\nStrategic queueing research studies how information changes those decisions [5]. A visible bakery line provides unusually direct information. Customers can count bodies, recognise regular orders, and estimate attendant speed. They may also see whether a third worker is about to open another till. Such information can improve individual choices while hiding aggregate demand from management. The better customers are at avoiding a long wait, the cleaner the token record may falsely appear. This is not dishonesty by customers or staff. It is selection produced by the measurement instrument.\n\nLet lambda joined denote token arrivals per hour. Let lambda potential denote all approaches per hour, including balkers. If b is the balk fraction among approaches, then joined demand equals potential demand multiplied by one minus b. Rearranging gives potential demand as joined demand divided by one minus b. The formula is simple, but its effect is nonlinear. A balk fraction of one fifth does not add twenty percent to tokens. It divides by 0.80 and raises potential demand by twenty-five percent. Small errors in b therefore matter most near capacity.\n\nService capacity requires a separate rate. If mean service time is 1.25 minutes, each attendant completes 60 divided by 1.25, or 48, services hourly. With c attendants, total mean capacity is 48c customers per hour. Utilisation, written rho, is arrival rate divided by total capacity. A queue with rho below one can settle into a steady state under standard assumptions. At rho equal to one, random bunching has no spare capacity to dissipate. Above one, the backlog grows without bound in an idealised model. Real customers eventually balk, renege, or stop arriving, so infinity is a warning rather than a literal forecast [8].\n\nLittle's law connects average number, arrival rate and time in system [2]. In symbols, L equals lambda multiplied by W. Applied only to the queue, average queue length equals joined arrival rate multiplied by mean queue wait. The law is accounting, not a behavioural assumption. Its careful use requires matching the population on both sides. Balkers spend almost no time in the token queue, so they do not belong in that particular L. They do belong in a demand audit, because they reveal unmet potential trade. Mixing those populations creates apparently precise but conceptually wrong averages.\n\nErlang C estimates waiting in a multi-server queue with Poisson arrivals and exponential service [8]. The offered load a equals arrival rate multiplied by mean service time in hours. Here a is lambda divided by 48. For c attendants, utilisation is a divided by c. Erlang C gives the probability that an arrival must wait because every attendant is busy. Mean queue wait then equals that probability divided by spare service rate. Spare service rate is total capacity minus arrival rate. The denominator explains why waits explode as utilisation approaches one.\n\nThese formulas are approximations for a bakery, not physical laws. Arrivals bunch after buses, school gates and fresh bread leaving the oven. Service times vary between a single roll and a large family order. Attendants may pause, restock shelves, or answer telephone orders. Erlang C still provides a disciplined benchmark for comparing staffing levels [9]. Its assumptions must be declared, and its output should not be quoted to false precision. The audit uses it to compare scenarios under identical assumptions. It does not claim that a real bakery will reproduce 1.76 minutes exactly.\n\nUnobserved balking creates a deeper statistical problem than ordinary sampling error. Jones showed how balking behaviour can be inferred from transactional service data [4]. Later work estimates patience and potential arrival rates when balkers leave no record [3]. Those methods exploit timing patterns and explicit behavioural models. A small bakery can often do something simpler. An observer at the door can count approaches for a few representative mornings. Direct counting replaces a difficult latent-variable problem with a transparent frequency table. Privacy is preserved because only aggregate tallies are recorded.\n\nInformation level also changes joining behaviour. Guo and Zipkin compared queues with no delay information, occupancy information and exact waiting information [10]. A bakery customer usually receives occupancy information by sight. A sign estimating waiting time could change balking in either direction. Honest information may reassure some customers and deter others earlier. Either response is useful if management counts both joins and departures. Without the departure count, a successful information policy could be mistaken for falling demand. Measurement must therefore precede interpretation.\n\nFrequency tables remain valuable within this richer design. They show when pressure occurs and allow shares, cumulative counts and hourly comparisons [1]. International assessment frameworks also emphasise interpreting data in context rather than reading isolated numbers [11]. The token table answers a valid question about joined customers. The error begins when its title silently changes from tokens issued to customers who wanted service. A careful audit keeps those labels separate. It reports joined demand, potential demand, balkers and the counting method side by side.\n\nUncertainty has two layers. The first is binomial variation in an observed balk fraction. A Wilson interval gives a reasonable range for that proportion. The second is structural uncertainty about whether composite mornings represent other days. Weather, payday, school holidays and roadworks can shift both arrivals and patience. No interval computed from one table can capture that second layer. Sensitivity analysis is therefore essential. The audit varies b from zero to 0.30 and asks when the staffing conclusion reverses. A conclusion that survives plausible variation deserves more confidence than a single point estimate.\n\nThe theory yields three testable expectations for the composite data. Balking should be concentrated in the highest-load hours. Token-only utilisation should understate potential utilisation most at the peak. Waiting should respond nonlinearly when a third attendant creates spare capacity. These expectations are not treated as empirical discoveries, because the data are invented. They are consistency checks showing how the audit behaves. Real use would replace the composite counts with repeated door tallies. The formulas and decision thresholds would remain unchanged."
+    },
+    {
+      "title": "Approach",
+      "text": "The method has five steps, each designed for replication with paper tally sheets. First, define an approach before counting begins. An approach is a person or purchasing party reaching the door decision point. Companions who will not buy separately should not inflate demand. Second, record whether each approach takes a token or leaves without one. Third, tabulate approaches, tokens and balkers by hour. Fourth, convert counts to rates, utilisation and waiting estimates. Fifth, compare staffing and break-even outcomes under sensitivity scenarios.\n\nCounting rules matter more than sophisticated software. A customer who enters, asks a question, and buys without queueing needs a separate category. A telephone order collected at the counter also should not enter the walk-in queue. Children accompanying an adult are not separate purchasing parties. Staff, suppliers and delivery riders must be excluded by a written criteria list. These exclusions prevent the door count from becoming an inflated footfall number. The composite scenario assumes that all approaches are potential walk-in purchasing parties. It also assumes no reneging after token issue, so balking is isolated.\n\nThe declared composite inputs are fixed before calculation. Hourly approaches are 45, 84, 120, 100, 66 and 52. Hourly tokens are 42, 78, 96, 84, 60 and 48. Subtraction gives 3, 6, 24, 16, 6 and 4 balkers. The morning totals are 467 approaches, 408 tokens and 59 balkers. Mean service time is 1.25 minutes. Current staffing is two attendants, and the main alternative is three during the peak. Average basket value is 18.00 monetary units, with a thirty-five percent contribution margin. Extra staffing costs 25.00 monetary units per attendant-hour.\n\nThese financial values are illustrative, not market estimates. They are included because a staffing decision needs a break-even threshold. Contribution margin per recovered balker equals 18.00 multiplied by 0.35, or 6.30. That figure excludes fixed rent and other costs that do not change with one extra attendant. It also assumes recovered balkers buy a typical basket. A real bakery would estimate basket value separately for deterred customers, who may want only bread and milk. Sensitivity to that assumption is discussed after the main result. No currency is named, because the arithmetic is portable.\n\nRates use one hour as the time unit. Token rate is the hourly token count. Potential rate is the hourly approach count. Balk fraction is balkers divided by approaches in the same hour. Utilisation divides a rate by 48c, where c is attendant count. Offered load divides a rate by 48, giving the average number of busy attendants if all demand were served. Erlang C is computed only when utilisation is below one. At or above one, the correct report is unstable under the model, not a fabricated finite wait.\n\nThe comparison has three staffing cases. Case A keeps two attendants and reads demand from tokens only. Case B keeps two attendants but recognises potential demand. Case C adds a third attendant during the peak and recognises potential demand. A fourth calculation asks what token-only analysis would predict with three attendants. That contrast isolates measurement error from staffing effect. All cases use the same service mean. No case assumes that adding staff leaves balking unchanged forever. Instead, recovered-demand scenarios are handled through break-even fractions.\n\nSensitivity analysis varies the peak balk fraction while holding tokens at 96. Values of b equal to 0, 0.10, 0.20 and 0.30 are examined. Potential demand is 96 divided by one minus b. This produces 96.0, 106.7, 120.0 and 137.1 approaches per hour. The middle value, 0.20, matches the composite door count. The other values show what a token-only manager would need to fear or rule out. A boundary calculation also finds the largest b compatible with three-attendant stability. That boundary is one third, because potential demand must stay below 144 per hour.\n\nInterval estimation uses the Wilson score method for proportions. It is preferable to a simple normal interval when counts are modest. The peak balk fraction is 24 divided by 120. The morning fraction is 59 divided by 467. Both receive ninety-five percent intervals. These intervals describe binomial uncertainty if approaches are treated as comparable trials. They do not prove that another morning will have the same demand. Repeated days would allow day-to-day variation to be estimated directly. The audit therefore recommends at least several comparable mornings before permanent roster changes.\n\nModel selection criteria are stated explicitly. Erlang C is used because the counter has parallel attendants and one shared queue. A single-server formula would misrepresent pooling. Simulation could represent batch arrivals and variable service more richly. It would also introduce random seeds, distributional choices and less transparent arithmetic. For a school-level and small-business audit, closed-form calculation is easier to verify. Queueing surveys show many estimation approaches, from transactional inference to full likelihood models [12]. The chosen method is deliberately the simplest one that exposes the censoring problem.\n\nData sources for a real replication would be tally sheets, token rolls and till timestamps. Token numbers can verify joined counts if spoiled slips are logged. Till records can estimate service completions, although payment time is not total service time. A short timing sample can estimate mean service duration by order type. Door tallies supply the missing approaches and balkers. Search or inclusion criteria are not relevant to the composite calculation itself. Exclusion criteria for non-purchasing entrants are essential, as noted above. The protocol should be piloted for one hour to test whether observers classify consistently.\n\nQuality checks are built into the arithmetic. Approaches must equal tokens plus balkers in every row. Hourly counts must sum to morning totals. Percentages must use approaches, not tokens, as the balk denominator. Utilisation must rise when potential demand replaces token demand. Erlang C waits must fall when a third attendant is added. Little's law must reproduce mean queue length from rate and wait. Break-even recovered customers must be rounded upward, because a fraction of a customer cannot cover cost. Any failed check signals a labelling or calculation error.\n\nThe analysis does not estimate a patience distribution. It does not need one for the immediate staffing audit. Patience modelling would help predict how balking changes after staffing improves. Recent research on unobserved balking shows how such inference can be formalised [3]. Strategic models likewise predict equilibrium joining under different information regimes [5]. Those extensions are valuable after direct counts establish that balking is material. Beginning with them would hide a simple measurement gap behind advanced assumptions. The present method therefore counts first and models second."
+    },
+    {
+      "title": "Development and Discussion",
+      "text": "The morning totals already reveal the measurement gap. Tokens record 408 joined purchasing parties. Door approaches total 467 potential parties. The difference is 59 balkers, or 12.6 percent of approaches. Potential demand exceeds token demand by 14.5 percent, because 59 divided by 408 equals 0.145. Both percentages are correct, but they answer different questions. The first is the share of potential customers deterred. The second is the proportional undercount in the token table. Confusing those denominators is a common frequency-table error [1].\n\nHourly results show that balking is not spread evenly. From six to seven, 3 of 45 approaches leave, a balk fraction of 6.7 percent. From seven to eight, 6 of 84 leave, or 7.1 percent. The peak hour from eight to nine loses 24 of 120, exactly 20.0 percent. From nine to ten, 16 of 100 leave, or 16.0 percent. Later fractions fall to 9.1 percent and 7.7 percent. The pattern matches the theoretical expectation that deterrence rises with congestion [7]. It also means a single morning-average balk rate would understate peak censoring.\n\nToken shares make the peak look important but not exceptional enough. The 96 peak tokens are 23.5 percent of the 408 morning tokens. Potential peak approaches are 120 of 467, or 25.7 percent of morning demand. The two busiest hours contain 180 tokens, which is 44.1 percent of joined demand. They contain 220 approaches, which is 47.1 percent of potential demand. Staffing concentrated only by token share would still find the right hours. It would underestimate how much extra capacity those hours need. Timing can be approximately right while magnitude is materially wrong.\n\nUtilisation exposes the sharper problem. With two attendants, mean capacity is 96 customers per hour. Peak token utilisation is 96 divided by 96, exactly 1.00. That value is already the stability boundary, not a comfortable full house. Potential utilisation is 120 divided by 96, or 1.25. Under standard queueing assumptions, two attendants cannot keep up if all potential customers join [8]. The observed system persists because one fifth of peak approaches remove themselves. Balking is therefore acting as an informal admission control. It protects the queue by sacrificing sales.\n\nThe hour from nine to ten tells a similar story. Tokens number 84, giving two-attendant utilisation of 0.875. That looks busy but stable. Approaches number 100, giving potential utilisation of 1.042. Again, the token table crosses a qualitative boundary when balkers are restored. Earlier and later hours remain below capacity under either count. At seven to eight, potential utilisation with two attendants is 84 divided by 96, or 0.875. At ten to eleven it is 0.688, and at eleven to noon it is 0.542. The staffing problem is concentrated in a two-hour window.\n\nErlang C calculations quantify what a third attendant would do. For peak token demand of 96 per hour, offered load is 2.00. With three attendants, utilisation falls to 0.667. The probability of waiting is 0.444, and mean queue wait is 0.56 minutes. For potential demand of 120 per hour, offered load is 2.50. Utilisation with three attendants is 0.833. Wait probability rises to 0.702, and mean queue wait becomes 1.76 minutes. The token-only forecast understates mean wait by a factor of about 3.2, even after adding staff.\n\nLittle's law translates those waits into visible queue length [2]. At 120 arrivals per hour and a mean queue wait of 0.0293 hours, average queue length is 3.51 customers. At 96 arrivals per hour and 0.00926 hours, average queue length is 0.89 customers. A manager expecting fewer than one person waiting on average would see about three or four. That difference affects counter space, perceived fairness and further balking. It also shows why a short queue does not prove low demand. The queue is the product of arrival rate and wait, not a direct demand meter.\n\nFor the nine-to-ten hour, three attendants produce a calmer result. Potential demand is 100 per hour, so offered load is 2.083. Utilisation is 0.694, wait probability is 0.484, and mean queue wait is 0.66 minutes. Two attendants remain unstable for potential demand, despite token utilisation of 0.875. A third attendant for both busy hours therefore addresses a genuine capacity deficit. Extending that attendant across the whole morning is harder to justify. At eleven to noon, potential demand is only 52 per hour. Two attendants then have utilisation of 0.542 and ample spare capacity.\n\nSensitivity bounds show how little balking is needed to break the token-only conclusion. If b equals zero, peak potential demand is 96 and two attendants sit exactly at capacity. If b equals 0.10, potential demand rises to 106.7 per hour. Two-attendant utilisation becomes 1.111, already unstable. With three attendants, utilisation is 0.741, wait probability is 0.554, and mean wait is 0.89 minutes. Thus even a modest hidden fraction changes the staffing verdict. A manager does not need to believe the exact composite value of 0.20. Any positive balking pushes potential demand beyond two-attendant mean capacity.\n\nAt b equal to 0.30, the system becomes fragile even with three attendants. Potential demand is 137.1 per hour, offered load is 2.857, and utilisation is 0.952. Erlang C wait probability reaches 0.911, with mean queue wait of 7.97 minutes. Such a wait would likely provoke still more balking, so the fixed-b scenario is internally strained. That strain is informative. It marks a region where behaviour and capacity must be modelled together [5]. At b equal to one third, potential demand reaches 144 per hour. Three attendants then sit exactly at their stability boundary.\n\nUncertainty intervals support treating peak balking as material. The observed peak fraction is 0.200, with a Wilson interval from 0.138 to 0.280. Even the lower endpoint implies potential demand of about 111.4 per hour if tokens remain 96. That still exceeds two-attendant capacity. The morning fraction is 0.126, with an interval from 0.099 to 0.160. Peak balking is therefore not a rounding artefact within the composite counts. Repeated real mornings would still be needed to judge representativeness. The interval addresses count uncertainty, not calendar variation.\n\nAn odds comparison reinforces the concentration result. In the peak hour, balkers to joiners are 24 to 96, an odds of 0.250. In all other hours combined, balkers to joiners are 35 to 312, an odds of 0.112. The odds ratio is 2.23. A peak approach is thus associated with more than twice the odds of leaving. This is not proof that queue length alone caused each departure. Some people may have forgotten money, changed plans, or sought a product that was unavailable. The counting protocol should record obvious non-queue reasons separately when possible.\n\nLost margin gives the hidden customers an economic scale. Each balker represents 6.30 monetary units of contribution margin in the composite. Fifty-nine balkers represent 371.70 units in one morning. Across twenty-six similar mornings, the figure becomes 9,664.20 units. That extrapolation is deliberately stark and must not be read as a forecast. It assumes identical demand, basket value and margin every morning. Its purpose is to show why a seemingly small hourly omission can dominate a roster decision. Real planning should use a distribution of mornings, not one repeated composite.\n\nBreak-even arithmetic is more decision-ready than total lost margin. A third attendant for the two busy hours costs 50.00 monetary units. Dividing by 6.30 gives 7.94 recovered customers, so eight recoveries cover the cost. Forty balkers occur across those two hours in the composite. Recovering eight means retaining twenty percent of them. If half returned, recovered margin would be 126.00 and net gain 76.00 before other costs. If three quarters returned, recovered margin would be 189.00 and net gain 139.00. The threshold is low enough to merit a trial roster.\n\nThat trial must measure behaviour after the change. Adding an attendant shortens waits, which should reduce balking. It may also attract customers who previously avoided the bakery altogether. Those induced approaches would not appear in the original door count. Conversely, some balkers may buy elsewhere and never return, regardless of staffing. A before-and-after door count can estimate net recovery without identifying individuals. Comparable weekdays, weather notes and product availability should be recorded. Without that follow-up, break-even remains a threshold, not evidence of profit.\n\nService-time sensitivity is equally important. The audit assumes a mean of 1.25 minutes. If mean service rises to 1.50 minutes, each attendant serves 40 customers hourly. Three attendants then provide capacity of 120, exactly peak potential demand. The queue returns to the stability boundary. If mean service falls to 1.00 minute, two attendants provide capacity of 120. Peak potential utilisation becomes 1.00, still not comfortable. Process improvements such as pre-bagged rolls could therefore substitute for some labour. They must be evaluated by measured service time, not by hope.\n\nArrival bunching creates another limitation. Erlang C assumes Poisson arrivals within the hour [8]. A bus unloading twenty customers at once violates that smoothness. Hourly frequency tables hide within-hour surges. Fifteen-minute tallies would reveal whether the peak is a plateau or a spike. Staffing a third attendant for thirty minutes might then suffice. The composite hourly design is a first audit, not a final roster. Its strength is that it identifies where finer measurement should be concentrated. Measurement effort follows the decision risk.\n\nAlternative explanations deserve explicit attention. Some door departures may reflect stockouts visible through the window. Others may be people checking opening hours or meeting a friend. A purchasing-party definition reduces but does not eliminate misclassification. Observers may also change behaviour if customers feel watched. Aggregate tallying without images or descriptions minimises that concern. Staff should not be judged by balk counts, because that creates an incentive to discourage approaches. The metric is for capacity planning, not individual performance surveillance. Governance of the count is part of the method.\n\nComparison with advanced inference clarifies the value of direct counting. Transactional methods reconstruct queues from service start and completion times [6]. Balking inference uses those records to estimate latent demand and patience [4]. Recent estimators handle unobserved balking with explicit stochastic models [3]. Those tools suit large systems where door observation is impossible. A neighbourhood bakery has a visible threshold and modest flow. Counting approaches for several mornings is cheaper and easier to explain. Advanced modelling can later predict equilibrium under new staffing or information policies [10].\n\nThe results also carry a classroom lesson about denominators. A frequency table can be internally accurate and externally misleading. Token counts sum correctly, shares sum to one hundred percent, and the modal hour is clear. None of those checks detects the missing category. Students should ask who had a chance to enter the table. That question connects statistical literacy with real decision-making [11]. It also mirrors survey nonresponse, where respondents may differ systematically from nonrespondents. Balkers are the queueing analogue of nonrespondents, except that congestion causes their absence.\n\nA practical reporting format follows. Each hour should list approaches, tokens, balkers, balk percentage, potential utilisation and staffing. The title should say potential demand audit, not simply customers served. A footnote should define approach, purchasing party and exclusions. If only tokens exist for historical days, report bounds under stated balk fractions. For peak tokens of 96, b between 0.10 and 0.30 implies potential demand between 106.7 and 137.1. That interval is honest about ignorance. A single token count presented as demand is not.\n\nThe main finding is robust within the composite assumptions. Token-only analysis places two attendants exactly at peak capacity. Restoring balkers makes two attendants unstable in two consecutive hours. Three attendants stabilise both hours with mean waits below two minutes. Break-even requires recovering only eight of forty busy-hour balkers. Sensitivity analysis shows that even ten percent peak balking overturns the token-only verdict. The exact profit remains uncertain, but the measurement flaw is decisive. Counting the door changes the decision, which is the audit's central evidence."
+    },
+    {
+      "title": "Conclusion",
+      "text": "The objective was to audit a bakery queue counted only by numbered tokens. The method combined a declared invented composite frequency table, door approaches, balking counts, utilisation, Erlang C waits, Wilson intervals and sensitivity bounds. Results show 408 tokens but 467 potential arrivals across the morning. Fifty-nine people balked, including 24 in the peak hour. Token demand made two attendants look exactly sufficient at peak. Potential demand made two attendants unstable and justified testing a third attendant.\n\nThe contribution is a transparent protocol for censored demand in a small service setting. It separates joined demand from potential demand and keeps every denominator explicit. It also converts hidden balkers into a break-even recovery threshold. Eight recovered customers would cover a third attendant for two busy hours in the composite. That threshold is easier to test than a vague claim that queues lose sales. A follow-up door count can verify whether recovery actually occurs.\n\nSeveral limits remain clear. The data are invented, so no real bakery should copy the roster without counting. Erlang C assumes Poisson arrivals and exponential service within each hour. Basket value, margin and wage cost are illustrative. Behaviour after staffing changes may differ from the fixed sensitivity scenarios. These limits affect exact waits and profit, not the logical warning. Whenever balking is possible, tokens measure joiners rather than demand.\n\nThe conclusion is therefore practical. Report approaches, tokens and balkers together, especially during the busiest hours. State staffing and service-time assumptions beside any waiting estimate. Use bounds when historical records contain tokens alone. Repeat the door count on comparable mornings before making permanent changes. A queue table that ignores the people who walked away will flatter capacity. Counting those departures turns a neat frequency table into a reliable staffing audit. Strategic timing research reinforces that arrival behaviour responds to expected delay [13].\n\nThe numerical contrast should be remembered in its simplest form. Ninety-six tokens filled the mean capacity of two attendants. One hundred and twenty approaches exceeded that capacity by one quarter. The missing twenty-four customers were not a minor rounding difference. They were the mechanism that kept the observed queue from growing without bound. Removing them from the table therefore removed the evidence of overload. Any staffing rule based only on tokens inherits that blindness.\n\nWaiting results reinforce the same point from another direction. Three attendants reduced peak utilisation to 0.833 under potential demand. Mean queue wait was 1.76 minutes, with about 3.51 customers waiting on average. Token-only analysis predicted only 0.56 minutes and 0.89 waiting customers. Both calculations used Erlang C correctly, yet they described different populations. Correct formulas cannot repair a censored input. The audit must fix the count before it refines the model.\n\nSensitivity analysis protects the recommendation from false precision. Even if peak balking were ten percent rather than twenty percent, potential demand would exceed two-attendant capacity. If balking reached thirty percent, three attendants would face utilisation of 0.952 and long waits. The staffing decision is therefore robust in direction but not in exact magnitude. Managers should trial extra cover, recount approaches, and observe recovery. Students should report the interval and the assumptions, not only a single percentage.\n\nFrequency tables remain the right starting point for this work. They organise the morning, reveal the modal hour, and support shares and cumulative comparisons. Their weakness appears only when the category boundary is forgotten. Approaches, tokens and balkers must be labelled as distinct populations. Denominators must match the question being asked. With those safeguards, a simple table becomes a powerful audit instrument for censored demand, queue staffing and lost sales.\n\nThe door count is inexpensive because it asks one binary question at the threshold. Did this purchasing party join, or did it leave? That single distinction protects every later calculation from censored demand. It also gives students a concrete reason to interrogate frequency tables. Behind each token stands a person who waited. Behind each missing token may stand a customer whom congestion turned away."
+    }
+  ],
+  "slug": "bakery-queue-balkers-token-count-censored-demand-wait-audit-mathematics",
+  "tables": [
+    {
+      "caption": "Declared invented composite bakery morning counts by hour, opening to noon.",
+      "rows": [
+        [
+          "Hour",
+          "Approaches",
+          "Tokens joined",
+          "Balkers",
+          "Balk percent"
+        ],
+        [
+          "06:00-07:00",
+          "45",
+          "42",
+          "3",
+          "6.7"
+        ],
+        [
+          "07:00-08:00",
+          "84",
+          "78",
+          "6",
+          "7.1"
+        ],
+        [
+          "08:00-09:00",
+          "120",
+          "96",
+          "24",
+          "20.0"
+        ],
+        [
+          "09:00-10:00",
+          "100",
+          "84",
+          "16",
+          "16.0"
+        ],
+        [
+          "10:00-11:00",
+          "66",
+          "60",
+          "6",
+          "9.1"
+        ],
+        [
+          "11:00-12:00",
+          "52",
+          "48",
+          "4",
+          "7.7"
+        ],
+        [
+          "Morning total",
+          "467",
+          "408",
+          "59",
+          "12.6"
+        ]
+      ],
+      "source": "Invented composite teaching scenario stated in this article."
+    },
+    {
+      "caption": "Peak-hour sensitivity to the balk fraction with 96 tokens and three attendants.",
+      "rows": [
+        [
+          "Balk fraction",
+          "Potential arrivals per hour",
+          "Offered load",
+          "Utilisation, 3 attendants",
+          "Wait probability",
+          "Mean queue wait minutes"
+        ],
+        [
+          "0.00",
+          "96.0",
+          "2.000",
+          "0.667",
+          "0.444",
+          "0.56"
+        ],
+        [
+          "0.10",
+          "106.7",
+          "2.222",
+          "0.741",
+          "0.554",
+          "0.89"
+        ],
+        [
+          "0.20",
+          "120.0",
+          "2.500",
+          "0.833",
+          "0.702",
+          "1.76"
+        ],
+        [
+          "0.30",
+          "137.1",
+          "2.857",
+          "0.952",
+          "0.911",
+          "7.97"
+        ]
+      ],
+      "source": "Calculations from the declared invented composite inputs in this article."
+    }
+  ],
+  "title": "The Customers Who Never Took a Token: Balking, Censored Demand and Bakery Queue Staffing"
+}
