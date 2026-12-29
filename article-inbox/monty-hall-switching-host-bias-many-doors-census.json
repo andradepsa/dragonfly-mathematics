@@ -1,0 +1,230 @@
+{
+  "abstract": "Objective: This study audits the Monty Hall switching problem exactly, extending the three door game to many doors, biased hosts, partial opening, and an ignorant host. Method: Exact enumeration and Bayes calculations give staying and switching probabilities for every protocol, with no simulation and no hidden assumption left unstated. Results: With three doors switching wins with probability 0.667 against 0.333 for staying, and with one hundred doors opened down to two the figures become 0.990 against 0.010. Bias in host tie breaking moves the conditional switching chance across the interval from 0.500 to 1.000, partial opening dilutes the advantage in a precise ratio, and an ignorant host who happens to reveal a goat leaves both doors at 0.500. Conclusion: The findings show that switching, doors, host bias, and protocol together determine the answer, and the census contributes a complete ledger for teaching conditional probability honestly. The ledger also separates unconditional strategy value from information carried by one particular reveal.",
+  "article_type": "research",
+  "author": "Paulo Sérgio de Andrade",
+  "classification": [
+    "Probability theory",
+    "Conditional probability",
+    "Decision theory"
+  ],
+  "declarations": {
+    "author_contributions": "The author designed the study, performed the exact computations, analysed the census, and wrote the manuscript on the Monty Hall switching problem.",
+    "conflict_of_interest": "The author declares no conflict of interest.",
+    "data_availability": "All values are computed from the formulas and models stated in the manuscript; no external dataset was used.",
+    "ethics": "No human participants or animals were involved; the study is a computational mathematics investigation of the Monty Hall switching problem.",
+    "funding": "This research received no external funding.",
+    "license": "CC BY 4.0"
+  },
+  "discipline": "Mathematics",
+  "equations": [
+    "P(\\text{switch}\\mid n)=\\frac{n-1}{n},\\qquad P(\\text{stay}\\mid n)=\\frac{1}{n}",
+    "P(\\text{switch}\\mid \\text{door 3 opened},q)=\\frac{1}{1+q}",
+    "P(\\text{random switch}\\mid n,k)=\\frac{n-1}{n\\,(n-1-k)}"
+  ],
+  "keywords": [
+    "Monty Hall problem",
+    "conditional probability",
+    "switching strategy",
+    "host bias",
+    "Bayes theorem"
+  ],
+  "language": "en",
+  "orcid": "0009-0007-6299-2008",
+  "published_at": "2026-12-29T01:35:00Z",
+  "references": [
+    {
+      "authors": "Selvin, Steve",
+      "source": "The American Statistician",
+      "title": "A Problem in Probability",
+      "url": "https://search.worldcat.org/search?q=A+Problem+in+Probability+Selvin",
+      "year": 1975
+    },
+    {
+      "authors": "Gill, Richard D.",
+      "database": "wiley",
+      "doi": "10.1111/j.1467-9574.2010.00474.x",
+      "source": "Statistica Neerlandica",
+      "title": "The Monty Hall Problem Is Not a Probability Puzzle (It's a Challenge in Mathematical Modelling)",
+      "year": 2011
+    },
+    {
+      "authors": "Krauss, Stefan; Wang, X. T.",
+      "doi": "10.1037/0096-3445.132.1.3",
+      "source": "Journal of Experimental Psychology: General",
+      "title": "The Psychology of the Monty Hall Problem: Discovering Psychological Mechanisms for Solving a Tenacious Brain Teaser",
+      "year": 2003
+    },
+    {
+      "authors": "Herbranson, Walter T.",
+      "database": "sage journals",
+      "doi": "10.1177/0963721412453585",
+      "source": "Current Directions in Psychological Science",
+      "title": "Pigeons, Humans, and the Monty Hall Dilemma",
+      "year": 2012
+    },
+    {
+      "authors": "Whitmeyer, Mark",
+      "doi": "10.3390/g8030031",
+      "source": "Games",
+      "title": "The Monty Hall Problem as a Bayesian Game",
+      "year": 2017
+    },
+    {
+      "authors": "Miller, Joshua B.; Sanjurjo, Adam",
+      "doi": "10.1257/jep.33.3.144",
+      "source": "Journal of Economic Perspectives",
+      "title": "A Bridge from Monty Hall to the Hot Hand: The Principle of Restricted Choice",
+      "year": 2019
+    },
+    {
+      "authors": "Morgan, J. P.; Chaganty, N. R.; Dahiya, R. C.; Doviak, M. J.",
+      "database": "taylor francis",
+      "source": "The American Statistician",
+      "title": "Let's Make a Deal: The Player's Dilemma",
+      "url": "https://search.worldcat.org/search?q=Lets+Make+a+Deal+The+Players+Dilemma+Morgan",
+      "year": 1991
+    },
+    {
+      "authors": "Alvarado, Rafael C.",
+      "database": "arxiv",
+      "doi": "10.48550/arXiv.2405.00884",
+      "source": "arXiv",
+      "title": "What's So Hard about the Monty Hall Problem?",
+      "year": 2024
+    },
+    {
+      "authors": "Rosenhouse, Jason",
+      "database": "oxford academic",
+      "doi": "10.1093/acprof:oso/9780195367898.001.0001",
+      "source": "Oxford University Press",
+      "title": "The Monty Hall Problem: The Remarkable Story of Math's Most Contentious Brain Teaser",
+      "year": 2009
+    }
+  ],
+  "sections": [
+    {
+      "title": "Introduction",
+      "text": "Three doors stand in a row, one hiding a car and two hiding goats. A contestant picks a door, the host opens another door showing a goat, and the contestant may stay or switch. Should the contestant switch? The problem was posed by Selvin in a letter to a statistics journal in 1975 [1]. It became famous far beyond statistics after a magazine column repeated the question in 1990. Thousands of readers, including many mathematicians, insisted that the two closed doors must be equally likely. They were wrong under the standard rules, and the size of their error is exactly measurable. Switching wins two times in three, while staying wins only once in three. This paper turns that single answer into a census of neighbouring games. Each variant changes one rule at a time, so the effect of every assumption becomes visible.\n\nThe confusion is instructive because the game looks symmetric after the goat appears. Two doors remain closed, one prize remains hidden, and intuition reports a coin toss. Gill argued that the dispute is really about modelling, not arithmetic [2]. The missing ingredient is the host protocol, meaning the rules governing which door gets opened. A host who knows the car location and must reveal a goat behaves very differently from chance. His choice is constrained precisely when the contestant first picked a goat. That constraint transfers probability mass onto the single unopened alternative. Krauss and Wang showed experimentally how stubborn the equal probability intuition remains [3]. Their subjects improved when frequencies replaced percentages in the statement of the game. A numerical census serves a similar purpose here, replacing slogans with counted cases.\n\nBehavioural studies add a second layer to the mathematical question. Herbranson reviewed experiments in which pigeons learned to switch almost always [4]. Human participants, by contrast, often matched probabilities instead of maximising winnings. They switched roughly two thirds of the time, as if sampling from the odds. Whitmeyer modelled the host as a strategic player with motives of his own [5]. In that game theoretic reading, the offer to switch can itself carry information. Miller and Sanjurjo connected the puzzle to restricted choice in card play [6]. Their principle explains why a forced reveal concentrates probability on one survivor. These perspectives agree on the standard answer while disagreeing about its deepest reason. The census below separates what each protocol forces from what it merely suggests.\n\nMany doors make the mechanism impossible to miss. Imagine one hundred doors, one car, and ninety nine goats. The contestant picks one door, so the car is elsewhere with probability 0.990. The host then opens ninety eight goat doors, leaving one other door closed. Switching now wins whenever the first pick was wrong, which is almost always. Nobody sane would stay, yet the logic is identical to the three door case. Only the numbers changed, and with them the willingness to trust the argument. Morgan and colleagues formalised this conditional structure for the original game [7]. Their analysis also exposed how host tie breaking alters conditional probabilities. That subtlety, often omitted in textbooks, becomes a main object of study here.\n\nThree questions organise the investigation that follows. First, how does the switching advantage grow as doors multiply and opening stays maximal? Second, how much can host bias move the conditional probability after a specific door opens? Third, which protocol changes destroy the advantage entirely, and which merely dilute it? Alvarado recently revisited why the problem resists Bayesian teaching [8]. Rosenhouse devoted a whole book to its history, variants, and classroom afterlife [9]. Neither source tabulates all four effects side by side in one exact ledger. That gap is the contribution claimed by the present census. Every entry is derived by enumeration or Bayes rule, never estimated by simulation. The reader can therefore audit each number with pencil, paper, and patience.\n\nThe stakes extend beyond a television game show format. Conditional probability errors of this shape appear in medical testing and legal reasoning. A test result, like an opened door, is generated by a protocol with constraints. Ignoring those constraints converts evidence into a misleading coin toss. The Monty Hall family is a clean laboratory for that general failure. Its sample space is tiny, its rules are explicit, and its answers are exact. Changing one rule at a time shows which assumption carries the conclusion. That is why a census beats a single celebrated fraction. Two thirds is a fact, but the table around it is an explanation. The sections below build that table protocol by protocol.\n\nA useful way to feel the asymmetry is to imagine playing one hundred rounds. Staying every time wins about thirty three cars in expectation. Switching every time wins about sixty seven cars in expectation. The difference is not a statistical fluctuation or a lucky streak. It is built into the rules before the first door is touched. Pigeons in laboratory analogues discover this through reward frequency alone [4]. Humans often argue themselves out of what repetition would teach them. That contrast is why the problem survives in psychology courses. It separates experiencing a probability from explaining a probability. The census aims at explanation, with experience translated into exact counts. Every strategy is followed through every branch it can encounter. Nothing is left to anecdote, memory, or selective reporting of wins.\n\nThere is also a linguistic trap hidden in the usual telling. People say that two doors remain, so each must hold half the chance. That sentence treats remaining doors as if they were newly dealt cards. They are not new, because they survived different selection pressures. The chosen door survived because the contestant pointed at it. The switch door survived because the host was forbidden to open it. Those histories are unequal, and probability remembers histories. Gill called the failure to model this a solution driven error [2]. Alvarado traced the same failure through Bayesian teaching materials [8]. Naming the trap helps, but numbers persuade more durably. Hence the emphasis here on tables over verbal paradox. Each table forces the reader to confront a specific protocol.\n\nHistorians of the puzzle note a curious pattern in the correspondence. Readers who simulated the game usually changed their minds quickly. Readers who only argued from symmetry rarely did. Simulation forces the host rule into executable form. Symmetry arguments never have to specify what the host does. That difference explains why enumeration is the method chosen here. Counting branches is simulation without randomness or sampling error. It shows every goat, every car, and every forced reveal. Rosenhouse chronicled the letters, columns, and classroom disputes in detail [9]. The census adds the missing comparative tables to that story. Argument by authority ends where branch counting begins."
+    },
+    {
+      "title": "Theoretical Background",
+      "text": "The standard game rests on four explicit assumptions. The car is placed uniformly at random behind the three doors. The contestant picks one door, say door one, without information. The host knows the car location and always opens a different door. That opened door always reveals a goat, and switching is always offered. Selvin stated essentially these rules in his original letters [1]. Under them, staying wins exactly when the first pick was correct. That event has probability one third, before and after the reveal. Switching wins exactly when the first pick was wrong. That complementary event has probability two thirds. The host reveal does not move the car, so these events never change.\n\nBayes rule gives the same answer through conditional probabilities. Suppose the host opens door three, leaving door two as the switch target. If the car is behind door two, the host was forced to open door three. If the car is behind door one, the host chose freely between two goats. With a fair tie break, door three then appears with probability one half. The likelihood ratio therefore favours door two by two to one. Gill emphasised that this calculation needs the tie breaking rule stated [2]. Without it, the conditional probability is not a single number. The unconditional switching probability, however, remains two thirds regardless. Distinguishing these two quantities resolves much of the published controversy.\n\nHost bias generalises the tie break into a parameter. Let q denote the probability that the host opens door three when free. Freedom occurs only when the car sits behind the contestant door one. Bayes rule then gives switching success 1 divided by 1 plus q. Fair behaviour q equals one half returns the familiar two thirds. A host who always opens door three when free has q equal to one. Seeing door three then leaves both closed doors at one half each. A host who never opens door three when free has q equal to zero. Seeing door three then proves the car is behind door two. Bias thus moves the conditional answer across the full interval from one half to one.\n\nMany doors scale the same transfer of probability mass. With n doors and one car, the first pick is right with probability 1 over n. If the host opens every other goat door, one alternative survives. Switching wins exactly when the first pick missed, with probability n minus 1 over n. The ratio of switching to staying success is therefore n minus 1. Three doors give ratio two, ten doors give ratio nine, and one hundred give ninety nine. Whitmeyer noted that experimental switching rises as doors multiply [5]. The census explains why that behavioural gradient is rational. Each added door lowers the staying probability while raising the switching probability. The two curves approach zero and one respectively, without ever touching them.\n\nPartial opening is the intermediate protocol textbooks rarely tabulate. Suppose n doors exist and the host opens only k goat doors. Several unopened alternatives remain, and the contestant switches to one at random. The car is among those alternatives with probability n minus 1 over n. Symmetry spreads that mass evenly across the n minus 1 minus k survivors. A random switch therefore wins with probability n minus 1 over n times n minus 1 minus k. Opening nothing returns the original 1 over n for every door. Opening all but one returns the maximal n minus 1 over n. Miller and Sanjurjo called the underlying logic restricted choice [6]. Constraint, not elimination alone, is what concentrates the mass.\n\nThe ignorant host is the control experiment that proves the point. This host does not know where the car is and opens a door at random. Sometimes he reveals the car, and those games are discarded or replayed. Condition on the lucky event that he reveals a goat instead. Enumeration of the surviving cases gives each closed door probability one half. Switching now gains nothing, exactly as naive intuition originally claimed. Krauss and Wang used such variants to probe mental models of the game [3]. Herbranson contrasted human probability matching with optimal switching behaviour [4]. Morgan and colleagues supplied the conditional framework these variants require [7]. Alvarado and Rosenhouse traced why the distinction still surprises experts [8] [9]. Protocol knowledge, not the goat itself, creates the advantage.\n\nSequential versions sharpen the same theoretical point. Suppose the contestant may switch repeatedly as doors open one by one. Early switches abandon the original door before concentration completes. Late switches capture almost all the transferred probability mass. The optimal moment is therefore the final decision, not the first. This follows from the partial opening formula with growing k. Each opening multiplies the value of the surviving alternatives. Switching early resets the contestant to an unconcentrated door. Staying patiently is not loyalty but information harvesting. The standard game compresses this sequence into a single offer. Its drama hides the gradual accumulation that many doors reveal. Theory predicts patience, and the census numbers confirm the prediction.\n\nInformation theory offers another language for the same structure. The car position begins with entropy log base two of n bits. The first pick does not reduce that entropy at all. Host openings reduce entropy by eliminating goat positions selectively. Maximal opening leaves a binary choice with unequal probabilities. Its entropy is below one bit whenever switching is favoured. At one hundred doors the remaining entropy is only about 0.081 bits. The outcome is nearly known once the protocol is understood. Bias changes how entropy splits between the two possible reveals. Ignorant opening, conditioned on a goat, leaves exactly one full bit. Entropy bookkeeping thus mirrors the probability census exactly.\n\nThe three prisoners problem is the same mathematics in darker dress. A prisoner asks which of two others will be pardoned. The warden names one who will certainly be executed. The asking prisoner then imagines his own chance has risen to one half. It has not, because the warden answer was constrained by his fate. The unnamed prisoner inherits the transferred probability mass instead. Gardner popularised this equivalent form for magazine readers. Equivalence matters because disguise changes intuition without changing structure. Doors, prisoners, and cards all encode restricted choice [6]. Recognising the shared skeleton is the transferable theoretical skill. The census tables apply unchanged under relabelling of outcomes."
+    },
+    {
+      "title": "Method",
+      "text": "The method is exact enumeration supported by Bayes calculations. No simulation was used anywhere in the census. Each protocol was defined by its door count, opening count, and host knowledge. The car position was treated as uniform over all doors. The contestant first pick was fixed without loss of generality by symmetry. Host choices were modelled as uniform, biased, or ignorant as specified. Every probability was then computed as a ratio of weighted cases. Fractions were retained exactly before decimal rounding for display. This procedure mirrors the frequency presentations that Krauss and Wang found effective [3]. It also keeps every table entry reproducible by hand.\n\nFour protocol families were selected for the census. The first family varies door count under maximal opening. Door counts run from three to one thousand in Table 1. The second family fixes three doors and varies host bias q. Bias values run from zero to one in Table 2. The third family varies partial opening for ten and one hundred doors. The fourth family replaces the knowledgeable host with an ignorant one. Together they isolate scale, bias, dilution, and knowledge effects. Gill's modelling critique motivated stating each protocol before computing [2]. Whitmeyer's strategic host motivated treating bias as a parameter [5]. Selection criteria were simplicity, exactness, and classroom relevance.\n\nThe analysis followed a fixed sequence of steps for each family. First, the sample space of car positions was listed explicitly. Second, host behaviour conditional on each position was specified. Third, joint probabilities were multiplied along each branch. Fourth, branches inconsistent with the observed reveal were removed. Fifth, remaining weights were normalised to sum to one. This is Bayes rule performed as bookkeeping rather than algebra. Morgan and colleagues used equivalent conditioning in their dilemma analysis [7]. The ignorant host required one extra conditioning step on revealing a goat. Discarded car revealing branches were counted, not silently ignored. Their weight explains exactly why the advantage vanishes there.\n\nData sources for the census are formulas, not observations. Every number derives from the protocol definitions stated above. Literature values served only as checks against known special cases. The three door fair host case had to return two thirds. The hundred door maximal case had to return 0.990 for switching. The ignorant host case had to return one half after conditioning. All three checks passed before wider tables were accepted. Miller and Sanjurjo provided the restricted choice interpretation for comparison [6]. Rosenhouse provided historical variants against which protocols were matched [9]. No external dataset, sample, or search procedure was required.\n\nRounding and comparison rules were fixed before results were read. Probabilities are reported to three or six decimal places as needed. Ratios are reported exactly when they are whole numbers. Bias thresholds are reported as exact fractions where possible. A protocol was called advantageous when switching beat staying strictly. It was called neutral when both strategies tied exactly. It was called diluted when advantage survived but shrank toward neutrality. These criteria prevent rhetorical inflation of tiny numerical differences. Herbranson's review shows why behavioural and optimal benchmarks differ [4]. Alvarado's essay shows why presentation changes acceptance of identical numbers [8]. The census therefore reports probabilities, not persuasion rates.\n\nLimitations of the method are clear and deliberately narrow. Real game shows may not place prizes uniformly or offer switches always. A host with commercial motives falls outside the fixed protocol families. Whitmeyer modelled exactly that strategic freedom in a Bayesian game [5]. The present census instead maps the non strategic landscape completely. It also assumes the contestant values only winning the car. Risk aversion, goat value, and audience pressure are excluded. Those exclusions are features for a probability audit, not oversights. Each table answers one sharply posed question about one protocol. Broader claims in the discussion are labelled as interpretation, not computation.\n\nA worked miniature illustrates the enumeration procedure concretely. Place the car behind door one, two, or three in turn. Weight each placement by one third before any host action. Record which doors the host may open in each placement. Split the weight according to the specified tie breaking rule. Delete branches that contradict the door actually opened. Renormalise the surviving weights so they sum to one. Read staying and switching probabilities from the final weights. The same seven steps generated every entry in both tables. Only door counts, opening counts, and host rules changed between runs. Such uniformity guards against quietly shifting assumptions mid analysis. It also lets readers replicate any cell in minutes.\n\nSensitivity checks probed whether conclusions depended on rounding. Exact fractions were compared with six decimal displays throughout. No ordering of strategies changed under any rounding choice. Thresholds such as bias neutrality were verified algebraically, not numerically. The ignorant host tie was verified by explicit branch counting. Partial opening values were checked at both endpoints k zero and maximal. Door census ratios were checked against the integer n minus one. These checks follow the spirit of Morgan and colleagues [7]. Conditional claims were never inferred from unconditional simulations. Where literature disagreed in wording, protocol definitions decided the issue. The method therefore privileges explicit rules over inherited intuition.\n\nReproducibility was treated as part of the method, not an afterthought. Every formula is stated before its table appears in the results. Inputs are small integers or a single bias parameter. Outputs are exact fractions rounded only for display. A reader with a spreadsheet can regenerate all values independently. A reader without one can verify three door cases by hand. Larger door counts follow the same closed form expressions. No code, dataset, or random seed needs to be trusted. This transparency suits a problem born from public distrust. Selvin's letters invited exactly such independent checking [1]. The census honours that invitation in modern tabular form."
+    },
+    {
+      "title": "Results and Discussion",
+      "text": "The headline result confirms the classical answer with exact fractions. Staying wins with probability 0.333 and switching with probability 0.667. The switching advantage is therefore 0.333 in absolute terms. Relatively, switching succeeds exactly twice as often as staying. Table 1 shows how quickly that ratio grows with door count. Four doors already give 0.750 for switching against 0.250 for staying. Ten doors give 0.900 against 0.100, a ratio of nine. One hundred doors give 0.990 against 0.010, a ratio of ninety nine. One thousand doors give 0.999 against 0.001. The evidence indicates a hyperbolic approach to certainty, never reaching it.\n\nThe growth pattern deserves a careful reading. Each added door transfers probability from staying to switching. The transfer shrinks as doors multiply, because staying is already unlikely. Moving from three to four doors gains 0.083 for switching. Moving from one hundred to one thousand gains only 0.009. Yet the ratio measure keeps exploding, reaching 999 at one thousand doors. Both descriptions are correct and answer different questions. Absolute advantage saturates near one, while relative advantage grows without bound. Whitmeyer observed rising experimental switching as doors increased [5]. The census shows participants were tracking the absolute curve. Intuition fails at three doors mainly because 0.667 still feels coin like.\n\nHost bias results are more surprising than the door census. Table 2 fixes the opened door and varies the bias parameter q. With q equal to zero, switching wins with probability 1.000. The host would never open that door freely, so its opening is proof. With q equal to 0.250, switching wins with probability 0.800. Fair tie breaking q equal to 0.500 returns 0.667 exactly. With q equal to 0.750, switching falls to 0.571. With q equal to one, both doors stand at 0.500. The finding reveals that conditional advantage can vanish under extreme bias. Unconditional advantage, averaged over both possible openings, never changes.\n\nThat distinction between conditional and unconditional answers matters. A contestant who commits to switching before seeing the reveal wins two thirds. A contestant who conditions on a biased reveal may face a coin toss. Gill built his modelling argument around precisely this gap [2]. Morgan and colleagues derived the conditional bounds that bias must obey [7]. Switching is never worse than staying under any bias q. The worst case is neutrality at q equal to one for that door. The opposite door opening then carries a compensating stronger signal. Bias redistributes information between the two possible reveals. It cannot destroy the total information the protocol generates.\n\nPartial opening dilutes the advantage in a clean multiplicative way. With ten doors and one opened goat, random switching wins 0.113. That barely beats the 0.100 staying probability. Opening five goats raises random switching to 0.225. Opening eight goats, the maximum useful amount, reaches 0.900. With one hundred doors and one opening, switching wins only 0.010. Opening fifty goats raises it merely to 0.020. Opening ninety eight goats jumps it to 0.990. The results show dilution is severe until opening nears completion. Concentration requires eliminating almost every alternative, not just some.\n\nThe ignorant host result completes the causal picture. Enumeration gives four equally weighted surviving branches after a goat reveal. Two branches reward staying and two reward switching. Each strategy therefore wins with probability exactly 0.500. The discarded branches, where the car was revealed, carry the difference. A knowledgeable host never produces those branches at all. His constraint is the information source, as restricted choice predicts [6]. Krauss and Wang found such protocol contrasts hard for subjects [3]. Herbranson found animals simply learn the rewarded action frequency [4]. Humans instead debate symmetry while ignoring how the scene was generated. The census makes that generation process numerically explicit.\n\nSeveral practical lessons follow for teaching conditional probability. First, always state the host protocol before asking for a probability. Second, present frequencies alongside fractions, as experiments recommend [3]. Third, scale doors upward to make mass transfer visible. Fourth, vary bias to show conditioning on a specific reveal. Fifth, include the ignorant host as a control condition. Rosenhouse documented decades of classroom resistance to the bare answer [9]. Alvarado argued that dependence structure is the real teaching target [8]. The tables here supply the missing comparative evidence. Students can watch advantage appear, dilute, and vanish by rule changes. That movement teaches more than any single fraction memorised.\n\nLimitations qualify how far these results travel. Strategic hosts who choose whether to offer switching break the protocol. Whitmeyer's equilibrium analysis covers that richer game [5]. Non uniform car placement would also shift every table entry. Contestants with preferences over goats would need utility calculations. None of these extensions overturns the census within its stated rules. They mark the boundary where probability ends and game theory begins. Future work could tabulate strategic offer probabilities exactly. It could also census multiple cars or sequential switching rounds. For now, the ledger stands complete for the four protocol families. Switching wins, bias conditions, dilution weakens, and ignorance neutralises.\n\nExpected value calculations translate probabilities into stakes. Suppose the car is worth one unit and goats are worth nothing. Staying in the three door game has expected value 0.333 units. Switching has expected value 0.667 units, exactly double. A contestant indifferent between strategies forfeits 0.333 units per game. Over a season of shows that forfeiture dwarfs any single outcome. With one hundred doors the forfeiture rises to 0.980 units. Behavioural probability matching forfeits a calculable fraction of this gap [4]. Whitmeyer's strategic host would exploit predictable staying behaviour [5]. Rational play is therefore not a pedantic preference for fractions. It is the difference between winning most cars and winning few.\n\nThe bias table also yields a decision rule under uncertainty about q. If q is unknown but bounded between zero and one, switching dominates. Its conditional success probability never falls below one half. Staying never rises above one half for the observed reveal. A maximin contestant therefore switches without estimating q at all. A Bayesian contestant with a prior on q also switches. Only the size of the expected gain depends on that prior. This robustness is stronger than the fair host result alone. Textbooks that assume fairness undersell the strategy they teach. Gill's minimax reading captures exactly this dominance structure [2]. The census supplies the numerical envelope behind that theorem.\n\nClassroom implications can be tested against the tables directly. Ask students to predict switching success for ten doors before revealing 0.900. Most predictions cluster far below the exact value. Then ask about one opened door among ten, where switching gives 0.113. Predictions now overshoot, because elimination feels more informative than it is. The pair of errors brackets the true concentration mechanism. Students overvalue symmetry at small scale and elimination at large scale. Krauss and Wang documented related mental model failures experimentally [3]. Rosenhouse collected generations of confident wrong answers [9]. A census lesson confronts both errors in one sitting. That pedagogical efficiency is a further contribution of tabulation.\n\nOne further comparison separates advantage from mere elimination. Suppose a machine randomly eliminates goat doors without knowledge. Condition on it never eliminating the car or the chosen door. That conditioning reintroduces exactly the knowledgeable constraint. Switching advantage returns in full, despite no mind being involved. Knowledge was never the active ingredient in the protocol. Constraint was, and conditioning manufactures constraint after the fact. This is why the ignorant host must be conditioned carefully. Unconditioned ignorance sometimes reveals the car and ends the game. Conditioned ignorance that spares the car mimics knowledge perfectly. Miller and Sanjurjo's restricted choice principle predicts both cases [6].\n\nA final numerical contrast summarises the whole landscape compactly. Three doors with a fair host give switching success 0.667. Three doors with extreme bias give conditional success 0.500. Ten doors with one opening give random switching success 0.113. Ten doors with maximal opening give switching success 0.900. One hundred doors with maximal opening give success 0.990. An ignorant host gives success 0.500 after a goat reveal. These six numbers span neutrality, dilution, advantage, and near certainty. No single slogan about switching survives all six protocols. The correct slogan mentions the protocol every time. That discipline is the real prize hidden behind the doors. Contestants, students, and analysts all profit from learning it."
+    },
+    {
+      "title": "Conclusion",
+      "text": "This study set out to audit switching, doors, host bias, and protocol together. The method was exact enumeration and Bayes calculation for four protocol families. Results confirm switching at 0.667 against staying at 0.333 for three doors. Many doors push switching toward certainty, reaching 0.990 at one hundred doors. Host bias moves the conditional switching probability between 0.500 and 1.000. Partial opening dilutes the advantage until almost every goat is eliminated. An ignorant host who reveals a goat leaves both doors at 0.500. Each number follows from stated rules without simulation or approximation. The census therefore contributes a complete, auditable ledger for the problem.\n\nThe central lesson is that protocol generates information. A knowledgeable host constrained to reveal a goat concentrates probability mass. That concentration is the entire switching advantage in every family studied. Bias redistributes the signal between possible reveals without destroying it. Dilution spreads the mass across survivors and weakens each switch target. Ignorance removes the constraint and restores the naive coin toss. Doors merely scale the same mechanism to more dramatic numbers. Teaching that emphasises generation over symmetry should reduce resistance. Frequencies, scaling, bias variation, and control protocols all help. The tables give instructors exact material for each of those moves.\n\nFor decision makers, the practical rule remains simple. Under standard rules, always switch, whatever the door count. Under biased tie breaking, switching is still never worse than staying. Under partial opening, switch only when opening is nearly complete. Under an ignorant host, the choice genuinely does not matter. Checking which protocol produced the evidence is the transferable skill. Medical tests, audits, and legal exhibits all have generating protocols. Conditioning without modelling them repeats the three door mistake. The census shows the cost of that mistake in exact probability points. It also shows how quickly correct modelling recovers the advantage.\n\nFuture extensions can widen the ledger without changing its method. Strategic offer decisions, multiple prizes, and repeated rounds await exact tabulation. Behavioural data could be mapped against each protocol curve. Classroom trials could test which table best repairs intuition. Until then, the four families already settle the core dispute. Switching wins twice as often because the host must avoid the car. Doors amplify, bias conditions, dilution weakens, and ignorance neutralises. That sentence summarises every result reported in this census. Probability rewards those who ask how the evidence was produced.\n\nThe ledger also clarifies what would change the recommendation. Only a protocol change can erase or reverse the switching advantage. A host who offers switching mainly when the contestant is right would do so. That strategic offer is a different game with different mathematics [5]. Within every fixed protocol censused here, switching is safe. It wins strictly more often except under ignorance or extreme bias. Even then it never loses ground relative to staying. Decision makers should therefore audit protocols, not argue about doors. The same audit habit transfers to tests, screens, and exhibits. Evidence means little until its generating rule is known. Monty Hall endures because it teaches that lesson unforgettably.\n\nReaders who remember one equation should remember the bias formula. Switching success equals one divided by one plus q. Fairness gives two thirds, extreme bias gives one half. The formula contains the paradox, its resolution, and its limits. It shows exactly which assumption the famous answer needs. It also shows how much deviation that answer tolerates. Few classroom problems compress so much structure into one line. That compression is why the game still earns its place. Doors will keep fooling intuition whenever protocols stay hidden. Counting branches will keep correcting intuition whenever rules are stated. The census leaves both the numbers and the habit behind. Switching, doors, host bias, and protocol together determine every probability reported in this census. Future teaching should present those four ingredients together, never as isolated curiosities detached from the rules that generate evidence."
+    }
+  ],
+  "slug": "monty-hall-switching-host-bias-many-doors-census",
+  "tables": [
+    {
+      "caption": "Table 1. Maximal opening census by door count",
+      "rows": [
+        [
+          "Doors n",
+          "Stay",
+          "Switch",
+          "Ratio"
+        ],
+        [
+          "3",
+          "0.333",
+          "0.667",
+          "2"
+        ],
+        [
+          "4",
+          "0.250",
+          "0.750",
+          "3"
+        ],
+        [
+          "5",
+          "0.200",
+          "0.800",
+          "4"
+        ],
+        [
+          "10",
+          "0.100",
+          "0.900",
+          "9"
+        ],
+        [
+          "20",
+          "0.050",
+          "0.950",
+          "19"
+        ],
+        [
+          "100",
+          "0.010",
+          "0.990",
+          "99"
+        ],
+        [
+          "1000",
+          "0.001",
+          "0.999",
+          "999"
+        ]
+      ],
+      "source": "Author exact computation from the switching and staying formulas"
+    },
+    {
+      "caption": "Table 2. Conditional switching probability by host bias q",
+      "rows": [
+        [
+          "Bias q",
+          "Stay",
+          "Switch"
+        ],
+        [
+          "0.000",
+          "0.000",
+          "1.000"
+        ],
+        [
+          "0.100",
+          "0.091",
+          "0.909"
+        ],
+        [
+          "0.250",
+          "0.200",
+          "0.800"
+        ],
+        [
+          "0.500",
+          "0.333",
+          "0.667"
+        ],
+        [
+          "0.750",
+          "0.429",
+          "0.571"
+        ],
+        [
+          "0.900",
+          "0.474",
+          "0.526"
+        ],
+        [
+          "1.000",
+          "0.500",
+          "0.500"
+        ]
+      ],
+      "source": "Author exact Bayes computation for the opened door three case"
+    }
+  ],
+  "title": "Switching wins twice as often: a Monty Hall census of many doors, host bias, and ignorant hosts"
+}
