@@ -1,0 +1,279 @@
+{
+  "abstract": "The objective of this article is to audit how first-payment delay and an upfront fee change the effective rate hidden in a refrigerator instalment booklet. The method treats one declared invented composite offer as a dated cash-flow problem, solving its internal rate, discounting every payment, and varying delay, fee, instalment size and cash price one term at a time. The composite refrigerator costs 2,700 reais in cash, or twelve monthly instalments of 260 reais after a 90-real upfront fee, with the first payment one month after signing. Results show a nominal outlay of 3,210 reais, an effective rate of 2.86 percent per month and 40.25 percent per year, although a naive division suggests only 1.57 percent monthly. Delaying the first payment to month three lowers the effective monthly rate to 2.15 percent without changing the nominal total. Removing the upfront fee lowers it to 2.30 percent, while doubling that fee raises it to 3.45 percent. At a household discount rate of 1 percent monthly, the instalment route has present value 3,016.32 reais, exceeding the cash price by 316.32 reais. The conclusion is that delay and upfront fees are prices, not courtesies, and any honest comparison must state cash price, fee, payment dates and effective rate together.",
+  "article_type": "theoretical",
+  "author": "Paulo Sérgio de Andrade",
+  "classification": [
+    "Mathematics"
+  ],
+  "declarations": {
+    "ai_use": "AI assistance was used in drafting and checking this article; the author reviewed the content and takes responsibility for it.",
+    "author_contributions": "The author conceived the analysis, performed all calculations, wrote the article and approved the final version.",
+    "conflict_of_interest": "The author declares no conflict of interest.",
+    "data_availability": "All composite inputs, tables, equations and recomputations are stated in full in the article; cited sources are publicly available.",
+    "ethics": "No human participants, animals or personal data were involved; the refrigerator, prices, fee, instalments and dates are a declared invented composite teaching scenario created for this analysis.",
+    "funding": "No external funding was received for this article.",
+    "license": "This article is published under the CC BY 4.0 license."
+  },
+  "discipline": "Mathematics",
+  "equations": [
+    "nominal total = 90 + 12(260) = 3210 reais; premium = 3210 - 2700 = 510 reais",
+    "2700 - 90 = 260[1 - (1+r)^-12]/r, giving r = 0.028587 per month",
+    "effective annual rate = (1.028587)^12 - 1 = 0.4025, or 40.25 percent per year",
+    "PV at 1 percent monthly = 90 + 260[1 - 1.01^-12]/0.01 = 3016.32 reais",
+    "delayed PV = (1+r)^-(d-1) x 260[1 - (1+r)^-12]/r for first payment in month d",
+    "break-even instalment at 1 percent = 2610 / 11.2551 = 231.90 reais",
+    "settlement after 6 payments = 260[1 - 1.028587^-6]/0.028587 = 1415.09 reais"
+  ],
+  "journal": "Dragonfly Journal of Mathematics",
+  "keywords": [
+    "consumer credit",
+    "effective interest rate",
+    "financial literacy",
+    "instalment payment",
+    "refrigerator purchase",
+    "upfront fee"
+  ],
+  "language": "en",
+  "orcid": "0009-0007-6299-2008",
+  "published_at": "2026-12-29T06:24:51Z",
+  "references": [
+    {
+      "authors": "Brasil. Ministério da Educação",
+      "database": "mec",
+      "source": "Ministério da Educação",
+      "source_site": "https://www.gov.br/mec/",
+      "title": "Base Nacional Comum Curricular",
+      "url": "https://www.gov.br/mec/",
+      "year": 2018
+    },
+    {
+      "authors": "Lusardi, A.; Mitchell, O. S.",
+      "database": "pubmed",
+      "source": "Journal of Economic Literature",
+      "source_site": "https://pubmed.ncbi.nlm.nih.gov/",
+      "title": "The Economic Importance of Financial Literacy: Theory and Evidence",
+      "url": "https://doi.org/10.1257/jel.52.1.5",
+      "year": 2014
+    },
+    {
+      "authors": "Stango, V.; Zinman, J.",
+      "database": "wiley",
+      "source": "The Journal of Finance",
+      "source_site": "https://onlinelibrary.wiley.com/",
+      "title": "Exponential Growth Bias and Household Finance",
+      "url": "https://doi.org/10.1111/j.1540-6261.2009.01518.x",
+      "year": 2009
+    },
+    {
+      "authors": "Banco Central do Brasil",
+      "database": "bcb",
+      "source": "Banco Central do Brasil",
+      "source_site": "https://www.bcb.gov.br/",
+      "title": "Resolução CMN nº 4.881, de 23 de dezembro de 2020",
+      "url": "https://www.bcb.gov.br/content/estabilidadefinanceira/especialnor/Resolução4881.pdf",
+      "year": 2020
+    },
+    {
+      "authors": "Campbell, J. Y.",
+      "database": "wiley",
+      "source": "The Journal of Finance",
+      "source_site": "https://onlinelibrary.wiley.com/",
+      "title": "Household Finance",
+      "url": "https://doi.org/10.1111/j.1540-6261.2006.00883.x",
+      "year": 2006
+    },
+    {
+      "authors": "Bertrand, M.; Morse, A.",
+      "database": "wiley",
+      "source": "The Journal of Finance",
+      "source_site": "https://onlinelibrary.wiley.com/",
+      "title": "Information Disclosure, Cognitive Biases, and Payday Borrowing",
+      "url": "https://doi.org/10.1111/j.1540-6261.2011.01698.x",
+      "year": 2011
+    },
+    {
+      "authors": "Gathergood, J.",
+      "database": "elsevier",
+      "source": "Journal of Economic Psychology",
+      "source_site": "https://www.sciencedirect.com/",
+      "title": "Self-control, Financial Literacy and Consumer Over-indebtedness",
+      "url": "https://doi.org/10.1016/j.joep.2011.11.006",
+      "year": 2012
+    },
+    {
+      "authors": "Lusardi, A.; Tufano, P.",
+      "database": "cambridge university press",
+      "source": "Journal of Pension Economics and Finance",
+      "source_site": "https://www.cambridge.org/",
+      "title": "Debt Literacy, Financial Experiences, and Overindebtedness",
+      "url": "https://doi.org/10.1017/S1474747215000232",
+      "year": 2015
+    },
+    {
+      "authors": "Santos, D. B.; Gallucci Netto, H.",
+      "database": "scielo",
+      "source": "Revista Brasileira de Gestão de Negócios",
+      "source_site": "https://www.scielo.br/",
+      "title": "Financial Illiteracy and Customer Credit History",
+      "url": "https://doi.org/10.7819/rbgn.v22i0.4058",
+      "year": 2020
+    },
+    {
+      "authors": "OECD",
+      "database": "oecd",
+      "source": "OECD Publishing",
+      "source_site": "https://www.oecd.org/",
+      "title": "OECD/INFE 2023 International Survey of Adult Financial Literacy",
+      "url": "https://doi.org/10.1787/56003a32-en",
+      "year": 2023
+    },
+    {
+      "authors": "Castro, A. B. C. de; Norambuena-Paredes, I.",
+      "database": "scielo",
+      "source": "Avaliação: Revista da Avaliação da Educação Superior",
+      "source_site": "https://www.scielo.br/",
+      "title": "Economic and Financial Education: The Role of Financial Literacy in Economic Socialization",
+      "url": "https://doi.org/10.1590/1982-57652025v30id291629",
+      "year": 2025
+    },
+    {
+      "authors": "OECD",
+      "database": "oecd",
+      "source": "OECD Publishing",
+      "source_site": "https://www.oecd.org/",
+      "title": "PISA 2022 Assessment and Analytical Framework",
+      "url": "https://doi.org/10.1787/dfe0bf9c-en",
+      "year": 2023
+    }
+  ],
+  "sections": [
+    {
+      "title": "Introduction",
+      "text": "A refrigerator that stops cooling rarely waits for a convenient month. Food spoils, a replacement must be chosen quickly, and the shop counter offers two numbers that look easy to compare. One number is the cash price, paid at once. The other is a monthly instalment, small enough to fit a household budget. Between those two numbers sit three quieter terms. A fee may be charged at signing, the first payment may be postponed, and a cash discount may disappear when credit is chosen. This article asks a precise question about those quieter terms. How much of the true cost of a refrigerator instalment booklet is created by the date of the first payment and by an upfront fee, rather than by the instalment itself?\n\nThe question belongs to everyday mathematics with real consequences. Brazilian curricular guidance expects secondary students to interpret budgets, spreadsheets, simple and compound interest, and to compare payment plans before deciding [1]. That expectation is not a decorative school topic. A family that misreads a booklet commits future income for a year. Financial literacy research links the ability to process such information with decisions about debt, saving and planning [2]. Yet the arithmetic at a shop counter is often compressed into a single attractive instalment. Compression hides timing, and timing is exactly where compound interest lives.\n\nConsider a declared invented composite offer, created for this audit and not taken from any real shop. The list price of the refrigerator is 3,000 reais. Paying in cash gives a ten percent discount, so the cash price is 2,700 reais. The credit alternative is twelve monthly instalments of 260 reais in a payment booklet. Signing also requires an upfront fee of 90 reais, paid immediately. In the baseline contract, the first instalment falls due one month after signing. The remaining eleven follow at monthly intervals. Every number in this scenario is invented, round and stated in full. That transparency lets any reader recompute each result with a spreadsheet or a hand calculator.\n\nThree tempting shortcuts present themselves immediately. The first shortcut multiplies twelve by 260, obtains 3,120 reais, and calls the difference from the list price the cost of credit. The second shortcut adds the fee, reaches 3,210 reais, and divides the premium over the cash price by twelve. The third shortcut treats a postponed first payment as a gift from the seller. Each shortcut contains a fragment of truth. None of them prices time correctly. Research on exponential growth bias shows that people tend to linearise compound processes and therefore underestimate interest rates implied by loan terms [3]. A booklet is a small, concrete place where that bias can be measured rather than merely lamented.\n\nThe contribution of this article is an audit, not a shopping recommendation. It separates four effects that sales language usually blends together. The cash discount forgone is one effect. The upfront fee is a second effect. The calendar position of the first payment is a third effect. The household's own discount rate, reflecting what retained cash could earn or what other debt costs, is a fourth. Separating these effects yields a new approach to reading a booklet. The reader stops asking only how large each instalment is. The reader starts asking when money leaves, what was surrendered at signing, and which rate makes the two routes equivalent.\n\nBrazilian consumer-credit rules already recognise the principle behind this separation. The total effective cost of a credit operation must consolidate charges and expenses, including fees paid in advance, and must be disclosed before contracting [4]. A shop booklet may not always be a bank loan in legal form. Nevertheless, the same cash-flow logic applies whenever a buyer pays later for a good available now. The mathematics does not depend on the letterhead. It depends on amounts and dates. That independence is useful in a classroom, because students can audit any offer whose terms are written down.\n\nThe article proceeds as follows. The theoretical background explains present value, internal rate, annuities and the behavioural reasons why timing is misjudged. The approach section defines the composite contract, the equations, the sensitivity design and the checks applied to every calculation. The development and discussion section reports the baseline rate, the delay effect, the fee effect, present values at several discount rates, break-even conditions, early settlement and the limits of the model. The conclusion restates the audit rule in a form a buyer or student can apply at a counter. Throughout, invented composite data are declared as invented, and no real household, shop or contract is described."
+    },
+    {
+      "title": "Theoretical Background",
+      "text": "Household finance studies how families use financial contracts under limited information, limited attention and real budget constraints [5]. A refrigerator booklet is a modest contract, but it concentrates several classic difficulties. The good is needed now, income arrives later, and the price is quoted in two incompatible units. Cash price is a stock measured today. Instalment size is a flow measured per month. Comparing a stock with a flow requires a rate and a calendar. Without those two ingredients, the comparison is arithmetic theatre. It produces a number, but the number answers no well-posed question.\n\nPresent value supplies the missing grammar. A payment of 260 reais due in one month is worth less than 260 reais today, because money held today can earn a return or avoid other borrowing. Discounting divides each future payment by one plus the monthly rate, raised to the number of months until payment. Summing the discounted payments gives the present value of the booklet. If that sum, plus any upfront fee, equals the cash price, the two routes are financially equivalent at the chosen rate. If the sum exceeds the cash price, credit is the more expensive route at that rate. The comparison is exact once the rate and dates are fixed.\n\nThe internal rate of return reverses the calculation. Instead of choosing a discount rate and computing a value, the auditor solves for the rate that makes the booklet worth exactly the cash price surrendered. That rate is the effective monthly cost of the credit embedded in the offer. It is not the nominal premium divided by twelve. It is not the difference between instalment total and list price divided by anything. It is the single monthly rate at which the dated payments repay the net amount financed. Because payments arrive over time, the balance owed declines during the year. Interest is therefore charged on a shrinking balance, which is why the effective rate exceeds naive divisions by a wide margin.\n\nAn annuity formula compresses the twelve discounted payments into one expression. For equal payments beginning one month after signing, present value equals the instalment multiplied by one minus the discount factor for twelve months, all divided by the monthly rate. Delaying the first payment multiplies that whole expression by an extra discount factor. This algebraic fact explains the central result of the audit before any numbers appear. A later first payment cannot change the nominal total, yet it must lower the internal rate. The same nominal sum is being exchanged for the same refrigerator over a longer average wait. Time has been added, so the price per unit of time must fall.\n\nAn upfront fee works in the opposite direction. Money paid at signing is not discounted at all. It reduces the net amount effectively financed, because the buyer hands over 90 reais immediately while still owing all twelve instalments. In loan language, the principal that the instalments must repay is the cash price minus the prepaid fee. A smaller principal repaid by unchanged instalments implies a higher rate. This is why disclosure rules insist that prepaid charges enter the total effective cost rather than sitting outside it [4]. A fee described as administrative is still part of the price of paying later.\n\nBehavioural evidence explains why these two effects are easy to miss. Exponential growth bias leads people to underestimate the rate implied by a sequence of payments [3]. Disclosure experiments show that presenting cumulative dollar costs changes borrowing behaviour more than abstract annual rates alone [6]. Studies of over-indebtedness find roles for both financial literacy and self-control, with neither factor explaining everything [7]. Debt literacy research similarly connects weak understanding of compounding with higher fees and heavier debt loads [8]. The booklet audit responds to that evidence with a format rather than a warning. It shows nominal total, effective rate and present value side by side, so no single framing monopolises the decision.\n\nBrazilian evidence gives the format local relevance. Research using national survey data found that financial illiteracy was associated with a substantially higher chance of a negative credit-history mark [9]. International survey work continues to find that only a minority of adults reach minimum financial-literacy levels across many economies [10]. Recent Brazilian classroom research links financial literacy with attitudes toward saving and indebtedness among technical-school students [11]. None of these studies examines a refrigerator booklet. Their relevance is different. They show that the skill exercised here, converting dated payments into an effective rate, is unevenly distributed and consequential when absent.\n\nThe cash discount deserves separate theoretical attention. When a seller offers 2,700 reais in cash against a 3,000-real list price, the credit buyer does not finance 3,000 reais in any economically meaningful sense. The buyer could obtain the same refrigerator for 2,700 reais today. Choosing the booklet therefore means borrowing the cash price, not the list price, and repaying through fee and instalments. Using the list price as principal flatters the credit route. It pretends that 300 reais of discount were part of the loan, when in fact that discount was surrendered. Opportunity cost is not a refinement here. It is the difference between an honest rate and a marketing rate.\n\nFinally, the household discount rate must not be confused with the contract effective rate. The effective rate is a property of the offer, computed from its own cash flows. The discount rate is a property of the household, reflecting investment returns, alternative borrowing costs, liquidity needs and risk. A family with expensive revolving debt may rationally accept a booklet whose effective rate is high in absolute terms. A family with idle savings earning little may reject the same booklet. Present-value comparisons at several discount rates keep this distinction visible. They also prevent a common error in consumer advice, namely declaring credit good or bad without stating whose opportunity cost is being used."
+    },
+    {
+      "title": "Approach",
+      "text": "The method is a deterministic cash-flow audit of one declared invented composite contract. No sample was collected, no shop was visited and no household was interviewed. The composite terms were chosen to be round, plausible and fully recomputable. List price equals 3,000 reais, cash price equals 2,700 reais, and the booklet contains twelve instalments of 260 reais. An upfront fee of 90 reais is paid at signing in the baseline. The first instalment is due one month after signing in the baseline. Alternative scenarios move that first date to signing day, month two or month three. Other scenarios remove, halve or double the upfront fee while holding instalments fixed.\n\nFour families of calculations were performed, each answering a different audit question. First, nominal totals were computed to expose what simple addition can and cannot say. Second, the internal monthly rate was solved numerically for each scenario, then converted to an effective annual rate by compounding twelve times. Third, present values were computed at household discount rates of 0.5, 1.0, 1.5, 2.0 and 2.5 percent per month. Fourth, break-even conditions were derived for instalment size, extra delay and cash price. Sensitivity checks varied the instalment between 240 and 280 reais and the cash price between 2,500 and 2,900 reais. Early-settlement values after three, six and nine payments were also computed.\n\nThe baseline equation equates the net amount financed with the discounted instalments. Net amount financed equals cash price minus upfront fee, namely 2,610 reais. The right side discounts 260 reais at months one through twelve. Solving that equation gives the effective monthly rate. A scenario with first payment in month d discounts instalments at months d through d plus eleven instead. The fee scenarios change only the left side of the equation. This one-term-at-a-time design is deliberate. It attributes each change in the rate to exactly one contractual feature, so the audit can say which feature did the work.\n\nNumerical solving used standard root-finding on a monotone function. Present value decreases strictly as the monthly rate rises, so the solution is unique for every scenario considered. Each reported rate was checked by substituting it back into the annuity formula. The discounted instalments reproduced the net amount financed within rounding. Annual rates were never obtained by multiplying the monthly rate by twelve. They were obtained by raising one plus the monthly rate to the twelfth power and subtracting one. That distinction matters, because simple multiplication understates compounding and repeats the very bias the audit is measuring [3].\n\nPresent-value calculations add the upfront fee at face value to the discounted instalments. The fee is paid at signing, so no discount factor applies to it. The resulting present value is compared with the 2,700-real cash price. A positive difference is the present-value premium of the credit route at that household discount rate. A negative difference would mean credit is cheaper in present-value terms. Break-even instalment size at a given discount rate divides the net amount financed by the twelve-month annuity factor. Break-even extra delay solves for the additional months needed to shrink discounted instalments to the net amount financed.\n\nEarly settlement was valued actuarially and by the rule of seventy-eight, for contrast. The actuarial settlement after k payments equals the present value of the remaining instalments at the contract effective rate. The rule of seventy-eight allocates finance charges by declining weights and rebates the unearned portion. Comparing the two shows how settlement method, not only settlement date, changes what a buyer owes when leaving a contract early. The finance charge used in that comparison is the instalment total minus the net amount financed, namely 510 reais. The upfront fee is treated as already paid and non-refundable, which the audit states explicitly rather than assuming silently.\n\nSeveral limitations were fixed in advance and are reported with the results. Months are treated as equal periods, whereas official total-effective-cost calculations use calendar days between actual dates [4]. Taxes, insurance, late penalties, delivery charges and warranty differences are excluded unless captured by the single upfront fee. The refrigerator is identical under both routes, so energy use and durability cancel out. Inflation is not modelled separately, because both routes are compared in nominal reais at stated dates. These simplifications are acceptable for isolating delay and fee effects. They would not be acceptable for signing a real contract without reading its full schedule.\n\nEducational alignment guided the choice of magnitudes. The skill of comparing budgets, spreadsheets and compound-interest payment plans is explicit in Brazilian secondary guidance [1]. International assessment frameworks likewise treat interpreting financial information in context as a measurable competence [12]. Round composite numbers keep attention on structure rather than on calculator endurance. A student who can audit this booklet can audit a phone, a motorcycle repair or a course fee with the same four questions. What is the cash price, what is paid at signing, on which dates do instalments fall, and which rate equates the routes?\n\nThe audit protocol can be summarised as a repeatable procedure with explicit criteria at each step. Step one records the source terms exactly as offered, without rounding dates into instalment counts. Step two applies the selection criteria for scenarios, changing one contractual term while freezing every other term. Step three runs the analysis, comparing nominal total, effective rate and present value for each scenario. Step four checks the results against break-even conditions and sensitivity ranges before any conclusion is drawn. Following the same protocol on a real offer requires only the signed schedule as data source."
+    },
+    {
+      "title": "Development and Discussion",
+      "text": "The baseline result is stark once timing is priced. Twelve instalments of 260 reais sum to 3,120 reais. Adding the 90-real upfront fee gives a nominal outlay of 3,210 reais. Against the 2,700-real cash price, the nominal premium is 510 reais, or 18.89 percent of the cash price. Dividing that premium by twelve gives 1.57 percent per month, a figure that sounds moderate. It is also wrong as a rate. The buyer does not owe 2,700 reais for the whole year. Instalments retire the balance month by month, and the fee is surrendered immediately. Solving the cash-flow equation gives an effective rate of 2.86 percent per month. Compounded over twelve months, that is 40.25 percent per year.\n\nUsing the list price as principal would hide much of this cost. Instalments alone exceed the 3,000-real list price by only 120 reais. Spread naively over twelve months against 3,000 reais, that excess looks like 0.33 percent monthly. The figure is arithmetically correct and economically meaningless. It ignores the fee, ignores the surrendered cash discount and ignores the declining balance. Three omissions stack in the same direction, each flattering the booklet. This stacking is the practical danger identified in disclosure research. A buyer shown only instalment size and list price receives a frame in which credit appears almost free [6].\n\nTable 1 isolates the calendar effect. If the first instalment were due at signing, with the remaining eleven following monthly, the effective rate would rise to 3.43 percent per month, or 49.80 percent annually. Moving the first payment to month one, the baseline, lowers the rate to 2.86 percent monthly. Delaying it to month two lowers the rate further, to 2.46 percent monthly and 33.80 percent annually. A three-month delay brings the rate to 2.15 percent monthly and 29.15 percent annually. The nominal outlay never changes in these scenarios. It remains 3,210 reais throughout. Only the dates move, yet the annual effective rate swings by more than twenty percentage points between signing-day and month-three starts.\n\nThat swing deserves emphasis because sales language often presents delay as generosity. A postponed first payment is valuable, and the audit quantifies exactly how valuable. Each extra month of delay multiplies the present value of the instalment stream by one more discount factor. At the baseline effective rate, one month of delay is worth roughly 2.86 percent of the stream's value. The seller who grants delay while holding instalments fixed is granting a real concession. Conversely, a seller who demands the first instalment at signing is raising the price without touching any printed instalment. Buyers who compare only instalment size will rank these contracts as identical. They are not identical, and the difference is larger than many cash discounts.\n\nThe fee effect is equally concrete. Removing the 90-real upfront fee, while keeping twelve instalments of 260 reais from month one, lowers the effective rate to 2.30 percent monthly, or 31.34 percent annually. Halving the fee to 45 reais gives 2.57 percent monthly and 35.67 percent annually. Doubling it to 180 reais raises the rate to 3.45 percent monthly and 50.22 percent annually. A fee equal to only 3.33 percent of the cash price therefore moves the annual effective rate by about nine percentage points. Small fees paid immediately punch above their nominal weight. That is the arithmetic reason disclosure rules pull prepaid charges inside the total effective cost [4].\n\nCombining the two effects clarifies negotiation priorities. A buyer offered a choice between waiving the fee and delaying the first payment by one month can now compare concessions. Waiving the fee cuts the monthly rate from 2.86 to 2.30 percent, a reduction of 0.56 percentage points. One extra month of delay cuts it from 2.86 to 2.46 percent, a reduction of 0.40 percentage points. In this composite contract, fee waiver is the stronger concession. Two extra months of delay, reaching a month-three start, cut the rate to 2.15 percent and would outweigh the waiver. Negotiation advice often stays vague about such trade-offs. The audit replaces vagueness with a ranking that depends on amounts and dates, not on sales emphasis.\n\nPresent value translates the same contract into household terms. At a discount rate of 0.5 percent monthly, the booklet route has present value 3,110.92 reais. That exceeds the cash price by 410.92 reais. At 1.0 percent monthly, present value is 3,016.32 reais, an excess of 316.32 reais. At 1.5 percent monthly, present value falls to 2,925.95 reais, still 225.95 reais above cash. At 2.0 percent monthly, present value is 2,839.59 reais, an excess of 139.59 reais. Even at 2.5 percent monthly, present value is 2,757.02 reais, above the cash price by 57.02 reais. Only when the household discount rate reaches the contract rate of 2.86 percent do the routes tie.\n\nThese present values discipline a common intuition about keeping cash. A household might argue that paying by booklet preserves 2,700 reais for emergencies or investment. Preservation has value, and the discount rate is where that value enters. If retained cash earns 1 percent monthly, preservation is worth far less than the booklet premium. The household would need retained cash to earn 2.86 percent monthly, every month, merely to break even. Few safe household investments promise such a return. The relevant comparison may instead be another debt. If the alternative is revolving credit costing more than 2.86 percent monthly, the booklet can be the cheaper borrowing. Household-finance theory insists on exactly this balance-sheet view [5].\n\nBreak-even instalment size makes the premium tangible at the counter. At a 1 percent monthly discount rate, twelve instalments would need to fall to 231.90 reais for the booklet, fee included, to match the cash price. The offered instalment is 260 reais, some 28.10 reais higher each month. At a 2 percent discount rate, the break-even instalment is 246.80 reais, still 13.20 reais below the offer. A buyer negotiating instalment size therefore has a target grounded in a stated discount rate. Without that target, a reduction from 260 to 255 reais can feel like victory while leaving most of the premium intact. Small monthly concessions accumulate, but they must be measured against the full gap.\n\nBreak-even delay is even more revealing. At a 1 percent monthly discount rate, discounted instalments in the baseline are worth 2,926.32 reais before the fee. For the booklet to match cash, that stream would need to shrink to 2,610 reais. Pure postponement would require about 11.5 extra months before the first payment. In other words, the first instalment would need to fall around month twelve or thirteen, with eleven more following. No ordinary booklet grants such a delay. At a 2 percent discount rate, the required extra delay is about 2.63 months. Delay is a real concession, but at low household discount rates it cannot rescue an expensive booklet by itself.\n\nSensitivity to instalment size shows how quickly the rate escalates. Reducing each instalment to 240 reais lowers the effective rate to 1.55 percent monthly, or 20.24 percent annually. At 250 reais, the rate is 2.21 percent monthly and 30.00 percent annually. The baseline 260 reais gives 2.86 percent monthly. Raising instalments to 270 reais pushes the rate to 3.49 percent monthly and 51.00 percent annually. At 280 reais, it reaches 4.12 percent monthly and 62.29 percent annually. Each additional ten reais per month adds roughly six to eleven annual percentage points. Instalment size is therefore not a soft budget detail. It is the main lever of the contract, and small changes compound.\n\nSensitivity to cash price runs in the opposite direction and guards against a subtle error. If the cash price were only 2,500 reais, the same booklet would imply 4.21 percent monthly. At a cash price of 2,600 reais, the rate would be 3.52 percent monthly. The baseline cash price of 2,700 reais gives 2.86 percent. If cash price rose to 2,800 reais, the rate would fall to 2.24 percent monthly. At 2,900 reais, it would fall to 1.65 percent monthly. A deeper cash discount makes credit look worse, because more is surrendered by choosing the booklet. Shoppers who celebrate a large cash discount and then pay by instalments are giving the discount back with interest.\n\nEarly settlement adds a final contractual dimension. After six instalments, six payments of 260 reais remain, totalling 1,560 reais nominally. Their actuarial present value at the contract rate is 1,415.09 reais. Settling then should therefore cost about 1,415.09 reais, rebating 144.91 reais of unearned finance charge. The rule of seventy-eight would rebate only 137.31 reais and charge 1,422.69 reais. After three payments, actuarial settlement is 2,037.79 reais against 2,045.77 reais by the rule of seventy-eight. After nine payments, the figures are 737.44 and 740.77 reais. The differences are modest here, yet they favour the lender systematically. A buyer planning early settlement should ask which method the contract uses.\n\nThe weighted average payment date summarises why naive division fails. Instalments fall at months one through twelve, averaging month 6.5. Discounting at the effective rate gives a present-value-weighted average date of about 6.16 months. The buyer thus enjoys the full cash price for barely half the nominal term on average. Dividing the premium by twelve pretends the full amount is owed for twelve months. That pretence roughly halves the apparent monthly rate, from 2.86 to 1.57 percent. Exponential-growth bias research predicts precisely this kind of underestimation when compounding is judged intuitively [3]. The booklet gives students a case where the bias has a measurable size rather than a moral label.\n\nSeveral alternative explanations and limits must accompany these findings. A household facing a broken refrigerator may value immediacy far above any rate calculation. Credit may also bundle delivery, installation, warranty or insurance that cash purchase excludes. If those services are real, part of the premium buys services rather than time, and the audit should price them separately. Income timing matters as well. A booklet whose dates match payday can prevent late fees elsewhere, a benefit absent from the equations. Conversely, late penalties, default charges and credit-history damage would worsen the booklet beyond its stated rate. Brazilian evidence on negative credit marks shows that downside is not hypothetical [9].\n\nThe equal-month simplification also deserves scrutiny. Official total-effective-cost calculation uses actual calendar days, so a first payment after forty-five days differs from one after thirty [4]. In this composite contract, shifting every payment by a few days would move the annual rate modestly, not overturn the ranking of effects. Fee waiver would still beat one month of delay, and naive division would still understate the rate by nearly half. Robustness of ranking matters more than spurious precision. Reporting rates to two decimal places serves recomputation, not a claim that real contracts are known to that accuracy. Dates in a signed schedule should always replace the equal-month assumption.\n\nFor teaching, the audit converts an abstract skill into a repeatable protocol. Students first record cash price, fee and every payment date. They then compute nominal total and naive division, and state why the naive figure is not a rate. Next they solve for the effective rate and compound it annually. They vary delay and fee one at a time, ranking concessions. Finally they choose a household discount rate and defend it from savings returns or alternative debts. This sequence matches curricular expectations for budgets and compound interest [1] and assessment expectations for interpreting financial information [12]. It also respects evidence that literacy, self-control and disclosure format jointly shape outcomes [7] [10] [11]."
+    },
+    {
+      "title": "Conclusion",
+      "text": "The conclusion of this audit is that first-payment delay and upfront fees are prices, not courtesies, in a refrigerator instalment booklet. In the declared invented composite contract, twelve instalments of 260 reais plus a 90-real upfront fee cost 3,210 reais nominally against a 2,700-real cash price. The effective rate is 2.86 percent per month and 40.25 percent per year. A naive division suggests only 1.57 percent monthly and therefore understates the monthly cost by nearly half. Any comparison that omits fee, dates or cash discount will repeat that understatement in some form.\n\nDelay changes the price even when the nominal total refuses to move. Postponing the first payment from month one to month three lowers the effective monthly rate from 2.86 to 2.15 percent. Demanding the first payment at signing raises it to 3.43 percent. The upfront fee is equally potent, since removing it lowers the monthly rate to 2.30 percent and doubling it raises the rate to 3.45 percent. In this contract, waiving the fee beats one extra month of delay, while two extra months of delay beat the waiver. Those rankings give a buyer concrete language for negotiation.\n\nPresent value keeps the household in the decision. At a discount rate of 1 percent monthly, the booklet route is worth 3,016.32 reais today, exceeding the cash price by 316.32 reais. Break-even would require instalments near 231.90 reais, or an implausible extra delay of about 11.5 months. At higher household discount rates the premium shrinks, and above 2.86 percent monthly the booklet becomes the cheaper route. The audit therefore does not declare credit foolish or wise in general. It states the rate at which judgement flips, and asks the household to locate itself honestly.\n\nThe practical rule is short enough for a shop counter. State the cash price, state every amount paid at signing, state each payment date, and solve for the effective rate that equates the routes. Then compare that rate with what retained cash earns or what alternative borrowing costs. Sellers who disclose total effective cost with its calculation statement are already following this logic [4]. Buyers and students who demand the same four numbers can audit a refrigerator, a phone or any booklet with equal confidence. Timing is not a footnote to price. Timing is price, expressed in months.\n\nThe method also travels beyond refrigerators. A phone sold in twenty-four instalments, a motorcycle repair financed by a workshop and a course fee split across a semester all share the same dated cash-flow skeleton. In each case the objective is identical, namely to replace a persuasive monthly figure with an effective rate and a present value that can be compared with cash. The composite numbers will change, and real contracts will add taxes, insurance or penalties that this audit excluded. The questions will not change. Cash price, upfront fee, first-payment delay and instalment dates remain the four facts that determine whether credit is cheap, expensive or merely convenient.\n\nThat portability is the article's intended contribution to mathematics education and consumer practice alike. Students who solve the refrigerator booklet once, with every recomputation shown, acquire a procedure rather than a memorised warning about interest. Households gain a negotiation ranking, because fee waiver, extra delay and instalment reduction can finally be compared in the same units. Sellers who already disclose total effective cost gain a customer able to read the disclosure. The conclusion therefore stands on the results rather than on suspicion of credit itself. Delay is valuable, fees are costly, and only dated arithmetic can say by how much in any particular booklet.\n\nOne final caution completes the conclusion. An effective rate summarises a contract, but it does not summarise a household. Liquidity, income stability, alternative debts and the urgency of replacing a broken refrigerator all belong in the decision, alongside the rate. The audit's role is narrower and, for that reason, more reliable. It prevents timing and upfront fees from hiding inside a friendly instalment. Once those terms are priced openly, the household can judge convenience with its eyes open, knowing exactly what each month of delay and each real of fee truly cost."
+    }
+  ],
+  "slug": "refrigerator-first-payment-delay-upfront-fee-effective-rate-audit-mathematics",
+  "tables": [
+    {
+      "caption": "Effective rates for the declared invented composite refrigerator booklet under delay and upfront-fee scenarios.",
+      "rows": [
+        [
+          "Scenario",
+          "First payment month",
+          "Upfront fee reais",
+          "Monthly rate percent",
+          "Annual rate percent"
+        ],
+        [
+          "First payment at signing",
+          "0",
+          "90",
+          "3.43",
+          "49.80"
+        ],
+        [
+          "Baseline booklet",
+          "1",
+          "90",
+          "2.86",
+          "40.25"
+        ],
+        [
+          "Two-month first-payment delay",
+          "2",
+          "90",
+          "2.46",
+          "33.80"
+        ],
+        [
+          "Three-month first-payment delay",
+          "3",
+          "90",
+          "2.15",
+          "29.15"
+        ],
+        [
+          "No upfront fee",
+          "1",
+          "0",
+          "2.30",
+          "31.34"
+        ],
+        [
+          "Half upfront fee",
+          "1",
+          "45",
+          "2.57",
+          "35.67"
+        ],
+        [
+          "Double upfront fee",
+          "1",
+          "180",
+          "3.45",
+          "50.22"
+        ]
+      ],
+      "source": "Calculations from the declared invented composite inputs stated in this article."
+    },
+    {
+      "caption": "Present value of the baseline booklet route at household discount rates, against the 2700-real cash price.",
+      "rows": [
+        [
+          "Household discount rate percent monthly",
+          "Present value reais",
+          "Excess over cash reais",
+          "Break-even instalment reais"
+        ],
+        [
+          "0.50",
+          "3110.92",
+          "410.92",
+          "224.63"
+        ],
+        [
+          "1.00",
+          "3016.32",
+          "316.32",
+          "231.90"
+        ],
+        [
+          "1.50",
+          "2925.95",
+          "225.95",
+          "239.28"
+        ],
+        [
+          "2.00",
+          "2839.59",
+          "139.59",
+          "246.80"
+        ],
+        [
+          "2.50",
+          "2757.02",
+          "57.02",
+          "254.44"
+        ]
+      ],
+      "source": "Calculations from the declared invented composite inputs stated in this article."
+    }
+  ],
+  "title": "The First Payment Is a Price: Delay, Upfront Fees and the Effective Rate in a Refrigerator Instalment Booklet"
+}
