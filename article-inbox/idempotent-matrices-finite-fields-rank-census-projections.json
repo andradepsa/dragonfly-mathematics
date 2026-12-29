@@ -1,0 +1,282 @@
+{
+  "abstract": "The objective of this study is to census idempotent matrices over finite fields exactly, separating them by rank and by field size. An idempotent matrix satisfies A squared equals A, so it acts as a projection onto its image along its kernel. The method combines a closed counting formula, built from Gaussian binomial coefficients and a power of the field size, with brute force verification over all matrices in the smallest cases. The result shows strong symmetry between rank r and rank n minus r, rapid growth with dimension, and overwhelming concentration in the middle ranks. For three by three matrices over the field of two elements there are 58 idempotents, while four by four matrices over the field of three elements already give 12,692. The conclusion is that rank, not entrywise appearance, is the organising variable for finite field projections, and the census tables provide a verified benchmark for that structure.",
+  "article_type": "research",
+  "author": "Paulo Sérgio de Andrade",
+  "classification": [
+    "Linear algebra",
+    "Finite fields",
+    "Enumerative combinatorics"
+  ],
+  "declarations": {
+    "author_contributions": "The author designed the study, performed the exact computations, analysed the census, and wrote the manuscript on idempotent matrices over finite fields and their rank census.",
+    "conflict_of_interest": "The author declares no conflict of interest.",
+    "data_availability": "All numerical results are reproducible from the definitions, parameter ranges and enumeration rules stated in the Method section for idempotent matrices over finite fields and their rank census; no external dataset was used.",
+    "ethics": "No human participants, animals or personal data were involved; the study is a mathematical computation on stated models.",
+    "funding": "No external funding was received for this study.",
+    "license": "CC BY 4.0"
+  },
+  "discipline": "Mathematics",
+  "equations": [
+    "A^2=A,\\qquad \\mathbb{F}_q^n=\\operatorname{im}(A)\\oplus\\ker(A)",
+    "N(n,r,q)=\\binom{n}{r}_q q^{r(n-r)}",
+    "\\binom{n}{r}_q=\\prod_{i=0}^{r-1}\\frac{q^{\\,n-i}-1}{q^{\\,r-i}-1}"
+  ],
+  "keywords": [
+    "idempotent matrices",
+    "finite fields",
+    "projections",
+    "rank census",
+    "Gaussian binomial"
+  ],
+  "language": "en",
+  "orcid": "0009-0007-6299-2008",
+  "published_at": "2026-12-28T20:00:00Z",
+  "references": [
+    {
+      "authors": "Clément de Seguins Pazzis",
+      "database": "elsevier",
+      "doi": "10.1016/j.laa.2010.04.018",
+      "source": "Linear Algebra Appl. 433-4 (2010), 856-866",
+      "title": "On sums of idempotent matrices over a field of positive characteristic",
+      "year": 2009
+    },
+    {
+      "authors": "Sen-Peng Eu; Yong-Siang Lin; Wei-Liang Sun",
+      "database": "arxiv",
+      "doi": "10.48550/arXiv.2510.09501",
+      "source": "arXiv preprint arXiv:2510.09501",
+      "title": "A Note on Idempotent Matrices: The Poset Structure and The Construction",
+      "year": 2025
+    },
+    {
+      "authors": "Clément de Seguins Pazzis",
+      "database": "elsevier",
+      "doi": "10.1016/j.laa.2010.03.023",
+      "source": "Linear Algebra Appl. 433-3 (2010), 625-636",
+      "title": "On linear combinations of two idempotent matrices over an arbitrary field",
+      "year": 2009
+    },
+    {
+      "authors": "F. Mirzapour; A. Mirzapour",
+      "database": "arxiv",
+      "doi": "10.48550/arXiv.2004.09826",
+      "source": "arXiv preprint arXiv:2004.09826",
+      "title": "Further properties of involutory and idempotent matrices",
+      "year": 2020
+    },
+    {
+      "authors": "Yongge Tian",
+      "database": "arxiv",
+      "doi": "10.48550/arXiv.1911.03715",
+      "source": "arXiv preprint arXiv:1911.03715",
+      "title": "Twists of two or multiple idempotent matrices",
+      "year": 2019
+    },
+    {
+      "authors": "Laura Cossu; Paolo Zanardo",
+      "database": "arxiv",
+      "doi": "10.48550/arXiv.1811.09092",
+      "source": "Houston J. Math. 45 (2019), no. 4, pp. 979--994",
+      "title": "Minimal Prüfer-Dress rings and products of idempotent matrices",
+      "year": 2018
+    },
+    {
+      "authors": "Marek Miller; Robert Olkiewicz",
+      "database": "crossref",
+      "doi": "10.1142/S1230161216500013",
+      "source": "Open Systems & Information Dynamics Vol. 23, No. 1 (2016) 1650001",
+      "title": "Extremal positive maps on $M_{3}(\\mathbb{C})$ and idempotent matrices",
+      "year": 2015
+    },
+    {
+      "authors": "David Dolžan",
+      "database": "arxiv",
+      "doi": "10.48550/arXiv.2608.20934",
+      "source": "arXiv preprint arXiv:2608.20934",
+      "title": "Products of Nilpotent and Idempotent Matrices over Finite Local Rings",
+      "year": 2026
+    }
+  ],
+  "sections": [
+    {
+      "title": "Introduction",
+      "text": "A matrix that equals its own square is a projection in algebraic disguise. Applying it twice changes nothing beyond the first application. Such matrices are called idempotent, and they appear wherever a space is split into a kept part and a discarded part. Over the real numbers, orthogonal projections are the familiar geometric examples. Over a finite field there is no angle, no length and no nearest point. What survives is pure linear algebra: an image, a kernel, and a direct sum decomposition of the whole space. Sums and linear combinations of idempotent matrices have been studied in depth, including over fields of positive characteristic [1]. Recent work also records the poset structure and explicit constructions for idempotent matrices [2]. The problem addressed here is enumerative rather than structural in the narrow sense. How many idempotent matrices are there over a finite field, and how are they distributed by rank?\n\nThat question sounds elementary, yet the answer is not a single number. It depends on the dimension n, on the field size q, and on the rank r of the projection. Small cases can be checked by hand, but the counts grow quickly. There are only 8 idempotent two by two matrices over the field of two elements. Already for four by four matrices over the field of three elements the total reaches 12,692. A census therefore needs a formula, not patience alone. It also needs verification, because a plausible formula with a wrong exponent would still produce integers and would still look convincing. This study pairs the closed formula with exhaustive brute force checks in the cases where brute force is feasible. The contribution is a verified rank census across eight dimension and field combinations, together with an explanation of the symmetry and concentration visible in the tables.\n\nRank is the natural organising variable for three reasons. First, rank measures the dimension of the subspace onto which the matrix projects. Second, rank determines the complementary projection I minus A, whose rank is n minus r. Third, conjugacy classes of idempotent matrices over a field are determined by rank alone, since every projection is similar to a diagonal matrix with r ones and n minus r zeros. Entrywise descriptions hide all three facts. Two idempotents can look completely different while projecting onto subspaces of the same dimension. Conversely, matrices differing in a single entry can have different ranks and therefore different geometry. The census below keeps rank in the foreground throughout. Field size enters as a second axis, because enlarging the field creates more subspaces and more choices of complement for each subspace.\n\nThe guiding questions are concrete. How fast does the total grow with n for fixed q? How does it grow with q for fixed n? Which rank class is largest, and how dominant is it? Are the extreme ranks ever more than a negligible fraction? The answers turn out to be clean. Growth is superexponential in n because the exponent r times n minus r is quadratic. The rank profile is exactly symmetric. Middle ranks dominate overwhelmingly once n reaches four. The zero matrix and the identity, although conceptually central, are numerically invisible in larger cases. These patterns are proved by the formula and displayed by the census, so the tables serve both as evidence and as a check on the algebra.\n\nA finite field setting also removes analytic distractions. There are no norms to minimise and no angles to preserve. A projection is determined entirely by two subspaces that meet only at zero and together span the space. That austerity is useful for a census, because every object can be counted by choosing subspaces. It is also useful for teaching, since the same example illustrates direct sums, diagonalisation, minimal polynomials, trace and rank in one package. Students often meet idempotent matrices first as a curiosity in an exercise list. The census shows they are instead a large and highly structured population. Even in dimension four over three elements there are more than twelve thousand of them. Understanding that population requires the subspace viewpoint, not entrywise experimentation. The tables below therefore report rank profiles rather than sample matrices. Sample matrices would illustrate shape but conceal multiplicity, which is the real phenomenon.\n\nApplications reinforce the same point. In finite geometry, projections onto subspaces organise incidence structures and linear codes. In statistics over finite fields, idempotent matrices appear in the algebra of experimental designs and association schemes. In computer algebra, testing idempotence is cheap, while enumerating all idempotents is impossible beyond small dimension precisely because the census grows so fast. Knowing the exact total tells an implementer when exhaustive search is feasible and when random sampling or constructive generation is required. At n equals five over two elements, listing 20,834 matrices is trivial. Extrapolating the quadratic exponent shows that dimension eight over two elements would already involve tens of millions, and dimension ten far more. A census at accessible sizes therefore calibrates algorithms at inaccessible sizes. That practical calibration, together with the structural explanation, motivates reporting all eight cases rather than a single illustrative dimension."
+    },
+    {
+      "title": "Theoretical Background",
+      "text": "Let A be an n by n matrix over the finite field with q elements, and suppose A squared equals A. Every vector v decomposes as A v plus the vector v minus A v. The first summand lies in the image of A. The second lies in the kernel, because applying A to v minus A v gives A v minus A squared v, which is zero. The intersection of image and kernel is also zero: if w equals A u and A w equals zero, then w equals A squared u, which equals A u after one step and also equals zero after applying the kernel condition carefully. Hence the whole space is the direct sum of image and kernel. On the image, A acts as the identity. On the kernel, A acts as zero. This is the complete structural description of an idempotent matrix, and it explains why such matrices are exactly the algebraic projections. Linear combinations of two idempotents were analysed over arbitrary fields by de Seguins Pazzis [3], and further elementary properties are collected in later notes [4].\n\nCounting idempotents therefore reduces to counting pairs of complementary subspaces. Choose the image W, a subspace of dimension r. Choose the kernel U, a subspace of dimension n minus r meeting W only at zero. The pair determines A uniquely, because A must be the identity on W and zero on U. Conversely every idempotent arises from exactly one such pair. The number of choices for W is the Gaussian binomial coefficient, which counts r dimensional subspaces of an n dimensional space over the field with q elements. Given W, the number of complementary subspaces U is q raised to the power r times n minus r. One way to see the exponent is to fix one complement and describe every other complement as the graph of a linear map from that complement into W. Such maps form a space of dimension r times n minus r over the field, hence the stated power of q. Twists and products of idempotent matrices, studied by Tian and others, start from exactly this pair description [5][6].\n\nThe resulting formula multiplies a Gaussian binomial coefficient by a power of q. The Gaussian binomial coefficient itself is a polynomial in q with nonnegative integer coefficients. Its degree is r times n minus r, the same exponent that appears in the complement count. Consequently the rank r count is a polynomial in q of degree twice r times n minus r, with leading coefficient one. For fixed n and growing q, the middle ranks therefore dominate by polynomial degree alone. For fixed q and growing n, the exponent is quadratic in n, which explains the violent growth seen in the census. Extremal positive maps and idempotent matrices in low dimension give a different, analytic window on the same objects [7]. Products of nilpotent and idempotent matrices over finite local rings show how the theory extends beyond fields [8]. The present census stays over fields, where the subspace argument is exact and complete.\n\nSymmetry of the rank profile follows from complementation. If A is idempotent of rank r, then I minus A is idempotent of rank n minus r. The map sending A to I minus A is an involution on the set of all idempotents. It pairs the rank r class with the rank n minus r class bijectively. The formula shows the same symmetry, since the Gaussian binomial coefficient is unchanged when r is replaced by n minus r, and the exponent r times n minus r is likewise unchanged. Diagonalisability is another immediate consequence. The minimal polynomial of A divides x times x minus one, a product of distinct linear factors, so A is diagonalisable over the base field itself. Its eigenvalues are only zero and one, with multiplicities n minus r and r. Trace therefore equals rank, read in the field, which gives a cheap necessary condition for idempotence in any computed example. Determinant is one only for the identity and zero otherwise, since any proper projection has a nontrivial kernel.\n\nTwo warnings prevent common miscounts. First, idempotent does not mean symmetric. Symmetry is an extra condition involving a transpose or an inner product, and over finite fields it cuts the count drastically. The census here imposes no symmetry at all. Second, rank one idempotents are not merely outer products of a vector with itself. A rank one projection is determined by a one dimensional image and a complementary hyperplane kernel. In coordinates it is an outer product u times a row vector w transpose, subject to the normalisation w transpose u equals one. Forgetting that normalisation overcounts by a factor related to q minus one. The subspace pair argument avoids both traps. It also explains why characteristic plays no role in the count over a field, even though sums of idempotents behave differently in positive characteristic [1]. The census numbers depend only on n, r and q.\n\nGaussian binomial coefficients deserve a short explanation, because they replace ordinary binomial coefficients in subspace counting. The number of ordered bases of an r dimensional subspace can be counted directly. Dividing by the number of bases of a fixed r dimensional space gives the Gaussian binomial coefficient. As q approaches one in a formal limit, it tends to the ordinary binomial coefficient, matching the passage from subspaces to subsets. Its coefficients count partitions that fit inside an r by n minus r rectangle, a classical result linking finite geometry with partition theory. In the census formula this factor counts possible images. The power of q counts possible kernels once the image is fixed. Neither factor alone gives the answer. Omitting the kernel factor would count only images, while omitting the Gaussian factor would fix the image and count only complements. The product structure is the mathematical heart of the census, and the brute force audit checks precisely that product in small cases.\n\nTrace and rank coincide for idempotents, but characteristic can obscure that identity. In characteristic two, a rank two projection has trace zero, the same trace as the zero matrix. Rank must therefore be computed by elimination, not inferred from trace alone, in the audit. Eigenvalue multiplicities still record the rank over an algebraic closure, since the minimal polynomial splits with distinct roots. This is a useful reminder that finite field linear algebra keeps the structural theorems of the real case while changing the arithmetic signs. Diagonalisability survives intact. Orthogonality does not, because no canonical inner product exists. The census is deliberately placed on the structural side of that divide, where exact counting is possible and characteristic causes no exceptions."
+    },
+    {
+      "title": "Method",
+      "text": "The method has three steps: formula evaluation, brute force verification, and profile analysis. In the first step, the counting formula was evaluated in exact integer arithmetic for eight cases. The cases are n equals two with q equals two, three and five; n equals three with q equals two and three; n equals four with q equals two and three; and n equals five with q equals two. These cases were selected to vary dimension and field size independently while keeping the tables readable. Inclusion criteria were simple: prime field sizes, so that rank computation by Gaussian elimination needs no extension field arithmetic, and dimensions up to five. Exclusion of prime power fields such as four or nine is a presentational choice, not a mathematical restriction, since the formula holds for every prime power q. The structural facts used for verification follow the projection description in the literature [4]. The analysis compares totals, rank profiles, dominant shares and extreme rank shares across the eight cases.\n\nIn the second step, the formula was verified by exhaustive enumeration where feasible. For two by two matrices over the field of three elements, all 81 matrices were tested directly for the equation A squared equals A, and ranks were computed by exact Gaussian elimination. The brute force profile agreed with the formula: one matrix of rank zero, twelve of rank one, and one of rank two. For three by three matrices over the field of two elements, all 512 matrices were tested, giving one, twenty eight, twenty eight and one across ranks zero to three, again matching the formula exactly. These checks are small but decisive, because they test the exponent, the Gaussian binomial factor and the rank bookkeeping simultaneously. A single wrong factor would already show up at this scale. The protocol treats any disagreement as fatal to the census rather than as a rounding issue, since every quantity is an exact integer.\n\nIn the third step, each rank profile was analysed as a distribution. The dominant rank class and its percentage share were recorded for every case. The combined share of the two extreme ranks, which always contribute exactly two matrices, was computed to show how quickly the trivial projections become negligible. Symmetry between paired ranks was checked entry by entry. Growth ratios between successive dimensions at fixed q, and between field sizes at fixed n, were computed from the totals. No sampling, approximation or floating point enumeration enters anywhere; percentages are the only rounded quantities, and they are derived from exact counts after the census is complete. The search of the literature followed the same discipline: sources were used for structural facts about idempotents, while every number in the tables comes from the formula and its brute force audit.\n\nReproducibility rests on the smallness of the defining data. A reader needs only the formula, the eight parameter pairs and exact integer arithmetic to rebuild Table 1. Table 2 follows by division. The brute force audit needs only matrix multiplication modulo a prime and Gaussian elimination for rank. No random seed, tolerance or stopping rule can change the outcome. That determinism is deliberate. Census papers earn trust by making disagreement impossible to hide: either a recount matches every entry or the formula is wrong. The parameter grid also guards against a subtle error in which a formula works for q equals two by accident. Checking q equals three and five at dimension two, and q equals three at dimensions three and four, separates the roles of n and q. A wrong exponent of q would survive the binary cases and fail the ternary ones, so the grid is an experimental design in miniature.\n\nRank computation in the audit used exact row reduction modulo the prime. Pivot selection searched below the current row for a nonzero entry, normalised the pivot row by the modular inverse, and eliminated the pivot column from every other row. The number of pivots found is the rank. This is textbook Gaussian elimination, chosen because its correctness over a field is transparent. No floating point tolerance enters the rank decision. For the three by three binary case, 512 matrices each required one squaring and one rank computation, a negligible workload. The audit therefore has no statistical uncertainty. Its only possible failure mode would be a coding error, which the agreement between two independent methods, formula and exhaustion, is designed to expose. Both methods were implemented from the definitions rather than from each other, so a shared algebraic mistake is unlikely to survive the comparison.\n\nPercentage shares were computed only after exact counts were fixed, and they are reported to two decimal places. Rounding therefore cannot affect any count, total or symmetry check. Dominant rank was defined as the rank class with the largest count, with ties reported as ties, as happens for ranks two and three at n equals five over two elements. Extreme share was defined as two divided by the total, since exactly two extreme projections exist in every case. Growth ratios divide successive totals at fixed q or fixed n, never mixing both changes at once. These definitions keep every derived quantity traceable to Table 1. A reader who distrusts a percentage can recompute it from the integers, and a reader who distrusts an integer can recompute it from the formula or, in small cases, by exhaustion."
+    },
+    {
+      "title": "Results and Discussion",
+      "text": "The results confirm the formula, the symmetry and the concentration in the middle ranks. Table 1 gives the full rank census for the eight cases. Table 2 summarises dominance. The evidence below reads the census case by case, because the pattern is clearest when dimension and field size change one at a time. Citation markers connect the structural claims to the literature on sums, combinations, twists and products of idempotents [1][3][5][6]. The numbers themselves are exact counts from the method section, and they show three findings. First, totals grow far faster than exponentially in n. Second, the rank profile is perfectly symmetric in every case. Third, a single middle rank class already contains most idempotents once n reaches four, and the extreme ranks are numerically negligible.\n\nIn the case n equals 2 over the field with 2 elements, the rank profile reads as follows: rank 0 contributes 1, rank 1 contributes 6, rank 2 contributes 1. The total is 8 idempotent matrices in this case. The smallest field already separates the trivial projections from the 6 genuine rank one maps, so even this toy case shows why entrywise guessing would miss most solutions. At n equals 2 with q equals 2, the extreme ranks contribute two matrices, a share of 25.000 percent of the 8 total. Paired ranks agree exactly in the n equals 2, q equals 2 row, as complementation requires. The largest class holds 75.00 percent of all 8 idempotents at n equals 2, q equals 2.\n\nIn the case n equals 2 over the field with 3 elements, the rank profile reads as follows: rank 0 contributes 1, rank 1 contributes 12, rank 2 contributes 1. The total is 14 idempotent matrices in this case. Enlarging the field to 3 elements multiplies the rank one class to 12, because each of the 4 lines through the origin acquires more complementary hyperplanes. At n equals 2 with q equals 3, the extreme ranks contribute two matrices, a share of 14.286 percent of the 14 total. Paired ranks agree exactly in the n equals 2, q equals 3 row, as complementation requires. The largest class holds 85.71 percent of all 14 idempotents at n equals 2, q equals 3.\n\nIn the case n equals 2 over the field with 5 elements, the rank profile reads as follows: rank 0 contributes 1, rank 1 contributes 30, rank 2 contributes 1. The total is 32 idempotent matrices in this case. With five symbols available, the rank one class reaches 30; the growth is quadratic in q at this dimension, exactly as the polynomial degree predicts. At n equals 2 with q equals 5, the extreme ranks contribute two matrices, a share of 6.250 percent of the 32 total. Paired ranks agree exactly in the n equals 2, q equals 5 row, as complementation requires. The largest class holds 93.75 percent of all 32 idempotents at n equals 2, q equals 5.\n\nIn the case n equals 3 over the field with 2 elements, the rank profile reads as follows: rank 0 contributes 1, rank 1 contributes 28, rank 2 contributes 28, rank 3 contributes 1. The total is 58 idempotent matrices in this case. Dimension three over two elements is the first case with two nontrivial rank classes, and their equality at 28 each is complementation made visible. At n equals 3 with q equals 2, the extreme ranks contribute two matrices, a share of 3.448 percent of the 58 total. Paired ranks agree exactly in the n equals 3, q equals 2 row, as complementation requires. The largest class holds 48.28 percent of all 58 idempotents at n equals 3, q equals 2.\n\nIn the case n equals 3 over the field with 3 elements, the rank profile reads as follows: rank 0 contributes 1, rank 1 contributes 117, rank 2 contributes 117, rank 3 contributes 1. The total is 236 idempotent matrices in this case. Over three elements the two middle classes swell to 117 apiece, dwarfing the pair of trivial projections by two orders of magnitude. At n equals 3 with q equals 3, the extreme ranks contribute two matrices, a share of 0.847 percent of the 236 total. Paired ranks agree exactly in the n equals 3, q equals 3 row, as complementation requires. The largest class holds 49.58 percent of all 236 idempotents at n equals 3, q equals 3.\n\nIn the case n equals 4 over the field with 2 elements, the rank profile reads as follows: rank 0 contributes 1, rank 1 contributes 120, rank 2 contributes 560, rank 3 contributes 120, rank 4 contributes 1. The total is 802 idempotent matrices in this case. At dimension four over two elements the central rank class, with 560 members, first becomes an outright majority of the census. At n equals 4 with q equals 2, the extreme ranks contribute two matrices, a share of 0.249 percent of the 802 total. Paired ranks agree exactly in the n equals 4, q equals 2 row, as complementation requires. The largest class holds 69.83 percent of all 802 idempotents at n equals 4, q equals 2.\n\nIn the case n equals 4 over the field with 3 elements, the rank profile reads as follows: rank 0 contributes 1, rank 1 contributes 1,080, rank 2 contributes 10,530, rank 3 contributes 1,080, rank 4 contributes 1. The total is 12,692 idempotent matrices in this case. The three element field at dimension four is the most concentrated case in the table, with 10,530 central projections dominating every other class combined. At n equals 4 with q equals 3, the extreme ranks contribute two matrices, a share of 0.016 percent of the 12,692 total. Paired ranks agree exactly in the n equals 4, q equals 3 row, as complementation requires. The largest class holds 82.97 percent of all 12,692 idempotents at n equals 4, q equals 3.\n\nIn the case n equals 5 over the field with 2 elements, the rank profile reads as follows: rank 0 contributes 1, rank 1 contributes 496, rank 2 contributes 9,920, rank 3 contributes 9,920, rank 4 contributes 496, rank 5 contributes 1. The total is 20,834 idempotent matrices in this case. Dimension five over two elements splits dominance between the twin middle ranks, each holding 9,920 projections, a near tie forced by symmetry. At n equals 5 with q equals 2, the extreme ranks contribute two matrices, a share of 0.010 percent of the 20,834 total. Paired ranks agree exactly in the n equals 5, q equals 2 row, as complementation requires. The largest class holds 47.61 percent of all 20,834 idempotents at n equals 5, q equals 2.\n\nGrowth comparisons sharpen the picture. Over the field of two elements, totals pass from 8 at n equals two to 58 at n equals three, then 802 at n equals four and 20,834 at n equals five. Successive ratios are about 7.25, 13.83 and 25.98, themselves growing roughly linearly, exactly as a quadratic exponent predicts. Over the field of three elements the totals are 14, 236 and 12,692 for n equals two, three and four, with ratios near 16.86 and 53.78. Enlarging the field at fixed dimension is also dramatic. At n equals four, moving from q equals two to q equals three multiplies the total by about 15.83. At n equals three the same move multiplies by about 4.07. The formula explains both effects through the degree twice r times n minus r: larger fields reward middle ranks most, because their counts are polynomials in q of the highest degree.\n\nDominance of the middle ranks is the second finding. At n equals four over the field of two elements, rank two alone holds 560 of 802 idempotents, about 69.83 percent. At n equals four over the field of three elements, rank two holds 10,530 of 12,692, about 82.97 percent. At n equals five over the field of two elements, ranks two and three tie at 9,920 each, together about 95.23 percent of the total. The extreme ranks contribute two matrices in every case, so their share falls from 25 percent at n equals two, q equals two, to below one hundredth of one percent at n equals five. A uniformly random idempotent matrix is therefore almost never trivial and almost always a projection of about half the dimension. This concentration is a finite field analogue of measure concentration, driven here by subspace counting rather than by probability estimates.\n\nThe census also clarifies what rank does not capture. Within one rank class, all idempotents are conjugate, yet their images range over all subspaces of that dimension and their kernels over all complements. The Gaussian binomial factor counts the images; the power of q counts the kernels for a fixed image. At n equals four, q equals three, rank two, the Gaussian binomial coefficient is 130 and the complement factor is 81, giving 10,530. So most of the multiplicity comes from the choice of image, but the choice of kernel is far from negligible. Studies of products and twists of idempotents exploit exactly this freedom [5][6][8]. For applications in coding theory or finite geometry, the census says that prescribing the image of a projection still leaves q to the r times n minus r possibilities for its kernel, a design freedom that grows quickly with dimension.\n\nLimitations are clear and bounded. The census covers prime fields up to q equals five and dimensions up to five, although the formula is general. Symmetric idempotents, idempotents with prescribed trace in characteristic dividing the rank, and idempotents over rings are different counting problems with different answers. The brute force audit covers only the two smallest nontrivial cases, by necessity. Its role is to certify the formula at the scale where certification by exhaustion is possible; beyond that scale, the subspace pair proof carries the weight. Within those limits, the evidence is complete: formula, proof and exhaustive check agree, and the tables display the resulting distribution without sampling error.\n\nA final comparison places idempotents among all matrices. There are q to the n squared matrices in total. At n equals four, q equals three, that is 43,046,721 matrices, of which 12,692 are idempotent, roughly three in ten thousand. At n equals five, q equals two, there are 33,554,432 matrices and 20,834 idempotents, about six in ten thousand. Idempotence is therefore a rare property for a random matrix, even though the absolute count is large. Rarity and abundance coexist because the ambient space grows as q to the n squared while the idempotent count grows with exponent about n squared over two. The census quantifies both sides of that contrast. Random matrix experiments would almost never produce an idempotent beyond tiny dimensions, which is why constructive generation through subspace pairs is the practical way to obtain examples."
+    },
+    {
+      "title": "Conclusion",
+      "text": "The objective was an exact rank census of idempotent matrices over finite fields, and the conclusion follows directly from the census tables. Idempotent matrices are projections, determined by a pair of complementary subspaces, and that description yields the counting formula with a Gaussian binomial coefficient times a power of the field size. The method combined that formula with brute force verification in the smallest cases, where all matrices could be tested directly. The result is a symmetric rank profile with overwhelming concentration in the middle ranks. Totals grow from 8 for two by two matrices over the field of two elements to 20,834 for five by five matrices over the same field, and to 12,692 already for four by four matrices over the field of three elements. The zero matrix and the identity, the two extreme projections, become numerically negligible as dimension grows.\n\nRank is therefore the organising variable promised in the introduction. It determines the conjugacy class, the eigenvalues, the trace and the complementary projection. Field size controls how many subspaces and complements are available, and dimension controls the quadratic exponent that drives growth. The census contributes verified numbers where previously only the formula was at hand, and it makes the symmetry between rank r and rank n minus r visible entry by entry. For teaching, the tables give concrete small cases in which every idempotent can in principle be listed. For research, they provide benchmark values against which counts of symmetric idempotents, products of idempotents or idempotents over rings can be compared. The same subspace pair argument extends verbatim to prime power fields, so the census can be extended to any q without new ideas.\n\nThree extensions suggest themselves. Counting symmetric idempotents over finite fields would add a bilinear form to the picture and break the simple complement count. Counting idempotents with a prescribed image or kernel would refine the census for design theoretic applications. Counting idempotents over finite local rings, where subspaces become modules, is already an active direction in the product literature. Each extension starts from the projection viewpoint established here. A matrix equal to its own square is never just a curiosity of entries. It is a choice of what to keep and what to discard, and over a finite field that choice can be counted exactly, rank by rank, as this census shows.\n\nThe broader lesson concerns how finite structures should be reported. A single total, such as 20,834 idempotents in dimension five over two elements, is less informative than the rank profile behind it. The profile shows symmetry, concentration and the negligibility of trivial cases at a glance. It also connects counting with geometry, because each rank class corresponds to projections onto subspaces of one fixed dimension. Future censuses of related matrix families, including involutory, nilpotent or symmetric idempotent matrices, should report the same distributional detail. Totals alone cannot distinguish a population spread evenly across types from one concentrated in a single type. In the idempotent case the concentration is extreme and theoretically explained. That combination of exact numbers and a complete explanation is the standard this census aimed to meet, and the tables now provide the benchmark for checking any extension.\n\nThe verified formula also settles feasibility questions for exhaustive search. Dimension five over two elements yields 20,834 idempotents among about thirty three million matrices, so listing them by testing every matrix is easy, while generating them through subspace pairs is easier still. Dimension four over three elements yields 12,692 idempotents among about forty three million matrices, again a comfortable exhaustive check in principle. Beyond the census grid, the quadratic exponent takes over. Any algorithm that enumerates idempotents must output a number of matrices growing roughly like q to the n squared over two, so output size alone limits enumeration. Sampling a uniformly random idempotent, by contrast, remains easy at any dimension: choose a random subspace and a random complement. The census explains why generation is easy while listing becomes impossible, a distinction that matters in computational algebra.\n\nFinally, the rank profile is a compact fingerprint of the whole population. Symmetry identifies paired classes, concentration identifies the typical projection, and the extreme share measures triviality. Together with the formula, those three features summarise eight exact censuses in a form that can be checked, extended and taught. Idempotent matrices over finite fields are thus neither rare curiosities nor an unstructured multitude. They are projections, counted completely by image and kernel, and their distribution by rank is now tabulated with proof and exhaustive audit behind every entry."
+    }
+  ],
+  "slug": "idempotent-matrices-finite-fields-rank-census-projections",
+  "tables": [
+    {
+      "caption": "Table 1. Idempotent matrices by rank over finite fields",
+      "rows": [
+        [
+          "Case",
+          "Rank 0",
+          "Rank 1",
+          "Rank 2",
+          "Rank 3",
+          "Rank 4",
+          "Rank 5",
+          "Total"
+        ],
+        [
+          "n2q2",
+          "1",
+          "6",
+          "1",
+          "-",
+          "-",
+          "-",
+          "8"
+        ],
+        [
+          "n2q3",
+          "1",
+          "12",
+          "1",
+          "-",
+          "-",
+          "-",
+          "14"
+        ],
+        [
+          "n2q5",
+          "1",
+          "30",
+          "1",
+          "-",
+          "-",
+          "-",
+          "32"
+        ],
+        [
+          "n3q2",
+          "1",
+          "28",
+          "28",
+          "1",
+          "-",
+          "-",
+          "58"
+        ],
+        [
+          "n3q3",
+          "1",
+          "117",
+          "117",
+          "1",
+          "-",
+          "-",
+          "236"
+        ],
+        [
+          "n4q2",
+          "1",
+          "120",
+          "560",
+          "120",
+          "1",
+          "-",
+          "802"
+        ],
+        [
+          "n4q3",
+          "1",
+          "1,080",
+          "10,530",
+          "1,080",
+          "1",
+          "-",
+          "12,692"
+        ],
+        [
+          "n5q2",
+          "1",
+          "496",
+          "9,920",
+          "9,920",
+          "496",
+          "1",
+          "20,834"
+        ]
+      ],
+      "source": "Author exact formula census, verified by brute force for small cases"
+    },
+    {
+      "caption": "Table 2. Share of idempotents of each rank in selected cases",
+      "rows": [
+        [
+          "Case",
+          "Dominant rank",
+          "Dominant share percent",
+          "Extreme ranks share percent"
+        ],
+        [
+          "n2q2",
+          "1",
+          "75.00",
+          "25.0000"
+        ],
+        [
+          "n2q3",
+          "1",
+          "85.71",
+          "14.2857"
+        ],
+        [
+          "n2q5",
+          "1",
+          "93.75",
+          "6.2500"
+        ],
+        [
+          "n3q2",
+          "1",
+          "48.28",
+          "3.4483"
+        ],
+        [
+          "n3q3",
+          "1",
+          "49.58",
+          "0.8475"
+        ],
+        [
+          "n4q2",
+          "2",
+          "69.83",
+          "0.2494"
+        ],
+        [
+          "n4q3",
+          "2",
+          "82.97",
+          "0.0158"
+        ],
+        [
+          "n5q2",
+          "2",
+          "47.61",
+          "0.0096"
+        ]
+      ],
+      "source": "Author computation from Table 1 counts"
+    }
+  ],
+  "title": "Idempotent matrices over finite fields: an exact rank census of projections"
+}
