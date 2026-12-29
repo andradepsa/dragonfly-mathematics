@@ -1,0 +1,342 @@
+{
+  "abstract": "The objective of this article is to audit the Friday snack checkout where a delivery fee, a minimum order, a coupon cap and a proportional split interact. The method builds a declared invented composite basket and a piecewise total function. The basket subtotal is 71.50 currency units, with delivery, service and discount rules stated before any calculation. The results show a payable total of 67.98, although the advertised coupon promises twenty percent. The cap limits the discount to 12.00, which equals 16.78 percent of the item subtotal. Thresholds at 50, 60 and 90 create downward jumps in the total function. Adding exactly 18.50 of food removes the delivery fee yet raises payment by 14.52. A proportional split among three friends gives 30.43, 22.34 and 15.21 after cent rounding. Equal sharing would move 7.76 away from the largest eater toward the smallest one. The conclusion is that checkout arithmetic is a financial mathematics problem about regimes, discontinuities and marginal cost. A short audit protocol lets any buyer recompute the total, test each threshold and judge whether an extra item is truly worthwhile.",
+  "article_type": "theoretical",
+  "author": "Paulo Sérgio de Andrade",
+  "classification": [
+    "Mathematics"
+  ],
+  "declarations": {
+    "ai_use": "AI assistance was used in drafting and checking this article; the author reviewed the content and takes responsibility for it.",
+    "author_contributions": "The author conceived the analysis, performed all calculations, wrote the article and approved the final version.",
+    "conflict_of_interest": "The author declares no conflict of interest.",
+    "data_availability": "All composite inputs, rules, tables, equations and recomputations are stated in full in the article; cited sources are publicly available.",
+    "ethics": "No human participants, animals or personal data were involved; the basket, friends, fees, coupon and thresholds are a declared invented composite teaching scenario created for this analysis.",
+    "funding": "No external funding was received for this article.",
+    "license": "This article is published under the CC BY 4.0 license."
+  },
+  "discipline": "Mathematics",
+  "equations": [
+    "T(S) = S - C(S) + D(S) + 0.05S",
+    "C(S) = 0 for S < 50; C(S) = min(0.20S, 12.00) for S >= 50",
+    "D(S) = 7.90 for S < 60; D(S) = 4.90 for 60 <= S < 90; D(S) = 0 for S >= 90",
+    "T(71.50) = 71.50 - 12.00 + 4.90 + 3.58 = 67.98",
+    "effective coupon rate = 12.00/71.50 = 0.1678 = 16.78%",
+    "marginal cost of reaching free delivery = T(90.00) - T(71.50) = 82.50 - 67.98 = 14.52",
+    "proportional share_i = 67.98 x S_i/71.50, rounded by largest remainder to 30.43, 22.34, 15.21"
+  ],
+  "journal": "Dragonfly Journal of Mathematics",
+  "keywords": [
+    "delivery fee",
+    "partitioned pricing",
+    "coupon cap",
+    "minimum order",
+    "proportional split",
+    "BNCC financial mathematics"
+  ],
+  "language": "en",
+  "orcid": "0009-0007-6299-2008",
+  "published_at": "2026-12-29T05:31:23Z",
+  "references": [
+    {
+      "authors": "Morwitz, V. G.; Greenleaf, E. A.; Johnson, E. J.",
+      "database": "sage",
+      "source": "Journal of Marketing Research",
+      "source_site": "https://journals.sagepub.com/",
+      "title": "Divide and Prosper: Consumers' Reactions to Partitioned Prices",
+      "url": "https://doi.org/10.1177/002224379803500404",
+      "year": 1998
+    },
+    {
+      "authors": "Greenleaf, E. A.; Johnson, E. J.; Morwitz, V. G.; Shalev, E.",
+      "database": "elsevier",
+      "source": "Journal of Consumer Psychology",
+      "source_site": "https://www.sciencedirect.com/",
+      "title": "The Price Does Not Include Additional Taxes, Fees, and Surcharges: A Review of Research on Partitioned Pricing",
+      "url": "https://doi.org/10.1016/j.jcps.2015.04.006",
+      "year": 2016
+    },
+    {
+      "authors": "Santana, S.; Dallas, S. K.; Morwitz, V. G.",
+      "database": "informs",
+      "source": "Marketing Science",
+      "source_site": "https://pubsonline.informs.org/",
+      "title": "Consumer Reactions to Drip Pricing",
+      "url": "https://doi.org/10.1287/mksc.2019.1207",
+      "year": 2020
+    },
+    {
+      "authors": "Abraham, A. T.; Hamilton, R. W.",
+      "database": "sage",
+      "source": "Journal of Marketing Research",
+      "source_site": "https://journals.sagepub.com/",
+      "title": "When Does Partitioned Pricing Lead to More Favorable Consumer Preferences? Meta-Analytic Evidence",
+      "url": "https://doi.org/10.1177/0022243718800724",
+      "year": 2018
+    },
+    {
+      "authors": "Hamilton, R. W.; Srivastava, J.",
+      "database": "sage",
+      "source": "Journal of Marketing Research",
+      "source_site": "https://journals.sagepub.com/",
+      "title": "When 2 + 2 Is Not the Same as 1 + 3: Variations in Price Sensitivity Across Components of Partitioned Prices",
+      "url": "https://doi.org/10.1509/jmkr.45.4.450",
+      "year": 2008
+    },
+    {
+      "authors": "Sheng, S.; Bao, Y.; Pan, Y.",
+      "database": "wiley",
+      "source": "Psychology & Marketing",
+      "source_site": "https://onlinelibrary.wiley.com/",
+      "title": "Partitioning or Bundling? Perceived Fairness of the Surcharge Makes a Difference",
+      "url": "https://doi.org/10.1002/mar.20194",
+      "year": 2007
+    },
+    {
+      "authors": "Xia, L.; Monroe, K. B.; Cox, J. L.",
+      "database": "sage",
+      "source": "Journal of Marketing",
+      "source_site": "https://journals.sagepub.com/",
+      "title": "The Price Is Unfair! A Conceptual Framework of Price Fairness Perceptions",
+      "url": "https://doi.org/10.1509/jmkg.68.4.1.42733",
+      "year": 2004
+    },
+    {
+      "authors": "Gabaix, X.; Laibson, D.",
+      "database": "oxford academic",
+      "source": "The Quarterly Journal of Economics",
+      "source_site": "https://academic.oup.com/",
+      "title": "Shrouded Attributes, Consumer Myopia, and Information Suppression in Competitive Markets",
+      "url": "https://doi.org/10.1162/qjec.2006.121.2.505",
+      "year": 2006
+    },
+    {
+      "authors": "Thaler, R. H.",
+      "database": "informs",
+      "source": "Marketing Science",
+      "source_site": "https://pubsonline.informs.org/",
+      "title": "Mental Accounting and Consumer Choice",
+      "url": "https://doi.org/10.1287/mksc.4.3.199",
+      "year": 1985
+    },
+    {
+      "authors": "Lewis, M.; Singh, V.; Fay, S.",
+      "database": "informs",
+      "source": "Marketing Science",
+      "source_site": "https://pubsonline.informs.org/",
+      "title": "An Empirical Study of the Impact of Nonlinear Shipping and Handling Fees on Purchase Incidence and Expenditure Decisions",
+      "url": "https://doi.org/10.1287/mksc.1050.0150",
+      "year": 2006
+    },
+    {
+      "authors": "Rasch, A.; Thöne, M.; Wenzel, T.",
+      "database": "elsevier",
+      "source": "Journal of Economic Behavior & Organization",
+      "source_site": "https://www.sciencedirect.com/",
+      "title": "Drip Pricing and Its Regulation: Experimental Evidence",
+      "url": "https://doi.org/10.1016/j.jebo.2020.04.007",
+      "year": 2020
+    },
+    {
+      "authors": "Hartmann, A. L. B.; Maltempi, M. V.",
+      "database": "scielo",
+      "source": "Bolema",
+      "source_site": "https://www.scielo.br/",
+      "title": "Financial Education in High School: An Analysis of Didactic Activities Related to Uniform Periodic Series",
+      "url": "https://doi.org/10.1590/1980-4415v35n70a02",
+      "year": 2021
+    },
+    {
+      "authors": "Brasil. Ministério da Educação",
+      "database": "mec",
+      "source": "Ministério da Educação",
+      "source_site": "https://www.gov.br/mec/",
+      "title": "Base Nacional Comum Curricular",
+      "url": "https://www.gov.br/mec/",
+      "year": 2018
+    }
+  ],
+  "sections": [
+    {
+      "title": "Introduction",
+      "text": "A Friday snack looks simple on the first screen. A sandwich has one price, fries have another, and a drink completes the picture. The buyer adds three numbers and expects a total nearby. Then the checkout screen introduces a delivery fee. A service charge appears below it. A coupon banner promises twenty percent off. A minimum order warning may block the button altogether. Each line is small enough to seem harmless. Together, they can change the decision completely.\n\nThis article studies that gap between menu arithmetic and payable arithmetic. The problem is not that fees exist. Delivery uses fuel, time, packaging and a rider who must be paid. Platforms also maintain payment systems and customer support. The mathematical problem begins when several rules interact at once. A percentage discount may stop growing because of a cap. A delivery fee may fall only after a threshold. A service percentage may keep rising with every added item. The buyer sees separate promises but pays one combined function.\n\nPartitioned pricing research explains why the first number anchors judgement. Morwitz, Greenleaf and Johnson showed that splitting a price into a base amount and a surcharge can lower recalled total cost [1]. Their experiments also found higher demand under partitioned presentation in the settings studied [1]. A later review organised the mechanisms behind that effect [2]. Attention, attitude, combination of components and competitive comparison all shape the final perception [2]. The checkout screen is therefore not a neutral calculator. It is a sequence of frames that guides what the buyer notices first.\n\nTiming adds a second layer to the same question. Santana, Dallas and Morwitz examined drip pricing, where charges appear during the buying process [3]. Consumers often kept an initially attractive option even after surcharges made it dearer [3]. Search costs, self-justification and mistaken beliefs about rival fees helped explain that persistence [3]. A Friday snack is smaller than an airline ticket or a hotel room. Yet the structure is familiar: choose food first, meet the full price later. Hunger and a short lunch break can raise the cost of starting again.\n\nEvidence about partitioning is not uniformly favourable to sellers. Abraham and Hamilton meta-analysed seventeen years of partitioned pricing research [4]. Their synthesis covered 149 observations and 12,878 participants across the included studies [4]. Partitioning looked better when the total price was absent [4]. It also looked better when surcharges seemed typical or beneficial [4]. Displaying the complete total weakened or reversed the advantage in their analysis [4]. That finding motivates the audit developed here. A visible total is necessary, but it is not sufficient for understanding.\n\nThe research question is precise. How should a buyer audit a checkout where a minimum order, tiered delivery fee, percentage service charge, capped coupon and shared payment interact? The question contains five distinct mathematical objects. The minimum order is a domain restriction. The delivery tiers form a step function. The service charge is proportional to the subtotal. The coupon is a capped percentage with an eligibility threshold. The split among friends is an allocation problem with rounding to cents. Treating them as one vague surcharge hides every important boundary.\n\nThe contribution of this article is a complete worked audit of those interacting rules. It contributes a piecewise formula that can be checked line by line. It also contributes threshold tests showing where paying more for food can lower the payable total. A marginal-cost analysis separates a genuinely useful extra item from threshold chasing. A proportional allocation then shows how equal sharing can quietly transfer money between friends. The contribution is deliberately elementary in technique. Percentages, inequalities, functions and rounding are enough when they are organised carefully.\n\nAll monetary values come from a declared invented composite scenario. No application was opened and no restaurant was observed. No rider, customer or platform supplied data for this analysis. The numbers were chosen so that every rule becomes visible. The main basket sits above the coupon cap point. It also sits below the free-delivery threshold. Three friends ordered unequal amounts, which makes the split informative. Because the scenario is invented, its totals prove nothing about any real firm. They do prove how the stated rules behave, and that behaviour is the object of study.\n\nThe article proceeds in four movements after this introduction. The theoretical background connects partitioned prices, fairness, shrouded add-ons and nonlinear fees. The approach states the composite rules, notation, rounding convention and audit steps. The development computes the basket, maps the regimes and tests sensitivity to each parameter. The conclusion converts the calculations into a short protocol for buyers and teachers. Readers who only need the answer can start with the two tables. Readers who want the reasoning can follow each discontinuity as it appears."
+    },
+    {
+      "title": "Theoretical Background",
+      "text": "A partitioned price divides one obligation into a base price and mandatory surcharges [1]. The division changes recall because attention is uneven across components [2]. Buyers may process the base price deeply and the surcharge only lightly [2]. Percentage surcharges can invite especially rough mental arithmetic [1]. In a snack checkout, the menu price is vivid and appetising. The delivery fee is abstract and arrives without a picture. That asymmetry is exactly where an audit should begin.\n\nHamilton and Srivastava showed that equal totals need not feel equal [5]. Buyers reacted more strongly to charges attached to low-benefit components [5]. A delivery fee can feel like payment for nothing edible. The same amount folded into the sandwich price may attract less resistance. This distinction matters for the Friday basket. The buyer is not only asking how much leaves the account. The buyer also asks what each line supposedly buys. Mathematics can separate those questions without dismissing either one.\n\nFairness judgements depend on the relative size of the surcharge. Sheng, Bao and Pan found that surcharge significance shaped perceived fairness [6]. Fairness then influenced purchase intentions in their experiments [6]. A fee of 7.90 beside a snack of 28.00 is proportionally large. The same fee beside a family order of 120.00 looks modest. Absolute and relative measures therefore answer different questions. The audit reports both, because a buyer feels the absolute amount while fairness often tracks the ratio.\n\nXia, Monroe and Cox framed price fairness as a comparative judgement [7]. Buyers compare outcomes and procedures against a reference standard [7]. A coupon capped at 12.00 invites comparison with the promised twenty percent. A free-delivery threshold invites comparison with the basket just below it. A friend who ordered little compares an equal split with a proportional split. Each comparison can make the same total seem acceptable or unjust. Naming the reference point is thus part of honest calculation.\n\nEconomic models of shrouded attributes add a market-level warning. Gabaix and Laibson showed how firms may hide add-on prices when some consumers are myopic [8]. Sophisticated buyers can sometimes benefit from the resulting price structure [8]. Myopic buyers pay more through charges they failed to anticipate [8]. The present article makes no claim about any platform's intent. It uses the model only as a reason to inspect add-ons before payment. A rule can be lawful and still deserve arithmetic scrutiny.\n\nMental accounting explains why separate lines resist being merged. Thaler argued that people code gains and losses in distinct mental accounts [9]. A coupon may be stored as a victory in one account. A delivery fee may be stored as an insult in another. The net total can disappear between those emotional ledgers. Writing one equation forces the accounts back together. That is a modest but powerful act of financial hygiene.\n\nNonlinear shipping fees have measurable effects on buying behaviour. Lewis, Singh and Fay studied how shipping and handling schedules affected purchase incidence and expenditure [10]. Their work shows that fee structure, not only fee level, changes decisions [10]. A threshold can encourage a larger basket near the boundary. It can also discourage a small order far below the boundary. The snack scenario compresses that logic into one evening. The buyer must decide whether extra food is consumption or merely a key that unlocks a fee tier.\n\nExperimental evidence on drip pricing supports caution about late disclosure. Rasch, Thöne and Wenzel found that sellers competed mainly on base prices in their setting [11]. Drip prices tended toward the highest permitted level in that experiment [11]. Consumer surplus was lower than under the comparison regime they studied [11]. Those results do not describe every market or every application. They do show why the order of disclosure deserves attention. A total revealed after commitment is weaker information than a total known before choice.\n\nThree concepts organise the calculations that follow. The first concept is regime, meaning a range where one formula applies. The second concept is discontinuity, meaning a jump at a boundary between regimes. The third concept is marginal cost, meaning the change in payment caused by one extra unit of food. These concepts are standard in the study of functions. Their application to checkout screens is the article's focus. A buyer who can name the current regime already understands most of the screen.\n\nA fourth concept, effective rate, prevents percentage illusions. An advertised rate applies to a stated base under stated limits. The effective rate divides the realised discount by a chosen denominator. Different denominators answer different questions, so the denominator must be named. Discount over item subtotal measures coupon strength on food. Discount over the no-coupon payable total measures relief at payment. Confusing those two ratios exaggerates or understates the offer. The audit keeps them separate throughout.\n\nAllocation theory contributes the final concept. Proportional sharing assigns the total in the same ratios as individual item subtotals. Equal sharing assigns the same amount regardless of consumption. Neither rule is mathematically compulsory. Each encodes a social choice about friendship, convenience and fairness. Rounding then forces a further choice, because cents are indivisible. A largest-remainder rule keeps the rounded shares summing exactly to the total. That small discipline prevents the common one-cent dispute after payment.\n\nA final theoretical distinction separates disclosure from comprehension. A screen may disclose every line and still defeat understanding through order and emphasis [2]. Drip presentation intensifies that risk by revealing charges after an initial commitment [3]. Regulation experiments suggest that presentation rules can change surplus, not merely feelings [11]. The audit therefore treats layout as data about likely error."
+    },
+    {
+      "title": "Approach",
+      "text": "The study is a theoretical audit of a declared invented composite scenario. No order was placed and no person was interviewed. No application screen was copied or measured. The composite rules were fixed before the calculations began. Fixing rules in advance prevents quiet adjustment toward a desired answer. Every input appears in this section or in the first table. Every output can be recomputed with ordinary arithmetic.\n\nFinancial education research supports using everyday decisions as mathematical material. Hartmann and Maltempi analysed high-school activities involving economic and financial decisions [12]. Their discussion links classroom mathematics with choices students may actually face [12]. The Brazilian national curriculum likewise expects mathematics to address planning and everyday problems [13]. Skill EM13MAT203 concerns spreadsheets, budgets and interest in planned actions [13]. The present audit extends that spirit to percentages, thresholds and shared costs. It is a teaching scenario, not a market survey.\n\nLet S denote the item subtotal before discounts and fees. The minimum order for delivery is 35.00. Baskets below that value cannot proceed under the stated rule. The delivery fee depends on the pre-coupon subtotal S. It equals 7.90 when S is below 60.00. It equals 4.90 from 60.00 up to, but not including, 90.00. It equals zero when S reaches at least 90.00. The service charge equals five percent of S, rounded half up to cents.\n\nThe coupon requires a subtotal of at least 50.00. When eligible, it discounts twenty percent of the item subtotal. The discount cannot exceed 12.00, however large the basket becomes. The coupon does not reduce the delivery fee directly. It also does not change the service-charge base in this scenario. Those two exclusions are assumptions, stated here because real rules vary. An auditor must always ask which base each percentage uses. Most checkout surprises hide inside that question.\n\nThe payable total T is subtotal minus coupon plus delivery plus service. In symbols, T equals S minus C of S plus D of S plus five percent of S. The coupon function C is zero below 50.00. Between 50.00 and 60.00, C equals twenty percent of S before cent rounding. From 60.00 onward, the cap binds and C equals 12.00. The delivery function D is the three-step schedule already stated. This single equation is the spine of the audit.\n\nThe main basket contains food for three friends on a Friday evening. Friend A ordered items worth 32.00. Friend B ordered items worth 23.50. Friend C ordered items worth 16.00. The subtotal is therefore 71.50, by direct addition. That value lies inside the middle delivery tier. It also lies above the point where the coupon cap binds. The basket was designed to expose both features at once.\n\nThe audit follows six steps in a fixed order. Step one records the item subtotal and each friend's share of it. Step two checks the minimum order and coupon eligibility. Step three computes the coupon, delivery fee and service charge separately. Step four adds the signed components into one payable total. Step five tests nearby thresholds and alternative baskets. Step six allocates the total and rounds the shares to cents. Skipping step five is the most common buyer error. A correct total can still be a poor choice beside a nearby boundary.\n\nComparison criteria were also fixed in advance. A threshold addition is worthwhile only if the extra food is valued at least at its marginal payment. A coupon is compared by realised currency saved, not by advertised percentage. A split is judged against both equal and proportional benchmarks. Sensitivity tests vary one parameter at a time from the main basket. Those criteria keep the discussion from drifting into taste. Hunger, convenience and celebration still matter to real people. The audit simply prices them instead of pretending they are free.\n\nRounding follows one declared convention throughout. Percentages are rounded half up to the nearest cent at the line where they are charged. Totals are sums of already rounded lines. Split shares use the largest-remainder method in whole cents. Exact fractions are shown before rounding where the difference matters. This convention mirrors how a payable amount must finally be expressed. It also makes every table entry reproducible by hand.\n\nThe analysis excludes taxes, tips, packaging charges and payment-method fees. It excludes loyalty points and subscription benefits as well. Those exclusions are limitations, not claims that such lines never exist. Adding another percentage line would change the slope of each regime. Adding another threshold would create another possible jump. The method would remain the same, but the numbers would move. Readers should therefore transfer the protocol, not the specific totals, to real screens.\n\nA spreadsheet implementation follows directly from the stated rules. One column can hold candidate subtotals from 35.00 to 150.00 in one-cent steps near thresholds. Adjacent columns can compute coupon, delivery, service and payable total with nested conditional formulas. A chart would reveal the three downward jumps immediately [13]."
+    },
+    {
+      "title": "Development and Discussion",
+      "text": "The main basket calculation is short enough to verify on paper. The subtotal S equals 32.00 plus 23.50 plus 16.00, which is 71.50. Twenty percent of 71.50 would be 14.30 before the cap. The cap cuts the coupon to 12.00, removing 2.30 of imagined discount. The delivery fee is 4.90 because the subtotal lies between 60.00 and 90.00. The service charge is five percent of 71.50, namely 3.575 before rounding. Rounded half up, that charge becomes 3.58. The payable total is 71.50 minus 12.00 plus 4.90 plus 3.58, equalling 67.98.\n\nThe result already corrects two casual impressions. First, the buyer does not receive twenty percent off the food. The realised coupon rate on items is 12.00 divided by 71.50, or 16.78 percent. Second, the buyer does not pay twenty percent less than the no-coupon total. Without the coupon, the same basket would cost 79.98. Saving 12.00 against that denominator equals 15.00 percent, to two decimal places. Both percentages are correct answers to different questions. The advertised twenty percent answers neither question for this basket.\n\nFees partly consume the coupon before payment. Delivery and service together add 8.48 to the discounted subtotal. That sum equals 70.67 percent of the 12.00 coupon saving. The net advantage over the bare item subtotal is only 3.52. In other words, the buyer pays 67.98 for food listed at 71.50. The total is 95.08 percent of the item subtotal. A screen celebrating the coupon while minimising fees reverses the emotional order of those facts. The audit restores the order: subtotal, discount, fees, total.\n\nThe piecewise structure becomes clearer when the subtotal varies. From the minimum order of 35.00 to just below 50.00, no coupon applies. The total function there is 1.05 times S plus 7.90, ignoring cent rounding. Each extra unit of food raises payment by 1.05 units. The extra five hundredths come from the service charge. At S equals 35.00, the total is 44.65. That is 127.57 percent of the food subtotal. Small delivered orders are therefore expensive in relative terms, even when every line is honestly displayed.\n\nA single snack illustrates the minimum-order problem sharply. Suppose one person wants only an item listed at 28.00. Delivery is unavailable because the basket misses the 35.00 minimum. Adding a 7.00 side reaches exactly 35.00 and unlocks delivery. The payable total becomes 44.65 under the stated rules. If the side is unwanted and valued at zero, the wanted snack effectively costs 44.65. That is 59.46 percent above its menu price. If the side is genuinely enjoyed, the judgement changes completely. The mathematics prices the filler; it cannot decide whether the filler is a treat or a tax.\n\nThe first discontinuity appears at coupon eligibility. At S equals 49.99, the total is 60.39 after line rounding. At S equals 50.00, the coupon suddenly contributes 10.00. The total falls to 50.40, a drop of 9.99 for one extra cent of food. No smooth percentage intuition predicts that cliff. A buyer at 49.99 who adds a valued item crosses into a cheaper payment. A buyer who adds a worthless item still saves money in this constructed case. The saving is real in cash terms, though waste may carry other costs. Threshold design can thus reward basket padding in a way menus never announce.\n\nBetween 50.00 and 60.00, the coupon is uncapped and the slope changes. The total function becomes 0.85 times S plus 7.90, before rounding. Each extra unit of food raises payment by only 0.85 units. The coupon absorbs twenty hundredths while service adds five hundredths. At S equals 55.00, the coupon is 11.00 and the total is 54.65. The buyer pays slightly less than the item subtotal despite both fees. This is the friendliest regime in the scenario. It is also narrow, spanning only ten currency units of subtotal.\n\nThe second discontinuity sits at 60.00, where two rules meet. Just below 60.00, at 59.99, the rounded coupon is already 12.00. Delivery still costs 7.90 and service rounds to 3.00. The total is 58.89 at that point. At exactly 60.00, delivery falls to 4.90 while the coupon stays capped. The total becomes 55.90, which is 2.99 less. One extra cent of food again lowers the payment, this time through the delivery tier. The cap and the tier boundary were set at the same subtotal, so their effects coincide.\n\nFrom 60.00 to just below 90.00, the slope returns to 1.05. The coupon no longer grows, because the cap binds throughout this regime. Delivery is fixed at 4.90, while service keeps rising with S. The total function is 1.05 times S minus 7.10, before rounding. The main basket at 71.50 sits inside this regime. Its total of 67.98 matches the formula after the service rounding. In this range, a bigger basket dilutes the fixed delivery fee but cannot enlarge the coupon. Relative cost therefore improves slowly, then worsens through the service percentage.\n\nThat non-monotonic pattern deserves emphasis. At S equals 60.00, the total is 93.17 percent of the subtotal. At the main basket of 71.50, the ratio is 95.08 percent. At S equals 80.00, the total is 76.90, or 96.13 percent. At 89.99, the total reaches 87.39, or 97.11 percent. Growing the basket inside the capped regime makes the relative deal worse. The fixed coupon is spread over more food while service scales fully. Buyers who assume that larger orders always mean better rates will misread this interval.\n\nThe third discontinuity is the free-delivery threshold at 90.00. At 89.99, delivery still costs 4.90 and the total is 87.39. At exactly 90.00, delivery vanishes and the total falls to 82.50. The drop is 4.89 for one extra cent of listed food. Above 90.00, the total function is 1.05 times S minus 12.00. At S equals 120.00, the total is 114.00, exactly 95.00 percent of subtotal. At S equals 150.00, the total is 145.50, or 97.00 percent. Even free delivery cannot stop the capped coupon from shrinking in relative terms.\n\nThe main basket sits 18.50 below the free-delivery threshold. Adding food worth exactly 18.50 lifts the subtotal to 90.00. The new total is 82.50, compared with 67.98 before the addition. Payment rises by 14.52, not by the full 18.50. The delivery saving of 4.90 is partly offset by 0.92 of extra service. The marginal cost ratio is 14.52 divided by 18.50, about 78.49 percent. The added food is therefore bought at an effective discount near 21.51 percent. That discount is meaningful only if the food itself is wanted.\n\nA slightly larger addition tells a similar but weaker story. Adding an item worth 19.00 lifts the subtotal to 90.50. Service becomes 4.53 after rounding, and the total becomes 83.03. Payment rises by 15.05 for 19.00 of extra food. The break-even valuation for that item is exactly 15.05. If the friends value it at 16.00, the addition creates 0.95 of net benefit. If they value it at 10.00, the addition destroys 5.05 of value. Free delivery is not free food; it is a rebate attached to extra spending. The rebate here is worth 3.95 against the 19.00 item price after service effects.\n\nComparing coupons by realised saving prevents another common error. Suppose the buyer must choose between the capped percentage coupon and a free-delivery coupon. On the main basket, the percentage coupon saves 12.00. Free delivery would save only the 4.90 delivery fee. Choosing free delivery instead would produce a total of 75.08. That is 7.10 more than the audited total of 67.98. The percentage coupon wins decisively at this subtotal. At a much smaller eligible basket, the ranking could reverse. The general rule is to compare currency saved under the actual basket, never the banner wording.\n\nSensitivity analysis shows which parameters matter most. If the coupon cap were 8.00 instead of 12.00, the total would rise to 71.98. That single parameter change costs exactly 4.00. If delivery cost 2.00 more, the total would rise to 69.98. If the service rate doubled to ten percent, service would become 7.15. The total would then reach 71.55, an increase of 3.57. Removing the coupon entirely gives the earlier benchmark of 79.98. The cap is thus the most valuable rule in the main basket, ahead of the delivery tier.\n\nThe split among friends is the final audit stage. Proportional sharing assigns each friend the same fraction of the total as of the subtotal. Friend A ordered 32.00 of 71.50, so the exact share is 30.4246 before rounding. Friend B ordered 23.50, giving an exact share of 22.3431. Friend C ordered 16.00, giving an exact share of 15.2123. In whole cents, the floors are 3042, 2234 and 1521. Those floors sum to 6797 cents, one cent below the payable total. The largest remainder belongs to Friend A, who receives the extra cent. Final proportional shares are 30.43, 22.34 and 15.21, summing exactly to 67.98.\n\nEqual sharing produces a very different distribution. Dividing 67.98 by three gives exactly 22.66 per friend. Compared with proportional shares, Friend A pays 7.77 less under equality. Friend B pays 0.32 more, a negligible difference in this case. Friend C pays 7.45 more despite ordering the least food. The transfer is hidden inside a rule that sounds fair. Equality is fair when consumption is similar or when generosity is intended. Here it quietly subsidises the largest order at the smallest eater's expense. Naming that transfer lets the friends choose it knowingly rather than discover it resentfully.\n\nA hybrid rule could share fees equally and food proportionally. That idea sounds principled because delivery serves the whole group. Under the main basket, however, the coupon complicates the separation. The discount belongs to the basket, not obviously to any one friend. Allocating discount proportionally while splitting fees equally is one defensible convention. Allocating every line proportionally is another, simpler convention. The article recommends the simpler convention for casual meals. What matters is agreeing the convention before the food arrives. Arithmetic after eating tends to sound like accusation.\n\nSeveral limitations bound these findings. The scenario is invented, so its thresholds describe no real platform. Real applications may base fees on distance, demand, weather or subscription status. Coupons may exclude categories, expire quickly or require payment by a specific method. Service charges may be capped, taxed or shared with restaurants in ways buyers cannot see. The audit method survives those variations because it begins by listing rules. The specific totals do not survive, and they are not offered as market evidence. Transfer the protocol, then recompute with the rules on the actual screen.\n\nThe findings also carry a teaching implication. Checkout screens compress functions, inequalities, percentages and rounding into one decision. Students often meet those topics in separate chapters with separate exercises. A single basket reunites them under a motive students recognise. The discontinuities are especially instructive because graphs make them visible. Plotting the total function from 35.00 to 150.00 would show three jumps and four slopes. That picture teaches more about piecewise functions than a page of definitions. It also teaches scepticism toward any percentage printed without its base and cap.\n\nThese results align with the literature without depending on it. Partitioned presentation can lower recalled cost when surcharges receive little attention [1][2]. The present basket shows the arithmetic channel through which such under-recall becomes money. A buyer who remembers only the 71.50 subtotal and the twenty percent banner expects roughly 57.20. The payable total is 67.98, which is 10.78 above that naive expectation. Part of the gap is the cap, and part is the two fees. Meta-analytic evidence warns that displaying the total changes preferences [4]. Displaying the regime boundaries should change them further, because the buyer can see the next cliff before stepping toward it.\n\nNonlinear fee schedules are known to alter both purchase incidence and expenditure [10]. The composite schedule illustrates that mechanism in miniature. Below 50.00, the absence of a coupon makes small baskets relatively dear. Between 50.00 and 60.00, the uncapped coupon rewards modest growth. Above 60.00, the cap quietly taxes further growth through the service percentage. Above 90.00, free delivery helps once, then the same cap resumes its erosion. A single average fee rate would flatten all four behaviours into one misleading number. The piecewise description is therefore not mathematical decoration. It is the smallest description that preserves every decision-relevant feature of the screen."
+    },
+    {
+      "title": "Conclusion",
+      "text": "The objective of this audit was to make one Friday snack checkout fully recomputable. The method treated the screen as a piecewise function rather than a pile of fees. A declared invented composite basket supplied every input in advance. Minimum order, delivery tiers, service percentage, coupon cap and split rule were stated before calculation. That discipline turned a familiar irritation into a checkable mathematical object. It also kept the conclusion honest about its invented foundations.\n\nThe central result is the payable total of 67.98 on a 71.50 subtotal. The advertised twenty percent coupon realised only 12.00 because of its cap. That saving equals 16.78 percent of the item subtotal. Against the no-coupon payable total, it equals 15.00 percent. Delivery and service together returned 8.48 of the discount to the bill. The buyer still paid less than the menu subtotal, but by only 3.52. Percentage banners describe intentions; realised currency describes outcomes.\n\nThresholds produced the most surprising results in the analysis. Crossing 50.00 dropped the total by 9.99 through coupon eligibility. Crossing 60.00 dropped it by 2.99 through the delivery tier. Crossing 90.00 dropped it by 4.89 through free delivery. Inside the capped regime, by contrast, relative cost worsened as the basket grew. The total rose from 93.17 percent of subtotal at 60.00 to 97.11 percent at 89.99. Bigger was therefore not automatically better. Regime awareness beats basket size as a guide to value.\n\nAdding food to reach free delivery required a valuation test. Exactly 18.50 of extra food raised payment by 14.52. The addition is worthwhile only when the food is valued at least at that marginal cost. A 19.00 item raised payment by 15.05 and set its own break-even value. Free delivery functioned as a partial rebate, never as a gift. The same test applies at every threshold in the scenario. Compare marginal payment with marginal value, and ignore the celebratory wording.\n\nThe proportional split gave shares of 30.43, 22.34 and 15.21. Those amounts sum exactly to the payable total after largest-remainder rounding. Equal sharing would have charged each friend 22.66. That apparently fair rule transferred 7.77 of benefit to the largest eater. The smallest eater would have paid 7.45 above the proportional share. Friendship may happily absorb such transfers, but it should absorb them knowingly. A stated convention before ordering prevents arithmetic from becoming grievance.\n\nThe practical protocol fits on an index card. First, write the item subtotal and ignore every banner. Second, list each rule with its base, cap, threshold and rounding. Third, compute discount, delivery and service as separate signed lines. Fourth, test the nearest threshold in both directions. Fifth, price any added item at its marginal payment, not its menu price. Sixth, agree the split convention and round shares so they sum exactly. Six steps convert checkout pressure into ordinary financial mathematics.\n\nThe conclusion therefore extends beyond one invented Friday evening. Partitioned prices, drip disclosure and capped percentages will keep meeting buyers at payment screens. The defence is not suspicion alone, and it is certainly not mental arithmetic performed in panic. The defence is a small, repeatable audit that names regimes and boundaries. Students can learn it with a basket they recognise. Adults can use it before pressing the final button. In both cases, the total stops being a surprise and becomes a result.\n\nTeachers can reuse the scenario without importing its invented prices into real life. Students can first predict the total from the banner alone, then compute it from the rules. The gap between prediction and result creates the lesson before any formula is named. Financial education activities gain force when decision, argument and calculation meet in one situation [12]. Curriculum guidance likewise places budgets and planning inside mathematical work [13]. A graph of the total function then connects arithmetic to the language of regimes. The class can debate whether padding a basket is clever, wasteful or both. That debate is richer because every claim can be priced.\n\nBuyers need no classroom to benefit from the same discipline. The next checkout screen will have different thresholds, caps and percentages. It may hide them better or display them more honestly. Either way, the questions remain stable and short. What is the subtotal, which base does each percentage use, and where does each rule stop growing? Which nearby boundary changes the total, and what is the marginal cost of reaching it? Who shares the final amount, under which convention, rounded how? Answering those questions takes less time than regretting the payment. That is the practical contribution this audit intends to leave behind."
+    }
+  ],
+  "slug": "friday-delivery-fee-minimum-order-coupon-cap-split-rounding-audit-mathematics",
+  "tables": [
+    {
+      "caption": "Declared invented composite Friday snack basket and checkout rules.",
+      "rows": [
+        [
+          "Component",
+          "Rule or amount",
+          "Value"
+        ],
+        [
+          "Friend A items",
+          "Ordered subtotal",
+          "32.00"
+        ],
+        [
+          "Friend B items",
+          "Ordered subtotal",
+          "23.50"
+        ],
+        [
+          "Friend C items",
+          "Ordered subtotal",
+          "16.00"
+        ],
+        [
+          "Item subtotal S",
+          "32.00 + 23.50 + 16.00",
+          "71.50"
+        ],
+        [
+          "Minimum order",
+          "Delivery requires S at least",
+          "35.00"
+        ],
+        [
+          "Coupon",
+          "20 percent from S = 50, capped",
+          "12.00 maximum"
+        ],
+        [
+          "Delivery fee",
+          "7.90 below 60; 4.90 below 90; zero from 90",
+          "4.90 here"
+        ],
+        [
+          "Service charge",
+          "5 percent of S, rounded half up",
+          "3.58 here"
+        ],
+        [
+          "Payable total",
+          "71.50 - 12.00 + 4.90 + 3.58",
+          "67.98"
+        ]
+      ],
+      "source": "Invented composite teaching scenario stated in this article."
+    },
+    {
+      "caption": "Payable total across subtotal regimes under the declared composite rules.",
+      "rows": [
+        [
+          "Subtotal S",
+          "Coupon",
+          "Delivery",
+          "Service",
+          "Payable total",
+          "Total ratio to S"
+        ],
+        [
+          "35.00",
+          "0.00",
+          "7.90",
+          "1.75",
+          "44.65",
+          "1.2757"
+        ],
+        [
+          "49.99",
+          "0.00",
+          "7.90",
+          "2.50",
+          "60.39",
+          "1.2080"
+        ],
+        [
+          "50.00",
+          "10.00",
+          "7.90",
+          "2.50",
+          "50.40",
+          "1.0080"
+        ],
+        [
+          "55.00",
+          "11.00",
+          "7.90",
+          "2.75",
+          "54.65",
+          "0.9936"
+        ],
+        [
+          "59.99",
+          "12.00",
+          "7.90",
+          "3.00",
+          "58.89",
+          "0.9817"
+        ],
+        [
+          "60.00",
+          "12.00",
+          "4.90",
+          "3.00",
+          "55.90",
+          "0.9317"
+        ],
+        [
+          "71.50",
+          "12.00",
+          "4.90",
+          "3.58",
+          "67.98",
+          "0.9508"
+        ],
+        [
+          "80.00",
+          "12.00",
+          "4.90",
+          "4.00",
+          "76.90",
+          "0.9613"
+        ],
+        [
+          "89.99",
+          "12.00",
+          "4.90",
+          "4.50",
+          "87.39",
+          "0.9711"
+        ],
+        [
+          "90.00",
+          "12.00",
+          "0.00",
+          "4.50",
+          "82.50",
+          "0.9167"
+        ],
+        [
+          "120.00",
+          "12.00",
+          "0.00",
+          "6.00",
+          "114.00",
+          "0.9500"
+        ]
+      ],
+      "source": "Calculations from the declared invented composite inputs in this article."
+    }
+  ],
+  "title": "The Friday Snack Checkout: Delivery Fee, Minimum Order, Coupon Cap and Proportional Split"
+}
