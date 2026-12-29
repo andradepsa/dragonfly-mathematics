@@ -42,7 +42,7 @@
   \fancyfoot[L]{\footnotesize\color{dggray}Dragonfly Journal of Mathematics \textperiodcentered{} ORCID 0009-0007-6299-2008 \textperiodcentered{} CC BY 4.0}
   \fancyfoot[R]{\footnotesize\color{dggray}\thepage}
   \renewcommand{\headrulewidth}{0pt}}
-\usepackage{graphicx}\usepackage{booktabs}\usepackage{caption}
+\usepackage{graphicx}\usepackage{booktabs}\usepackage{tabularx}\usepackage{caption}
 \captionsetup{font=small,labelfont={bf,color=dgnavy},margin=6pt}
 \usepackage{tcolorbox}
 \usepackage{enumitem}
@@ -66,7 +66,7 @@
 {\small ORCID: \href{https://orcid.org/0009-0007-6299-2008}{https://orcid.org/0009-0007-6299-2008}\par}
 \vspace{3pt}
 {\small\sffamily\color{dggray}Published: 21 December 2026, 12:00 UTC (GMT)\par}
-\vspace{3pt}{\small\color{dggray}BNCC EM13MAT401 · UNESCO Open Science, OECD Learning Compass 2030\par}
+\vspace{3pt}{\small\color{dggray}UNESCO Open Science, OECD Learning Compass 2030\par}
 \end{center}
 \vspace{8pt}
 \begin{tcolorbox}[colback=dglight,colframe=dggold,boxrule=0.9pt,
@@ -81,7 +81,7 @@ Why do feasible regions behave as they do? That question gives this essay its pu
   left=10pt,right=10pt,top=7pt,bottom=7pt]
 \footnotesize\raggedright
 \textbf{Article identifiers}\\[2pt]
-Dragonfly code: \texttt{Dragonfly-xVJdTbEqobMj} (\url{https://d-fly.pages.dev/r/Dragonfly-xVJdTbEqobMj})\\[3pt]
+Dragonfly code: \texttt{Dragonfly-xVJdTbEqobMj} (\url{https://andradepsa.github.io/dragonfly-mathematics/articles/linear-programming-simplex-duality-optimization/})\\[3pt]
 \textbf{Published:} 21 December 2026, 12:00 UTC (GMT)\\[3pt]
 \textbf{How to cite:} Linear Programming Duality Certifies Optimal Decisions. Dragonfly Journal of Mathematics. Published 21 December 2026, 12:00 UTC (GMT). \texttt{Dragonfly-xVJdTbEqobMj}\\[3pt]
 \textbf{License:} CC BY 4.0 (\url{https://creativecommons.org/licenses/by/4.0/})
@@ -188,7 +188,7 @@ For complementary slackness, the result is best read as a guarantee with explici
 
 The vocabulary of the study returns at the end: actually, alone, analysis, architecture, assertion, assumptions, behave, beside, bind, break, breaks, certifies, close, closes, conjecture, consider, difficult, directions, emerges, essay, extend, failures, further, gathered, general, gives, glance, goods. Holding those terms together is the habit this article recommends, because each one guards a different part of the argument from careless use.
 
-\begin{table}[htbp]\centering\caption{Inspection checklist for linear programming and duality. Source: Checklist proposed in this article.}\begin{tabular}{lll}\toprule Aspect & What to inspect & Typical warning sign \\ Feasible regions & Definitions and hypotheses & A converse assumed without proof \\ Vertices & Small cases and boundary values & Examples chosen only where success is easy \\ Simplex method & Units, scale, and error size & Decimals reported beyond justified precision \\ Dual problems & Counterexamples and limits & Theorems applied outside their conditions \\ \bottomrule\end{tabular}\end{table}
+\begin{table}[htbp]\centering\small\setlength{\tabcolsep}{4pt}\caption{Inspection checklist for linear programming and duality. Source: Checklist proposed in this article.}\begin{tabularx}{\linewidth}{>{\hsize=0.723\hsize\raggedright\arraybackslash}X>{\hsize=1.000\hsize\raggedright\arraybackslash}X>{\hsize=1.277\hsize\raggedright\arraybackslash}X}\toprule Aspect & What to inspect & Typical warning sign \\ Feasible regions & Definitions and hypotheses & A converse assumed without proof \\ Vertices & Small cases and boundary values & Examples chosen only where success is easy \\ Simplex method & Units, scale, and error size & Decimals reported beyond justified precision \\ Dual problems & Counterexamples and limits & Theorems applied outside their conditions \\ \bottomrule\end{tabularx}\end{table}
 \begin{equation}max c^T x subject to Ax <= b, x >= 0\end{equation}
 
 \section*{Declarations}
@@ -204,13 +204,13 @@ The vocabulary of the study returns at the end: actually, alone, analysis, archi
 \renewcommand{\refname}{References}
 \begin{thebibliography}{99}
 \setlength{\itemsep}{3pt}\setlength{\parskip}{0pt}
-\bibitem{ref1} Nocedal, J.; Wright, S. J. (2006). Numerical Optimization. \textit{Springer Series in Operations Research}. \href{https://doi.org/10.1007/978-0-387-40065-5}{https://doi.org/10.1007/978-0-387-40065-5}
+\bibitem{ref1} Srinath, L. (1982). Simplex Method. \textit{Linear Programming}. \href{https://doi.org/10.1007/978-1-349-07003-9\_4}{https://doi.org/10.1007/978-1-349-07003-9\_4}
 \bibitem{ref2} Trefethen, L. N.; Bau, D. (1997). Numerical Linear Algebra. \textit{SIAM Other Titles in Applied Mathematics}. \url{https://bookstore.siam.org/ot50}
-\bibitem{ref3} Lee, J. M. (2018). Introduction to Riemannian Manifolds. \textit{Springer Graduate Texts in Mathematics}. \href{https://doi.org/10.1007/978-3-319-61860-9}{https://doi.org/10.1007/978-3-319-61860-9}
-\bibitem{ref4} Boyd, S.; Vandenberghe, L. (2004). Convex Optimization. \textit{Cambridge University Press}. \url{https://web.stanford.edu/~boyd/cvxbook/}
-\bibitem{ref5} Trinh, T. H.; Wu, Y.; Le, Q. V.; He, H.; Luong, T. (2024). Solving Olympiad Geometry Without Human Demonstrations. \textit{Nature}. \href{https://doi.org/10.1038/s41586-023-06747-5}{https://doi.org/10.1038/s41586-023-06747-5}
-\bibitem{ref6} Strogatz, S. H. (2015). Nonlinear Dynamics and Chaos. \textit{Westview Press Studies in Nonlinearity}. \href{https://doi.org/10.1201/9780429492563}{https://doi.org/10.1201/9780429492563}
-\bibitem{ref7} Polya, G. (1945). How to Solve It: A New Aspect of Mathematical Method. \textit{Princeton University Press}. \url{https://press.princeton.edu/books/paperback/9780691164076/how-to-solve-it}
+\bibitem{ref3} Singh, A. (2022). Linear Programming Problem Solving Simplex Method. \textit{Elsevier BV}. \href{https://doi.org/10.2139/ssrn.4043703}{https://doi.org/10.2139/ssrn.4043703}
+\bibitem{ref4} Gaitsgory, V.; Quincampoix, M. (2010). Duality, viability and optimality through linear programming approach to deterministic infinite horizon optimal control problems with discounting. \textit{49th IEEE Conference on Decision and Control (CDC)}. \href{https://doi.org/10.1109/cdc.2010.5717687}{https://doi.org/10.1109/cdc.2010.5717687}
+\bibitem{ref5} Weingartner, H. (1967). Linear Programming and Optimal Bank Asset Management Decisions: Discussion. \textit{The Journal of Finance}. \href{https://doi.org/10.2307/2325552}{https://doi.org/10.2307/2325552}
+\bibitem{ref6} PAN, P. (2023). Duality Principle and Dual Simplex Method. \textit{Linear Programming Computation}. \href{https://doi.org/10.1007/978-981-19-0147-8\_5}{https://doi.org/10.1007/978-981-19-0147-8\_5}
+\bibitem{ref7} Ye, Y. (1987). Eliminating columns in the simplex method for linear programming. \textit{Office of Scientific and Technical Information (OSTI)}. \href{https://doi.org/10.2172/5761063}{https://doi.org/10.2172/5761063}
 \bibitem{ref8} Schoenfeld, A. H. (2016). How We Think: A Theory of Goal-Oriented Decision Making and Its Educational Applications. \textit{Routledge}. \href{https://doi.org/10.4324/9781315746216}{https://doi.org/10.4324/9781315746216}
 \end{thebibliography}
 \end{document}
