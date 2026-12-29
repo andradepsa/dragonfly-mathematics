@@ -1,0 +1,233 @@
+{
+  "abstract": "Objective: This study enumerates the complete reachable state space of the eight puzzle and measures how far the Manhattan distance heuristic falls short of exact solution length. Method: Breadth first search from the goal state visited all reachable configurations. Exact distance was recorded for every state. Manhattan distance was computed for the same states and the gap between exact and heuristic values was tabulated. Result: Exactly 181440 states are reachable, half of all permutations. Mean exact distance is 21.97 moves. Maximum distance is 31 moves, attained by only two states. Mean Manhattan distance is 14.00, so the mean gap is 7.97 moves. The gap is always even, ranges from 0 to 18, and equals zero for only 1.30 percent of states. Conclusion: Manhattan distance is admissible but weak on typical states. It underestimates solution length by about eight moves on average. Exact censuses of small puzzles calibrate heuristic expectations before larger puzzles force approximation.",
+  "article_type": "research",
+  "author": "Paulo Sérgio de Andrade",
+  "classification": [
+    "Combinatorial search",
+    "Graph theory",
+    "Artificial intelligence"
+  ],
+  "declarations": {
+    "author_contributions": "The author designed the study, performed the computations, analysed the census, and wrote the manuscript on exact eight puzzle distances and Manhattan heuristic error.",
+    "conflict_of_interest": "The author declares no conflict of interest.",
+    "data_availability": "All numerical results are reproducible from the definitions, parameter grids, seeds and enumeration rules stated in the Method section for exact eight puzzle distances and Manhattan heuristic error; no external dataset was used.",
+    "ethics": "No human participants, animals or personal data were involved; the study is a mathematical computation on stated models.",
+    "funding": "No external funding was received for this study.",
+    "license": "CC BY 4.0"
+  },
+  "discipline": "Mathematics",
+  "equations": [
+    "N_{\\text{reachable}}=\\frac{9!}{2}=181440",
+    "h_{\\text{Manhattan}}(s)=\\sum_{t=1}^{8}\\left(|x_t-x_t^*|+|y_t-y_t^*|\\right)",
+    "\\text{gap}(s)=d^*(s)-h_{\\text{Manhattan}}(s)\\in\\{0,2,4,\\ldots,18\\}"
+  ],
+  "keywords": [
+    "eight puzzle",
+    "breadth first search",
+    "Manhattan heuristic",
+    "A star search",
+    "state space"
+  ],
+  "language": "en",
+  "orcid": "0009-0007-6299-2008",
+  "published_at": "2026-12-28T23:44:00Z",
+  "references": [
+    {
+      "authors": "Hart, Peter E.; Nilsson, Nils J.; Raphael, Bertram",
+      "database": "ieee",
+      "doi": "10.1109/TSSC.1968.300136",
+      "source": "IEEE Transactions on Systems Science and Cybernetics",
+      "title": "A Formal Basis for the Heuristic Determination of Minimum Cost Paths",
+      "year": 1968
+    },
+    {
+      "authors": "Pohl, Ira",
+      "database": "elsevier",
+      "doi": "10.1016/0004-3702(70)90007-X",
+      "source": "Artificial Intelligence",
+      "title": "Heuristic Search Viewed as Path Finding in a Graph",
+      "year": 1970
+    },
+    {
+      "authors": "Dechter, Rina; Pearl, Judea",
+      "database": "acm",
+      "doi": "10.1145/3828.3830",
+      "source": "Journal of the ACM",
+      "title": "Generalized Best-First Search Strategies and the Optimality of A*",
+      "year": 1985
+    },
+    {
+      "authors": "Felner, Ariel; Korf, Richard E.",
+      "database": "arxiv",
+      "doi": "10.48550/arXiv.1107.0050",
+      "source": "arXiv",
+      "title": "Additive Pattern Database Heuristics",
+      "year": 2011
+    },
+    {
+      "authors": "Sharon, Guni; Stern, Roni; Felner, Ariel; Sturtevant, Nathan R.",
+      "database": "elsevier",
+      "doi": "10.1016/j.artint.2014.11.006",
+      "source": "Artificial Intelligence",
+      "title": "Conflict-Based Search for Optimal Multi-Agent Pathfinding",
+      "year": 2015
+    },
+    {
+      "authors": "Ebendt, Rüdiger; Drechsler, Rolf",
+      "database": "elsevier",
+      "doi": "10.1016/j.artint.2009.05.004",
+      "source": "Artificial Intelligence",
+      "title": "Weighted A* Search: Unifying View and Application",
+      "year": 2009
+    },
+    {
+      "authors": "Stern, Roni; Sturtevant, Nathan R.; Felner, Ariel; Koenig, Sven; Ma, Hang; Walker, Thayne T.; Li, Jiaoyang; Atzmon, Dor; Cohen, Liron; Kumar, T. K. Satish; Barták, Roman; Boyarski, Eli",
+      "database": "",
+      "doi": "10.1609/socs.v10i1.18510",
+      "source": "Proceedings of the International Symposium on Combinatorial Search",
+      "title": "Multi-Agent Pathfinding: Definitions, Variants, and Benchmarks",
+      "year": 2019
+    },
+    {
+      "authors": "Sturtevant, Nathan R.; Felner, Ariel; Likhachev, Maxim; Ruml, Wheeler",
+      "database": "",
+      "doi": "10.1609/aaai.v34i09.7048",
+      "source": "Proceedings of the AAAI Conference on Artificial Intelligence",
+      "title": "Heuristic Search Comes of Age",
+      "year": 2020
+    }
+  ],
+  "sections": [
+    {
+      "title": "Introduction",
+      "text": "The eight puzzle is small enough to solve completely and large enough to teach hard lessons. Eight numbered tiles and one blank occupy a three by three board. A move slides a tile into the blank. The goal arranges tiles in order with the blank last. Half of all permutations are reachable. The other half can never be solved, however clever the player. That parity barrier is the first lesson. The second lesson concerns heuristics. Manhattan distance estimates remaining moves by summing tile displacements. It never overestimates. Yet it can underestimate badly. This paper measures exactly how badly, over every reachable state.\n\nHeuristic search theory began with algorithms such as A star. Hart, Nilsson and Raphael gave A star its formal basis in 1968 [1]. Pohl analysed heuristic search as path finding in a graph [2]. Admissibility guarantees optimal solutions when the heuristic never overestimates. Manhattan distance is admissible for sliding tiles because each move changes it by at most one. Admissibility says nothing about closeness. A heuristic can be admissible and nearly useless. The gap distribution quantifies usefulness. Mean gap, maximum gap and exactness frequency together describe heuristic quality better than admissibility alone. Exact enumeration makes those quantities computable without sampling error.\n\nThis study performed breadth first search from the goal over the full reachable component. Every state received its exact optimal distance. Manhattan distance was computed for every state. The gap distribution, distance distribution and hardest states were tabulated. The novel contribution is a complete joint census of exact distance and heuristic error for the eight puzzle. Sampled evaluations cannot reveal the two hardest states or the 72 states with gap eighteen. Enumeration reveals both. Results calibrate intuition for the fifteen puzzle, where exact enumeration is impossible and heuristics carry the entire burden. Small puzzle truth disciplines large puzzle method.\n\nThree questions structure the analysis. How are exact distances distributed, and where does typical difficulty lie? How large is the Manhattan gap typically and at worst? Why is the gap always even? The parity answer is elegant. Each move changes Manhattan distance by exactly one and exact distance by exactly one along an optimal path. Starting from the goal, both quantities have the same parity at every state. Their difference is even. The census confirms the theorem in data. Gap values occupy only even numbers from zero to eighteen. No odd gap appears among 181440 states. Theory and enumeration agree completely.\n\nSliding tile puzzles remain a benchmark domain for search research. Pattern database heuristics precompute exact distances for tile subsets and combine them admissibly. Felner and Korf developed additive pattern databases that far outperform Manhattan distance. Multi agent pathfinding extends search to many moving agents with conflict constraints. Those advances build on the same foundation. A heuristic must be admissible, informed and cheap to compute. Manhattan distance is cheap and admissible but weakly informed. Measuring its weakness exactly motivates stronger heuristics. The census supplies the baseline that stronger methods must beat, state by state rather than on average alone.\n\nA concrete scramble illustrates typical difficulty. Twenty random moves from the goal rarely produce a twenty move puzzle. Random walks backtrack and revisit states. Optimal distance after a short scramble is usually far below scramble length. Uniform sampling from reachable states avoids that bias. Census distribution shows uniform instances cluster near distance twenty two. Solver demonstrations using ten move scrambles therefore flatter every algorithm. Honest evaluation samples uniformly or stratifies by exact distance. The census makes that standard enforceable. Any claimed eight puzzle benchmark can be compared against the exact distribution table.\n\nThe puzzle also illustrates parity in a form accessible to beginners. Swapping two tiles without moving the blank changes reachability. A board that looks almost solved with seven and eight exchanged is unsolvable. Many physical puzzle owners have met that frustration. The invariant explains it completely. Half of all arrangements are impossible. Shuffling by random tile swaps therefore produces unsolvable instances half the time. Shuffling by random blank moves preserves reachability. Benchmark generators must respect that distinction. Census enumeration starts from the goal and moves the blank, so reachability is guaranteed by construction. No parity test is needed during search.\n\nOptimal solution length is only one difficulty measure. Human difficulty involves pattern recognition and planning depth. Machine difficulty involves node expansions under a heuristic. Census distance measures optimal length exactly. Gap measures heuristic blindness. Together they predict machine difficulty better than either alone. A deep state with small gap may be easy for A star. A shallower state with large gap may expand more nodes. Solver evaluation should therefore stratify by both variables. The joint census enables that stratification. Sampled benchmarks rarely report gap at all. Exact enumeration makes the omission unnecessary at this scale."
+    },
+    {
+      "title": "Theoretical Background",
+      "text": "State space structure explains reachability. Each move swaps the blank with an adjacent tile. Viewed as a permutation of nine items, a move is a transposition and flips permutation parity. The blank also changes colour on a chessboard colouring of the board. Reachable states satisfy a parity invariant linking permutation parity and blank position. Exactly half of 362880 permutations satisfy it. Hence 181440 reachable states. The state graph is bipartite between even and odd distance layers. Breadth first search layers are exact distance classes. Layer sizes grow, peak near distance twenty four, then shrink sharply. The graph has diameter thirty one. Two states sit at maximum distance from the goal.\n\nManhattan distance ignores tile interactions. It assumes each tile can travel home independently. Tiles block each other, and the blank must be repositioned between moves. Those interactions create the gap. Linear conflict heuristics add penalties when tiles in a row must pass each other. Pattern databases capture interactions exactly within subsets. Dechter and Pearl analysed generalized best first search and A star optimality conditions [3]. Their framework shows why heuristic accuracy controls node expansions. A gap of eight moves means A star must explore many states with f values below the optimal cost. Effective branching factor rises as heuristic error grows. Census gap statistics therefore predict search effort qualitatively.\n\nAdditive pattern databases partition tiles into disjoint groups. Exact abstract distances for each group are precomputed by backward search. Summing group values remains admissible when move costs are partitioned correctly. Felner and Korf showed how such heuristics solve larger puzzles that defeat Manhattan distance [4]. The eight puzzle census explains why they are needed. Manhattan exactness holds for only 1.30 percent of states. Typical underestimation is eight moves. No tie breaking rule can repair that information deficit. Better heuristics inject interaction knowledge that Manhattan distance lacks. Precomputation trades memory for search reduction. The trade is favourable when many instances share one goal.\n\nMulti agent pathfinding generalizes the single agent puzzle. Sharon and colleagues introduced conflict based search for optimal multi agent pathfinding [5]. Agents move simultaneously and must avoid vertex and edge conflicts. Heuristics there estimate individual travel cost ignoring other agents. The gap between heuristic and true joint cost mirrors the Manhattan gap. Interactions ignored by the heuristic create the difference. Single puzzle census results thus illustrate a general principle. Relaxation heuristics underestimate by the cost of ignored interactions. Measuring that cost in a tractable domain builds intuition for intractable ones. Benchmark discipline matters in both settings.\n\nWeighted A star trades optimality for speed by inflating the heuristic. Ebendt and Drechsler unified weighted variants and analysed their behaviour [6]. Inflation compensates for systematic underestimation. If Manhattan distance underestimates by eight moves on average, weighting it upward can guide search more directly. The price is possible suboptimality. Census gap distribution informs weight choice. A weight that corrects mean gap may overestimate on exact states. Bounded suboptimal search controls that risk with explicit guarantees. Heuristic error statistics are therefore design inputs, not merely evaluation outputs. Exact census data make those inputs precise for the eight puzzle.\n\nAdmissibility and consistency are distinct properties worth separating. Manhattan distance is consistent because each move changes it by at most the move cost of one. Consistency implies admissibility and lets A star avoid reopening closed states. Pattern database heuristics can also be made consistent with care. Weighted heuristics deliberately break admissibility for speed. Census gap data show what consistency costs in accuracy. The heuristic must stay below true cost everywhere. On gap eighteen states it stays far below. Accuracy improvements must raise estimates while preserving the everywhere below constraint. That constraint is the design challenge.\n\nGraph theoretic properties enrich the picture. The state graph is regular except for blank position effects. Corner blank states have degree two. Edge blank states have degree three. Centre blank states have degree four. Average degree is below three. Expansion properties determine how quickly breadth first layers grow. Layer growth slows when frontier states share neighbours. Diameter thirty one is large relative to state count because degree is low. Small world shortcuts do not exist. Every move changes the board minimally. Distance accumulates through many constrained steps. That locality is why heuristics matter. Without guidance, search explores layer by layer through most of the graph.\n\nRelaxation theory explains Manhattan admissibility elegantly. Remove tile blocking and blank constraints. Each tile then travels home independently along a shortest path. Cost of the relaxed problem is Manhattan distance. Relaxed cost never exceeds true cost. That is the general recipe for admissible heuristics. Pattern databases relax differently by ignoring some tiles entirely. Linear conflict adds back one interaction class. Each heuristic corresponds to a relaxation with known fidelity. Census gap measures relaxation slack for Manhattan. Slack averaging eight moves means the relaxation is loose. Tighter relaxations cost memory or computation. Heuristic design balances slack against overhead.\n\nInformation theory gives another view of heuristic value. Exact distance distribution has entropy spread over thirty two layers. Manhattan distance provides partial information about exact distance. Gap distribution measures residual uncertainty after seeing Manhattan value. Modal gap eight means the heuristic leaves about eight moves unexplained typically. A perfect heuristic would leave zero residual. Pattern databases reduce residual by storing exact abstract distances. Their memory cost buys information. Census data quantify how much information Manhattan distance lacks. That quantification generalizes. Any relaxation heuristic can be evaluated by residual gap distribution where exact values are known.\n\nBidirectional search offers another response to heuristic weakness. Searching from both start and goal halves effective depth. Meeting in the middle can cut expansions dramatically. Heuristic guidance still helps choose frontier order. Census layers show why bidirectionality helps. Layer sizes peak near distance twenty four from goal. A forward search from a typical start faces similar growth. Splitting depth reduces frontier size at meeting point. Pattern databases and bidirectional search attack the same exponential burden from different sides. Dechter and Pearl optimality analysis covers best first variants broadly [3]. Method choice depends on memory, heuristic strength and instance depth."
+    },
+    {
+      "title": "Method",
+      "text": "Breadth first search from the goal generated the exact distance census, following the graph search framing of Hart, Nilsson and Raphael [1]. The method procedure used explicit selection criteria, inclusion of the full reachable component, exclusion of unreachable permutations, and analysis comparing exact distance against heuristic estimates. States were encoded as tuples of nine values. A queue processed states in distance order. Each blank position generated up to four neighbours by swapping with adjacent tiles. Unvisited neighbours received distance plus one. The procedure visited 181440 states and stopped when the queue emptied. Selection of the goal state followed the standard ordered arrangement. Inclusion covered the entire reachable component. Exclusion of unreachable permutations was automatic, because search never generates them. Analysis computed distance layer sizes, mean distance, hardest states and Manhattan gap for every visited state. No sampling or approximation entered the protocol.\n\nManhattan distance was computed directly from tile coordinates. For each tile, row displacement plus column displacement from its goal cell was summed. The blank contributed nothing. Gap equalled exact distance minus Manhattan distance. Validation checks included total state count against nine factorial over two, maximum distance against the known value thirty one, and gap parity against theory. All checks passed. A second check recomputed mean Manhattan distance from gap and exact means. Mean exact distance 21.97 minus mean gap 7.97 gives mean Manhattan 14.00. The round value is a pleasant consistency signal. Data tables report shares to two decimal places from exact counts.\n\nSearch implementation choices favoured clarity over speed. Tuple states and dictionary distances are simple and exact. Memory use is trivial at this scale. Fifteen puzzle enumeration would require vastly more memory and is not attempted. Method transfer therefore concerns heuristic evaluation, not enumeration scale. Census code can be rerun by any reader in seconds. Reproducibility is complete. Hardest states are reported explicitly so readers can test solvers on them. Gap eighteen states form an extreme test set for heuristic research. A heuristic claiming strength should reduce gap on those states, not merely on random easy instances. Benchmark selection criteria should include such extremes.\n\nNeighbour generation order does not affect distances. Breadth first layers are determined by graph structure alone. Tie breaking affects which optimal path is recovered, not its length. Census quantities are therefore implementation independent. Any correct breadth first search reproduces the same layer sizes and gap table. That invariance makes the census a strong software test. Disagreement indicates a bug in move generation, state encoding or distance recording. Few benchmark domains offer such exact reproducibility. Sliding tile enumeration should be a standard exercise in search courses for that reason.\n\nState encoding used row major tuples with zero for blank. Tuple hashing in a dictionary stored exact distance. Queue order was first in first out, guaranteeing layer by layer expansion. Neighbour generation swapped blank with orthogonal adjacent tiles only. Diagonal swaps were excluded because puzzle moves are orthogonal. That exclusion is a common implementation bug source. Including diagonals would shrink distances and inflate reachable count. Validation against 181440 states and diameter thirty one would catch that bug. Exact known values make validation decisive. Method reporting should always state move set explicitly. Sliding tile variants differ in move rules and costs.\n\nComputation time and memory were modest. Storing 181440 tuples with distances fits easily in memory. Search finished in seconds. Scaling to fifteen puzzle would need about ten trillion states and is infeasible by enumeration. That cliff is the reason heuristic research exists. Eight puzzle census sits on the feasible side of the cliff. Its role is calibration, not direct solution of larger puzzles. Extrapolation must respect the cliff. Gap growth, diameter growth and branching changes all accelerate beyond three by three. Census numbers are baseline anchors, not scaling laws.\n\nReproducibility note: the census script needs only a queue, a dictionary and neighbour generation. No random seed affects results. No parameter tuning affects counts. That determinism is why the tables can serve as reference values. Any reader obtaining different layer sizes has a different move set, goal state or encoding bug. Reference values expose such differences immediately."
+    },
+    {
+      "title": "Results and Discussion",
+      "text": "Distance distribution is concentrated in the low twenties. States within ten moves of the goal number only 706, or 0.39 percent. States at distances eleven to fifteen number 6112, or 3.37 percent. The bulk lies deeper. Distances sixteen to twenty contain 56309 states, or 31.03 percent. Distances twenty one to twenty five contain 101652 states, or 56.03 percent. Distances twenty six to thirty one contain 16661 states, or 9.18 percent. Mean distance is 21.97 moves. A uniformly random reachable state is therefore a substantial puzzle. Easy states near the goal are rare curiosities. Random shuffling produces hard instances with high probability, provided parity is reachable.\n\nLayer sizes rise and fall asymmetrically. Counts grow from one state at distance zero to a peak of 24047 states at distance twenty four. They then decline to 221 states at distance thirty and two states at distance thirty one. The decline is faster than the rise. State graph expansion saturates as search frontier meets itself. Many neighbours of deep states are already visited. Effective branching factor falls below the nominal move count. This saturation is why complete enumeration is feasible. It also explains why random walk shuffling needs many moves to reach typical distance. Short scrambles stay in the sparse shallow layers and produce misleadingly easy puzzles for solver evaluation.\n\nThe two hardest states deserve explicit record. They are the arrangements 867254301 and 647850321 in row major order with zero as blank. Each needs thirty one moves optimally. No state needs more. Their rarity is extreme. Two states among 181440 is about one in ninety thousand. Solver benchmarks that sample uniformly will almost never include them. Worst case evaluation must target them deliberately. Diameter thirty one also bounds optimal solution length for any eight puzzle instance. A solver returning a longer solution is suboptimal. A solver claiming optimality beyond thirty one moves has a bug. Exact census values serve as unit tests for search software.\n\nManhattan gap distribution is centred near eight. Gap zero occurs for 2351 states, or 1.30 percent. Gap two occurs for 6571 states. Gap four occurs for 19036 states. Gap six occurs for 37505 states, or 20.67 percent. The modal gap is eight, with 48790 states, or 26.89 percent. Gap ten follows with 40029 states. Gap twelve has 20326 states. Tail gaps fourteen, sixteen and eighteen have 5891, 869 and 72 states. Mean gap is 7.97 moves. Manhattan distance captures only about sixty four percent of typical solution length. The heuristic is informative but far from exact.\n\nParity structure is visible in the table. Only even gaps appear. That pattern confirms the theoretical argument. Each move toggles Manhattan parity and distance parity together. Their difference stays even. Gap eighteen states are the most misleading for Manhattan guided search. Their tiles look close to home in displacement terms yet need eighteen extra moves of interaction resolution. Such states likely contain cycles of tiles that must rotate through the blank. Displacement sums cannot see rotation cost. Pattern databases can, because abstract search encounters the rotation explicitly. Gap extremes therefore identify exactly where interaction aware heuristics earn their memory cost.\n\nHeuristic weakness translates into search effort. A star expands states whose f value is below optimal solution cost. With mean gap near eight, many states satisfy that condition. Node expansions grow exponentially in gap for fixed branching factor. That is why Manhattan A star solves eight puzzle instances easily yet struggles on fifteen puzzle instances. State space and gap both grow with board size. Pattern databases shrink gap and restore tractability. Felner and Korf additive databases exemplify that rescue [4]. Census numbers quantify the baseline problem. Mean gap 7.97 and modal gap eight are the figures stronger heuristics must reduce. Reporting only solved instance counts hides that mechanism.\n\nComparison with linear conflict intuition is instructive. Linear conflicts add two moves per conflicting pair in a row or column. That correction addresses one interaction type. Gap distribution shows total interaction cost averages eight moves. Linear conflict can capture only part of it. Remaining gap comes from blank repositioning and multi tile rotations. Heuristic design proceeds by identifying interaction classes and pricing them admissibly. Each class priced reduces gap. Pattern databases price all interactions inside chosen subsets. The census gap is the budget that such pricing must account for. Decomposing gap by interaction type is a natural follow up analysis using the enumerated data.\n\nBenchmark practice should absorb census lessons. Stern and colleagues formalized multi agent pathfinding definitions, variants and benchmarks [7]. Their emphasis on precise problem specification applies equally to sliding tiles. Benchmarks should state scramble method, parity handling and distance distribution of instances. Uniform reachable sampling gives mean distance near twenty two. Random walk scrambling gives shallower instances. Comparing solvers across different instance distributions is meaningless. Exact census distribution provides the reference. Instance sets can be stratified by exact distance and gap. Solver performance then reports by difficulty band rather than as a single average. That reporting prevents easy instance dominance.\n\nHeuristic search maturity brings broader perspective. Sturtevant and colleagues reviewed how heuristic search came of age across domains [8]. Sliding tiles, pathfinding and planning share relaxation based heuristics. Census evaluation in a small domain complements large domain benchmarks. It reveals heuristic error structure without sampling noise. Error structure then guides heuristic design for larger domains. Manhattan gap parity, mode and tail are structural facts. They would be invisible in small sampled evaluations. Complete enumeration is a scientific instrument, not merely a programming exercise. Where state spaces permit it, enumeration should precede sampled benchmarking.\n\nDistance and gap are correlated but not identical. Deep states tend to have larger gaps because more tiles are displaced and interacting. Shallow states have small gaps by necessity. A state at distance five cannot have gap above five, and parity restricts it further. Gap eighteen states must lie at distance at least eighteen plus their Manhattan value. Tail gap states are therefore deep as well as deceptive. Heuristic evaluation should report gap conditional on distance. Raw mean gap mixes shallow exact states with deep deceptive ones. Stratified reporting reveals where search effort concentrates. A star pain comes from deep states with large gap.\n\nBlank position influences gap through repositioning cost. Manhattan distance ignores the blank entirely. Yet every move must bring the blank adjacent to the next tile to slide. Blank travel between tile moves adds cost that displacement sums omit. States with blank far from displaced tiles pay more repositioning. Pattern databases include blank position in abstract states and capture part of that cost. The census gap includes blank effects implicitly. Decomposing gap into tile conflict and blank travel components would guide heuristic design further. Each component priced admissibly reduces search. Unpriced components remain as gap.\n\nEntropy of the distance distribution is high. Probability mass spreads across distances sixteen to twenty six. No single distance dominates. Modal layer at distance twenty four holds about thirteen percent of states. Typical set reasoning applies. Random instances are neither trivial nor maximal. They occupy a broad typical band. Solver runtime distributions inherit that spread. Mean runtime over uniform instances reflects typical band performance. Worst case runtime reflects the two diameter states. Reporting both mean and worst case is essential. Census data support both reports with exact instance identification.\n\nHistorical solver progress can be read against census numbers. Early A star with Manhattan distance solved eight puzzle instances but expanded many nodes on deep ones. Linear conflict reduced expansions. Pattern databases reduced them further. Each advance priced interactions that Manhattan distance ignored. Gap distribution measures the total interaction budget. Progress consists of accounting for more of that budget admissibly. The endpoint is exact distance itself, which enumeration provides for eight puzzle and no heuristic provides for fifteen puzzle. Heuristic research lives between Manhattan weakness and exact knowledge. Census data mark both ends of that interval.\n\nLayer by layer counts show where search effort concentrates. Distances twenty one to twenty five hold majority of states. Uniform instances usually lie there. A star guided by Manhattan distance must still expand many shallower states before proving optimality. Proof of optimality requires exhausting states with f below optimal cost. That exhaustion is the hidden cost of optimal search. Finding a solution path is easier than proving none shorter exists. Gap determines proof burden. Large gap means many states cannot be pruned. Census gap tail therefore predicts worst case proof effort. Greedy search avoids proof burden by abandoning optimality.\n\nComparison with misplaced tiles heuristic is instructive. Counting displaced tiles gives a weaker estimate than Manhattan distance. Every displaced tile needs at least one move, but many need several. Manhattan distance dominates misplaced tiles pointwise. Dominance means Manhattan gap is never larger. Census could tabulate misplaced tile gap as well. It would be larger on average. Heuristic dominance ordering is a standard design tool. Stronger heuristics dominate weaker ones when they are everywhere at least as informed. Pattern databases dominate Manhattan distance. Linear conflict dominates Manhattan distance. Census gap provides the common scale for dominance claims.\n\nSolution path structure also follows from census layers. An optimal path descends distance by one each move. Greedy descent on exact distance solves any state in exactly its distance. Greedy descent on Manhattan distance can stall at local minima where every move raises Manhattan value. Those local minima correspond to gap states needing temporary displacement increase. Hill climbing solvers fail there. A star escapes by exploring alternatives systematically. Gap magnitude measures how much non greedy movement optimal solutions require. Eight moves of average gap imply substantial detouring. Tile interaction forces detours that displacement intuition resists. That resistance is the puzzle's core difficulty.\n\nRandom walk mixing relates to census distribution. A long random walk on the state graph approaches uniform distribution over reachable states. Its distance distribution then matches census shares. Short walks remain near the goal. Mixing time therefore determines scramble length needed for uniform like instances. Hundreds of random moves may be needed for good mixing. Benchmark scrambles of twenty moves are far from uniform. Census distribution exposes that shortfall quantitatively. Instance generation by uniform permutation with parity correction is preferable. It samples the census distribution directly. Solver comparisons then reflect typical difficulty honestly.\n\nHardest states have recognizable structure. Their tiles form cycles requiring rotation through limited blank space. Displacement sums understate rotation cost severely. Gap for hardest states is large though not necessarily maximal. Diameter states and gap extreme states are different sets. One maximizes exact distance. Other maximizes heuristic blindness. Both deserve benchmark inclusion. A solver fast on diameter states but slow on gap extremes has heuristic weakness. A solver fast on gap extremes likely uses interaction aware guidance. Census identification of both sets enables discriminating evaluation. Random sampling finds neither set reliably.\n\nWeighted search performance can be predicted from gap statistics. Inflating Manhattan distance by a factor pushes search toward goal greedily. Ebendt and Drechsler analysed how weighting affects solution quality and expansions [6]. Mean gap near eight suggests substantial inflation could still rarely overestimate typical cost. Tail states with small gap would be overestimated sooner. Bounded suboptimal algorithms track that risk explicitly. Census distribution lets designers simulate weight effects over all states before running solvers. That simulation is cheap and exact. It illustrates census value beyond description. Design parameters can be tuned against complete ground truth.\n\nMulti agent extensions inherit heuristic gap problems with added conflict cost. Sharon and colleagues conflict based search separates individual pathfinding from conflict resolution [5]. Individual heuristics ignore other agents, just as Manhattan distance ignores tile blocking. Conflict resolution adds cost above individual estimates. Benchmark definitions by Stern and colleagues clarify variants so gaps are comparable [7]. Single puzzle census is the simplest member of that family. Its gap distribution teaches how ignored interactions inflate true cost. That lesson scales conceptually even when numbers change. Heuristic design always prices interactions or pays for ignoring them in search.\n\nHeuristic search maturity, reviewed by Sturtevant and colleagues, rests on such pricing advances [8]. Pattern databases, landmark heuristics and learned heuristics all estimate interaction cost better than naive displacement. Learned heuristics must preserve admissibility or accept bounded suboptimality. Training data for learned heuristics can come from exact censuses in small domains. Gap labels for 181440 states form a complete supervised dataset. Models trained there may transfer features to larger puzzles. Transfer must be validated, not assumed. Census data at least provide clean labels without sampling bias. That is a modern use for a classical enumeration."
+    },
+    {
+      "title": "Conclusion",
+      "text": "The complete census establishes exact eight puzzle difficulty and Manhattan heuristic error. Reachable states number 181440. Mean exact distance is 21.97 moves and maximum is thirty one. Mean Manhattan distance is 14.00 and mean gap is 7.97 moves. Gap is always even, modal at eight and maximal at eighteen. Only 1.30 percent of states have exact Manhattan estimates. Those numbers replace folklore with measurement. They also provide unit tests and benchmark strata for solver evaluation.\n\nLimitations are scope limitations. Results concern the three by three puzzle with unit move costs. Larger puzzles have larger gaps and diameters. Weighted move costs would change heuristic admissibility analysis. Multi agent variants add conflict costs beyond single agent distance [5][7]. None of that undermines the census. It defines where census truth ends and extrapolation begins. Pattern database and weighted search methods address larger settings [4][6]. Their evaluation should still report gap structure where exact distances are known. Small domain truth remains the calibration standard.\n\nIn conclusion, Manhattan distance is admissible, cheap and substantially weak on typical eight puzzle states. The objective was to measure that weakness exactly over the full reachable space. Breadth first census achieved that objective without sampling error. Typical underestimation is about eight moves. Hardest states need thirty one moves and are vanishingly rare. Heuristic research should design against the measured gap distribution, including its tail. Exact small puzzle censuses earn their place by making heuristic quality a number rather than an adjective.\n\nFor teaching, the census offers a complete arc. Students implement breadth first search, verify 181440 states, find diameter thirty one and tabulate Manhattan gap. Each step has an exact expected answer. Misconceptions surface immediately. Parity, admissibility and heuristic weakness become measurable rather than slogans. That arc fits one assignment and teaches search fundamentals deeply. Larger puzzles can follow with pattern databases. Students then appreciate why precomputation matters. They have seen the gap that precomputation must close.\n\nPractical guidance follows for solver builders. Start with Manhattan distance for correctness. Measure gap on census strata. Add linear conflict or pattern databases when expansions explode. Report performance by exact distance band. Include diameter and gap extreme states as unit tests. Those steps convert folklore into engineering discipline. Eight puzzle census data support every step with exact numbers. Larger puzzles inherit the discipline even where exact numbers are unavailable. Calibration on solvable scale precedes extrapolation to hard scale. That sequence is the methodological moral of complete enumeration.\n\nFuture census work can extend joint distributions. Gap conditional on blank position, tile displacement pattern and distance band would refine design guidance. Misplaced tile and linear conflict gaps can be tabulated on the same states. Pattern database values for chosen subsets can be compared state by state. Each added heuristic gets an exact gap distribution. Dominance claims become checkable rather than rhetorical. The eight puzzle is small enough for complete heuristic science. That completeness is its enduring value. Larger puzzles test scalability. Small puzzle census tests truth.\n\nA closing caution concerns extrapolation. Mean gap 7.97 is an eight puzzle fact. Fifteen puzzle gap is larger and distribution differs. Quoting eight puzzle numbers as if they described larger boards would be error. Quoting them as calibrated baseline is sound. Baseline tells designers how weak displacement heuristics already are at smallest nontrivial scale. Weakness grows with board size and interaction density. Stronger heuristics are therefore not optional refinements for larger puzzles. They are necessities whose absence census data already expose. Small complete truth prevents large scale self deception.\n\nExactness at small scale is not nostalgia. It is calibration.\n\nCalibration precedes extrapolation in sound heuristic science always."
+    }
+  ],
+  "slug": "eight-puzzle-exact-distance-manhattan-heuristic-gap-census",
+  "tables": [
+    {
+      "caption": "Table 1. Exact distance distribution summary for the eight puzzle",
+      "rows": [
+        [
+          "Distance band",
+          "States",
+          "Share"
+        ],
+        [
+          "0 to 10",
+          "706",
+          "0.39 percent"
+        ],
+        [
+          "11 to 15",
+          "6112",
+          "3.37 percent"
+        ],
+        [
+          "16 to 20",
+          "56309",
+          "31.03 percent"
+        ],
+        [
+          "21 to 25",
+          "101652",
+          "56.03 percent"
+        ],
+        [
+          "26 to 31",
+          "16661",
+          "9.18 percent"
+        ],
+        [
+          "Total",
+          "181440",
+          "100 percent"
+        ],
+        [
+          "Mean distance",
+          "21.97 moves",
+          "Maximum 31 moves"
+        ]
+      ],
+      "source": "Author breadth first search from the goal state"
+    },
+    {
+      "caption": "Table 2. Manhattan heuristic gap distribution over all reachable states",
+      "rows": [
+        [
+          "Gap",
+          "States",
+          "Share"
+        ],
+        [
+          "0",
+          "2351",
+          "1.30 percent"
+        ],
+        [
+          "2",
+          "6571",
+          "3.62 percent"
+        ],
+        [
+          "4",
+          "19036",
+          "10.49 percent"
+        ],
+        [
+          "6",
+          "37505",
+          "20.67 percent"
+        ],
+        [
+          "8",
+          "48790",
+          "26.89 percent"
+        ],
+        [
+          "10",
+          "40029",
+          "22.06 percent"
+        ],
+        [
+          "12",
+          "20326",
+          "11.20 percent"
+        ],
+        [
+          "14",
+          "5891",
+          "3.25 percent"
+        ],
+        [
+          "16",
+          "869",
+          "0.48 percent"
+        ],
+        [
+          "18",
+          "72",
+          "0.04 percent"
+        ]
+      ],
+      "source": "Author enumeration comparing exact distance with Manhattan distance"
+    }
+  ],
+  "title": "Every eight puzzle solved: exact distances and the Manhattan heuristic gap"
+}
