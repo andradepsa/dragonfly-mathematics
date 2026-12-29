@@ -1,0 +1,259 @@
+{
+  "abstract": "The objective of this article is to audit how a one-point transcription error changes the inferred mix of two-point and three-point basketball baskets on a plaza score sheet. The method uses a declared invented composite game with 40 made baskets and 95 points, exact simultaneous equations, feasibility bounds, quarter subtotals and one-unit sensitivity analysis. The results show that the clean record implies 25 two-point baskets and 15 three-point baskets. Recording 96 points instead of 95 silently converts one two-point basket into a three-point basket. Recording 41 baskets instead of 40 moves the inferred mix much further, to 28 and 13. Feasibility alone cannot detect either error because every altered pair remains arithmetically possible. Quarter subtotals narrow the search for the mistake, although they cannot prove which entry was mistyped. Knowing only the 95 points leaves 16 integer mixes, so the basket count is the identifying record. The conclusion is that a score sheet audit should check totals, subtotals and sensitivity together. This contribution gives teachers and scorekeepers a transparent basketball example of identification, integer feasibility and error propagation in simultaneous equations.",
+  "article_type": "theoretical",
+  "author": "Paulo Sérgio de Andrade",
+  "classification": [
+    "Mathematics"
+  ],
+  "declarations": {
+    "ai_use": "AI assistance was used in drafting and checking this article; the author reviewed the content and takes responsibility for it.",
+    "author_contributions": "The author conceived the analysis, performed all calculations, wrote the article and approved the final version.",
+    "conflict_of_interest": "The author declares no conflict of interest.",
+    "data_availability": "All composite inputs, tables, equations and recomputations are stated in full in the article; cited sources are publicly available.",
+    "ethics": "No human participants, animals or personal data were involved; the plaza game, quarters, basket counts and point totals are a declared invented composite teaching scenario created for this analysis.",
+    "funding": "No external funding was received for this article.",
+    "license": "This article is published under the CC BY 4.0 license."
+  },
+  "discipline": "Mathematics",
+  "equations": [
+    "x + y = N; 2x + 3y = P",
+    "y = P - 2N = 95 - 80 = 15; x = 3N - P = 120 - 95 = 25",
+    "2(25) + 3(15) = 50 + 45 = 95 points; 25 + 15 = 40 baskets",
+    "P = 96: y = 96 - 80 = 16; x = 120 - 96 = 24",
+    "N = 41: y = 95 - 82 = 13; x = 123 - 95 = 28",
+    "2N <= P <= 3N; for N = 40: 80 <= P <= 120",
+    "P = 95 alone: y in {1, 3, 5, ..., 31}, giving 16 integer mixes"
+  ],
+  "journal": "Dragonfly Journal of Mathematics",
+  "keywords": [
+    "basketball baskets",
+    "simultaneous equations",
+    "transcription error",
+    "score sheet audit",
+    "integer feasibility",
+    "sensitivity analysis"
+  ],
+  "language": "en",
+  "orcid": "0009-0007-6299-2008",
+  "published_at": "2026-12-29T14:32:06Z",
+  "references": [
+    {
+      "authors": "Brasil. Ministério da Educação",
+      "database": "mec",
+      "source": "Ministério da Educação",
+      "source_site": "https://www.gov.br/mec/",
+      "title": "Base Nacional Comum Curricular",
+      "url": "https://www.gov.br/mec/",
+      "year": 2018
+    },
+    {
+      "authors": "Kubatko, J.; Oliver, D.; Pelton, K.; Rosenbaum, D. T.",
+      "database": "crossref",
+      "source": "Journal of Quantitative Analysis in Sports",
+      "source_site": "https://www.degruyter.com/",
+      "title": "A Starting Point for Analyzing Basketball Statistics",
+      "url": "https://doi.org/10.2202/1559-0410.1070",
+      "year": 2007
+    },
+    {
+      "authors": "Axler, S.",
+      "database": "springer",
+      "source": "Springer",
+      "source_site": "https://link.springer.com/",
+      "title": "Linear Algebra Done Right",
+      "url": "https://doi.org/10.1007/978-3-319-11080-6",
+      "year": 2015
+    },
+    {
+      "authors": "Rosen, K. H.",
+      "database": "mcgraw hill",
+      "source": "McGraw Hill",
+      "source_site": "https://www.mheducation.com/",
+      "title": "Discrete Mathematics and Its Applications",
+      "url": "https://www.mheducation.com/",
+      "year": 2019
+    },
+    {
+      "authors": "Lay, D. C.; Lay, S. R.; McDonald, J. J.",
+      "database": "pearson",
+      "source": "Pearson",
+      "source_site": "https://www.pearson.com/",
+      "title": "Linear Algebra and Its Applications",
+      "url": "https://www.pearson.com/",
+      "year": 2016
+    },
+    {
+      "authors": "Terner, Z.; Franks, A.",
+      "database": "annual reviews",
+      "source": "Annual Review of Statistics and Its Application",
+      "source_site": "https://www.annualreviews.org/",
+      "title": "Modeling Player and Team Performance in Basketball",
+      "url": "https://doi.org/10.1146/annurev-statistics-040720-015536",
+      "year": 2021
+    },
+    {
+      "authors": "Skinner, B.; Guy, S. J.",
+      "database": "plos one",
+      "source": "PLOS ONE",
+      "source_site": "https://journals.plos.org/",
+      "title": "A Method for Using Player Tracking Data in Basketball to Learn Player Skills and Predict Team Performance",
+      "url": "https://doi.org/10.1371/journal.pone.0136393",
+      "year": 2015
+    },
+    {
+      "authors": "OECD",
+      "database": "oecd",
+      "source": "OECD Publishing",
+      "source_site": "https://www.oecd.org/",
+      "title": "PISA 2022 Assessment and Analytical Framework",
+      "url": "https://doi.org/10.1787/dfe0bf9c-en",
+      "year": 2023
+    },
+    {
+      "authors": "Cervone, D.; D'Amour, A.; Bornn, L.; Goldsberry, K.",
+      "database": "taylor francis",
+      "source": "Journal of the American Statistical Association",
+      "source_site": "https://www.tandfonline.com/",
+      "title": "A Multiresolution Stochastic Process Model for Predicting Basketball Possession Outcomes",
+      "url": "https://doi.org/10.1080/01621459.2016.1141685",
+      "year": 2016
+    },
+    {
+      "authors": "Franks, A.; Miller, A.; Bornn, L.; Goldsberry, K.",
+      "database": "project euclid",
+      "source": "The Annals of Applied Statistics",
+      "source_site": "https://projecteuclid.org/",
+      "title": "Characterizing the Spatial Structure of Defensive Skill in Professional Basketball",
+      "url": "https://doi.org/10.1214/14-AOAS799",
+      "year": 2015
+    }
+  ],
+  "sections": [
+    {
+      "title": "Introduction",
+      "text": "A plaza basketball tournament often ends with two numbers on a sheet. One number counts the baskets that were made. The other number counts the points that were scored. From those two totals, a reader can recover how many baskets were worth two points. The same reader can also recover how many baskets were worth three points. That recovery looks like a routine school exercise. The problem studied here begins when one total is copied wrongly. A single point may be added during transcription. A single basket may also be added or lost. The question is how far the inferred shooting mix then moves. A second question asks whether arithmetic alone can reveal the mistake. The objective is to answer both questions exactly. The Brazilian curriculum expects students to solve simultaneous linear equations in everyday situations [1]. Basketball statistics likewise begins by defining counts and rates before interpreting performance [2]. This article joins those two habits in one small audit. Its contribution is a new sensitivity reading of a familiar two-equation problem. The contribution also separates identification from mere feasibility. A pair of counts can be feasible and still be wrong. That distinction is the centre of the analysis.\n\nThe setting is deliberately modest. No professional tracking system is assumed. No player names, shot locations or possessions are available. The scorekeeper has only made baskets, points and quarter subtotals. Such sparse records are common in school and neighbourhood games. They are also useful in teaching because every step can be checked by hand. A student can test a proposed answer by substitution. A teacher can ask what extra record would settle a dispute. A scorekeeper can learn which total deserves a second look. The analysis therefore treats the sheet as evidence, not as truth. Each total is a claim about the game. The equations state how those claims must fit together. When they fit, the mix is identified. When one claim is mistyped, the equations still produce a mix. That silent production of a plausible answer is the danger.\n\nThree kinds of uncertainty must not be confused. The first is algebraic uncertainty. It asks whether the equations have one solution, none, or many. The second is integer uncertainty. Basket counts cannot be fractional or negative. The third is record uncertainty. A copied total may differ from the game that was played. Many textbook exercises stop at the first kind. Some add the second kind through whole-number answers. This audit adds the third kind explicitly. It asks how a one-unit recording error propagates into both unknowns. It also asks which checks have power against that error. Feasibility checks, parity checks and subtotal checks behave differently. Their different powers are a result, not an assumption.\n\nThe composite game used below is invented and declared as such. It has 40 made baskets and 95 points. Those totals imply 25 two-point baskets and 15 three-point baskets. The four quarters are also invented, with subtotals that sum to the game totals. Nothing in the argument depends on a real tournament. The numbers were chosen so that every alternative can be recomputed quickly. They also place the true mix away from the boundary. Neither basket type is close to zero. That choice matters because boundary cases can make errors impossible. An interior case shows the harder audit problem. A wrong total can remain inside the feasible region. It then passes every simple possibility test.\n\nThe article proceeds in four moves. The theoretical background states the linear system and its integer constraints. The approach defines the composite record and the error scenarios. The development computes the clean solution, the altered solutions and the bounds. It also compares quarter checks with whole-game checks. The conclusion states a practical audit rule for score sheets. The rule is short enough for a classroom wall. Record baskets and points separately. Keep quarter subtotals. Recompute the mix after any correction. Never treat feasibility as proof that a copied total is right.\n\nThe stakes are small, and that is precisely why the example teaches well. Nobody loses a championship because a plaza sheet says 96 instead of 95. Yet the same structure appears wherever two totals identify two hidden counts. Ticket sales, mixture problems and inventory records share the algebra. In each setting, a copied total can produce a clean but wrong composition. The basketball version has one advantage over those settings. Readers can picture the baskets behind the numbers. They can also picture the scorekeeper copying a total under time pressure. That picture makes error propagation concrete rather than abstract. Curriculum guidance values such contextualised problem solving [1]. Basketball analysis likewise starts from clearly defined recorded events [2]. The article uses that shared ground deliberately. It asks readers to distrust a tidy answer until its inputs are checked. Tidiness, in this setting, is not evidence. The equations always return tidiness when the totals are integers. Only independent records can supply real reassurance.\n\nA further reason for the audit is the language used after games. People say that a team lived by the three-point shot. They say that another team dominated inside the arc. Such claims often rest on made-basket composition alone. The composition may be right while the claim remains too strong. Attempts, defence and pace are missing from the sheet. Even the composition itself may rest on a copied total. This article separates those two weaknesses. It cannot repair the missing context. It can show how fragile the composition is. That fragility should temper every later claim. A one-point slip should not rewrite a team's identity. If it does, the original claim was standing on one digit. Recognising that fact is a statistical virtue. It is also a mathematical one, because the coefficients explain it."
+    },
+    {
+      "title": "Theoretical Background",
+      "text": "Let x denote the number of two-point baskets. Let y denote the number of three-point baskets. Let N denote all made baskets in the record. Let P denote all points from those baskets. The counting equation is x plus y equals N. The scoring equation is 2x plus 3y equals P. Free throws are excluded from this record by definition. That exclusion must be stated before any audit begins. If free throws entered P, the two equations would mix different events. The system would then attribute free-throw points to field baskets. A clear event definition is therefore part of the mathematics. Linear algebra treats such a pair as two constraints on two unknowns [3]. Discrete mathematics adds that counts live among the nonnegative integers [4]. Both viewpoints are needed here. The real solution may exist while no basket solution exists. Conversely, a basket solution may exist for a mistyped record.\n\nSolving the system is elementary, and that is its strength. Twice the counting equation gives 2x plus 2y equals 2N. Subtracting that line from the scoring equation leaves y equals P minus 2N. The three-point count is the excess of points over two per basket. Substitution then gives x equals 3N minus P. The two-point count is the shortfall below three per basket. These formulas expose the audit structure immediately. Each extra recorded point raises y by one. Each extra recorded point lowers x by one. The basket total stays fixed under a point error. The inferred mix rotates from two-point toward three-point baskets. A missing point rotates the mix in the opposite direction. Standard texts present this elimination as a route to a unique solution [5]. Here elimination also becomes an error-propagation formula. The coefficients are the sensitivities of the answer.\n\nThe basket total has stronger leverage than the point total. Raising N by one, with P fixed, lowers y by two. The same change raises x by three. That result surprises many readers at first sight. Adding one basket to the record does not add one inferred basket of a type. It forces a different composition that still yields the same points. Three extra two-point baskets add six points. Two fewer three-point baskets remove six points. The net point change is zero. The net basket change is one. This is the smallest integer trade that preserves points. It is also the reason count errors are more distorting. A one-basket transcription error moves five basket assignments in total. A one-point error moves two assignments in total. Sensitivity analysis must therefore rank the records, not only the unknowns.\n\nFeasibility imposes a band on the point total. If all baskets were worth two points, P would equal 2N. If all baskets were worth three points, P would equal 3N. Every genuine record must satisfy 2N at most P and P at most 3N. Inside that band, each integer P gives an integer pair. There is no extra parity restriction when N and P are both known. The formulas for x and y already return whole numbers. Parity appears only when N is missing. With P alone, 2x equals P minus 3y. The right side must be even and nonnegative. Hence y has the same parity as P. That restriction halves the candidate mixes, roughly speaking. It still leaves many candidates for a normal game total. Identification requires the second total, not a cleverer inequality.\n\nBasketball analytics usually works with far richer records than this sheet. Modern reviews describe team and player models built from many events [6]. Tracking studies infer skills from positions and play structure [7]. Those methods do not remove the elementary audit question. Richer data still enter through recorded events and totals. A copied total can contaminate a simple summary before modelling begins. The present article therefore stays at the record layer. It does not estimate shooting skill or shot quality. It does not compare teams or players. It asks what two totals logically imply. It also asks how wrong those implications become after a small copy error. That narrow scope makes the results exact. No sampling variation is hidden inside the calculations.\n\nQuarter subtotals add constraints without changing the unknowns. Each quarter has its own basket count and point count. Each quarter therefore has its own implied mix. The four quarter mixes must sum to the game mix. A whole-game error that contradicts one quarter can be localised. Localisation is weaker than correction, however. The audit can say where the inconsistency sits. It cannot, from totals alone, say which digit was mistyped. Two different corrections may restore consistency. One correction may change points. Another may change baskets. Choosing between them needs evidence outside the equations. A referee note, a running score, or a witness account could supply it. Mathematics marks the boundary of what the sheet can prove. That boundary is a useful result for teaching. It prevents an exact method from claiming more than its inputs allow.\n\nThe geometry of the system explains the sensitivities. Each equation is a straight line in the x-y plane. The counting line has slope minus one. The scoring line has slope minus two thirds. Their intersection is the inferred mix. Changing P shifts the scoring line sideways. The intersection slides along the counting line. One basket changes type, and the total count is preserved. Changing N shifts the counting line instead. The intersection then slides along the scoring line. That slide is longer, because the lines meet at a shallow angle. The trade of three two-point baskets for two three-point baskets is that slide. Linear algebra describes this through the inverse of the coefficient matrix [3]. The inverse entries are exactly the sensitivities computed above. Small coefficients in the matrix produce larger entries in the inverse. That is the algebraic root of the audit ranking. The basket total deserves more care because the geometry amplifies it.\n\nInteger structure adds a lattice to that geometry. Feasible mixes are lattice points inside a triangular region. The region is bounded by x at least zero and y at least zero. It is also bounded by the two totals. Interior lattice points have neighbours in every error direction. Boundary points lack neighbours on one side. That is why boundary errors can be impossible. Discrete mathematics treats such lattice counting as a subject in itself [4]. Here the lattice view clarifies detection power. A check based only on feasibility asks whether the point stays in the region. Interior errors stay inside, so the check is blind to them. Subtotal checks ask a different question. They ask whether several lattice points sum to the game point. That question has power even in the interior. The price is extra recording effort during the game. The audit recommendation follows from the geometry. Spend effort where the check has power.\n\nIdentification language from statistics also fits this system. A quantity is identified when the evidence pins it to one value. The pair x and y is identified by N and P together. It is not identified by either total alone. Near-identification would arise if the lines were almost parallel. Here the angle is fixed by the scoring values two and three. The system is therefore exactly identified but still error-sensitive. Identification and robustness are different properties. Confusing them is a common reading mistake. A unique solution feels safe to many readers. Uniqueness only means the record implies one mix. It says nothing about whether the record is right. Modern basketball models make the same distinction at scale [6]. Their estimates are only as trustworthy as the events feeding them. The score sheet audit is the elementary version of that warning."
+    },
+    {
+      "title": "Approach",
+      "text": "The approach uses a declared invented composite record. The game total is 40 made baskets and 95 points. The first quarter records 9 baskets and 21 points. The second quarter records 11 baskets and 25 points. The third quarter records 8 baskets and 20 points. The fourth quarter records 12 baskets and 29 points. The basket subtotals sum to 40, as required. The point subtotals sum to 95, as required. These inputs are a teaching scenario, not observed data. Every derived number below can be recomputed from them. The method has five steps, stated in order. First, solve the clean system exactly. Second, alter P by one point in each direction. Third, alter N by one basket in each direction. Fourth, remove one total at a time and count the candidates. Fifth, test which quarter checks detect each alteration. The criteria are exactness, integer feasibility and transparent recomputation. No statistical estimation is used, because no sample is being summarised.\n\nThe data source is the composite sheet itself. That choice follows the audit question. The issue is not how often scorekeepers make errors. The issue is what a given error does to the inferred mix. A frequency claim would need observed sheets and a sampling design. International assessment frameworks separate the task, the evidence and the inference [8]. The same separation is applied here at a smaller scale. The task is to recover x and y. The evidence is N, P and the quarter subtotals. The inference is valid only for the record as written. When the record changes, the inference changes by a computable amount. This protocol keeps invented inputs from masquerading as findings. The findings are the propagation rules and the detection limits. Those rules hold for any interior record with the same structure.\n\nSelection and exclusion rules are simple. Only made two-point and three-point baskets enter N and P. Free throws are excluded from both totals. Missed shots are excluded because they add neither baskets nor points. Fouls, rebounds and turnovers are excluded as irrelevant to the system. Overtime would be treated as another period if it occurred. The composite game has four quarters and no overtime. These exclusions are not a claim about basketball importance. Possession models rightly use events that this sheet ignores [9]. Defensive studies likewise need spatial information beyond totals [10]. The exclusions define the narrow record being audited. Changing the definition would change the equations. An auditor must therefore read the sheet headings before solving. A points column that includes free throws breaks the model. The break is conceptual, not computational.\n\nThe comparison set is fixed before calculation. The clean record is the reference case. The point-error cases use P equals 94 and P equals 96. The basket-error cases use N equals 39 and N equals 41. The missing-total cases keep only P or only N. The quarter cases place the same one-unit error in one quarter. Each case reports x, y and the change from the clean mix. Feasibility is checked against the band from 2N to 3N. Nonnegativity is checked for both basket types. Subtotal consistency is checked by summing the quarters. These checks mirror what a careful scorekeeper could do by hand. No software is required, although the arithmetic is shown in full. The analysis compares detection power across checks. A check that never fires inside the band is named as weak. A check that localises an error is named as stronger. Neither kind of check is treated as proof of the true score.\n\nTwo limitations are declared in advance. First, the composite mix is interior, away from both boundaries. Near a boundary, some errors become infeasible and therefore detectable. The article notes that contrast where it matters. Second, only one-unit errors are studied. Larger errors follow the same linear sensitivities. A three-point error triples the point-error displacement. A two-basket error doubles the basket-error displacement. The one-unit case is the hardest to detect and the easiest to teach. It is also the most plausible copying slip. The method therefore studies the smallest error with the largest lesson. If the audit fails for one unit, it cannot be trusted by default. If it succeeds, the reason for success must be identified. That reason is usually an independent subtotal, not the equations alone.\n\nThe error scenarios were chosen to be adversarial in a fair way. Each error is small enough to be plausible. Each altered record remains feasible, so simple checks fail. Each displacement is large enough to change interpretation. That combination is the audit's stress test. A method that only catches impossible records is weak. A method that catches plausible wrong records is useful. Quarter subtotals pass that stronger test partly. They detect inconsistency, although they cannot select the correction. The approach therefore grades checks by what they prove. Feasibility proves possibility. Subtotal agreement proves internal consistency. Independent duplication supports correctness. Those three grades must not be merged. Much confusion in record keeping comes from merging them. The protocol keeps them separate in every scenario. Each scenario states which grade is reached. None of the scenarios claims historical certainty. That restraint is part of the method, not a hedge.\n\nRecomputation is the final procedural safeguard. Every number in the development can be checked with mental arithmetic. The formulas y equals P minus 2N and x equals 3N minus P do all the work. A reader who doubts a scenario can substitute its totals directly. That transparency follows the spirit of open assessment frameworks [8]. It also suits a classroom, where students should verify rather than trust. The tables collect the inputs and the altered mixes. The equations collect the substitutions. Together they make the audit reproducible without software. Reproducibility here means exact recomputation from stated inputs. It does not mean that another game would give the same mix. The composite game is one scenario, chosen for clarity. The propagation rules, by contrast, are general. They hold for any record with the same two basket values. That split between scenario and rule is stated throughout. Readers should carry away the rules, not the invented score."
+    },
+    {
+      "title": "Development and Discussion",
+      "text": "The clean record solves immediately. With N equals 40 and P equals 95, the three-point count is 95 minus 80, which is 15. The two-point count is 120 minus 95, which is 25. Substitution confirms the result in both equations. The counts sum to 40 baskets. The points sum to 50 plus 45, which is 95. Three-point baskets are 37.5 percent of made baskets. They supply 45 of 95 points, or about 47.4 percent. Two-point baskets are 62.5 percent of made baskets. They supply about 52.6 percent of the points. Those shares describe the record, not shooting quality. Attempts are unknown, so no percentage of success can be inferred. A team could reach 15 made three-point baskets in many ways. The sheet cannot distinguish efficient shooting from frequent shooting. That restraint matches the basic discipline of basketball statistics [2]. Counts must not be read as rates without denominators. The audit result is a composition, and only a composition.\n\nThe quarter mixes sum to the same composition. The first quarter gives y equals 21 minus 18, which is 3. Its two-point count is therefore 6. The second quarter gives y equals 25 minus 22, which is 3. Its two-point count is 8. The third quarter gives y equals 20 minus 16, which is 4. Its two-point count is also 4. The fourth quarter gives y equals 29 minus 24, which is 5. Its two-point count is 7. Adding the quarters gives 25 two-point baskets. Adding them also gives 15 three-point baskets. The whole-game solution is thus consistent at two levels. That double consistency is the strongest state the sheet can reach. It still does not prove the game happened exactly so. A compensating pair of errors could preserve every total. Consistency is necessary for trust, never sufficient for certainty. The finding is about internal evidence. External evidence would be needed for historical certainty.\n\nNow alter the point total by one. If P is copied as 96 while N stays 40, then y equals 16. The two-point count falls to 24. One basket has changed type in the inference. No basket has been added or removed. The altered pair is fully feasible. It lies well inside the band from 80 to 120 points. A feasibility check therefore stays silent. If P is copied as 94, then y equals 14. The two-point count rises to 26. Again the pair is feasible. Again no simple possibility test fires. The result shows a silent failure mode. The sheet looks coherent after the error. Only an independent record can expose it. Quarter subtotals can expose it if they were copied correctly. Their points would sum to 95, not 96 or 94. The mismatch localises the problem to the total or a quarter. It does not by itself choose the correction.\n\nAlter the basket total by one instead. If N is copied as 41 while P stays 95, then y equals 13. The two-point count rises to 28. The inferred game gains three two-point baskets. It loses two three-point baskets at the same time. The point total is unchanged by construction. If N is copied as 39, then y equals 17. The two-point count falls to 22. The inferred game loses three two-point baskets. It gains two three-point baskets. Both altered pairs remain feasible. The band for N equals 41 runs from 82 to 123 points. The value 95 sits comfortably inside it. The band for N equals 39 runs from 78 to 117 points. Again 95 sits inside it. The basket error is therefore also silent under feasibility. Yet its displacement is larger. Five assignments move, against two for a point error. A scorekeeper should guard the basket count more carefully. That ranking is a practical result of the coefficients.\n\nThe missing-total cases show why both records matter. Suppose only P equals 95 survives. Then y must be odd, because 95 minus 3y must be even. Also y cannot exceed 31, because 3 times 32 exceeds 95. The candidates are y equals 1, 3, 5, and so on up to 31. That list contains 16 possible mixes. At one end, x equals 46 and y equals 1. At the other end, x equals 1 and y equals 31. Both give exactly 95 points. They describe utterly different games. No amount of algebra can choose between them. Suppose instead only N equals 40 survives. Then P can range from 80 to 120. Every integer in that range gives a valid mix. That is 41 possible point totals. The basket count alone says almost nothing about scoring. Identification needs the pair of totals together. This is the precise sense in which the system is determined. Remove either equation and the answer becomes a set. Teaching that set is as valuable as teaching the solution.\n\nQuarter checks add detection power, within limits. Imagine the fourth quarter points are copied as 30 instead of 29. The quarter then implies 6 three-point baskets and 6 two-point baskets. The quarters sum to 24 and 16, not 25 and 15. Their points sum to 96, while the game total says 95. The inconsistency is visible and localised to the fourth quarter or the total. Imagine instead the fourth quarter baskets are copied as 13. That quarter implies 3 three-point baskets and 10 two-point baskets. The quarters then sum to 28 and 13. Their baskets sum to 41, against a game total of 40. Again the mismatch is visible. But two corrections could restore consistency. The quarter entry could be fixed, or the game total could be changed. Totals alone cannot decide which entry was mistyped. A running score after each basket would decide it. So would a second scorekeeper with an independent sheet. The audit therefore recommends redundancy over cleverness. Independent subtotals beat repeated solving of the same totals.\n\nBoundary cases behave differently, and the contrast is instructive. Suppose a record had N equals 40 and P equals 80. Then every basket was worth two points. Copying P as 79 would give y equals minus 1. That impossible value exposes the error at once. Copying P as 81 would give one three-point basket. That error would remain silent. Detection is asymmetric at the boundary. The same asymmetry appears near P equals 120. Errors pushing outward are caught. Errors pushing inward are not. The composite game sits away from both edges. Its errors push inward and outward within the band. Hence feasibility never fires in the main scenarios. A teacher can use the boundary case as a first example. The interior case should follow as the honest audit example. Students then learn that a check has a region of power. Outside that region, silence means nothing. This lesson transfers far beyond basketball. Any feasibility test shares the same geometry.\n\nThe shares also move enough to matter for interpretation. In the clean record, three-point baskets supply about 47.4 percent of points. With P copied as 96, they supply 48 of 96 points, exactly 50 percent. A report might then claim that half the scoring came from long range. That claim would rest on one copied point. With N copied as 41, three-point baskets supply 39 of 95 points. That share is about 41.1 percent. The story changes from balanced scoring to two-point dominance. Neither altered story looks absurd. Both could pass a casual reading. Modern basketball analysis warns against reading style from thin summaries [6]. The present calculations show the arithmetic reason. Small record errors move shares by several percentage points. The movement is exact, not a matter of opinion. Anyone quoting a share should quote the totals behind it. Readers can then recompute the mix themselves. Transparency is the cheapest error check available.\n\nA final comparison concerns correction strategies. If quarters and total disagree by one point, three fixes are possible. The total can be changed to match the quarters. One quarter can be changed to match the total. Or the basket count can be reconsidered instead. Each fix yields a different mix. Changing only the total from 95 to 96 gives 24 and 16. Changing the fourth quarter back to 29 restores 25 and 15. Changing N to 41 gives 28 and 13. The equations cannot rank these fixes. Evidence about handwriting, sequence or witnesses must rank them. This is where the audit hands over to judgement. Naming that handover is part of the contribution. An exact method should state where exactness ends. Possession-level models face the same boundary at a larger scale [9]. Spatial defensive models also depend on recorded events being right [10]. The score sheet is the first link in that chain. Protecting it protects every later calculation.\n\nConsider how the error would appear in a short match report. The clean record supports a balanced scoring description. Fifteen of forty baskets came from beyond the arc. Those baskets supplied slightly under half the points. With one point added, the report changes tone. Sixteen of forty baskets came from beyond the arc. Those baskets supplied exactly half the points. The phrase half the scoring sounds like a finding. It would be an artefact of transcription. With one basket added, the tone changes again. Thirteen of forty-one baskets came from beyond the arc. The long-range share falls below one third of baskets. A coach reading that report might plan differently. Practice time might shift toward inside scoring. The shift would rest on a copying slip. These consequences are invented, like the game itself. The arithmetic behind them is not invented. It shows how interpretation amplifies small record errors. Shares and narratives magnify what coefficients already moved.\n\nThe quarter pattern adds a second interpretive layer. In the clean record, three-point baskets rise late in the game. The quarters record three, three, four and five such baskets. A report might praise late long-range shooting. If the fourth quarter points were copied as 30, that count becomes six. The late surge looks stronger than it was. If the fourth quarter baskets were copied as 13, the count becomes three. The late surge disappears entirely. Quarter-level stories are therefore even more fragile. Their totals are smaller, so one unit weighs more. The fourth quarter has 12 baskets in the clean record. One basket is over eight percent of that subtotal. The whole game has 40 baskets. One basket is two and a half percent of that total. Relative error grows as the record is sliced thinner. Analysts who slice games into periods should remember this. Finer slices need stronger recording discipline, not weaker. Otherwise the most detailed claims rest on the thinnest evidence.\n\nA related question asks which single extra record helps most. Candidates include free throws, attempts and running scores. Free throws would not help this system directly. They belong to a different event class. Attempts would help interpretation but not identification of makes. A running score after each basket would help decisively. It would show when the total changed and by how much. A second independent sheet would also help. Disagreement between sheets localises the copying stage. Agreement between independent sheets supports correctness. The cheapest strong record is the quarter subtotal. It is already kept in many school games. The audit simply asks that subtotals be summed and compared. That comparison is often skipped when the total looks plausible. Plausibility is exactly what a one-unit error preserves. The check must therefore be routine, not suspicion-driven. Routine checks catch errors that nobody suspected. Suspicion-driven checks arrive after the story is written.\n\nTeaching use follows naturally from these results. Students first solve the clean system. They then receive the altered totals without being told which changed. Each group must decide whether the new sheet could be right. Feasibility alone will mislead them, as designed. Quarter subtotals then reveal the inconsistency. Discussion can turn to which correction is justified. That discussion has no purely algebraic answer. Students must argue from evidence quality. The lesson joins simultaneous equations to statistical judgement. It also honours the curriculum aim of modelling real situations [1]. The teacher need not invent a new context. The score sheet is already familiar to many students. Its familiarity lowers the entry cost. Its hidden fragility supplies the surprise. Surprise, followed by exact explanation, is memorable teaching. The coefficients explain why the basket count matters most. Students can rediscover that ranking themselves. Few exercises make sensitivity this visible with this little machinery.\n\nThe limits of the audit should be stated plainly. It assumes that only two basket values exist. It assumes free throws are recorded elsewhere or excluded. It assumes quarter subtotals were copied independently. If subtotals were derived from the wrong total, they cannot check it. Independence is the load-bearing assumption. A subtotal computed to match a wrong total is decoration. Scorekeepers should therefore record quarters during play. They should not reconstruct them afterwards from the final score. Reconstruction destroys the very redundancy that detects errors. The same warning applies to digital sheets. A spreadsheet that forces subtotals to match the total hides disagreement. Formulas should report mismatch, not erase it. Good record design preserves the evidence of inconsistency. That design principle extends beyond sport. Any audit trail should keep its disagreements visible. Erasing them produces tidy, untrustworthy records."
+    },
+    {
+      "title": "Conclusion",
+      "text": "The objective was to audit a one-point transcription error in two-point and three-point basketball baskets. The method used a declared invented composite game, exact simultaneous equations and sensitivity analysis. The clean record of 40 baskets and 95 points implies 25 two-point baskets and 15 three-point baskets. The main result is that a one-point error silently converts one basket type into the other. A one-basket error moves the inferred mix even further, by three and two baskets. Feasibility cannot detect either error in an interior record. Quarter subtotals can localise an inconsistency, although they cannot choose the correction alone. Knowing only the points leaves 16 integer mixes. Knowing only the baskets leaves 41 possible point totals. Identification therefore needs both totals, recorded independently and checked against subtotals.\n\nThe conclusion for scorekeepers is practical. Guard the basket count most carefully, because its coefficient is larger. Keep quarter subtotals even when the game total seems obvious. Recompute the mix whenever any total is corrected. Quote the totals beside any share of points. Treat a feasible answer as possible, not as proven. The conclusion for teachers is equally direct. This basketball audit turns elimination into error propagation. Students see why coefficients matter beyond finding x and y. They also see where exact mathematics hands over to evidence. That boundary is not a weakness of the method. It is the method reporting its own limits honestly. A score sheet checked this way deserves more trust. A score sheet solved without checking deserves only arithmetic.\n\nThree audit rules summarise the contribution. First, record baskets and points as separate totals. Second, keep independent quarter subtotals and sum them every game. Third, recompute the mix after any correction, however small. A fourth rule governs reporting. Quote N and P beside any claimed composition or share. Readers can then verify the inference in seconds. These rules cost almost nothing to follow. They convert a fragile sheet into a checked record. They also teach the deeper lesson of the article. Exact solving is only half of quantitative care. The other half is guarding the inputs. Coefficients tell us where guarding matters most. In this system, the basket count matters most. That ranking came from algebra, not intuition. It should guide where scorekeepers slow down. Slowing down at the right digit prevents silent story changes.\n\nThe invented plaza game will not be remembered. The propagation rules should be. One point moves one basket between types. One basket moves three and two baskets between types. Feasibility stays silent in the interior. Subtotals speak, but they do not decide alone. Identification needs both totals together. Those five sentences carry the whole audit. They fit on a classroom poster. They also fit in a scorekeeper's notebook. Mathematics earns trust by stating such limits clearly. This article has tried to do exactly that. The score sheet, checked this way, becomes evidence. Unchecked, it is only arithmetic waiting for a mistake."
+    }
+  ],
+  "slug": "plaza-basketball-two-three-point-baskets-one-point-transcription-error-audit-mathematics",
+  "tables": [
+    {
+      "caption": "Declared invented composite plaza basketball record by quarter.",
+      "rows": [
+        [
+          "Period",
+          "Baskets N",
+          "Points P",
+          "Two-point x",
+          "Three-point y"
+        ],
+        [
+          "First quarter",
+          "9",
+          "21",
+          "6",
+          "3"
+        ],
+        [
+          "Second quarter",
+          "11",
+          "25",
+          "8",
+          "3"
+        ],
+        [
+          "Third quarter",
+          "8",
+          "20",
+          "4",
+          "4"
+        ],
+        [
+          "Fourth quarter",
+          "12",
+          "29",
+          "7",
+          "5"
+        ],
+        [
+          "Game total",
+          "40",
+          "95",
+          "25",
+          "15"
+        ]
+      ],
+      "source": "Invented composite teaching scenario stated in this article."
+    },
+    {
+      "caption": "One-unit transcription errors and the inferred basket mix.",
+      "rows": [
+        [
+          "Record",
+          "Baskets N",
+          "Points P",
+          "Two-point x",
+          "Three-point y",
+          "Feasible"
+        ],
+        [
+          "Clean record",
+          "40",
+          "95",
+          "25",
+          "15",
+          "Yes"
+        ],
+        [
+          "One point added",
+          "40",
+          "96",
+          "24",
+          "16",
+          "Yes"
+        ],
+        [
+          "One point lost",
+          "40",
+          "94",
+          "26",
+          "14",
+          "Yes"
+        ],
+        [
+          "One basket added",
+          "41",
+          "95",
+          "28",
+          "13",
+          "Yes"
+        ],
+        [
+          "One basket lost",
+          "39",
+          "95",
+          "22",
+          "17",
+          "Yes"
+        ]
+      ],
+      "source": "Calculations from the declared invented composite inputs in this article."
+    }
+  ],
+  "title": "One Point Wrong on the Plaza Score Sheet: Transcription Error in Two- and Three-Point Basketball Baskets"
+}

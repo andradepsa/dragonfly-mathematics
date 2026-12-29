@@ -1,0 +1,315 @@
+{
+  "abstract": "The objective of this article is to audit how a neighbourhood bicycle workshop should report its most frequent defects when one bicycle can carry several defects at once. The method uses a declared invented composite record of 120 bicycles and 186 defect mentions, and it compares three denominators side by side: mentions, bicycles and the single primary defect recorded at reception. The results show that flat tyres account for 29.0 percent of mentions, 45.0 percent of bicycles and 33.3 percent of primary defects, while the six bicycle percentages sum to 155 percent because 54 bicycles had more than one defect. Ordering parts from the primary-defect column alone would leave a shortfall of 66 defect jobs in a repeat batch of the same size. The conclusion is that a frequency table for multiple defects must name its denominator in every column, report mentions and bicycles together, and treat the primary defect as a reception label rather than a measure of repair workload.",
+  "article_type": "theoretical",
+  "author": "Paulo Sérgio de Andrade",
+  "classification": [
+    "Mathematics"
+  ],
+  "declarations": {
+    "ai_use": "AI assistance was used in drafting and checking this article; the author reviewed the content and takes responsibility for it.",
+    "author_contributions": "The author conceived the analysis, performed all calculations, wrote the article and approved the final version.",
+    "conflict_of_interest": "The author declares no conflict of interest.",
+    "data_availability": "All composite inputs, tables, equations and recomputations are stated in full in the article; cited sources are publicly available.",
+    "ethics": "No human participants, animals or personal data were involved; the workshop, bicycles, defect counts, primary labels and overlaps are a declared invented composite teaching scenario created for this analysis.",
+    "funding": "No external funding was received for this article.",
+    "license": "This article is published under the CC BY 4.0 license."
+  },
+  "discipline": "Mathematics",
+  "equations": [
+    "mentions = 54 + 42 + 36 + 24 + 18 + 12 = 186; mean defects per bicycle = 186/120 = 1.55",
+    "bicycle shares sum = 45.0 + 35.0 + 30.0 + 20.0 + 15.0 + 10.0 = 155.0 percent = 100 x 1.55",
+    "flat tyre: mention share = 54/186 = 29.0 percent; bicycle share = 54/120 = 45.0 percent; primary share = 40/120 = 33.3 percent",
+    "secondary mentions = 186 - 120 = 66; shortfall from primary ordering = 14 + 14 + 14 + 10 + 9 + 5 = 66 kits",
+    "both flat tyre and brake = 18; union = 54 + 42 - 18 = 78 bicycles = 65.0 percent of intake",
+    "paired difference = (36 - 24)/120 = 10.0 percentage points; standard error = sqrt(36 + 24)/120 = 6.5 percentage points",
+    "buffered tyre order = ceil(54 + 1.28 x sqrt(120 x 0.45 x 0.55)) = ceil(61.0) = 61 kits"
+  ],
+  "journal": "Dragonfly Journal of Mathematics",
+  "keywords": [
+    "multiple-response frequency table",
+    "bicycle workshop defects",
+    "denominator audit",
+    "defect mentions",
+    "primary defect",
+    "parts ordering"
+  ],
+  "language": "en",
+  "orcid": "0009-0007-6299-2008",
+  "published_at": "2026-12-29T14:46:06Z",
+  "references": [
+    {
+      "authors": "Brasil. Ministério da Educação",
+      "database": "mec",
+      "source": "Ministério da Educação",
+      "source_site": "https://www.gov.br/mec/",
+      "title": "Base Nacional Comum Curricular",
+      "url": "https://www.gov.br/mec/",
+      "year": 2018
+    },
+    {
+      "authors": "Loughin, T. M.; Scherer, P. N.",
+      "database": "wiley",
+      "source": "Biometrics",
+      "source_site": "https://onlinelibrary.wiley.com/",
+      "title": "Testing for Association in Contingency Tables with Multiple Column Responses",
+      "url": "https://doi.org/10.2307/3109769",
+      "year": 1998
+    },
+    {
+      "authors": "Decady, Y. J.; Thomas, D. R.",
+      "database": "wiley",
+      "source": "Biometrics",
+      "source_site": "https://onlinelibrary.wiley.com/",
+      "title": "A Simple Test of Association for Contingency Tables with Multiple Column Responses",
+      "url": "https://doi.org/10.1111/j.0006-341x.2000.00893.x",
+      "year": 2000
+    },
+    {
+      "authors": "Agresti, A.; Liu, I.",
+      "database": "sage",
+      "source": "Sociological Methods & Research",
+      "source_site": "https://journals.sagepub.com/",
+      "title": "Strategies for Modeling a Categorical Variable Allowing Multiple Category Choices",
+      "url": "https://doi.org/10.1177/0049124101029004001",
+      "year": 2001
+    },
+    {
+      "authors": "Bilder, C. R.; Loughin, T. M.",
+      "database": "taylor francis",
+      "source": "Communications in Statistics - Theory and Methods",
+      "source_site": "https://www.tandfonline.com/",
+      "title": "Modeling Association Between Two or More Categorical Variables That Allow for Multiple Category Choices",
+      "url": "https://doi.org/10.1080/03610920600974419",
+      "year": 2007
+    },
+    {
+      "authors": "Koziol, N. A.; Bilder, C. R.",
+      "database": "r journal",
+      "source": "The R Journal",
+      "source_site": "https://journal.r-project.org/",
+      "title": "MRCV: A Package for Analyzing Categorical Variables with Multiple Response Options",
+      "url": "https://journal.r-project.org/articles/RJ-2014-014/",
+      "year": 2014
+    },
+    {
+      "authors": "Wilson, E. B.",
+      "database": "taylor francis",
+      "source": "Journal of the American Statistical Association",
+      "source_site": "https://www.tandfonline.com/",
+      "title": "Probable Inference, the Law of Succession, and Statistical Inference",
+      "url": "https://doi.org/10.1080/01621459.1927.10502953",
+      "year": 1927
+    },
+    {
+      "authors": "Agresti, A.; Coull, B. A.",
+      "database": "taylor francis",
+      "source": "The American Statistician",
+      "source_site": "https://www.tandfonline.com/",
+      "title": "Approximate Is Better Than Exact for Interval Estimation of Binomial Proportions",
+      "url": "https://doi.org/10.1080/00031305.1998.10480550",
+      "year": 1998
+    },
+    {
+      "authors": "McNemar, Q.",
+      "database": "springer",
+      "source": "Psychometrika",
+      "source_site": "https://link.springer.com/",
+      "title": "Note on the Sampling Error of the Difference Between Correlated Proportions or Percentages",
+      "url": "https://doi.org/10.1007/BF02295996",
+      "year": 1947
+    },
+    {
+      "authors": "Bilder, C. R.; Loughin, T. M.",
+      "database": "taylor francis",
+      "source": "Taylor & Francis",
+      "source_site": "https://www.taylorfrancis.com/",
+      "title": "Analysis of Categorical Data with R",
+      "url": "https://www.taylorfrancis.com/",
+      "year": 2015
+    },
+    {
+      "authors": "Lohr, S. L.",
+      "database": "taylor francis",
+      "source": "Taylor & Francis",
+      "source_site": "https://www.taylorfrancis.com/",
+      "title": "Sampling: Design and Analysis",
+      "url": "https://doi.org/10.1201/9780429298899",
+      "year": 2021
+    },
+    {
+      "authors": "OECD",
+      "database": "oecd",
+      "source": "OECD Publishing",
+      "source_site": "https://www.oecd.org/",
+      "title": "PISA 2022 Assessment and Analytical Framework",
+      "url": "https://doi.org/10.1787/dfe0bf9c-en",
+      "year": 2023
+    }
+  ],
+  "sections": [
+    {
+      "title": "Introduction",
+      "text": "A bicycle arrives at a neighbourhood workshop with a flat rear tyre. The mechanic pumps the tyre, finds the puncture, and then squeezes the brake lever. The brake pads are worn almost to the metal. A quick turn of the pedals shows that the chain also jumps under load. One bicycle has entered the workshop, yet three separate repairs are now waiting on the bench.\n\nAt the end of the month, the owner asks a simple question. Which defects are most frequent in this workshop? The notebook contains ticks in six columns, and several rows contain more than one tick. A percentage can be computed in at least three defensible ways from that notebook. Each way answers a different question, and confusing them leads to wrong decisions about parts, staffing and prices.\n\nThe problem is therefore not arithmetic difficulty. The problem is denominator discipline in a multiple-response frequency table. The research question of this article is precise: what changes when the same defect counts are divided by defect mentions, by bicycles, or by primary defects? A second question follows for practice. Which of those percentages, if any, should guide the next order of inner tubes, brake pads and chains?\n\nThis question belongs to the school mathematics of frequency tables and sample surveys. The Brazilian national curriculum expects students to plan and report sample research with tables and graphs of frequencies, interpreting the variables involved [1]. A workshop notebook is a modest setting for that skill. It is also a setting where a careless percentage has a visible cost, because a missing brake pad cannot be replaced by a surplus inner tube.\n\nThe contribution of this article is a denominator audit built around one fully checkable composite case. The case is invented and declared as such, so every number can be recomputed by the reader. The audit is original in its combination of three comparisons. First, it places mention shares, bicycle shares and primary-defect shares in one table. Second, it converts the primary-defect shortcut into a parts shortfall. Third, it checks whether the ranking of the two leading defects survives ordinary sampling uncertainty.\n\nMultiple-response data are well known in survey statistics. Respondents may select several categories, so the category counts need not sum to the number of respondents [2][3]. The same structure appears here without any questionnaire. A bicycle, like a respondent, can belong to several defect categories at the same time. The statistical literature warns that methods designed for single-choice categories can mislead when responses overlap within the same unit [4][5].\n\nThe workshop setting adds a practical twist that survey examples often lack. Each extra tick is not only an extra answer; it is extra work and often an extra part. A table that hides the overlap therefore understates workload in a systematic way. The understatement is largest exactly where secondary defects are common. Those are frequently the safety-related defects, such as brakes and lights, that a rider did not notice before arrival.\n\nThree claims will be tested in the development. The first claim is that mention shares and bicycle shares rank the categories identically here, yet differ by a constant factor. The second claim is that primary-defect shares preserve the ranking in this case while badly understating repair volume. The third claim is that the apparent lead of flat tyres over brakes is not secure at this sample size. Each claim is proved by direct computation from the stated counts.\n\nThe article proceeds as follows. The theoretical background distinguishes units, mentions and primary labels, and recalls why overlapping categories break single-choice assumptions. The approach states the composite inputs, the formulas and the checks applied to them. The development computes the three percentage systems, the overlap structure, the parts shortfall and the uncertainty of the ranking. The conclusion returns to the objective and states a reporting rule that a school class or a workshop could adopt immediately.\n\nA denominator audit may sound like a narrow technical exercise. In fact, it protects three different conversations from collapsing into one misleading number. The rider conversation concerns the problem that brought the bicycle in. The mechanic conversation concerns every repair found on inspection. The owner conversation concerns parts, time and money for the coming month. Each conversation deserves its own percentage, clearly labelled, rather than a single figure stretched to serve all three purposes.\n\nThe same collapse happens in school surveys, clinic records and customer feedback forms. A student may report several difficulties, a patient may report several symptoms, and a customer may tick several complaints. In every case, the analyst must decide whether the denominator is people, mentions or first mentions. The bicycle workshop makes the cost of confusion unusually visible, because every hidden mention becomes a missing part or an unfinished repair."
+    },
+    {
+      "title": "Theoretical Background",
+      "text": "A frequency table begins with a unit of observation. In the workshop notebook, the natural unit is one bicycle received for service. Each bicycle occupies one row, and each defect category occupies one column. A tick means that the defect was found and recorded for that bicycle. This row-and-column picture is the foundation for every later percentage [5][6].\n\nA defect mention is a tick, not a bicycle. When a bicycle has a flat tyre and worn brakes, it contributes two mentions. The total number of mentions can therefore exceed the number of bicycles. In survey language, the defect variable is a multiple-response categorical variable, because one unit may choose several categories [4][6]. The categories are items, and each item has its own yes-or-no indicator for each bicycle.\n\nThree denominators follow from this structure. The mention denominator divides a category count by all ticks in the notebook. It answers the question of composition: among recorded defect jobs, what share belongs to this category? The bicycle denominator divides the same count by all bicycles received. It answers a prevalence question: among bicycles arriving at the workshop, what share needed this repair?\n\nThe primary-defect denominator is different in kind. At reception, staff may record one main reason for the visit, usually the problem named by the rider. Every bicycle then has exactly one primary defect, so primary counts sum to the number of bicycles. That convenience is also the danger. The primary label describes why the bicycle came in, not everything the mechanic found afterwards.\n\nBecause primary counts form a single-choice distribution, their percentages sum to one hundred. Mention shares also sum to one hundred, since mentions are partitioned by category. Bicycle shares, by contrast, sum to the average number of defects per bicycle multiplied by one hundred. A sum above one hundred is therefore not an error. It is a direct measure of overlap, provided that the table says what was divided by what.\n\nThe statistical literature on multiple responses stresses the dependence created inside each unit. Ticks in the same row are not independent observations, because they describe the same bicycle, rider and maintenance history [2][3]. Treating 186 mentions as 186 independent cases would exaggerate the amount of evidence. The independent sampling units remain the 120 bicycles, however many ticks each row contains.\n\nThis point matters for tests as well as for percentages. Loughin and Scherer showed that standard chi-squared tests are invalid for contingency tables with multiple column responses [2]. Decady and Thomas developed a corrected statistic using Rao-Scott ideas from complex survey analysis [3]. Agresti and Liu proposed modelling strategies for a categorical variable allowing many category choices [4]. Bilder and Loughin extended modelling to association between variables that both allow multiple choices [5].\n\nThe present audit needs no association test, but it inherits the same warning. A percentage is only interpretable together with its denominator and its unit. Koziol and Bilder built software precisely because traditional categorical methods do not transfer unchanged to multiple-response variables [6]. A school frequency table deserves the same care, even when the computations are elementary.\n\nOverlap can be described in two complementary ways. The distribution of defects per bicycle counts how many rows carry one, two or three ticks. Pairwise overlap counts how many bicycles carry two named defects together, such as a flat tyre and a brake defect. The first description measures total extra work. The second shows whether particular repairs tend to arrive together, which matters for inspection routines.\n\nConditional percentages refine the pairwise picture. Among bicycles with a flat tyre, the share that also needs brake work may differ from the share among bicycles without a flat tyre. Such comparisons must keep the conditioning group in the sentence. Dropping the condition turns a careful statement into a vague claim about brakes in general.\n\nUncertainty enters when the notebook is read as evidence about future bicycles. A proportion based on 120 bicycles carries sampling variation, even if the counting is perfect. Interval estimation for a binomial proportion has a long methodological history, from Wilson's score interval to later comparisons of approximate and exact methods [7][8]. The audit uses simple standard errors and Wilson intervals as transparent checks, not as decorative precision.\n\nComparing two defect proportions from the same bicycles needs extra care. The flat-tyre and brake indicators are paired within each bicycle, so their difference depends on the discordant rows. McNemar's classic note addressed exactly the sampling error of a difference between correlated proportions [9]. Counting only bicycles with one defect but not the other gives the relevant evidence for the ranking. Textbooks on categorical data make the same unit distinction before introducing any model [10].\n\nSurvey methodology adds a final caution about who enters the notebook. Bicycles received by one workshop are not a random sample of all bicycles in the city [11]. Riders choose workshops by distance, price, reputation and urgency. The percentages therefore describe this workshop's intake, and they support ordering decisions there. They do not estimate defect prevalence for the whole neighbourhood without further argument.\n\nCurricular guidance points in the same direction. Students are expected to interpret frequency tables in context, including the meaning of the variables and the sample actually observed [1]. International assessment frameworks likewise treat data interpretation as reasoning about representation, uncertainty and context, not as mechanical percentage production [12]. The denominator audit is an exercise in that reasoning, with a parts order as the consequence.\n\nA useful notation keeps the three quantities apart. Let n be the number of bicycles and m be the total number of mentions. Let c sub j be the mention count for category j, and let p sub j be its primary count. Mention share is c sub j divided by m. Bicycle share is c sub j divided by n. Primary share is p sub j divided by n. Writing the formulas once prevents the common slide from one share to another in mid-sentence.\n\nThe ratio m divided by n is the average number of mentions per bicycle. It converts mention shares into bicycle shares by simple multiplication. When that ratio equals one, the two systems coincide and the distinction is invisible. As overlap grows, the ratio rises and the systems separate. Reporting the ratio is therefore a compact warning to every reader of the table. It tells them immediately how far prevalence percentages will sit above composition percentages."
+    },
+    {
+      "title": "Approach",
+      "text": "The method is a declared composite audit with exact recomputation at every step. The scenario is invented for teaching and checking; it is not presented as field data from a real workshop. This declaration matters because the article's claims are about denominators and decisions, not about the true defect rates of any city. Any reader with the stated counts can reproduce every result with pencil arithmetic.\n\nThe composite notebook contains 120 bicycles received during one invented month. Six defect categories are recorded: flat tyre, brake defect, chain or gear defect, wheel alignment defect, lights or bell defect, and other defect. The category counts are 54, 42, 36, 24, 18 and 12 mentions respectively. These counts sum to 186 mentions, so the average bicycle carries 1.55 recorded defects.\n\nThe distribution of defects per bicycle is fixed as part of the scenario. Exactly 66 bicycles have one defect, 42 bicycles have two defects, and 12 bicycles have three defects. The bicycle total is 66 plus 42 plus 12, which equals 120. The mention total is 66 plus 84 plus 36, which equals 186. Agreement between the category total and the row total is the first internal consistency check.\n\nPrimary defects are also fixed in the scenario. The reception label counts are 40 flat tyres, 28 brake defects, 22 chain or gear defects, 14 wheel alignment defects, 9 lights or bell defects and 7 other defects. These counts sum to 120, as a single-choice label must. Each primary count is below the corresponding mention count, which is necessary because a primary defect is also a recorded defect.\n\nOne pairwise overlap is specified for the two leading categories. Exactly 18 bicycles have both a flat tyre and a brake defect. It follows that 36 bicycles have a flat tyre without a brake defect. It also follows that 24 bicycles have a brake defect without a flat tyre. The remaining 42 bicycles have neither of these two defects, although they may carry other categories.\n\nThe analysis step compares three percentage systems for every category. Mention share divides the category count by 186. Bicycle share divides the same count by 120. Primary share divides the primary count by 120. The three columns are reported together so that no percentage travels without its denominator. Ranking, column sums and ratios between columns are then examined directly.\n\nThe decision step converts percentages into a parts order. The audit imagines a repeat batch of 120 similar bicycles with the same defect pattern. One repair kit is assumed for each recorded defect, ignoring part variants for simplicity. Ordering by primary counts is compared with ordering by mention counts. The shortfall in each category is the mention count minus the primary count.\n\nA buffer calculation is added for the repeat batch. For each category, the standard deviation of the count in 120 new bicycles is estimated from the bicycle share. A simple planning level adds 1.28 standard deviations to the expected count and rounds up. This approximates a ninety percent service level under a normal approximation. The buffer is presented as a planning illustration, not as a guarantee.\n\nThe uncertainty step examines the ranking of flat tyres and brakes. Wilson intervals are computed for the two bicycle shares, following the score approach discussed in the literature [7][8]. The paired difference is assessed from the 36 and 24 discordant bicycles, in the spirit of McNemar's treatment of correlated proportions [9]. Both checks ask whether first place is secure or merely observed.\n\nSensitivity checks close the method. One check asks what happens if ten percent of secondary defects were never recorded. Another asks how the table changes if the other category is later split into named defects. A third check considers bicycles received only for a check, with no defect found. Each check states which conclusions survive and which numbers would move.\n\nThe selection criteria for categories are practical and explicit. Categories must correspond to distinct repair jobs or parts families. They must be recordable at reception or inspection without specialist equipment. They must also be few enough for a wall chart that staff can read at a glance. The residual other category is retained and reported, never silently dropped, because dropping it would change every mention share.\n\nExclusion rules are equally explicit. Cosmetic scratches are not counted as defects in this scenario. Accessories bought voluntarily, such as a new lock, are not defects either. A defect is counted once per bicycle per category, even if both brake pads are worn. These rules keep the tick meaning stable: one tick means this bicycle needs this family of repair.\n\nThe protocol can be replicated in a classroom with tally sheets. Students first record every defect found in a set of invented bicycle cards. They then compute the three percentage columns and defend which column answers a given question. The comparison of answers is the learning object, consistent with curriculum expectations for frequency tables [1]. The workshop story supplies the questions; the denominators supply the discipline.\n\nTwo arithmetic identities were used as cross-checks throughout the audit. First, the sum of category mention counts must equal the sum over bicycles of defects per bicycle. Both routes give 186 in this scenario. Second, the sum of primary counts must equal the number of bicycles, because the reception label is single-choice. That sum is 120. Any future notebook that fails either identity contains a recording error, not a statistical subtlety.\n\nRounding was handled conservatively. Percentages are reported to one decimal place, while counts are always shown beside them. A reader who distrusts a rounded percentage can recompute it from the count and the named denominator. Column sums may differ from one hundred by a tenth because of rounding. Such a rounding gap should never be confused with the deliberate 155 percent sum of bicycle shares, which reflects real overlap in the composite record."
+    },
+    {
+      "title": "Development and Discussion",
+      "text": "The first result is the size of the overlap. The notebook contains 186 mentions spread over 120 bicycles, an average of 1.55 defects per bicycle. Exactly 54 bicycles, or 45.0 percent of intake, carry more than one defect. Those 54 bicycles contribute 120 of the 186 mentions. A table that reports only one defect per bicycle therefore describes barely two thirds of the recorded work.\n\nTable 1 places the three percentage systems side by side. Flat tyres lead every column, with 54 mentions, 29.0 percent of mentions, 45.0 percent of bicycles and 33.3 percent of primary defects. Brake defects follow with 42 mentions, 22.6 percent of mentions, 35.0 percent of bicycles and 23.3 percent of primary defects. Chain or gear defects record 36 mentions, 19.4 percent of mentions, 30.0 percent of bicycles and 18.3 percent of primary defects.\n\nThe remaining categories complete the picture. Wheel alignment accounts for 24 mentions, 12.9 percent of mentions, 20.0 percent of bicycles and 11.7 percent of primary defects. Lights or bell defects account for 18 mentions, 9.7 percent of mentions, 15.0 percent of bicycles and 7.5 percent of primary defects. The other category accounts for 12 mentions, 6.5 percent of mentions, 10.0 percent of bicycles and 5.8 percent of primary defects.\n\nColumn sums tell the denominator story at a glance. Mention shares sum to 100 percent, apart from rounding, because mentions are partitioned among categories. Primary shares also sum to 100 percent, because each bicycle receives one reception label. Bicycle shares sum to 155 percent, which is exactly the average of 1.55 defects per bicycle expressed as a percentage. The evidence shows that the alarming sum is the most informative number in the table.\n\nMention share and bicycle share differ by a constant factor in this audit. Dividing by 120 instead of 186 multiplies every percentage by 1.55. The ranking of categories is therefore identical in the two columns. What changes is the question being answered. Saying that flat tyres are 29.0 percent describes the composition of repair jobs. Saying that flat tyres are 45.0 percent describes how often an arriving bicycle needs tyre work.\n\nConfusing those two sentences has immediate consequences. A manager who hears that brakes are 22.6 percent may imagine that about one bicycle in five needs brake work. The notebook actually says that 35.0 percent of bicycles, more than one in three, need brake work. The smaller number is not wrong; it is the answer to a different question. The audit finding is that unlabelled percentages invite exactly this misreading.\n\nPrimary shares preserve the ranking here, but they compress every category. The primary column is a distribution of reasons for arrival, dominated by the defect the rider noticed. Secondary defects found on inspection disappear from that column entirely. There are 66 such secondary mentions, computed as 186 total mentions minus 120 primary labels. They represent 35.5 percent of all recorded defect jobs.\n\nThe compression is uneven across categories. Flat tyres lose 14 mentions between the mention count and the primary count, a loss of 25.9 percent of tyre jobs. Brake defects also lose 14 mentions, but that is 33.3 percent of brake jobs. Chain or gear defects lose 14 of 36, or 38.9 percent. Wheel alignment loses 10 of 24, lights or bell loses 9 of 18, and other loses 5 of 12.\n\nLights and bell defects show the deepest relative hiding. Half of those jobs are secondary discoveries, because riders rarely visit a workshop for a bell. Yet a missing light is a safety and legal issue on evening rides. A primary-defect table would rank lights near the bottom and suggest minimal stock. The mention table shows that one bicycle in seven needs attention to lights or bell.\n\nTable 2 converts the shortcut into a parts order for a repeat batch. Ordering one kit per primary defect buys 40 tyre kits against an expected need of 54. It buys 28 brake kits against a need of 42, and 22 chain kits against a need of 36. The total order is 120 kits against 186 expected defect jobs. The shortfall is 66 kits, spread across every category without exception.\n\nNo reallocation inside a 120-kit order can repair that shortfall. The problem is the total, not only the mix. Even a perfect allocation of 120 kits by mention shares would leave 66 jobs without parts. This demonstrates that the primary column fails twice: it understates the total workload, and it distorts the mix toward rider-noticed defects. Both failures follow from using a reception label as a workload measure.\n\nA mention-based order for the repeat batch starts from the expected counts themselves. The baseline order is 54 tyre kits, 42 brake kits, 36 chain kits, 24 alignment jobs, 18 light or bell kits and 12 other kits. Because the next batch will vary, a buffer is prudent for parts that cannot be improvised. The audit adds 1.28 standard deviations of the category count and rounds up.\n\nThe buffered planning levels are 61 tyre kits, 49 brake kits, 43 chain kits, 30 alignment slots, 24 light or bell kits and 17 other kits. These levels total 224 kits or slots, above the expected 186 jobs. The excess is insurance against a bad month, and it should be weighed against storage cost and part obsolescence. For cheap consumables such as inner tubes, the buffer is easy to justify. For expensive model-specific parts, a smaller buffer with rapid reordering may be wiser.\n\nOverlap between the two leaders is substantial but not extreme. Eighteen bicycles have both a flat tyre and a brake defect, which is 15.0 percent of intake. The union of the two categories covers 78 bicycles, or 65.0 percent of intake. Under statistical independence of the two indicators, the expected overlap would be 18.9 bicycles. The observed 18 is close to that benchmark, so this composite case shows little association between the two defects.\n\nConditional shares make the inspection implication concrete. Among the 54 bicycles with a flat tyre, 33.3 percent also need brake work. Among the 66 bicycles without a flat tyre, 36.4 percent need brake work. A mechanic who checks brakes only when the rider mentions them will miss most brake jobs. The routine should be a brake check on every bicycle, regardless of the primary label.\n\nThe ranking of the top two categories is less secure than the table suggests. The bicycle share for flat tyres is 45.0 percent, with a Wilson interval from about 36.4 to 53.9 percent. The brake share is 35.0 percent, with a Wilson interval from about 26.5 to 43.9 percent. The intervals overlap considerably, as interval methods for proportions lead us to expect at this size [7][8]. First place is observed in this notebook; it is not established for the workshop's future intake.\n\nThe paired comparison sharpens that conclusion. Thirty-six bicycles have a flat tyre without a brake defect, and 24 have a brake defect without a flat tyre. The difference in shares is 10.0 percentage points. Its standard error from the discordant pairs is about 6.5 percentage points, giving a ratio near 1.55. Following McNemar's logic for correlated proportions, this is weak evidence for a true difference [9]. A prudent owner stocks generously for both categories instead of crowning a winner.\n\nSensitivity to under-recording is easy to state. Suppose ten percent of the 66 secondary defects were never written down. Then the true secondary count would be about 73, and total mentions would be about 193. The average would rise from 1.55 to about 1.61 defects per bicycle. Every bicycle share for secondary-heavy categories would rise, while primary shares would stay unchanged. Under-recording therefore widens exactly the gap that this audit warns about.\n\nSplitting the other category changes composition but not prevalence logic. If the 12 other mentions were divided into, say, 7 saddle defects and 5 mudguard defects, mention shares would be recomputed over the same 186 total. Bicycle shares for the new categories would be 5.8 and 4.2 percent. The six named categories would keep their bicycle shares. Category refinement is safe for prevalence, provided that the bicycle denominator stays fixed and visible.\n\nCheck-only bicycles would require a fourth reporting line. If 15 extra bicycles arrived for inspection with no defect found, intake would rise to 135 bicycles. Bicycle shares would fall, because the denominator grows while defect counts stay fixed. Flat tyres would become 40.0 percent of intake instead of 45.0 percent. The audit recommends reporting check-only visits separately, so that defect prevalence among faulty bicycles is not diluted silently.\n\nThe results also clarify what a pie chart can and cannot show. Mention shares and primary shares can be drawn as pies, because each is a partition of a total. Bicycle shares cannot be drawn as a pie, because the slices would overlap. A bar chart with a labelled axis is the honest display for prevalence. Choosing the chart after naming the denominator prevents a common classroom and newsroom error.\n\nFor teaching, the composite case offers three questions with three different correct answers. What share of repair jobs are brake jobs? The answer is 22.6 percent. What share of arriving bicycles need brake work? The answer is 35.0 percent. What share of riders came in mainly because of brakes? The answer is 23.3 percent. Students who can explain why all three answers coexist have understood frequency tables in context [1][12].\n\nFor the workshop, the operational rule is equally concrete. Record every defect found, not only the rider's complaint. Publish mention shares for workload composition and bicycle shares for prevalence, always with denominators named. Keep the primary label for reception and communication, but never order parts from it. Review the table monthly, because the mix will drift with season, weather and the local cycling population [11].\n\nThe findings align with the multiple-response literature in a practical register. Overlapping categories require methods that respect the unit of observation [2][4][5]. Software and modelling advances handle association questions that this audit does not attempt [3][6]. At the elementary level, however, the decisive step is simpler. Name the denominator, show the overlap, and let each percentage answer only its own question.\n\nLabour planning shows the same pattern as parts ordering. Suppose, purely for illustration, that an average defect job takes thirty minutes of bench time. The 186 mentions then imply ninety-three hours of repair work in the month. A primary-defect view counts only 120 jobs and implies sixty hours. The missing thirty-three hours do not vanish; they appear as overtime, delayed pickups or rushed safety checks. Denominator discipline is therefore also a staffing discipline.\n\nThe category mix matters for skill allocation as well. Wheel alignment and gear adjustment need a mechanic with specific tools and experience. Inner tube replacement can often be delegated to a trained assistant. A table that understates alignment jobs by 41.7 percent will roster the wrong mix of skills. The audit numbers give the owner a defensible basis for scheduling, training and deciding which jobs to accept during busy weeks."
+    },
+    {
+      "title": "Conclusion",
+      "text": "The objective of this article was to audit denominator choice in a bicycle workshop frequency table where one bicycle can carry several defects. The method used a declared invented composite of 120 bicycles and 186 defect mentions. It compared mention shares, bicycle shares and primary-defect shares, then converted the comparison into a parts order and an uncertainty check. The results and the conclusion follow directly from those stated counts.\n\nThe main result is that the three percentages answer three different questions. Flat tyres are 29.0 percent of defect mentions, 45.0 percent of bicycles and 33.3 percent of primary defects. Brake defects are 22.6 percent of mentions, 35.0 percent of bicycles and 23.3 percent of primary defects. Bicycle shares sum to 155 percent because the average bicycle carries 1.55 defects. That sum is evidence of overlap, not an arithmetic mistake.\n\nThe practical conclusion is that primary-defect percentages must not guide parts ordering. In a repeat batch of the same size, ordering by primary counts would miss 66 of 186 expected defect jobs. The shortfall affects every category and reaches half of all lights or bell jobs. Mention counts give the correct baseline order, and a modest buffer protects against monthly variation.\n\nThe ranking conclusion is deliberately cautious. Flat tyres lead brakes by 10.0 percentage points in this notebook. The paired comparison and the Wilson intervals show that the lead is not secure at 120 bicycles. The workshop should therefore stock for both leading categories generously. Declaring a single winner would claim more certainty than the denominator audit supports.\n\nThis article contributes a reusable reporting rule for multiple defects and other multiple-response tables. Report the unit, the total mentions and the average mentions per unit. Show mention shares and unit shares together, each with its denominator named. Keep any primary or first-mentioned label in a separate column with its meaning stated. Those four habits prevent the most damaging misreading found in this audit.\n\nThe limitations are clear. The composite counts are invented, so they prove the denominator logic without estimating any real workshop's rates. Part variants, repair times and prices were simplified to one kit per defect. Seasonal drift and rider self-selection were discussed but not modelled. A real workshop should replace the composite inputs with its own notebook and repeat the same computations.\n\nFuture work could record defect pairs for all categories, not only the two leaders. It could also track repair minutes, so that workload shares weight a wheel alignment differently from a bell replacement. Classroom versions could let students invent bicycle cards and discover the 155 percent sum themselves. Each extension keeps the same foundation: percentages with named denominators, and overlap reported rather than hidden.\n\nThe reporting rule can be printed on a single card above the workbench. It would read: count every defect found; name every denominator; show mentions and bicycles together; keep the primary label separate; and check the overlap before ordering parts. A school class could print the same card for its next sample survey, replacing bicycles with respondents and defects with answer choices. The mathematics is identical, and the habit transfers.\n\nThat transfer is the deeper educational point of the audit. Frequency tables are not neutral containers into which counts are poured. They encode decisions about units, categories and denominators, and those decisions shape every conclusion drawn afterwards. Students who learn to interrogate a percentage before using it gain a durable defence against misleading charts. The humble workshop notebook, with its flat tyres and worn brake pads, turns out to be an excellent place to learn that defence.\n\nIn short, the notebook already contains the information needed for honest reporting. The audit merely refuses to let one denominator impersonate another. With mentions, bicycles and primary labels kept apart, the workshop can order parts, roster mechanics and explain its prices from the same trustworthy table."
+    }
+  ],
+  "slug": "bicycle-workshop-multiple-defects-per-bike-denominator-audit-mathematics",
+  "tables": [
+    {
+      "caption": "Declared invented composite defect counts for 120 bicycles, with mention, bicycle and primary-defect percentages.",
+      "rows": [
+        [
+          "Defect category",
+          "Mentions",
+          "Share of 186 mentions (%)",
+          "Share of 120 bicycles (%)",
+          "Primary defects",
+          "Share of 120 primary (%)"
+        ],
+        [
+          "Flat tyre",
+          "54",
+          "29.0",
+          "45.0",
+          "40",
+          "33.3"
+        ],
+        [
+          "Brake defect",
+          "42",
+          "22.6",
+          "35.0",
+          "28",
+          "23.3"
+        ],
+        [
+          "Chain or gear defect",
+          "36",
+          "19.4",
+          "30.0",
+          "22",
+          "18.3"
+        ],
+        [
+          "Wheel alignment defect",
+          "24",
+          "12.9",
+          "20.0",
+          "14",
+          "11.7"
+        ],
+        [
+          "Lights or bell defect",
+          "18",
+          "9.7",
+          "15.0",
+          "9",
+          "7.5"
+        ],
+        [
+          "Other defect",
+          "12",
+          "6.5",
+          "10.0",
+          "7",
+          "5.8"
+        ],
+        [
+          "Total",
+          "186",
+          "100.0",
+          "not a partition",
+          "120",
+          "100.0"
+        ]
+      ],
+      "source": "Invented composite teaching scenario stated in this article."
+    },
+    {
+      "caption": "Parts order for a repeat batch of 120 similar bicycles: primary-defect ordering against expected defect jobs, with buffered planning levels.",
+      "rows": [
+        [
+          "Defect category",
+          "Ordered by primary count",
+          "Expected defect jobs",
+          "Shortfall",
+          "Shortfall as share of need (%)",
+          "Buffered planning level"
+        ],
+        [
+          "Flat tyre",
+          "40",
+          "54",
+          "14",
+          "25.9",
+          "61"
+        ],
+        [
+          "Brake defect",
+          "28",
+          "42",
+          "14",
+          "33.3",
+          "49"
+        ],
+        [
+          "Chain or gear defect",
+          "22",
+          "36",
+          "14",
+          "38.9",
+          "43"
+        ],
+        [
+          "Wheel alignment defect",
+          "14",
+          "24",
+          "10",
+          "41.7",
+          "30"
+        ],
+        [
+          "Lights or bell defect",
+          "9",
+          "18",
+          "9",
+          "50.0",
+          "24"
+        ],
+        [
+          "Other defect",
+          "7",
+          "12",
+          "5",
+          "41.7",
+          "17"
+        ],
+        [
+          "Total",
+          "120",
+          "186",
+          "66",
+          "35.5",
+          "224"
+        ]
+      ],
+      "source": "Calculations from the declared invented composite inputs in this article."
+    }
+  ],
+  "title": "One Bicycle, Three Defects: A Denominator Audit of Multiple Defects per Bicycle in a Neighbourhood Workshop"
+}
