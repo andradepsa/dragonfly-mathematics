@@ -1,0 +1,244 @@
+% Dragonfly article - professional LaTeX, compiled to article.pdf.
+% Journal: Dragonfly Journal of Mathematics (no author name in the paper; ORCID only).
+% Dragonfly code: Dragonfly-AD866e3Heg5Y
+% Published: 29 December 2026, 02:18 UTC (GMT) (2026-12-29T02:18:31Z)
+% ORCID: https://orcid.org/0009-0007-6299-2008
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[english]{babel}
+\usepackage{amsmath}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage{mathptmx}\usepackage[scaled=0.92]{helvet}\usepackage{courier}
+\else
+  \usepackage{fontspec}
+  \setmainfont{texgyretermes}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic]
+  \setsansfont{texgyreheros}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic]
+  \setmonofont{texgyrecursor}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic,Scale=0.88]
+\fi
+\usepackage[a4paper,top=22mm,bottom=24mm,left=24mm,right=24mm,headheight=14pt]{geometry}
+\usepackage{microtype}
+\usepackage{setspace}\setstretch{1.08}
+\usepackage{parskip}\setlength{\parskip}{0.45em}\setlength{\parindent}{0pt}
+\usepackage[table]{xcolor}
+\definecolor{dgnavy}{HTML}{14213D}
+\definecolor{dggold}{HTML}{B7791F}
+\definecolor{dggray}{HTML}{5A6472}
+\definecolor{dglight}{HTML}{F2F0E9}
+\usepackage{titlesec}
+\titleformat{\section}{\normalfont\large\bfseries\color{dgnavy}}{\thesection}{0.7em}{}
+\titlespacing*{\section}{0pt}{1.5em}{0.55em}
+\titleformat{\paragraph}[runin]{\normalfont\normalsize\bfseries\color{dgnavy}}{}{0pt}{}
+\titlespacing*{\paragraph}{0pt}{0.7em}{0.6em}
+\usepackage{fancyhdr}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{dggray}DRAGONFLY JOURNAL OF MATHEMATICS}
+\fancyhead[R]{\small\sffamily\color{dggray}Theoretical}
+\fancyfoot[L]{\footnotesize\color{dggray}Dragonfly Journal of Mathematics \textperiodcentered{} ORCID 0009-0007-6299-2008}
+\fancyfoot[R]{\footnotesize\color{dggray}\thepage}
+\renewcommand{\headrulewidth}{0.6pt}\renewcommand{\footrulewidth}{0pt}
+\fancypagestyle{firstpage}{\fancyhf{}
+  \fancyfoot[L]{\footnotesize\color{dggray}Dragonfly Journal of Mathematics \textperiodcentered{} ORCID 0009-0007-6299-2008 \textperiodcentered{} CC BY 4.0}
+  \fancyfoot[R]{\footnotesize\color{dggray}\thepage}
+  \renewcommand{\headrulewidth}{0pt}}
+\usepackage{graphicx}\usepackage{booktabs}\usepackage{tabularx}\usepackage{caption}
+\captionsetup{font=small,labelfont={bf,color=dgnavy},margin=6pt}
+\usepackage{tcolorbox}
+\usepackage{enumitem}
+\usepackage{url}\usepackage{xurl}
+\usepackage[colorlinks=true,linkcolor=dgnavy,citecolor=dgnavy,urlcolor=dggold,
+  pdftitle={Two Recipes, One Weak Difference: Collinearity and Cost Inference in a Two-Bean Coffee Blend},pdfauthor={Dragonfly Journal of Mathematics},
+  pdfsubject={Dragonfly Journal of Mathematics},pdfkeywords={coffee blend, simultaneous linear equations, condition number, error amplification, collinearity, roast yield}]{hyperref}
+\usepackage{bookmark}
+\widowpenalty=10000\clubpenalty=10000
+\begin{document}
+\thispagestyle{firstpage}
+\begin{center}
+{\sffamily\bfseries\color{dgnavy}\fontsize{13}{16}\selectfont DRAGONFLY JOURNAL OF MATHEMATICS\par}
+\vspace{2pt}
+{\small\sffamily\color{dggray}A science communication journal \textperiodcentered{} Theoretical\par}
+\vspace{6pt}
+{\color{dggold}\rule{\linewidth}{1.6pt}\par}
+\vspace{14pt}
+{\LARGE\bfseries\color{dgnavy}Two Recipes, One Weak Difference: Collinearity and Cost Inference in a Two-Bean Coffee Blend\par}
+\vspace{12pt}
+{\small ORCID: \href{https://orcid.org/0009-0007-6299-2008}{https://orcid.org/0009-0007-6299-2008}\par}
+\vspace{3pt}
+{\small\sffamily\color{dggray}Published: 29 December 2026, 02:18 UTC (GMT)\par}
+\vspace{3pt}{\small\color{dggray}Mathematics\par}
+\end{center}
+\vspace{8pt}
+\begin{tcolorbox}[colback=dglight,colframe=dggold,boxrule=0.9pt,
+  arc=1.5mm,left=10pt,right=10pt,top=8pt,bottom=8pt]
+{\sffamily\bfseries\color{dgnavy}Abstract\par}\vspace{4pt}
+The objective of this article is to audit bean-cost inference from two similar coffee blends sold by an artisanal roaster. The method applies simultaneous linear equations, determinant geometry, condition numbers and error propagation to a declared invented composite. The house blend contains 70 percent bean A and 30 percent bean B, with ingredient cost 48.00 reais per kilogram of green input. The espresso blend contains 65 percent A and 35 percent B, with cost 46.50 reais. Results give exact bean costs of 57.00 and 27.00 reais per kilogram, yet the recipe rows differ by only five percentage points. A half-real error in each blend cost can move inferred bean costs by 6.50 and 13.50 reais in opposite directions. The infinity-norm condition number is 27, against 3 for a separated 80/20 and 40/60 design. Interpolation between the recipes remains stable, while pure-bean extrapolation is fragile. Roast-yield basis confusion adds a further bias near 0.33 reais per roasted kilogram. The conclusion is that similar blends identify blend cost well but bean costs weakly. Honest reporting needs tolerance intervals, a separated third recipe, or a direct invoice anchor.
+\par\vspace{7pt}
+{\small\textbf{Keywords:} coffee blend, simultaneous linear equations, condition number, error amplification, collinearity, roast yield}
+\end{tcolorbox}
+\vspace{6pt}
+\begin{tcolorbox}[colback=white,colframe=dgnavy!45,boxrule=0.5pt,arc=1.5mm,
+  left=10pt,right=10pt,top=7pt,bottom=7pt]
+\footnotesize\raggedright
+\textbf{Article identifiers}\\[2pt]
+Dragonfly code: \texttt{Dragonfly-AD866e3Heg5Y} (\url{https://andradepsa.github.io/dragonfly-mathematics/articles/artisanal-coffee-blend-two-bean-recipe-collinearity-cost-inference-audit-mathematics/})\\[3pt]
+\textbf{Published:} 29 December 2026, 02:18 UTC (GMT)\\[3pt]
+\textbf{How to cite:} Two Recipes, One Weak Difference: Collinearity and Cost Inference in a Two-Bean Coffee Blend. Dragonfly Journal of Mathematics. Published 29 December 2026, 02:18 UTC (GMT). \texttt{Dragonfly-AD866e3Heg5Y}\\[3pt]
+\textbf{License:} CC BY 4.0 (\url{https://creativecommons.org/licenses/by/4.0/})
+\end{tcolorbox}
+
+\section{Introduction}
+A small roaster can price a blend without knowing the separate cost of every bean. The till records the finished product, the recipe records proportions, and the purchase ledger records sacks. Trouble begins when someone reverses those records and claims to recover each bean cost from blend costs alone. With two beans and two blends, school algebra promises a unique answer. That promise is formally correct when the determinant is not zero \cite{ref1}. It is not a promise that the answer is stable, useful, or honestly precise.
+
+This article audits that gap in a declared invented composite roastery. Bean A is the dearer highland arabica component. Bean B is the cheaper conilon component. The house blend uses 70 percent A and 30 percent B by green mass. Its ingredient cost is 48.00 reais for one kilogram of green input. The espresso blend uses 65 percent A and 35 percent B. Its ingredient cost is 46.50 reais per kilogram of green input. No real roaster, supplier, customer, sack, or invoice is described. Every commercial number is invented for teaching and every calculation can be checked from the stated inputs.
+
+Solving the two equations gives 57.00 reais per kilogram for bean A. It also gives 27.00 reais per kilogram for bean B. Those round values look reassuring, perhaps suspiciously reassuring. They were built into the composite so that errors can be measured against a known truth. In a real ledger the truth would not arrive labelled. The auditor would see only two blend costs, perhaps rounded, allocated, or contaminated by freight and shrinkage. The central question is therefore not whether elimination works. The question is how much ledger noise the elimination magnifies.
+
+The magnification is large because the recipes are nearly the same recipe. Their A shares differ by only 0.05, or five percentage points. Subtracting one equation from the other leaves 0.05 times the bean-cost difference. A modest 1.50 reais gap between blend costs must therefore explain a 30.00 reais gap between beans. Division by 0.05 is the whole story in miniature. Numerical linear algebra calls this sensitivity ill-conditioning when small input changes produce large solution changes \cite{ref2}\cite{ref3}. Regression diagnostics use the related language of collinearity for nearly dependent explanatory directions \cite{ref4}.
+
+That language matters beyond coffee. Simultaneous equations appear in mixtures, tickets, rations, alloys, timetables, and school problems about adult and child prices. The Brazilian curriculum expects learners to solve and elaborate everyday problems involving simultaneous linear equations, using algebraic and graphical techniques \cite{ref5}. International assessment likewise values formulating a situation mathematically and interpreting the result back in context \cite{ref6}. Interpretation includes asking whether the data design can support the inferred quantities. A graph with two nearly parallel lines makes the point visually. Their intersection exists, but a pencil-width shift in either line moves it a long way.
+
+Three distinctions organise the audit. First, exactness is not stability: exact inputs give exact bean costs, while approximate inputs may not. Second, prediction is not identification: costs of blends near the observed recipes can be predicted well even when pure bean costs cannot. Third, a recipe percentage needs a mass basis: green-mass shares and roasted-mass shares differ once roast yield enters. Coffee loses mass during roasting, with kinetics depending on process conditions \cite{ref7}. Ignoring that basis can bias cost per roasted kilogram even before conditioning is considered.
+
+The article proceeds as a theoretical audit, not as a market study. It derives the inverse matrix, condition numbers, worst-case intervals, and random-error variances. It then tests remedies that a roaster or teacher could actually use. A third separated blend, a direct invoice anchor, least squares, and explicit tolerance reporting are compared. Ridge-type shrinkage is discussed only with a warning, because stabilising an estimate by pulling it toward a prior is not the same as adding evidence \cite{ref8}\cite{ref9}. The aim is a reporting rule that prevents two similar blends from masquerading as two independent measurements of bean prices.
+
+The contribution of this article is a new approach to a familiar school system: audit the design before trusting the solution. Instead of stopping at 57.00 and 27.00 reais, the analysis asks what evidence those numbers actually contain. That shift matters when inferred bean costs enter inventory valuation. Suppose the roaster holds 400 kilograms of A and 600 kilograms of B. Under the extreme opposite-error scenario, A is overstated by 6.50 reais per kilogram and B understated by 13.50. Stock value then changes by 400 times 6.50 minus 600 times 13.50. The result is minus 5,500 reais, although each blend cost was wrong by only half a real. A balance-sheet number can therefore inherit a large error from a small allocation choice. Supplier negotiation faces the same hazard in a more personal form. An inferred B cost of 13.50 invites one conversation, while 40.50 invites the opposite. Neither conversation is justified without stronger identification. The audit protects both the ledger and the relationship.
+
+\section{Theoretical Background}
+Let x denote the green-bean cost of A in reais per kilogram. Let y denote the corresponding cost of B. Let c1 and c2 denote ingredient costs per kilogram of green blend input. The house and espresso recipes give 0.70x plus 0.30y equals c1, and 0.65x plus 0.35y equals c2. In matrix form the recipe matrix has rows (0.70, 0.30) and (0.65, 0.35). Each row sums to one because the shares exhaust the green mass. This row-sum property later explains why a common cost shift passes through unchanged.
+
+Elementary elimination exposes the weak direction immediately. Subtracting the second equation from the first gives 0.05x minus 0.05y equals c1 minus c2. Hence x minus y equals 20 times the blend-cost gap. With c1 equal to 48.00 and c2 equal to 46.50, the gap is 1.50 reais. The inferred bean gap is therefore 30.00 reais. Substituting y equal to x minus 30 into the house equation gives x minus 9.00 equals 48.00. Thus x equals 57.00 and y equals 27.00. Standard elimination and matrix inversion agree, as they must for a nonsingular system \cite{ref1}\cite{ref2}.
+
+The determinant of the recipe matrix is 0.70 times 0.35 minus 0.30 times 0.65. That is 0.245 minus 0.195, or 0.050. The inverse is consequently one twentieth of the matrix with rows (0.35, -0.30) and (-0.65, 0.70). Simplifying gives rows (7, -6) and (-13, 14). Therefore x equals 7c1 minus 6c2, while y equals -13c1 plus 14c2. These integer coefficients are an audit gift. Anyone can see that a one-real change in one blend cost moves a bean cost by several reais.
+
+Determinant size alone is not a scale-free diagnosis. If recipes were written as percentages, rows would be (70, 30) and (65, 35). The determinant would become 500, although the geometry and inference would be unchanged after rescaling costs. Higham's treatment of accuracy stresses scaling, norms, and the distinction between a problem's conditioning and an algorithm's stability \cite{ref3}. The present problem is ill-conditioned for bean separation. Elimination in exact arithmetic is not the culprit. Better software cannot create information that the recipe design failed to collect \cite{ref10}\cite{ref11}.
+
+Geometry gives a scale-aware picture. The angle between the two recipe rows is about 5.10 degrees. Their dot product is 0.560, their lengths are about 0.762 and 0.738, and the sine of the angle is about 0.089. Nearly parallel rows mean nearly the same weighted average is measured twice. In the x-y plane, the equation lines have slopes -2.333 and -1.857. Those slopes look different enough on a casual sketch. Yet their intersection still slides sharply when intercepts move, because the lines cross at a shallow angle.
+
+Condition numbers summarise worst-case relative sensitivity in a chosen norm \cite{ref2}\cite{ref10}. The infinity norm of the recipe matrix is 1, since each row sums to one. The inverse has absolute row sums 13 and 27, so its infinity norm is 27. The infinity-norm condition number is therefore 27. The two-norm condition number is about 22.46. Neither number says every error is multiplied by that factor. Each bounds a worst case under a particular norm and scaling. The explicit inverse is more informative here because it shows which bean absorbs which error.
+
+Reparameterisation separates the strong and weak information. Write d for x minus y, the bean-cost difference. The house cost is y plus 0.70d, and the espresso cost is y plus 0.65d. Their average level mainly identifies a weighted bean cost near the recipes. Their small difference identifies d only after multiplication by 20. A direction that raises x by 3 and lowers y by 7 leaves the house cost exactly unchanged. It changes the espresso cost by only -0.50 reais. So a ledger tolerance of half a real cannot distinguish the truth (57, 27) from (60, 20) using the house blend, and barely separates them with the espresso blend.
+
+This is the mixture analogue of collinearity in regression. Belsley, Kuh, and Welsch analyse how near dependencies inflate variance and make individual coefficients fragile \cite{ref4}. Marquardt and Hoerl and Kennard proposed ridge methods to trade bias for variance in such settings \cite{ref8}\cite{ref9}. The analogy should not be stretched into a claim that two recipes form a statistical sample. There are no repeated observations and no sampling distribution unless an error model is declared. The audit therefore treats worst-case bounds as primary. Gaussian calculations appear only as a sensitivity illustration with stated standard deviations.
+
+Prediction has a different geometry from identification. For a proposed blend with A share a, predicted cost is a x plus (1-a) y. Substituting the inverse gives error coefficients (20a-13) for c1 and (14-20a) for c2. At a equal to 0.675, midway between recipes, coefficients are 0.5 and 0.5. At a equal to 0.70 they are 1 and 0, recovering the house measurement. At a equal to 1 they are 7 and -6, recovering pure bean A. Extrapolation away from the observed recipe interval is where fragility grows. This distinction is central to honest use of the model.
+
+Roast yield adds a second, independent modelling layer. Green coffee loses water and volatile mass during roasting. Vargas-Elías and coauthors modelled mass-loss kinetics for arabica coffee and reported process-dependent behaviour \cite{ref7}. A recipe stated by green mass is not automatically a recipe by roasted mass. If bean yields differ, the roasted shares shift toward the bean with higher yield. Cost per roasted kilogram must divide green input cost by output yield, or equivalently price the green quantities needed for one roasted kilogram. Confusing those bases creates a systematic error, not random noise.
+
+Finally, curriculum context is not decoration. Skill EM13MAT301 concerns simultaneous linear equations in everyday and other-area problems \cite{ref5}. A complete school treatment can solve the system, graph the lines, and then perturb one cost by 0.50 reais. Students would see the intersection jump and learn that a unique solution can still be a weak measurement. That lesson aligns with mathematical literacy as interpretation and judgement, not only procedure \cite{ref6}. It also protects small businesses from false precision in supplier negotiations.
+
+Singular values express the same weakness without choosing a coordinate direction. For the observed recipe matrix, the singular values are about 1.060 and 0.047. Their ratio is the two-norm condition number, about 22.46. The small singular value corresponds to changing bean costs in opposite directions. Such a change barely moves either blend cost, so the data respond weakly to it. For the separated design, singular values are about 1.023 and 0.391. Their ratio is only about 2.62. The contrast is not that one matrix is invertible and the other is not. Both are invertible. The contrast is how much output movement a unit input movement buys. Matrix computation texts treat singular values as a central diagnostic for rank and sensitivity \cite{ref2}\cite{ref10}. Here they translate a roastery question into geometry: the weak direction is the bean-price difference. A general formula sharpens the point. If A shares are a and a minus delta, the determinant equals delta exactly. Recipe separation is therefore not a vague virtue. It is the denominator of the inverse. Halving delta roughly doubles error coefficients, while doubling delta roughly halves them.
+
+\section{Approach}
+The composite scenario is deliberately small enough for hand checking. Table 1 states the two observed blends, one validation blend, and two hypothetical separated blends. The observed house cost is 48.00 reais per kilogram of green input. The observed espresso cost is 46.50 reais. A 50/50 check blend is assigned an observed cost of 42.40 reais. Under the exact bean costs its predicted cost would be 42.00 reais, so the check carries a 0.40 reais discrepancy. The separated design uses 80/20 and 40/60 recipes. At the same bean costs those blends would cost 51.00 and 39.00 reais respectively.
+
+All values are invented and declared as such. They are not estimates for Brazilian coffee markets. Currency units are reais per kilogram unless a roasted basis is stated. Recipe shares are green-mass shares in the main system. Bean A yield is set at 0.86 kilograms roasted per kilogram green. Bean B yield is set at 0.82. Those yields are scenario inputs, chosen to show basis effects, not measurements from the cited roasting study \cite{ref7}. Selling prices of 92.00 and 89.00 reais per roasted kilogram are used only for a margin illustration.
+
+The first analysis step solves the two-by-two system exactly. The second step differentiates the solution with respect to blend costs. Because the model is linear, finite error propagation is exact rather than a Taylor approximation. If blend-cost errors are e1 and e2, then the error in x is 7e1 minus 6e2. The error in y is -13e1 plus 14e2. Worst cases over a square tolerance region occur at corners. This is interval arithmetic for a linear map, and the image of the error square is a parallelogram. Reporting only separate x and y intervals hides their strong negative correlation.
+
+Tolerance levels are chosen to represent ledger realities. A half-real error could come from freight allocation, shrinkage, a discount posted to the wrong blend, or rounding a monthly average. A ten-cent error is smaller and still consequential. Even a five-cent error matters for bean B. These are audit stresses, not claims about a particular accounting system. Common-mode errors are tested separately from opposite-sign errors. That separation matters because adding the same amount to both blend costs raises both bean costs by that amount. Opposite errors attack the weak difference direction.
+
+The third step compares recipe designs. The separated 80/20 and 40/60 matrix has determinant 0.40. Its inverse has rows (1.5, -0.5) and (-1, 2). Its infinity-norm condition number is 3. The angle between its rows is about 42.27 degrees. This design is not proposed as a product line that customers must want. It represents any additional measurement with a sufficiently different A share. A trial blend, a single-origin lot, or a supplier invoice can play the same mathematical role.
+
+The fourth step adds the 50/50 check blend by least squares. Three equations for two unknowns generally have no exact solution when costs disagree. Least squares chooses bean costs minimising the sum of squared residuals \cite{ref1}\cite{ref2}. Equal weights are used because the scenario gives no reason to trust one blend cost more. Residuals are reported rather than hidden. A small residual does not prove the bean costs are true. It shows consistency among the three blend observations under the recipe model.
+
+The fifth step tests direct anchors. One anchor fixes bean A at 56.00 reais from a hypothetical invoice. The house equation then implies bean B, and the espresso equation becomes a check. Another anchor fixes bean B at 28.00 reais. Anchors are not treated as error-free in principle. They are shown because one trustworthy direct price can break the near-collinearity more effectively than another similar blend. In practice the anchor needs date, grade, moisture, freight, and tax comparability.
+
+The sixth step examines recipe misrecording. Suppose the house blend truly used 68 percent A while the ledger says 70 percent. At true bean costs, its cost would be 47.40 rather than 48.00 reais. Solving with the recorded recipes then gives distorted bean costs. This stress is different from cost noise. It is model error in the coefficient matrix. Numerical analysis distinguishes perturbations in data from perturbations in the matrix, although both can be amplified by conditioning \cite{ref3}\cite{ref11}.
+
+The seventh step converts green cost to roasted cost. With green-mass recipes, house yield is 0.70 times 0.86 plus 0.30 times 0.82, equal to 0.848. Espresso yield is 0.846. Dividing green ingredient cost by yield gives cost per roasted kilogram. With roasted-mass recipes, the calculation reverses: green quantities are roasted shares divided by bean yields. Comparing the two bases quantifies a labelling ambiguity that a spreadsheet might conceal.
+
+No optimisation over price, demand, taste, or inventory is attempted. The article does not estimate willingness to pay. It does not claim that separated blends taste acceptable. It asks a narrower audit question with a checkable answer. That narrowness is a strength for teaching and for ledger review. It also marks the boundary of the conclusion. Better conditioning improves cost inference; it does not by itself make a blend commercially wise.
+
+An audit trail accompanies every stress test. Each scenario states which input changed, by how much, and whether the change was common or differential. That discipline prevents a common reporting trick. A writer can make sensitivity look small by perturbing both blend costs in the same direction. The resulting bean costs move gently, but the dangerous direction was never tested. Conversely, a writer can exaggerate fragility with implausibly large errors. The half-real stress is therefore paired with ten-cent and five-cent stresses. Readers can scale the results linearly for their own tolerance. Because the model is linear, doubling blend-cost tolerance doubles worst-case bean error. No simulation seed or hidden spreadsheet is needed. Hand arithmetic, the inverse matrix, and the stated tables reproduce every headline number. Alternative remedies are judged by the same standard. A remedy must either reduce error coefficients, add independent evidence, or make uncertainty explicit. Merely reformatting the same two equations does none of those things. Elimination, substitution, graphs, and matrix inversion are equivalent representations here \cite{ref1}. Their agreement checks arithmetic, not identification.
+
+\section{Development and Discussion}
+The exact solution is x equal to 57.00 reais and y equal to 27.00 reais. Substitution checks both blends: 0.70 times 57 plus 0.30 times 27 equals 39.90 plus 8.10, or 48.00. Likewise, 0.65 times 57 plus 0.35 times 27 equals 37.05 plus 9.45, or 46.50. There is no arithmetic mystery. The mystery is why such clean outputs should be distrusted when inputs are approximate. The inverse coefficients answer that question. Bean A is seven house costs minus six espresso costs. Bean B is fourteen espresso costs minus thirteen house costs. Large cancelling terms manufacture a modest result.
+
+Table 2 shows the consequences. If only the house cost is overstated by 0.50 reais, inferred A rises to 60.50 and B falls to 20.50. If only the espresso cost is overstated by 0.50, A falls to 54.00 and B rises to 34.00. If the errors oppose each other, the distortion doubles in the weak direction. House up and espresso down gives A equal to 63.50 and B equal to 13.50. House down and espresso up gives A equal to 50.50 and B equal to 40.50. A buyer using the first pair might accuse the B supplier of overcharging by half. A buyer using the second might think B is nearly as dear as A. Both accusations could arise from half-real allocation errors.
+
+Common-mode error behaves entirely differently. If both blend costs rise by 0.50 reais, both bean costs rise by 0.50, to 57.50 and 27.50. The inverse rows sum to one, so a shared shift passes through. This is why the audit must ask how blend costs were constructed. A fuel surcharge allocated proportionally to both blends may be common-mode. A discount posted to one blend, or shrinkage charged to one batch, is differential. Differential error is the dangerous kind. Accounting provenance therefore matters as much as algebra.
+
+Smaller tolerances still bite. With each blend cost uncertain by at most 0.10 reais, worst-case error is 1.30 reais for A and 2.70 reais for B. With five-cent tolerance, the bounds are 0.65 and 1.35 reais. Even rounding blend costs to the nearest cent allows half-cent errors. Those alone permit worst-case bean errors of 0.065 and 0.135 reais. Cent-level bean-cost claims are therefore theatre unless blend costs are known far more precisely. Reporting 57.00 and 27.00 is fine for the exact composite. Reporting them as measured supplier prices would need a tolerance statement.
+
+Random-error arithmetic tells the same story with correlation. Suppose independent blend-cost errors each have standard deviation 0.25 reais. Then the standard deviation of inferred A is about 2.30 reais. For B it is about 4.78 reais. Their correlation is about -0.994. That near-perfect negative correlation is the signature of a weakly identified difference. When A is overestimated, B is almost surely underestimated. Separate confidence intervals that ignore correlation would describe a rectangle containing many jointly impossible pairs. The feasible error region is a thin parallelogram stretched along the weak direction.
+
+The area calculation makes the stretching visible. The inverse determinant has absolute value 20. A one-by-one error square in blend-cost space maps to a parallelogram of area 20 in bean-cost space. Area inflation is not itself an error bound. It does show how a small tolerance box becomes a large set of compatible bean prices. Non-negativity trims little here because even the extreme B value, 13.50, remains positive. Plausible market ranges could trim more, but then the conclusion would depend on those external ranges. They should be declared as prior information, not smuggled in as algebra.
+
+Prediction inside the recipe interval is much safer. A 67.5/32.5 blend has predicted cost 47.25 reais. Its error coefficients are 0.5 and 0.5, so half-real blend errors move it by at most 0.50. A 60/40 blend, modestly outside the interval, costs 45.00 reais at the truth. Its coefficients are -1 and 2, giving worst-case error 1.50 reais under the same tolerance. A 90/10 blend costs 54.00 reais, with coefficients 5 and -4 and worst-case error 4.50. Pure A and pure B are the extreme extrapolations. The model is thus useful for nearby blend costing while weak for bean attribution. Confusing those uses is the main practical failure.
+
+The separated design shows what better evidence looks like. Recipes 80/20 and 40/60 would cost 51.00 and 39.00 reais at the true bean costs. Their inverse coefficients are small: A equals 1.5 times the first cost minus 0.5 times the second. B equals twice the second minus the first. Half-real opposite errors move A by at most 1.00 real and B by at most 1.50. The condition number falls from 27 to 3. Under independent errors with standard deviation 0.25, bean standard deviations fall to about 0.40 and 0.56 reais. Design, not computational effort, produces the improvement \cite{ref2}\cite{ref10}.
+
+Adding the 50/50 check blend also helps, because its recipe is farther from the observed pair. Least squares with costs 48.00, 46.50, and 42.40 gives A about 56.31 and B about 28.46. Predicted blend costs are 47.95, 46.56, and 42.38 reais. Residuals are about 0.05, -0.06, and 0.02 reais. The check blend discrepancy of 0.40 is mostly absorbed by moving bean costs toward each other. That movement is reasonable if all three costs have similar error. It is not reasonable if the check blend used a different grade or an old sack. Least squares spreads disagreement; it does not identify its cause \cite{ref1}\cite{ref12}.
+
+A direct invoice anchor is stronger still. If bean A is known to cost 56.00 reais, the house equation gives B equal to 29.33 reais. The espresso blend is then predicted at 46.67, only 0.17 above its recorded cost. If bean B is known at 28.00, the house equation gives A equal to 56.57. Espresso is predicted at 46.57, only 0.07 above record. Either anchor turns the second blend into a consistency check. The remaining question is comparability of the anchored price. Date, grade, moisture, freight, and payment terms must match the blend ledger.
+
+Recipe misrecording can be worse than cost noise. Suppose the house blend truly contained 68 percent A, not 70 percent. Its true cost would be 47.40 reais, while espresso remains 46.50. An analyst using recorded recipes solves x equal to 7 times 47.40 minus 6 times 46.50, obtaining 52.80. Bean B becomes 34.80. A two-percentage-point recipe error has moved A down by 4.20 and B up by 7.80. Weighing discipline and batch records are therefore part of numerical quality. A precise solver fed the wrong matrix gives a precise wrong answer \cite{ref3}\cite{ref11}.
+
+Ridge shrinkage deserves a cautious paragraph. Ridge methods stabilise collinear estimates by penalising large coefficients or deviations from a prior \cite{ref8}\cite{ref9}. Here one might penalise an implausibly large bean-cost difference. That could reduce variance if the prior range is genuinely known. It could also hide a real price shock or a recipe error. The shrunken estimate would no longer reproduce both blend costs exactly. Residuals would have to be reported and the penalty justified. For a school problem or a small ledger, collecting one separated observation is cleaner than tuning a penalty. Shrinkage is a decision under prior belief, not a substitute for identification.
+
+Roast yield changes the meaning of a kilogram. Under green-mass recipes, house yield is 0.848 kilograms roasted per kilogram green. Ingredient cost per roasted kilogram is 48.00 divided by 0.848, about 56.60 reais. Espresso yield is 0.846, giving about 54.96 reais. At selling prices of 92.00 and 89.00 reais, gross amounts before labour, packaging, energy, rent, and tax are about 35.40 and 34.04 reais. If someone mistakenly treated 48.00 as cost per roasted kilogram, house gross amount would appear to be 44.00. The overstatement is about 8.60 reais per roasted kilogram. That error dwarfs the blend-cost tolerance.
+
+Basis ambiguity is subtler. If 70/30 describes roasted-mass shares, producing one roasted kilogram needs 0.70 divided by 0.86 kilograms of green A. That is about 0.814 kilograms. It also needs 0.30 divided by 0.82, about 0.366 kilograms of green B. Total green input is about 1.180 kilograms, costing about 56.27 reais. The green-mass interpretation gave 56.60 reais. The difference is about 0.33 reais per roasted kilogram. For espresso the corresponding values are about 54.61 and 54.96, a difference near 0.35. A recipe sheet that omits its mass basis leaves a systematic ambiguity. Roasting mass loss is real and process-dependent, so the basis cannot be waved away \cite{ref7}.
+
+These results suggest a reporting protocol. First, report blend costs as the primary measured quantities, with tolerance and allocation rules. Second, report inferred bean costs only with worst-case or probabilistic intervals and their correlation. Third, state whether shares are green-mass or roasted-mass shares. Fourth, add a separated blend, a single-origin lot, or an invoice anchor before using bean costs in negotiation. Fifth, use the two-blend model freely for interpolation between 65 and 70 percent A, cautiously just outside, and not for pure-bean claims. Sixth, keep residuals visible when extra blends disagree.
+
+For teaching, the composite is a compact laboratory. Students can solve by elimination, graph two shallow-crossing lines, perturb one intercept, and watch the intersection move \cite{ref5}. They can compare a separated design and discover that experimental design is mathematics, not merely logistics. They can also discuss why a calculator display with many decimals does not create knowledge. That discussion fits broader mathematical literacy: formulate, employ, and interpret, with interpretation including uncertainty \cite{ref6}. The coffee setting is concrete, but the weak-difference structure recurs wherever two mixtures differ only slightly.
+
+Limitations remain clear. The scenario has two beans, fixed recipes, and no quality differences within a bean. Real costs vary by lot, date, moisture, defects, freight, and exchange rates. Blend cost may include labour or energy allocated by batch size. Taste constraints may forbid separated recipes. None of those complications rescues the two-similar-blends design. Most add further error channels. The audit conclusion is therefore conservative: if identification fails in this clean composite, it needs more evidence in a messier ledger, not more decimal places.
+
+The determinant formula gives a design target. Keep the house recipe at 70 percent A and move the second recipe farther away. With a 50/50 second blend, delta is 0.20 and worst-case B error under half-real tolerance falls to 3.00 reais. With a 40/60 second blend, delta is 0.30 and the bound falls to about 1.83 reais. The improvement is purchased by recipe distance, not by more decimal places. A roaster need not sell the distant blend permanently. A small trial batch, a staff tasting lot, or a single-origin purchase can supply the separated observation. What matters is comparable costing. If the trial uses a different grade, date, or freight rule, its distance may introduce bias instead of information. Design and provenance must improve together. This is also why adding many similar blends is weak medicine. Ten recipes between 64 and 71 percent A still crowd into a narrow direction. Their average may reduce independent noise, yet shared allocation bias remains. One well-separated, well-documented observation can be worth more than a shelf of near-duplicates.
+
+\section{Conclusion}
+Two similar coffee blends can determine two bean costs exactly and still measure them badly. In the declared composite, 70/30 and 65/35 recipes with costs 48.00 and 46.50 reais imply bean costs of 57.00 and 27.00 reais. The inverse coefficients, 7 and -6 for bean A and -13 and 14 for bean B, expose the fragility. Half-real opposite errors in blend costs can move the inferred beans to 63.50 and 13.50, or to 50.50 and 40.50. The condition number is 27, and the recipe rows meet at only about 5.10 degrees \cite{ref2}\cite{ref3}.
+
+The same model remains useful for nearby blend prediction. Interpolation between the recipes has small error coefficients. Extrapolation toward pure beans amplifies error rapidly. That contrast should govern practice. Blend costing and bean-cost attribution are different tasks with different evidence needs. A separated 80/20 and 40/60 design cuts the condition number to 3. A 50/50 check blend and least squares improve consistency assessment. A comparable invoice anchor can break the collinearity directly \cite{ref1}\cite{ref4}.
+
+Roast yield must be stated alongside every recipe. Green-mass and roasted-mass interpretations differed by about 0.33 to 0.35 reais per roasted kilogram in the scenario. Treating green cost as roasted cost overstated gross amount by about 8.60 reais. Mass loss during roasting is a physical part of the cost model, not a footnote \cite{ref7}.
+
+The honest report is therefore short. State the blend costs, their tolerance, the recipe basis, and the inferred bean interval with its negative correlation. Do not present 57.00 and 27.00 as measured supplier prices from two similar blends alone. Add separated evidence before negotiating from bean costs. For the classroom, the example turns simultaneous equations into a lesson on design and interpretation, exactly where algebraic technique meets judgement \cite{ref6}\cite{ref5}.
+
+A practical rule follows for any two-mixture problem, not only coffee. Before reporting component costs, compute the inverse coefficients or an equivalent sensitivity check. If a plausible input tolerance moves a component by more than the decision can bear, collect separated evidence. That evidence may be a distant recipe, a direct component price, or a physical measurement with a different weighting. Until then, report the mixture quantities that the data identify well. In this composite those are blend costs near 65 to 70 percent A. Bean costs should carry intervals, correlation, and a warning against negotiation use. The contribution is deliberately modest and therefore portable. It gives teachers, auditors, and small producers a hand-checkable test for false precision. The test needs only subtraction, a determinant, and honest tolerance. It also gives students a reason to care about conditioning before they meet large matrices. A unique intersection is the beginning of interpretation, not its end \cite{ref6}\cite{ref5}. When recipes differ by five percentage points, algebra divides by 0.05. Everyone using the answer should know that division happened.
+
+One final check keeps the conclusion honest. Nothing in this audit says the true bean costs cannot be 57.00 and 27.00 reais. In the composite they are exactly those values by construction. The claim is about evidence, not about impossibility. Two similar blends are compatible with a long, thin set of bean-cost pairs. Selecting the centre of that set and printing it without tolerance overstates what was measured. Selecting it with intervals, correlation, recipe basis, and a plan for separated evidence is sound practice. That distinction travels well beyond one roastery. It applies to alloys, rations, ticket bundles, chemical mixtures, and any ledger that reverses two near-identical averages. Wherever the difference between mixtures is small, the inferred components deserve suspicion proportional to one divided by that difference.
+
+The roaster who follows this rule loses nothing useful. Blend prices can still be set from blend costs, nearby recipes can still be costed by interpolation, and purchasing can still proceed with explicit uncertainty. What disappears is only the false certainty that two similar recipes measured two separate beans. Replacing that certainty with a tolerance interval and one separated observation is a small price for decisions that remain defensible when the ledger is questioned later by a supplier, a teacher, an auditor, or the roaster's own future self.
+
+\begin{table}[htbp]\centering\small\setlength{\tabcolsep}{4pt}\caption{Declared invented composite coffee blends and ingredient costs per kilogram of green input. Source: Invented composite teaching scenario stated in this article.}\begin{tabularx}{\linewidth}{>{\hsize=1.000\hsize\raggedright\arraybackslash}X>{\hsize=1.000\hsize\raggedright\arraybackslash}X>{\hsize=1.000\hsize\raggedright\arraybackslash}X>{\hsize=1.000\hsize\raggedright\arraybackslash}X>{\hsize=1.000\hsize\raggedright\arraybackslash}X}\toprule Blend & Bean A share \% & Bean B share \% & Cost reais/kg green & Role \\ House & 70 & 30 & 48.00 & Observed \\ Espresso & 65 & 35 & 46.50 & Observed \\ Check & 50 & 50 & 42.40 & Validation \\ Separated one & 80 & 20 & 51.00 & Hypothetical design \\ Separated two & 40 & 60 & 39.00 & Hypothetical design \\ \bottomrule\end{tabularx}\end{table}
+\begin{table}[htbp]\centering\small\setlength{\tabcolsep}{4pt}\caption{Sensitivity of inferred bean costs to half-real blend-cost errors in the composite. Source: Calculations from the declared invented composite inputs in this article.}\begin{tabularx}{\linewidth}{>{\hsize=1.042\hsize\raggedright\arraybackslash}X>{\hsize=0.989\hsize\raggedright\arraybackslash}X>{\hsize=0.989\hsize\raggedright\arraybackslash}X>{\hsize=0.989\hsize\raggedright\arraybackslash}X>{\hsize=0.989\hsize\raggedright\arraybackslash}X}\toprule Scenario & House error & Espresso error & Inferred A & Inferred B \\ Baseline & 0.00 & 0.00 & 57.00 & 27.00 \\ House only up & +0.50 & 0.00 & 60.50 & 20.50 \\ Espresso only up & 0.00 & +0.50 & 54.00 & 34.00 \\ Opposite, house up & +0.50 & -0.50 & 63.50 & 13.50 \\ Opposite, espresso up & -0.50 & +0.50 & 50.50 & 40.50 \\ Common shift up & +0.50 & +0.50 & 57.50 & 27.50 \\ \bottomrule\end{tabularx}\end{table}
+\begin{equation}0.70x + 0.30y = 48.00 and 0.65x + 0.35y = 46.50, giving x = 57.00 and y = 27.00 reais per kilogram\end{equation}
+\begin{equation}determinant = 0.70(0.35) - 0.30(0.65) = 0.245 - 0.195 = 0.050\end{equation}
+\begin{equation}inverse recipe matrix = [[7, -6], [-13, 14]], so x = 7c1 - 6c2 and y = -13c1 + 14c2\end{equation}
+\begin{equation}error propagation: dx = 7e1 - 6e2 and dy = -13e1 + 14e2; |e1|,|e2| <= 0.50 gives |dx| <= 6.50 and |dy| <= 13.50\end{equation}
+\begin{equation}infinity-norm condition number = 1 x 27 = 27 for 70/30 and 65/35; separated 80/20 and 40/60 gives 3\end{equation}
+\begin{equation}prediction at A share a: error coefficients (20a - 13) and (14 - 20a); at a = 0.675 they are 0.5 and 0.5\end{equation}
+\begin{equation}least squares with a 50/50 check blend at 42.40 gives x = 56.31 and y = 28.46 reais per kilogram\end{equation}
+\begin{equation}house roasted cost = 48.00/0.848 = 56.60 reais per roasted kilogram; espresso = 46.50/0.846 = 54.96\end{equation}
+
+\section*{Declarations}
+\addcontentsline{toc}{section}{Declarations}
+\paragraph{Ethics} No human participants, animals or personal data were involved; the roastery, beans, blends, costs, yields and prices are a declared invented composite teaching scenario created for this analysis.
+\paragraph{Funding} No external funding was received for this article.
+\paragraph{Conflict of Interest} The author declares no conflict of interest.
+\paragraph{Data Availability} All composite inputs, tables, equations and recomputations are stated in full in the article; cited sources are publicly available.
+\paragraph{Author Contributions} The author conceived the analysis, performed all calculations, wrote the article and approved the final version.
+\paragraph{License} This article is published under the CC BY 4.0 license.
+
+\small\raggedright
+\renewcommand{\refname}{References}
+\begin{thebibliography}{99}
+\setlength{\itemsep}{3pt}\setlength{\parskip}{0pt}
+\bibitem{ref1} Strang, G. (2023). Introduction to Linear Algebra. \textit{Wellesley-Cambridge Press}. \url{https://math.mit.edu/~gs/linearalgebra/}
+\bibitem{ref2} Golub, G. H.; Van Loan, C. F. (2013). Matrix Computations. \textit{Johns Hopkins University Press}. \url{https://doi.org/10.56021/9781421407944}
+\bibitem{ref3} Higham, N. J. (2002). Accuracy and Stability of Numerical Algorithms. \textit{Society for Industrial and Applied Mathematics}. \url{https://doi.org/10.1137/1.9780898718027}
+\bibitem{ref4} Belsley, D. A.; Kuh, E.; Welsch, R. E. (1980). Regression Diagnostics: Identifying Influential Data and Sources of Collinearity. \textit{Wiley}. \url{https://doi.org/10.1002/0471725153}
+\bibitem{ref5} Brasil. Ministério da Educação (2018). Base Nacional Comum Curricular. \textit{Ministério da Educação}. \url{https://www.gov.br/mec/}
+\bibitem{ref6} OECD (2023). PISA 2022 Assessment and Analytical Framework. \textit{OECD Publishing}. \url{https://doi.org/10.1787/dfe0bf9c-en}
+\bibitem{ref7} Vargas-Elías, G. A.; Corrêa, P. C.; de Souza, N. R.; Baptestini, F. M.; de Melo, E. C. (2016). Kinetics of Mass Loss of Arabica Coffee During Roasting Process. \textit{Engenharia Agrícola}. \url{https://doi.org/10.1590/1809-4430-Eng.Agric.v36n2p300-308/2016}
+\bibitem{ref8} Marquardt, D. W. (1970). Generalized Inverses, Ridge Regression, Biased Linear Estimation, and Nonlinear Estimation. \textit{Technometrics}. \url{https://doi.org/10.1080/00401706.1970.10488699}
+\bibitem{ref9} Hoerl, A. E.; Kennard, R. W. (1970). Ridge Regression: Biased Estimation for Nonorthogonal Problems. \textit{Technometrics}. \url{https://doi.org/10.1080/00401706.1970.10488634}
+\bibitem{ref10} Trefethen, L. N.; Bau, D. (1997). Numerical Linear Algebra. \textit{Society for Industrial and Applied Mathematics}. \url{https://doi.org/10.1137/1.9780898719574}
+\bibitem{ref11} Demmel, J. W. (1997). Applied Numerical Linear Algebra. \textit{Society for Industrial and Applied Mathematics}. \url{https://doi.org/10.1137/1.9781611971446}
+\bibitem{ref12} Higham, N. J.; Mary, T. (2022). Mixed Precision Algorithms in Numerical Linear Algebra. \textit{Acta Numerica}. \url{https://doi.org/10.1017/S0962492922000022}
+\end{thebibliography}
+\end{document}
