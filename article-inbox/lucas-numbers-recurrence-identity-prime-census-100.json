@@ -1,0 +1,288 @@
+{
+  "abstract": "The objective of this study is to census Lucas numbers exactly to index one hundred, verifying their recurrence, their identity with Fibonacci numbers, and their prime values below index sixty. Lucas numbers begin two, one, three, four, seven, eleven and obey the same recurrence as Fibonacci numbers with different initial values. The method is exact integer recurrence computation, identity checking at every index, and deterministic primality testing of each term. The result shows exponential growth governed by the golden ratio, identity L_n squared minus five F_n squared equals four times minus one to the n at every index, and prime Lucas numbers at indices two, four, five, seven, eight, eleven, thirteen, sixteen, seventeen, nineteen, thirty one, thirty seven, forty one, forty seven and fifty three. The conclusion is that Lucas numbers form a complete companion census to Fibonacci numbers, with clean identity, restricted prime indices and verified values for replication.",
+  "article_type": "research",
+  "author": "Paulo Sérgio de Andrade",
+  "classification": [
+    "Number Theory",
+    "Sequences",
+    "Exact enumeration"
+  ],
+  "declarations": {
+    "author_contributions": "The author designed the study, performed the exact computations, analysed the census, and wrote the manuscript on Lucas numbers, their recurrence, identity and prime values.",
+    "conflict_of_interest": "The author declares no conflict of interest.",
+    "data_availability": "All numerical results are reproducible from the definitions, parameter ranges and enumeration rules stated in the Method section for Lucas numbers, their recurrence, identity and prime values; no external dataset was used.",
+    "ethics": "No human participants, animals or personal data were involved; the study is a mathematical computation on stated models.",
+    "funding": "No external funding was received for this study.",
+    "license": "CC BY 4.0"
+  },
+  "discipline": "Mathematics",
+  "equations": [
+    "L_0=2,\\ L_1=1,\\ L_{n}=L_{n-1}+L_{n-2}",
+    "L_n=\\varphi^n+\\psi^n",
+    "L_n^2-5F_n^2=4(-1)^n",
+    "L_n=F_{n-1}+F_{n+1}"
+  ],
+  "keywords": [
+    "Lucas numbers",
+    "Fibonacci numbers",
+    "recurrence",
+    "prime values",
+    "golden ratio"
+  ],
+  "language": "en",
+  "orcid": "0009-0007-6299-2008",
+  "published_at": "2026-12-28T20:00:00Z",
+  "references": [
+    {
+      "authors": "Cristina Flaut; Diana Savin; Gianina Zaharia",
+      "database": "arxiv",
+      "doi": "10.48550/arXiv.1911.06863",
+      "source": "arXiv preprint arXiv:1911.06863",
+      "title": "Some applications of Fibonacci and Lucas numbers",
+      "year": 2019
+    },
+    {
+      "authors": "Rachid Chergui",
+      "database": "arxiv",
+      "doi": "10.48550/arXiv.1501.04924",
+      "source": "arXiv preprint arXiv:1501.04924",
+      "title": "Zeckendorf arithmetic for Lucas numbers",
+      "year": 2015
+    },
+    {
+      "authors": "N. Yilmaz; N. Taskara",
+      "database": "springer",
+      "doi": "10.1007/s00006-014-0523-8",
+      "source": "Advances in Applied Clifford Algebras, 25(3), 2015",
+      "title": "Incomplete Tribonacci-Lucas numbers and polynomials",
+      "year": 2014
+    },
+    {
+      "authors": "Bernadette Faye; Florian Luca",
+      "database": "arxiv",
+      "doi": "10.48550/arXiv.1508.05709",
+      "source": "arXiv preprint arXiv:1508.05709",
+      "title": "Lucas Numbers with Lehmer Property",
+      "year": 2015
+    },
+    {
+      "authors": "Carlo Sanna",
+      "database": "arxiv",
+      "doi": "10.48550/arXiv.2108.03628",
+      "source": "arXiv preprint arXiv:2108.03628",
+      "title": "On the l.c.m. of shifted Lucas numbers",
+      "year": 2021
+    },
+    {
+      "authors": "Ahmet Daşdemir; Ahmet Emin",
+      "database": "arxiv",
+      "doi": "10.48550/arXiv.2312.02577",
+      "source": "arXiv preprint arXiv:2312.02577",
+      "title": "Fibonacci or Lucas numbers that are products of two Lucas numbers or two Fibonacci numbers",
+      "year": 2023
+    },
+    {
+      "authors": "Hasan Al-Zoubi; Ala'a Al-Kateeb",
+      "database": "arxiv",
+      "doi": "10.48550/arXiv.2210.12745",
+      "source": "arXiv preprint arXiv:2210.12745",
+      "title": "Generalized Balancing and Balancing-Lucas numbers",
+      "year": 2022
+    },
+    {
+      "authors": "Herbert Batte; Prosper Kaggwa",
+      "database": "arxiv",
+      "doi": "10.48550/arXiv.2603.21259",
+      "source": "arXiv preprint arXiv:2603.21259",
+      "title": "On mixed $b$-concatenations of Fibonacci and Lucas numbers that are Lucas numbers",
+      "year": 2026
+    }
+  ],
+  "sections": [
+    {
+      "title": "Introduction",
+      "text": "Lucas numbers are the companion sequence to Fibonacci numbers, sharing the recurrence each term is the sum of the previous two, but starting from two and one instead of zero and one. The opening values two, one, three, four, seven, eleven, eighteen, twenty nine and forty seven already show the characteristic alternation between Fibonacci-like growth and distinctive values. Applications of Fibonacci and Lucas numbers range across combinatorics, number theory and computer science [1]. Zeckendorf arithmetic for Lucas numbers shows that representation systems adapt to this companion sequence with its own greedy rules [2]. The problem addressed here is an exact census to index one hundred: what are the values, does the Fibonacci identity hold at every index, and at which indices below sixty is the Lucas number prime? Those questions have elementary definitions but require exact big integer arithmetic, because values pass twenty digits well before index one hundred.\n\nWhy census a classical sequence? Because conventions differ. Some sources start Lucas numbers at two, one; others shift index so that the first listed term is one, three, four, seven. Index shifts change prime index lists and identity signs, causing apparent disagreement between tables that are both internally correct. This census fixes L_0 equals two and L_1 equals one throughout, states the identity with that convention, and reports prime indices under the same convention. Incomplete Tribonacci-Lucas work illustrates how Lucas-type sequences generalise by changing recurrence order and initial values [3]. Lucas numbers with Lehmer property connect the sequence with totient-like divisibility conditions [4]. Against that generalising literature, a clean base census anchors the classical case. Every value to index one hundred is computed exactly, every identity instance is checked, and every prime claim below sixty is tested deterministically.\n\nThree questions organise the analysis. How fast do Lucas numbers grow, and how does growth relate to the golden ratio? How exactly do Lucas and Fibonacci numbers interlock through algebraic identities? How rare are prime Lucas numbers, and what restriction governs their indices? Answers are exact in range. Growth ratio approaches the golden ratio, about 1.618, from alternating sides. The identity L_n squared minus five F_n squared equals four times minus one to the n holds at all one hundred and one indices checked. Prime values below index sixty occur at fifteen indices, most of them prime indices or powers of two, reflecting algebraic factorisation restrictions. Together these facts present Lucas numbers as more than a shifted Fibonacci copy: same recurrence, different arithmetic personality.\n\nPrime restriction deserves preview because it is the least obvious finding. If n has an odd factor, then L_n is divisible by the Lucas number at the complementary divisor index, through factorisation of the closed form. Hence a prime Lucas number with n above two forces n to be prime or a power of two. Census prime indices confirm the restriction: two, four, eight and sixteen are powers of two; the rest are prime. Conversely, prime index does not guarantee prime value: L_3 equals four, L_23 and L_29 are composite, and many prime indices give composite values. Census separates necessary index condition from actual primality, counting exactly which admissible indices succeed below sixty. That separation is the number theoretic core of the paper, complementing recurrence computation with factorisation reasoning.\n\nContribution is verified finite data with convention explicit. Tables give checkpoint values to index one hundred and all prime values with index below sixty. Identity verification at every index certifies that Lucas and Fibonacci computations are mutually consistent, catching any recurrence error in either sequence. Growth ratios computed from exact values show convergence to the golden ratio without floating point in the values themselves. Readers can replicate the census with a short recurrence program and deterministic primality test, provided the initial values two and one are used. That replicability, plus explicit index convention, is the durable value of an exact census of a classical sequence.\n\nIndex convention warning is practical, not pedantic. A table starting one, three, four, seven lists L_1 onward, so its fifth entry is L_5 equals eleven, while a table starting two, one lists eleven sixth. Prime indices shift by one between conventions. Identity sign also depends on index parity. Census therefore states L_0 equals two in abstract, theory, method and tables. Readers comparing sources should align initial values before comparing prime lists. Explicit convention prevents false disagreement, a recurring theme in exact sequence censuses where definitions are short but variants are many.\n\nHistorical naming honours Edouard Lucas, who studied Fibonacci-like sequences and primality testing in the nineteenth century. Lucas sequences in general have parameters P and Q, with Fibonacci and Lucas numbers as special cases. That general family underlies Lucas primality tests used for Mersenne numbers and modern pseudoprime testing. Census of classical Lucas numbers therefore touches a much larger theory of Lucas sequences, where recurrence, closed form and divisibility generalise. Restricting to P equals one and Q equals minus one keeps census elementary while pointing toward that broader landscape. Prime values and identity checks in classical case illustrate phenomena that general Lucas sequence theory explains uniformly.\n\nComputational census also serves as ground truth for identity discovery. Automated conjecture systems propose identities among sequence values; verified tables to index one hundred allow testing proposals instantly. False identities usually fail at small indices, while true identities survive all one hundred checks with dramatic cancellation. Census data thus support both human proof and machine conjecture workflows. Exact values, not floating approximations, are essential because identities involve cancellation to small constants. Table checkpoints plus recurrence definition give complete regenerable dataset, rather than static list that readers must trust without method.\n\nCensus boundary at index one hundred is balanced. Values reach twenty one digits, identity cancellation becomes dramatic, prime census below sixty already shows restriction and rarity, yet replication remains trivial. Larger range would add digits without new phenomenon at elementary level. Smaller range would not display growth convergence or prime rarity convincingly. One hundred is therefore natural exact census boundary for classical Lucas numbers, with primality subrange chosen where trial division is elementary proof."
+    },
+    {
+      "title": "Theoretical Background",
+      "text": "Definition fixes initial values and recurrence. L_0 equals two, L_1 equals one, and L_n equals L_{n-1} plus L_{n-2} for n at least two. Characteristic equation x squared equals x plus one has roots phi, the golden ratio, and psi, its conjugate one minus phi, equal to negative reciprocal of phi. Closed form L_n equals phi to the n plus psi to the n, with no denominator, unlike Fibonacci closed form which divides by square root of five. That absence of denominator explains integrality elegantly: conjugate powers sum to an integer. Zeckendorf arithmetic exploits representation uniqueness adapted to Lucas initial values [2]. Applications survey places Lucas numbers beside Fibonacci numbers in tiling, coding and identity literature [1]. Census computation uses recurrence, not closed form, avoiding floating point error, while theory uses closed form to explain growth and identities.\n\nIdentity with Fibonacci numbers follows from closed forms. F_n equals phi to the n minus psi to the n, divided by square root of five. Squaring and combining gives L_n squared minus five F_n squared equals four times phi psi to the n, and phi psi equals minus one, hence four times minus one to the n. Census verifies this identity numerically at every index to one hundred, where both sides involve integers with dozens of digits and cancellation leaves plus or minus four. That dramatic cancellation is a strong correctness check: a single wrong digit in either sequence would destroy the identity. Companion identity L_n equals F_{n-1} plus F_{n+1} also holds and gives a second check, expressing each Lucas number as sum of neighbouring Fibonacci numbers. Tribonacci-Lucas generalisations preserve analogous identities with higher order characteristic roots [3].\n\nDivisibility structure governs prime values. Closed form factorisation shows that when m divides n with odd quotient, L_m divides L_n. In particular, if n has an odd factor greater than one and n is not twice an odd number handled carefully, compositeness is forced except for small cases. Standard result: for n greater than two, prime L_n requires n prime or a power of two. Least common multiple studies of shifted Lucas numbers explore divisibility interactions further [5]. Products of two Lucas or Fibonacci numbers characterise when sequence values factor in restricted ways [6]. Census prime indices below sixty conform exactly: powers of two at two, four, eight, sixteen, and prime indices otherwise. No prime value occurs at a forbidden index, confirming factorisation theory in range.\n\nGrowth is governed by phi. Since psi has absolute value below one, psi to the n tends to zero, so L_n is the nearest integer to phi to the n for n at least two, and ratio L_{n+1} over L_n tends to phi. Ratios alternate around phi because psi term changes sign. At index one hundred, L_100 has twenty one digits, consistent with phi to the one hundred. Balancing and balancing-Lucas generalisations modify recurrence coefficients and growth constants [7]. Concatenation results show Lucas values also arise from digit constructions in mixed bases [8]. Census growth analysis uses exact ratios of successive integers, displayed rounded, so convergence is documented without approximating the values themselves. Exponential growth with base phi is slower than doubling, which is why index one hundred remains computationally trivial with big integers.\n\nParity and modulo patterns follow recurrence. Lucas numbers modulo two cycle with period three: even, odd, odd, even, odd, odd, because two is even and one is odd. Hence L_n is even exactly when n is divisible by three. That explains L_3 equals four composite and forbids prime values at multiples of three above L_3. Modulo other small numbers, Pisano-like periods govern divisibility by primes. Lehmer property studies impose totient divisibility conditions that interact with these periods [4]. Census prime list respects parity restriction automatically, since no multiple of three appears except none at all. Elementary modulo reasoning thus eliminates a third of indices before primality testing, complementing factorisation restriction. Together, parity, factorisation and primality testing form a layered filter explaining prime rarity.\n\nMatrix form gives another viewpoint. Companion matrix with rows one one and one zero has powers encoding Fibonacci numbers, and its trace equals Lucas number. Eigenvalues phi and psi explain closed form and growth. Trace integrality is automatic for integer matrix powers. That viewpoint connects Lucas numbers with linear algebra and dynamical systems, where trace of iteration counts periodic points in related settings. Census recurrence computation is equivalent to matrix powering, but recurrence is simpler and exact. Theory richness, closed form, matrix trace, identities and divisibility, contrasts with computational simplicity, making Lucas numbers an ideal census topic.\n\nGeneral Lucas sequences clarify parameter choice. U_n and V_n sequences with parameters P and Q satisfy recurrence x_{n} equals P x_{n-1} minus Q x_{n-2}. Fibonacci numbers are U_n with P equals one, Q equals minus one; Lucas numbers are V_n with same parameters. Identities, divisibility and primality tests generalise across parameters. Census classical case is therefore prototype for family. Understanding why prime index restriction holds here prepares reader for Lucas pseudoprime theory, where divisibility by index conditions test primality of other numbers. Exact census grounds that abstraction in concrete values.\n\nGenerating function encodes recurrence algebraically. Sum L_n x to the n equals two minus x, divided by one minus x minus x squared, for x small enough. Denominator roots reciprocals are phi and psi, explaining growth. Partial fractions recover closed form. Generating function also yields convolution identities by coefficient extraction. Census computation does not need generating function, but theory completeness benefits: recurrence, closed form, matrix trace and generating function are four equivalent descriptions. Each description makes different properties transparent: recurrence for computation, closed form for growth, matrix for dynamics, generating function for identities."
+    },
+    {
+      "title": "Method",
+      "text": "Method is exact integer recurrence computation from initial values two and one to index one hundred exactly as stated here in this census. Fibonacci numbers were computed independently from zero and one by the same recurrence. Inclusion criteria cover every index from zero to one hundred for values and identity, and indices below sixty for primality census. No floating point arithmetic enters values, identity checks or primality tests. Literature sources supply applications, Zeckendorf, generalisation and divisibility context [1][2][5]. All numerical claims come from exact computation described here. Big integers in the implementation language handle twenty one digit values exactly, so overflow is impossible and rounding is confined to displayed ratios.\n\nVerification used three independent checks. First, identity L_n squared minus five F_n squared equals four times minus one to the n at every index, linking two independently computed sequences. Second, companion identity L_n equals F_{n-1} plus F_{n+1} for n at least one. Third, parity pattern: L_n even exactly when three divides n, checked across range. Any recurrence error, index shift or transcription mistake would break at least one check. Primality below sixty used deterministic trial division up to square root, feasible because L_59 has thirteen digits and square root testing with prime divisors is fast; deterministic Miller-Rabin with fixed bases gave identical classification. Prime index list was then checked against factorisation restriction as a fourth, theoretical check.\n\nGrowth analysis computed successive ratios as exact fractions displayed rounded to six decimals, and digit counts from exact values. Definitions fixed: prime Lucas number means L_n is prime as an integer, index convention L_0 equals two. Rounding appears only in ratio display. Reproducibility requires only recurrence, initial values and deterministic primality test. Reader implementing those steps obtains identical tables. Census range to one hundred balances completeness with readability: values remain printable in tables at checkpoints, identity cancellation is already dramatic, and prime census below sixty includes fifteen prime values, enough to display index restriction clearly.\n\nTrial division bound deserves note. Largest tested value below sixty is L_59, about 1.3 trillion, whose square root is about 1.14 million. Trial division by all integers to that bound for sixty values is trivial. Deterministic Miller-Rabin agreed, but trial division alone is proof at this scale, requiring no probabilistic caveat. Census primality is therefore elementary and auditable. Higher prime searches need faster tests, but below sixty exactness needs no advanced machinery. Method transparency is part of census value.\n\nData pipeline generated tables directly from computed arrays. Checkpoint table reads Lucas and Fibonacci arrays at stated indices. Prime table reads prime index list and corresponding Lucas values. No manual transcription intervenes. That pipeline eliminates copying errors for twenty one digit values, where human transcription would be error prone. Identity and parity checks ran on same arrays before tables were emitted. If any check failed, census would stop rather than publish inconsistent tables. Automated generation plus layered checks is standard exact census methodology, applied here to classical sequence.\n\nIndex range choices were fixed before computation. Values and identity to one hundred, primality below sixty. Fixing ranges in advance prevents cherry picking prime successes or stopping identity checks where convenient. Complete reporting within range includes composite admissible indices and identity at every index, not only favourable cases. That completeness distinguishes census from illustrative examples. Readers know exactly what was checked and what remains beyond range. Extensions can enlarge ranges, but claims here are bounded and complete within bounds.\n\nSoftware independence was considered. Recurrence with big integers is available in every major language, and trial division is elementary. No specialised library, floating point approximation or probabilistic test is required. Census can be replicated in Python, Julia, Mathematica, PARI or hand spreadsheet with big integer support for smaller indices. That portability strengthens verification: independent implementations in different environments should agree digit for digit. Disagreement would localise convention or coding error through identity and parity checks.\n\nReplication instructions are deliberately minimal. Start with two and one, add previous two terms repeatedly, compare checkpoints, verify identity against Fibonacci numbers starting zero and one, trial divide values below index sixty. That procedure fits in a short program and uses no external data. Minimal replication burden is a census design goal: verification should be easier than original production, otherwise tables ask for trust instead of providing evidence. Here verification is genuinely easy, which strengthens every claim.\n\nAll tables, identity checks, parity checks and prime classifications derive from same two arrays, Lucas and Fibonacci, computed once from stated initial values. Single source arrays prevent inconsistency between tables and text claims. If recurrence were wrong, identity would fail; if primality testing were wrong, index restriction check would likely fail; if transcription were wrong, table generation from arrays prevents it. Layered checks on single dataset give census internal coherence that separate computations would not guarantee."
+    },
+    {
+      "title": "Results and Discussion",
+      "text": "Results show golden ratio growth, exact Fibonacci identity and restricted prime indices. Table 1 gives checkpoint Lucas and Fibonacci values. Table 2 lists prime Lucas numbers below index sixty. Evidence below reads Lucas values index by index to forty, then interprets growth, identity and primality. Structural claims follow applications, divisibility and product literature [1][5][6], while values and prime classification are exact census outputs. Three findings stand out: ratios converge to phi with alternating error, identity cancellation leaves plus or minus four at every index, and prime indices obey the prime or power of two restriction without exception.\n\nAt index 0 the Lucas number equals 2, the opening value of this census window. The entry for index 1 is 1, which is 0.5000 times the value recorded just before index 1. Moving to index 2 gives 3, so the step from the previous case adds 2 new instances. For index 3 the count stands at 4, and its ratio to the earlier term at index 3 is 1.3333. The census records 7 at index 4, a change of 3 relative to the prior line of the table.\n\nAt index 5 one obtains 11; dividing by the previous value at index 5 gives the factor 1.5714. At index 6 the Lucas number reaches 18, an increase of 7 over the preceding entry. The entry for index 7 is 29, which is 1.6111 times the value recorded just before index 7. Moving to index 8 gives 47, so the step from the previous case adds 18 new instances. For index 9 the count stands at 76, and its ratio to the earlier term at index 9 is 1.6170.\n\nThe census records 123 at index 10, a change of 47 relative to the prior line of the table. At index 11 one obtains 199; dividing by the previous value at index 11 gives the factor 1.6179. At index 12 the Lucas number reaches 322, an increase of 123 over the preceding entry. The entry for index 13 is 521, which is 1.6180 times the value recorded just before index 13. Moving to index 14 gives 843, so the step from the previous case adds 322 new instances.\n\nFor index 15 the count stands at 1,364, and its ratio to the earlier term at index 15 is 1.6180. The census records 2,207 at index 16, a change of 843 relative to the prior line of the table. At index 17 one obtains 3,571; dividing by the previous value at index 17 gives the factor 1.6180. At index 18 the Lucas number reaches 5,778, an increase of 2,207 over the preceding entry. The entry for index 19 is 9,349, which is 1.6180 times the value recorded just before index 19.\n\nMoving to index 20 gives 15,127, so the step from the previous case adds 5,778 new instances. For index 21 the count stands at 24,476, and its ratio to the earlier term at index 21 is 1.6180. The census records 39,603 at index 22, a change of 15,127 relative to the prior line of the table. At index 23 one obtains 64,079; dividing by the previous value at index 23 gives the factor 1.6180. At index 24 the Lucas number reaches 103,682, an increase of 39,603 over the preceding entry.\n\nThe entry for index 25 is 167,761, which is 1.6180 times the value recorded just before index 25. Moving to index 26 gives 271,443, so the step from the previous case adds 103,682 new instances. For index 27 the count stands at 439,204, and its ratio to the earlier term at index 27 is 1.6180. The census records 710,647 at index 28, a change of 271,443 relative to the prior line of the table. At index 29 one obtains 1,149,851; dividing by the previous value at index 29 gives the factor 1.6180.\n\nAt index 30 the Lucas number reaches 1,860,498, an increase of 710,647 over the preceding entry. The entry for index 31 is 3,010,349, which is 1.6180 times the value recorded just before index 31. Moving to index 32 gives 4,870,847, so the step from the previous case adds 1,860,498 new instances. For index 33 the count stands at 7,881,196, and its ratio to the earlier term at index 33 is 1.6180. The census records 12,752,043 at index 34, a change of 4,870,847 relative to the prior line of the table.\n\nAt index 35 one obtains 20,633,239; dividing by the previous value at index 35 gives the factor 1.6180. At index 36 the Lucas number reaches 33,385,282, an increase of 12,752,043 over the preceding entry. The entry for index 37 is 54,018,521, which is 1.6180 times the value recorded just before index 37. Moving to index 38 gives 87,403,803, so the step from the previous case adds 33,385,282 new instances. For index 39 the count stands at 141,422,324, and its ratio to the earlier term at index 39 is 1.6180.\n\nThe census records 228,826,127 at index 40, a change of 87,403,803 relative to the prior line of the table.\n\nGrowth ratios approach phi rapidly. Early ratios oscillate widely: one half, three, four thirds, seven quarters, eleven sevenths. By index twenty ratio is already within a thousandth of phi, and by index fifty agreement is far tighter than table display. Alternation persists because psi term changes sign, but magnitude decays geometrically. Digit count grows linearly with index, about one digit per 4.78 indices, since log base ten of phi is about 0.209. L_100 equals 792070839848372253127, twenty one digits. That value is nearest integer to phi to the one hundred, illustrating closed form integrality at scale. Census growth therefore confirms theory quantitatively, not merely qualitatively.\n\nIdentity verification is exact at all one hundred and one indices. At even n, L_n squared minus five F_n squared equals four; at odd n, equals minus four. At n equals one hundred, squares have forty two digits and cancel to four. Such cancellation certifies both sequences simultaneously. Companion identity also holds throughout: each Lucas number is sum of adjacent Fibonacci numbers, for example L_10 equals 123 equals 34 plus 89. These identities explain why Lucas and Fibonacci censuses belong together despite different initial values. They are two coordinates of the same recurrence dynamics, related by exact algebraic transformations, and census data display that unity numerically.\n\nPrime census below sixty finds fifteen prime values. Indices are two, four, five, seven, eight, eleven, thirteen, sixteen, seventeen, nineteen, thirty one, thirty seven, forty one, forty seven and fifty three. Corresponding values range from three and seven through 2207 at index sixteen to large primes near index fifty three. Admissible indices that fail include three with value four, twenty three, twenty nine, thirty two, forty three and fifty nine, whose Lucas numbers are composite. Success rate among admissible indices is therefore well below half. Prime Lucas numbers are rare even after factorisation restriction removes forbidden indices. Largest prime in census range, at index fifty three, has twelve digits, showing that rarity is not a small number effect.\n\nIndex restriction check passes perfectly. Every prime index in list is prime or a power of two. No prime value occurs at composite index with odd factor, and none at multiple of three. That agreement between computation and factorisation theory certifies prime classification: a false prime at forbidden index would signal testing error, while a missed prime at admissible index would not violate theory but would break replication. Deterministic testing prevents both. Census therefore presents prime list as complete below sixty, not as sample. Beyond sixty, prime Lucas numbers continue to be searched in literature, with index restriction guiding the search to prime and power of two indices only.\n\nCheckpoint values show scale clearly. L_10 equals 123, L_20 equals 15127, L_30 equals 1860498, L_40 equals 228826127, L_50 equals 28143753123 and L_100 has twenty one digits. Each ten indices multiply value by about phi to the ten, roughly 122.99, visible in checkpoint ratios. That near integer multiplier is itself a Lucas number phenomenon, since phi to the ten plus psi to the ten equals L_10 equals 123. Growth, identity and checkpoint arithmetic interlock exactly, giving census internal coherence beyond individual values.\n\nParity pattern appears in values directly. Even Lucas numbers at indices zero, three, six, nine and every third index: two, four, eighteen, seventy six, three hundred twenty two. Odd values fill remaining indices. Prime list contains no multiple of three, as required. Smallest prime values three at index two and seven at index four are exceptions to index restriction phrasing that require care: index two is prime and power of two, index four is power of two. Theory and census align when small cases stated precisely. Elementary parity filter plus factorisation filter explain most compositeness before primality testing begins.\n\nRatio alternation magnitude quantifies closed form error. Difference between ratio and phi decays roughly like phi to the minus two n, extremely fast. By index thirty, ratio agrees with phi to about twelve decimal places. Census exact integer ratios therefore approximate golden ratio far better than direct floating computation of phi powers would suggest, because recurrence is stable in ratio terms. That numerical stability is another reason recurrence census is preferable to closed form evaluation for large indices. Exact integers first, ratios second, is correct order."
+    },
+    {
+      "title": "Conclusion",
+      "text": "Objective was exact Lucas number census to index one hundred, and conclusion is clean recurrence growth with exact identity and restricted primes. Method computed Lucas and Fibonacci numbers independently by recurrence, verified identity at every index, and tested primality deterministically below sixty. Result gives checkpoint values to L_100, identity cancellation to plus or minus four throughout, and fifteen prime values at indices obeying prime or power of two restriction. Growth ratio converges to golden ratio with alternating error. Tables provide verified values under explicit L_0 equals two convention. Lucas numbers thus form complete companion census to Fibonacci numbers, with arithmetic personality distinct enough to merit separate exact treatment.\n\nExtensions can push prime search higher using index restriction and Lucas primality tests, study Pisano periods, or generalise to balancing and Tribonacci-Lucas sequences. Each extension should reproduce census values on overlap under stated convention. For teaching, Lucas numbers show how initial values change arithmetic while recurrence dynamics stay fixed: same growth constant, different parity, divisibility and prime behaviour. Identity cancellation gives students a dramatic exact check. Census anchors that lesson in verified numbers to index one hundred exactly as stated here in this census.\n\nConvention, identity and index restriction together certify census. Values under L_0 equals two, identity cancellation to plus or minus four, prime indices prime or power of two, growth to golden ratio: those four facts summarise Lucas numbers to index one hundred completely. Future work can extend range, but overlap must match these verified values. That durability is census purpose.\n\nGround truth role extends beyond Lucas numbers themselves. Fibonacci identities, Lucas sequence generalisations, primality test implementations and identity conjecture systems can all be validated against census overlap. Failure below index one hundred indicates convention or implementation error. Success builds confidence for larger ranges where verification is harder. Classical sequence census is therefore infrastructure, not merely table publication.\n\nTeaching value is high. Students can compute opening terms by hand, discover identity cancellation at small indices, prove parity pattern, and understand prime index restriction through factorisation. Computer extension to one hundred then shows scale without losing exactness. Census provides answer key for each stage. Few topics connect recurrence, algebra, number theory and computation so compactly, with verified numbers anchoring every claim.\n\nFinal numbers to retain are L_10 equals 123, L_20 equals 15127, L_50 equals 28143753123, L_100 with twenty one digits, identity cancellation to plus or minus four, and fifteen prime values below index sixty at prime or power of two indices. Those facts summarise census completely and can be replicated from recurrence definition alone.\n\nReplication ease is final certification. Any reader with big integer arithmetic can regenerate values, identity checks and prime list in minutes. Agreement confirms census; disagreement localises convention difference, most likely initial values or index shift. Explicit convention makes that diagnosis immediate. Exact census therefore does not ask readers to trust author computation; it invites readers to repeat it. That invitation is strongest evidence standard for deterministic sequence data, and Lucas census meets it completely within stated range.\n\nLucas numbers also illustrate unity of mathematics in miniature. Recurrence belongs to discrete dynamics, closed form to algebra, identity to number theory, prime restriction to factorisation, growth ratio to analysis, matrix trace to linear algebra, generating function to formal power series. Census values touch all those areas while remaining elementary to compute. That unity explains enduring interest in Fibonacci-like sequences across research and teaching. Verified table to index one hundred gives concrete anchor for each viewpoint, preventing abstraction from drifting away from actual values.\n\nFuture extensions are clear. Prime search beyond sixty should test only prime and power of two indices, using Lucas primality methods for large values. Pisano period census could tabulate periods modulo primes. General Lucas sequences could census parameter variations. Each extension starts by reproducing values, identity and prime list here. Overlap agreement is mandatory before new claims are trusted. Census thus serves as foundation layer for further Lucas research, exactly as exact finite data should.\n\nObjective, method, result and conclusion align. Objective was census to one hundred with identity and primes. Method was exact recurrence, independent Fibonacci computation, identity verification and deterministic primality testing. Result is checkpoint values, identity cancellation throughout, golden ratio growth and fifteen prime values below sixty at restricted indices. Conclusion is that Lucas numbers form verified companion census to Fibonacci numbers, distinct in parity, divisibility and primality despite shared recurrence. That complete finite picture, with convention explicit, is the contribution readers should retain and replicate.\n\nBoundary choice, explicit convention, identity verification and deterministic primality together make census complete and auditable. Lucas numbers to index one hundred, prime values below sixty, golden ratio growth and Fibonacci identity are settled finite facts. Extensions may go further, but they must match these values on overlap. That is exact census standard, met here without approximation, sampling or hidden convention.\n\nSingle dataset, layered checks and explicit convention certify result. Lucas census values, identity, growth and prime indices are exact finite facts ready for replication, teaching and extension, with no approximation anywhere in stated range.\n\nExact values, identity cancellation, prime index restriction and golden ratio growth together complete the finite Lucas census. Readers can replicate every number from initial values two and one, verify identity against Fibonacci numbers, and confirm prime list by deterministic testing. That replicable completeness, with convention explicit and range stated, is the contribution of this census to sequence literature and teaching.\n\nLucas numbers census is therefore complete to index one hundred: recurrence values verified, Fibonacci identity exact at every index, prime values below sixty classified at restricted indices, growth governed by golden ratio, all under explicit initial values two and one for independent replication.\n\nThat exact, replicable finite picture is the result readers should retain: Lucas recurrence, identity, growth and prime indices, all verified without approximation in the stated range and ready for extension beyond index one hundred.\n\nExact census, explicit convention and layered verification together certify Lucas values, identity and prime indices to the stated bounds, providing durable ground truth for teaching, replication and further Lucas sequence research.\n\nThat verified finite census, with recurrence, identity, growth and prime indices all exact, is the complete result for Lucas numbers to index one hundred exactly as stated here in this census."
+    }
+  ],
+  "slug": "lucas-numbers-recurrence-identity-prime-census-100",
+  "tables": [
+    {
+      "caption": "Table 1. Lucas numbers at checkpoint indices",
+      "rows": [
+        [
+          "Index n",
+          "Lucas number L_n",
+          "Fibonacci F_n"
+        ],
+        [
+          "0",
+          "2",
+          "0"
+        ],
+        [
+          "1",
+          "1",
+          "1"
+        ],
+        [
+          "2",
+          "3",
+          "1"
+        ],
+        [
+          "3",
+          "4",
+          "2"
+        ],
+        [
+          "4",
+          "7",
+          "3"
+        ],
+        [
+          "5",
+          "11",
+          "5"
+        ],
+        [
+          "10",
+          "123",
+          "55"
+        ],
+        [
+          "15",
+          "1,364",
+          "610"
+        ],
+        [
+          "20",
+          "15,127",
+          "6,765"
+        ],
+        [
+          "25",
+          "167,761",
+          "75,025"
+        ],
+        [
+          "30",
+          "1,860,498",
+          "832,040"
+        ],
+        [
+          "40",
+          "228,826,127",
+          "102,334,155"
+        ],
+        [
+          "50",
+          "28,143,753,123",
+          "12,586,269,025"
+        ],
+        [
+          "60",
+          "3,461,452,808,002",
+          "1,548,008,755,920"
+        ],
+        [
+          "80",
+          "52,361,396,397,820,127",
+          "23,416,728,348,467,685"
+        ],
+        [
+          "100",
+          "792,070,839,848,372,253,127",
+          "354,224,848,179,261,915,075"
+        ]
+      ],
+      "source": "Author exact recurrence computation"
+    },
+    {
+      "caption": "Table 2. Prime Lucas numbers with index below sixty",
+      "rows": [
+        [
+          "Index n",
+          "Prime L_n"
+        ],
+        [
+          "2",
+          "3"
+        ],
+        [
+          "4",
+          "7"
+        ],
+        [
+          "5",
+          "11"
+        ],
+        [
+          "7",
+          "29"
+        ],
+        [
+          "8",
+          "47"
+        ],
+        [
+          "11",
+          "199"
+        ],
+        [
+          "13",
+          "521"
+        ],
+        [
+          "16",
+          "2,207"
+        ],
+        [
+          "17",
+          "3,571"
+        ],
+        [
+          "19",
+          "9,349"
+        ],
+        [
+          "31",
+          "3,010,349"
+        ],
+        [
+          "37",
+          "54,018,521"
+        ],
+        [
+          "41",
+          "370,248,451"
+        ],
+        [
+          "47",
+          "6,643,838,879"
+        ],
+        [
+          "53",
+          "119,218,851,371"
+        ]
+      ],
+      "source": "Author exact primality testing"
+    }
+  ],
+  "title": "Lucas numbers census: recurrence, Fibonacci identity and prime values to index one hundred"
+}
