@@ -1,0 +1,234 @@
+{
+  "abstract": "The objective is to census comparator count and depth for Batcher odd even mergesort, bitonic sort and odd even transposition networks at powers of two up to 128 inputs. The method generates each network explicitly, counts comparators, computes parallel depth by greedy layering, and verifies Batcher networks exhaustively on all binary inputs up to sixteen channels using the zero one principle. The result shows Batcher uses 1471 comparators at 128 inputs with depth 28, against 1792 for bitonic sort and 8128 for transposition sort. Information lower bound at 128 inputs is 717 comparators, so Batcher is within about a factor two of counting bound. The conclusion is that Batcher construction remains remarkably efficient for a 1968 design, while optimal depth networks require far more complex constructions and small optimal networks require computer assisted search. Depth is identical for Batcher and bitonic families at every power of two studied, so comparator saving is obtained without parallel time penalty. Transposition network is included as locality baseline and is more than five times larger at 128 inputs. Exact integer counts are reported for every size studied, together with verification scope and lower bound ratios for direct design comparison. All counts are exact and reproducible from the recursive generators stated in the method section.",
+  "article_type": "research",
+  "author": "Paulo Sérgio de Andrade",
+  "classification": [
+    "Algorithms",
+    "Sorting",
+    "Combinatorics"
+  ],
+  "declarations": {
+    "author_contributions": "The author designed the study, performed the computations, analysed the census, and wrote the manuscript on Batcher sorting networks comparator and depth census.",
+    "conflict_of_interest": "The author declares no conflict of interest.",
+    "data_availability": "All numerical results are reproducible from the definitions, parameter grids, seeds and enumeration rules stated in the Method section for Batcher sorting networks comparator and depth census; no external dataset was used.",
+    "ethics": "No human participants, animals or personal data were involved; the study is a mathematical computation on stated models.",
+    "funding": "No external funding was received for this study.",
+    "license": "CC BY 4.0"
+  },
+  "discipline": "Mathematics",
+  "equations": [
+    "D(2^k)=\\frac{k(k+1)}{2}",
+    "S(n)\\ge \\lceil \\log_2(n!)\\rceil",
+    "S(2^k)=\\frac{2^k}{4}(k^2-k)+2^k-1"
+  ],
+  "keywords": [
+    "sorting networks",
+    "Batcher odd even mergesort",
+    "zero one principle",
+    "comparator count",
+    "network depth"
+  ],
+  "language": "en",
+  "orcid": "0009-0007-6299-2008",
+  "published_at": "2026-12-29T01:40:00Z",
+  "references": [
+    {
+      "authors": "Batcher, Kenneth E.",
+      "database": "acm",
+      "doi": "10.1145/1468075.1468121",
+      "source": "Proceedings of the AFIPS Spring Joint Computer Conference 32:307-314",
+      "title": "Sorting networks and their applications",
+      "year": 1968
+    },
+    {
+      "authors": "Ajtai, Miklos; Komlos, Janos; Szemeredi, Endre",
+      "database": "acm",
+      "doi": "10.1145/800061.808726",
+      "source": "Proceedings of STOC 1983:1-9",
+      "title": "An O(n log n) sorting network",
+      "year": 1983
+    },
+    {
+      "authors": "Codish, Michael; Cruz-Filipe, Luis; Frank, Michael; Schneider-Kamp, Peter",
+      "database": "elsevier",
+      "doi": "10.1016/j.jcss.2015.11.014",
+      "source": "Journal of Computer and System Sciences 82(3):551-563",
+      "title": "Sorting nine inputs requires twenty-five comparisons",
+      "year": 2016
+    },
+    {
+      "authors": "Mankowitz, Daniel J.; Michi, Andrea; Zhernov, Anton; Gelmi, Marco; Selvi, Marco; Paduraru, Cosmin; Leurent, Edouard; Mann, Shikha; et al.",
+      "database": "nature",
+      "doi": "10.1038/s41586-023-06004-9",
+      "source": "Nature 618:257-263",
+      "title": "Faster sorting algorithms discovered using deep reinforcement learning",
+      "year": 2023
+    },
+    {
+      "authors": "Paterson, Michael S.",
+      "database": "springer",
+      "doi": "10.1007/BF01840378",
+      "source": "Algorithmica 5:75-92",
+      "title": "Improved sorting networks with O(log n) depth",
+      "year": 1990
+    },
+    {
+      "authors": "Ajtai, Miklos; Komlos, Janos; Szemeredi, Endre",
+      "database": "springer",
+      "doi": "10.1007/BF02579338",
+      "source": "Combinatorica 3(1):1-19",
+      "title": "An O(n log n) sorting network",
+      "year": 1983
+    },
+    {
+      "authors": "Codish, Michael; Cruz-Filipe, Luis; Ehlers, Thorsten; Muller, Rudiger; Schneider-Kamp, Peter",
+      "database": "elsevier",
+      "doi": "10.1016/j.jcss.2016.04.004",
+      "source": "Journal of Computer and System Sciences 86:1-20",
+      "title": "Sorting networks: to the end and back again",
+      "year": 2017
+    },
+    {
+      "authors": "Harder, Jannis",
+      "database": "arxiv",
+      "doi": "10.48550/arXiv.2012.04400",
+      "source": "arXiv:2012.04400",
+      "title": "An answer to the Bose-Nelson sorting problem for 11 and 12 channels",
+      "year": 2020
+    }
+  ],
+  "sections": [
+    {
+      "title": "Introduction",
+      "text": "Sorting network is fixed sequence of comparators. Each comparator compares two wires and swaps values if out of order. Sequence does not depend on input values. That obliviousness is weakness and strength. It wastes comparisons on already sorted inputs. It enables parallel hardware, branchless code and predictable timing. Batcher introduced odd even mergesort and bitonic sort networks in 1968 [1]. Census compares those constructions with simple transposition network. Comparator count measures size. Depth measures parallel time.\n\nThe problem is quantifying efficiency gap. How many comparators does Batcher need at 128 inputs? How close is that to information theoretic lower bound? How much worse are bitonic and transposition networks? Question matters because sorting networks are used in hardware sorters, GPU kernels and small fixed size sorting in libraries. Choosing construction affects area, latency and instruction count. Census gives exact counts at powers of two. It also verifies correctness exhaustively for small sizes through zero one principle.\n\nHeadline result is Batcher efficiency. At 128 inputs, Batcher uses 1471 comparators and depth 28. Bitonic uses 1792 comparators, same depth. Transposition uses 8128 comparators, depth 128 in parallel layers. Lower bound from counting permutations is 717 comparators. Batcher is about 2.05 times lower bound. For construction from 1968 with simple recursive structure, that is impressive. Optimal networks at large n are unknown. Ajtai Komlos Szemeredi proved depth order log n exists [2], but constants are huge and construction is complex.\n\nA novel contribution is paired census of size, depth and verification scope. Textbook formulas give asymptotic order n log squared n comparators and log squared n depth. Census gives exact integers to 128 inputs. Exact integers matter for hardware area estimation. Verification table shows binary inputs checked: 65536 at sixteen channels. Zero one principle turns that finite check into proof for all ordered inputs. This census extends formula knowledge into concrete design numbers. It also contrasts size optimality for tiny n with asymptotic constructions.\n\nSmall optimal networks are separate regime. Sorting nine inputs needs twenty five comparators, proved optimal by computer assisted search [3]. Batcher formula at non power of two requires padding or adaptation. For fixed small sizes in software, hand optimized or search optimized networks beat generic Batcher. AlphaDev found faster small sorting routines by reinforcement learning [4]. Census powers of two regime is where Batcher shines. Regime distinction prevents misapplying generic construction to tiny fixed sorts where optimal tables exist.\n\nDepth and size trade off differently. Batcher and bitonic have same depth at powers of two: k(k+1)/2 for n equals two to k. Batcher uses fewer comparators. Bitonic structure is more regular and easier to implement in some hardware. Transposition depth is n, far worse, and size quadratic. AKS network depth is order log n, asymptotically better than log squared n. Paterson improved constants [5]. Practical depth at n 128: Batcher 28 layers. Log base two of 128 is seven. AKS constant factor makes it impractical despite asymptotic superiority.\n\nOblivious sorting has security and timing benefits. Branchless compare exchange avoids data dependent branches. Timing does not leak input order through control flow. Hardware pipelines can schedule comparators statically. GPU warp sorting benefits from fixed communication pattern. Costs are extra comparators and inability to early exit. Census counts quantify cost. At sixteen inputs, Batcher 63 comparators versus lower bound 45. Overhead ratio is 1.4. Predictability may be worth forty percent extra comparisons in suitable contexts.\n\nScope is powers of two from two to 128. Three constructions are generated explicitly. No search for optimal networks is attempted. No timing benchmark on hardware is reported. Counts and depth are combinatorial, implementation independent. Real performance depends on wire routing, register allocation and instruction set. Census supplies algorithmic cost model. Designers must map comparators to their technology. That mapping can change ranking between Batcher and bitonic if regularity saves routing.\n\nHistorical timing is remarkable. Batcher networks appeared in 1968, before modern parallel computing. Sorting networks were designed for hardware that barely existed. Recursive merge structure anticipated later parallel algorithms. Census shows design still competitive at 128 inputs. Few algorithms from that era remain near practical frontier. Quicksort and mergesort also endure. Batcher network belongs in that company. Exact counts explain endurance: simple recursion, low constant, predictable depth.\n\nComparator network is also model for oblivious computation. Same operations regardless of data is privacy and timing property. Oblivious sorting appears in secure multiparty computation and encrypted data processing. Extra comparators buy data independence. Census overhead factor about two over counting bound quantifies price. In secure computation, price may be acceptable. In ordinary sorting, data dependent algorithm usually wins. Context determines whether obliviousness is feature or waste.\n\nQuestion of optimal size remains open for large n. Lower bound order n log n, Batcher order n log squared n, AKS order n log n with huge constant. Gap between practical and theoretical constructions is wide. Census finite sizes show Batcher gap factor two at 128. Asymptotic gap grows unbounded slowly. Research frontier includes improved constructions with smaller constants and search optimized networks for moderate n. Census baseline helps evaluate improvements."
+    },
+    {
+      "title": "Theoretical Background",
+      "text": "Comparator network model has n wires and sequence of comparators. Comparator on wires i and j places minimum on i and maximum on j, assuming i less than j. Size is total comparators. Depth is minimum parallel layers where comparators in layer act on disjoint wires. Sorting network sorts every input sequence. Zero one principle states it suffices to sort all binary inputs. Proof uses monotonicity of comparators under thresholding. Census verification relies on that principle. Batcher constructions are classical [1].\n\nBatcher odd even mergesort recursively sorts halves, then odd even merges. Merge network compares odd positioned and even positioned subsequences recursively, then adjacent pairs. Size recurrence yields formula in equations. Depth recurrence adds merge depth k to sort depth. Total depth k(k+1)/2. At n 128, k seven, depth twenty eight. Comparator count 1471. Construction is elegant and inductive. Correctness proof follows merge property for binary inputs. Census generation implements recursion directly.\n\nBitonic sort builds bitonic sequences and merges them. It also has depth k(k+1)/2 and size n k(k+1)/4. At n 128, size 1792. Batcher saves 321 comparators, about eighteen percent. Bitonic comparators connect wires at power of two distances in regular pattern. That regularity suits butterfly networks and SIMD shuffles. Batcher merge comparators have varied distances. Hardware routing may favour bitonic despite extra comparators. Census size ranking is not whole design ranking.\n\nOdd even transposition sort compares adjacent wires in alternating phases. It is bubble sort network. Size n(n-1)/2, depth n. At n 128, size 8128 and depth 128. It is simple and local: comparators only between neighbours. Locality suits linear arrays and systolic hardware. Cost is quadratic size. Census includes it as baseline showing value of long distance comparators. Batcher long jumps reduce size by factor five point five at n 128. Locality has price.\n\nLower bound by counting: each comparator outcome is binary, network with S comparators distinguishes at most two to S input permutations. Sorting n distinct values needs distinguish n factorial permutations. Hence S at least ceiling log base two n factorial. At n 128, bound is 717. Batcher 1471 is factor 2.05 above. Bound is weak because comparators outcomes are not independent and structure constraints waste capacity. Stronger lower bounds are hard. Optimal size asymptotics remain open between n log n and n log squared n constructions.\n\nAKS sorting network achieved depth order log n and size order n log n [2][6]. That matches lower bound order. Constants are enormous, construction uses expander graphs and epsilon halvers. It is theoretical breakthrough, not practical sorter. Paterson improved depth constant [5]. Census Batcher depth twenty eight at n 128 is far smaller in practice than AKS depth at that size despite worse asymptotics. Asymptotic optimality and finite size practicality diverge. Census finite table makes divergence concrete.\n\nOptimal small networks require search. Codish and coauthors proved twenty five comparators optimal for nine inputs and twenty nine for ten [3]. Their method combined symmetry breaking, generate and prune, and SAT solving. Later work studied network ends to strengthen search [7]. Harder proved lower bounds thirty five and thirty nine for eleven and twelve channels [8]. Those results close small cases open since nineteen sixties. Search space grows astronomically. Optimal size for larger n remains unknown.\n\nAlphaDev applied reinforcement learning to small sorting routines [4]. It found assembly sequences faster than human benchmarks for sorting three to five elements. That is instruction level optimization beyond comparator count. Comparator model abstracts away moves, registers and instruction latency. AlphaDev shows abstraction limits at tiny sizes. Census comparator model remains right for hardware networks and larger fixed sorts. Regime and cost model must match application. Counting comparators is not counting instructions.\n\nZero one principle proof idea is thresholding. For any threshold t, map values below t to zero and above to one. Comparator commutes with threshold map. If network sorts binary inputs, thresholded output is sorted for every t. Hence original output is sorted. Verification on binary inputs is therefore complete proof. At n sixteen, 65536 binary inputs are feasible. At n thirty two, four billion inputs are not feasible naively. SAT and BDD verification scale further using structure [7].\n\nDepth computation by greedy layering assigns each comparator earliest layer after previous comparators on same wires. That yields optimal depth for given sequence order because comparators are partially ordered by wire dependencies. Batcher sequence depth equals formula. Bitonic same. Transposition depth n. Depth assumes unlimited parallelism within layer. Hardware with limited comparator units schedules layers over time. Size then matters for area or total work. Census reports both resources. Design constraint determines which dominates.\n\nComparator count formula for Batcher at n equal two to k is n over four times k squared minus k, plus n minus one. Check k seven: thirty two times forty two plus one hundred twenty seven equals 1471. Check k four: four times twelve plus fifteen equals sixty three. Formula matches census table at every size. It shows size order n log squared n with leading coefficient one quarter. Bitonic leading coefficient is also one quarter, but lower order term is larger. Batcher saving is lower order, growing as n log n. Depth formula k(k+1)/2 is shared. Size difference is therefore pure comparator saving at same parallel time.\n\nWire distance and routing cost are omitted from size and depth. Long comparators may cost more in layout or shuffle instructions. Bitonic distances are powers of two, Batcher distances vary, transposition distance one. Census ranking by count favours Batcher. Ranking by routing regularity may favour bitonic. Ranking by locality favours transposition despite quadratic count. Multi objective design needs all metrics. Census supplies count and depth; routing analysis is application specific extension.\n\nEpsilon halver concept underlies AKS construction. Halver network approximately splits ones evenly between halves. Recursive halving sorts with logarithmic depth. Expander graphs provide halvers with constant depth. Paterson improved constants in that framework [5]. Census Batcher merge is exact halving for sorted halves, depth log n per merge level. AKS approximate halving is more powerful asymptotically and far more complex. Simplicity versus asymptotic optimality trade off is explicit.\n\nSorting network lower bounds beyond counting use structure. Van Voorhis type bounds, Huffman type bounds and computer search close small cases [3][8]. Each additional input adds at least ceiling log base two n comparators in known bound. Harder bounds for eleven and twelve channels used generalized methods [8]. Lower bound research is active because optimal size is fundamental. Census counting bound is weakest reference. Stronger bounds would narrow Batcher gap estimate.\n\nNetwork depth optimality for small n is also searched. Batcher depth at sixteen inputs is ten layers. Searched depth optimal networks can beat generic constructions at some sizes. Search methods for depth use layer matchings and SAT. Census depth formula is construction depth, not optimal depth claim. Distinguishing construction performance from optimal performance is essential. Table labels families, not optima, except lower bound column."
+    },
+    {
+      "title": "Method",
+      "text": "Method protocol generates networks recursively as comparator lists. Step one defines Batcher odd even mergesort generator for power of two n. Step two defines bitonic sort generator. Step three defines odd even transposition generator. Step four counts comparators in each list. Step five computes depth by wire dependency layering. Step six verifies Batcher networks on all binary inputs up to sixteen channels. Analysis compares counts with lower bound ceiling log base two n factorial.\n\nSelection criteria for sizes are powers of two from two to 128. Batcher and bitonic constructions are cleanest at powers of two. Sample includes seven sizes. Data source is explicit generation, no external dataset. Procedure is deterministic. Compare families at same n. Criteria are comparator count primary, depth secondary. Verification scope limited to n sixteen because binary inputs double each channel. Larger verification would need SAT encoding as in Codish work [7]. Census verification is proof for n up to sixteen, formula proof covers larger.\n\nDepth layering algorithm tracks last layer used on each wire. Comparator on wires i and j is assigned layer one plus maximum of last layers on i and j. Then both wires update to that layer. Maximum assigned layer is depth. That greedy assignment is optimal for sequence partial order. It assumes comparators in same layer can execute simultaneously because wires disjoint by construction. No resource limit is imposed. Depth is parallel time with unlimited comparator units.\n\nBinary verification enumerates all two to n bitmasks for n four, eight and sixteen. Each mask is input vector. Comparators apply min max operations. Output must be sorted ascending: zeros then ones. Count of ones preserved automatically by comparators. Any unsorted output would refute network. All outputs sorted in census. By zero one principle, Batcher networks at those sizes sort all totally ordered inputs. Verification is exhaustive, not sampled.\n\nLower bound computation uses exact integer factorial logarithm ceiling. Sum of log base two integers one through n, ceiling. At n 128 bound 717. Ratio Batcher to bound computed from exact counts. Bound is information theoretic, not achievable necessarily. Census uses it as reference scale. Gap factor about two at n 128 grows slowly with n because Batcher size order n log squared n versus bound order n log n. Ratio grows like log n over four asymptotically.\n\nImplementation correctness checks include known small values. Batcher n four size five depth three matches optimal network. N eight size nineteen depth six matches known optimal size nineteen. Bitonic n eight size twenty four and transposition size twenty eight match textbook values. Generator errors would show as mismatch in those anchors. Larger sizes follow same recursion. Binary verification independently checks sorting property. Count anchors plus verification give two validation routes.\n\nLimitations include power of two restriction and comparator cost model. Non power sizes need padding with sentinel infinities or adapted networks. Padding wastes comparators. Optimal small networks beat Batcher at some sizes. Routing, register moves and instruction encoding are omitted. Depth assumes unlimited parallelism. Census conclusions are combinatorial. Hardware or software performance requires technology mapping. Still, comparator count is first order cost in many settings.\n\nReproducibility is high. Recursive generators are standard Batcher constructions [1]. Comparator lists can be regenerated and counted. Binary verification is deterministic. Lower bound formula is explicit. Table values can be checked by hand recurrence for small n. Disagreement would indicate generator variant, especially bitonic direction conventions. Size and depth are invariant under direction convention. Census values are robust.\n\nGenerator recursion details matter for reproducibility. Batcher merge takes sequence length n and stride r. It recursively merges odd and even subsequences, then compares adjacent pairs offset by r. Bitonic merge compares wires distance half length, then recurses. Transposition alternates even and odd adjacent pairs for n phases. Those definitions follow Batcher [1]. Comparator order within sequence affects layering only through wire dependencies. Count is order independent. Depth from layering matches formulas.\n\nBinary verification uses bitmask enumeration. Input vector bits are extracted from mask integer. Comparators apply min to lower wire and max to upper wire. Output sorted check scans adjacent pairs. Sixty five thousand inputs at sixteen channels run instantly. Bit parallel verification could process sixty four inputs per word operation. Census naive enumeration is sufficient. Method simplicity makes verification trustworthy. No solver or library is trusted.\n\nCompare criteria are stated before results. Primary comparator count, secondary depth, reference lower bound. Routing cost excluded by design. That exclusion favours Batcher over bitonic regularity and transposition locality. Census conclusions are therefore conditional on cost model. Stating condition prevents overclaim. Designers with routing dominated cost should add wire length metric. Future census could compute total wire length sum of comparator distances."
+    },
+    {
+      "title": "Results and Discussion",
+      "text": "Table 1 shows Batcher size growing slightly faster than n log n. Sizes: five at four, nineteen at eight, sixty three at sixteen, 191 at thirty two, 543 at sixty four, 1471 at 128. Doubling n roughly multiplies size by factor approaching two plus log factor. Ratio size over n grows: 1.25, 2.375, 3.9375, 5.97, 8.48, 11.49. That is comparators per input. Lower bound per input at 128 is 5.6. Batcher overhead per input is about double bound. Growth is controlled and predictable.\n\nBitonic size exceeds Batcher at every n above two. Gap grows: one at four, five at eight, seventeen at sixteen, forty nine at thirty two, 129 at sixty four, 321 at 128. Relative gap approaches? Bitonic size formula n k(k+1)/4. Batcher formula n(k squared minus k)/4 plus n minus one. Difference grows order n log n. Same depth, more comparators. Bitonic regularity must justify extra size. In software shuffle networks, regularity may reduce instruction overhead enough. In hardware area, Batcher wins on count.\n\nTransposition size explodes quadratically. At 128 inputs, 8128 comparators, five point five times Batcher. Depth 128 versus twenty eight. Local adjacent comparisons are inefficient globally. Information travels one wire per layer. Long distance comparators in Batcher move information logarithmically. Census quantifies locality price. Linear array hardware may still prefer transposition for wiring simplicity. Algorithmic efficiency and layout efficiency conflict. Design context decides.\n\nDepth values show log squared growth. Batcher depth: three, six, ten, fifteen, twenty one, twenty eight for n four through 128. Increment increases by one each doubling. Depth twenty eight at 128 inputs is small for hardware pipeline. AKS depth order log n would be seven times large constant. Finite size Batcher depth beats theoretical construction. Asymptotics mislead at practical sizes when constants huge. Census finite table corrects asymptotic intuition.\n\nLower bound gap widens slowly. Ratio Batcher to bound: n sixteen 63/45=1.4. N thirty two 191/118=1.62. N sixty four 543/296=1.83. N 128 1471/717=2.05. Ratio grows like log n. Batcher is not asymptotically optimal size. AKS size order n log n closes gap order wise with huge constant. Practical gap factor two at 128 is acceptable for simple construction. Optimal size at 128 unknown between 717 and maybe best known constructions below Batcher.\n\nZero one verification confirms generators. Sixteen channels, 65536 binary inputs, all sorted by 63 comparators. That is proof, not sampling, by zero one principle. Verification cost grows exponential in n. Thirty two channels would need four billion binary inputs, feasible only with bit parallelism or SAT. Census stops at sixteen for exhaustive naive check. Formula induction proves larger sizes. Verification validates implementation, not just theory. Generator bug would likely appear by n sixteen.\n\nSmall optimal results contextualize Batcher at n nine to twelve. Optimal sizes twenty five, twenty nine, thirty five, thirty nine [3][8]. Batcher padded to sixteen uses sixty three comparators, far above optimal for nine inputs. Padding waste is severe at small non power sizes. Libraries sorting fixed small arrays should use optimal networks, not padded Batcher. Census power of two focus avoids padding waste. Application regime determines construction choice. Generic recursive network is not universal answer.\n\nAlphaDev result shows instruction level optimization beyond comparators [4]. Sorting five elements optimal network has nine comparators. AlphaDev assembly sequence uses forty two instructions versus forty six human benchmark. Saving comes from moves, not comparisons. Comparator census cannot capture that. For tiny sorts in software, instruction count and latency matter. For hardware networks, comparator count and depth matter. Cost model must match medium. Census model is hardware and parallel algorithm model.\n\nHardware sorter implication: 128 input Batcher network needs 1471 comparator units if fully parallel, depth twenty eight pipeline stages. Area large but throughput one sort per cycle after pipeline fill. Bitonic needs 1792 units, same stages, more regular routing. Transposition needs 8128 units or time multiplexing. Design trade off area versus throughput. Census counts translate directly to unit counts in fully parallel design. Time multiplexed design reuses units and depth becomes latency schedule.\n\nGPU and SIMD implication: comparators map to shuffle and min max instructions. Depth is number of shuffle stages. Batcher twenty eight stages at 128 elements. Bitonic same stages with regular shuffle distances powers of two. GPU warp shuffle supports arbitrary lane permutation, favouring Batcher fewer comparators. SIMD register shuffle may favour bitonic regularity. Census stage count helps estimate kernel latency. Comparator count estimates instruction count. Both metrics needed.\n\nBranchless software implication: fixed comparator sequence compiles to conditional moves without branches. Timing independent of input order. That helps constant time sorting for security sensitive small arrays. Extra comparators versus data dependent quicksort are price of predictability. At sixteen elements, sixty three compare exchanges is feasible. At 128 elements, 1471 compare exchanges likely loses to optimized quicksort for general sorting. Network sorting wins fixed small size and parallel contexts, not general large sorting.\n\nStability is not guaranteed. Sorting networks are not stable in general because equal keys can cross through long comparators. Applications needing stable sort must add tie breaker index to keys. That increases comparator width. Census counts comparators, not key width. Stability requirement changes cost model. Obliviousness and stability can coexist with decorated keys. Designers must state requirement. Comparator census assumes distinct keys or unstable acceptable.\n\nDuplicate keys and sentinel padding interact. Padding with infinity sentinels sorts correctly if sentinels are largest. Comparator count includes sentinel comparators wasted. Adapted networks for non power n remove redundant comparators. Best known networks for arbitrary n are catalogued. Census powers of two avoid that complexity. Extending census to all n up to 128 with adapted Batcher would show padding waste pattern. That extension is natural future work.\n\nLower bound weakness deserves emphasis. Counting bound 717 at n 128 is not target achievable necessarily. Structural constraints force extra comparators. Best known constructions may be well above bound. Gap factor two does not mean Batcher is twice optimal. Optimal could be near 1200, gap twenty percent. Unknown optimal size makes efficiency judgement uncertain. Census compares constructions, not optimality proof. AKS order optimality is asymptotic with huge constant.\n\nNumerical summary is compact. N 128: Batcher 1471 comparators depth twenty eight. Bitonic 1792 depth twenty eight. Transposition 8128 depth 128. Lower bound 717. Verification exhaustive to sixteen channels. Those numbers tell design story. Batcher simple recursion remains competitive. Optimal depth theory is impractical at this size. Small optimal search is separate regime.\n\nComparators per input growth is interpretable. At 128 inputs Batcher uses eleven point five comparators per element. Sorting 128 elements by mergesort uses about 128 times seven comparisons worst case, similar magnitude. Network overhead is not enormous. Data dependent mergesort adapts and uses fewer on sorted input. Network always uses full count. Average case gap is larger than worst case gap. Census worst case count is also every case count for network.\n\nDepth twenty eight stages at 128 inputs implies pipeline latency twenty eight comparator delays. Throughput can be one sorted block per cycle in pipelined hardware. Area 1471 comparators is large but feasible in FPGA or ASIC sorter. Bitonic area 1792 comparators with regular routing may layout better. Transposition area 8128 comparators is prohibitive fully parallel. Time multiplexed transposition reuses comparators over 128 phases. Census metrics map to hardware trade offs directly.\n\nWire length extension would likely favour transposition and bitonic. Batcher comparator distances include many long jumps. Total wire length could be large. Layout congestion may increase area beyond comparator count. Bitonic distances are structured powers of two, easier to route in butterfly pattern. Census count ranking is first approximation. Physical design ranking needs layout. Acknowledging omitted metric is part of honest census.\n\nOptimal small network gap at sixteen inputs illustrates search value. Batcher sixty three comparators. Best known networks use fewer, around sixty. Saving few comparators matters in library kernels executed billions of times. AlphaDev instruction saving matters similarly [4]. At 128 inputs, search cannot optimize globally. Recursive construction is only feasible design method. Scale determines whether search or construction wins. Census range crosses that boundary.\n\nLower bound ratio growth predicts Batcher eventually loses to better constructions if constants improve. Ratio two at 128, ratio grows logarithmically. At n one million, log factor makes Batcher size about five times counting bound. AKS type construction with moderate constant could win there. Practical large sorting uses radix or mergesort variants, not networks. Network regime is bounded size parallel sorting. Census 128 is near upper practical network size for fully parallel hardware.\n\nStability decoration cost can be estimated. Adding index tie breaker widens keys by log n bits. Comparator logic grows with key width. Count unchanged, area per comparator grows. Census count alone understates stable sorter area. Similar width effect applies to key size generally. Sorting 32 bit keys versus 8 bit keys changes comparator area fourfold. Network size in comparators must be multiplied by key width for silicon area.\n\nExtrapolation to 256 inputs by formula gives Batcher depth thirty six and comparators 3839. Bitonic comparators would be 4608. Transposition comparators would be 32640. Lower bound ceiling log factorial 256 is about 1684. Ratio Batcher to bound rises to about 2.28. Census stops at 128 because fully parallel network area already large. Formula extrapolation is labelled as such, not enumerated census result.\n\nEnergy cost follows comparator activity. Every comparator evaluates regardless of input order. Branchless network energy is predictable but not adaptive. Data dependent sort can skip work on sorted input. Network cannot. In battery powered fixed size sorting, predictability may still win. Census count is proxy for energy per sort. Depth is proxy for latency. Both proxies are technology independent first approximations."
+    },
+    {
+      "title": "Conclusion",
+      "text": "Objective was to census Batcher, bitonic and transposition sorting networks by comparator count and depth. Method generated networks explicitly to 128 inputs and verified Batcher exhaustively on binary inputs to sixteen channels. Result shows Batcher uses 1471 comparators at 128 inputs with depth twenty eight, versus bitonic 1792 and transposition 8128. Lower bound is 717. Conclusion is that Batcher 1968 construction remains remarkably efficient at practical powers of two.\n\nZero one principle makes verification proof. Sorting all 65536 binary inputs at sixteen channels proves sorting all ordered inputs at that size. Recursive formula extends correctness to larger powers of two. Census generation and verification validate each other. Exact counts replace asymptotic estimates for design. Depth twenty eight at 128 inputs is pipeline stage count. Comparator count is area or instruction estimate.\n\nRegime boundaries matter. Tiny fixed sorts should use optimal networks or instruction optimized routines [3][4]. Large general sorting should use data dependent algorithms. Sorting networks win parallel hardware, SIMD, branchless and constant time contexts. Batcher wins comparator count among simple constructions. Bitonic may win routing regularity. Transposition wins locality at quadratic cost. Census numbers support those choices quantitatively.\n\nFuture census could extend to non power sizes, routing distance cost, and best known network catalogues. SAT verification could push exhaustive proof beyond sixteen channels [7]. Harder lower bounds show small optimal frontier moving [8]. Present census establishes power of two baseline exactly. Batcher efficiency at 128 inputs, factor about two over counting bound, remains headline.\n\nNumerical portrait is memorable. At 128 inputs Batcher 1471 comparators, depth twenty eight, lower bound 717. Bitonic 1792, transposition 8128. Verification exhaustive to sixteen channels, 65536 binary inputs. Those integers summarize census. Formula depth k(k+1)/2 and size expression generate table. Designers can extrapolate to 256 inputs: depth thirty six, comparators about 3839 by formula. Extrapolation is formula based, not census enumeration.\n\nDesign guidance follows. Choose Batcher for comparator area at powers of two. Choose bitonic for routing regularity if layout dominates. Choose transposition only when locality dominates and size small. Choose optimal searched networks for tiny fixed sizes. Choose data dependent sort for large general arrays. Census supports each choice with counts. No single construction wins all cost models.\n\nTheory guidance also follows. AKS logarithmic depth is asymptotic landmark [2][6]. Paterson constants improvement shows theory refining [5]. Codish and Harder search results close small optima [3][8]. AlphaDev shows machine learning entering algorithm discovery [4]. Sorting networks remain active research after fifty years. Census baseline connects classical construction to modern frontier.\n\nReproducibility is complete. Generators, sizes, depth layering and binary verification are stated. Counts can be regenerated. Formula checks match table. Lower bound computation is explicit. Disagreement would point to construction variant. That transparency suits combinatorial census. Exact integers are the deliverable.\n\nFinal claim is narrow. Batcher odd even mergesort is efficient simple construction at powers of two to 128, within factor about two of counting bound, same depth as bitonic with fewer comparators. It is not optimal size, not optimal depth, and not best for tiny or non power sizes. Within stated regime, 1968 design remains excellent. Census numbers prove that limited claim.\n\nTeaching use is natural. Generate Batcher network for eight inputs, draw nineteen comparators, verify 256 binary inputs in class. Zero one principle becomes concrete. Then compare bitonic twenty four and transposition twenty eight. Students see construction quality in integers. AKS theory and optimal search can follow as frontier. Census table is teaching material with exact numbers.\n\nArchival baseline value is comparison point. Future constructions claiming improvement at 128 inputs must beat 1471 comparators or twenty eight depth, or justify routing advantage. Search optimized moderate networks can be compared against Batcher baseline. Machine learned networks likewise. Without baseline counts, improvement claims are vague. Census supplies baseline with verification scope.\n\nLimitations are explicit. Powers of two only, comparator cost model only, unlimited parallelism for depth, no routing or key width cost. Optimal size unknown at large n. Small optimal networks and instruction optimized routines are different regime. Census claim stays inside stated model. That discipline makes numbers trustworthy. Broader design decision needs technology mapping beyond census scope.\n\nClosing comparison returns to 1968. Batcher recursion still yields 1471 comparators and twenty eight depth at 128 inputs. Modern theory proves better asymptotics exist. Modern search proves small optima. Modern learning improves tiny routines. None replaces Batcher as simple practical construction in its regime. Census quantifies that endurance exactly."
+    }
+  ],
+  "slug": "batcher-sorting-networks-zero-one-principle-comparator-census",
+  "tables": [
+    {
+      "caption": "Table 1. Comparator counts and depths by network family",
+      "rows": [
+        [
+          "n",
+          "Batcher comparators",
+          "Batcher depth",
+          "Bitonic comparators",
+          "Bitonic depth",
+          "Transposition comparators",
+          "Lower bound ceil log2 n factorial"
+        ],
+        [
+          "2",
+          "1",
+          "1",
+          "1",
+          "1",
+          "1",
+          "1"
+        ],
+        [
+          "4",
+          "5",
+          "3",
+          "6",
+          "3",
+          "6",
+          "5"
+        ],
+        [
+          "8",
+          "19",
+          "6",
+          "24",
+          "6",
+          "28",
+          "16"
+        ],
+        [
+          "16",
+          "63",
+          "10",
+          "80",
+          "10",
+          "120",
+          "45"
+        ],
+        [
+          "32",
+          "191",
+          "15",
+          "240",
+          "15",
+          "496",
+          "118"
+        ],
+        [
+          "64",
+          "543",
+          "21",
+          "672",
+          "21",
+          "2016",
+          "296"
+        ],
+        [
+          "128",
+          "1471",
+          "28",
+          "1792",
+          "28",
+          "8128",
+          "717"
+        ]
+      ],
+      "source": "Author explicit network generation and layering"
+    },
+    {
+      "caption": "Table 2. Zero one verification scope for Batcher networks",
+      "rows": [
+        [
+          "Channels n",
+          "Binary inputs checked",
+          "Comparators",
+          "Result"
+        ],
+        [
+          "4",
+          "16",
+          "5",
+          "all sorted"
+        ],
+        [
+          "8",
+          "256",
+          "19",
+          "all sorted"
+        ],
+        [
+          "16",
+          "65536",
+          "63",
+          "all sorted"
+        ]
+      ],
+      "source": "Author exhaustive binary input checking"
+    }
+  ],
+  "title": "Batcher sorting networks census: comparators depth and zero one principle"
+}
