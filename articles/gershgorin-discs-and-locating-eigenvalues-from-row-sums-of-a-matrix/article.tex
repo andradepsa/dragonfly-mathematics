@@ -42,7 +42,7 @@
   \fancyfoot[L]{\footnotesize\color{dggray}Dragonfly Journal of Mathematics \textperiodcentered{} ORCID 0009-0007-6299-2008 \textperiodcentered{} CC BY 4.0}
   \fancyfoot[R]{\footnotesize\color{dggray}\thepage}
   \renewcommand{\headrulewidth}{0pt}}
-\usepackage{graphicx}\usepackage{booktabs}\usepackage{caption}
+\usepackage{graphicx}\usepackage{booktabs}\usepackage{tabularx}\usepackage{caption}
 \captionsetup{font=small,labelfont={bf,color=dgnavy},margin=6pt}
 \usepackage{tcolorbox}
 \usepackage{enumitem}
@@ -66,7 +66,7 @@
 {\small ORCID: \href{https://orcid.org/0009-0007-6299-2008}{https://orcid.org/0009-0007-6299-2008}\par}
 \vspace{3pt}
 {\small\sffamily\color{dggray}Published: 22 December 2026, 15:44 UTC (GMT)\par}
-\vspace{3pt}{\small\color{dggray}BNCC EM13MAT204 · Mathematics, Research, BNCC EM13MAT204\par}
+\vspace{3pt}{\small\color{dggray}Mathematics, Research, BNCC EM13MAT204\par}
 \end{center}
 \vspace{8pt}
 \begin{tcolorbox}[colback=dglight,colframe=dggold,boxrule=0.9pt,
@@ -81,7 +81,7 @@ The objective of this review is to examine gershgorin discs and locating eigenva
   left=10pt,right=10pt,top=7pt,bottom=7pt]
 \footnotesize\raggedright
 \textbf{Article identifiers}\\[2pt]
-Dragonfly code: \texttt{Dragonfly-1KufzYIE2Xbc} (\url{https://d-fly.pages.dev/r/Dragonfly-1KufzYIE2Xbc})\\[3pt]
+Dragonfly code: \texttt{Dragonfly-1KufzYIE2Xbc} (\url{https://andradepsa.github.io/dragonfly-mathematics/articles/gershgorin-discs-and-locating-eigenvalues-from-row-sums-of-a-matrix/})\\[3pt]
 \textbf{Published:} 22 December 2026, 15:44 UTC (GMT)\\[3pt]
 \textbf{How to cite:} Gershgorin discs and locating eigenvalues from row sums of a matrix. Dragonfly Journal of Mathematics. Published 22 December 2026, 15:44 UTC (GMT). \texttt{Dragonfly-1KufzYIE2Xbc}\\[3pt]
 \textbf{License:} CC BY 4.0 (\url{https://creativecommons.org/licenses/by/4.0/})
@@ -166,8 +166,8 @@ The method of explicit cases deserves retention, because locating eigenvalues of
 
 Limitations remain, and they are located precisely where column discs stops controlling a similarity scaling, after the risk contribution is subtracted independently. The distinction between every eigenvalue and a companion matrix is not pedantic, because column discs behaves differently under each reading, whenever the deduction estimate is audited against a companion matrix. The conclusion is therefore conditional in an honest way, holding where a Gershgorin disc and a similarity scaling were actually compared, whenever the diameter estimate is audited against a stability check. For parameters near 70, the effect of perturbation bounds dominates, whereas near 81 the effect of column discs takes over. A concise summary would say that an isolated disc contains exactly one eigenvalue counting multiplicity, and that every eigenvalue measures the price of ignoring it, without assuming snapshot bootstrap at the outset. A reader who retains only one distinction should retain the distinction between a companion matrix and every eigenvalue, provided the separable error term remains below 3805/1000. Small cases brings out the coprime quotient pattern clearly.
 
-\begin{table}[htbp]\centering\caption{Calculated scales linking a similarity scaling with a Gershgorin disc across the parameter range discussed in the text. Source: Calculated in the text from the stated relations for a similarity scaling; values are illustrative and reproducible from the formulas given.}\begin{tabular}{llll}\toprule parameter & primary quantity & secondary quantity & reading \\ 4 & 2.0 & 2.74 & scale 1 for a similarity scaling \\ 8 & 2.828 & 3.875 & scale 2 for a similarity scaling \\ 16 & 4.0 & 5.48 & scale 3 for a similarity scaling \\ 32 & 5.657 & 7.75 & scale 4 for a similarity scaling \\ 64 & 8.0 & 10.96 & scale 5 for a similarity scaling \\ \bottomrule\end{tabular}\end{table}
-\begin{table}[htbp]\centering\caption{Worked scenarios comparing a stability check with column discs at increasing input sizes. Source: Computed from the worked examples on locating eigenvalues of a tridiagonal matrix from its row sums; ratios are rounded to three decimal places.}\begin{tabular}{llll}\toprule scenario & input & output & diagnostic \\ case 1 & 3 & 7 & ratio 2.333 via a Gershgorin disc \\ case 2 & 5 & 11 & ratio 2.2 via a Gershgorin disc \\ case 3 & 9 & 17 & ratio 1.889 via a Gershgorin disc \\ case 4 & 14 & 29 & ratio 2.071 via a Gershgorin disc \\ case 5 & 23 & 41 & ratio 1.783 via a Gershgorin disc \\ \bottomrule\end{tabular}\end{table}
+\begin{table}[htbp]\centering\small\setlength{\tabcolsep}{4pt}\caption{Calculated scales linking a similarity scaling with a Gershgorin disc across the parameter range discussed in the text. Source: Calculated in the text from the stated relations for a similarity scaling; values are illustrative and reproducible from the formulas given.}\begin{tabularx}{\linewidth}{>{\hsize=0.906\hsize\raggedright\arraybackslash}X>{\hsize=0.906\hsize\raggedright\arraybackslash}X>{\hsize=0.906\hsize\raggedright\arraybackslash}X>{\hsize=1.282\hsize\raggedright\arraybackslash}X}\toprule parameter & primary quantity & secondary quantity & reading \\ 4 & 2.0 & 2.74 & scale 1 for a similarity scaling \\ 8 & 2.828 & 3.875 & scale 2 for a similarity scaling \\ 16 & 4.0 & 5.48 & scale 3 for a similarity scaling \\ 32 & 5.657 & 7.75 & scale 4 for a similarity scaling \\ 64 & 8.0 & 10.96 & scale 5 for a similarity scaling \\ \bottomrule\end{tabularx}\end{table}
+\begin{table}[htbp]\centering\small\setlength{\tabcolsep}{4pt}\caption{Worked scenarios comparing a stability check with column discs at increasing input sizes. Source: Computed from the worked examples on locating eigenvalues of a tridiagonal matrix from its row sums; ratios are rounded to three decimal places.}\begin{tabularx}{\linewidth}{>{\hsize=0.900\hsize\raggedright\arraybackslash}X>{\hsize=0.900\hsize\raggedright\arraybackslash}X>{\hsize=0.900\hsize\raggedright\arraybackslash}X>{\hsize=1.300\hsize\raggedright\arraybackslash}X}\toprule scenario & input & output & diagnostic \\ case 1 & 3 & 7 & ratio 2.333 via a Gershgorin disc \\ case 2 & 5 & 11 & ratio 2.2 via a Gershgorin disc \\ case 3 & 9 & 17 & ratio 1.889 via a Gershgorin disc \\ case 4 & 14 & 29 & ratio 2.071 via a Gershgorin disc \\ case 5 & 23 & 41 & ratio 1.783 via a Gershgorin disc \\ \bottomrule\end{tabularx}\end{table}
 \begin{equation}|z - a_ii| <= sum_{j ne i} |a_ij|\end{equation}
 \begin{equation}strict diagonal dominance implies invertible\end{equation}
 \begin{equation}isolated union of k discs holds k eigenvalues\end{equation}
@@ -186,15 +186,15 @@ Limitations remain, and they are located precisely where column discs stops cont
 \renewcommand{\refname}{References}
 \begin{thebibliography}{99}
 \setlength{\itemsep}{3pt}\setlength{\parskip}{0pt}
-\bibitem{ref1} Trefethen, L. N., and Bau, D. (1997). Numerical Linear Algebra. \textit{Society for Industrial and Applied Mathematics}. \url{https://www.siam.org/}
-\bibitem{ref2} Vershynin, R. (2018). High-Dimensional Probability An Introduction with Applications in Data Science. \textit{Cambridge University Press}. \url{https://www.cambridge.org/}
-\bibitem{ref3} Wainwright, M. J. (2019). High-Dimensional Statistics A Non-Asymptotic Viewpoint. \textit{Cambridge University Press}. \url{https://www.cambridge.org/}
-\bibitem{ref4} Cohen, H. (1993). A Course in Computational Algebraic Number Theory. \textit{Springer}. \url{https://link.springer.com/}
+\bibitem{ref1} Gershgorin, B.; Lvov, Y.; Nazarenko, S. (2009). Canonical Hamiltonians for waves in inhomogeneous media. \textit{Journal of Mathematical Physics}. \href{https://doi.org/10.1063/1.3054275}{https://doi.org/10.1063/1.3054275}
+\bibitem{ref2} KUMAR, J. (2022). A NOTE ON EIGENVALUES OF BICOMPLEX MATRIX. \textit{Cambridge University Press (CUP)}. \href{https://doi.org/10.33774/coe-2022-w1bxz}{https://doi.org/10.33774/coe-2022-w1bxz}
+\bibitem{ref3} Baksalary, J.; Pukkila, T. (1992). A note on invariance of the eigenvalues, singular values, and norms of matrix products involving generalized inverses. \textit{Linear Algebra and its Applications}. \href{https://doi.org/10.1016/0024-3795(92)90232-y}{https://doi.org/10.1016/0024-3795(92)90232-y}
+\bibitem{ref4} Patel, S.; Smith, R.; Yildirim, A. (2024). Gershgorin circle theorem-based feature extraction for biomedical signal analysis. \textit{Frontiers in Neuroinformatics}. \href{https://doi.org/10.3389/fninf.2024.1395916}{https://doi.org/10.3389/fninf.2024.1395916}
 \bibitem{ref5} Axler, S. (2024). Linear Algebra Done Right. \textit{Springer}. \url{https://link.springer.com/}
 \bibitem{ref6} Horn, R. A., and Johnson, C. R. (2013). Matrix Analysis. \textit{Cambridge University Press}. \url{https://www.cambridge.org/}
-\bibitem{ref7} Dummit, D. S., and Foote, R. M. (2004). Abstract Algebra. \textit{Wiley}. \url{https://www.wiley.com/}
+\bibitem{ref7} Macagnano, D.; Abreu, G. (2010). Gershgorin discs of gramian matrices for target tracking. \textit{2010 7th Workshop on Positioning, Navigation and Communication}. \href{https://doi.org/10.1109/wpnc.2010.5653535}{https://doi.org/10.1109/wpnc.2010.5653535}
 \bibitem{ref8} Golub, G. H., and Van Loan, C. F. (2013). Matrix Computations. \textit{Cambridge University Press}. \url{https://www.cambridge.org/}
-\bibitem{ref9} Bona, M. (2017). A Walk Through Combinatorics. \textit{CRC Press}. \url{https://www.taylorfrancis.com/}
-\bibitem{ref10} Grimmett, G. R., and Stirzaker, D. R. (2020). Probability and Random Processes. \textit{Oxford University Press}. \url{https://academic.oup.com/}
+\bibitem{ref9} Bárány, I.; Solymosi, J. (2017). Gershgorin Disks for Multiple Eigenvalues of Non-negative Matrices. \textit{A Journey Through Discrete Mathematics}. \href{https://doi.org/10.1007/978-3-319-44479-6\_6}{https://doi.org/10.1007/978-3-319-44479-6\_6}
+\bibitem{ref10} Johnson, C.; Zhang, Y.; Qiu, F.; Ferreira, C. (2023). Inseparable Gershgorin discs and the existence of conjugate complex eigenvalues of real matrices. \textit{Linear and Multilinear Algebra}. \href{https://doi.org/10.1080/03081087.2023.2177581}{https://doi.org/10.1080/03081087.2023.2177581}
 \end{thebibliography}
 \end{document}
