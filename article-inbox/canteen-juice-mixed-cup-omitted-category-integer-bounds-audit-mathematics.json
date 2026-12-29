@@ -1,0 +1,259 @@
+{
+  "abstract": "The objective of this article is to audit a school canteen sales notebook that records only orange juice and passion fruit juice. The method uses a declared invented composite recess with two recorded totals, an omitted mixed cup, exact integer arithmetic, rank analysis and sensitivity bounds. The results show that the notebook reports 240 cups and 1,140 reais, which yield 150 orange cups and 90 passion fruit cups under a two-category model. Once a five-real mixed cup is admitted, the same totals allow 91 nonnegative integer solutions, with mixed cups ranging from 0 to 180 in steps of two. Ingredient logs for orange concentrate and passion fruit pulp add no independent information, because their recipe rows are exact linear combinations of the cup and revenue rows. A sugar-packet count of 300, whose recipe is not a simple average, selects 120 orange, 60 mixed and 60 passion fruit cups. The conclusion is that a clean simultaneous-equation answer can be arithmetically correct and managerially unidentified at the same time.",
+  "article_type": "theoretical",
+  "author": "Paulo Sérgio de Andrade",
+  "classification": [
+    "Mathematics"
+  ],
+  "declarations": {
+    "ai_use": "AI assistance was used in drafting and checking this article; the author reviewed the content and takes responsibility for it.",
+    "author_contributions": "The author conceived the analysis, performed all calculations, wrote the article and approved the final version.",
+    "conflict_of_interest": "The author declares no conflict of interest.",
+    "data_availability": "All composite inputs, tables, equations and recomputations are stated in full in the article; cited sources are publicly available.",
+    "ethics": "No human participants, animals or personal data were involved; the canteen, drinks, prices, recipes and counts are a declared invented composite teaching scenario created for this analysis.",
+    "funding": "No external funding was received for this article.",
+    "license": "This article is published under the CC BY 4.0 license."
+  },
+  "discipline": "Mathematics",
+  "equations": [
+    "x + y = 240; 4x + 6y = 1140; y = 90; x = 150",
+    "x + y + z = 240; 4x + 6y + 5z = 1140",
+    "2y + z = 180; y = 90 - z/2; x = 150 - z/2",
+    "0 <= z <= 180; z even; number of integer solutions = 91",
+    "concentrate = 100x + 50z = 50(2x + z) = 15000 mL",
+    "pulp = 80y + 40z = 40(2y + z) = 7200 g",
+    "sugar = x + 2y + z = 330 - z/2; 300 packets gives z = 60",
+    "identified mix: x = 120, y = 60, z = 60; revenue = 480 + 360 + 300 = 1140"
+  ],
+  "journal": "Dragonfly Journal of Mathematics",
+  "keywords": [
+    "simultaneous equations",
+    "mixed category",
+    "integer solutions",
+    "partial identification",
+    "canteen sales",
+    "linear systems"
+  ],
+  "language": "en",
+  "orcid": "0009-0007-6299-2008",
+  "published_at": "2026-12-29T15:10:34Z",
+  "references": [
+    {
+      "authors": "Lay, D. C.; Lay, S. R.; McDonald, J. J.",
+      "database": "pearson",
+      "source": "Pearson",
+      "source_site": "https://www.pearson.com/",
+      "title": "Linear Algebra and Its Applications",
+      "url": "https://www.pearson.com/",
+      "year": 2016
+    },
+    {
+      "authors": "Strang, G.",
+      "database": "wellesley cambridge press",
+      "source": "Wellesley-Cambridge Press",
+      "source_site": "https://math.mit.edu/",
+      "title": "Introduction to Linear Algebra",
+      "url": "https://math.mit.edu/~gs/linearalgebra/",
+      "year": 2016
+    },
+    {
+      "authors": "Rothenberg, T. J.",
+      "database": "jstor",
+      "source": "Econometrica",
+      "source_site": "https://www.jstor.org/",
+      "title": "Identification in Parametric Models",
+      "url": "https://doi.org/10.2307/1913267",
+      "year": 1971
+    },
+    {
+      "authors": "Manski, C. F.",
+      "database": "harvard university press",
+      "source": "Harvard University Press",
+      "source_site": "https://www.hup.harvard.edu/",
+      "title": "Identification Problems in the Social Sciences",
+      "url": "https://www.hup.harvard.edu/",
+      "year": 1995
+    },
+    {
+      "authors": "Manski, C. F.",
+      "database": "springer",
+      "source": "Springer",
+      "source_site": "https://link.springer.com/",
+      "title": "Partial Identification of Probability Distributions",
+      "url": "https://doi.org/10.1007/b97648",
+      "year": 2003
+    },
+    {
+      "authors": "Schrijver, A.",
+      "database": "wiley",
+      "source": "Wiley",
+      "source_site": "https://www.wiley.com/",
+      "title": "Theory of Linear and Integer Programming",
+      "url": "https://www.wiley.com/",
+      "year": 1986
+    },
+    {
+      "authors": "Wolsey, L. A.",
+      "database": "wiley",
+      "source": "Wiley",
+      "source_site": "https://onlinelibrary.wiley.com/",
+      "title": "Integer Programming",
+      "url": "https://doi.org/10.1002/9781119606475",
+      "year": 2020
+    },
+    {
+      "authors": "Bertsimas, D.; Tsitsiklis, J. N.",
+      "database": "athena scientific",
+      "source": "Athena Scientific",
+      "source_site": "https://www.athenasc.com/",
+      "title": "Introduction to Linear Optimization",
+      "url": "https://www.athenasc.com/",
+      "year": 1997
+    },
+    {
+      "authors": "Vanderbei, R. J.",
+      "database": "springer",
+      "source": "Springer",
+      "source_site": "https://link.springer.com/",
+      "title": "Linear Programming: Foundations and Extensions",
+      "url": "https://doi.org/10.1007/978-3-030-40742-9",
+      "year": 2020
+    },
+    {
+      "authors": "Nemhauser, G. L.; Wolsey, L. A.",
+      "database": "wiley",
+      "source": "Wiley",
+      "source_site": "https://onlinelibrary.wiley.com/",
+      "title": "Integer and Combinatorial Optimization",
+      "url": "https://doi.org/10.1002/9781118627372",
+      "year": 1988
+    },
+    {
+      "authors": "Tamer, E.",
+      "database": "annual reviews",
+      "source": "Annual Review of Economics",
+      "source_site": "https://www.annualreviews.org/",
+      "title": "Partial Identification in Econometrics",
+      "url": "https://doi.org/10.1146/annurev.economics.050708.143127",
+      "year": 2010
+    }
+  ],
+  "sections": [
+    {
+      "title": "Introduction",
+      "text": "A canteen notebook can look reassuringly complete. One column records how many cups left the counter during recess. Another column records how much money entered the till. A price list hangs above the blender, printed in large friendly numbers. Orange juice costs four reais. Passion fruit juice costs six reais. With two totals and two unknown quantities, the algebra seems almost too easy. A student writes two equations, eliminates one variable, and obtains a single pair of whole numbers. The neatness of that result can easily be mistaken for proof that the notebook described the whole counter.\n\nThe difficulty begins with a cup that the notebook never mentions. Many canteens sell a mixed juice made with half orange and half passion fruit. In the composite case examined here, that mixed cup costs five reais, exactly halfway between the two listed prices. It is served in the same disposable cup as the other drinks. It also leaves through the same queue, during the same twenty-minute recess. The cup total therefore includes it, and the revenue total includes its five reais. Only the category label is missing from the record.\n\nThat omission changes the mathematical problem completely. Two equations no longer determine three quantities. Instead, they determine a one-parameter family of possible recesses. Every member of that family sells 240 cups. Every member also collects exactly 1,140 reais. Yet the members disagree sharply about what the canteen should buy tomorrow. One member contains no mixed cups at all. Another contains 180 mixed cups and no pure passion fruit juice. Treating the first member as the observed truth would confuse a modelling assumption with a measurement.\n\nThis distinction matters in school mathematics because simultaneous equations are often introduced through tidy commercial stories [1]. Standard linear algebra texts present simultaneous equations as a model of quantities before they present elimination as a technique [1]. A second classical treatment likewise stresses that the meaning of a system lies in its solution set, not only in a computed vector [2]. Formulation includes asking whether every sold category appears among the variables. A solver cannot repair a missing category merely by eliminating variables more carefully.\n\nThe present article therefore audits the notebook rather than simply solving it. The audit asks four connected questions. First, what answer follows if the two listed juices really were the only products? Second, what answers remain possible after the mixed cup is admitted? Third, which extra records genuinely identify the three quantities, and which only repeat information already present? Fourth, how much counting error can the identifying record tolerate before the managerial conclusion becomes fragile?\n\nAll numbers in the case are a declared invented composite created for teaching and audit purposes. No real canteen, student, worker or transaction is described. The prices, totals, recipes and packet counts were chosen so that every calculation can be checked by hand. That transparency is deliberate. A reader should be able to reproduce each bound with pencil arithmetic and see exactly where identification succeeds or fails. Invented inputs are acceptable here because the object of study is the logic of the equations, not the performance of an actual business.\n\nThe central finding can be stated before the details. The familiar answer, 150 orange cups and 90 passion fruit cups, is only the endpoint of a much larger feasible set. It corresponds to assuming that the mixed cup sold zero units. That assumption may be true on a particular day, but the two notebook totals do not establish it. A sugar-packet record can identify the missing quantity because the mixed recipe uses one packet rather than the average of the pure recipes. Ingredient records that merely follow the half-and-half recipe cannot perform the same task.\n\nThe argument proceeds from identification theory to a concrete counting protocol. The theoretical background explains rank, null spaces, integer restrictions and partial identification. The approach then states the composite inputs and the audit tests. The development section computes the feasible family, examines dependent ingredient logs, adds the sugar record, and studies errors and capacity bounds. The conclusion separates three claims that are often collapsed: the equations balance, the solution is unique, and the inferred product mix is known.\n\nA short preview of the numbers helps the reader keep the stakes in view. The naive model reports ninety pure passion fruit cups. The identified composite mix contains only sixty such cups, plus sixty blends. The difference is not a rounding adjustment at the margin of the business. It is one third of the naive passion fruit quantity, redirected into a product the notebook never named. Purchasing, preparation time and waste exposure would all change if that difference were recognised before the next recess."
+    },
+    {
+      "title": "Theoretical Background",
+      "text": "A linear system is identified when its equations and admissible restrictions leave only one possible value for the quantity of interest. Identification is therefore a property of the whole model, not of a solving technique. Substitution, elimination and matrix inversion all operate after the variables and equations have been chosen. If two different admissible worlds generate the same observations, no algebraic rearrangement can distinguish them. This idea is classical in econometrics, where identification concerns whether distinct parameter values can produce the same observable implications [3]. The canteen example is elementary, but the logical structure is identical.\n\nRank gives the first diagnostic. A system with three unknowns and two independent equations has rank at most two. Its solution set, when nonempty, normally contains a line rather than a point. The direction of that line is described by a null vector. Moving along the null vector changes the unknowns while leaving every equation unchanged. In the juice case, replacing one orange cup and one passion fruit cup by two mixed cups preserves both the cup count and the revenue. That replacement is the economic meaning of the null direction.\n\nThe price of the mixed cup makes the degeneracy especially transparent. Five reais is the average of four and six reais. Two mixed cups consequently collect the same ten reais as one cup of each pure juice. They also occupy two places in the cup total, exactly like the pure pair. The notebook sees two cups and ten reais in either world. It cannot tell whether the blender produced two blends or whether the counter sold one drink of each pure flavour. The equivalence is exact, not approximate, and it does not disappear with more decimal places.\n\nPartial identification replaces a false point estimate with the set of values compatible with the observations and stated restrictions [4]. That set may be an interval, a lattice of integer points, or a more complicated region. Reporting the set is not an admission of mathematical failure. It is the accurate answer to the question that the data can actually support. Bounds analysis in economics developed precisely for situations in which point identification requires assumptions stronger than the evidence [5]. A school notebook deserves the same honesty, even though its numbers are small.\n\nInteger restrictions narrow the feasible line but do not automatically make it a point. Cups are indivisible in the sales record, so fractional solutions must be discarded. Nevertheless, the replacement operation moves in whole cups: two mixed cups replace one orange and one passion fruit cup. Starting from the two-category endpoint, that operation can be repeated many times. Each repetition produces another valid integer recess. Integrality therefore changes a continuous segment into a finite list, yet the list still contains 91 possibilities in the composite case.\n\nInteger programming theory treats such restrictions as part of the feasible set rather than as a rounding afterthought [6]. A continuous optimum or solution need not remain meaningful after rounding, and neighbouring integer points must be checked against every constraint. Modern integer programming also distinguishes feasibility from uniqueness [7]. Finding one feasible integer vector proves existence only. Proving uniqueness requires an additional argument, such as an independent equation, a tight bound, or an exhaustive enumeration of the remaining lattice points. The notebook alone supplies none of those arguments.\n\nLinear optimisation offers a useful picture of the same point. Nonnegative quantities satisfying linear equalities form a convex polyhedron, possibly intersected with an integer lattice [8]. The endpoints of a bounded segment are extreme points, while interior points are convex combinations of them. In the canteen model, the no-mixed endpoint and the maximum-mixed endpoint bound every other feasible mix. A manager who sees only one endpoint may prepare for a product mix far from the actual interior point. Geometry thus turns an abstract rank deficiency into a visible range of operational risk.\n\nComputational accuracy is a separate issue from identification. Solvers can return a precise-looking vector even when the underlying system has infinitely many exact solutions. Linear programming theory therefore distinguishes a feasible computed answer from a unique answer and warns against interpreting one without examining rank [9]. Here the arithmetic is exact and the prices are tiny integers. The uncertainty is structural rather than computational. Buying a faster solver, or printing more digits, would leave the missing category exactly as missing as before.\n\nAdditional equations help only when they add an independent row. A new total whose coefficients are a linear combination of existing rows may look informative because it uses different physical units. Litres of concentrate and kilograms of pulp certainly feel different from cups and reais. Yet if the mixed recipe is exactly half of each pure recipe, those totals are determined by the original two totals. Integer and combinatorial optimisation expresses this through linear dependence among constraint rows [10]. Independence must be tested algebraically, not inferred from the novelty of the measuring instrument.\n\nThe distinction between a variable and a label also matters for teaching. Students often name unknowns after the categories printed in a problem statement. That habit is harmless when the statement is complete. It becomes dangerous when a real record omits a category that still contributes to the totals. Reviews of partial identification similarly warn that a fitted equation describes the variables included in the model, not every mechanism operating outside it [11]. The audit therefore begins by listing what could have been sold, before deciding how many unknowns the notebook can support.\n\nA final theoretical point concerns sensitivity. Once an identifying record is added, its measurement error propagates into the inferred quantities. The propagation factor depends on how different the new recipe row is from a dependent combination. A row that is nearly dependent identifies the solution only weakly, so small counting errors create large swings. A row with a clear deviation from the average recipe identifies more strongly. Identification is consequently not a binary label alone; its practical strength can be measured and reported.\n\nBounds also have a decision-theoretic interpretation. A manager who must order fruit before knowing the mix faces different losses at different points of the feasible segment. Ordering for the naive endpoint risks waste if blends dominate. Ordering for the maximum-blend endpoint risks shortages if pure drinks dominate. A robust plan might choose quantities that perform acceptably across the whole segment. That planning problem is richer than solving two equations, but it begins by admitting that the segment exists.\n\nThe same logic extends beyond canteens. A clinic that records total visits and total fees may omit a combined consultation type. A workshop that records total jobs and total revenue may omit a bundled repair. In each setting, an average-priced bundle can hide inside aggregate totals. The mathematics does not depend on juice; it depends on omitted categories, aggregate records and proportional recipes or prices. Recognising the pattern in a familiar setting prepares students to recognise it elsewhere."
+    },
+    {
+      "title": "Approach",
+      "text": "The audit uses a declared invented composite recess at a school canteen. Three drinks are sold in identical 250-millilitre cups. Orange juice costs four reais per cup. Passion fruit juice costs six reais per cup. A mixed orange and passion fruit cup costs five reais. The notebook records 240 cups in total and 1,140 reais in revenue. It does not record the number sold in any individual category. Those two totals and three prices are the starting evidence.\n\nLet x denote orange cups, y denote passion fruit cups, and z denote mixed cups. All three variables must be nonnegative integers. The cup equation is x plus y plus z equals 240. The revenue equation is 4x plus 6y plus 5z equals 1,140, with money measured in reais. No discounts, free cups, refunds, spilled drinks or card fees are included in the base model. Those exclusions are stated explicitly so that later sensitivity discussion can distinguish structural non-identification from ordinary recording noise.\n\nThe first audit step solves the restricted model obtained by imposing z equals zero. That step reproduces the answer a reader would obtain from the printed price list alone. The second step removes the restriction and parameterises every real solution. The third step imposes nonnegativity and integrality, then enumerates the resulting lattice points. Comparing the restricted answer with the full feasible set shows exactly which part of the conclusion came from data and which part came from an unstated assumption.\n\nRecipes are then introduced as candidate extra records. An orange cup uses 100 millilitres of orange concentrate and no passion fruit pulp. A passion fruit cup uses 80 grams of pulp and no orange concentrate. A mixed cup uses 50 millilitres of concentrate and 40 grams of pulp, exactly half of each pure recipe. The composite ingredient totals are 15 litres of concentrate and 7.2 kilograms of pulp. The audit tests whether either total, or both together, can select a unique point from the feasible family.\n\nSugar packets provide the contrasting record. An orange cup receives one packet, a passion fruit cup receives two packets, and a mixed cup receives one packet under the house recipe. The mixed value is not the average of one and two, which would be one and a half packets. The composite packet count is 300. Because packets are discrete and the recipe deviation is visible, this record is a natural candidate for identification. The audit solves the enlarged system and then perturbs the packet count to measure fragility.\n\nThree further checks guard against overclaiming. A blender-capacity bound asks whether a claimed number of mixed cups could physically have been prepared. A revenue-error check asks how the naive two-category answer moves when the till total is miscounted. A price-design check asks what would happen if the mixed cup cost five reais and fifty centavos instead of exactly five reais. Together, these checks separate exact non-identification, approximate sensitivity and operational plausibility.\n\nEvery calculation is presented in a form that can be verified without software. Equations show substitutions and simplifications rather than only final values. Tables list the composite inputs and selected feasible scenarios. The scenario table keeps cup totals, revenue, concentrate and pulp fixed while allowing sugar packets to vary. That contrast is the empirical heart of the audit, even though the scenario itself is invented. It demonstrates which records move across the feasible family and which records remain constant.\n\nThe audit standard is deliberately strict. A quantity is called known only when every admissible solution assigns it the same value. A quantity is called bounded when the feasible set restricts it to a stated range. A record is called identifying only when its equation is independent of the earlier rows and selects one admissible point. A record that is constant across the feasible family is called dependent, however carefully it was measured. These definitions prevent precise bookkeeping from being confused with informative bookkeeping.\n\nCurricular relevance is assessed against the mathematics of linear systems and everyday modelling [1]. The case uses only elimination, substitution, inequalities and integer reasoning. Its difficulty lies in interpretation rather than computation. That makes it suitable for discussing why a model must be audited before its answer is used. Linear algebra treatments that value formulation support the same emphasis [2]. Students should learn to ask whether the unknowns exhaust the situation and whether the equations are independent.\n\nThe audit deliberately avoids statistical estimation from a sample. There is no sampling variability in the composite totals, because the notebook is treated as a complete record of one recess. Uncertainty enters through missing categories and possible counting errors, not through random selection. That design isolates identification from inference. A reader who understands the canteen case can later add sampling noise without confusing it with the structural ambiguity already present in exact totals."
+    },
+    {
+      "title": "Development and Discussion",
+      "text": "Begin with the restricted two-category model. Setting z equal to zero gives x plus y equals 240 and 4x plus 6y equals 1,140. Multiplying the cup equation by four gives 4x plus 4y equals 960. Subtracting that result from the revenue equation leaves 2y equals 180, so y equals 90. Substitution then gives x equals 150. The arithmetic is correct. Revenue checks as 600 reais from orange juice plus 540 reais from passion fruit juice, totalling 1,140 reais. Nothing in the calculation signals that a third product might exist.\n\nNow admit the mixed cup. Subtracting four times the cup equation from the revenue equation eliminates x. The result is 2y plus z equals 180. Hence y equals 90 minus z divided by two. Substituting that expression into the cup equation gives x equals 150 minus z divided by two. The parameter z therefore controls the whole solution. Each increase of two mixed cups reduces orange cups by one and passion fruit cups by one. Cup count and revenue remain unchanged, exactly as the replacement argument predicted.\n\nNonnegativity restricts the parameter before integrality is even considered. Passion fruit cups cannot be negative, so z cannot exceed 180. Orange cups remain nonnegative up to z equals 300, which is a weaker restriction. Mixed cups themselves cannot be negative, so z lies between 0 and 180. At the lower endpoint, the mix is 150 orange, 90 passion fruit and no mixed cups. At the upper endpoint, the mix is 60 orange, no passion fruit and 180 mixed cups. Both endpoints reproduce the notebook totals exactly.\n\nIntegrality selects every even value of z in that interval. If z were odd, both x and y would end in one half, which cannot describe sold cups. The admissible mixed counts are therefore 0, 2, 4 and so on up to 180. Counting those values gives 91 integer solutions. This is a useful corrective to the belief that whole-number answers must be unique. The notebook does not merely leave a small rounding ambiguity. It leaves ninety-one distinct product mixes, spanning the entire range from no blends to a recess dominated by blends.\n\nThe operational difference between those solutions is substantial. Orange cups range from 150 down to 60, a difference of 90 cups. Passion fruit cups range from 90 down to zero. A purchasing plan based on the naive endpoint would prepare for ninety pure passion fruit servings. If the true mix were the midpoint scenario with 60 mixed cups, only sixty pure passion fruit cups were sold. If the true mix were near the upper endpoint, almost all passion fruit flavour left the counter inside blends. Staffing, blender time and fruit preparation would all be misjudged.\n\nSome quantities nevertheless remain known across the whole family. Total cups and total revenue are known by construction. A weighted combination such as 2y plus z is fixed at 180. Likewise, 2x plus z is fixed at 300, as substitution from the parameterisation shows. These invariants explain why certain ingredient totals cannot help. Any record that measures only an invariant combination will return the same number for every feasible mix. It confirms consistency, but it does not locate the recess within the family.\n\nOrange concentrate illustrates the point. Total concentrate in millilitres equals 100x plus 50z. Factoring out 50 gives 50 times the quantity 2x plus z. Since 2x plus z equals 300 for every feasible solution, concentrate use is always 15,000 millilitres, or 15 litres. Measuring the concentrate container before and after recess would therefore produce 15 litres in the naive world, the midpoint world and the maximum-blend world. The measurement could detect spills or recipe violations. It cannot reveal how many mixed cups were sold.\n\nPassion fruit pulp behaves in the same dependent way. Total pulp in grams equals 80y plus 40z. Factoring out 40 gives 40 times the quantity 2y plus z. That quantity is fixed at 180, so pulp use is always 7,200 grams, or 7.2 kilograms. A careful stock count would agree with every feasible solution. The agreement might create false confidence if staff believed that two ingredient records must surely pin down three products. In rank terms, both ingredient rows are combinations of the cup and revenue rows, so the rank remains two.\n\nThe dependence can be shown directly without parameterisation. The concentrate row, divided by 50, is 2x plus z. That expression equals a combination of the cup total and revenue total. Specifically, it is obtained by taking three times the cup equation and subtracting half of the revenue equation, after suitable scaling. Similar algebra produces the pulp row. The physical units differ, but the information direction does not. This is why the audit tests rows algebraically instead of counting how many clipboards were used during recess.\n\nSugar packets break the pattern because the mixed recipe is not the average recipe. Total packets equal x plus 2y plus z. Substituting x equals 150 minus z over two and y equals 90 minus z over two gives 330 minus z over two. Unlike concentrate and pulp, the packet total moves as z changes. Each additional pair of mixed cups reduces packet use by one, because two mixed cups use two packets while the replaced pure pair uses three. The observed count of 300 therefore gives z over two equals 30, so z equals 60.\n\nThe identified mix is then 120 orange cups, 60 passion fruit cups and 60 mixed cups. Revenue is 480 plus 360 plus 300 reais, which equals 1,140 reais. Concentrate use is 12 litres in orange cups plus 3 litres in mixed cups. Pulp use is 4.8 kilograms in passion fruit cups plus 2.4 kilograms in mixed cups. Sugar use is 120 plus 120 plus 60 packets, equalling 300. Every record is consistent, and now the three quantities are uniquely determined within the stated model.\n\nThe scenario table makes the contrast visible. At z equals 0, sugar use would be 330 packets. At z equals 60, sugar use is 300 packets. At z equals 120, the mix is 90 orange, 30 passion fruit and 120 mixed cups, using 270 packets. At z equals 180, sugar use falls to 240 packets. Concentrate remains 15 litres and pulp remains 7.2 kilograms in all four rows. A reader who scans only the ingredient columns sees no difference. A reader who scans the packet column sees a clean identifying signal.\n\nSensitivity analysis shows how strong that signal is. Because packet total equals 330 minus z over two, an error of one packet changes inferred z by two cups. It changes inferred x and y by one cup each, in the opposite direction. If the packet count were uncertain by six packets either way, z would lie between 48 and 72. Orange cups would lie between 114 and 126, while passion fruit cups would lie between 54 and 66. That interval is far narrower than the original ninety-one-point family, but it should still be reported as an interval.\n\nParity provides a small internal consistency check. Since z must be even, the packet total 330 minus z over two must be a whole number, which it always is for admissible z. More usefully, an observed packet count above 330 or below 240 would contradict the base model. Such a count would point to free packets, spilled sugar, a different recipe, unrecorded discounts or a till error. The audit should then revise the model rather than force the equations to produce a negative cup count. Infeasibility is information about the assumptions, not an inconvenience to hide.\n\nRevenue miscounts affect the naive answer in a different way. In the two-category model, each extra real of recorded revenue raises inferred passion fruit cups by half a cup, holding cup total fixed. A twelve-real overcount would raise y by six cups and lower x by six cups. That sensitivity is modest compared with the structural range created by the omitted category. The comparison matters because managers often worry about small till errors while ignoring a missing product. Here the missing product can move passion fruit cups by ninety, dwarfing a plausible counting error.\n\nChanging the mixed price would also change identification. If a mixed cup cost five reais and fifty centavos, two mixed cups would collect eleven reais rather than ten. The replacement of a pure pair by two blends would no longer preserve revenue. With cup and revenue totals fixed, the feasible family would collapse or shift according to the new price row. Identification would still not follow from two equations and three unknowns in general. The family would simply have a different direction, unless a bound or extra record selected a point. Exact average pricing creates the especially simple replacement, but rank deficiency is the deeper cause.\n\nCapacity bounds can narrow the family without fully identifying it. Suppose mixed juice is prepared in five-litre blender batches. Each batch fills twenty 250-millilitre cups. If staff prepared at most four batches, then z cannot exceed 80. Combined with the notebook, that bound leaves mixed counts from 0 to 80 in steps of two, or 41 integer solutions. The sugar-derived value of 60 respects the bound and requires three batches. If only two batches had been prepared, the sugar count and capacity record would conflict, signalling a model or counting error.\n\nStock bounds work similarly. A limited supply of passion fruit pulp might cap the combination 2y plus z, but that combination is already fixed by the notebook. Such a cap either agrees with the totals or makes the whole model infeasible. It does not distinguish pure from mixed servings. By contrast, a limited number of orange wedges used only as garnish on pure orange cups would bound x directly. The audit lesson is to ask which variable or combination a bound actually restricts. A bound on an invariant cannot identify the mix.\n\nThe example also clarifies the difference between solving and estimating. Solving assumes that the equations and categories are correct and complete. Estimating or auditing asks whether the observations could have arisen from another admissible state. Partial identification methods formalise that second question [4][5]. Integer programming supplies the language for feasible lattice points [6][7]. Linear optimisation displays the segment of possible mixes [8]. None of these tools replaces the elementary algebra; they explain what the algebra has and has not proved.\n\nFor classroom use, the case can be staged as a surprise. Students first solve the two-equation system and obtain 150 and 90. The teacher then reveals the mixed cup and asks whether the notebook totals change if two blends replace one cup of each pure juice. Students discover the family by repeated replacement before meeting rank terminology. Finally, they test ingredient and sugar records to see which one identifies the mix. The sequence teaches modelling judgement through arithmetic that remains accessible.\n\nFor canteen practice, the cheapest fix is categorical rather than technological. A third tally column for mixed cups would identify the mix directly. If tallying slows the queue, a distinctive lid, straw or cup sleeve for blends would create a countable trace. Sugar packets already provide an indirect trace in the composite recipe, but only because the recipe deviates from the average. Relying on that accident is fragile. A deliberate marker is better than hoping that a side record happens to be independent.\n\nThe audit also warns against averaging recipes without checking consequences. Half-and-half ingredients and halfway pricing make the mixed cup invisible to cup, revenue, concentrate and pulp totals. That invisibility is mathematically elegant and managerially dangerous. Product design often aims for simple proportional recipes, yet proportional design can erase the very variation needed for identification. When a blend is introduced, the recording system should change at the same time. Otherwise the business keeps collecting totals that cannot answer its new questions.\n\nLimitations remain. The base model excludes discounts, complimentary cups, spills, refunds and customers who take extra sugar packets. Any of those mechanisms could move the packet count or revenue total. The identified mix is therefore conditional on the stated recipes and records. That conditionality is not a weakness unique to this case. It is the normal status of a model-based inference. The audit makes the conditions visible so that a disagreement between records triggers investigation instead of silent averaging.\n\nThe sugar record also illustrates a general design principle for side information. A useful side record must respond differently to the omitted category than the existing totals do. Distinctive packaging, a separate blender log with batch counts, or a garnish used only on blends would all satisfy that principle. A record that merely scales with total volume would not. Before adding a new column to a notebook, staff should ask how that column changes under the replacement operation. If it does not change, it cannot identify the mix."
+    },
+    {
+      "title": "Conclusion",
+      "text": "The notebook totals are consistent with a unique answer only after an extra assumption is imposed. If mixed cups are assumed away, the solution is 150 orange cups and 90 passion fruit cups. If the mixed cup is admitted at five reais, the same totals allow 91 nonnegative integer mixes. Mixed cups can range from 0 to 180 in steps of two, while orange and passion fruit cups move in the opposite direction. The equations balance in every one of those worlds.\n\nIngredient records do not automatically resolve the ambiguity. Orange concentrate use is fixed at 15 litres across the feasible family. Passion fruit pulp use is fixed at 7.2 kilograms. Both totals are valuable consistency checks, but neither identifies the product mix. Their recipe rows are linear combinations of the cup and revenue rows. Counting more dependent quantities cannot substitute for measuring an independent one.\n\nThe sugar-packet record succeeds because the mixed recipe uses one packet rather than one and a half. A count of 300 packets selects 60 mixed cups, together with 120 orange and 60 passion fruit cups. Packet-count uncertainty still propagates into the inferred mix, so the result should carry a sensitivity interval when counting is imperfect. Identification and precision are related, but they are not the same achievement.\n\nThe broader lesson applies wherever a category is omitted from a record. A clean simultaneous-equation solution may describe only one endpoint of a feasible set. Before using such a solution for purchasing, staffing or pricing, the analyst should list every category contributing to the totals. The analyst should then test rank, enumerate integer possibilities, and check whether extra records are genuinely independent. Bounds should be reported when the evidence supports bounds rather than a point.\n\nFor teaching, the canteen case turns elimination into a discussion about evidence. Students can compute the naive answer, discover the replacement operation, and explain why two blends mimic one cup of each pure juice. They can also see why a sugar packet, an apparently minor object, carries identifying information that litres of concentrate do not. That contrast makes linear independence tangible without requiring advanced machinery.\n\nThe final recommendation is simple. When a mixed product is introduced, add a mixed tally or a distinctive countable marker at the same time. Do not wait for ingredient totals to reveal what their proportional recipes cannot reveal. A notebook should record the categories that management later wants to know. Otherwise, correct algebra will continue to produce a precise answer to a question the data never settled.\n\nThe audit therefore ends with a disciplined form of confidence. Confidence is warranted in the totals, in the feasible bounds, and in the identified mix under the stated sugar recipe. Confidence is not warranted in the naive endpoint as a description of the recess. Keeping those levels separate is the mathematical habit that the case is meant to teach. It protects both a classroom answer and a canteen purchasing plan from the same quiet omission.\n\nA practical checklist follows from the analysis. List every category that contributes to a total before naming unknowns. Write the replacement operation that leaves the totals unchanged, if one exists. Enumerate the integer points that remain feasible, rather than reporting the first point found. Test each extra record under that replacement operation before trusting it. Report bounds, sensitivity and identifying assumptions in the same sentence as any point estimate. Those five habits convert a routine elimination exercise into a reliable audit.\n\nThe checklist also protects against a subtler error: treating agreement among records as proof of uniqueness. Cups, revenue, concentrate and pulp all agree in the composite case. Their agreement is genuine, yet the mix remains ambiguous until sugar is counted. Consistency checks can detect contradictions, but they cannot create information that the rows do not contain. An audit should therefore ask not only whether records agree, but also whether they could disagree across the feasible alternatives.\n\nFinally, the case shows why exact arithmetic deserves interpretive care. Every number in the notebook is whole, every price is simple, and every solution is an integer pair or triple. Nothing looks approximate or messy. The ambiguity hides inside that tidiness, in a category that the record omitted. Mathematics education should make such hiding places visible. When students learn to search for them, simultaneous equations become a tool for judgement rather than only a procedure for answers."
+    }
+  ],
+  "slug": "canteen-juice-mixed-cup-omitted-category-integer-bounds-audit-mathematics",
+  "tables": [
+    {
+      "caption": "Declared invented composite canteen inputs by drink category.",
+      "rows": [
+        [
+          "Drink",
+          "Price reais",
+          "Orange concentrate mL",
+          "Passion fruit pulp g",
+          "Sugar packets"
+        ],
+        [
+          "Orange juice",
+          "4",
+          "100",
+          "0",
+          "1"
+        ],
+        [
+          "Passion fruit juice",
+          "6",
+          "0",
+          "80",
+          "2"
+        ],
+        [
+          "Mixed juice",
+          "5",
+          "50",
+          "40",
+          "1"
+        ],
+        [
+          "Notebook total",
+          "1140 revenue",
+          "15000",
+          "7200",
+          "300"
+        ]
+      ],
+      "source": "Invented composite teaching scenario stated in this article."
+    },
+    {
+      "caption": "Feasible mixes with identical cups, revenue, concentrate and pulp but different sugar use.",
+      "rows": [
+        [
+          "Mixed cups z",
+          "Orange x",
+          "Passion fruit y",
+          "Revenue reais",
+          "Concentrate litres",
+          "Pulp kg",
+          "Sugar packets"
+        ],
+        [
+          "0",
+          "150",
+          "90",
+          "1140",
+          "15",
+          "7.2",
+          "330"
+        ],
+        [
+          "60",
+          "120",
+          "60",
+          "1140",
+          "15",
+          "7.2",
+          "300"
+        ],
+        [
+          "120",
+          "90",
+          "30",
+          "1140",
+          "15",
+          "7.2",
+          "270"
+        ],
+        [
+          "180",
+          "60",
+          "0",
+          "1140",
+          "15",
+          "7.2",
+          "240"
+        ]
+      ],
+      "source": "Calculations from the declared invented composite inputs in this article."
+    }
+  ],
+  "title": "Two Blends Mimic a Pair: Integer Bounds for an Omitted Mixed Juice Cup"
+}
