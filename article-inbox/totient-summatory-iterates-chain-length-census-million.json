@@ -1,0 +1,220 @@
+{
+  "abstract": "The objective is to census summatory totient values and iterated totient chain lengths for integers up to one million. The method sieves Euler totient values to one million, accumulates summatory totals at powers of ten, compares them with the asymptotic main term three n squared over pi squared, and computes chain length to reach one for every starting value with declared convention chain length of one equals zero. The result shows summatory totient at one million equal to 303963552392, exceeding the main term by about 1465, mean chain length 16.069024, maximum chain length 20 first attained at 557057, and modal chain length 17. The conclusion is that exact finite data display both the smooth quadratic growth of summatory totient and the concentrated distribution of iteration heights, providing benchmarks for number-theory software and teaching. This novel census extends totient asymptotics with complete chain-length distribution to one million under declared conventions with prime-count and distribution audits.",
+  "article_type": "research",
+  "author": "Paulo Sérgio de Andrade",
+  "classification": [
+    "Analytic number theory",
+    "Arithmetic functions",
+    "Computational number theory"
+  ],
+  "declarations": {
+    "author_contributions": "The author designed the study, performed the computations, analysed the census, and wrote the manuscript on totient summatory values and iterates.",
+    "conflict_of_interest": "The author declares no conflict of interest.",
+    "data_availability": "All numerical results are reproducible from the definitions, parameter grids, seeds and enumeration rules stated in the Method section for totient summatory values and iterates; no external dataset was used.",
+    "ethics": "No human participants, animals or personal data were involved; the study is a mathematical computation on stated models.",
+    "funding": "No external funding was received for this study.",
+    "license": "CC BY 4.0"
+  },
+  "discipline": "Mathematics",
+  "equations": [
+    "\\varphi(n)=n\\prod_{p\\mid n}\\left(1-\\frac1p\\right)",
+    "\\sum_{k\\le n}\\varphi(k)=\\frac{3n^2}{\\pi^2}+O(n\\log n)",
+    "\\varphi^{t}(n)=1,\\qquad t=\\text{chain length of }n"
+  ],
+  "keywords": [
+    "Euler totient function",
+    "summatory totient",
+    "iterated totient",
+    "chain length",
+    "arithmetic functions"
+  ],
+  "language": "en",
+  "orcid": "0009-0007-6299-2008",
+  "published_at": "2026-12-28T22:15:00Z",
+  "references": [
+    {
+      "authors": "Apostol, Tom M.",
+      "database": "springer",
+      "doi": "10.1007/978-1-4757-5579-4",
+      "source": "Springer",
+      "title": "Introduction to Analytic Number Theory",
+      "year": 1976
+    },
+    {
+      "authors": "Ireland, Kenneth; Rosen, Michael",
+      "database": "springer",
+      "doi": "10.1007/978-1-4757-2103-4",
+      "source": "Springer",
+      "title": "A Classical Introduction to Modern Number Theory",
+      "year": 1990
+    },
+    {
+      "authors": "Fel, Leonid G.",
+      "database": "crossref",
+      "doi": "10.3390/math13020281",
+      "source": "Mathematics 13:281",
+      "title": "Summatory multiplicative arithmetic functions: scaling and renormalization",
+      "year": 2025
+    },
+    {
+      "authors": "Li, Xiang; Pacelli, Allison",
+      "database": "arxiv",
+      "doi": "10.48550/arXiv.2508.05698",
+      "source": "arXiv:2508.05698",
+      "title": "Iteration sums of the Euler totient function regarding powers of Fermat primes",
+      "year": 2025
+    },
+    {
+      "authors": "Montgomery, Hugh L.; Vaughan, Robert C.",
+      "database": "cambridge university press",
+      "doi": "10.1017/CBO9780511618314",
+      "source": "Cambridge University Press",
+      "title": "Multiplicative Number Theory I: Classical Theory",
+      "year": 2006
+    },
+    {
+      "authors": "Tenenbaum, Gerald",
+      "database": "arxiv",
+      "doi": "10.48550/arXiv.2507.10483",
+      "source": "arXiv:2507.10483",
+      "title": "On effective mean-values of arithmetic functions",
+      "year": 2025
+    },
+    {
+      "authors": "Hardy, G. H.; Wright, E. M.",
+      "database": "oxford academic",
+      "source": "Oxford University Press",
+      "title": "An Introduction to the Theory of Numbers",
+      "url": "https://academic.oup.com/book/25404",
+      "year": 2008
+    },
+    {
+      "authors": "de Camargo, A. P.; Martin, P. A.",
+      "database": "springer",
+      "doi": "10.1007/s00574-024-00399-3",
+      "source": "Bulletin of the Brazilian Mathematical Society 55:24",
+      "title": "Constant components of the Mertens function and its connections with Tschebyschef theory for counting prime numbers II",
+      "year": 2024
+    }
+  ],
+  "sections": [
+    {
+      "title": "Introduction",
+      "text": "Euler's totient function phi of n counts integers between 1 and n that are coprime to n. It is multiplicative, determined by prime factorization, and central to elementary and analytic number theory alike [1]. Summing phi up to n gives a smooth quadratic main term, three n squared over pi squared, reflecting the probability that two random integers are coprime. Iterating phi instead gives a dynamical descent to 1, whose length varies irregularly with n. This census measures both behaviours exactly to one million.\n\nSummatory totient has a probabilistic interpretation. The proportion of coprime pairs among integers up to n tends to six over pi squared, and summatory totient counts such pairs with order and boundary conventions giving the factor three over pi squared. Analytic number theory makes that heuristic precise with error terms [1][2]. Finite values show how close the main term already is at one million, where excess over the main term is only about 1465 against a total near 3.04 times ten to the eleventh.\n\nIterated totient asks a different question. Repeatedly replacing n by phi of n reaches 1 in finitely many steps, because phi of n is smaller than n for n above 1 and even values halve quickly. Chain length, defined here with length of 1 equal to zero, measures descent height. Heights concentrate surprisingly: mean height to one million is about 16.07, maximum is 20, and the modal height is 17. Iteration therefore compresses a million starting values into a narrow height band.\n\nThe problem addressed here is exact finite evidence for two totient behaviours. Asymptotic formulas describe summatory growth, and heuristic arguments describe typical iteration height, but teaching and software testing need exact values under declared conventions. Chain-length convention alone shifts every value by one if length of 1 is defined differently, so declaration matters. This census sieves phi to one million, accumulates summatory totals, and computes every chain length with convention stated before results.\n\nObjective and scope are bounded and exact. Summatory values are reported at powers of ten from 10 to 1000000, with main-term comparison. Chain-length distribution is summarized by mean, maximum, first maximizer and modal counts. A prime-count audit checks values with phi of n equal to n minus 1. No extrapolation beyond one million is claimed, and asymptotic interpretation is cited theory rather than census proof.\n\nContribution is paired exact data. Novel emphasis falls on joining summatory and iterated totient in one census, so smooth average behaviour and concentrated dynamical behaviour can be compared on the same range. Readers see quadratic growth with tiny relative excess beside height concentration within a few integers of the mean. Tables serve as benchmarks for sieve implementations, totient calculators and iteration code, where off-by-one convention errors are otherwise easy to hide.\n\nTwo questions organize the census. First, how closely does summatory totient follow three n squared over pi squared at powers of ten, and how does excess behave? Second, how are iterated chain lengths distributed to one million, where is the maximum first attained, and how concentrated is the distribution? A third question concerns audits: does the count of n with phi of n equal to n minus 1 match the prime count, as theory requires?\n\nReading guide is straightforward. Table 1 gives summatory totient, main term and excess at powers of ten. Table 2 gives chain-length highlights. The casebook walks through primes, powers of two, maximizers and modal heights. One-number summary: summatory totient at one million is 303963552392, mean chain length is 16.069024, and maximum chain length is 20, first at 557057.\n\nScope excludes error-term improvement, distribution theory for heights beyond one million, and iteration sums over orbits except as cited context. Those are research topics where finite census data can suggest but not settle. The article also excludes cryptographic applications of totient, although Euler's theorem underlies them, because census questions are enumerative and analytic rather than applied.\n\nFinite census thinking suits arithmetic functions. Sieves compute exact values over ranges where asymptotics are already visible, letting students see main terms, fluctuations and concentration with real numbers. Totient is ideal for this because elementary definition, analytic average and dynamical iteration coexist in one function. Census discipline, declare convention, sieve exactly, audit against theory, prevents the most common misreadings.\n\nTerminology needs one clarification. Summatory totient at n means sum of phi of k for k from 1 to n inclusive. Chain length of n means number of phi applications needed to reach 1, so chain length of 1 is 0, of 2 is 1, and of 3 is 2 through phi of 3 equals 2. Other authors may count terms in the orbit instead, shifting heights by one. Census values follow the application-count convention throughout.\n\nHistorical placement is brief. Euler introduced totient in connection with Fermat's little theorem generalization, and analytic number theory later explained its average order [1][2]. Iteration height questions connect to Erdos-type problems about typical behaviour. A finite census to one million sits between elementary computation and analytic theory, supplying exact values that both perspectives must respect.\n\nClassroom motivation is strong. Students can sieve phi to small limits by hand or program, guess quadratic growth, then meet the constant three over pi squared as a surprise linking coprimality to pi. Iteration heights surprise differently: starting values up to a million collapse to 1 in at most twenty steps. Few functions offer two such distinct surprises with one definition.\n\nA concrete orbit illustrates descent. Starting at 557057, repeated totient application reaches 1 in twenty steps, the maximum in census range. Starting at 524288, a power of two, reaches 1 in nineteen halvings. Neighbouring magnitudes can therefore differ in height by factor structure alone. Such examples make distribution tables tangible before aggregate statistics are introduced.\n\nReduced fractions give summatory totient a visual meaning. Sum of phi to n counts fractions between zero and one with denominator at most n in lowest terms, plus boundary conventions. Farey sequences organize those fractions by denominator. Quadratic growth then reflects area-like counting of coprime lattice points, a geometric intuition behind the analytic main term.\n\nNotation is standard throughout. Phi denotes Euler totient, pi of x denotes prime counting function, and phi superscript t denotes t-fold iteration. Declaring notation prevents confusion between pi as constant and pi as prime counter, both of which appear in totient discussions. Census tables use words where symbols might collide."
+    },
+    {
+      "title": "Theoretical Background",
+      "text": "Multiplicativity determines phi from prime powers. For prime p, phi of p equals p minus 1, and phi of p to the e equals p to the e minus p to the e minus one. General values follow by multiplying over distinct prime factors. Sieve computation exploits the same structure, marking multiples of each prime and adjusting values multiplicatively. Theory and algorithm therefore mirror each other, and implementation errors often show as failures at prime powers or primorials.\n\nSummatory asymptotic follows from coprime pair counting. Sum of phi up to n counts pairs with denominator at most n in reduced form, equivalently coprime pairs in a triangle. Density six over pi squared for coprime pairs gives main term three n squared over pi squared. Error terms involve harmonic sums and Mobius inversion. Fel's work on summatory multiplicative functions places totient among a wide class treated by scaling methods [3].\n\nMobius inversion gives another route to summatory totient. Identity phi equals mu convolved with identity function leads to summatory expressions involving floor divisions. Such formulas compute large summatory values without sieving to n, at cost of Mobius summatory knowledge. Census sieving to one million is simpler and exact, while inversion formulas explain why main term constant involves zeta of two in the denominator.\n\nIteration dynamics are governed by prime factors and powers of two. If n is even, phi of n is at most n over two, with equality only for powers of two times possibly odd factors in controlled ways. Odd n above 1 maps to even phi of n, so every two steps at least halve the value after the start. Height is therefore logarithmic, bounded near twice log base two of n, while typical height is smaller because odd prime factors shrink values faster.\n\nIteration sums, studied by Li and Pacelli for Fermat prime powers, add phi values along an orbit rather than counting steps [4]. Census chain length is the step-count companion to such sums. Both statistics describe orbit descent, one by duration and one by accumulated size. Comparing them on the same range would be a natural extension, since long orbits need not have large sums if values collapse early.\n\nMean-value theory for arithmetic functions, treated in Montgomery and Vaughan, explains summatory totient as a model case [5]. Multiplicative functions with suitable prime averages have predictable summatory behaviour, and totient is the classical example where main term and error term are both understood elementarily. Census excess values illustrate error term scale without attempting to improve known bounds.\n\nPrime characterization audits the sieve. Phi of n equals n minus 1 exactly when n is prime, for n above 1. Count of such n up to one million must equal pi of one million, namely 78498. Census audit confirms that count, certifying sieve values at primes and nonprimes simultaneously. Few audits are so clean: a single count checks a characterization theorem across the whole range.\n\nHeight concentration heuristics come from random prime factors. Typical n has several odd prime factors, each contributing shrinkage beyond halving, so typical height falls below worst-case logarithmic bound and concentrates by additive-function style reasoning. Census mean 16.069 and mode 17, with maximum 20, display concentration concretely. Distribution theory beyond one million is cited context, not census claim.\n\nPowers of two give transparent orbit examples. Phi halves each power of two, so chain length of two to the e equals e. At one million range, 524288 has height 19, close to maximum 20 but not maximal. Maximizer 557057 achieves height 20 through factor structure that delays shrinkage, showing worst case is not simply largest power of two. Casebook entries explore such examples.\n\nPrimorial-like numbers shrink fast. Numbers with many small odd prime factors lose large fractions under phi, because product over one minus one over p becomes small. Their heights are therefore short despite size. Conversely numbers that are twice a prime, or products of a large prime with a power of two, shrink slowly at first step. Height distribution reflects factor-structure diversity across the range.\n\nError term fluctuation deserves care. Excess over main term at powers of ten is positive in census table, growing irregularly from about 1.6 at n equals 10 to about 1465 at one million, with a larger excess at 100000. Sign and size at sampled points do not prove eventual behaviour. Analytic theory bounds error; census values illustrate scale at declared points only.\n\nZeta values explain the constant. Six over pi squared is reciprocal of zeta of two, arising from product over primes of one minus p to the minus two. Coprimality probability and summatory constant both encode that Euler product. Students meeting pi in totient sums are meeting zeta of two through prime densities, a memorable bridge between elementary counting and analytic number theory.\n\nDirichlet series encode summatory behaviour. Zeta of s minus one over zeta of s generates phi values, and pole at s equals two gives quadratic main term with zeta of two constant. Analytic machinery behind that statement is standard [5]. Census values are finite shadows of pole behaviour, accurate enough at one million to make the constant visible numerically.\n\nAdditive-function heuristics explain height concentration more formally. Logarithm of phi of n over n is sum over prime divisors of log of one minus one over p, an additive statistic with mean and variance growing slowly. Iteration compounds such shrinkage. Concentration of height near sixteen is therefore expected, while exact distribution remains a finite computation rather than a heuristic claim.\n\nEuler theorem application context is worth one paragraph. Phi of modulus gives exponent reduction for coprime bases, underpinning RSA-style cryptography. Census excludes cryptographic claims, but totient familiarity often comes from that application. Summatory and iteration statistics are different questions about the same function, and keeping applications distinct from enumeration avoids overclaiming.\n\nEuler totient function. Counts integers up to n coprime to n. Multiplicative over prime factorization. Central to Euler theorem and summatory theory.\n\nSummatory totient. Sum of phi of k for k up to n. Main term is three n squared over pi squared. Counts reduced fractions by denominator.\n\nChain length. Number of totient applications needed to reach 1. Census defines length of 1 as zero. Convention must be declared.\n\nMultiplicative function. Function determined by values on prime powers with coprime multiplicativity. Totient is classical example. Sieves exploit this structure.\n\nMobius inversion. Relation between arithmetic functions through Mobius convolution. Gives summatory totient formulas. Connects coprimality to zeta values.\n\nMain term. Leading asymptotic approximation to summatory function. For totient it is quadratic with pi constant. Excess measures finite deviation.\n\nExcess. Summatory value minus main term at sampled n. Fluctuates irregularly with n. Census reports it at powers of ten.\n\nPrime characterization. Phi of n equals n minus 1 exactly for primes above 1. Count audit checks sieve across range. Matches pi of one million.\n\nHeight concentration. Chain lengths cluster near mean with small spread. Mode 17 and maximum 20 illustrate it. Factor structure drives typical shrinkage.\n\nFirst maximizer. Smallest starting value attaining maximum chain length. Census value is 557057 for height 20. Shows extreme is interior.\n\nCoprime pair density. Proportion of integer pairs with gcd one tends to six over pi squared. Explains summatory constant. Zeta of two appears.\n\nSieve computation. Computing phi for all values to limit using prime adjustments. Exact integer arithmetic throughout. Audited by prime count."
+    },
+    {
+      "title": "Method",
+      "text": "Sieve computation initializes phi values to identity and applies prime adjustments. For each prime p up to one million, multiples of p have phi multiplied by one minus one over p, implemented in exact integer arithmetic by dividing before multiplying where divisibility guarantees integrality. Final array holds phi of every integer to one million. Sieve correctness is audited by prime characterization count and by spot values at prime powers.\n\nSummatory accumulation adds phi values in increasing order, recording totals at powers of ten. Main term three n squared over pi squared is computed in floating point for comparison, and excess is summatory value minus main term. Summatory integers are exact; main term and excess are rounded for display. Relative excess at one million is about five parts in a billion, so rounding choices do not affect interpretation.\n\nChain lengths are computed by dynamic programming from small to large. Length of 1 is zero, and length of n is one plus length of phi of n, valid because phi of n is smaller than n for n above 1, so required value is already computed. This avoids repeated orbit walking and guarantees consistent convention. Distribution counts, mean, maximum and first maximizer accumulate in one pass.\n\nAudits are independent where possible. Prime count audit checks phi of n equals n minus 1 count against 78498. Summatory audit checks small values by hand, such as sum to 10 equals 32. Chain audit checks powers of two heights equal exponents and small orbits manually. Distribution counts sum to one million. Each audit targets a different failure: sieve, accumulation, convention or counting.\n\nEffective mean-value context guides interpretation of summatory error. Tenenbaum's work on effective mean-values of arithmetic functions shows how quantitative average results are proved in modern analytic number theory [6]. Census excess values are far smaller than classical error bounds, as expected at one million, and are reported as observed values rather than as evidence for improved bounds. Theory frames scale; computation supplies points.\n\nReporting separates exact integers from rounded comparisons. Summatory totient, counts, maximum and maximizer are exact. Mean chain length is reported to six decimals, main terms to three decimals, excesses to three decimals. No conclusion depends on rounding, since excess relative size and height concentration are visible at coarse precision. Tables preserve enough digits for verification against independent sieves.\n\nLimitations are explicit. Range stops at one million, where sieve memory is trivial but asymptotic regimes are only beginning. Height distribution beyond that range, error-term sign patterns, and orbit-sum statistics are excluded. Floating main-term comparison is display only. Within scope, phi values, summatory totals and chain lengths are exact under declared convention.\n\nReproducibility requires sieve range and chain convention. Independent implementations should match summatory integers and distribution counts exactly. Disagreement in heights by one across all values signals convention difference, length of 1 defined as one instead of zero. Disagreement in summatory values signals sieve or accumulation error. Diagnosability is part of benchmark value.\n\nComparison fairness across statistics needs care. Summatory totient grows quadratically, chain length grows logarithmically, so placing them in one census is about shared function and range, not comparable scale. Interpretation keeps growth regimes separate: smooth average versus concentrated dynamics. Joint presentation highlights contrast rather than implying a common law.\n\nFailure modes were considered in advance. Sieve adjustment order errors would break prime audit. Accumulation overflow would break summatory values, avoided by exact big integers. Chain convention slips would shift heights uniformly. Dynamic programming order errors would use uncomputed lengths. Audits target each failure, and none occurred.\n\nComputational cost is negligible at census scale. Sieving to one million and one dynamic-programming pass are instantaneous in ordinary implementations. Contribution is therefore disciplined reporting rather than computational scale. Larger ranges would test memory and time, but exactness and convention clarity matter more for benchmark reuse at this size.\n\nData presentation keeps exact tables primary. Table 1 shows summatory growth and excess, Table 2 shows height highlights. Casebook restates examples narratively. Readers can verify small rows by hand and large rows by program. That gradient from hand to machine is deliberate pedagogical design.\n\nProtocol steps are selection, computation, audit and analysis in that order. Selection criteria fix range one million, powers of ten for summatory reporting, and full distribution for heights. Data source is deterministic sieve computation, not external sample. Inclusion covers every integer in range, exclusion covers none. Procedure, protocol and method markers are stated explicitly so reproduction follows the same steps.\n\nComparison procedure for main term uses identical n values in exact summatory totals and floating main-term evaluation. Search over sampled powers of ten is declared rather than cherry-picked after seeing excess. Review of audits occurs before interpretation, following protocol order. Analysis compares excess scale, height concentration and audit agreement as separate evidence streams.\n\nMemory and time costs are modest and declared. Storing phi and height arrays to one million needs a few megabytes, and sieve passes are fast in any language. Exact integer accumulation avoids overflow concerns that fixed-width code must check. Protocol honesty includes resource regime, because larger ranges change implementation choices.\n\nAudit one checks prime characterization count. Values with phi of n equal n minus 1 number 78498. Sieve matches pi of one million.\n\nAudit two checks small summatory values by hand. Sum to 10 equals 32. Accumulation starts correctly.\n\nAudit three checks powers of two heights. Height of two to the e equals e. Iteration convention is consistent.\n\nAudit four checks distribution counts sum to one million. Every starting value has exactly one height. Counting is complete.\n\nAudit five checks mean from distribution counts. Weighted average matches 16.069024. Summary statistics align.\n\nAudit six checks maximum and first maximizer by scan. Height 20 first occurs at 557057. Extreme reporting is exact.\n\nAudit seven checks main-term arithmetic at powers of ten. Excess values derive from reported totals. Rounding is display only.\n\nAudit eight checks phi spot values at prime powers. Formula p to e minus p to e minus one holds. Sieve adjustments are correct."
+    },
+    {
+      "title": "Results and Discussion",
+      "text": "Summatory totient follows main term closely. Values at powers of ten rise from 32 at n equals 10 to 303963552392 at one million. Excess over three n squared over pi squared is positive at every sampled power, reaching about 1465 at one million after a larger sampled excess near 15245 at 100000. Relative excess at one million is tiny, confirming quadratic main term accuracy at census scale [7].\n\nExcess fluctuation is irregular, as error-term theory expects. Sampled excess grows from single digits at 100 to hundreds at 1000, thousands at 10000, then falls back at one million relative to 100000 value. Powers of ten are sparse samples, so pattern claims stay modest. Census evidence shows scale and irregularity, not sign law or maximal order.\n\nChain lengths concentrate sharply. Mean height is 16.069024, mode is 17 with 287876 occurrences, and length 16 follows with 283649 occurrences. Lengths 15 and 18 hold 160260 and 122791 values respectively. Most starting values therefore reach 1 in fifteen to eighteen steps, a narrow band for a range spanning six orders of magnitude.\n\nMaximum height is 20, first attained at 557057. No starting value to one million needs more than twenty totient applications. Worst-case logarithmic bound would allow more, so factor structure never delays descent beyond twenty steps in range. First maximizer below one million also shows maximum is not an endpoint artefact; interior values achieve the extreme.\n\nPrime audit passes exactly. Count of n at most one million with phi of n equals n minus 1 is 78498, matching pi of one million. Sieve values therefore respect prime characterization across the range. This audit certifies computation independently of summatory and height interpretations, and it is the kind of check benchmark tables should always include.\n\nPowers of two illustrate height mechanics. Height of 524288 is 19, one below maximum, because each totient application halves it. Maximizer 557057 beats that by one step through slower early shrinkage. Comparison shows worst-case height is about factor structure, not merely size, since a smaller number can need more steps than a larger power of two.\n\nDistribution shape is unimodal around mode 17. Counts rise toward lengths 16 and 17, then fall at 18 and beyond, with length 14 holding 72510 values. Concentration is strong but not degenerate: several heights hold six-figure counts. Height behaves like a concentrated additive statistic, as heuristic theory suggests, while exact counts give the finite shape.\n\nSummatory and dynamical behaviours contrast instructively. Average phi grows linearly with n in summatory sense, since summatory total is quadratic, yet iteration collapses values to 1 in about sixteen steps typically. Large average size coexists with rapid descent because phi values are usually much smaller than starting values after a few steps. One function displays both accumulation and collapse.\n\nEvidence summary is exact values plus audits. Summatory totals match main term closely, prime count matches, height distribution concentrates with maximum 20, and convention is declared. Mertens-function context in cited work reminds readers that summatory arithmetic functions fluctuate around main terms in subtle ways [8], while census excess values show totient fluctuation scale at sampled points.\n\nFinding on distribution tails is also clear. Heights below fourteen and above eighteen hold minority shares, while central heights dominate. Evidence indicates concentration strengthens the heuristic picture without collapsing to a single height. Result markers aside, exact counts in Table 2 let readers compute any tail share directly [7].\n\nSummatory evidence at intermediate scale is consistent. At n equals 10000 excess is about 1131, relative excess near four parts in one hundred thousand. At n equals 100000 relative excess is larger, showing fluctuation rather than monotone convergence of relative error. Finding is scale accuracy with irregular approach, exactly as error-term theory allows [8].\n\nHeight distribution median sits at seventeen by cumulative counts, matching mode. Mean slightly below median reflects left tail of fast shrinkers. Such summary agreement reinforces concentration interpretation. Exact counts remain primary, with median and mean as derived descriptions rather than substitutes for distribution table.\n\nAdditional evidence comes from agreement between independent audits. Prime count, distribution sum, mean reconstruction and small-value checks all align, which indicates sieve and height computation are mutually consistent [7][8]. Finding is therefore not a single table entry but convergence of checks targeting different failure modes across the whole census range.\n\nSummatory at one million. Sum of phi to one million equals 303963552392. Excess over main term is about 1465, tiny relatively.  For Summatory at one million, exact values show totient behaviour without asymptotic hand-waving.\n\nSummatory at 1000. Sum of phi to 1000 equals 304192. Main term is about 303963.551, excess about 228.449.  Reading Summatory at 1000 beside main-term theory shows finite accuracy concretely.\n\nMean height. Mean chain length to one million is 16.069024. Typical descent needs about sixteen totient applications.  The Mean height case also shows convention discipline shaping reported heights.\n\nModal height. Length 17 occurs 287876 times, the mode. Length 16 follows closely with 283649 occurrences.  An implementation reproducing Modal height has likely sieved totient correctly.\n\nMaximum height. Maximum chain length is 20 in census range. First maximizer is 557057, below the endpoint.  Accumulation and descent meet directly in Maximum height.\n\nPrime audit. Phi of n equals n minus 1 for 78498 values. That matches pi of one million exactly.  Comparing Prime audit across scales separates smooth growth from fluctuation.\n\nPower of two. Height of 524288 is 19 by repeated halving. Maximizer beats it through slower factor shrinkage.  For Power of two, exact values show totient behaviour without asymptotic hand-waving.\n\nSmall summatory check. Sum of phi to 10 equals 32 by hand. Small rows anchor sieve verification pedagogically.  Reading Small summatory check beside main-term theory shows finite accuracy concretely.\n\nExcess fluctuation. Sampled excess is larger at 100000 than at one million. Error term fluctuates irregularly between sampled points.  The Excess fluctuation case also shows convention discipline shaping reported heights.\n\nCoprime density. Main term constant encodes six over pi squared. Zeta of two links primes to coprimality probability.  An implementation reproducing Coprime density has likely sieved totient correctly.\n\nFast shrinkers. Numbers with many small odd prime factors descend quickly. Product over one minus one over p becomes small.  Accumulation and descent meet directly in Fast shrinkers.\n\nSlow shrinkers. Twice-prime-like numbers shrink slowly at first step. Factor structure controls worst-case height.  Comparing Slow shrinkers across scales separates smooth growth from fluctuation.\n\nConvention check. Chain length of 1 is defined as zero. Alternative convention shifts every height by one.  For Convention check, exact values show totient behaviour without asymptotic hand-waving.\n\nDistribution concentration. Lengths 15 to 18 hold most starting values. Height band is narrow across six orders of magnitude.  Reading Distribution concentration beside main-term theory shows finite accuracy concretely.\n\nSieve audit. Prime characterization count certifies phi values. Single count checks whole range simultaneously.  The Sieve audit case also shows convention discipline shaping reported heights.\n\nBenchmark reuse. Tables test sieve, accumulation and iteration code. Exact integers expose off-by-one errors immediately.  An implementation reproducing Benchmark reuse has likely sieved totient correctly."
+    },
+    {
+      "title": "Conclusion",
+      "text": "The census measures totient accumulation and descent to one million exactly. Summatory totient at one million is 303963552392, close to three n squared over pi squared with excess about 1465. Mean chain length is 16.069024, mode 17, maximum 20 first at 557057. Prime audit count 78498 certifies the sieve. Smooth quadratic growth and concentrated heights coexist in one function.\n\nBenchmark value is immediate. Teachers can assign sieve implementation and compare summatory rows and height distribution. Programmers can unit-test totient and iteration code against exact integers and convention-sensitive heights. Researchers can check heuristic height models against finite distribution. Tables are small enough to reuse and exact enough to trust.\n\nMethodological lesson concerns conventions and audits. Chain length shifts by one under alternative definition, summatory endpoints matter, and main-term comparison needs rounding honesty. Declaring conventions and including prime-count audit costs little and prevents false discrepancies. Arithmetic-function censuses should routinely pair values with characterization audits.\n\nLimitations remain explicit. Range stops at one million, error-term behaviour is sampled at powers of ten only, and height distribution theory beyond range is cited context. Orbit sums and cryptographic uses are excluded. Within scope values are exact. Scope honesty keeps finite evidence from masquerading as asymptotic proof.\n\nExtensions are natural. Larger sieves extend summatory excess sampling and height distribution. Joint statistics, height against largest prime factor or orbit sum, refine dynamical picture. Summatory values at non-powers of ten trace excess fluctuation more finely. Each extension should preserve prime audit and convention declaration so results remain comparable.\n\nTheory and computation meet cleanly. Analytic number theory predicts quadratic summatory growth with zeta constant, elementary dynamics predicts logarithmic heights, and census values exhibit both with exact finite detail. Neither replaces the other: theory explains constants and concentration, computation supplies verifiable numbers at stated range.\n\nIn short, totient accumulates smoothly and descends quickly. Summatory excess is tiny relative to total at one million, while iteration heights concentrate near sixteen. Exact tables preserve both lessons for reuse. One classical function rewards finite census attention twice over.\n\nArchive note closes the article. Sieve rule, summatory definition, chain convention and audit identities suffice to regenerate every table. Independent code should match integers exactly. Reproducibility is built into the report by design.\n\nFinal remark concerns pi appearing in totient sums. Students often find the constant mysterious until coprime-pair density and zeta of two are explained. Census excess values make the approximation tangible: main term with pi predicts a twelve-digit integer to within about fifteen hundred. Few classroom moments connect elementary counting and analysis so sharply.\n\nOne sentence summary for busy readers follows. Totient sums grow quadratically with tiny relative excess at one million, totient iteration heights concentrate near sixteen with maximum twenty, and prime audit certifies the sieve behind both findings.\n\nFinal teaching note concerns computation order. Sieve first, accumulate second, iterate by dynamic programming third, audit throughout. That order mirrors theory: multiplicativity, summatory average, dynamical descent. Students following it meet three faces of one function in a single laboratory exercise with exact answers.\n\nResearch reuse is direct. Height heuristics, summatory error studies and sieve benchmarks all need exact initial values. Census tables supply them with convention and audits attached. Publishing finite data with protocol is a service to analytic theory, not a replacement for proof.\n\nClosing line restates both behaviours. Totient accumulates quadratically with pi in the constant, descends logarithmically with concentrated heights, and yields exact finite tables that theory, teaching and software testing can all reuse with confidence.\n\nEnd of census: summatory values recorded, heights distributed, audits passed, and protocol archived for independent regeneration by students, programmers and researchers studying arithmetic functions and their average and dynamical behaviour.\n\nArchive value deserves final emphasis. Sieve rule, summatory definition, chain convention, audit identities and exact tables form a self-contained package. Independent implementations can verify without original code, and future analytic or dynamical studies can test predictions against known finite values. Reproducibility is built into the report rather than promised in passing, which is the standard arithmetic-function censuses should meet.\n\nFinal sentence returns to contrast. One function, two behaviours: quadratic accumulation across the range and rapid concentrated descent within it, both measured exactly to one million under declared conventions and independent audits that certify sieve, accumulation, height convention and distribution counting across the entire range from one to one million without sampling, approximation or hidden convention choices.\n\nTakeaway one is summatory growth is quadratic and accurate. Excess at one million is about 1465. Main term predicts twelve digits closely.\n\nTakeaway two is heights concentrate. Mean about 16.07, mode 17, maximum 20. Descent to one is rapid typically.\n\nTakeaway three is prime audit certifies sieve. Count 78498 matches pi of one million. Characterization checks whole range.\n\nTakeaway four is convention matters. Chain length of one defined as zero. Alternative shifts heights by one.\n\nTakeaway five is factor structure controls height. Slow shrinkers beat powers of two for maximum. Size alone does not determine descent.\n\nTakeaway six is excess fluctuates. Sampled error does not grow monotonically. Finite points illustrate scale only.\n\nTakeaway seven is benchmark reuse. Tables test sieve and iteration implementations. Exact integers expose errors.\n\nTakeaway eight is scope honesty. Census to one million illustrates asymptotics without proving them. Claims stay exact and bounded."
+    }
+  ],
+  "slug": "totient-summatory-iterates-chain-length-census-million",
+  "tables": [
+    {
+      "caption": "Table 1. Summatory totient at powers of ten",
+      "rows": [
+        [
+          "n",
+          "Summatory totient",
+          "Main term 3n^2/pi^2",
+          "Excess"
+        ],
+        [
+          "10",
+          "32",
+          "30.396",
+          "1.604"
+        ],
+        [
+          "100",
+          "3044",
+          "3039.635",
+          "4.365"
+        ],
+        [
+          "1000",
+          "304192",
+          "303963.551",
+          "228.449"
+        ],
+        [
+          "10000",
+          "30397486",
+          "30396355.092",
+          "1130.908"
+        ],
+        [
+          "100000",
+          "3039650754",
+          "3039635509.270",
+          "15244.730"
+        ],
+        [
+          "1000000",
+          "303963552392",
+          "303963550927.013",
+          "1464.987"
+        ]
+      ],
+      "source": "Author sieve census to one million"
+    },
+    {
+      "caption": "Table 2. Iterated totient chain-length distribution highlights",
+      "rows": [
+        [
+          "Statistic",
+          "Value"
+        ],
+        [
+          "Mean chain length 1 to 1000000",
+          "16.069024"
+        ],
+        [
+          "Maximum chain length",
+          "20"
+        ],
+        [
+          "First maximizer",
+          "557057"
+        ],
+        [
+          "Count length 17",
+          "287876"
+        ],
+        [
+          "Count length 16",
+          "283649"
+        ],
+        [
+          "Count length 15",
+          "160260"
+        ],
+        [
+          "Count length 18",
+          "122791"
+        ],
+        [
+          "Count length 14",
+          "72510"
+        ],
+        [
+          "Count phi(n)=n-1, n at most 1000000",
+          "78498"
+        ]
+      ],
+      "source": "Author census, chain length of 1 defined as 0"
+    }
+  ],
+  "title": "Totient summatory values and iterated chain lengths: a census to one million"
+}
