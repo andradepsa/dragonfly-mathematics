@@ -1,0 +1,272 @@
+{
+  "abstract": "The objective of this article is to audit how much paint is needed to repaint the lines and the surrounding apron of a neighborhood court. The method uses a declared invented composite court, an explicit line inventory, strip geometry, overlap correction, coverage bounds, and can-size thresholds. The court measures 28 by 15 metres, its painted lines total 142.71 metres of centreline, and the one-metre apron covers exactly 90 square metres. Results show that a nominal five-centimetre line width gives 7.09 square metres of line surface after correcting eighteen intersection overlaps. That overlap correction is only 0.63 percent of the gross strip area. By contrast, width tolerance from four to six centimetres changes line area by about twenty percent either way. Two coats at ten square metres per litre need 1.42 litres before waste, while plausible width, coverage, and waste bounds widen the requirement to 0.95 to 2.44 litres. The apron needs 9.00 litres at nominal coverage, so three 3.6-litre cans suffice only when practical coverage stays above 8.33 square metres per litre before waste. The conclusion is that width control and a measured test patch matter far more than intersection bookkeeping. Therefore, a defensible purchase estimate must report bounds, thresholds, and the separate line and apron paints rather than one fragile total.",
+  "article_type": "theoretical",
+  "author": "Paulo Sérgio de Andrade",
+  "classification": [
+    "Mathematics"
+  ],
+  "declarations": {
+    "ai_use": "AI assistance was used in drafting and checking this article; the author reviewed the content and takes responsibility for it.",
+    "author_contributions": "The author conceived the analysis, performed all calculations, wrote the article and approved the final version.",
+    "conflict_of_interest": "The author declares no conflict of interest.",
+    "data_availability": "All composite inputs, tables, equations and recomputations are stated in full in the article; cited sources are publicly available.",
+    "ethics": "No human participants, animals or personal data were involved; the court, markings, coverage rates, waste factors and can sizes are a declared invented composite teaching scenario created for this analysis.",
+    "funding": "No external funding was received for this article.",
+    "license": "This article is published under the CC BY 4.0 license."
+  },
+  "discipline": "Mathematics",
+  "equations": [
+    "centreline L = 86 + 15 + 2*pi*1.8 + 30.4 = 142.71 m",
+    "net line area A = L*w - 18*w^2; w = 0.05 gives A = 7.135 - 0.045 = 7.090 m^2",
+    "width bounds: A(0.04) = 5.680 m^2; A(0.06) = 8.498 m^2",
+    "line volume V = 2*A*(1+f)/c; nominal V = 2*7.090*1.10/10 = 1.560 L",
+    "line bounds: 2*5.680/12 = 0.947 L to 2*8.498*1.15/8 = 2.443 L",
+    "apron area = 30*17 - 28*15 = 510 - 420 = 90 m^2",
+    "apron volume nominal = 90*1.10/10 = 9.90 L; bounds 90/12 = 7.50 L to 90*1.15/8 = 12.94 L",
+    "three-can apron threshold: c >= 90/10.8 = 8.33 m^2/L, or c >= 99/10.8 = 9.17 with 10% waste",
+    "identifiability: 2*7.090/10 = 1.418 L and 2*8.498/12 = 1.416 L"
+  ],
+  "journal": "Dragonfly Journal of Mathematics",
+  "keywords": [
+    "court lines",
+    "width tolerance",
+    "overlap correction",
+    "paint coverage",
+    "apron area",
+    "can threshold"
+  ],
+  "language": "en",
+  "orcid": "0009-0007-6299-2008",
+  "published_at": "2026-12-29T15:42:15Z",
+  "references": [
+    {
+      "authors": "Brasil. Ministério da Educação",
+      "database": "mec",
+      "source": "Ministério da Educação",
+      "source_site": "https://www.gov.br/mec/",
+      "title": "Base Nacional Comum Curricular",
+      "url": "https://www.gov.br/mec/",
+      "year": 2018
+    },
+    {
+      "authors": "OECD",
+      "database": "oecd",
+      "source": "OECD Publishing",
+      "source_site": "https://www.oecd.org/",
+      "title": "PISA 2022 Assessment and Analytical Framework",
+      "url": "https://doi.org/10.1787/dfe0bf9c-en",
+      "year": 2023
+    },
+    {
+      "authors": "Kiefer, J. G.; Mariani, R. C. P.",
+      "database": "scielo",
+      "source": "Bolema",
+      "source_site": "https://www.scielo.br/",
+      "title": "Área como Grandeza Geométrica: uma metanálise de produções stricto sensu sob ponto de vista cognitivo dinâmico (2007-2018)",
+      "url": "https://doi.org/10.1590/1980-4415v35n71a16",
+      "year": 2021
+    },
+    {
+      "authors": "Smith, J. P., III; Males, L. M.; Gonulates, F.",
+      "database": "taylor francis",
+      "source": "Mathematical Thinking and Learning",
+      "source_site": "https://www.tandfonline.com/",
+      "title": "Conceptual Limitations in Curricular Presentations of Area Measurement: One Nation's Challenges",
+      "url": "https://doi.org/10.1080/10986065.2016.1219930",
+      "year": 2016
+    },
+    {
+      "authors": "Amaral, R. B.; Ferreira, B. L.; Litoldo, B. F.; Perovano, A. P.; Guimarães, D. R.",
+      "database": "scielo",
+      "source": "Bolema",
+      "source_site": "https://www.scielo.br/",
+      "title": "Explorando as abordagens do conceito de Área: uma análise dos livros didáticos do Novo Ensino Médio",
+      "url": "https://doi.org/10.1590/1980-4415v39a240070",
+      "year": 2025
+    },
+    {
+      "authors": "Lehmann, T.",
+      "database": "taylor francis",
+      "source": "Research in Mathematics Education",
+      "source_site": "https://www.tandfonline.com/",
+      "title": "Learning to measure the area of circles",
+      "url": "https://doi.org/10.1080/14794802.2024.2304329",
+      "year": 2025
+    },
+    {
+      "authors": "Caviedes, S.; De Gamboa, G.; Badillo, E.",
+      "database": "taylor francis",
+      "source": "Research in Mathematics Education",
+      "source_site": "https://www.tandfonline.com/",
+      "title": "Mathematical connections involved in area measurement processes",
+      "url": "https://doi.org/10.1080/14794802.2024.2370333",
+      "year": 2024
+    },
+    {
+      "authors": "Tan Sisman, G.; Aksu, M.",
+      "database": "springer",
+      "source": "International Journal of Science and Mathematics Education",
+      "source_site": "https://link.springer.com/",
+      "title": "A Study on Sixth Grade Students' Misconceptions and Errors in Spatial Measurement: Length, Area, and Volume",
+      "url": "https://doi.org/10.1007/s10763-015-9642-5",
+      "year": 2016
+    },
+    {
+      "authors": "Elias, H. R.; Powell, A. B.; Haydar, H. N.; Ribeiro, A. J.",
+      "database": "scielo",
+      "source": "Bolema",
+      "source_site": "https://www.scielo.br/",
+      "title": "A Systematic Literature Review on Proportionality",
+      "url": "https://doi.org/10.1590/1980-4415v39a2402011",
+      "year": 2025
+    },
+    {
+      "authors": "Joint Committee for Guides in Metrology",
+      "database": "bipm",
+      "source": "BIPM",
+      "source_site": "https://www.bipm.org/",
+      "title": "Evaluation of measurement data — Guide to the expression of uncertainty in measurement",
+      "url": "https://doi.org/10.59161/JCGM100-2008E",
+      "year": 2008
+    },
+    {
+      "authors": "Sousa, J. A.; Batista, E.; Demeyer, S.; Fischer, N.; Pellegrino, O.; Ribeiro, A. S.; Martins, L. L.",
+      "database": "pmc",
+      "source": "Measurement",
+      "source_site": "https://pmc.ncbi.nlm.nih.gov/",
+      "title": "Uncertainty calculation methodologies in microflow measurements: Comparison of GUM, GUM-S1 and Bayesian approach",
+      "url": "https://doi.org/10.1016/j.measurement.2021.109589",
+      "year": 2021
+    },
+    {
+      "authors": "Wattyl",
+      "database": "wattyl",
+      "source": "Wattyl Information Sheet I-09",
+      "source_site": "https://info.wattyl.com.au/",
+      "title": "Coating Coverage, Costs and Calculations I-09",
+      "url": "https://info.wattyl.com.au/Content/Docs/P%26M_20210615_InfoSheets_I-09%20COATING%20COVERAGE%20COSTS%20%26%20CALCULATIONS.pdf",
+      "year": 2021
+    }
+  ],
+  "sections": [
+    {
+      "title": "Introduction",
+      "text": "A neighborhood court looks simple to repaint. The boundary is a rectangle, the halfway line crosses it, and a circle sits at the centre. Two lane outlines complete a familiar pattern. Around the playing rectangle there may also be a surrounding apron in a second colour. A volunteer with a tape measure can obtain the court length and width in minutes. Yet the purchase question is not answered by those two numbers alone. Paint is bought by volume, spread over area, and usually applied in more than one coat. The lines are long but narrow, so their area depends on a width measured in centimetres. The apron is broad, so its area depends mainly on the court dimensions. This contrast creates the central problem of the article. Which uncertain input actually controls the paint estimate, and which refinements are merely decorative precision?\n\nThe question matters because a single total can hide very different risks. A small error in court length changes the boundary length only slightly. A one-centimetre error in line width is large relative to a five-centimetre line. A coverage rate printed on a can is also conditional on surface, film thickness, and losses. Can sizes then convert a continuous requirement into a discontinuous purchase. Buying one can too few stops the work, while buying one too many ties up community money. The gap addressed here is the absence of a transparent audit that ranks these effects on one declared example. The objective is therefore not to predict the paint use of a real court. It is to show, with checkable arithmetic, where measurement effort should go before any purchase.\n\nThis setting fits community measurement in secondary mathematics. The Brazilian national curriculum treats perimeter, area, volume, capacity, and mass as quantities to be used in social contexts [1]. International assessment frameworks likewise value formulating a situation mathematically and interpreting the result back in context [2]. A court repainting task joins those aims in a concrete decision. Students must move from lengths to areas, from areas to litres, and from litres to whole cans. Each move has a different mathematical character. The first is geometric, the second is proportional, and the third involves a ceiling function. Confusing those moves produces estimates that look exact but cannot be defended.\n\nResearch on area learning warns against reducing area to a memorised formula. A meta-analysis of Brazilian studies found comparison, measurement, unit conversion, and production of area among the tasks used to build the concept [3]. That variety is relevant here because the same court supports several area objects. The playing surface, the painted strips, the circle outline, and the apron ring are not interchangeable. Each has its own boundary and its own reason for being calculated. Work on curricular presentations of area measurement identifies conserving area, understanding units, structuring rectangular space, using formulas, and distinguishing area from perimeter as persistent challenges [4]. Repainting lines exposes all five challenges in one place. In particular, the total line length is a perimeter-like quantity, while paint demand follows the strip area obtained after multiplying by width.\n\nThe contribution of this article is a new audit framework for that conversion. It separates inventory, geometry, coverage, waste, and packaging instead of folding them into one percentage allowance. It also tests three claims that often pass unexamined in practical estimates. The first claim is that intersections between lines materially reduce paint area. The second claim is that a nominal coverage rate is enough to fix the number of cans. The third claim is that leftover paint after the job can reveal which input was wrong. Each claim is checked against explicit bounds rather than intuition. This is a novel ordering of familiar mathematics, designed for a purchase decision under uncertainty.\n\nAll numerical inputs are a declared invented composite scenario. No real court was measured, no painter was observed, and no product was tested. The composite court is 28 metres long and 15 metres wide. Its line inventory is stated completely in the Approach section. The nominal line width is five centimetres, with an audit tolerance from four to six centimetres. The surrounding apron extends one metre beyond the playing rectangle on every side. Line paint and apron paint are treated as separate colours, so their volumes cannot be pooled. Two coats are specified for the lines and one coat for the apron. Nominal coverage is ten square metres per litre per coat, audited between eight and twelve. Waste and handling loss are audited from zero to fifteen percent. These values are assumptions for analysis, not recommendations for any real surface or product.\n\nThe headline result can be stated before the details. The line centreline totals 142.71 metres, and the nominal net line area is 7.09 square metres. Correcting eighteen intersection overlaps removes only 0.045 square metres. That is less than one percent of the gross strip area. Moving the width from five to six centimetres adds about 1.41 square metres instead. The width effect is therefore roughly thirty-one times the overlap correction. Coverage uncertainty is equally consequential because paint volume varies inversely with coverage. The apron, at 90 square metres, dominates total volume but has a simpler geometry. Its risk is concentrated in the coverage threshold at which a fourth can becomes necessary.\n\nThe article proceeds in four steps. The Theoretical Background connects strip area, proportionality, uncertainty propagation, and spreading rate. The Approach defines the composite inventory and the audit criteria. Development and Discussion computes nominal values, bounds, sensitivities, thresholds, and counterexamples. The Conclusion returns to the purchase decision and states what should be measured first. Throughout, every derived number can be recomputed from inputs stated in the text or tables. That reproducibility is the standard by which the estimate should be judged [1][2]."
+    },
+    {
+      "title": "Theoretical Background",
+      "text": "Area is a quantity before it is a number. Two regions can have the same area with different shapes, and a long thin region can have a modest area despite a large boundary. Brazilian textbook research on area in secondary school shows how often presentation narrows to numerical measurement, even though geometric shape and context remain essential [5]. A painted line is an extreme case of that tension. Its shape is governed by a centreline and a width, while its paint demand is governed by the surface enclosed between two offset edges. Treating the line as only a length understates the role of width. Treating it as a filled rectangle overstates the role of the court interior. The strip model keeps both facts visible.\n\nFor a straight segment, strip area is length multiplied by width. For a network of segments, the first approximation is total centreline length multiplied by a common width. That approximation double counts each crossing, because the square where two strips intersect belongs to both segments. Inclusion and exclusion therefore subtract one width-squared term for each counted intersection. The correction is exact for perpendicular crossings of equal-width strips under the stated counting rule. It is approximate for angled joins, rounded ends, and the meeting of a straight line with a circle. Those geometric details matter for a drawing, but the audit asks whether they matter for paint volume. Because the correction scales with width squared, while gross area scales with width, narrow lines make the correction relatively small. This scaling argument is the theoretical heart of the overlap test.\n\nThe centre circle illustrates a second distinction. Its centreline length is the circumference, two pi times the radius. The painted ring is the area between two concentric circles. For radius 1.8 metres and width 0.05 metres, the ring area is pi times the difference of the squared outer and inner radii. That value is extremely close to circumference multiplied by width. The difference is of order width squared and is negligible at the stated precision. Research on learning to measure the area of circles emphasises decomposition and recomposition rather than blind formula use [6]. The ring can indeed be understood as a curved strip that is conceptually unrolled. Unrolling preserves the audit question: how much surface receives paint, regardless of its curvature?\n\nArea measurement also requires coordination between representations. A study of secondary students found that representations condition which procedures learners choose for area tasks [7]. In the present audit, the table, the equations, and the verbal inventory must all describe the same object. If the table lists centreline lengths, the equation must not silently switch to edge lengths. If the apron is a ring, its area must not be replaced by the whole outer rectangle. Such consistency checks sound elementary, yet they prevent the largest errors. Painting the whole 30 by 17 metre outer rectangle would give 510 square metres. The apron alone is 90 square metres, because the 420 square metre playing rectangle is excluded. A representation error there would dwarf every tolerance studied later.\n\nMisconceptions about spatial measurement reinforce the need for explicit units and objects. A study of sixth-grade students documented confusion between area and perimeter formulas, among other measurement errors [8]. In a court estimate, the analogous error is to divide total line length by coverage. That quotient mixes metres with square metres per litre and has no physical meaning. Another error is to multiply the full court area by the number of line coats. That treats unpainted interior surface as if it received line paint. The audit prevents both errors by naming the surface for every term. Length, area, volume, and can count appear in separate equations with separate units.\n\nOnce area is fixed, paint volume is proportional to area and to the number of coats. It is inversely proportional to coverage, expressed as area covered per litre in one coat. Proportionality is a central mathematical topic, and a systematic review of proportionality research shows its reach across school mathematics [9]. The inverse relation deserves care because equal coverage changes do not produce equal volume changes. Dropping coverage from ten to eight raises volume by twenty-five percent. Raising coverage from ten to twelve lowers volume by only about seventeen percent. The asymmetry comes from the reciprocal, not from any property of paint. An audit that reports only a symmetric percentage around the nominal volume therefore misstates the coverage risk.\n\nUncertainty analysis begins with a measurement model. The output quantity is a function of input quantities, and each input contributes according to the sensitivity of the output to that input [10]. For a product of factors, relative sensitivities are especially transparent. Line volume is proportional to width, so its elasticity with respect to width is one. It is inversely proportional to coverage, so its elasticity with respect to coverage is minus one. A ten percent width increase and a ten percent coverage decrease have comparable first-order effects. Exact bounds are preferable here because the model is simple and monotone in each audited input. The minimum occurs at one corner of the input box and the maximum at the opposite corner. No probability distribution is needed to state those bounds honestly.\n\nThat restraint is important. A tolerance interval is not a confidence interval, and a worst case is not a forecast. Guidance on expressing uncertainty distinguishes the model, the input evaluations, and the way they are combined [10]. Comparisons of uncertainty methods also show that the chosen framework must match the structure of the problem [11]. Here the inputs are declared audit ranges, not repeated observations. Assigning them normal distributions would invent information. Interval arithmetic is therefore the appropriate method for the purchase question. It answers whether a proposed number of cans can fail inside the stated ranges. It does not answer how likely that failure is.\n\nCoverage itself has a physical basis that a label number compresses. Coating guidance defines theoretical spreading rate from volume solids and dry film thickness, assuming no losses or penetration into the substrate [12]. Practical spreading rate is lower after allowances for application conditions and losses [12]. A court surface adds roughness, porosity, dust, masking edges, and paint retained in rollers and trays. The audit does not need to model each mechanism separately. It needs to avoid treating nominal coverage as a constant of nature. A measured test patch on the actual surface would convert that hidden bundle into one observed practical rate. Until then, coverage belongs inside the bounds, not outside them.\n\nPackaging introduces a final mathematical structure. Required volume is continuous, but cans are discrete. The purchase count is the ceiling of required volume divided by can volume. Near a threshold, a tiny change in coverage or width can add a whole can. Far from a threshold, a substantial change may alter only the leftover. This step behaviour means that sensitivity of volume and sensitivity of purchase are different questions. A responsible estimate reports both. It also keeps colours separate, because leftover apron paint cannot finish a line of another colour. The theory therefore ends with a ranking principle: audit the multiplicative inputs first, the discrete thresholds second, and the small geometric corrections last."
+    },
+    {
+      "title": "Approach",
+      "text": "The approach is a deterministic audit of a declared invented composite scenario. No field measurement, survey, sampling, product test, or price collection is involved. The method has five steps, and each step has explicit criteria. First, the painted surfaces are inventoried as line strips and one apron ring. Second, nominal areas are computed from stated dimensions. Third, each uncertain input is varied over a declared interval. Fourth, volume bounds and can thresholds are derived from the same equations. Fifth, counterexamples test whether the final purchase or leftover can identify a single cause. The analysis compares effects on a common scale, namely litres of paint and whole cans.\n\nThe composite court is a rectangle 28 metres by 15 metres. The boundary centreline is its perimeter, 86 metres. The halfway line contributes 15 metres across the width. The centre circle has radius 1.8 metres, giving a circumference of 11.31 metres. Two lane outlines are included as simplified composite markings. Each lane outline contributes two sides of 5.8 metres and one end of 3.6 metres. The baseline part is already inside the boundary, so it is not counted again. Each lane therefore contributes 15.2 metres, and the pair contributes 30.4 metres. The total centreline length is 86 plus 15 plus 11.31 plus 30.4, which equals 142.71 metres. Three-point arcs, small hash marks, logos, and text are excluded by the stated scope. That exclusion is a modelling choice, not a claim about every real court.\n\nLine width is nominally 0.05 metres. The audit interval runs from 0.04 to 0.06 metres. This represents a line painted one centimetre narrower or wider than intended. Eighteen intersection overlaps are counted in the composite network. Each overlap is treated as a square of side equal to the line width. Gross strip area is centreline length multiplied by width. Net line area subtracts eighteen width-squared terms. The same counting rule is applied at every width, so the comparison is consistent. Rounded line ends and angled joins are not separately modelled. Their omission is acceptable only because the audit compares their likely scale with the width effect. A correction of a few width-squared units cannot rival a twenty percent width change.\n\nThe apron extends one metre beyond the playing rectangle on all sides. Its outer dimensions are therefore 30 metres by 17 metres. The outer rectangle area is 510 square metres. Subtracting the playing rectangle, 28 times 15 or 420 square metres, leaves 90 square metres. Equivalently, the apron area is two times the court length plus two times the court width plus four. That formula shows why a one-metre ring around a large rectangle is still a large surface. It also gives a simple sensitivity check. If each court dimension were mismeasured by five centimetres in the same direction, apron area would change by about 0.20 square metres. That is roughly two tenths of one percent of the apron. Tape error on court dimensions is therefore not the main risk in this scenario.\n\nCoverage is nominally ten square metres per litre per coat. The audit interval is eight to twelve square metres per litre per coat. Lines receive two coats, and the apron receives one coat. Waste and handling loss multiply the required volume by a factor from 1.00 to 1.15. The nominal planning case uses ten percent waste, giving a factor of 1.10. Line paint is sold in the scenario in 0.9-litre cans. Apron paint is sold in 3.6-litre cans. The colours differ, so leftovers are not transferable between the two purchases. Prices are excluded because the audit concerns quantity and thresholds, not procurement cost. A real decision would add price, availability, storage, and disposal rules after the quantity audit.\n\nThe equations are deliberately elementary. Net line area equals length times width minus eighteen times width squared. Line volume equals two coats times net area, divided by coverage, multiplied by the waste factor. Apron volume equals apron area divided by coverage, multiplied by the waste factor. Can count equals the ceiling of volume divided by can size. Threshold coverage is the coverage at which a stated can count exactly suffices. Sensitivity is reported both as absolute litres and as percentage change from nominal. Inclusion criteria require every term to name a surface, a coat count, and a unit. Exclusion criteria remove any term that pools colours or converts length directly into litres. This protocol follows the measurement-model discipline described in uncertainty guidance [10][11].\n\nThree audit checks structure the discussion. The overlap check compares the intersection correction with the width effect. The threshold check asks when nominal can counts stop being sufficient. The identifiability check constructs different input combinations that yield nearly the same paint volume. A fourth check examines measurement priorities. It asks which single observation would shrink the purchase uncertainty most. Candidates include remeasuring court dimensions, sampling line width, and painting a test patch to estimate practical coverage. The criteria are effect size, cost of observation, and relevance to the discrete can decision. Sources for the theoretical framing were selected for area measurement, proportionality, uncertainty, and spreading rate [3][9][10][12].\n\nRounding is handled conservatively. Centreline length is reported to two decimal places, areas to two or three, and volumes to two or three. Bounds are computed before rounding, then rounded for presentation. Percentages are computed from unrounded values where possible. This matters near can thresholds, where rounding a volume down could hide the need for another can. The audit therefore treats a requirement exactly equal to can capacity as sufficient only in arithmetic. In practice, any positive extra loss would break that equality. A purchase rule should keep a visible margin rather than rely on exact equality. The composite numbers are chosen so that readers can verify each step with a hand calculator."
+    },
+    {
+      "title": "Development and Discussion",
+      "text": "The nominal geometry is straightforward, and its proportions already reveal the audit ranking. The boundary contributes 86 of the 142.71 metres of centreline, or about sixty percent. The two lane outlines contribute 30.4 metres, or about twenty-one percent. The halfway line contributes fifteen metres, and the centre circle contributes 11.31 metres. At five centimetres wide, gross strip area is 142.71 times 0.05, which equals 7.14 square metres. Eighteen overlaps subtract eighteen times 0.0025, which equals 0.045 square metres. Net line area is therefore 7.09 square metres. The result shows that more than one hundred metres of line still cover less surface than a small room. Length impresses the eye, but width decides the area.\n\nThe overlap correction is real but tiny. It is 0.63 percent of gross strip area at nominal width. Even doubling the counted intersections to thirty-six would remove only 0.09 square metres. That would still be near one percent of the line surface. By contrast, painting at six centimetres instead of five gives a net area of 8.50 square metres. Painting at four centimetres gives 5.68 square metres. The spread between those widths is 2.82 square metres. That spread is about sixty-three times the nominal overlap correction. The finding is not that geometry can be ignored. It is that intersection bookkeeping is the wrong place to spend audit effort. Masking width and brush control deserve that effort instead.\n\nNominal line paint volume follows directly. Two coats over 7.09 square metres require 14.18 square-metre-coats. At ten square metres per litre, that is 1.42 litres before waste. With ten percent waste, the planning volume is 1.56 litres. Two 0.9-litre cans provide 1.8 litres, leaving 0.24 litres in the nominal case. One can would be insufficient even before waste, because 1.42 exceeds 0.9. The purchase count of two cans is therefore robust at nominal width and coverage. The leftover, however, is not large. It equals about fifteen percent of the planning volume. A modest adverse change can consume it without changing the can count, until the threshold is crossed.\n\nBounds widen the picture considerably. The smallest audited line volume uses four-centimetre width, coverage of twelve, and no waste. It equals two times 5.68 divided by twelve, or 0.95 litres. The largest uses six-centimetre width, coverage of eight, and fifteen percent waste. It equals two times 8.50 divided by eight, multiplied by 1.15, or 2.44 litres. The ratio of maximum to minimum is about 2.58. That is a wide interval for a job whose nominal volume is only 1.56 litres. It also crosses a packaging threshold. Two cans provide 1.8 litres, which covers the nominal case but not the adverse corner. Three cans provide 2.7 litres and cover the whole audited interval. The decision is thus between buying two cans with a stated risk and buying three for interval safety.\n\nDecomposing the interval shows which inputs drive that risk. Width alone, at nominal coverage and ten percent waste, moves volume from about 1.25 litres at four centimetres to 1.87 litres at six centimetres. The upper value already exceeds two cans. Coverage alone, at nominal width and ten percent waste, moves volume from 1.30 litres at coverage twelve to 1.95 litres at coverage eight. That upper value also exceeds two cans. Waste alone, from zero to fifteen percent at nominal width and coverage, moves volume from 1.42 to 1.63 litres. Waste alone does not cross the two-can threshold. The evidence therefore ranks width and coverage as first-order risks, with waste second. Overlap correction ranks far below all three.\n\nThe apron reverses the scale but not the logic. Its area is exactly 90 square metres under the composite dimensions. One coat at nominal coverage needs 9.00 litres before waste. With ten percent waste, the planning volume is 9.90 litres. Three 3.6-litre cans provide 10.8 litres, leaving 0.90 litres. Two cans provide only 7.2 litres and cannot suffice at nominal coverage. At coverage twelve and no waste, apron volume falls to 7.50 litres, still above two cans. At coverage eight and fifteen percent waste, it rises to 12.94 litres. That adverse corner needs four cans, since three provide 10.8 litres. The apron purchase is therefore three cans nominally, with a fourth can as the interval-safe option.\n\nThreshold analysis makes the apron risk precise. Without waste, three cans suffice exactly when coverage is at least 90 divided by 10.8, or 8.33 square metres per litre. With ten percent waste, the threshold rises to 99 divided by 10.8, or 9.17. Nominal coverage of ten clears both thresholds, but the margin is not enormous. A practical coverage of nine would pass the no-waste threshold and fail the ten-percent-waste threshold. That distinction matters because waste and coverage are often merged into one informal allowance. The audit keeps them separate so the failure mode can be named. If a test patch shows coverage near nine, the fourth can is not pessimism. It is arithmetic.\n\nThe line threshold is equally instructive. Two cans provide 1.8 litres. At nominal width and ten percent waste, the required coverage is two times 7.09 times 1.10, divided by 1.8. That equals about 8.67 square metres per litre. Nominal coverage of ten clears it comfortably. At six-centimetre width, the threshold rises to about 10.39. Nominal coverage then fails, matching the earlier volume calculation. At five-centimetre width but coverage eight, volume also exceeds two cans. Different causes can therefore produce the same purchase failure. A post-job statement that the crew simply wasted paint would not be justified by the can count alone.\n\nIdentifiability is the deepest audit result. Consider two scenarios with the same coats and no waste. In the first, width is five centimetres and coverage is ten. Line volume is 1.418 litres. In the second, width is six centimetres and coverage is twelve. Net area is 8.498 square metres, and volume is two times 8.498 divided by twelve, or 1.416 litres. The volumes differ by only about two millilitres. Yet the physical jobs are visibly different: one has narrower lines and poorer coverage, the other wider lines and better coverage. Leftover paint cannot distinguish them. This counterexample refutes any attempt to infer workmanship from leftover volume alone. Width must be measured on the court, and coverage must be estimated on a test patch.\n\nA similar ambiguity joins waste and width. Ten percent waste at nominal width gives 1.560 litres. Painting about ten percent wider, near 5.5 centimetres, with no waste gives a closely similar volume. The exact equality is slightly shifted by the overlap term, but the practical point stands. One observed total cannot separate a multiplicative bundle into its factors. This is the elementary form of a general measurement problem: the model has several inputs and only one output observation [10][11]. Additional observations must target the factors individually. Otherwise, blame and praise are assigned without evidence.\n\nMeasurement priorities follow from the sensitivities. Remeasuring the court rectangle is cheap, but its effect is tiny. A five-centimetre error in each dimension changes apron area by about 0.20 square metres. At nominal coverage and ten percent waste, that is about 0.022 litres. It cannot change the apron can count except exactly at a threshold. Sampling line width is more valuable. Measuring width at several points after masking, before painting, can prevent the twenty percent area swing. A test patch is most valuable for coverage. Painting one measured square metre with the actual roller and surface estimates practical spreading rate directly [12]. That single observation collapses porosity, roughness, film thickness, and handling loss into the quantity the equation needs.\n\nThe test patch also disciplines the waste factor. If practical coverage is measured including roller retention and tray loss for a known area, adding a separate large waste percentage may double count losses. The audit intervals are therefore conservative when combined at their corners. That conservatism is appropriate for a no-shortage purchase rule. It may be excessive for a budget estimate where a return trip is cheap. The decision context must state the cost of running out against the cost of leftover paint. Mathematics supplies the thresholds; the community supplies the risk preference. Keeping those roles separate is part of honest estimation [2][9].\n\nSeveral limitations bound the conclusions. The composite markings exclude three-point arcs and other sport-specific lines. Adding them would increase centreline length and line area proportionally. The width interval is declared, not observed, and real masking may hold width much tighter. Coverage may differ between first and second coats, especially on porous concrete. The model uses one coverage per paint, so a thirsty first coat would raise volume. Surface preparation, primer, weather, and paint formulation are outside the scope. Can sizes and coat counts are scenario inputs, not universal values. None of these limitations rescues the overlap claim, because the scaling argument remains. They do mean that the litre values must not be copied onto a real court without new inputs.\n\nThe discussion also clarifies what a good school task should ask. Asking only for total litres invites one fragile number. Asking for nominal volume, bounds, threshold coverage, and a measurement plan invites mathematical judgement. Students must distinguish perimeter from strip area, as area research recommends [4][8]. They must handle proportionality and its reciprocal asymmetry [9]. They must state uncertainty without inventing probability [10]. They must interpret a ceiling function in a purchase context [1][2]. The court is ordinary, but the reasoning is rich. That richness is precisely why the audit framework contributes beyond the composite example."
+    },
+    {
+      "title": "Conclusion",
+      "text": "The objective of this article was to audit paint for repainting court lines and the surrounding apron. The method used a declared invented composite court, an explicit line inventory, strip geometry, overlap correction, coverage bounds, and can-size thresholds. The court measures 28 by 15 metres, its lines total 142.71 metres of centreline, and the one-metre apron covers 90 square metres. Those inputs were chosen for checkable arithmetic, not as measurements of a real place. Every result therefore travels with its assumptions. A different court needs a new inventory, but the audit order remains valid.\n\nThe main result is a ranking of risks. Nominal five-centimetre lines cover 7.09 square metres after overlap correction. Eighteen intersections remove only 0.045 square metres, or 0.63 percent of gross strip area. Width tolerance from four to six centimetres changes line area by about twenty percent either way. Coverage from eight to twelve square metres per litre changes volume through a reciprocal, with asymmetric effects. Waste matters, but in this scenario it does not cross a can threshold by itself. Intersection bookkeeping is therefore the least important refinement. Width control and practical coverage measurement are the decisive observations.\n\nThe purchase consequences are concrete. Two coats of line paint need 1.42 litres before waste and 1.56 litres with ten percent waste. Two 0.9-litre cans suffice nominally, but the audited interval reaches 2.44 litres and would need three cans. The apron needs 9.00 litres before waste and 9.90 litres with ten percent waste. Three 3.6-litre cans suffice nominally, while the adverse corner reaches 12.94 litres and needs four. Three apron cans remain sufficient only above threshold coverage of 8.33 without waste, or 9.17 with ten percent waste. Reporting those thresholds is more useful than reporting one total.\n\nThe identifiability counterexample guards against false lessons after the job. Five-centimetre lines at coverage ten and six-centimetre lines at coverage twelve use almost identical line paint volume. Leftover paint alone cannot reveal whether width, coverage, or waste caused a shortage or surplus. Each factor needs its own observation. Measure masked width before painting, paint a test patch on the actual surface, and record can use by colour. Those three records convert a disputed memory into an auditable account.\n\nTherefore, the conclusion is practical as well as mathematical. Do not spend scarce effort refining intersection overlaps while width is uncontrolled. Do not treat nominal coverage as a guarantee when a can threshold is near. Do not pool separate colours into one reassuring total. State the composite or measured inputs, compute nominal volume, bound the multiplicative inputs, and name the threshold that changes the purchase. That procedure contributes a reusable framework for community measurement tasks. It also gives students a complete path from perimeter and area to proportionality, uncertainty, and a discrete decision.\n\nA final caution concerns transfer. The litre values belong to the declared composite court and must not be copied to another surface. What transfers is the sequence of questions: inventory the surface, bound width and coverage, separate colours and coats, and locate the can threshold before buying. Asked in that order, those questions prevent the most expensive error, which is a confident total built from unexamined inputs. They also leave a record that another volunteer can check, correct, and reuse on the next court without starting from memory or guesswork alone."
+    }
+  ],
+  "slug": "neighborhood-court-line-repaint-width-tolerance-overlap-coverage-audit-mathematics",
+  "tables": [
+    {
+      "caption": "Declared invented composite line inventory and nominal strip areas at five-centimetre width.",
+      "rows": [
+        [
+          "Component",
+          "Centreline length",
+          "Share of length",
+          "Gross strip area"
+        ],
+        [
+          "Boundary",
+          "86.00 m",
+          "60.3%",
+          "4.300 m^2"
+        ],
+        [
+          "Halfway line",
+          "15.00 m",
+          "10.5%",
+          "0.750 m^2"
+        ],
+        [
+          "Centre circle",
+          "11.31 m",
+          "7.9%",
+          "0.565 m^2"
+        ],
+        [
+          "Two lane outlines",
+          "30.40 m",
+          "21.3%",
+          "1.520 m^2"
+        ],
+        [
+          "Total before overlaps",
+          "142.71 m",
+          "100%",
+          "7.135 m^2"
+        ],
+        [
+          "Overlap correction",
+          "18 intersections",
+          "Not applicable",
+          "-0.045 m^2"
+        ],
+        [
+          "Net line surface",
+          "Not applicable",
+          "Not applicable",
+          "7.090 m^2"
+        ]
+      ],
+      "source": "Invented composite teaching scenario stated in this article."
+    },
+    {
+      "caption": "Paint volume bounds and can thresholds for separate line and apron colours in the composite scenario.",
+      "rows": [
+        [
+          "Paint",
+          "Nominal planning volume",
+          "Audited volume interval",
+          "Nominal cans",
+          "Interval-safe cans"
+        ],
+        [
+          "Lines, two coats",
+          "1.56 L with 10% waste",
+          "0.95 to 2.44 L",
+          "2 cans of 0.9 L",
+          "3 cans of 0.9 L"
+        ],
+        [
+          "Apron, one coat",
+          "9.90 L with 10% waste",
+          "7.50 to 12.94 L",
+          "3 cans of 3.6 L",
+          "4 cans of 3.6 L"
+        ],
+        [
+          "Line threshold",
+          "Coverage at least 8.67 at nominal width",
+          "At least 10.39 at 6 cm width",
+          "2 cans provide 1.8 L",
+          "Threshold rises with width"
+        ],
+        [
+          "Apron threshold",
+          "Coverage at least 9.17 with 10% waste",
+          "At least 8.33 without waste",
+          "3 cans provide 10.8 L",
+          "Fourth can below threshold"
+        ]
+      ],
+      "source": "Calculations from the declared invented composite inputs in this article."
+    }
+  ],
+  "title": "Five Centimetres, Twenty Percent: Width Tolerance, Overlap and Coverage in Repainting Court Lines and Apron"
+}
