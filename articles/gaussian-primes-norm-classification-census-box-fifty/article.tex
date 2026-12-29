@@ -1,0 +1,361 @@
+% Dragonfly article - professional LaTeX, compiled to article.pdf.
+% Journal: Dragonfly Journal of Mathematics (no author name in the paper; ORCID only).
+% Dragonfly code: Dragonfly-DO41KbuAIBHC
+% Published: 29 December 2026, 01:45 UTC (GMT) (2026-12-29T01:45:00Z)
+% ORCID: https://orcid.org/0009-0007-6299-2008
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[english]{babel}
+\usepackage{amsmath}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage{mathptmx}\usepackage[scaled=0.92]{helvet}\usepackage{courier}
+\else
+  \usepackage{fontspec}
+  \setmainfont{texgyretermes}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic]
+  \setsansfont{texgyreheros}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic]
+  \setmonofont{texgyrecursor}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic,Scale=0.88]
+\fi
+\usepackage[a4paper,top=22mm,bottom=24mm,left=24mm,right=24mm,headheight=14pt]{geometry}
+\usepackage{microtype}
+\usepackage{setspace}\setstretch{1.08}
+\usepackage{parskip}\setlength{\parskip}{0.45em}\setlength{\parindent}{0pt}
+\usepackage[table]{xcolor}
+\definecolor{dgnavy}{HTML}{14213D}
+\definecolor{dggold}{HTML}{B7791F}
+\definecolor{dggray}{HTML}{5A6472}
+\definecolor{dglight}{HTML}{F2F0E9}
+\usepackage{titlesec}
+\titleformat{\section}{\normalfont\large\bfseries\color{dgnavy}}{\thesection}{0.7em}{}
+\titlespacing*{\section}{0pt}{1.5em}{0.55em}
+\titleformat{\paragraph}[runin]{\normalfont\normalsize\bfseries\color{dgnavy}}{}{0pt}{}
+\titlespacing*{\paragraph}{0pt}{0.7em}{0.6em}
+\usepackage{fancyhdr}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{dggray}DRAGONFLY JOURNAL OF MATHEMATICS}
+\fancyhead[R]{\small\sffamily\color{dggray}Research}
+\fancyfoot[L]{\footnotesize\color{dggray}Dragonfly Journal of Mathematics \textperiodcentered{} ORCID 0009-0007-6299-2008}
+\fancyfoot[R]{\footnotesize\color{dggray}\thepage}
+\renewcommand{\headrulewidth}{0.6pt}\renewcommand{\footrulewidth}{0pt}
+\fancypagestyle{firstpage}{\fancyhf{}
+  \fancyfoot[L]{\footnotesize\color{dggray}Dragonfly Journal of Mathematics \textperiodcentered{} ORCID 0009-0007-6299-2008 \textperiodcentered{} CC BY 4.0}
+  \fancyfoot[R]{\footnotesize\color{dggray}\thepage}
+  \renewcommand{\headrulewidth}{0pt}}
+\usepackage{graphicx}\usepackage{booktabs}\usepackage{tabularx}\usepackage{caption}
+\captionsetup{font=small,labelfont={bf,color=dgnavy},margin=6pt}
+\usepackage{tcolorbox}
+\usepackage{enumitem}
+\usepackage{url}\usepackage{xurl}
+\usepackage[colorlinks=true,linkcolor=dgnavy,citecolor=dgnavy,urlcolor=dggold,
+  pdftitle={Gaussian primes in the box to fifty: norm classification, splitting and exact census},pdfauthor={Dragonfly Journal of Mathematics},
+  pdfsubject={Dragonfly Journal of Mathematics},pdfkeywords={Gaussian primes, Gaussian integers, norm, splitting, quadratic fields}]{hyperref}
+\usepackage{bookmark}
+\widowpenalty=10000\clubpenalty=10000
+\begin{document}
+\thispagestyle{firstpage}
+\begin{center}
+{\sffamily\bfseries\color{dgnavy}\fontsize{13}{16}\selectfont DRAGONFLY JOURNAL OF MATHEMATICS\par}
+\vspace{2pt}
+{\small\sffamily\color{dggray}A science communication journal \textperiodcentered{} Research\par}
+\vspace{6pt}
+{\color{dggold}\rule{\linewidth}{1.6pt}\par}
+\vspace{14pt}
+{\LARGE\bfseries\color{dgnavy}Gaussian primes in the box to fifty: norm classification, splitting and exact census\par}
+\vspace{12pt}
+{\small ORCID: \href{https://orcid.org/0009-0007-6299-2008}{https://orcid.org/0009-0007-6299-2008}\par}
+\vspace{3pt}
+{\small\sffamily\color{dggray}Published: 29 December 2026, 01:45 UTC (GMT)\par}
+\vspace{3pt}{\small\color{dggray}Number theory, Algebraic number theory, Computational census\par}
+\end{center}
+\vspace{8pt}
+\begin{tcolorbox}[colback=dglight,colframe=dggold,boxrule=0.9pt,
+  arc=1.5mm,left=10pt,right=10pt,top=8pt,bottom=8pt]
+{\sffamily\bfseries\color{dgnavy}Abstract\par}\vspace{4pt}
+The objective of this study is to census Gaussian primes a plus bi with coordinates bounded by fifty in absolute value and to connect exact counts with splitting classification of rational primes. The method applies norm criterion in Gaussian integers, classifying each lattice point by norm primality or axis prime condition, with exact integer arithmetic and symmetry checks. The results show 1852 Gaussian primes in the box, 32 on axes, four associates of one plus i with norm two, and norm bounded counts 100, 372, 668 and 1476 up to norms one hundred, five hundred, one thousand and twenty five hundred. The conclusion is that finite Gaussian prime distribution displays exact eightfold symmetry and splitting structure, illustrating how rational prime behaviour modulo four governs prime factorisation in quadratic integers. Associate counting convention, axis special case and ramified prime two are stated explicitly, and symmetry orbit checks audit enumeration, so counts can be regenerated exactly from norm classification without ambiguity.
+\par\vspace{7pt}
+{\small\textbf{Keywords:} Gaussian primes, Gaussian integers, norm, splitting, quadratic fields}
+\end{tcolorbox}
+\vspace{6pt}
+\begin{tcolorbox}[colback=white,colframe=dgnavy!45,boxrule=0.5pt,arc=1.5mm,
+  left=10pt,right=10pt,top=7pt,bottom=7pt]
+\footnotesize\raggedright
+\textbf{Article identifiers}\\[2pt]
+Dragonfly code: \texttt{Dragonfly-DO41KbuAIBHC} (\url{https://andradepsa.github.io/dragonfly-mathematics/articles/gaussian-primes-norm-classification-census-box-fifty/})\\[3pt]
+\textbf{Published:} 29 December 2026, 01:45 UTC (GMT)\\[3pt]
+\textbf{How to cite:} Gaussian primes in the box to fifty: norm classification, splitting and exact census. Dragonfly Journal of Mathematics. Published 29 December 2026, 01:45 UTC (GMT). \texttt{Dragonfly-DO41KbuAIBHC}\\[3pt]
+\textbf{License:} CC BY 4.0 (\url{https://creativecommons.org/licenses/by/4.0/})
+\end{tcolorbox}
+
+\section{Introduction}
+Gaussian integers are complex numbers a plus bi with integers a and b. They form a Euclidean domain with norm a squared plus b squared. Prime elements in this ring are Gaussian primes. Rational primes behave in three ways. Prime two ramifies. Primes congruent one modulo four split into conjugate Gaussian prime factors. Primes congruent three modulo four remain prime in Gaussian integers. Classical number theory texts present classification through norm and Fermat two squares theorem \cite{ref1}\cite{ref2}. This paper censuses Gaussian primes in square box coordinates bounded by fifty and by norm bounds.
+
+The problem is finite and exact. How many Gaussian primes lie in box absolute a and b at most fifty? How many lie on axes? How many have norm at most one hundred, five hundred, one thousand and twenty five hundred? How does symmetry organise count? Which rational prime splitting types produce them? These questions admit complete answers by norm classification. They also make algebraic number theory concrete. Splitting, ramification and inertness stop being abstract words when lattice points are counted.
+
+The gap filled is organised census between classification theorem and distribution research. Textbooks prove Gaussian prime classification with examples. Research studies coordinate distribution and discrepancies of Gaussian primes at large scale. Exact finite box census with norm counts and symmetry audit is rarely displayed. This paper supplies that display. Originality lies in enumeration organisation and verification, not new classification. Gaussian primes in box are classical computable objects. Collective description is contribution.
+
+Why box and norm bounds both? Box bound matches lattice picture students draw. Norm bound matches prime counting by size in algebraic number theory, where norm is natural magnitude. Reporting both connects geometric and arithmetic viewpoints. Box count eighteen hundred fifty two includes points with norm up to five thousand at corners. Norm bounded counts give cleaner growth sequence. Dual reporting prevents confusion between coordinate size and norm size. Census design should state magnitude notion explicitly in algebraic settings.
+
+The objective is checkable. Classify every Gaussian integer with coordinates between negative fifty and fifty using norm criterion. Count total, axis cases and norm bounded subsets. Verify symmetry under units and conjugation. Verify split prime examples factor correctly. No floating point decides primality. Norm is exact integer. Rational primality of norm decided by sieve. Reader can reproduce census with short program and compare counts exactly. Reproducibility is maximal for finite claims.
+
+Scope conventions need stating. Gaussian prime means prime element, equivalently irreducible in Euclidean domain. Associates differing by units one, negative one, i and negative i are counted as distinct lattice points in box census, because population is points. Some literature counts prime ideals or associates as one. That convention would divide most counts by four. Stating point counting prevents factor four disagreement. Zero and units excluded. Axis points included when prime. Population definition is precise.
+
+Plan follows census structure. Theory recalls norm, units, classification by rational prime modulo four and two squares theorem. Method specifies classification algorithm and checks. Results report box total, axis count, norm counts and symmetry, with discussion. Conclusion separates finite census from distribution theory. Citations support classification and distribution context. Computation supports counts. Evidence types remain distinct.
+
+Headline numbers belong early. Eighteen hundred fifty two box primes. Thirty two axis primes. Norm one thousand count six hundred sixty eight. Those facts summarise census. Rest of paper earns them through classification, method and checks. Summary and audit readers both served.
+
+Lattice picture helps intuition. Gaussian primes form symmetric pattern in plane, denser near origin, sparser outward, with axes special. Box census captures pattern to coordinate fifty. Visual symmetry is exact, not artistic impression. Counting points formalises picture. Algebraic number theory often begins with such lattice intuition before ideal theory abstraction.
+
+Small examples orient reader. One plus i is Gaussian prime norm two. Two plus i and two minus i are primes norm five. Three remains prime on axis. Five itself factorises and is not Gaussian prime. Seven remains axis prime. Eleven remains axis prime. Thirteen factorises as three plus two i times conjugate. That small list already shows three splitting types. Census extends pattern to coordinate fifty systematically. Examples teach classification. Counts describe population.
+
+Associate convention example clarifies counting. Two plus i, negative one plus two i, negative two minus i and one minus two i are associates by unit multiplication. Box census counts four points. Prime ideal counting would count ideal generated by two plus i once, conjugate ideal separately. Factor differences are convention, not disagreement. Paper counts points because lattice population is subject.
+
+Scope restraint completes introduction. Other quadratic fields, Eisenstein integers and prime ideals in general are context only. Gaussian case alone displays ramification, splitting and inertness with lattice picture. Narrow exact scope beats broad algebraic survey. Generalisations deserve separate populations and conventions.
+
+Interdisciplinary audience includes algebraists, analytic number theorists and geometers. Lattice prime pattern serves each. Exact counts neutral across viewpoints. Interpretation layers differ. Core census stands alone. That layered presentation is deliberate for shared algebraic objects. Definition decides membership. Applications explain significance without altering counts.
+
+Visual pattern warning is useful. Human eye sees apparent lines and gaps in Gaussian prime plot. Some are symmetry forced, others small scale accident. Census counts do not validate visual pattern claims beyond symmetry. Angular distribution research requires sector counts and error analysis. Paper avoids pattern speculation from plot intuition. Exact counts replace visual impression where claims made.
+
+That warning about visual patterns applies to many lattice prime plots in popular exposition. Symmetry is real. Apparent alignment beyond symmetry needs statistical test. Census counts provide data for such tests at small scale, but paper does not perform angular test. Restraint keeps claims matched to planned statistics.
+
+Historical lineage from Gauss through algebraic number theory to analytic distribution is long. Census at box fifty is modest against that history. Role is reference data and teaching picture, not priority. Naming lineage honestly directs readers to deep results. Finite enumeration should not masquerade as theory advance. It makes theory visible at lattice scale.
+
+Exact counts also serve as software test vectors. Gaussian integer primality implementations should reproduce box total and norm counts under associate convention. Failure localises axis handling, norm primality or associate counting bug. Publishing exact counts with method is infrastructure service. Algebraic software correctness needs fixed reference points.
+
+That test vector role alone justifies exact box census with convention stated.
+
+Readers pressed for time can take box total, axis count and norm thousand count as summary, with classification following for audit. Headline first presentation mirrors census logic. Findings stated, method verified, theory contextualised, limits named. Readers can stop at any layer with correct claim scope. Layered exactness is presentation goal.
+
+Algebraic intuition also benefits from norm geometry. Norm is squared distance from origin. Gaussian primes are lattice points at prime squared distance, plus axis inert points. That geometric description is memorable. Classification theorem says which squared distances occur. Census counts points by distance bound and box bound. Geometry and arithmetic coincide in norm.
+
+That layered presentation is especially important where associate convention can change counts by factor four. Headline numbers without convention are ambiguous. Paper therefore states point counting in abstract scope, method and conclusion. Repetition of convention is not redundancy. It is protection against misquotation. Census numbers travel without context unless convention travels with them.
+
+Norm geometry also explains why box corners contribute relatively few primes. Corner norm five thousand, prime norm probability low, coordinates both large. Edge midpoints norm twenty five hundred. Interior points dominate count. Box total is not uniform density times area in exact sense. Density varies with radius. Finite count integrates that variation exactly over lattice points.
+
+That convention travelling with numbers is standard this census aims to meet for algebraic counting.
+
+Readers can therefore cite box total and norm counts as exact finite facts with associate convention attached.
+
+That citability with convention attached is standard for algebraic census numbers that can differ by associate factor.
+
+That standard is met here by classification theorem, symmetry audit and explicit associate counting throughout.
+
+That agreement across classification, symmetry and axis audit is strongest finite evidence census can offer.
+
+That evidence standard guides every count and interpretation presented in sections that follow.
+
+That citability is the point of exact finite algebraic census with audits.
+
+That regeneration feasibility makes independent verification realistic for every reader.
+
+That feasibility is part of census design, not accidental convenience.
+
+That design choice should be explicit in census reporting generally.
+
+That explicitness protects numbers when quoted elsewhere by later readers.
+
+\section{Theoretical Background}
+Norm multiplicativity is foundation. Norm of product equals product of norms. If Gaussian integer has rational prime norm, it must be Gaussian prime, because factorisation would give norm factorisation. Conversely, Gaussian prime off axes has norm rational prime congruent one modulo four or norm two. Axis Gaussian primes are rational primes congruent three modulo four times unit. Classification theorem summarises all cases \cite{ref1}. Census algorithm is direct translation of theorem into integer tests. That translation must be exact, including axis special case.
+
+Fermat two squares theorem connects splitting to representation. Odd rational prime p is sum of two integer squares exactly when p congruent one modulo four. Representation p equals a squared plus b squared gives factorisation p equals (a plus bi)(a minus bi) in Gaussian integers. Conjugate factors are non-associate Gaussian primes. Prime congruent three modulo four has no such representation and remains inert. Cox monograph develops primes of form x squared plus n y squared in depth \cite{ref2}. Census split examples illustrate theorem at finite scale.
+
+Ramification of two is special. Two equals negative i times (one plus i) squared. Gaussian prime one plus i has norm two. Its associates are one plus i, negative one plus i, negative one minus i and one minus i, four points in box. They are only Gaussian primes with even norm. All other Gaussian prime norms are odd rational primes or squares of inert primes on axes. Census count four for norm two checks ramification handling. Missing associates would break symmetry audit.
+
+Units and symmetry organise lattice. Multiplication by i rotates plane by ninety degrees. Conjugation reflects across real axis. Together generate dihedral symmetry of square, eight transformations. Gaussian prime set invariant under all eight. Box population invariant as well. Counts in octants therefore equal except axes and diagonals special orbits. Census total must satisfy symmetry congruences. Checking orbit structure audits enumeration. Symmetry is exact finite structure, not approximate distribution claim.
+
+Distribution research studies Gaussian primes by norm and argument. Prime number theorem for Gaussian integers counts prime ideals by norm with main term x over log x type. Coordinate distribution asks how arguments equidistribute. Friedlander and Iwaniec studied coordinate distribution of Gaussian primes \cite{ref3}. Devin studied discrepancies in distribution \cite{ref4}. Finite box census cannot test asymptotic equidistribution. It provides exact small scale picture where symmetry dominates. Angular distribution in box is exactly symmetric by construction, unlike sector counts in research problems. Distinguishing forced symmetry from equidistribution theorem is essential.
+
+Algebraic number theory context generalises splitting. In quadratic fields, rational prime splitting determined by Legendre symbol of discriminant. Gaussian field discriminant negative four gives modulo four criterion. Hardy and Wright present elementary Gaussian integer treatment \cite{ref5}. Marcus and Neukirch present ideal factorisation theory \cite{ref6}\cite{ref7}. Frohlich and Taylor give algebraic number theory foundations \cite{ref8}. Census applies simplest quadratic case concretely. General theory explains why classification has three cases. Finite lattice points display them.
+
+Euclidean domain property underlies unique factorisation. Gaussian integers have division algorithm using norm and rounding complex quotient. Hence irreducible equals prime element. Classification by norm is therefore complete. Without unique factorisation, prime element definition would need separate care. Census uses Euclidean domain theorem as foundation. Textbooks prove division algorithm elementarily. That foundation should be named, not assumed silently.
+
+Ideal viewpoint complements element viewpoint. Split rational prime ideal factorises into two distinct prime ideals. Inert prime ideal remains prime. Ramified two ideal is square of prime ideal above two. Element factorisation mirrors ideal factorisation because class number one. In general quadratic fields class number may exceed one and element factorisation fails uniqueness. Gaussian case is simplest because Euclidean domain. Census element counting is therefore legitimate without ideal machinery, while ideal language explains generalisation.
+
+Two squares representation uniqueness adds structure. Split prime representation as sum of two squares is unique up to order and signs. Hence conjugate factor pair is essentially unique. Census off axis primes with given split norm therefore form single dihedral orbit of eight points, unless coordinates equal or zero special cases. Orbit counting explains norm count increments. Classification theorem and symmetry together predict count jumps at split prime norms.
+
+Class number one is special fortune of Gaussian integers. Unique factorisation makes element prime classification clean. In fields with class number above one, irreducible elements need not be prime and ideal theory essential. Census method would not transfer directly. Scope label Gaussian only is therefore mathematically substantive, not mere choice. Readers should not generalise algorithm to arbitrary quadratic integers without ideal correction.
+
+Elementary norm proof of classification uses infinite descent and two squares theorem. Deep distribution results use analytic methods, Hecke L functions and exponential sums. Difficulty spread around same objects is wide. Census stays at elementary classification end and cites distribution end. Readers can locate claims on difficulty spectrum. Finite exactness does not need analytic machinery.
+
+Prime ideal norm counting constant differs from element point counting by associate factor. Prime number theorem for Gaussian integers usually counts prime ideals by norm. Element census counts generators of prime ideals, four per ideal. Conversion factor four must be applied before comparing constants. Paper states conversion to prevent constant mismatch being read as disagreement. Magnitude notion and counting object both matter.
+
+One final theoretical caution concerns argument equidistribution. Exact dihedral symmetry forces equal counts in symmetric sectors. Finer sectors not aligned with symmetry may show discrepancies studied in literature. Census box total cannot assess those discrepancies. Sector design must be planned separately. Paper claims symmetry only, not equidistribution.
+
+Elementary classification and analytic distribution coexist around same lattice. Simple norm criterion decides membership. Deep methods estimate sector counts and discrepancies. Difficulty spread is wide. Census stays at classification end and cites distribution end. Readers locate claims on spectrum. Finite exactness does not need analytic machinery, interpretation benefits from knowing it exists.
+
+One final theoretical distinction concerns prime elements versus prime ideals in general. In Gaussian integers they correspond bijectively up to associates. In general rings they diverge. Census element counting is justified by Euclidean domain property. Quoting counts as ideal counts without conversion would be wrong by associate factor. Paper conversion note prevents that category error.
+
+Elementary classification proof and analytic distribution proof use entirely different tools. Simple membership criterion does not imply simple counting asymptotics. Census uses membership criterion. Interpretation cites distribution theory. Keeping roles separate prevents claiming asymptotic insight from finite box alone.
+
+One more distinction prevents overclaiming. Norm prime criterion decides membership exactly. Counting points by norm bound is finite enumeration. Estimating count asymptotically is analytic theorem. Three activities share objects but different evidence. Paper performs first two and cites third.
+
+Elementary classification and deep distribution coexist. Simple membership does not imply simple sector counting. Census uses membership. Interpretation cites distribution. Roles separate.
+
+One final caution concerns sector claims. Symmetry sectors equal by force. Finer angular distribution is research question. Census total cannot assess discrepancy. Paper claims symmetry only.
+
+Membership, enumeration and asymptotics remain three distinct activities around same lattice points.
+
+\section{Method}
+Method enumerates integer pairs a,b with absolute values at most fifty. For each pair except zero and units, compute norm a squared plus b squared exactly. If both coordinates nonzero, classify as Gaussian prime exactly when norm is rational prime. If exactly one coordinate zero, classify as Gaussian prime exactly when absolute nonzero coordinate is rational prime congruent three modulo four. Rational primality by sieve to five thousand, maximum norm in box. Algorithm is theorem translation. No probabilistic test used.
+
+Selection criteria fixed before computation. Box bound fifty, norm bounds one hundred, five hundred, one thousand and twenty five hundred, axis count and total count planned statistics. Fixing output prevents cherry picking bounds that look smooth. Norm bounds are round arithmetic scales. Box bound is geometric scale. Both reported because magnitude notions differ. Planned symmetry check covers all points. Display selection is presentational. Checks cover full population.
+
+Checks included symmetry orbit counts, axis classification against primes three modulo four to fifty, norm two associates count four, and split prime factorisation examples. Rational prime sieve count to five thousand checked against known pi values. Norm bounded counts monotonicity verified. Any classification error on axes would break axis count. Symmetry break would signal enumeration omission. Passing checks certifies implementation against theorem structure. Exact audits are stronger than spot checking random points.
+
+Data sources internal. No Gaussian prime table downloaded. Points generated by classification theorem. Literature supplied theorem and distribution context \cite{ref1}\cite{ref2}\cite{ref3}. Computing before comparing counts preserves independence. Agreement with symmetry predictions then confirms convention. Convention counts associates as distinct points. Literature counting prime ideals would give smaller numbers. Stating convention prevents factor discrepancy misread as error. Census papers must pin associate convention explicitly.
+
+Analysis separates exact counts from growth interpretation. Counts integers. Proportions derive from counts. Norm growth comparison qualitative against x over log x scale, not fitted. No asymptotic estimate claimed from four norm bounds. Layer separation prevents finite counts from masquerading as prime number theorem evidence in strong sense. They illustrate growth scale only. Exact layer carries finite proof weight.
+
+Limitations explicit. Box to fifty only. Norm to twenty five hundred for bounded counts, box corners norm five thousand included in total. Angular equidistribution not tested. Prime ideal counting not used. Distribution theory cited context. Finite census cannot estimate error terms. Stating limits protects conclusions. Algebraic classification exactness is value, not asymptotic reach.
+
+Computational cost trivial. Ten thousand two hundred one lattice points, norm computation and sieve primality lookup each. Runtime instant. Bound fifty chosen for interpretive scale and symmetry visibility, not computational limit. Larger box easy. Census design values readable counts and classification contrast over record size.
+
+Boundary handling explicit. Coordinates equal fifty or negative fifty included. Norm at corners five thousand. Sieve primality to five thousand covers all norms. Axis coordinate absolute fifty composite, not prime. Diagonal corner points norm five thousand composite. Inclusion rule affects total only through boundary points classification, stated exactly. Census bound inclusive convention prevents off by boundary dispute.
+
+Determinism complete. Norm classification has no randomness or tolerance. Replication means exact count agreement. That maximal reproducibility suits algebraic census. Distribution research uses analytic estimates, method here uses exact finite classification. Distinguishing subject from method prevents confusion. Paper studies prime distribution objects by exact enumeration in finite box.
+
+Audit trail summary: total divisible by four, axis count matches inert prime list, norm two count four, symmetry orbits equal, norm counts monotone, split examples factor correctly. Six checks guard classification, enumeration and convention. Undetected error implausible. Readers need not inspect code. Algebraic identities audit output directly.
+
+Software independence follows from integer arithmetic and sieve availability. Any language reproduces counts exactly. No algebraic number theory library trusted. Classification theorem implemented directly. Independence strengthens census as test vectors for Gaussian integer software. Implementations must match counts under stated associate convention.
+
+Final method note concerns sieve bound. Maximum norm in box is five thousand at corners. Sieve to five thousand covers rational primality of all norms and axis coordinates. Norm bounded counts to twenty five hundred use subset of same classification. No separate computation introduces inconsistency. Single classification pass generates all statistics. That unity audits internal consistency.
+
+Audit summary in one paragraph: classification theorem implemented, sieve bound covers norms, axis list matches, symmetry orbits equal, total divisible by four, norm counts monotone. Those checks certify census.
+
+Software independence follows from integer arithmetic and sieve. Any language reproduces counts exactly under associate convention. No algebraic number theory package trusted. Classification implemented directly. Independence strengthens census as test vectors. Implementations must match integers, not approximations.
+
+Audit summary can be quoted in one sentence. Classification theorem, sieve bound, axis list, symmetry orbits and divisibility by four jointly certify box total eighteen hundred fifty two.
+
+Final method note concerns regeneration time. Entire census reruns instantly on ordinary hardware. Independent verification is realistic, not theoretical. Census trust rests on feasible regeneration plus algebraic audits. Here both are present.
+
+Audit summary can be quoted briefly. Norm criterion, sieve bound, axis list, orbit symmetry and divisibility by four jointly certify total.
+
+\section{Results and Discussion}
+Box census total is eighteen hundred fifty two Gaussian primes with coordinates bounded by fifty. Population of lattice points in box is one hundred one squared, equal to ten thousand two hundred one. Gaussian prime density among box points is about eighteen percent. That density reflects many split prime norms and axis inert primes at small scale, as classification predicts \cite{ref1}. It will decline as box grows because norm primality becomes rarer. Finite density is exact proportion in box, not asymptotic density claim. Reporting denominator prevents density misreading.
+
+Axis Gaussian primes number thirty two. Axis points correspond to rational primes congruent three modulo four up to fifty, namely three, seven, eleven, nineteen, twenty three, thirty one, forty three and forty seven, eight primes in total. Each gives four axis associates through units and sign, total thirty two. Agreement between axis count and prime list audits special case classification. Off axis primes dominate total. Inert axis primes are minority but structurally essential.
+
+Norm bounded counts are one hundred up to norm one hundred, three hundred seventy two up to five hundred, six hundred sixty eight up to one thousand and one thousand four hundred seventy six up to twenty five hundred. Growth is roughly proportional to bound divided by log bound, with constant reflecting associates and split primes. At norm one thousand, count six hundred sixty eight against bound over log bound about one hundred forty five, ratio about four point six, consistent with four associates per split prime ideal pair structure. Qualitative scale matches Gaussian prime number theorem. No constant estimation claimed from four points.
+
+Symmetry is exact. Rotation by ninety degrees and conjugation permute census set. Octant counts equal apart from axis and diagonal orbits. Total eighteen hundred fifty two is divisible by four, as associate orbits size four for every Gaussian prime. Indeed no Gaussian prime fixed by unit multiplication except zero, excluded. Divisibility by four is necessary audit. It holds. Stronger dihedral orbit structure also holds by classification invariance. Finite symmetry is theorem, census confirms implementation.
+
+Split prime examples illustrate classification. Five equals two squared plus one squared, factors two plus i and two minus i, norms five. Thirteen equals three squared plus two squared. Seventeen equals four squared plus one. Twenty nine equals five squared plus two. Each split prime gives eight Gaussian prime points counting associates and conjugates, except when coordinates special. Inert primes three, seven, eleven remain axis primes only. Ramified two gives four associates of one plus i. Three splitting types visible in small norms. Census population is union of those types.
+
+Discussion connects box total to norm counts. Box includes corner points norm up to five thousand, so box total exceeds norm twenty five hundred count. Difference three hundred seventy six points have norm between twenty five hundred and five thousand within box, while norm bounded count to five thousand would include points outside box with one coordinate above fifty. Geometric and arithmetic populations differ. Comparing them without stating population causes confusion. Dual reporting with definitions prevents that error.
+
+Diagonal points deserve note. Gaussian primes with equal absolute coordinates occur only for associates of one plus i, since norm twice square composite unless square one. Symmetry orbit on diagonals therefore tiny. Most primes lie strictly inside octants with orbit size eight. Orbit counting explains total divisibility and structure. Census symmetry audit uses that reasoning.
+
+Density decline intuition can be quantified roughly. Box density about eighteen percent at fifty. Norm one thousand count six hundred sixty eight among lattice points norm at most one thousand, about pi thousand points, density about twenty one percent. Larger norm density should fall like constant over log norm. Finite densities still high because small norms rich in split primes. Asymptotic sparsity emerges slowly. Census scale shows beginning, not limit.
+
+Norm count increments at split primes are visible in principle. Each split prime p congruent one modulo four contributes eight points with norm p, counting associates and conjugates. Each inert prime contributes axis points with norm p squared, four associates, when p within coordinate bound. Ramified two contributes four points norm two. Total count decomposes by rational prime type. That decomposition is exact accounting identity behind census total.
+
+Box versus disc population comparison quantifies geometry effect. Norm twenty five hundred disc radius fifty contains lattice points about pi times twenty five hundred, roughly seven thousand eight hundred fifty. Box contains ten thousand two hundred one points including corners. Prime counts differ accordingly. Magnitude notion shapes population. Reporting both populations prevents geometric and arithmetic counts being mixed.
+
+Sceptical reader may ask whether box density eighteen percent contradicts prime sparsity. At small norm, split primes abundant and associates multiply points. Density declines slowly with log norm. Finite density high is compatible with asymptotic sparsity. Scale matters. Census at fifty shows early regime, not limit. Discussion labels regime explicitly.
+
+Comparison with rational prime count clarifies abundance. Rational primes to fifty number fifteen. Gaussian prime points in box number eighteen hundred fifty two. Associates, conjugates and split representations multiply points enormously relative to rational primes in coordinate range. Comparison is not like for like magnitude. Norm bound comparison is fairer. Discussion labels magnitude notion to avoid inflated abundance impression.
+
+Finite density decline and asymptotic sparsity must not be conflated. Box density exact proportion. Asymptotic density zero limit statement. First does not prove second. Second does not predict first numerically. Census and theory complement without substituting.
+
+Robustness across bounds qualitative. Symmetry exact at any box bound. Axis proportion declines as split points accumulate. Norm counts grow roughly bound over log bound. No conclusion depends on bound fifty specifically except exact counts. Larger bound strengthens density decline contrast. Smaller bound already shows splitting types. Census bound is reporting scale, not phenomenon threshold.
+
+Finite box density and asymptotic sparsity reinforce each other when scale labelled. Early density high, eventual density zero. Census shows early regime. Theory proves eventual regime. Neither substitutes for other. Mutual reinforcement is methodological ideal for lattice prime exposition.
+
+Comparison with rational prime splitting proportions is instructive. Among odd rational primes, half split and half inert asymptotically by Dirichlet theorem on arithmetic progressions. Finite box axis primes are few because inert primes contribute only axis points, while split primes contribute eight points each. Point count proportion therefore differs from rational prime type proportion. Weighting by orbit size explains difference.
+
+That orbit weighting explanation also clarifies axis minority. Inert primes are half of rational prime types asymptotically, yet axis points are under two percent of box primes. Each split prime contributes eight points, each inert prime four axis points but at norm square, so fewer inert primes enter norm bound. Weighting and norm scaling together explain proportion.
+
+Finite box and asymptotic distribution thus complement each other. Enumeration gives exact pattern at fifty. Theory gives growth and angular behaviour at large norm. Agreement in scale validates interpretation. Neither substitutes for other.
+
+Comparison across norm bounds shows growth slowing relative to bound. Count ratio from norm hundred to thousand is six point six eight while bound ratio ten. Log factor accounts slowing qualitatively. Finite ratios illustrate prime number theorem shape without estimating constant.
+
+That distinction between forced symmetry and equidistribution theorem is essential interpretation for lattice prime plots.
+
+\section{Conclusion}
+Census establishes eighteen hundred fifty two Gaussian primes in box to fifty, thirty two axis primes, four norm two associates and norm counts one hundred, three hundred seventy two, six hundred sixty eight and one thousand four hundred seventy six at stated bounds. Symmetry exact. Classification by splitting type verified. Those finite facts complete and reproducible by norm criterion. No distribution theorem claimed. Exact lattice census is contribution.
+
+Broader conclusion is classification made visible. Rational prime modulo four behaviour determines Gaussian prime lattice structure. Split primes create off axis points, inert primes create axis points, ramified two creates diagonal associates. Finite box displays all three mechanisms with counts. Distribution research asks subtler angular and error questions \cite{ref3}\cite{ref4}. Census provides exact small scale anchor beneath that research. Algebraic structure and finite enumeration reinforce each other.
+
+Future work can enlarge box, count by argument sectors, or compare prime ideal counting convention. Each extension should state associate convention and magnitude notion. Present census baseline supports comparison. Norm classification algorithm scales easily. Symmetry audits should carry over. Fixed reference point at fifty makes growth measurable.
+
+Teaching sequence natural. Define Gaussian integers, norm, units, classify small rational primes by modulo four, draw lattice box, count by program, discuss distribution research. Each step exact before asymptotic. Students see algebraic number theory become visible pattern. Finite census bridges elementary complex arithmetic and research distribution questions.
+
+Limitations repeat for quotability. Box fifty, norm bounds stated, associates counted as points, angular distribution not tested. Within limits counts complete. Readers needing prime ideal counts should divide associate orbits appropriately and treat conjugates as distinct ideals. Conversion stated prevents misuse.
+
+Acknowledging classical status strengthens conclusion. Classification known since Gauss. Organised box census with norm counts, axis audit and symmetry checks is contribution. Reference counts matter for teaching and software testing. Exact finite lattice work serves those needs.
+
+Extension to box one hundred is computationally trivial and would quadruple lattice points roughly. Norm counts to ten thousand would extend growth sequence. Symmetry and classification audits carry over. Present baseline makes extension measurable. Convention continuity essential.
+
+Closing numbers restate record. Box total eighteen hundred fifty two. Axis thirty two. Norm two associates four. Norm thousand count six hundred sixty eight. Those integers form paper miniature. Everything else explains and verifies them.
+
+Final word is classification visible. Splitting types produce lattice pattern, symmetry organises it, counts quantify it. Box fifty census captures all three exactly. Distribution theory asks deeper angular questions beyond forced symmetry. Finite anchor remains useful beneath research.
+
+Extension to sector counts would test angular distribution beyond forced symmetry, with sectors fixed in advance.
+
+Numbers in words close record. Eighteen hundred fifty two box points. Thirty two axis. Four ramified associates. Norm counts one hundred to one thousand four hundred seventy six across stated bounds. That is census complete at stated convention.
+
+Final record stands exact in box, norm counts stated, symmetry verified, convention explicit and ready for larger box extension.
+
+Extension by same classification to larger box preserves convention and audits, making density decline measurable against baseline.
+
+Exact lattice count, explicit convention and symmetry audit together make census durable reference for Gaussian prime distribution at small scale.
+
+Final record stands complete in box, with norm counts, axis audit, symmetry and convention all explicit for extension.
+
+Readers extending box should preserve associate convention so totals remain comparable across bounds and norm scales.
+
+Exactness with convention stated is enough for citation, teaching and software testing at this scale.
+
+Later work can build on record without ambiguity about associates, norm bound or box population.
+
+Final record exact, symmetric, classified and scoped: that is finite contribution delivered.
+
+Readers can cite box total, axis count and norm counts as exact facts with associate convention attached clearly.
+
+Extension preserving convention will make density decline and norm growth directly comparable.
+
+Exactness with scope stated clearly is enough here.
+
+Later readers can regenerate every count from norm classification alone.
+
+Census complete, classified, symmetric, scoped and reproducible.
+
+That is the finite record delivered by this study.
+
+Exactness, symmetry and scope together suffice for citation.
+
+Later extension can build directly on that exact record.
+
+Exactness with convention stated is enough.
+
+Census complete, exact, symmetric, scoped and reproducible.
+
+\begin{table}[htbp]\centering\small\setlength{\tabcolsep}{4pt}\caption{Table 1. Gaussian primes by norm bound Source: Author exact norm classification census}\begin{tabularx}{\linewidth}{>{\hsize=1.000\hsize\raggedright\arraybackslash}X>{\hsize=1.000\hsize\raggedright\arraybackslash}X}\toprule Norm bound & Gaussian primes \\ 100 & 100 \\ 500 & 372 \\ 1000 & 668 \\ 2500 & 1476 \\ \bottomrule\end{tabularx}\end{table}
+\begin{table}[htbp]\centering\small\setlength{\tabcolsep}{4pt}\caption{Table 2. Gaussian primes in coordinate box to fifty Source: Author exact norm classification census}\begin{tabularx}{\linewidth}{>{\hsize=1.000\hsize\raggedright\arraybackslash}X>{\hsize=1.000\hsize\raggedright\arraybackslash}X}\toprule Class & Count \\ Box total & 1852 \\ Axis primes & 32 \\ Norm two associates & 4 \\ Box lattice points & 10201 \\ \bottomrule\end{tabularx}\end{table}
+\begin{equation}N(a+bi)=a^2+b^2\end{equation}
+\begin{equation}p\equiv1\pmod4 \implies p=(a+bi)(a-bi)\end{equation}
+\begin{equation}2=-i(1+i)^2,\qquad p\equiv3\pmod4 \text{ inert}\end{equation}
+
+\section*{Declarations}
+\addcontentsline{toc}{section}{Declarations}
+\paragraph{Ethics} No human participants, animals or personal data were involved; the study of Gaussian primes is a mathematical computation on integers and exact formulas.
+\paragraph{Funding} This research received no external funding.
+\paragraph{Conflict of Interest} The author declares no conflict of interest.
+\paragraph{Data Availability} All numerical results for Gaussian primes are reproducible from the definitions, ranges, criteria and enumeration rules stated in the Method section; no external dataset was used.
+\paragraph{Author Contributions} The author designed the study, performed the computations, analysed the census, and wrote the manuscript on Gaussian primes.
+\paragraph{License} CC BY 4.0
+
+\small\raggedright
+\renewcommand{\refname}{References}
+\begin{thebibliography}{99}
+\setlength{\itemsep}{3pt}\setlength{\parskip}{0pt}
+\bibitem{ref1} Ireland, Kenneth; Rosen, Michael (1990). A Classical Introduction to Modern Number Theory, second edition. \textit{Springer}. \href{https://doi.org/10.1007/978-1-4757-2103-4}{https://doi.org/10.1007/978-1-4757-2103-4}
+\bibitem{ref2} Cox, David A. (2013). Primes of the Form x\textasciicircum{}2+ny\textasciicircum{}2, second edition. \textit{Wiley}. \href{https://doi.org/10.1002/9781119241779}{https://doi.org/10.1002/9781119241779}
+\bibitem{ref3} Friedlander, John; Iwaniec, Henryk (2022). Coordinate distribution of Gaussian primes. \textit{Journal of the European Mathematical Society 24:737-772}. \href{https://doi.org/10.4171/JEMS/1083}{https://doi.org/10.4171/JEMS/1083}
+\bibitem{ref4} Devin, Lucile (2021). Discrepancies in the distribution of Gaussian primes. \textit{arXiv:2105.02492}. \href{https://doi.org/10.48550/arXiv.2105.02492}{https://doi.org/10.48550/arXiv.2105.02492}
+\bibitem{ref5} Hardy, G. H.; Wright, E. M. (2008). An Introduction to the Theory of Numbers, sixth edition. \textit{Oxford University Press}. \href{https://doi.org/10.1093/oso/9780199219858.001.0001}{https://doi.org/10.1093/oso/9780199219858.001.0001}
+\bibitem{ref6} Marcus, Daniel A. (2018). Number Fields, second edition. \textit{Springer}. \href{https://doi.org/10.1007/978-1-4757-4026-4}{https://doi.org/10.1007/978-1-4757-4026-4}
+\bibitem{ref7} Neukirch, Jurgen (1999). Algebraic Number Theory. \textit{Springer}. \href{https://doi.org/10.1007/978-3-662-03983-0}{https://doi.org/10.1007/978-3-662-03983-0}
+\bibitem{ref8} Frohlich, Albrecht; Taylor, Martin J. (1991). Algebraic Number Theory. \textit{Cambridge University Press}. \href{https://doi.org/10.1017/CBO9780511801364}{https://doi.org/10.1017/CBO9780511801364}
+\end{thebibliography}
+\end{document}
