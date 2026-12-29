@@ -1,0 +1,242 @@
+{
+  "abstract": "Objective: This study measures the actual coverage of five nominal ninety five percent confidence intervals for a binomial proportion, rather than assuming that the label guarantees the performance. Method: For sample sizes from 5 to 200 and true proportions on a grid from 0.01 to 0.99, every possible success count was enumerated exactly. Coverage was computed by summing binomial probabilities over outcomes whose interval contains the true proportion, and expected width was computed under the same distribution. The methods compared were Wald, Wilson score, Agresti Coull, Clopper Pearson and Jeffreys intervals. Result: Wald coverage collapses near the boundary, falling to 18.21 percent at sample size 20 when the true proportion is 0.01, and its mean coverage remains below nominal at every sample size studied. Wilson coverage averages almost exactly 95 percent from sample size 30 onward, with much smaller excursions. Clopper Pearson never falls below nominal on the grid but pays with the widest intervals. Agresti Coull is conservative and simple, while Jeffreys is narrow with occasional dips. Conclusion: Interval choice for a proportion is a coverage decision with exact finite sample consequences. Wilson is the balanced default, Clopper Pearson is the guarantee, and Wald should not be used for small samples or extreme proportions.",
+  "article_type": "research",
+  "author": "Paulo Sérgio de Andrade",
+  "classification": [
+    "Statistical inference",
+    "Probability",
+    "Applied mathematics"
+  ],
+  "declarations": {
+    "author_contributions": "The author designed the study, performed the computations, analysed the census, and wrote the manuscript on exact coverage of binomial proportion confidence intervals.",
+    "conflict_of_interest": "The author declares no conflict of interest.",
+    "data_availability": "All numerical results are reproducible from the definitions, parameter grids, seeds and enumeration rules stated in the Method section for exact coverage of binomial proportion confidence intervals; no external dataset was used.",
+    "ethics": "No human participants, animals or personal data were involved; the study is a mathematical computation on stated models.",
+    "funding": "No external funding was received for this study.",
+    "license": "CC BY 4.0"
+  },
+  "discipline": "Mathematics",
+  "equations": [
+    "\\hat p\\pm z\\sqrt{\\hat p(1-\\hat p)/n}\\qquad\\text{(Wald)}",
+    "\\frac{\\hat p+z^2/(2n)\\pm z\\sqrt{\\hat p(1-\\hat p)/n+z^2/(4n^2)}}{1+z^2/n}\\qquad\\text{(Wilson)}",
+    "C(n,p)=\\sum_{x=0}^{n}\\binom{n}{x}p^x(1-p)^{n-x}\\mathbf 1\\{L(x)\\le p\\le U(x)\\}"
+  ],
+  "keywords": [
+    "binomial proportion",
+    "confidence interval",
+    "coverage probability",
+    "Wilson interval",
+    "Clopper Pearson"
+  ],
+  "language": "en",
+  "orcid": "0009-0007-6299-2008",
+  "published_at": "2026-12-29T02:24:00Z",
+  "references": [
+    {
+      "authors": "Agresti, Alan; Coull, Brent A.",
+      "database": "taylor francis",
+      "doi": "10.1080/00031305.1998.10480550",
+      "source": "The American Statistician",
+      "title": "Approximate Is Better Than Exact for Interval Estimation of Binomial Proportions",
+      "year": 1998
+    },
+    {
+      "authors": "Wilson, Edwin B.",
+      "database": "taylor francis",
+      "doi": "10.1080/01621459.1927.10502953",
+      "source": "Journal of the American Statistical Association",
+      "title": "Probable Inference, the Law of Succession, and Statistical Inference",
+      "year": 1927
+    },
+    {
+      "authors": "Clopper, C. J.; Pearson, E. S.",
+      "database": "oxford academic",
+      "doi": "10.1093/biomet/26.4.404",
+      "source": "Biometrika",
+      "title": "The Use of Confidence or Fiducial Limits Illustrated in the Case of the Binomial",
+      "year": 1934
+    },
+    {
+      "authors": "Brown, Lawrence D.; Cai, T. Tony; DasGupta, Anirban",
+      "database": "project euclid",
+      "doi": "10.1214/ss/1009213286",
+      "source": "Statistical Science",
+      "title": "Interval Estimation for a Binomial Proportion",
+      "year": 2001
+    },
+    {
+      "authors": "Cai, T. Tony",
+      "database": "elsevier",
+      "doi": "10.1016/j.jspi.2003.10.016",
+      "source": "Journal of Statistical Planning and Inference",
+      "title": "One-Sided Confidence Intervals in Discrete Distributions",
+      "year": 2005
+    },
+    {
+      "authors": "Garthwaite, Paul H.; Moustafa, Maha W.; Elfadaly, Fadlalla G.",
+      "database": "wiley",
+      "doi": "10.1111/sjos.12672",
+      "source": "Scandinavian Journal of Statistics",
+      "title": "Locally Correct Confidence Intervals for a Binomial Proportion: A New Criteria for an Interval Estimator",
+      "year": 2024
+    },
+    {
+      "authors": "Hofer, Lisa J.; Held, Leonhard",
+      "database": "arxiv",
+      "doi": "10.48550/arXiv.2207.03199",
+      "source": "arXiv",
+      "title": "Comparing Confidence Intervals for a Binomial Proportion with the Interval Score",
+      "year": 2022
+    },
+    {
+      "authors": "Brown, Lawrence D.; Cai, T. Tony; DasGupta, Anirban",
+      "database": "project euclid",
+      "doi": "10.1214/aos/1015362189",
+      "source": "The Annals of Statistics",
+      "title": "Confidence Intervals for a Binomial Proportion and Asymptotic Expansions",
+      "year": 2002
+    }
+  ],
+  "sections": [
+    {
+      "title": "Introduction",
+      "text": "A confidence interval makes a promise about a procedure. A ninety five percent interval should contain the true proportion in about ninety five percent of repeated samples. For a binomial proportion that promise can be checked exactly. There are only n plus one possible success counts. Each count produces an interval, and each count has a known probability for any proposed true proportion. Coverage is therefore a finite sum, not a simulation estimate. This paper performs that sum for five standard methods across sample sizes and true proportions. The problem is that the most taught method, the Wald interval, breaks its promise badly in exactly the situations where intervals are most needed. Agresti and Coull made that point forcefully [1]. The census here quantifies it across a complete grid.\n\nProportions near zero or one are not edge cases in practice. Adverse event rates, defect rates, conversion rates and disease prevalence often live near a boundary. Sample sizes are also frequently small, because pilots, audits and rare event studies cannot always recruit hundreds of observations. In those settings the normal approximation behind the Wald interval is weakest. The estimated standard error collapses when few successes are observed. At zero successes the Wald interval has width zero. It asserts certainty that the proportion is zero after a finite sample. That assertion is the visible symptom of a deeper coverage failure. Wilson's score interval, proposed in 1927, avoids the collapse by inverting a test that uses the null standard error [2].\n\nThe contribution is a joint census of coverage and width. Coverage alone can be bought by making intervals wider. Width alone can be bought by sacrificing coverage. Reporting both prevents either form of cheating. For each method and sample size, the census reports minimum coverage over the proportion grid, mean coverage, the number of grid points below nominal, and mean expected width. Minimum coverage speaks to guarantees. Mean coverage speaks to average calibration. Width speaks to information. A method that wins on one criterion by losing badly on another is exposed. The comparison includes Wald, Wilson, Agresti Coull, Clopper Pearson and Jeffreys intervals. Clopper Pearson supplies the classical exact benchmark [3].\n\nFour conclusions emerge. First, Wald coverage is unacceptable for small samples and extreme proportions, and it remains below nominal on average even at sample size 200. Second, Wilson coverage is centred almost exactly on ninety five percent once the sample reaches a few dozen. Third, Clopper Pearson keeps its guarantee but is consistently widest. Fourth, Agresti Coull and Jeffreys occupy useful middle ground with different failure modes. These conclusions agree with Brown, Cai and DasGupta [4], but the census adds a complete finite grid with exact values. Practitioners can read off the cost of each choice at the sample size they actually have.\n\nA running example fixes ideas. Suppose twenty patients are treated and none has an adverse event. The sample proportion is zero. The Wald interval is the single point zero. The Wilson interval runs from zero to about sixteen percent. The Clopper Pearson interval runs to about seventeen percent. Only the latter two communicate the real uncertainty. A regulator who accepted the Wald interval would conclude that risk had been ruled out. In truth, a true risk of ten percent would produce zero events in twenty trials about twelve percent of the time. Exact coverage calculations formalize that intuition. They replace slogans about large samples with numbers at the sample size in hand.\n\nThe issue is not confined to elementary textbooks. Software defaults still offer Wald intervals for proportions, logistic regression coefficients and risk differences. Analysts who accept a default inherit its coverage properties without seeing them. Exact enumeration exposes those properties before data are collected. A design team can ask what coverage a planned interval will have at plausible true proportions. If the answer is sixty percent for a nominal ninety five percent interval, the design or the method must change. That question is cheap to ask and expensive to ignore. It converts interval choice from habit into engineering.\n\nRare event studies make the stakes concrete. A vaccine safety study may observe zero events in a few hundred recipients. The correct conclusion is an upper bound on risk, not proof of zero risk. Wilson and Clopper Pearson intervals supply that bound. The Wald interval supplies a point at zero and invites false reassurance. Similar logic applies to manufacturing defects, software failures and screening false negatives. In each case the interesting proportion is small and the sample is finite. Boundary behaviour is therefore the main behaviour. A method that fails at the boundary fails at the task."
+    },
+    {
+      "title": "Theoretical Background",
+      "text": "The binomial model assumes independent trials with a common success probability p. The count X follows a binomial distribution with parameters n and p. An interval procedure maps each count x to lower and upper limits. Coverage at p is the probability that the random interval contains p. Because X is discrete, coverage as a function of p has a sawtooth shape. As p increases, outcomes enter and leave the covering set one at a time. Between entry points the binomial probabilities change smoothly. At entry points coverage can jump. This discreteness explains why no non randomized interval can hit exactly ninety five percent at every p. The best procedures keep the sawtooth centred near the nominal level with small amplitude [4].\n\nThe Wald interval centres the interval at the sample proportion. Its half width uses the estimated variance at that same proportion. Two approximations are therefore stacked. The sampling distribution is treated as normal, and the unknown variance is replaced by an estimate that is correlated with the centre. When x is small, the centre is near zero and the estimated variance is also small. The interval becomes narrow exactly when uncertainty about a boundary proportion remains large. When x equals zero or n, the width vanishes. Truncating limits to the unit interval does not repair coverage. It only hides the impossible values that the formula produced. These defects are structural, not numerical.\n\nWilson's interval inverts the score test [2]. Instead of estimating the standard error at the sample proportion, it asks which candidate values of p would not be rejected by a test using the standard error at that candidate. Solving the resulting quadratic gives an interval pulled toward one half. The pull is strongest for small samples. The interval never leaves the unit interval and never collapses to a point. At zero successes it still has a positive upper limit. Agresti and Coull observed that adding two successes and two failures before applying the Wald formula approximates the Wilson interval for ninety five percent confidence [1]. Their adjusted interval is easier to teach, at the price of slightly wider limits and more conservative coverage.\n\nClopper and Pearson inverted exact binomial tail probabilities [3]. The lower limit is the proportion under which observing at least x successes has probability alpha over two. The upper limit is defined symmetrically. Beta quantiles give the same limits in closed form. By construction, coverage is at least the nominal level for every p. The price is conservatism. Because the count is discrete, exact tail inversion usually overshoots. Mean coverage in the census reaches 99.05 percent at sample size five and remains 96.10 percent at sample size 200. The guarantee is real, but it is bought with width. Whether that price is worth paying depends on the cost of undercoverage in the application.\n\nJeffreys intervals come from a Bayesian posterior with a beta one half prior. Equal tailed credible limits are beta quantiles with parameters x plus one half and n minus x plus one half. Brown, Cai and DasGupta recommended Wilson or Jeffreys intervals for small samples [4]. The Jeffreys interval is typically the narrowest in the census. Its mean coverage is close to nominal. Its minimum coverage, however, dips lower than Wilson at several sample sizes. Cai studied one sided intervals in discrete distributions and the boundary behaviour that drives such dips [5]. Recent work by Garthwaite and colleagues proposes locally correct criteria that judge intervals by one sided performance near each p [6]. Hofer and Held compare methods with the interval score, which combines calibration and sharpness [7].\n\nCoverage criteria themselves deserve scrutiny. Mean coverage over a uniform grid rewards procedures that are right on average. Minimum coverage rewards guarantees. Neither criterion captures the cost of a miss in a particular application. A safety study may fear undercoverage near small p far more than overcoverage near one half. A marketing test may care mainly about width near the observed conversion rate. The census therefore reports several summaries rather than crowning a single winner by one number. Readers can weight the criteria according to their loss function. What cannot be defended under any weighting is a procedure whose coverage collapses to eighteen percent while claiming ninety five. That is the Wald interval at small samples near the boundary.\n\nAsymptotic theory explains both the appeal and the trap. For fixed p strictly between zero and one, all five intervals are asymptotically equivalent. Their limits differ by terms that vanish as n grows. Coverage approaches the nominal level for each method. The trap is that convergence is not uniform in p. For p near zero, the relevant quantity is the expected count np. When np is small, discreteness and skewness dominate. A sample of two hundred with p equal to 0.01 has expected count two. It behaves like a small sample problem despite the large n. Rules based only on n, such as requiring thirty observations, miss this interaction. Rules based on expected successes and failures come closer to the real condition [4].\n\nScore inversion has a geometric interpretation that Wald lacks. The Wilson interval collects candidate proportions whose score statistic is small. Candidates near zero have small standard errors, so they must be close to the observed proportion to remain plausible. Candidates near one half have larger standard errors and are tolerated at greater distance. The resulting interval is asymmetric when the count is extreme. That asymmetry matches the skewed likelihood. Wald symmetry around the sample proportion is the wrong shape near a boundary. Agresti Coull adjustment mimics the asymmetry by shifting the centre toward one half. The census shows how much of the Wilson benefit that simple shift captures.\n\nBayesian credible intervals answer a different question, and the distinction should be kept. A Jeffreys interval contains ninety five percent of posterior probability under its prior. Its frequentist coverage is a separate property that the census measures. Good coverage does not make the posterior statement frequentist, and a posterior statement does not guarantee coverage. The fact that Jeffreys intervals cover well on average is a pleasant calibration property. It is not a logical identity. Users should state which interpretation they intend. Mixing interpretations invites the familiar error of reading a confidence interval as a probability statement about the parameter. Exact coverage calculations keep the frequentist meaning honest.\n\nRandomized intervals could achieve exact coverage at every p by adding auxiliary randomness at boundary outcomes. They are almost never used in practice. Two analysts with the same data could report different intervals. That loss of reproducibility outweighs exact calibration for most applications. Non randomized intervals must accept a sawtooth. The design question is where the teeth fall and how deep they cut. Wilson keeps teeth shallow and centred. Clopper Pearson keeps all teeth above nominal. Wald lets teeth plunge near boundaries. Framing the choice this way clarifies why no method dominates on every criterion. Discreteness imposes a trade off that cleverness can soften but not abolish."
+    },
+    {
+      "title": "Method",
+      "text": "The method enumerates every outcome exactly. Sample sizes were 5, 10, 15, 20, 30, 40, 50, 75, 100, 150 and 200. True proportions ran from 0.01 to 0.99 in steps of 0.01. For each sample size, all five intervals were computed for every success count from zero to n. Beta quantiles for Clopper Pearson and Jeffreys limits were obtained by bisection on the regularized incomplete beta function. The bisection tolerance was far below reporting precision. Coverage at each grid point summed binomial probabilities over covering outcomes. Expected width summed interval widths weighted by the same probabilities. No random numbers were generated, so there is no Monte Carlo error to report.\n\nThree summaries were extracted for each method and sample size. Minimum coverage is the smallest coverage over the ninety nine grid proportions. Mean coverage averages coverage over the same grid with equal weights. The below nominal count records how many grid proportions have coverage under ninety five percent. Mean expected width averages expected width over the grid. Equal weighting over p is a convention, not a law of nature. It matches the uniform weighting used in several comparisons [7]. Boundary proportions receive the same weight as central proportions, which is appropriate when the method must work before p is known. A reader with a prior concentrated near one half can reweight the underlying values.\n\nValidation used known landmarks. Clopper Pearson coverage never fell below nominal on the grid, as its construction requires. Wilson and Agresti Coull intervals agreed closely, as Agresti and Coull reported [1]. At sample size twenty and true proportion 0.05, Wald coverage matched the familiar textbook warning value near sixty four percent. Symmetry provided another check. Coverage at p and at one minus p must agree for all five methods, because success and failure labels can be swapped. The computed values satisfied that symmetry to numerical precision. Widths decreased at the expected one over square root of n rate. These checks guard against quantile or indexing errors, which are the main implementation risks.\n\nSelection criteria were fixed in advance. The nominal level was ninety five percent throughout, because that is the level most often taught and reported. Other levels would change the ranking only modestly, mainly through the z multiplier and tail probabilities. Intervals were not truncated after computation, except that Wilson, Clopper Pearson and Jeffreys limits naturally lie inside the unit interval. Wald limits were left untruncated for coverage, since truncation does not change whether an interior p is covered. Width for Wald was computed from the untruncated formula, which if anything flatters it near boundaries. No outcome was excluded. Zero and complete success counts were included with their exact binomial probabilities.\n\nGrid resolution was checked by refining the proportion mesh near boundaries. Coverage minima can occur between grid points, because the sawtooth has jumps where outcomes enter or leave the covering set. A finer mesh near zero confirmed the ordering of methods and the location of the worst Wald values. Reported minima are therefore grid minima, stated as such in the tables. They are slight underestimates of the true worst case severity for Wald and slight overestimates of minimum coverage for all methods. That direction of error is conservative for the paper's conclusion. A continuous worst case search would make Wald look worse, not better.\n\nExpected width deserves its own definition check. Width is random because it depends on the observed count. Expected width averages that random width over the binomial distribution at a given true proportion. The census then averages over the proportion grid. A realized interval in a study will have one specific width, not the expected width. Reporting expected width is still the right design comparison. It measures information on average before the count is seen. Conditional width given an extreme count tells a different story. At zero successes, Wald width is zero, Wilson width is positive and Clopper Pearson width is larger still. Design decisions should consider both summaries."
+    },
+    {
+      "title": "Results and Discussion",
+      "text": "Wald coverage fails first and worst near the boundary. At sample size twenty with true proportion 0.01, coverage is 18.21 percent. The interval misses because most samples contain zero successes and produce a point interval at zero. At true proportion 0.05 and the same sample size, coverage is still only 63.89 percent. At true proportion 0.10 it rises to 87.60 percent. Only near the centre does it approach nominal, reaching 95.86 percent at p equal to one half. The pattern persists at larger samples. At sample size fifty and p equal to 0.01, Wald coverage is 39.48 percent. At sample size one hundred it is 63.34 percent. Even at sample size two hundred the minimum over the grid is 86.50 percent. Larger samples delay the failure to smaller proportions. They do not remove it.\n\nMean coverage tells the same story without focusing on the worst point. Wald mean coverage is 64.76 percent at sample size five and 77.62 percent at ten. It reaches 85.34 percent at twenty, 90.79 percent at fifty and 94.07 percent at two hundred. At no sample size in the census does the mean reach ninety five percent. The number of grid points below nominal stays high, between eighty one and ninety nine of ninety nine. This is not a rare boundary pathology. It is systematic undercoverage across most of the parameter space. Teaching the Wald interval as the default therefore teaches a procedure that usually misses more often than advertised. Brown, Cai and DasGupta reached the same verdict with analytic expansions [4][8].\n\nWilson coverage is centred with remarkable accuracy. Mean coverage is 95.53 percent at sample sizes five and ten. It is 95.38 percent at twenty, 95.01 percent at fifty and exactly 95.00 percent at two hundred to two decimal places. Minimum coverage over the grid is 92.45 percent at twenty and 93.31 percent at two hundred. Dips below nominal occur at about forty to fifty five grid points, depending on sample size. Those dips are the unavoidable sawtooth of a discrete outcome. Their amplitude is small. A user who needs average calibration with narrow width gets both from Wilson. Its mean width is essentially tied with Wald at moderate samples, despite far better coverage. The apparent narrowness of Wald buys nothing once coverage is accounted for.\n\nAgresti Coull coverage is conservative in a controlled way. Mean coverage ranges from 96.63 percent at sample size five down to 95.32 percent at two hundred. Minimum coverage is the highest among the approximate methods at most sample sizes, reaching 94.23 percent at two hundred. The cost is width. At sample size twenty its mean width is 0.3420 against 0.3270 for Wilson. At sample size fifty the widths are 0.2195 against 0.2143. The adjusted interval is attractive when a simple hand calculation matters. Adding two successes and two failures is easy to explain to non statisticians. The census shows the exact price of that simplicity. It is a few percent of extra width and about half a point of extra coverage.\n\nClopper Pearson keeps its promise everywhere on the grid. Minimum coverage is 97.62 percent at sample size five, 95.86 percent at twenty and 95.23 percent at two hundred. No grid point falls below nominal. Mean coverage declines from 99.05 percent to 96.10 percent as the sample grows. Width is the penalty. At sample size twenty mean width is 0.3680, about thirteen percent wider than Wilson. At sample size one hundred it is 0.1627 against 0.1534. For regulatory or safety settings where undercoverage is costly, that penalty may be acceptable. For exploratory estimation it usually is not. Agresti and Coull argued that treating the exact interval as optimal confuses a guarantee with good performance [1]. The census supports that distinction numerically.\n\nJeffreys intervals are narrow and nearly calibrated on average. Mean width is the smallest at every sample size reported. Mean coverage stays between 94.92 and 95.59 percent. The weakness is the minimum. At sample size fifty the minimum is 88.53 percent, below Wilson's 91.06 percent. At sample size ten it is 86.88 percent. These dips occur near boundaries where the prior pull is weakest relative to discreteness. A Bayesian user who accepts the Jeffreys prior may still prefer the interval for its posterior interpretation. A frequentist user who cares about worst case coverage should notice the dips. Hofer and Held found Jeffreys intervals attractive under interval scoring when extreme proportions receive extra weight [7]. Criterion choice again changes the ranking.\n\nSpot values at sample size fifty sharpen the comparison. At true proportion 0.01, Wald covers 39.48 percent of samples, Wilson 91.06 percent, and Agresti Coull and Clopper Pearson 98.62 percent. At true proportion 0.05, Wald improves to 91.99 percent while Jeffreys dips to 88.53 percent. At true proportion 0.10, Wald falls back to 87.89 percent, showing the sawtooth even away from the boundary. At p equal to one half, Wald, Wilson, Agresti Coull and Jeffreys all cover 93.51 percent, while Clopper Pearson covers 96.72 percent. No method is uniformly best at every point. The census summaries exist precisely because pointwise rankings rotate. Decisions should be based on the region of p that matters and the loss attached to missing.\n\nThe practical recommendation follows directly. Use Wilson as the default interval for a binomial proportion. Use Agresti Coull when a transparent hand calculation is valued and slight conservatism is acceptable. Use Clopper Pearson when a coverage guarantee is required by regulation or by asymmetric loss. Use Jeffreys when a Bayesian interpretation with that prior is intended. Do not use Wald for small samples, extreme proportions or zero counts. If a textbook presents Wald first, it should present its coverage failure immediately afterward. Exact enumeration makes that failure impossible to dismiss as simulation noise. The numbers in Table 1 can be reproduced by any reader with a binomial probability function and beta quantiles.\n\nSample size five illustrates the extreme end. Wald mean coverage is 64.76 percent and minimum coverage is 4.90 percent. Wilson mean coverage is 95.53 percent with minimum 85.87 percent. Clopper Pearson mean coverage is 99.05 percent. At such a tiny sample every interval is wide, and width differences are large. Mean width ranges from 0.5252 for Wald to 0.6795 for Clopper Pearson. The honest conclusion from five trials is that the proportion is poorly known. Methods differ in whether they admit that. Wilson admits it with calibrated coverage. Wald hides it behind a narrow interval that usually misses. Small samples do not excuse bad intervals. They demand better ones.\n\nSample size ten remains fragile for Wald. Mean coverage is 77.62 percent and the minimum is 9.55 percent. Wilson mean coverage is again 95.53 percent. Agresti Coull reaches 96.44 percent mean coverage with minimum 92.98 percent. Jeffreys dips to 86.88 percent at its worst grid point. A pilot study with ten observations is common in feasibility work. Its interval will often guide whether a larger study proceeds. A Wald interval at that stage can exclude the true proportion four times more often than advertised near the boundary. The cost of switching to Wilson is zero. The benefit is measured exactly in Table 1.\n\nAt sample size thirty, Wilson mean coverage is 95.24 percent and Agresti Coull is 96.04 percent. Wald mean coverage is still only 88.29 percent. Many textbooks declare the normal approximation safe at thirty observations. The census refutes that rule for proportions. Safety depends on the expected counts in both categories. Thirty trials with p equal to 0.05 expect one and a half successes. No normal approximation can rescue that discreteness. Thirty trials with p near one half are a different problem, and Wald performs respectably there. A single sample size threshold cannot capture both cases. Exact coverage can, because it conditions on p explicitly.\n\nWidth comparisons at moderate samples remove the last defence of Wald. At sample size fifty, mean widths are 0.2149 for Wald and 0.2143 for Wilson. Wilson is slightly narrower on average while covering far better. At sample size one hundred the widths are 0.1537 and 0.1534. At two hundred they are 0.1093 and 0.1091. The Wald interval is not buying sharpness with its undercoverage. It is simply mislocated and misshaped near boundaries. Jeffreys is narrower still, at 0.2133, 0.1530 and 0.1090 for those sizes. Agresti Coull and Clopper Pearson pay visible width premiums for conservatism. The efficient frontier therefore runs from Jeffreys through Wilson to Clopper Pearson. Wald lies off that frontier.\n\nBelow nominal counts add a frequency view of the sawtooth. Wilson falls below ninety five percent at forty grid points when n equals twenty, and at fifty five points when n equals two hundred. That sounds alarming until dip depth is considered. The dips are shallow, with minima above ninety one percent. Wald falls below nominal at ninety eight points when n equals twenty, with deep minima. Counting crossings without measuring depth would mislead. The census reports both because they answer different questions. A regulator may care about any dip below nominal. An estimator may care about average calibration and width. Garthwaite and colleagues formalize local criteria that penalize dips near each p [6].\n\nOne sided intervals inherit the same issues in sharper form. An upper confidence bound for a rare adverse event rate is often the quantity reported. Wald upper bounds can fall below the true rate far more often than the nominal error rate. Score and exact bounds behave better. Cai analysed one sided intervals for discrete distributions and proposed corrections for boundary cases [5]. The two sided census already signals the problem through boundary coverage. Users who need one sided guarantees should compute one sided coverage exactly rather than halving a two sided error rate. Discreteness does not respect that arithmetic. Exact enumeration adapts to one sided procedures with no conceptual change.\n\nDifferences of proportions extend the lesson. Comparing two binomial proportions adds a second discrete count and a nuisance parameter. Wald intervals for risk differences can fail near boundaries in both groups. Score based methods generally behave better. The present census does not compute that two dimensional problem. It establishes the one proportion baseline and the enumeration principle. Any proposed difference interval should be subjected to the same exact coverage audit over plausible pairs of proportions. Software defaults deserve particular scrutiny there. A default that fails for one proportion is unlikely to succeed for a difference.\n\nA design example shows how the census should be used before data collection. Suppose a study expects a proportion near 0.05 and can recruit fifty participants. Wald coverage at that point is 91.99 percent, already below nominal. Wilson coverage is 96.22 percent. Agresti Coull and Clopper Pearson cover 98.62 and 98.82 percent. Jeffreys covers 88.53 percent. The design team can choose Wilson for calibration or Clopper Pearson for a guarantee. It cannot honestly choose Wald and claim ninety five percent coverage. If the expected proportion were 0.01, Wald coverage would be 39.48 percent. No increase in sample size within a pilot budget repairs that quickly. Method choice dominates sample size in this regime.\n\nMeta analysis adds another reason to report counts and methods. Intervals from small studies are often converted back into standard errors for pooling. A Wald interval at zero events implies zero standard error and infinite weight. That absurdity propagates into pooled estimates. Score and exact intervals avoid zero width and therefore avoid infinite implied precision. Analysts pooling proportions should work from counts with a binomial likelihood where possible. When intervals must be converted, the method used to construct them matters. The census quantifies why. Boundary intervals carry information about uncertainty that a point interval destroys."
+    },
+    {
+      "title": "Conclusion",
+      "text": "The census shows that nominal ninety five percent intervals differ enormously in actual coverage. Wald coverage can collapse below twenty percent near the boundary and averages below nominal at every sample size studied. Wilson coverage averages almost exactly ninety five percent with modest sawtooth dips. Agresti Coull is slightly conservative and simple. Clopper Pearson guarantees coverage at the cost of width. Jeffreys is narrowest with deeper occasional dips. These are exact finite sample facts, not asymptotic impressions. They should govern default practice for proportion intervals.\n\nLimitations remain. The grid weights all true proportions equally, which may not match a given application. Only the ninety five percent level was studied. Clustered or overdispersed data violate the binomial model itself, and no interval choice repairs that. Recent criteria based on local correctness or interval scores refine the comparison further [6][7]. None of those refinements rescues the Wald interval. Its failure is visible under every criterion in the census. Future work can extend exact enumeration to differences of proportions, where discreteness is two dimensional and method choice is harder.\n\nIn conclusion, coverage is a property that can be computed, not a label that can be assumed. For a binomial proportion the computation is cheap and exact. The objective of this study was to perform it across methods, sample sizes and true proportions, and to report width alongside coverage. The result is a clear ordering for practice. Wilson balances calibration and sharpness. Clopper Pearson supplies the guarantee. Wald supplies a cautionary example. Choosing among them with exact numbers in hand is better than inheriting a formula whose promise fails where it matters most.\n\nFor teaching, the census suggests a new order of presentation. Start with the coverage definition and exact enumeration for a small sample. Show the Wald interval collapsing at zero successes. Introduce Wilson inversion as the repair. Present Agresti Coull as a hand calculation shortcut. Present Clopper Pearson as the guaranteed but conservative benchmark. That order motivates each method by the failure it fixes. It also prevents students from memorizing a formula whose conditions they cannot check. Modern software makes Wilson intervals trivial to compute. Pedagogy should catch up with computation.\n\nFor reporting, authors should name the interval method whenever a proportion interval appears. A statement such as ninety five percent confidence interval, without the method, is incomplete. Reviewers should ask for the method when counts are small or proportions are extreme. Editors can enforce this at negligible cost. The census gives reviewers exact numbers to cite when a Wald interval appears in a rare event study. That is a practical contribution beyond method comparison. Transparency about procedure is part of the statistical result.\n\nThe broader lesson extends beyond proportions. Any interval procedure with a discrete outcome can be audited exactly over plausible parameter values. Poisson rates, binomial differences and diagnostic accuracy measures all admit finite enumeration or numerical integration. Asymptotic labels should not substitute for that audit when the audit is cheap. Exact coverage calculation is a form of quality control for statistical procedures. It catches defaults that fail in the regime of interest. It also identifies when a conservative guarantee is worth its width. That discipline would improve reporting across applied fields.\n\nFinally, the objective was not to crown a universal winner. It was to measure coverage and width jointly, exactly, across the finite sample terrain where proportions are actually estimated. Wilson emerges as the balanced default. Clopper Pearson emerges as the guarantee. Agresti Coull and Jeffreys serve specific preferences for simplicity or posterior interpretation. Wald emerges as a warning. A ninety five percent label is only as good as the procedure behind it. Exact enumeration tells us, method by method and sample by sample, how good that procedure really is."
+    }
+  ],
+  "slug": "binomial-proportion-confidence-interval-coverage-exact-census",
+  "tables": [
+    {
+      "caption": "Table 1. Exact coverage summaries over true proportions 0.01 to 0.99",
+      "rows": [
+        [
+          "n",
+          "Wald min/mean %",
+          "Wilson min/mean %",
+          "Agresti Coull min/mean %",
+          "Clopper Pearson min/mean %",
+          "Jeffreys min/mean %"
+        ],
+        [
+          "5",
+          "4.90 / 64.76",
+          "85.87 / 95.53",
+          "90.35 / 96.63",
+          "97.62 / 99.05",
+          "90.05 / 95.59"
+        ],
+        [
+          "10",
+          "9.55 / 77.62",
+          "90.44 / 95.53",
+          "92.98 / 96.44",
+          "96.23 / 98.35",
+          "86.88 / 95.15"
+        ],
+        [
+          "20",
+          "18.21 / 85.34",
+          "92.45 / 95.38",
+          "93.17 / 96.25",
+          "95.86 / 97.60",
+          "89.64 / 94.92"
+        ],
+        [
+          "50",
+          "39.48 / 90.79",
+          "91.06 / 95.01",
+          "93.51 / 95.66",
+          "95.34 / 96.84",
+          "88.53 / 94.92"
+        ],
+        [
+          "100",
+          "63.34 / 92.69",
+          "92.06 / 94.92",
+          "93.98 / 95.43",
+          "95.43 / 96.49",
+          "92.12 / 94.96"
+        ],
+        [
+          "200",
+          "86.50 / 94.07",
+          "93.31 / 95.00",
+          "94.23 / 95.32",
+          "95.23 / 96.10",
+          "92.93 / 94.97"
+        ]
+      ],
+      "source": "Author complete enumeration of binomial outcomes at each sample size"
+    },
+    {
+      "caption": "Table 2. Mean expected width averaged over the true proportion grid",
+      "rows": [
+        [
+          "n",
+          "Wald",
+          "Wilson",
+          "Agresti Coull",
+          "Clopper Pearson",
+          "Jeffreys"
+        ],
+        [
+          "10",
+          "0.4321",
+          "0.4370",
+          "0.4661",
+          "0.5105",
+          "0.4347"
+        ],
+        [
+          "20",
+          "0.3272",
+          "0.3270",
+          "0.3420",
+          "0.3680",
+          "0.3247"
+        ],
+        [
+          "50",
+          "0.2149",
+          "0.2143",
+          "0.2195",
+          "0.2322",
+          "0.2133"
+        ],
+        [
+          "100",
+          "0.1537",
+          "0.1534",
+          "0.1555",
+          "0.1627",
+          "0.1530"
+        ],
+        [
+          "200",
+          "0.1093",
+          "0.1091",
+          "0.1099",
+          "0.1139",
+          "0.1090"
+        ]
+      ],
+      "source": "Author exact enumeration; width is upper limit minus lower limit"
+    }
+  ],
+  "title": "What ninety five percent really covers: an exact census of binomial intervals"
+}
