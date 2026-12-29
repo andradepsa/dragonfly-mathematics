@@ -1,0 +1,312 @@
+{
+  "abstract": "The objective of this article is to audit how long a bottle of used cooking oil from main-street restaurants should rest before decanting. The method uses a declared invented composite bottle with a cylindrical section, three liquid layers and an exponential emulsion-settling model. Clear-oil volume, marginal daily recovery, storage cost and measurement uncertainty are computed exactly from stated inputs. The results show clear volume rising from 1,138.8 millilitres at filling to 1,408.9 millilitres after seven days. Marginal recovery falls from 67.9 to 19.2 millilitres per day over that week. Against a break-even threshold of 16.7 millilitres per day, the optimal resting time is about 7.8 days. Waiting a fortnight adds only 76.6 further millilitres and reduces net value. Sensitivity cases keep the optimum within about a day of a weekly collector visit. The conclusion is a transferable threshold rule: wait only while one extra day recovers more oil than storage costs. Counting total bottle volume, assuming constant settling, or applying uncorrected Stokes settling each overstate yield materially.",
+  "article_type": "theoretical",
+  "author": "Paulo Sérgio de Andrade",
+  "classification": [
+    "Mathematics"
+  ],
+  "declarations": {
+    "ai_use": "AI assistance was used in drafting and checking this article; the author reviewed the content and takes responsibility for it.",
+    "author_contributions": "The author conceived the analysis, performed all calculations, wrote the article and approved the final version.",
+    "conflict_of_interest": "The author declares no conflict of interest.",
+    "data_availability": "All composite inputs, tables, equations and recomputations are stated in full in the article; cited sources are publicly available.",
+    "ethics": "No human participants, animals or personal data were involved; the bottle, restaurants, layer readings, prices and costs are a declared invented composite teaching scenario created for this analysis.",
+    "funding": "No external funding was received for this article.",
+    "license": "This article is published under the CC BY 4.0 license."
+  },
+  "discipline": "Mathematics",
+  "equations": [
+    "A = pi(5.0 cm)^2 = 78.54 cm^2; 1 cm of height = 78.54 mL",
+    "E(t) = 1.2 + 4.8 exp(-0.18 t) cm, with t in days",
+    "V(t) = 78.54[20.5 - E(t)] mL; V(0) = 1138.8 mL; V(7) = 1408.9 mL",
+    "dV/dt = 78.54(4.8)(0.18) exp(-0.18 t) = 67.9 exp(-0.18 t) mL/day",
+    "threshold = 0.02/0.0012 = 16.7 mL/day; t* = ln(67.9/16.7)/0.18 = 7.80 days",
+    "v_Stokes = (80)(9.81)d^2/(18 x 0.050); d = 50 micrometres gives 18.8 cm/day",
+    "v_hindered = v_Stokes(1 - 0.30)^4.65 = 0.190 v_Stokes = 3.59 cm/day",
+    "net(t) = 0.0012 V(t) - 0.02 t reais; net(7) = 1.551; net(14) = 1.502"
+  ],
+  "journal": "Dragonfly Journal of Mathematics",
+  "keywords": [
+    "used cooking oil",
+    "emulsion layer",
+    "settling time",
+    "decanting window",
+    "exponential decay",
+    "marginal analysis"
+  ],
+  "language": "en",
+  "orcid": "0009-0007-6299-2008",
+  "published_at": "2026-12-29T13:54:57Z",
+  "references": [
+    {
+      "authors": "Matusinec, J.; Hrabec, D.; Šomplák, R.; Nevrlý, V.; Pecha, J.; Smejkalová, V.; Redutskiy, Y.",
+      "database": "aidic",
+      "source": "Chemical Engineering Transactions",
+      "source_site": "https://www.cetjournal.it/",
+      "title": "Cooking Oil and Fat Waste Management: A Review of the Current State",
+      "url": "https://doi.org/10.3303/CET2081128",
+      "year": 2020
+    },
+    {
+      "authors": "Mannu, A.; Garroni, S.; Ibanez Porras, J.; Mele, A.",
+      "database": "mdpi",
+      "source": "Processes",
+      "source_site": "https://www.mdpi.com/",
+      "title": "Available Technologies and Materials for Waste Cooking Oil Recycling",
+      "url": "https://doi.org/10.3390/pr8030366",
+      "year": 2020
+    },
+    {
+      "authors": "Brasil. Ministério da Educação",
+      "database": "mec",
+      "source": "Ministério da Educação",
+      "source_site": "https://www.gov.br/mec/",
+      "title": "Base Nacional Comum Curricular",
+      "url": "https://www.gov.br/mec/",
+      "year": 2018
+    },
+    {
+      "authors": "McClements, D. J.",
+      "database": "taylor francis",
+      "source": "CRC Press",
+      "source_site": "https://www.taylorfrancis.com/",
+      "title": "Food Emulsions: Principles, Practices, and Techniques",
+      "url": "https://www.taylorfrancis.com/",
+      "year": 2016
+    },
+    {
+      "authors": "Tadros, T. F.",
+      "database": "wiley",
+      "source": "Wiley-VCH",
+      "source_site": "https://onlinelibrary.wiley.com/",
+      "title": "Emulsion Formation and Stability",
+      "url": "https://doi.org/10.1002/9783527647941",
+      "year": 2013
+    },
+    {
+      "authors": "Dickinson, E.",
+      "database": "elsevier",
+      "source": "Food Hydrocolloids",
+      "source_site": "https://www.sciencedirect.com/",
+      "title": "Hydrocolloids as Emulsifiers and Emulsion Stabilizers",
+      "url": "https://doi.org/10.1016/j.foodhyd.2008.08.005",
+      "year": 2009
+    },
+    {
+      "authors": "Charin, R. M.; Nele, M.",
+      "database": "portalabpg",
+      "source": "Brazilian Journal of Petroleum and Gas",
+      "source_site": "https://www.portalabpg.org.br/",
+      "title": "Emulsions in Offshore Petroleum Production: Stability and Flow Assurance",
+      "url": "https://doi.org/10.5419/bjpg2023-0008",
+      "year": 2023
+    },
+    {
+      "authors": "Souza, W. J.; Santos, K. M. C.; Cruz, A. A.; Franceschi, E.; Dariva, C.; Santos, A. F.; Santana, C. C.",
+      "database": "scielo",
+      "source": "Brazilian Journal of Chemical Engineering",
+      "source_site": "https://www.scielo.br/",
+      "title": "Effect of Water Content, Temperature and Average Droplet Size on the Settling Velocity of Water-in-Oil Emulsions",
+      "url": "https://doi.org/10.1590/0104-6632.20150322s00003323",
+      "year": 2015
+    },
+    {
+      "authors": "Stokes, G. G.",
+      "database": "nasa ads",
+      "source": "Mathematical and Physical Papers, Volume III",
+      "source_site": "https://ui.adsabs.harvard.edu/",
+      "title": "On the Effect of the Internal Friction of Fluids on the Motion of Pendulums",
+      "url": "https://ui.adsabs.harvard.edu/abs/1851TCaPS...9....8S",
+      "year": 1901
+    },
+    {
+      "authors": "Richardson, J. F.; Zaki, W. N.",
+      "database": "elsevier",
+      "source": "Transactions of the Institution of Chemical Engineers",
+      "source_site": "https://www.sciencedirect.com/",
+      "title": "Sedimentation and Fluidisation: Part I",
+      "url": "https://doi.org/10.1016/S0263-8762(97)80006-8",
+      "year": 1954
+    },
+    {
+      "authors": "Stewart, J.",
+      "database": "cengage",
+      "source": "Cengage Learning",
+      "source_site": "https://www.cengage.com/",
+      "title": "Calculus: Early Transcendentals",
+      "url": "https://www.cengage.com/",
+      "year": 2016
+    },
+    {
+      "authors": "OECD",
+      "database": "oecd",
+      "source": "OECD Publishing",
+      "source_site": "https://www.oecd.org/",
+      "title": "PISA 2022 Assessment and Analytical Framework",
+      "url": "https://doi.org/10.1787/dfe0bf9c-en",
+      "year": 2023
+    }
+  ],
+  "sections": [
+    {
+      "title": "Introduction",
+      "text": "A two-litre bottle of used cooking oil rarely looks uniform. A clear amber layer usually sits at the top. Below it, a cloudy band can remain visible for days. At the bottom, water, crumbs and dark sediment collect in a thin stratum. Restaurants on a main street fill such bottles before a collector arrives. The practical question sounds simple: how long should the bottle rest before decanting?\n\nWaiting has a benefit and a cost. Resting lets dispersed water droplets sink and merge. The cloudy emulsion layer then becomes thinner. More clear oil can be poured off without carrying the cloudy band with it. Waiting also occupies shelf space, delays collection and ties up bottles. A collector who visits weekly cannot wait indefinitely for the last millilitres.\n\nThis article audits that waiting decision with elementary but exact mathematics. The setting follows the catalogue theme of used cooking oil collected in bottles by main-street restaurants. The mathematical object is not the oil itself. The object is the shrinking thickness of an emulsion layer inside a cylindrical bottle. Thickness becomes volume through the cross-sectional area. Volume then becomes value through a stated price.\n\nUsed cooking oil collection is a recognised reverse-logistics problem. Reviews describe poorly organised container networks and weak forecasting of collected quantities [1]. Recycling routes also depend on the quality of the recovered oil [2]. Water and food residues are therefore not decorative details. They reduce the fraction that a collector can accept as clean feedstock. A bottle that looks full may deliver much less usable oil.\n\nThe objective of this article is to determine a defensible decanting window. The method uses a declared invented composite bottle, an exponential settling model and marginal analysis. Every input is stated before it is used. Every output can be recomputed with a pocket calculator. No restaurant was measured and no collector was interviewed. The scenario is a teaching composite, not field evidence.\n\nThe contribution is a threshold rule rather than a slogan. Decanting should continue only while one extra day recovers enough clear oil. That daily gain must exceed the daily cost of storage and handling. Once the marginal gain falls below the cost, waiting destroys value. In the composite case, that crossing occurs after about 7.8 days. A weekly pickup is therefore nearly optimal, while a fortnight is not.\n\nThree common errors are examined along the way. The first error counts the whole bottle volume as recoverable oil. The second error assumes that settling proceeds at a constant daily rate. The third error applies a single-droplet formula to a crowded emulsion without correction. Each error is quantified instead of merely named. The numbers show which error matters most for the decision.\n\nThe Brazilian curriculum supports this kind of community measurement problem. Skill EM13MAT201 concerns perimeter, area, volume, capacity and mass in everyday situations [3]. The bottle problem uses all of those quantities except perimeter. It also uses exponential functions and rates of change. That combination makes the audit suitable for upper-secondary mathematics teaching. The context is concrete, but the reasoning transfers to other settling tanks.\n\nReaders should keep one distinction in mind throughout. The emulsion layer is not pure waste. It contains oil mixed with dispersed water and fine solids. Decanting early leaves that oil behind in the cloudy band. Decanting late recovers more of it, but never all of it. A residual layer remains even after very long resting in the model.\n\nThe article proceeds in a deliberate order. Theoretical background explains emulsion breakdown and hindered settling. The approach defines the composite bottle and the decision rule. Development and discussion compute volumes, thresholds, uncertainty and sensitivity. The conclusion states the rule, its limits and a simple measurement protocol. Citations appear in every section so that claims remain traceable.\n\nA novel feature of this audit is its refusal to separate physics from arithmetic. The cloudy band is treated simultaneously as an emulsion and as a ledger entry. Every centimetre of band thickness withholds exactly 78.54 millilitres of clear oil. That conversion turns a kitchen observation into a quantity a collector can price. Few textbook problems make the conversion chain so visible. Fewer still let students test each link against a real bottle on a shelf.\n\nConsider what a restaurant manager actually observes during the week. On Monday the band is thick and the clear layer looks disappointing. By Thursday the boundary has sharpened and the clear layer has grown. By the following Monday the change from day to day is barely visible. That visual slowdown is the exponential decay announcing itself. The mathematics below simply assigns numbers to what the eye already suspects.\n\nThe stakes are small per bottle and meaningful per route. A single bottle gains about a quarter of a litre by resting a week. Forty bottles gain almost eleven litres, as computed later. Across a year of weekly routes, the same forty restaurants would gain over five hundred litres. No new equipment produces that gain; only timing does. Timing decisions are exactly where marginal analysis earns its keep."
+    },
+    {
+      "title": "Theoretical Background",
+      "text": "An emulsion is a dispersion of one liquid inside another immiscible liquid. In used cooking oil, the continuous phase is oil. The dispersed phase is mainly water introduced by food and washing. Fine solid particles can also stabilise droplet interfaces. Emulsion science distinguishes creaming, sedimentation, flocculation and coalescence [4][5]. Those mechanisms have different mathematical signatures and should not be conflated.\n\nSedimentation is the gravity-driven movement of denser droplets downward. Water is denser than vegetable oil, so water droplets sink through oil. Creaming is the opposite movement for droplets less dense than the medium. Flocculation clusters droplets without merging them. Coalescence merges droplets into larger ones, which then sink faster. A cloudy band shrinks only when droplets leave it or merge and drain [5].\n\nInterfacial films explain why separation can be slow. Proteins, phospholipids and fine particles adsorb at oil-water interfaces. Those films resist the drainage needed before two droplets merge. Dickinson reviews how surface-active material stabilises emulsions against coalescence [6]. Frying also creates polar compounds that can act as emulsifiers. Used oil is therefore often more stable as an emulsion than fresh oil.\n\nPetroleum engineering studies the same physics at larger scale. Water-in-oil emulsions form a rag layer between clean oil and free water. Charin and Nele review emulsion stability and flow assurance in offshore production [7]. Their rag layer is the industrial cousin of the cloudy band in a bottle. The scale differs, but the layer accounting is identical. Clean volume is total volume minus the unresolved layers.\n\nSouza and coauthors measured settling velocity in water-in-oil emulsions experimentally. They varied water content, temperature and average droplet size [8]. Higher water content slowed separation strongly in their model system. Temperature mattered because it changed viscosity. Their results warn against treating settling speed as a material constant. Composition and temperature enter the rate, not just gravity.\n\nThe classical starting point is Stokes' law for a single sphere. Stokes derived viscous resistance for slow motion in a fluid [9]. For a droplet of diameter d, terminal velocity grows with d squared. It also grows with the density difference between phases. It falls in inverse proportion to the viscosity of the continuous phase. Small droplets therefore settle extremely slowly in viscous oil.\n\nStokes' law assumes an isolated droplet in an unbounded fluid. A cloudy band violates both assumptions. Droplets are crowded, interact hydrodynamically and hinder one another. Richardson and Zaki described hindered sedimentation with a voidage power law [10]. Their correction multiplies the single-particle velocity by a factor below one. At high dispersed fractions, that factor becomes very small.\n\nHindered settling still does not capture coalescence limits. A droplet may arrive at the bottom interface and still not merge. Film drainage can become the rate-limiting step instead of travel time. The visible band then shrinks at a rate set by merging, not falling. That is one reason an empirical decay model is useful here. It summarises the combined mechanism in one measurable rate constant.\n\nExponential decay is the simplest model with a residual layer. The excess thickness above the residual falls by a constant fraction per day. Calculus texts present this as the solution of a proportional-rate equation [11]. The model has three interpretable parameters. Initial thickness, residual thickness and the daily decay constant each mean something physical. Each can, in principle, be estimated from ruler readings on a bottle.\n\nMarginal analysis supplies the decision criterion. A process should continue while its marginal benefit exceeds its marginal cost. That principle is standard in optimisation and mathematical modelling [11]. Here the benefit is extra clear oil recovered per day. The cost is storage, handling and delayed collection per day. The optimum sits where the two rates are equal, if the benefit declines monotonically.\n\nMeasurement literacy matters as much as the formulas. International assessment frameworks emphasise interpreting quantities in context and stating assumptions [12]. A thickness reading is not a volume until geometry is applied. A volume is not a value until a price and a cost are declared. Keeping those conversions explicit prevents false precision. It also shows students where a real measurement programme should spend effort.\n\nCollection logistics complete the theoretical picture. Matusinec and coauthors stress prognosis and container-network organisation in cooking-oil waste management [1]. Mannu and coauthors review physical treatments such as filtration and separation for waste cooking oil [2]. Decanting at the restaurant is the cheapest separation step in that chain. It costs time and shelf space rather than energy or chemicals. Optimising its duration is therefore a genuine, if modest, efficiency question.\n\nDroplet size distribution deserves separate attention. A real emulsion contains droplets spanning orders of magnitude in diameter. Large droplets settle and coalesce within hours. Small droplets may remain suspended for weeks. The visible band therefore thins quickly at first, then ever more slowly. A single exponential is an approximation to that spectrum of rates. Its residual term absorbs the slowest fraction that practical waiting cannot recover.\n\nViscosity links the physics to the seasons. Vegetable oil viscosity roughly doubles between a warm kitchen and a cold storeroom. Stokes velocity halves when viscosity doubles, all else equal. Coalescence also slows because film drainage depends on viscosity. The decay constant should therefore be read as a local, seasonal parameter. A protocol fitted in summer may mislead in winter unless temperature is recorded.\n\nDensity difference is comparatively stable. Water and oil densities both shift slightly with temperature. Their difference changes far less than viscosity does. That asymmetry simplifies field modelling considerably. One temperature reading captures most of the environmental variation. The remaining variation comes from frying history and water content, which the fitted constant absorbs."
+    },
+    {
+      "title": "Approach",
+      "text": "The composite bottle is invented and declared as such. It represents a typical two-litre PET bottle filled by a small restaurant. No claim is made that any real bottle had these readings. The values were chosen to be plausible, round and easy to audit. A real programme would replace them with dated ruler measurements. The method, not the specific numbers, is the transferable result.\n\nGeometry is deliberately simple. The liquid occupies a cylindrical section of diameter 10.0 centimetres. Its cross-sectional area is therefore pi times 25, or 78.54 square centimetres. One centimetre of height corresponds to 78.54 millilitres. Total liquid height is 22.0 centimetres, giving 1,727.9 millilitres. The bottle is not filled to the brim, leaving headspace for handling.\n\nThree layers partition that height. The bottom water and sediment layer is fixed at 1.5 centimetres. The emulsion band starts at 6.0 centimetres thick. The clear oil layer takes the remainder, initially 14.5 centimetres. As the band shrinks, the clear layer grows by the same amount. Total height stays constant because nothing is added or removed during resting.\n\nThe emulsion thickness follows an exponential approach to a residual. The residual thickness is set at 1.2 centimetres. The decay constant is 0.18 per day in the base case. That value means about 16.5 percent of the excess band disappears daily. The half-life of the excess is ln 2 divided by 0.18, about 3.85 days. After one week, roughly 28 percent of the initial excess remains.\n\nClear-oil volume is area times clear-layer thickness. At time zero it equals 78.54 times 14.5, or 1,138.8 millilitres. The asymptotic clear volume is 78.54 times 19.3, or 1,515.8 millilitres. The difference, 377.0 millilitres, is the maximum recoverable gain from waiting. No waiting time can exceed that ceiling in this model. That ceiling is the first audit check against exaggerated claims.\n\nEconomics enter through two declared prices. Recovered clear oil is valued at 1.20 reais per litre. Storage and handling cost 0.02 reais per bottle per day. Dividing cost by unit value converts the daily cost into oil equivalents. The break-even marginal gain is 0.02 divided by 0.0012, or 16.7 millilitres per day. Waiting pays only while daily recovery exceeds that threshold.\n\nThese prices are illustrative, not market quotations. A collector might pay more, less, or nothing at the restaurant door. Shelf space might be free in one kitchen and scarce in another. The threshold formula accepts any local values without changing structure. Sensitivity analysis later varies the decay constant and the threshold. Readers can substitute their own prices in the same equations.\n\nThe marginal gain is the derivative of clear volume with respect to time. It equals area times excess thickness times the decay constant, with exponential decay. At time zero the gain is 67.9 millilitres per day. That is four times the break-even threshold. The gain falls continuously because the excess band shrinks. A unique crossing time therefore exists in the base case.\n\nUncertainty is treated with elementary error propagation. Ruler readings carry an assumed error of plus or minus 0.2 centimetres. Diameter measurement carries the same absolute error. Relative area error is twice the relative diameter error. Those two sources are compared in millilitres at the one-week point. The comparison shows which measurement deserves more care.\n\nA Stokes calculation provides an independent physical cross-check. Droplet diameters of 10, 20 and 50 micrometres are tested. Density difference is taken as 80 kilograms per cubic metre. Oil viscosity is taken as 0.050 pascal-seconds at room temperature. A Richardson-Zaki hindered factor is then applied at dispersed fraction 0.30 [10]. The comparison explains why naive droplet physics overpredicts band shrinkage.\n\nThree decision policies are compared explicitly. The first decants immediately on filling. The second waits for the weekly collector at day 7. The third waits a full fortnight until day 14. Net value subtracts accumulated storage cost from recovered-oil value. The policies are also scaled to a route of forty bottles. Scaling shows when a small per-bottle gain becomes operationally visible.\n\nFinally, the audit states what would falsify its recommendation. If measured decay were much faster, immediate decanting would win. If storage were free, waiting until the asymptote would win. If the residual band were zero, longer waiting would gain more. Each falsifier corresponds to one parameter in the model. That transparency follows the modelling standards emphasised in assessment frameworks [12] and the curriculum skill [3].\n\nThe procedure follows five explicit steps. Step one records layer thicknesses and bottle diameter as the sample data. Step two converts thickness to volume through the cross-sectional area. Step three fits or assumes the exponential decay constant from the source readings. Step four applies the selection criteria for the threshold: daily cost divided by unit oil value. Step five compares the resulting protocol against immediate and fortnight decanting in the analysis.\n\nInclusion and exclusion criteria for a field version are easy to state. Include bottles whose layers sit in the cylindrical section. Exclude bottles that were shaken, topped up or moved during resting. Exclude readings taken through curved shoulder plastic. Those criteria protect the geometry assumption that the whole conversion rests on. A short data sheet with date, temperature and three thicknesses is sufficient.\n\nRounding rules are declared to keep recomputation exact. Areas and volumes are reported to one decimal place in millilitres. Thicknesses carry two decimals in tables and one in prose. Money is reported to three decimals of a real where differences are small. Those conventions explain any last-digit mismatch a reader may find. No hidden precision is claimed beyond the stated inputs."
+    },
+    {
+      "title": "Development and Discussion",
+      "text": "The base-case trajectory is summarised in the first table. Clear volume rises from 1,138.8 millilitres at filling to 1,408.9 at day 7. That first week recovers 270.1 additional millilitres per bottle. The second week adds only 76.6 millilitres more, reaching 1,485.5 at day 14. By day 21 the volume is 1,507.2 millilitres, close to the 1,515.8 ceiling. Diminishing returns are not a metaphor here; they are the arithmetic.\n\nMarginal gains tell the decision story more sharply. Recovery starts at 67.9 millilitres per day and falls to 39.5 by day 3. At day 7 it is 19.2 millilitres per day, still above the 16.7 threshold. At day 8 it is 16.1, just below the threshold. The crossing therefore lies between the weekly visit and the following day. Solving the equation exactly gives 7.80 days.\n\nNet value confirms the same optimum. Immediate decanting yields oil worth 1.367 reais per bottle. Waiting seven days yields 1.691 reais of oil minus 0.14 reais of storage. Net value at day 7 is thus 1.551 reais. At the 7.80-day optimum it is 1.552 reais, barely higher. The value curve is flat near its peak, which is good news for scheduling.\n\nFlatness near the optimum matters operationally. A collector who arrives on day 6 or day 9 loses almost nothing. The penalty for missing the exact optimum is under one centavo per bottle. By contrast, decanting immediately forfeits about 0.185 reais per bottle. Waiting twenty-one days forfeits about 0.163 reais against the optimum. Both extremes are worse than any day inside the weekly window.\n\nScaling to a collection route makes the gain visible. Forty bottles gaining 270.1 millilitres each deliver 10.8 extra litres per week. That is roughly the content of six additional filled bottles. No extra restaurants, vehicles or kilometres are required. The only input is resting time that the weekly schedule already provides. Collection reviews identify exactly this kind of low-cost yield improvement as valuable [1][2].\n\nThe first audited error is counting total volume as recoverable. Total liquid is 1,727.9 millilitres, but clear oil can never exceed 1,515.8. The bottom layer and residual band permanently withhold 212.1 millilitres. A forecast based on bottle count alone overstates yield by at least 14 percent. At filling, the overstatement is far worse: 1,727.9 against 1,138.8, or 52 percent. Prognosis errors of this kind undermine collection planning [1].\n\nThe second error assumes a constant settling rate. A linear extrapolation from day one would promise 67.9 millilitres daily forever. After seven days it would predict 475 millilitres of gain, against the true 270.1. It would also predict complete separation in under six days. The exponential model instead leaves a residual band indefinitely. Students can see the difference by plotting both curves from the same initial slope.\n\nThe third error applies Stokes' law without hindered-settling correction. A 50-micrometre water droplet in oil has a Stokes velocity of 18.8 centimetres per day. That would clear a 6-centimetre band in a few hours. Real bands persist for days, so something else limits the process. Crowding, interfacial films and coalescence resistance supply the missing physics [4][5][6]. The naive formula is not wrong; its assumptions are absent.\n\nApplying the Richardson-Zaki factor improves the estimate substantially. At dispersed fraction 0.30, the factor (1 minus 0.30) to the power 4.65 equals 0.190 [10]. The 50-micrometre velocity falls to 3.59 centimetres per day. A 20-micrometre droplet falls at 0.57 centimetres per day after correction. A 10-micrometre droplet manages only 0.14 centimetres per day. Fine droplets therefore dominate the long tail of separation.\n\nThose velocities are consistent with the chosen decay constant. The band excess shrinks initially at 0.864 centimetres per day. That rate sits between the corrected 20- and 50-micrometre velocities. A mixed droplet population would behave in exactly that intermediate way. Souza and coauthors likewise found strong dependence on droplet size and water content [8]. The composite parameters are thus physically plausible, though still invented.\n\nTemperature is the largest uncontrolled variable in a real kitchen. Warm oil is less viscous, so droplets settle and coalesce faster. Souza and coauthors measured that effect directly in model emulsions [8]. A bottle stored near a stove may separate in half the time. A bottle in a cold storeroom may need twice as long. Any field protocol should record storage temperature alongside thickness.\n\nSensitivity to the decay constant is moderate and reassuring. Reducing k by 30 percent, to 0.126 per day, moves the optimum to 8.31 days. Increasing k by 30 percent, to 0.234, moves it to 7.12 days. The recommended window stays within about a day of the weekly visit. Clear volume at day 7 ranges from 1,359.8 to 1,442.5 millilitres across those cases. The decision is robust even though the volume forecast is not exact.\n\nSensitivity to prices is equally transparent. Doubling storage cost doubles the threshold to 33.3 millilitres per day. The crossing then occurs at about 3.95 days. Halving storage cost lowers the threshold to 8.3 millilitres per day. The crossing moves out to about 11.65 days. A restaurant with free shelf space should wait longer; a cramped one should not.\n\nUncertainty analysis shows where measurement effort belongs. A ruler error of 0.2 centimetres changes volume by 15.7 millilitres. A diameter error of 0.2 centimetres changes area by about 4 percent. At day 7 that area error alone is worth roughly 56 millilitres. Diameter therefore deserves the careful measurement, not the layer boundary. Averaging diameter readings at several heights reduces that dominant error.\n\nBottle shape complicates the geometry near the shoulder and base. The cylindrical assumption holds only in the straight section. Layers should be read where the wall is vertical and the diameter constant. If the emulsion band sits in the shoulder curve, area varies with height. A calibration curve of volume against height would then replace the constant area. The marginal logic survives; only the conversion factor changes.\n\nDecanting technique also affects realised yield. Pouring too fast re-entrains the cloudy band into the clear stream. Tilting the bottle mixes layers that resting had separated. A slow pour, stopping when cloudiness reaches the neck, preserves the gain. Some collectors instead take the whole bottle and separate centrally [2]. In that case resting still helps, because transport vibration is the enemy.\n\nTransport vibration deserves explicit mention. A bottle that separated beautifully on the shelf can re-emulsify in a truck. Braking, potholes and stacking all remix the layers. If the collector decants on arrival, shelf resting may be wasted. Decanting at the restaurant, before transport, locks in the separation. The location of the decanting step is therefore part of the optimisation.\n\nFood-safety and environmental boundaries constrain the practice. Used oil must never return to food preparation after collection storage. Bottles should be labelled, sealed and kept away from ingredients. Spilled oil must not reach drains, which is the harm collection exists to prevent [1]. The mathematics optimises yield inside those boundaries, never instead of them. A gain of millilitres never justifies a contamination risk.\n\nThe teaching value of the audit is considerable. One bottle exercises area, volume, exponential functions and derivatives. It also exercises unit conversion between centimetres, millilitres, litres and reais. Skill EM13MAT201 is satisfied through capacity and volume in a community setting [3]. Assessment frameworks value exactly this transfer from formula to decision [12]. Students can replicate every number with a ruler and a calculator.\n\nA simple field protocol follows from the analysis. Mark the three layer boundaries on the bottle with a pen. Record the date, the thicknesses and the storage temperature. Repeat the reading at each collector visit for several weeks. Fit the decay constant from the logarithm of excess thickness. Then recompute the threshold with local prices and costs.\n\nThat protocol converts an invented composite into local evidence. Three readings suffice for a first estimate of the decay constant. More readings reveal whether the exponential shape actually fits. Systematic curvature in the log plot would signal a different mechanism. Coalescence-limited and settling-limited regimes leave different signatures [7][5]. The model is a hypothesis to be tested, not a doctrine.\n\nLimitations must be stated plainly. All numerical inputs are invented for teaching purposes. Real decay constants vary with oil type, frying history and temperature. The residual band may shrink further over months, contrary to the model. Prices and storage costs are illustrative placeholders. Nothing here estimates the yield of any actual restaurant or route.\n\nEven with those limits, the structure of the answer is durable. Recoverable volume has a ceiling below total volume. Daily gain declines as separation proceeds. A finite optimum exists whenever waiting carries any cost. Weekly collection sits near that optimum for plausible parameters. Those four statements survive wide parameter changes, as the sensitivity cases show.\n\nComparison with industrial practice supports the same structure. Refiners allow settling time in tanks before drawing clean oil [7]. They also monitor the rag layer rather than assuming it away. The restaurant bottle is a miniature settling tank with a ruler. Mathematics does not change with scale; only the parameters do. That unity is precisely what makes the problem worth teaching.\n\nA worked example shows how a student would use the rule. Suppose a class measures a band shrinking from 6.0 to 4.0 centimetres in three days. The excess falls from 4.8 to 2.8 centimetres in that interval. The decay constant is minus ln(2.8/4.8) divided by 3, about 0.18 per day. That matches the base case used throughout this article. The class has then estimated the key parameter from two ruler readings.\n\nSuppose instead the band reaches only 5.0 centimetres after three days. The excess ratio is 3.8/4.8, giving a decay constant near 0.078 per day. The optimal wait then stretches well beyond the weekly visit. The collector should either accept cloudier oil or visit less often. Either response is rational once the number is known. Guessing without the number is what the audit exists to prevent.\n\nRoute design interacts with the decanting window in one more way. Restaurants fill bottles on different days of the week. A bottle filled the day before collection has barely rested. Staggering fill dates, or holding two bottles in rotation, evens out resting time. The mathematics favours a rotation: one bottle filling, one bottle resting. Shelf cost doubles, but every collected bottle arrives near its optimum.\n\nTwo-bottle rotation can be priced with the same equations. The extra bottle occupies shelf space for a full week. At the declared cost, that is 0.14 reais per week. The gain is the difference between rested and unrested yield, about 0.32 reais of oil. Rotation therefore pays under the composite prices. In a cramped kitchen with higher space cost, the verdict could reverse.\n\nQuality grading by the collector changes the threshold again. If cloudy oil is discounted rather than rejected, early decanting loses less. The effective value of clear oil falls, and the break-even gain rises. Optimal resting then shortens, perhaps to four or five days. If cloudy oil is rejected outright, the opposite occurs. The threshold formula absorbs either policy through the unit value.\n\nEnvironmental accounting adds a benefit the price may not capture. Every extra litre recovered is a litre kept out of drains and landfill. Collection reviews treat that diversion as a primary purpose of the system [1]. A public programme might therefore subsidise resting space or extra bottles. The subsidy enters the model as a negative storage cost. The optimum then moves later, correctly reflecting the social value.\n\nComparison with filtration clarifies what resting can and cannot do. Filtration removes solids but not finely dispersed water. Settling removes water but leaves dissolved degradation products untouched. Mannu and coauthors describe combined physical treatments for exactly this reason [2]. Resting is the first, cheapest stage of a treatment chain. It should be optimised, but never mistaken for complete purification.\n\nThe residual band also has a destination worth stating. It need not be discarded with the bottom layer. A collector can accumulate residual bands from many bottles and settle them centrally. Volume then works in favour of separation, because tank geometry differs. What is uneconomic to recover in one bottle may pay in a two-hundred-litre drum. The audit's ceiling applies per bottle, not to the whole system."
+    },
+    {
+      "title": "Conclusion",
+      "text": "The audit reaches a clear recommendation. In the composite case, a bottle of used cooking oil should rest about eight days. A weekly collector visit captures nearly all of the available gain. Decanting immediately wastes roughly 270 millilitres of recoverable clear oil per bottle. Waiting a fortnight adds little oil and loses net value to storage cost. The decanting window is therefore the week, not the day and not the month.\n\nThe rule behind the number matters more than the number itself. Wait while one extra day recovers more oil than storage costs. Stop when the marginal daily gain falls to the break-even threshold. That threshold is daily cost divided by oil value per millilitre. Any restaurant or collector can insert local prices into the same formula. The optimum then follows from one logarithm.\n\nThree errors were quantified and should be avoided. Total bottle volume overstates recoverable oil by at least 14 percent. Constant-rate settling overstates the first week's gain by about 76 percent. Uncorrected Stokes settling overstates droplet speed roughly fivefold at the stated crowding. Each error pushes decisions in a different wrong direction. Naming their sizes is what makes this an audit rather than an opinion.\n\nThe physical literature supports the model's shape. Emulsions separate through sedimentation, flocculation and coalescence at finite rates [4][5]. Interfacial films and crowding slow the process below single-droplet predictions [6][10]. Water content, droplet size and temperature shift the rate measurably [8]. Collection systems benefit when separation happens before transport [1][2]. The exponential band model summarises those mechanisms in auditable form.\n\nFor teaching, the bottle is an unusually complete object. It joins geometry, exponential decay, marginal analysis and error propagation. It satisfies the community-measurement intent of skill EM13MAT201 [3]. It also models the assumption-stating habits that assessment frameworks reward [12]. Students leave with a decision rule, not merely a computed volume. That is the difference between arithmetic and mathematical modelling [11].\n\nThe honest limit remains that every input here is invented. The composite proves that the method works and shows its sensitivity. It does not prove that any real bottle separates in eight days. Real readings, taken weekly with a ruler and a thermometer, would settle that. Until then, the weekly window is a well-founded default, openly labelled as such.\n\nA practical summary fits on an index card. Rest the bottle about a week before decanting. Pour slowly and stop when cloudiness reaches the neck. Record thickness and temperature at each visit. Recompute the threshold when prices or space costs change. Those four habits capture nearly all of the gain quantified here. They require no equipment beyond a ruler, a pen and a calendar.\n\nFor collectors, the message concerns scheduling rather than chemistry. A weekly route already sits inside the optimal window for plausible parameters. Daily collection would harvest unrested bottles and waste yield. Monthly collection would waste shelf space for negligible extra oil. The weekly rhythm, adopted for logistical reasons, turns out to be mathematically sound. That coincidence is worth verifying locally, not assuming universally.\n\nFor teachers, the bottle offers a rare complete modelling cycle. Students observe layers, measure geometry, fit a decay law and optimise a decision. Each stage uses a different part of the mathematics curriculum. The final answer is a recommendation with stated limits, not a bare number. That completeness is why the problem belongs in a community-measurement skill [3]. It also rewards the assumption-stating discipline that assessment frameworks prize [12].\n\nFuture work should replace the composite with measurements. A single restaurant, three bottles and four weekly readings would test the model. Fitting the decay constant and residual from those readings is a classroom-sized task. Comparing fitted values across seasons would test the viscosity argument. Publishing such small datasets would let other schools calibrate their own windows. The method is ready; only the local numbers are missing.\n\nThe cloudy band, in the end, is a clock. Its thickness tells how long separation has been working. Its rate of shrinking tells how much longer waiting will pay. Reading that clock with elementary mathematics turns patience into a computed decision. Eight days, in this composite, is where patience stops paying. Every real bottle will state its own number to whoever measures it."
+    }
+  ],
+  "slug": "used-cooking-oil-emulsion-layer-settling-time-decanting-window-audit-mathematics",
+  "tables": [
+    {
+      "caption": "Declared invented composite bottle: emulsion thickness, clear volume and marginal recovery by resting time.",
+      "rows": [
+        [
+          "Resting time (days)",
+          "Emulsion band (cm)",
+          "Clear layer (cm)",
+          "Clear oil (mL)",
+          "Marginal gain (mL/day)"
+        ],
+        [
+          "0",
+          "6.00",
+          "14.50",
+          "1138.8",
+          "67.9"
+        ],
+        [
+          "1",
+          "5.21",
+          "15.29",
+          "1200.9",
+          "56.7"
+        ],
+        [
+          "3",
+          "4.00",
+          "16.50",
+          "1296.1",
+          "39.5"
+        ],
+        [
+          "7",
+          "2.56",
+          "17.94",
+          "1408.9",
+          "19.2"
+        ],
+        [
+          "8",
+          "2.34",
+          "18.16",
+          "1426.5",
+          "16.1"
+        ],
+        [
+          "10",
+          "1.99",
+          "18.51",
+          "1453.5",
+          "11.2"
+        ],
+        [
+          "14",
+          "1.59",
+          "18.91",
+          "1485.5",
+          "5.5"
+        ],
+        [
+          "21",
+          "1.31",
+          "19.19",
+          "1507.2",
+          "1.5"
+        ],
+        [
+          "Asymptote",
+          "1.20",
+          "19.30",
+          "1515.8",
+          "0"
+        ]
+      ],
+      "source": "Calculations from the declared invented composite inputs stated in this article."
+    },
+    {
+      "caption": "Policy and sensitivity comparison for the composite used cooking oil bottle.",
+      "rows": [
+        [
+          "Case",
+          "Clear oil (mL)",
+          "Net value (reais)",
+          "Optimal or stated day"
+        ],
+        [
+          "Decant immediately",
+          "1138.8",
+          "1.367",
+          "0"
+        ],
+        [
+          "Weekly collector",
+          "1408.9",
+          "1.551",
+          "7"
+        ],
+        [
+          "Base-case optimum",
+          "1424.9",
+          "1.552",
+          "7.80"
+        ],
+        [
+          "Fortnight wait",
+          "1485.5",
+          "1.502",
+          "14"
+        ],
+        [
+          "Slow settling, k = 0.126",
+          "1359.8 at day 7",
+          "not stated",
+          "8.31"
+        ],
+        [
+          "Fast settling, k = 0.234",
+          "1442.5 at day 7",
+          "not stated",
+          "7.12"
+        ],
+        [
+          "Double storage cost",
+          "not stated",
+          "not stated",
+          "3.95"
+        ],
+        [
+          "Half storage cost",
+          "not stated",
+          "not stated",
+          "11.65"
+        ]
+      ],
+      "source": "Calculations from the declared invented composite inputs stated in this article."
+    }
+  ],
+  "title": "The Cloudy Band Decides: Emulsion-Layer Settling Time and the Decanting Window for Used Cooking Oil Bottles"
+}
