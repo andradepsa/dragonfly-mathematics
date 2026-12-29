@@ -1,0 +1,234 @@
+% Dragonfly article - professional LaTeX, compiled to article.pdf.
+% Journal: Dragonfly Journal of Mathematics (no author name in the paper; ORCID only).
+% Dragonfly code: Dragonfly-AVOGzDfL9cks
+% Published: 29 December 2026, 14:29 UTC (GMT) (2026-12-29T14:29:27Z)
+% ORCID: https://orcid.org/0009-0007-6299-2008
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[english]{babel}
+\usepackage{amsmath}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage{mathptmx}\usepackage[scaled=0.92]{helvet}\usepackage{courier}
+\else
+  \usepackage{fontspec}
+  \setmainfont{texgyretermes}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic]
+  \setsansfont{texgyreheros}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic]
+  \setmonofont{texgyrecursor}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic,Scale=0.88]
+\fi
+\usepackage[a4paper,top=22mm,bottom=24mm,left=24mm,right=24mm,headheight=14pt]{geometry}
+\usepackage{microtype}
+\usepackage{setspace}\setstretch{1.08}
+\usepackage{parskip}\setlength{\parskip}{0.45em}\setlength{\parindent}{0pt}
+\usepackage[table]{xcolor}
+\definecolor{dgnavy}{HTML}{14213D}
+\definecolor{dggold}{HTML}{B7791F}
+\definecolor{dggray}{HTML}{5A6472}
+\definecolor{dglight}{HTML}{F2F0E9}
+\usepackage{titlesec}
+\titleformat{\section}{\normalfont\large\bfseries\color{dgnavy}}{\thesection}{0.7em}{}
+\titlespacing*{\section}{0pt}{1.5em}{0.55em}
+\titleformat{\paragraph}[runin]{\normalfont\normalsize\bfseries\color{dgnavy}}{}{0pt}{}
+\titlespacing*{\paragraph}{0pt}{0.7em}{0.6em}
+\usepackage{fancyhdr}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{dggray}DRAGONFLY JOURNAL OF MATHEMATICS}
+\fancyhead[R]{\small\sffamily\color{dggray}Theoretical}
+\fancyfoot[L]{\footnotesize\color{dggray}Dragonfly Journal of Mathematics \textperiodcentered{} ORCID 0009-0007-6299-2008}
+\fancyfoot[R]{\footnotesize\color{dggray}\thepage}
+\renewcommand{\headrulewidth}{0.6pt}\renewcommand{\footrulewidth}{0pt}
+\fancypagestyle{firstpage}{\fancyhf{}
+  \fancyfoot[L]{\footnotesize\color{dggray}Dragonfly Journal of Mathematics \textperiodcentered{} ORCID 0009-0007-6299-2008 \textperiodcentered{} CC BY 4.0}
+  \fancyfoot[R]{\footnotesize\color{dggray}\thepage}
+  \renewcommand{\headrulewidth}{0pt}}
+\usepackage{graphicx}\usepackage{booktabs}\usepackage{tabularx}\usepackage{caption}
+\captionsetup{font=small,labelfont={bf,color=dgnavy},margin=6pt}
+\usepackage{tcolorbox}
+\usepackage{enumitem}
+\usepackage{url}\usepackage{xurl}
+\usepackage[colorlinks=true,linkcolor=dgnavy,citecolor=dgnavy,urlcolor=dggold,
+  pdftitle={Twenty-Four Shirts, One Player Short: Sealed Packs and One-Way Size Substitution in a Futsal Order},pdfauthor={Dragonfly Journal of Mathematics},
+  pdfsubject={Dragonfly Journal of Mathematics},pdfkeywords={futsal shirts, sealed packs, one-way substitution, integer programming, size inventory, simultaneous equations}]{hyperref}
+\usepackage{bookmark}
+\widowpenalty=10000\clubpenalty=10000
+\begin{document}
+\thispagestyle{firstpage}
+\begin{center}
+{\sffamily\bfseries\color{dgnavy}\fontsize{13}{16}\selectfont DRAGONFLY JOURNAL OF MATHEMATICS\par}
+\vspace{2pt}
+{\small\sffamily\color{dggray}A science communication journal \textperiodcentered{} Theoretical\par}
+\vspace{6pt}
+{\color{dggold}\rule{\linewidth}{1.6pt}\par}
+\vspace{14pt}
+{\LARGE\bfseries\color{dgnavy}Twenty-Four Shirts, One Player Short: Sealed Packs and One-Way Size Substitution in a Futsal Order\par}
+\vspace{12pt}
+{\small ORCID: \href{https://orcid.org/0009-0007-6299-2008}{https://orcid.org/0009-0007-6299-2008}\par}
+\vspace{3pt}
+{\small\sffamily\color{dggray}Published: 29 December 2026, 14:29 UTC (GMT)\par}
+\vspace{3pt}{\small\color{dggray}Mathematics\par}
+\end{center}
+\vspace{8pt}
+\begin{tcolorbox}[colback=dglight,colframe=dggold,boxrule=0.9pt,
+  arc=1.5mm,left=10pt,right=10pt,top=8pt,bottom=8pt]
+{\sffamily\bfseries\color{dgnavy}Abstract\par}\vspace{4pt}
+The objective of this article is to audit a neighbourhood futsal shirt order sold only in sealed packs. The method combines simultaneous equations, integer constraints and one-way size substitution in a declared invented composite scenario. Ten players need small shirts and thirteen need medium shirts. A medium shirt can be worn loosely by a small player, but a small shirt cannot serve a medium player. Packs contain six shirts of one size. Results show that rounding each size separately costs 1,314 reais and buys thirty shirts. The cheapest feasible pack order instead uses one small pack and three medium packs. It costs 1,062 reais, supplies twenty-four shirts and leaves one medium spare. A balanced-looking order of two packs of each size costs only 1,044 reais. Yet it contains twelve medium shirts for thirteen medium players, so it fails by exactly one player. An all-medium order costs 1,080 reais and buys much stronger protection against size reclassification. The conclusion is that total shirt count is not enough. Buyers must check cumulative size constraints, especially demand for the larger size, before comparing pack prices. This novel audit turns a routine school-level linear system into a checkable integer feasibility problem.
+\par\vspace{7pt}
+{\small\textbf{Keywords:} futsal shirts, sealed packs, one-way substitution, integer programming, size inventory, simultaneous equations}
+\end{tcolorbox}
+\vspace{6pt}
+\begin{tcolorbox}[colback=white,colframe=dgnavy!45,boxrule=0.5pt,arc=1.5mm,
+  left=10pt,right=10pt,top=7pt,bottom=7pt]
+\footnotesize\raggedright
+\textbf{Article identifiers}\\[2pt]
+Dragonfly code: \texttt{Dragonfly-AVOGzDfL9cks} (\url{https://andradepsa.github.io/dragonfly-mathematics/articles/futsal-shirts-sealed-pack-one-way-size-substitution-audit-mathematics/})\\[3pt]
+\textbf{Published:} 29 December 2026, 14:29 UTC (GMT)\\[3pt]
+\textbf{How to cite:} Twenty-Four Shirts, One Player Short: Sealed Packs and One-Way Size Substitution in a Futsal Order. Dragonfly Journal of Mathematics. Published 29 December 2026, 14:29 UTC (GMT). \texttt{Dragonfly-AVOGzDfL9cks}\\[3pt]
+\textbf{License:} CC BY 4.0 (\url{https://creativecommons.org/licenses/by/4.0/})
+\end{tcolorbox}
+
+\section{Introduction}
+A neighbourhood futsal team needs shirts before a weekend tournament. The coach has a list of twenty-three players. Ten players wear size P, the small size. Thirteen players wear size M, the medium size. A local supplier does not sell single shirts. Each sealed pack contains six shirts of the same size. The problem sounds like a simple exercise in simultaneous equations. It is not quite that simple. The question is which packs to buy at the lowest cost. A second question follows immediately. How can the buyer prove that no cheaper pack order works? The gap between those questions is where money is lost. Counting shirts is easy, but counting usable shirts is different. A medium shirt can be worn loosely by a small player. A small shirt cannot be stretched onto a medium player. Substitution therefore runs in one direction only. That asymmetry changes the feasible set. It also changes the cheapest order.
+
+The Brazilian national curriculum expects students to solve and formulate problems with simultaneous linear equations \cite{ref1}. A standard classroom version would name two unknown quantities. It might give the total number of shirts and the total price. Students would then solve for the number of shirts in each size. That exercise has value, but it hides three practical facts. First, packs force quantities to be multiples of six. Second, demand is a minimum, not an exact equality. Third, one size can cover demand for the other size. Once those facts enter, equations become inequalities. The unknowns also become integers. The problem moves from a two-by-two linear system to a small integer programme. Nothing about the arithmetic is advanced. The modelling step is the whole difficulty.
+
+Size substitution is a recognised issue in apparel inventory planning. Recent research on size substitution studies how customers move to adjacent sizes when their preferred size is unavailable \cite{ref2}. That retail setting differs from a team order in an important way. A shopper may accept a nearby size or may leave without buying. A futsal player, by contrast, must receive a shirt that fits. The coach cannot count a small shirt as cover for a medium player. Acceptance is therefore not a probability in this audit. It is a hard physical constraint. One-way substitution has also been studied in dynamic lot-size models, where one product may replace another in a specified direction \cite{ref3}. The present scenario is much smaller than those models. Its value lies in making the direction visible with numbers that anyone can recompute.
+
+The contribution of this article is a complete audit of one small order. It does not merely present an optimal answer. It shows why the obvious answer wastes money. It also shows why a cheaper-looking answer is infeasible. It prices the insurance offered by an all-medium order. It then tests how the answer moves when prices, pack sizes and demand change. This is a novel approach for a familiar school problem. The method can be checked on paper in a few minutes. No solver, simulation or private data set is required. Every input is declared as an invented composite. That declaration matters for honesty. The prices and squad sizes are teaching numbers, not observations from a real team. The conclusions are therefore conditional statements. If the inputs hold, the arithmetic conclusions follow exactly.
+
+Three candidate orders frame the whole analysis. Rounding each size separately gives two small packs and three medium packs. That order contains thirty shirts for twenty-three players. Using substitution gives one small pack and three medium packs. That order contains twenty-four shirts and one spare. Buying four medium packs also contains twenty-four shirts. It costs slightly more than the substitution order. A fourth order, two packs of each size, looks balanced and cheap. It is the trap in the story. Its total of twenty-four shirts seems sufficient. Its twelve medium shirts are not sufficient for thirteen medium players. One player would be left without a wearable shirt. The audit must catch that failure before price comparison begins.
+
+The rest of the article proceeds in a deliberate order. The theoretical background separates equations, inequalities and integrality. The approach states every composite input and every decision rule. The development enumerates the relevant pack combinations and proves optimality. Sensitivity checks then ask which conclusions survive changed inputs. The conclusion returns to the coach with a conditional recommendation. Throughout, costs are stated in Brazilian reais. The symbol R\$ is used where it aids reading. Percentages are computed from the stated totals. Readers can verify each percentage with one division.
+
+\section{Theoretical Background}
+Simultaneous linear equations answer an exact accounting question. If x small shirts and y medium shirts are bought, then x plus y equals the total. A price equation can then identify x and y from the total cost. That logic is sound when both totals are exact. It becomes incomplete when the buyer may purchase more than demand. In a pack order, surplus is normal rather than exceptional. The correct relations are therefore inequalities. Stock must be at least demand in every relevant size group. Equality appears only at an optimum by accident or by design. Treating a minimum as an equality can exclude the cheapest feasible order. It can also certify an order that merely matches a total.
+
+Integer restrictions add a second layer. Pack counts cannot be fractional. A plan requiring one and two-thirds small packs is not an order. It is a relaxation of the order problem. Integer programming studies optimisation under exactly such discrete restrictions \cite{ref4}. The theory of integer and combinatorial optimisation explains why rounding a relaxed solution needs care \cite{ref5}. Rounding every variable upward is safe for feasibility in many covering problems. Safety, however, is not the same as economy. In this scenario, rounding each size upward is the expensive naive policy. A smarter integer point uses substitution to avoid one whole pack. The saving is exactly the price of that avoided pack.
+
+Substitution models formalise the idea that one product can meet demand for another. Classic multiproduct inventory work allows substitution between products under stated cost conditions \cite{ref6}. The direction of substitution is decisive. Downward or upward substitution creates a hierarchy among products. Here the hierarchy is physical rather than commercial. Medium stock can flow down to small demand. Small stock cannot flow up to medium demand. This produces cumulative constraints. Total stock must cover total demand. Medium stock alone must cover medium demand. Those two constraints are also sufficient for two sizes. Assign medium shirts to medium players first. Then assign remaining shirts of either size to small players. If both constraints hold, that greedy assignment succeeds. If either constraint fails, no assignment can succeed.
+
+The same cumulative logic extends to more sizes. Suppose sizes are ordered from smallest to largest. For any threshold size, stock of that size or larger must cover demand of that size or larger. These are necessary conditions by counting. They are sufficient by assigning the largest demand first. This is the mathematical heart of the audit. It replaces a vague appeal to common sense with a checkable rule. Research on stocking prescribed sizes of an item, such as clothing, addresses allocation across size categories \cite{ref7}. The present problem is smaller and deterministic. Demand by size is assumed known at ordering time. Uncertainty enters later only through sensitivity scenarios.
+
+Inventory theory adds the distinction between stock bought and stock usable. A shirt in the wrong size is inventory, but it is not service. Inventory control models balance holding cost against shortage risk and service requirements \cite{ref8}. Production and inventory management likewise separates physical units from demand satisfaction \cite{ref9}. In the futsal order, seven surplus shirts under the naive policy look like protection. Some of that surplus is indeed usable. Two surplus small shirts, however, protect only small players. Five surplus medium shirts protect anyone. The composition of surplus matters as much as its size. A single spare medium shirt can be more valuable than several spare small shirts. That point is invisible in a total-count report.
+
+Lot sizing is the closest operations research relative of the pack problem. Lot-sizing models decide production or purchase quantities in batches rather than unit by unit \cite{ref10}. Mixed integer programming provides the standard modelling language for such batch decisions \cite{ref11}. A sealed pack is a fixed batch size. The buyer chooses the number of batches of each type. Setup costs are absent here, which simplifies the objective. Only pack prices enter the cost function. That simplicity is useful for teaching. It isolates the effect of batching and substitution. No forecasting model can obscure the feasibility argument.
+
+The linear relaxation gives a useful lower bound. Allow fractional packs for a moment. Medium packs must supply at least thirteen medium shirts. Small packs can supply the remaining ten shirts in fractional form. The relaxed optimum costs 1,005 reais, as computed later. No genuine pack order can cost less than that bound. The integer optimum costs 1,062 reais. The gap of 57 reais is the price of indivisibility. It is not evidence of buyer incompetence. Nor is it a reason to round each size separately. The gap measures what the pack format itself imposes. Comparing policies against the bound keeps the audit honest.
+
+Feasibility must precede optimality. A cheap infeasible order is not a saving. It is a failed order with a low invoice. This ordering of criteria sounds obvious. Yet total-count thinking reverses it in practice. A buyer sees twenty-four shirts for twenty-three players. The surplus of one shirt creates false confidence. Only the medium constraint reveals the shortage. The same error appears in larger systems with more size categories. Aggregate stock can look healthy while one segment starves. Cumulative constraints prevent that misreading. They force the buyer to inspect the hardest segment first.
+
+Fit quality is a real cost that the base model omits. Four small players wear loose medium shirts under the optimal pack order. Some players may dislike the loose fit. Others may not care during a neighbourhood tournament. The audit therefore treats fit as a sensitivity issue. A monetary penalty per loose shirt can be compared with alternative policies. That comparison is reported in the development section. It does not overturn the feasibility logic. It only changes which feasible policy a particular team prefers. Keeping hard constraints and soft preferences separate is essential. A preference can be priced. A physical impossibility cannot.
+
+\section{Approach}
+The approach uses a declared invented composite scenario. No real team, supplier or player was observed. The squad contains twenty-three players. Ten players need small shirts. Thirteen players need medium shirts. Each sealed pack contains six shirts of one size. A small pack costs 252 reais, or 42 reais per shirt. A medium pack costs 270 reais, or 45 reais per shirt. Single shirts are unavailable from the pack supplier in the base case. A medium shirt may be assigned to a small player. A small shirt may never be assigned to a medium player. The objective is to minimise purchase cost. Every player must receive one wearable shirt. No delivery fee, tax or discount applies in the base case. Those exclusions are stated so that later scenarios can relax them one at a time.
+
+Let a denote the number of small packs. Let b denote the number of medium packs. Both variables are nonnegative integers. Total stock is six times a plus b. Medium stock is six times b. Feasibility requires total stock of at least twenty-three. Feasibility also requires medium stock of at least thirteen. The cost is 252a plus 270b reais. This is the complete base model. It has two variables and two covering constraints. Its smallness is a virtue for audit purposes. Every candidate near the optimum can be listed explicitly. A reader need not trust a black-box solver.
+
+The first step is to compute benchmark policies. The exact-size benchmark ignores packs and substitution. It prices ten small and thirteen medium shirts individually. That benchmark is not purchasable from the pack supplier. It still shows the value of exact matching. The naive pack benchmark rounds each size upward separately. It uses no substitution at all. The substitution policy searches all feasible pack pairs. The all-medium policy buys only the larger size. Each benchmark answers a different question. Confusing those questions produces misleading savings claims. The development section therefore labels every comparison carefully.
+
+The second step is an enumeration proof. Any feasible order needs at least four packs. Three packs contain only eighteen shirts. Four-pack orders can be listed by the split between sizes. Their costs rise as medium packs replace small packs. Feasibility restricts which splits are allowed. Orders with five or more packs cost at least 1,260 reais. That lower bound already exceeds the best four-pack feasible cost. Optimality then follows without exhaustive search over large orders. This proof style is suitable for a classroom. It combines a counting bound with a short case list. It also shows why integer problems can sometimes be solved by hand.
+
+The third step applies sensitivity analysis. One input changes at a time. Pack prices move until the optimal policy switches. Pack size changes from six to four and then to twelve. Demand grows by one small player and by one medium player. A spare-shirt rule is added. Size reclassification is tested player by player. A second shirt per player is costed for laundry rotation. Finally, single-shirt availability is introduced as a channel change. Each scenario states whether the base recommendation survives. A conclusion that survives only at exact base prices is fragile. A conclusion with a wide safety margin is robust. The audit reports both kinds honestly.
+
+Selection criteria are fixed before results are interpreted. Feasibility is a hard criterion. Cost is the primary criterion among feasible orders. Spare composition is the secondary criterion. Robustness to reclassification is reported separately. Fit discomfort is treated as a priced preference. No hidden weighting combines these criteria into one score. That restraint matters because different teams value spares differently. A tournament team may prize a spare medium shirt. A training group may accept loose shirts without concern. The article supplies the trade-off numbers. It does not impose one team's preferences on another.
+
+Data sources for the method are the cited literature. Size substitution research motivates the adjacent-size mechanism \cite{ref2}. One-way substitution models motivate the direction restriction \cite{ref3}. Integer programming references justify the discrete formulation \cite{ref4}\cite{ref5}. Lot-sizing references justify the batch interpretation \cite{ref10}. Downward substitution research supports the cumulative constraint view \cite{ref12}. A Brazilian lot-sizing study shows the same modelling family in a national journal context \cite{ref13}. The curriculum reference anchors the school-level entry point \cite{ref1}. No source supplies the composite prices or squad sizes. Those numbers are invented for this audit and declared as such.
+
+Inclusion and exclusion rules keep the model transparent. Included costs are pack prices only. Excluded items are delivery, printing of numbers, taxes and returns. Excluded benefits are resale of surplus shirts and sharing with another team. Those exclusions could matter in a real purchase. A resale market for surplus medium shirts would change effective cost. Number printing might make loose assignment harder to rearrange. The base model excludes them to isolate pack arithmetic. Sensitivity discussion notes where they would enter. A real buyer should add them before signing an order. The audit is a decision check, not a purchase order.
+
+Recomputation is straightforward. Every total can be derived from a and b. Every percentage uses a named denominator. Table 1 lists the composite inputs. Table 2 lists the decisive pack combinations. Equations collect the main identities in one place. A reader who distrusts a claim can recompute it in seconds. That reproducibility is part of the contribution. Small models should be fully checkable. Large models need software, but their constraint logic should remain visible.
+
+\section{Development and Discussion}
+Start with the exact-size benchmark. Ten small shirts at 44 reais each would cost 440 reais. Thirteen medium shirts at 47 reais each would cost 611 reais. The exact total is therefore 1,051 reais. Those single-shirt prices are only a benchmark in the base case. The pack supplier does not sell singles. Still, the benchmark is informative. Perfect size matching with no spare costs 1,051 reais. Any pack policy must be judged against that ideal carefully. A pack policy also buys at least one spare shirt. Part of its extra cost purchases insurance, not waste.
+
+The naive pack policy rounds each size separately. Ten small players require two small packs. Thirteen medium players require three medium packs. The order contains twelve small and eighteen medium shirts. Total stock is thirty shirts for twenty-three players. Cost is two times 252 plus three times 270. That equals 504 plus 810, or 1,314 reais. Surplus is seven shirts. Two surplus shirts are small and five are medium. Cost per player is 57.13 reais. Cost per shirt bought is 43.80 reais. The second figure looks efficient. The first figure reveals the waste. Buying cheap units that nobody needs is not economy.
+
+Substitution changes the search completely. Medium stock must reach at least thirteen shirts. Two medium packs supply only twelve medium shirts. Therefore b must be at least three. Total stock must reach at least twenty-three shirts. Therefore a plus b must be at least four. The cheapest pair satisfying both conditions is a equals one and b equals three. Cost is 252 plus 810, or 1,062 reais. Stock is six small and eighteen medium shirts. Assign thirteen medium shirts to medium players. Assign six small shirts to six small players. Assign four medium shirts loosely to the remaining small players. One medium shirt remains as a spare. Every player is covered. Utilisation is twenty-three divided by twenty-four, or 95.8 percent.
+
+The saving against the naive policy is 252 reais. That is exactly the price of one small pack. Substitution allows the team to drop that pack entirely. The percentage saving is 252 divided by 1,314. That equals 19.2 percent of the naive cost. Cost per player falls to 46.17 reais. The reduction is 10.96 reais per player. For a neighbourhood team collecting contributions, that difference matters. It could fund transport, water or a replacement ball. The saving does not come from negotiating a lower price. It comes from refusing to buy a pack that substitution makes unnecessary.
+
+Now consider the trap order of two packs of each size. Stock is twelve small and twelve medium shirts. Total stock is twenty-four shirts. Cost is 504 plus 540, or 1,044 reais. That is 18 reais cheaper than the feasible optimum. It also appears balanced between sizes. Yet medium stock is twelve, below the required thirteen. One medium player has no wearable shirt. The surplus small shirt cannot help that player. Total-count auditing would approve this order. Cumulative-constraint auditing rejects it immediately. This single example justifies the whole method. A spreadsheet that checks only totals would make exactly this mistake.
+
+Optimality is easy to prove. Three packs hold eighteen shirts, below total demand. So at least four packs are necessary. With four packs, possible splits run from four small to four medium. Costs are 1,008, 1,026, 1,044, 1,062 and 1,080 reais. Feasibility requires at least three medium packs. Only the last two splits qualify. The cheaper qualifying split costs 1,062 reais. Five packs cost at least five times 252, or 1,260 reais. No larger order can beat the four-pack optimum. The proof is complete. It uses no software and no approximation.
+
+The all-medium order deserves separate attention. Four medium packs cost 1,080 reais. The premium over the optimum is only 18 reais. That is 1.7 percent of the optimal cost. In return, medium stock rises from eighteen to twenty-four. Every player can wear any shirt in the box. Assignment becomes trivial on match day. Reclassification risk also falls sharply. Suppose k small players are remeasured as medium. The optimal order tolerates k up to five. Medium demand then reaches eighteen, exactly the medium stock. At k equals six, medium demand reaches nineteen. The optimal order fails. The all-medium order tolerates all ten small players growing into medium. For 18 reais, that insurance may be cheap. A young squad still growing should consider it seriously.
+
+The linear relaxation bound puts the optimum in context. Fractional packs would set b equal to thirteen sixths. That supplies exactly thirteen medium shirts. Fractional small packs would supply the remaining ten shirts. Relaxed cost is 420 plus 585, or 1,005 reais. The integer optimum exceeds the bound by 57 reais. That gap is 5.7 percent of the bound. It reflects indivisible packs, not poor buying. The naive policy exceeds the bound by 309 reais. Most of that excess is avoidable. Separating unavoidable batching cost from avoidable policy waste is a key audit result. Without the bound, a buyer might blame packs for the whole difference.
+
+A spare-shirt rule changes the answer abruptly. Suppose the team requires at least two spare shirts. Total stock must then reach twenty-five. Four packs supply only twenty-four shirts. A fifth pack becomes necessary under pack-only buying. The cheapest feasible five-pack order is two small and three medium packs. Its cost is 1,314 reais, the naive total again. The jump from the base optimum is 252 reais. That is a 23.7 percent increase for one extra spare. The discontinuity is typical of batch decisions. Small rule changes can force a whole additional batch. Teams should therefore state spare policy before ordering. Discovering the rule after purchase is expensive.
+
+Price sensitivity shows a clear switching threshold. Compare one small plus three medium packs with four medium packs. The cost difference equals the small pack price minus the medium pack price. At base prices, that difference is negative 18 reais. The mixed order wins. If the small pack price rises above 270 reais, the all-medium order wins. That requires an increase of more than 18 reais. The increase is more than 7.1 percent of 252 reais. Symmetrically, if the medium pack price falls below 252 reais, all-medium wins. Small price movements therefore matter. The recommendation is not robust to large relative price changes. It is robust to equal percentage inflation in both pack prices. Equal inflation preserves the ordering of policies.
+
+Pack size sensitivity is equally instructive. Suppose packs contained four shirts at the same per-shirt prices. A small pack would cost 168 reais. A medium pack would cost 180 reais. Two small and four medium packs would supply twenty-four shirts. Medium stock would be sixteen, above thirteen. Cost would be 336 plus 720, or 1,056 reais. Smaller packs save only 6 reais here. Suppose instead that packs contained twelve shirts. A small pack would cost 504 reais. A medium pack would cost 540 reais. Two medium packs would supply twenty-four medium shirts. Cost would be 1,080 reais. The all-medium policy would become optimal. Larger batches strengthen the case for buying only the flexible size. Batch size and substitution interact; neither should be audited alone.
+
+Demand growth has asymmetric effects. Add one small player, making eleven small and thirteen medium. The base optimum still works. Total demand becomes twenty-four, exactly the stock. The spare disappears, but cost does not rise. Add one medium player instead, making ten small and fourteen medium. The base optimum still works. Medium stock of eighteen covers fourteen medium players. Four medium shirts remain for small players or spare use. Growth is free until a constraint binds. The binding constraint is total stock in the first case. Medium stock has more slack in the second case. Knowing which constraint binds tells the coach where growth hurts.
+
+A second shirt per player doubles demand. Twenty small and twenty-six medium shirts are required. Naive rounding buys four small and five medium packs. Cost is 1,008 plus 1,350, or 2,358 reais. Substitution buys three small and five medium packs. Stock is eighteen small and thirty medium shirts. Total stock is forty-eight for forty-six required shirts. Cost is 756 plus 1,350, or 2,106 reais. The saving is again 252 reais. As a percentage, it falls to 10.7 percent. The absolute saving stays constant because one small pack is dropped. Scale does not multiply the substitution benefit automatically. Each dropped pack must be justified by cumulative constraints.
+
+Channel change can overturn the pack optimum. Suppose a local shop sells single shirts at the benchmark prices. Hybrid buying then becomes possible. Two medium packs plus eleven single shirts can cover demand. Buy one medium single and ten small singles. Cost is 540 plus 47 plus 440, or 1,027 reais. That beats the pack-only optimum by 35 reais. Exact single buying costs 1,051 reais with no spare. The hybrid buys no spare either. Its advantage comes from mixing batch discount with exact top-up. A buyer with access to both channels should solve the hybrid problem. The pack-only recommendation is conditional on the channel restriction. Audits must state that restriction loudly.
+
+Budget caps reveal another practical difference. Suppose the team has 1,100 reais available. The naive order exceeds the budget by 214 reais. The substitution optimum fits with 38 reais to spare. The all-medium order fits with 20 reais to spare. Feasibility under a budget is therefore policy-dependent. A team that assumes naive rounding might cancel the purchase. The same team can afford shirts under substitution. This is not a minor accounting refinement. It determines whether the team plays in matching shirts at all. Small modelling errors have visible consequences at small budgets.
+
+Fit discomfort can be priced without breaking the model. Four small players wear loose medium shirts under the optimum. Let v be the monetary value of avoiding one loose shirt. The optimum carries a discomfort cost of 4v. Exact single buying, if available, carries no discomfort cost. Exact buying costs 1,051 reais and provides no spare. The pack optimum costs 1,062 reais plus 4v, with one spare. If the spare is valued at s reais, compare 1,062 plus 4v minus s with 1,051. The pack order wins only when s exceeds 11 plus 4v. That inequality makes the trade-off explicit. Players who hate loose shirts raise v. A team expecting damage raises s. Neither value is known from arithmetic alone. The audit supplies the threshold; the team supplies the judgement.
+
+Fairness inside the squad also deserves a sentence. Four small players receive loose shirts while six receive exact fits. Rotation across matches can share the inconvenience. Number printing would complicate rotation. Unnumbered shirts make rotation easy. The cheapest order may therefore create a small fairness task. That task is manageable if named in advance. It becomes a grievance if discovered on match day. Operations decisions often create such secondary duties. A good audit lists them rather than hiding them.
+
+The general rule travels beyond futsal. Any ordered size system has cumulative constraints. Shoes, gloves, helmets and uniforms share the same structure. Larger sizes often substitute downward with some discomfort. Smaller sizes rarely substitute upward at all. Buyers should check demand from the largest size downward. Each cumulative segment must have enough stock. Only after those checks should price optimisation begin. Recent downward substitution research reaches similar structural conclusions in richer inventory settings \cite{ref12}. Size substitution research likewise warns that adjacent sizes cannot be treated as independent stock pools \cite{ref2}. One-way lot-size models make the same directional restriction explicit in batch decisions \cite{ref3}. The classroom version strips away uncertainty to expose the skeleton. That skeleton remains visible inside the richer models.
+
+Limitations are clear. Demand by size is treated as known. Prices are fixed and identical for every buyer. Returns and exchanges are excluded. Shirt quality and durability are assumed equal. The discomfort of loose fit is priced only in sensitivity form. A real supplier might allow mixed packs or exchanges. Those options would change the feasible set. The method would still apply after restating constraints. What must not change is the order of checks. Feasibility by cumulative size comes first. Cost comparison comes second. Preference pricing comes third.
+
+\section{Conclusion}
+The objective was to audit a sealed-pack futsal shirt order. The method used simultaneous equations as a starting point, then added integer pack counts and one-way size substitution. Results show a clear ranking of policies. Naive rounding by size costs 1,314 reais and buys thirty shirts. The cheapest feasible order costs 1,062 reais and buys twenty-four shirts. It uses one small pack and three medium packs. Four small players wear loose medium shirts. One medium shirt remains as a spare. The saving is 252 reais, or 19.2 percent of the naive cost. That saving equals exactly one avoided small pack.
+
+The central warning concerns total counts. Two packs of each size cost 1,044 reais and supply twenty-four shirts. That order still fails. Twelve medium shirts cannot cover thirteen medium players. Total stock is necessary but not sufficient. Cumulative size constraints must be checked from the largest size downward. Medium stock must cover medium demand before prices are compared. This conclusion is the main contribution of the audit. It converts a routine linear-system exercise into a feasibility discipline.
+
+The all-medium order is a serious alternative, not a wasteful one. It costs 1,080 reais, only 18 reais above the optimum. It tolerates complete reclassification of small players into medium. It also simplifies match-day assignment. A growing youth squad may rationally pay that premium. A stable adult squad may prefer the cheaper mixed order. Arithmetic identifies the premium. Judgement decides whether the insurance is worth buying. That separation between calculation and judgement is deliberate.
+
+Sensitivity results mark the boundaries of the recommendation. A two-spare rule forces a fifth pack under pack-only buying. Cost then jumps to 1,314 reais. Relative pack-price changes above 18 reais can switch the optimum. Larger packs favour buying only medium shirts. Access to single shirts creates a cheaper hybrid order at 1,027 reais. Each boundary is stated as a number, not as a vague caution. Buyers can test their own situation against those thresholds.
+
+For teaching, the scenario connects curriculum equations to integer feasibility. Students first solve the exact system. They then discover why packs and substitution change the problem. Enumeration proves optimality without advanced software. The trap order provides a memorable counterexample to total-count thinking. That sequence respects both mathematical rigour and practical sense. It also shows that modelling choices, not arithmetic speed, drive the answer.
+
+The final recommendation is conditional. If only sealed packs are available, buy one small pack and three medium packs. If size growth is likely, pay 18 reais more for four medium packs. If single shirts are available, re-solve the hybrid problem before buying. In every channel, check cumulative size constraints first. Twenty-four shirts are not enough if the wrong twelve are medium. One player short is still short.
+
+A short checklist summarises the audit for any buyer. First, list demand by size from largest to smallest. Second, compute cumulative demand for each size threshold. Third, require stock at or above each threshold to meet that demand. Fourth, enumerate pack combinations that satisfy every cumulative constraint. Fifth, compare cost only among feasible combinations. Sixth, price the spare composition and reclassification insurance separately. Seventh, test price, pack-size and channel changes before ordering. That sequence takes minutes for two sizes. It scales to more sizes with the same cumulative logic. It also prevents the most expensive error in this scenario. That error is not overpaying by a few reais. It is arriving with twenty-four shirts and one player unable to play.
+
+The numbers also warn against false precision. The optimum is exact only inside the stated composite model. Real prices may include delivery or printing. Real players may exchange sizes before the tournament. Real suppliers may open packs for a fee. Each change alters constraints or costs. None of them removes the cumulative feasibility check. That check is the durable part of the analysis. Prices will change next season. The direction of substitution will not. A medium shirt will still fit a small player loosely. A small shirt will still fail a medium player. Building the order around that physical fact is the whole lesson.
+
+\begin{table}[htbp]\centering\small\setlength{\tabcolsep}{4pt}\caption{Declared invented composite futsal shirt order inputs. Source: Invented composite teaching scenario stated in this article.}\begin{tabularx}{\linewidth}{>{\hsize=1.178\hsize\raggedright\arraybackslash}X>{\hsize=0.852\hsize\raggedright\arraybackslash}X>{\hsize=0.956\hsize\raggedright\arraybackslash}X>{\hsize=1.014\hsize\raggedright\arraybackslash}X}\toprule Input & Small size P & Medium size M & Rule \\ Players needing size & 10 & 13 & 23 players in total \\ Shirts per sealed pack & 6 & 6 & One size per pack \\ Pack price in reais & 252 & 270 & 42 and 45 reais per shirt \\ Benchmark single price in reais & 44 & 47 & Not sold by pack supplier \\ Substitution allowed & Cannot serve medium & Can serve small loosely & One-way substitution only \\ \bottomrule\end{tabularx}\end{table}
+\begin{table}[htbp]\centering\small\setlength{\tabcolsep}{4pt}\caption{Decisive pack combinations for ten small and thirteen medium players. Source: Calculations from the declared invented composite inputs in this article.}\begin{tabularx}{\linewidth}{>{\hsize=1.079\hsize\raggedright\arraybackslash}X>{\hsize=0.882\hsize\raggedright\arraybackslash}X>{\hsize=0.882\hsize\raggedright\arraybackslash}X>{\hsize=0.882\hsize\raggedright\arraybackslash}X>{\hsize=1.275\hsize\raggedright\arraybackslash}X}\toprule Pack combination & Total shirts & Medium shirts & Cost in reais & Feasible \\ 2 small and 3 medium packs & 30 & 18 & 1314 & Yes, naive rounding \\ 1 small and 3 medium packs & 24 & 18 & 1062 & Yes, cheapest feasible \\ 0 small and 4 medium packs & 24 & 24 & 1080 & Yes, all-medium insurance \\ 2 small and 2 medium packs & 24 & 12 & 1044 & No, one medium player short \\ 3 small and 1 medium pack & 24 & 6 & 1026 & No, seven medium players short \\ 4 small and 0 medium packs & 24 & 0 & 1008 & No, thirteen medium players short \\ \bottomrule\end{tabularx}\end{table}
+\begin{equation}6a + 6b >= 23 and 6b >= 13, with a and b nonnegative integers\end{equation}
+\begin{equation}cost(a,b) = 252a + 270b reais; cost(1,3) = 252 + 810 = 1062 reais\end{equation}
+\begin{equation}naive cost = 2(252) + 3(270) = 1314 reais; saving = 1314 - 1062 = 252 reais\end{equation}
+\begin{equation}trap order: 6(2) = 12 medium shirts < 13 medium players, although 6(2+2) = 24 shirts\end{equation}
+\begin{equation}linear relaxation bound = (10/6)(252) + (13/6)(270) = 420 + 585 = 1005 reais\end{equation}
+\begin{equation}all-medium premium = 4(270) - 1062 = 18 reais; switch when small pack price exceeds 270 reais\end{equation}
+\begin{equation}exact-size benchmark = 10(44) + 13(47) = 440 + 611 = 1051 reais\end{equation}
+
+\section*{Declarations}
+\addcontentsline{toc}{section}{Declarations}
+\paragraph{Ethics} No human participants, animals or personal data were involved; the team, supplier, players, prices and pack sizes are a declared invented composite teaching scenario created for this analysis.
+\paragraph{Funding} No external funding was received for this article.
+\paragraph{Conflict of Interest} The author declares no conflict of interest.
+\paragraph{Data Availability} All composite inputs, tables, equations and recomputations are stated in full in the article; cited sources are publicly available.
+\paragraph{Author Contributions} The author conceived the analysis, performed all calculations, wrote the article and approved the final version.
+\paragraph{License} This article is published under the CC BY 4.0 license.
+
+\small\raggedright
+\renewcommand{\refname}{References}
+\begin{thebibliography}{99}
+\setlength{\itemsep}{3pt}\setlength{\parskip}{0pt}
+\bibitem{ref1} Brasil. Ministério da Educação (2018). Base Nacional Comum Curricular. \textit{Ministério da Educação}. \url{https://www.gov.br/mec/}
+\bibitem{ref2} Akchen, Y.-C.; Caro, F. (2026). On Size Substitution and Its Role in Assortment and Inventory Planning. \textit{Manufacturing \& Service Operations Management}. \url{https://doi.org/10.1287/msom.2023.0674}
+\bibitem{ref3} Hsu, V. N.; Li, C.-L.; Xiao, W.-Q. (2005). Dynamic Lot Size Problems with One-Way Product Substitution. \textit{IIE Transactions}. \url{https://doi.org/10.1080/07408170590899607}
+\bibitem{ref4} Wolsey, L. A. (2020). Integer Programming. \textit{Wiley}. \url{https://www.wiley.com/en-us/Integer+Programming%2C+2nd+Edition-p-9781119606536}
+\bibitem{ref5} Nemhauser, G. L.; Wolsey, L. A. (1988). Integer and Combinatorial Optimization. \textit{Wiley}. \url{https://doi.org/10.1002/9781118627372}
+\bibitem{ref6} Bassok, Y.; Anupindi, R.; Akella, R. (1999). Single-Period Multiproduct Inventory Models with Substitution. \textit{Operations Research}. \url{https://doi.org/10.1287/opre.47.4.632}
+\bibitem{ref7} Silver, E. A.; Kelle, P. (1989). Stocking of Prescribed Sizes of an Item. \textit{Journal of the Operational Research Society}. \url{https://doi.org/10.1057/jors.1989.123}
+\bibitem{ref8} Axsäter, S. (2015). Inventory Control. \textit{Springer}. \url{https://doi.org/10.1007/978-3-319-15729-0}
+\bibitem{ref9} Silver, E. A.; Pyke, D. F.; Thomas, D. J. (2017). Inventory and Production Management in Supply Chains. \textit{CRC Press}. \url{https://doi.org/10.1201/9781315374406}
+\bibitem{ref10} Jans, R.; Degraeve, Z. (2008). Modeling Industrial Lot Sizing Problems: A Review. \textit{International Journal of Production Research}. \url{https://doi.org/10.1080/00207540600902262}
+\bibitem{ref11} Pochet, Y.; Wolsey, L. A. (2006). Production Planning by Mixed Integer Programming. \textit{Springer}. \url{https://doi.org/10.1007/0-387-33477-7}
+\bibitem{ref12} Tseytlin, Y.; Heese, H. S. (2023). Inventory Allocation with Full Downward Substitution and Monotone Cost Differences. \textit{European Journal of Operational Research}. \url{https://doi.org/10.1016/j.ejor.2022.08.027}
+\bibitem{ref13} Villas Boas, B. E.; Camargo, V. C. B.; Morabito, R. (2021). Modeling and MIP-Heuristics for the General Lotsizing and Scheduling Problem with Process Configuration Selection. \textit{Pesquisa Operacional}. \url{https://doi.org/10.1590/0101-7438.2021.041s1.00200000}
+\end{thebibliography}
+\end{document}
