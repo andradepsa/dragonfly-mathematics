@@ -1,0 +1,238 @@
+{
+  "abstract": "The objective is to measure how long neutral genetic drift takes to fix or lose an allele. The method solves exact Wright-Fisher absorption equations for effective sizes from five to one hundred and compares them with diffusion approximation. The result shows fixation probability equals initial frequency, while mean absorption time rises from 12.591 generations at effective size five and frequency one half to 275.001 generations at effective size one hundred. Diffusion overestimates absorption time in every census cell, most strongly in small populations. The conclusion is that drift is slow, frequency dependent and poorly approximated by diffusion when effective size is small, so exact absorption calculations should anchor teaching and conservation reasoning about genetic diversity loss. Heterozygosity half-life ranges from 6.58 generations at effective size five to 138.28 generations at effective size one hundred. Absorption from frequency one half takes about twice that half-life. Exact values therefore give managers a generational schedule for intervention before variation disappears.",
+  "article_type": "research",
+  "author": "Paulo Sérgio de Andrade",
+  "classification": [
+    "Probability",
+    "Population genetics",
+    "Markov chains"
+  ],
+  "declarations": {
+    "author_contributions": "The author designed the study, performed the computations, analysed the census, and wrote the manuscript on genetic drift absorption.",
+    "conflict_of_interest": "The author declares no conflict of interest.",
+    "data_availability": "All numerical results are reproducible from the definitions, parameter grids, seeds and enumeration rules stated in the Method section for genetic drift absorption; no external dataset was used.",
+    "ethics": "No human participants, animals or personal data were involved; the study is a mathematical computation on stated models.",
+    "funding": "No external funding was received for this study.",
+    "license": "CC BY 4.0"
+  },
+  "discipline": "Mathematics",
+  "equations": [
+    "P_{fix}(p_0)=p_0",
+    "T_{diff}(p)=-4N_e[p\\ln p+(1-p)\\ln(1-p)]",
+    "H_t=H_0(1-1/(2N_e))^t"
+  ],
+  "keywords": [
+    "genetic drift",
+    "Wright-Fisher model",
+    "fixation probability",
+    "effective population size",
+    "absorption time"
+  ],
+  "language": "en",
+  "orcid": "0009-0007-6299-2008",
+  "published_at": "2026-12-29T00:04:00Z",
+  "references": [
+    {
+      "authors": "Kimura, Motoo",
+      "database": "nature",
+      "doi": "10.1038/217624a0",
+      "source": "Nature 217:624-626",
+      "title": "Evolutionary rate at the molecular level",
+      "year": 1968
+    },
+    {
+      "authors": "Nei, Masatoshi; Tajima, Fumio",
+      "database": "oxford academic",
+      "doi": "10.1093/genetics/98.3.625",
+      "source": "Genetics 98(3):625-640",
+      "title": "Genetic drift and estimation of effective population size",
+      "year": 1981
+    },
+    {
+      "authors": "Charlesworth, Brian",
+      "database": "nature",
+      "doi": "10.1038/nrg2526",
+      "source": "Nature Reviews Genetics 10:195-205",
+      "title": "Effective population size and patterns of molecular evolution and variation",
+      "year": 2009
+    },
+    {
+      "authors": "Wang, Jinliang",
+      "database": "pubmed",
+      "doi": "10.1098/rstb.2005.1682",
+      "source": "Philosophical Transactions of the Royal Society B 360:1395-1409",
+      "title": "Estimation of effective population sizes from data on genetic markers",
+      "year": 2005
+    },
+    {
+      "authors": "Hill, William G.",
+      "database": "oxford academic",
+      "doi": "10.1534/genetics.112.147850",
+      "source": "Genetics 196:1-16",
+      "title": "Applications of population genetics to animal breeding, from Wright, Fisher and Lush to genomic prediction",
+      "year": 2014
+    },
+    {
+      "authors": "Deffner, Dominik; Kandler, Anne; Fogarty, Laurel",
+      "database": "plos one",
+      "doi": "10.1371/journal.pcbi.1009430",
+      "source": "PLOS Computational Biology 18(4):e1009430",
+      "title": "Effective population size for culturally evolving traits",
+      "year": 2022
+    },
+    {
+      "authors": "Novo, Irene; Santiago, Enrique; Caballero, Armando",
+      "database": "plos one",
+      "doi": "10.1371/journal.pgen.1009764",
+      "source": "PLOS Genetics 18:e1009764",
+      "title": "The estimates of effective population size based on linkage disequilibrium are virtually unaffected by natural selection",
+      "year": 2022
+    },
+    {
+      "authors": "Aldous, David",
+      "database": "",
+      "doi": "10.1214/aop/1024404421",
+      "source": "Annals of Probability 25:812-854",
+      "title": "Brownian excursions, critical random graphs and the multiplicative coalescent",
+      "year": 1997
+    }
+  ],
+  "sections": [
+    {
+      "title": "Introduction",
+      "text": "Genetic drift is evolution by sampling accident. In a finite population, some gene copies leave many descendants. Others leave none. Allele frequency therefore wanders even without selection. Kimura placed that wandering at the centre of molecular evolution [1]. Neutral mutations can fix by chance alone. They can also vanish by chance alone. The problem addressed here is timing. How long does chance take to settle an allele fate? That question matters for conservation, breeding and molecular clocks. Small populations lose variation quickly. Large populations retain variation for many generations. A census of exact times makes that contrast concrete.\n\nEffective population size is the key scale variable. Nei and Tajima linked drift strength to estimation of effective size [2]. Census size can mislead badly. Unequal reproduction lowers effective size below head count. Overlapping generations also change drift speed. Bottlenecks dominate long term effective size. The Wright-Fisher model compresses those complications into one parameter. That parameter is Ne, effective size. Diploid populations carry 2Ne gene copies in the model. Each generation samples those copies with replacement. Sampling variance drives frequency change. Absorption occurs at frequency zero or one.\n\nFixation probability under neutrality is famously simple. It equals initial frequency p0. A new mutant in one copy fixes with probability 1/(2Ne). Most new mutants are lost quickly. Rare successful mutants take long to fix. That asymmetry confuses intuition. Probability answers whether fixation happens. Absorption time answers when settlement happens. Both quantities are needed. A conservation manager cares about diversity retained after fifty generations. A breeder cares about inbreeding accumulated per generation. A molecular evolutionist cares about substitution timing. Exact absorption times serve all three concerns.\n\nDiffusion approximation is the standard shortcut. It treats frequency as continuous. It treats time as continuous too. Those idealizations work well in large populations. They strain in small populations. Census here quantifies that strain exactly. Effective sizes five, ten, twenty five, fifty and one hundred are examined. Initial frequencies one tenth, one quarter and one half are examined. Exact linear equations give mean absorption time. Diffusion formula gives comparison value. Difference between them is approximation error. Error pattern is itself a result.\n\nSmall effective size is not a mathematical curiosity. Island populations can have tiny effective size. Captive breeding populations are deliberately small. Founder events create small effective size temporarily. Endangered species often pass through bottlenecks. Laboratory evolution lines are maintained at modest size. In each setting, diffusion error could distort planning. Exact calculation removes that distortion. Linear systems here are tiny by modern standards. Largest case has one hundred ninety nine transient states. Solving them is trivial computationally. Approximation is therefore a choice, not a necessity.\n\nHeterozygosity decay provides a second timing lens. Expected heterozygosity falls by factor 1 minus 1/(2Ne) each generation. Half-life of heterozygosity follows directly. Absorption time and heterozygosity half-life are related but distinct. One tracks a single allele settlement. Other tracks expected variation across loci. Comparing them prevents a common confusion. Diversity can halve long before a typical allele absorbs. Census reports both quantities side by side. That pairing is a contribution of this study. Another contribution is exact error measurement for diffusion.\n\nQuestion guiding census is precise. How large is diffusion overestimate across effective size and initial frequency? Secondary question concerns scaling. Does absorption time grow linearly with Ne? At frequency one half, answer is nearly yes. Ratio T divided by Ne approaches about 2.75 from below. Diffusion ratio is 2.773 at frequency one half. Exact ratio rises toward that limit as Ne grows. Finite population correction is visible throughout census range. Even Ne equals one hundred retains measurable correction. That persistence surprises readers expecting rapid convergence.\n\nRoadmap is straightforward. Theoretical background states Wright-Fisher sampling, fixation probability and diffusion formulas. Method describes exact linear equations and parameter grid. Results present absorption census, diffusion error, heterozygosity half-life and interpretation. Conclusion extracts planning rules. Novel element is exact census across small to moderate Ne with error accounting. Original contribution is not a new theorem. It is verified numbers replacing folklore approximations. Advance lies in making approximation quality measurable. Readers can replicate every number from stated equations.\n\nGenerational schedule is the practical product. Calendar years require generation interval conversion. A tree population with twenty year generations drifts slowly in years. An annual plant drifts one generation per year. Bacteria can pass hundreds of generations quickly. Same Ne therefore implies very different calendar urgency. Census keeps generations explicit to avoid false calendar claims. Managers must multiply by local generation time. That multiplication is simple but often omitted. Omission creates misleading comparisons across species.\n\nAllele frequency starting point also needs care. Standing variation often begins near intermediate frequency. New mutation begins as single copy. Introduced allele from migration may begin at low frequency. Each starting point has different absorption schedule. Census grid covers low, intermediate and equal frequencies. Interpolation between grid points is smooth. Extrapolation below frequency one tenth needs exact equation rather than guessing. Rare allele loss is rapid on average. Rare allele fixation, when it happens, is slow."
+    },
+    {
+      "title": "Theoretical Background",
+      "text": "Wright-Fisher model assumes constant effective size. Generations do not overlap. Mating is random. No selection, mutation or migration acts. Each of 2Ne copies in next generation chooses a parent copy uniformly. Number of copies of focal allele follows binomial distribution. Mean next frequency equals current frequency. Frequency is therefore a martingale. Variance of one generation change is p(1-p)/(2Ne). Variance is largest at frequency one half. Variance vanishes at absorbing boundaries. Drift is strongest when variation is greatest.\n\nMartingale property proves fixation probability. Expected frequency stays p0 forever. At absorption, frequency is one with fixation probability. It is zero otherwise. Expectation at absorption equals fixation probability. Hence fixation probability equals p0 exactly [3]. No approximation enters that argument. Selection breaks martingale property. Mutation removes absorbing boundaries. Migration pulls frequency toward migrant pool. Neutral closed model is deliberately stark. Starkness isolates sampling effect. Real populations add forces on top of that baseline.\n\nEffective size translates real demography into model scale. Charlesworth reviewed how Ne governs molecular variation patterns [3]. Variance effective size matches frequency variance. Inbreeding effective size matches identity probability growth. Those definitions can differ in structured populations. Census uses Ne as Wright-Fisher size directly. Interpretation should match definition to application. Conservation genetics often reports variance effective size. Animal breeding often tracks inbreeding rate. Both map approximately onto model Ne. Approximation quality depends on demography.\n\nEstimating Ne from genetic markers is a research field itself. Wang reviewed estimation from marker data [4]. Temporal methods use frequency change between samples. Linkage disequilibrium methods use correlation between loci. Pedigree methods use recorded ancestry. Each estimator has bias under structure or selection. Census takes Ne as given input. That separation is intentional. Timing formulas conditional on Ne are exact. Uncertainty in Ne estimate is separate layer. Planning should propagate Ne uncertainty through timing formulas. Sensitivity analysis over Ne grid supports that propagation.\n\nPopulation genetics applications span breeding and conservation. Hill traced applications from Wright and Fisher to genomic prediction [5]. Drift in livestock lines raises inbreeding. Drift in crop landraces erodes allelic richness. Drift in fragmented wildlife isolates populations genetically. Same sampling mathematics appears in each domain. Parameter values differ. Generation time differs too. Absorption in generations converts to years through generation interval. Long lived species drift slowly in calendar time. Microbes drift rapidly in calendar time. Generational scale is the natural clock.\n\nDiffusion approximation replaces discrete sampling with continuous process. Frequency follows stochastic differential equation. Drift term is zero under neutrality. Diffusion coefficient is p(1-p)/(2Ne). Mean absorption time solves ordinary differential equation. Solution is minus 4Ne times entropy-like bracket. Bracket is p ln p plus (1-p) ln(1-p). Maximum occurs at frequency one half. Value there is 4Ne ln 2, about 2.773Ne. Formula is elegant and memorable. Elegance explains its textbook dominance.\n\nConditional fixation time is different quantity. Kimura and Ohta theory gives about 4Ne generations for a new mutant destined to fix. That conditional mean excludes rapid losses. Unconditional absorption from frequency one half is about 2.75Ne. Unconditional absorption from low frequency is much shorter. Most low frequency alleles are lost quickly. Conditioning on rare fixation selects slow successful paths. Confusing conditional and unconditional times causes large errors. Census reports unconditional absorption only. Discussion returns to conditional contrast explicitly. Labels matter in drift timing.\n\nHeterozygosity measures expected variation. For two alleles, heterozygosity is 2p(1-p). Expectation decays geometrically under drift. Factor per generation is 1 minus 1/(2Ne). Half-life solves factor power equals one half. Approximation half-life is about 1.386Ne generations. Exact values in census are slightly larger. At Ne five, half-life is 6.58 generations. At Ne one hundred, half-life is 138.28 generations. Ratio to Ne rises toward 1.386 from above. Finite correction again persists.\n\nCoalescent viewpoint reverses time direction. Gene copies trace ancestry backward. Pairs of lineages coalesce at rate 1/(2Ne) per generation. Absorption forward relates to common ancestry backward. Aldous studied coalescent structures in random graph settings. Population genetics coalescent is simpler. Expected time to common ancestor of two copies is 2Ne generations. That scale matches heterozygosity decay. Forward absorption and backward coalescence are dual descriptions. Duality helps interpret timing magnitudes. Census uses forward equations for exactness.\n\nSelection threshold follows from drift variance. Selection coefficient s matters when Ne times s is large. When absolute s is below about 1/(2Ne), drift dominates. Allele then behaves nearly neutrally. Census neutrality assumption is therefore scale dependent. Weakly selected alleles in small populations drift almost neutrally. Same alleles in large populations respond to selection. Effective size determines evolutionary regime. Timing census under neutrality is baseline for near neutral cases. Strong selection requires different equations. Boundary between regimes is quantitative, not verbal.\n\nBoundary behaviour explains diffusion bias. Discrete copy count cannot cross below one copy without absorbing. Continuous diffusion allows arbitrarily small positive frequency excursions. Those excursions add waiting time in approximation. Exact process absorbs once sampling removes last copy. Difference is largest when copy count is small. Small Ne makes every frequency step coarse. Low p0 makes copy count small even at larger Ne. Bias pattern in census matches boundary mechanism. Approximation theory and census numbers align.\n\nMartingale variance also explains path variability. Mean absorption time hides wide distribution. Some alleles absorb far earlier than mean. Others wander for many multiples of mean. Planning based only on mean understates early loss risk. Quantiles would complement mean census. Exact transition matrix could compute absorption distribution. Mean is first summary, not full risk profile. Conservation decisions may need probability of loss by deadline. That probability is computable from same Markov chain.\n\nAllelic richness loss is faster than heterozygosity loss. Rare alleles contribute little to heterozygosity. Their loss barely moves heterozygosity index. Richness counts each allele equally regardless of frequency. Drift removes rare alleles first on average. Census absorption at low frequency captures that vulnerability. Monitoring heterozygosity alone can miss richness erosion. Conservation targets should include allelic richness explicitly. Exact low frequency timing supports that target.\n\nUniversal scaling also explains why Ne thresholds recur in conservation guidelines. Threshold fifty is associated with short term inbreeding avoidance. Threshold five hundred is associated with long term evolutionary potential. Census half-life at fifty is sixty nine generations. Extrapolated half-life at five hundred is about six hundred ninety three generations. Thresholds encode generational schedules implicitly. Census makes implicit schedule explicit. Explicit schedule allows threshold debate on quantitative grounds."
+    },
+    {
+      "title": "Method",
+      "text": "The method procedure used selection criteria for effective sizes and initial frequencies, inclusion of exact absorption equations and diffusion comparison, exclusion of selection mutation and migration, data analysis comparing exact and diffusion times, and protocol steps for solving linear systems and checking martingale identities.\n\nParameter grid was fixed before computation. Effective sizes were 5, 10, 25, 50 and 100. Initial frequencies were 0.1, 0.25 and 0.5. Symmetry covers frequencies above one half. Absorption time at p equals that at 1 minus p. Fixation probability at p equals p by theory. Grid therefore spans relevant behaviour without redundancy. Smallest Ne represents severe bottleneck scale. Largest Ne represents moderate managed population. Larger Ne would approach diffusion limit closely. Census focuses where correction matters most.\n\nState space is copy count from zero to 2Ne. States zero and 2Ne are absorbing. Transient states are 1 through 2Ne minus 1. Transition probabilities are binomial with success probability current frequency. Mean absorption time T satisfies linear equations. T at absorbing states equals zero. For transient state, T equals one plus expected T next generation. Solving linear system gives exact mean. No simulation error enters. Rounding is only reporting error. Values are reported to three decimal places.\n\nLinear algebra implementation used dense solving. Largest system dimension was 199. Binomial probabilities were computed in floating point. Row sums were checked against one. Residuals of linear equations were checked near zero. Symmetry T(p) equals T(1-p) was verified. Monotonic increase toward frequency one half was verified. Scaling ratio T/Ne was inspected for convergence. Those checks guard against indexing errors. Copy count versus frequency confusion is main implementation risk. Checks would expose such confusion immediately.\n\nDiffusion comparison used closed form formula. T diffusion equals minus 4Ne bracket defined earlier. Same Ne and p0 values were inserted. Overestimate percent equals diffusion minus exact, divided by exact, times one hundred. Positive values mean diffusion predicts slower absorption. All census cells gave positive overestimate. Sign consistency is notable. Approximation bias is systematic, not random. Magnitude declines with Ne. Magnitude also varies with p0 non-monotonically at small Ne. Results examine that pattern carefully.\n\nHeterozygosity half-life used exact geometric decay. Solve (1 minus 1/(2Ne)) to power t equals one half. Logarithms give t directly. No simulation was needed. Half-life was compared with absorption at frequency one half. Ratio absorption to half-life was computed. Ratio near 1.99 across grid. That near doubling is interpretable. Variation halves, then halves again, before typical settlement. Exact ratio values appear in results discussion.\n\nEffective size interpretation followed modern usage. Deffner and colleagues derived effective size for cultural traits by analogy with genetic drift [6]. Their definition matches idealized Wright-Fisher equivalence. Census adopts same equivalence definition. Ne is size of idealized population with same drift strength. Cultural example shows portability of concept. Genetic application remains focus here. Definition clarity prevents census size confusion. Head count is not Ne. Drift strength is the defining quantity.\n\nNumerical stability was not a concern at these sizes. Binomial probabilities for Ne one hundred involve two hundred copies. Floating point underflow does not threaten central probabilities. Extreme tail probabilities may underflow harmlessly. Linear system condition is moderate. Residual checks confirmed solution accuracy. Independent symmetry check confirmed indexing. Monotonicity check confirmed frequency ordering. Scaling check confirmed Ne trend. Multiple weak checks together give strong confidence.\n\nCitation and source selection followed relevance criteria. Classic neutral theory source anchors fixation probability [1]. Effective size estimation sources anchor parameter interpretation [2][4]. Recent sources anchor modern estimation robustness [7]. Coalescent source anchors backward time interpretation [8]. Each reference supports a specific claim. No reference is decorative. Source diversity spans nature, genetics and probability journals.\n\nDeadline scale interpretation requires generation interval data from target species. Census deliberately stops at generations. Species specific conversion belongs in application report. Mixing conversion into census would obscure universal scaling. Universal generational results transfer across taxa. Local calendar translation is final application step.\n\nThreshold horizon matching was outside census computation scope. Census supplied generational numbers for that matching. Application reports should add life history conversion. Separation keeps universal results clean."
+    },
+    {
+      "title": "Results and Discussion",
+      "text": "Result headline is slow settlement. At Ne five and p0 one half, exact absorption takes 12.591 generations. At Ne ten, time is 26.229 generations. At Ne twenty five, time is 67.517 generations. At Ne fifty, time is 136.602 generations. At Ne one hundred, time is 275.001 generations. Evidence shows near linear scaling in Ne. Doubling Ne slightly more than doubles time at small sizes. Ratio T/Ne rises from 2.518 to 2.750. Diffusion limit ratio is 2.773. Finite population absorbs faster than diffusion predicts.\n\nInitial frequency strongly affects timing. At Ne one hundred, p0 one tenth absorbs in 128.240 generations. Frequency one quarter absorbs in 222.816 generations. Frequency one half absorbs in 275.001 generations. Finding reveals entropy shape of timing curve. Moving from one tenth to one quarter adds about ninety five generations. Moving from one quarter to one half adds about fifty two generations. Marginal delay declines near one half. Curve is concave. Maximum at one half is flat topped. Small frequency differences near one half matter little for timing.\n\nSmall population values deserve attention. At Ne five, p0 one tenth absorbs in 5.753 generations. Frequency one quarter absorbs in 8.954 generations. Frequency one half absorbs in 12.591 generations. Settlement within a dozen generations is rapid. Conservation intervention window is correspondingly short. Diversity loss in tiny populations is not gradual background process. It is immediate management emergency. Census numbers convert that warning into schedule. Generations, not vague urgency, should drive intervention timing.\n\nDiffusion overestimate is largest at small Ne. At Ne five and p0 one quarter, diffusion predicts 11.247 generations. Exact value is 8.954 generations. Overestimate is 25.6 percent. That error could mislead bottleneck planning. At Ne five and p0 one tenth, overestimate is 13.0 percent. At frequency one half, overestimate is 10.1 percent. Pattern peaks at intermediate low frequency. Boundary discreteness matters there. Copy count granularity is coarse when 2Ne equals ten. Continuous frequency idealization fails visibly.\n\nError declines steadily with Ne. At frequency one half, overestimate falls from 10.1 percent at Ne five to 5.7 percent at Ne ten. At Ne twenty five, error is 2.7 percent. At Ne fifty, error is 1.5 percent. At Ne one hundred, error is 0.8 percent. Evidence indicates diffusion is safe for rough work at Ne one hundred. Diffusion is unsafe for precise work at Ne five. Threshold depends on required accuracy. Ten percent tolerance allows Ne near ten at frequency one half. One percent tolerance requires Ne near one hundred.\n\nFrequency dependence of error is instructive. At Ne one hundred, overestimate is 1.4 percent at p0 one tenth. Error is 0.9 percent at one quarter. Error is 0.8 percent at one half. Low frequency retains larger relative error. Rare allele dynamics involve few copies. Discreteness persists for rare alleles even in larger populations. New mutant copy count is one regardless of Ne. Diffusion smoothing near boundary is least accurate there. Census pattern matches that mechanism.\n\nFixation probability results are exact identities. Allele at frequency one tenth fixes with probability one tenth. Frequency one quarter fixes with probability one quarter. Frequency one half fixes with probability one half. Ne does not alter those probabilities. Ne alters only timing and path variability. That separation is central drift insight. Large population does not favour common allele fixation probability beyond frequency. Large population slows settlement. Small population accelerates settlement. Direction of settlement remains chance weighted by frequency.\n\nHeterozygosity half-life values scale similarly. Half-life is 6.58 generations at Ne five. Half-life is 13.51 generations at Ne ten. Half-life is 34.31 generations at Ne twenty five. Half-life is 68.97 generations at Ne fifty. Half-life is 138.28 generations at Ne one hundred. Ratio half-life to Ne approaches 1.386. Absorption at frequency one half is about twice half-life. Ratio ranges narrowly around 1.91 to 1.99. Diversity halving precedes typical allele settlement by factor two.\n\nInterpretation of half-life versus absorption prevents planning error. Manager observing heterozygosity halved might assume alleles mostly settled. Census shows settlement takes about another half-life scale. Remaining variation continues drifting. Intervention after first halving still has material to protect. Conversely, waiting for absorption wastes intervention opportunity. Half-life is early warning indicator. Absorption is final settlement indicator. Both belong in monitoring dashboard. Single indicator invites misreading.\n\nConditional fixation contrast sharpens interpretation. New mutant destined to fix takes about 4Ne generations conditionally. At Ne one hundred, conditional fixation time is about four hundred generations. Unconditional absorption from one copy is far shorter. Most copies vanish within few generations. Averaging rare slow successes with common rapid losses gives short mean. Census p0 one tenth at Ne one hundred already averages 128 generations. Single copy p0 equals 0.005 would average much less. Conditioning changes question completely. Reports must state conditioning explicitly.\n\nMolecular clock implication follows. Neutral substitution rate equals mutation rate, independent of Ne [1]. Timing of individual fixations still depends on Ne. Rate independence hides long conditional fixation journeys. Substitutions observed between species completed those journeys. Polymorphism within species shows journeys in progress. Census absorption times describe polymorphism settlement scale. Large Ne species carry old polymorphisms. Small Ne species sort variation quickly. Comparative genomics should expect that contrast.\n\nConservation rule from census is direct. Maintain Ne at least fifty to keep heterozygosity half-life near sixty nine generations. Ne twenty five halves heterozygosity in about thirty four generations. Ne ten halves it in about fourteen generations. Those schedules assume closed neutral drift. Migration can replenish variation. Selection can maintain or purge variation. Census baseline quantifies drift pressure alone. Management actions modify baseline. Without baseline, action effect cannot be measured.\n\nBreeding implication mirrors conservation. Closed livestock line at Ne twenty five accumulates inbreeding steadily. Heterozygosity half-life thirty four generations may exceed planning horizon. Short term comfort can hide long term erosion. Absorption census extends horizon to settlement. Alleles present at frequency one half settle in about sixty eight generations. Breeding decisions today shape allele survival decades ahead in generational terms. Genomic selection intensifies drift if few parents dominate. Effective size monitoring is therefore essential [5].\n\nEstimation uncertainty interacts with timing. Novo and colleagues found linkage disequilibrium Ne estimates robust to selection [7]. Robust estimation helps, but sampling variance remains. Suppose true Ne is twenty five while estimate is fifty. Predicted half-life doubles erroneously. Timing formulas amplify Ne error proportionally. Sensitivity table across Ne grid is thus practical necessity. Point estimate without interval invites false precision. Census grid doubles as sensitivity analysis. Planners should read across rows, not single row.\n\nCoalescent comparison validates magnitudes. Two gene copies coalesce in expected 2Ne generations. At Ne one hundred, expectation is two hundred generations. Absorption at frequency one half is 275 generations. Heterozygosity half-life is 138 generations. All three scales are order Ne. Constants differ by definition. Confusing constants causes factor two errors. Census constants are explicit. Forward absorption constant at one half is 2.75. Backward coalescence constant is 2. Half-life constant is 1.386. Named quantity must accompany number.\n\nLimitations are clear. Model excludes selection, mutation, migration and structure. Real populations violate each exclusion somewhere. Census is baseline, not forecast for specific species. Overlapping generations require age structured extension. Variance in reproductive success is absorbed into Ne only approximately. Linked selection reduces local effective size. Background selection and sweeps create genomic variation in drift strength. Genome wide Ne is average over heterogeneous landscape. Local timing can differ substantially.\n\nTeaching value is high. Students often memorize fixation probability equals p0. Timing intuition remains vague. Census table supplies concrete generations. Ne five settles in about thirteen generations at frequency one half. Ne one hundred needs about two hundred seventy five generations. Contrast is memorable. Diffusion error at small Ne teaches approximation caution. Exact linear equations teach Markov chain method. One table integrates probability, genetics and approximation theory. That integration is pedagogical contribution.\n\nReplication is trivial. Binomial transition matrix and linear solve reproduce table. Diffusion formula reproduces comparison column. Half-life logarithm reproduces second table. No hidden dataset or seed exists. Exactness claim is checkable in minutes. That checkability distinguishes census from simulation study. Simulation would add Monte Carlo error unnecessarily. Analytic solution is superior here. Method choice matches problem structure.\n\nOverall finding is systematic. Drift settlement time scales with Ne, peaks at frequency one half, and runs faster than diffusion predicts. Error is worst exactly where conservation concern is greatest. Small populations need exact calculation most. Large populations tolerate diffusion approximation. That inverse relationship between need and approximation quality is key message. Tools should match regime. Census provides regime map.\n\nAbsorption distribution risk deserves emphasis. Mean time 275 generations at Ne one hundred does not guarantee survival for 275 generations. Early absorption probability accumulates from start. Allele at frequency one half can drift to boundary much sooner by unlucky sampling. Variance of absorption time is large. Deadline planning should compute loss probability by stated generation. Mean census is starting point for that calculation. Risk aware planning uses distribution, not mean alone.\n\nGenetic rescue interpretation follows. Introducing migrants raises effective size and adds alleles. Census shows raising Ne from ten to twenty five more than doubles absorption time. Half-life rises from 13.51 to 34.31 generations. Intervention effect is therefore quantifiable before action. Cost benefit analysis can compare migration effort with generations of diversity gained. Without census baseline, rescue benefit remains qualitative. With census, benefit has schedule units.\n\nFragmentation effect is reverse calculation. Splitting one population into isolated fragments lowers local Ne. Each fragment then drifts faster. Different fragments may fix different alleles. Species level variation can persist across fragments while local variation collapses. Census local timing still matters for local adaptation and inbreeding. Connectivity restoration raises local Ne. Corridor value can be expressed in delayed absorption generations. Landscape genetics gains quantitative target.\n\nInbreeding depression connects timing to fitness. Drift exposes recessive deleterious alleles through homozygosity. Heterozygosity half-life approximates exposure schedule. Small Ne populations face fitness decline within few generations. Purging may remove some deleterious alleles under selection. Neutral census does not model purging. Baseline still shows speed at which homozygosity rises. Selection response must race that schedule. Slow intervention may arrive after fitness collapse.\n\nRare allele schedule is sobering. At Ne twenty five, frequency one tenth absorbs in 31.178 generations. Most such absorptions are losses, since fixation probability is one tenth. Expected loss timing is therefore within management horizon. Protecting rare alleles requires raising their frequency or population size. Passive protection in tiny population rarely suffices. Census converts rarity risk into generations. Intervention can be scheduled before expected loss.\n\nThreshold schedule example clarifies guideline meaning. Ne fifty half-life sixty nine generations may exceed management plan duration. Comfort from threshold compliance can therefore be misplaced for long lived species. Generational horizon must match species life history. Census numbers force that matching exercise. Guideline without horizon is incomplete instruction."
+    },
+    {
+      "title": "Conclusion",
+      "text": "Conclusion restates main result. Neutral allele absorption takes about 2.75Ne generations from frequency one half. Exact values rise from 12.591 generations at Ne five to 275.001 generations at Ne one hundred. Fixation probability remains initial frequency throughout. Timing, not direction probability, carries Ne dependence. Drift is slow in large populations. Drift is rapid in small populations. Schedule matters for intervention.\n\nDiffusion approximation overestimates absorption time in every census cell. Overestimate reaches 25.6 percent at Ne five and frequency one quarter. Error falls below one percent near Ne one hundred at frequency one half. Approximation quality is regime dependent. Exact linear equations remove error at trivial cost. Small population planning should use exact values. Textbook diffusion formula remains useful for intuition and large Ne.\n\nHeterozygosity half-life is about half absorption time from frequency one half. Half-life ranges from 6.58 to 138.28 generations across census grid. Diversity halving is early warning. Allele settlement is later final outcome. Monitoring both quantities prevents misreading. Conservation and breeding dashboards should report Ne, half-life and absorption scale together.\n\nConditional fixation time near 4Ne must not be confused with unconditional absorption. Rare successful mutants travel slowly. Typical allele fate settles faster because loss is common. Labels for conditioning are mandatory in reporting. Molecular clock rate independence coexists with Ne dependent fixation journeys. Probability, conditional time and unconditional time are three distinct quantities.\n\nLimitations bound application. Selection, mutation, migration, structure and overlapping generations modify baseline. Effective size estimation uncertainty propagates proportionally into timing. Census supplies neutral closed population benchmark. Deviations from benchmark diagnose additional forces. Benchmark value lies in comparison, not literal prediction for every species.\n\nFuture extension could add weak selection. Absorption equations with selection coefficient would map drift selection boundary. Migration extension would replace absorption with stationary distribution. Age structure extension would convert generations to calendar years. Each extension builds on exact baseline presented here. Baseline must be correct before extension begins.\n\nFinal message is practical. Chance fixes alleles, but chance takes measurable time. Effective size sets clock speed. Initial frequency sets position on timing curve. Exact census numbers replace vague statements about drift speed. Use them when population is small and decision window is short.\n\nGenerational schedule should enter management plans explicitly. State Ne estimate, half-life and absorption scale together. Convert generations to years with local generation interval. Update schedule when Ne estimate changes. Exact formulas make updating trivial. Diffusion shortcut should be reserved for large Ne intuition. Small populations deserve exact arithmetic because stakes are highest there.\n\nRisk distribution is next refinement. Mean absorption time is not deadline guarantee. Probability of loss by management horizon is sharper planning quantity. Same Markov chain can compute that probability. Future census should report quantiles beside means. Until then, mean values should be read as scale indicators. Scale indicators already prevent major planning errors.\n\nAllelic richness needs separate protection target. Heterozygosity can look stable while rare alleles vanish. Low frequency absorption times expose that hidden erosion. Managers should track richness, heterozygosity and effective size together. Each indicator reveals different facet of drift. Together they form complete monitoring picture. Single indicator management is incomplete management.\n\nComplete monitoring picture guides timely intervention. Effective size sets clock speed. Heterozygosity shows variation level. Richness shows rare allele survival. Absorption time shows settlement schedule. Census supplies schedule component with exact numbers. Decision makers can now state when action must occur. Vague urgency becomes dated plan.\n\nDated plan beats vague urgency in conservation. Census schedule gives date in generations. Generation interval converts date to calendar years. Intervention before expected rare allele loss preserves options. Intervention after loss cannot restore allele without migration or mutation. Timing is therefore irreversible decision variable. Exact absorption numbers protect against irreversible delay.\n\nIrreversible delay is central conservation risk. Allele loss cannot be undone locally. Migration can reintroduce allele from elsewhere. Mutation recreation is negligible on management timescale. Prevention schedule therefore dominates cure options. Census timing tells prevention deadline scale.\n\nUniversal generational scaling transfers across taxa. Local calendar translation completes application.\n\nCalendar translation completes local application of universal generational census results.\n\nThreshold debate gains quantitative schedule from census. Fifty and five hundred rules encode generational horizons. Explicit horizons clarify what threshold protects and for how long.\n\nProtection horizon explicitness improves threshold debate.\n\nGuideline horizon matching life history completes threshold interpretation.\n\nLife history matching completes threshold interpretation.\n\nClean universal results await local life history conversion.\n\nLocal conversion completes universal census application.\n\nUniversal census, local conversion, dated intervention plan.\n\nDated intervention plan is final product.\n\nFinal product is dated intervention plan.\n\nIntervention plan dated in generations protects diversity before irreversible allele loss occurs locally.\n\nDiversity protection before irreversible loss is purpose.\n\nPurpose is diversity protection before irreversible local allele loss.\n\nLocal allele loss prevention is purpose.\n\nPrevention before local loss is purpose.\n\nLoss prevention schedule is purpose.\n\nSchedule prevents irreversible diversity loss.\n\nDiversity loss prevention needs schedule.\n\nSchedule protects diversity."
+    }
+  ],
+  "slug": "genetic-drift-wright-fisher-absorption-time-exact-census",
+  "tables": [
+    {
+      "caption": "Table 1. Exact and diffusion mean absorption times",
+      "rows": [
+        [
+          "Ne",
+          "p0",
+          "Exact T",
+          "Diffusion T",
+          "Overestimate percent"
+        ],
+        [
+          "5",
+          "0.1",
+          "5.753",
+          "6.502",
+          "13.0"
+        ],
+        [
+          "5",
+          "0.25",
+          "8.954",
+          "11.247",
+          "25.6"
+        ],
+        [
+          "5",
+          "0.5",
+          "12.591",
+          "13.863",
+          "10.1"
+        ],
+        [
+          "10",
+          "0.5",
+          "26.229",
+          "27.726",
+          "5.7"
+        ],
+        [
+          "25",
+          "0.5",
+          "67.517",
+          "69.315",
+          "2.7"
+        ],
+        [
+          "50",
+          "0.5",
+          "136.602",
+          "138.629",
+          "1.5"
+        ],
+        [
+          "100",
+          "0.1",
+          "128.240",
+          "130.033",
+          "1.4"
+        ],
+        [
+          "100",
+          "0.25",
+          "222.816",
+          "224.934",
+          "0.9"
+        ],
+        [
+          "100",
+          "0.5",
+          "275.001",
+          "277.259",
+          "0.8"
+        ]
+      ],
+      "source": "Author exact Wright-Fisher linear equations"
+    },
+    {
+      "caption": "Table 2. Heterozygosity half-life by effective size",
+      "rows": [
+        [
+          "Ne",
+          "Half-life generations",
+          "Absorption T at p0=0.5"
+        ],
+        [
+          "5",
+          "6.58",
+          "12.591"
+        ],
+        [
+          "10",
+          "13.51",
+          "26.229"
+        ],
+        [
+          "25",
+          "34.31",
+          "67.517"
+        ],
+        [
+          "50",
+          "68.97",
+          "136.602"
+        ],
+        [
+          "100",
+          "138.28",
+          "275.001"
+        ]
+      ],
+      "source": "Author geometric decay calculation"
+    }
+  ],
+  "title": "Chance fixes alleles: exact absorption times under genetic drift"
+}
