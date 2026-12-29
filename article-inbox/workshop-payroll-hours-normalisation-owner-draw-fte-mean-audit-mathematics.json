@@ -1,0 +1,323 @@
+{
+  "abstract": "The objective of this article is to audit a small workshop claim that its average monthly salary equals 5,031.11 reais. The method uses a declared invented composite payroll with eight employees, contracted monthly hours, one separate owner draw, exact recomputation, full-time equivalent normalisation, medians, Lorenz shares and Gini coefficients. The results show that 5,031.11 reais is obtained only by adding an 18,000 reais owner draw to employee wages and dividing by nine people. Employees alone receive 27,280 reais for 1,386 monthly hours, giving a headcount mean wage of 3,410.00 reais and a median monthly wage of 3,025.00 reais. Hours normalisation gives 6.30 full-time equivalents at a 220-hour standard, payroll of 4,330.16 reais per full-time equivalent, and a mean individually normalised wage of 4,186.88 reais. The monthly-wage Gini coefficient is 0.278 for employees, 0.192 after hours normalisation, and 0.435 when the owner draw is pooled with wages. The conclusion is that a workshop payroll average is meaningless unless its population, hours denominator, owner-draw treatment and summary statistic are named together.",
+  "article_type": "theoretical",
+  "author": "Paulo Sérgio de Andrade",
+  "classification": [
+    "Mathematics"
+  ],
+  "declarations": {
+    "ai_use": "AI assistance was used in drafting and checking this article; the author reviewed the content and takes responsibility for it.",
+    "author_contributions": "The author conceived the analysis, performed all calculations, wrote the article and approved the final version.",
+    "conflict_of_interest": "The author declares no conflict of interest.",
+    "data_availability": "All composite inputs, tables, equations and recomputations are stated in full in the article; cited sources are publicly available.",
+    "ethics": "No human participants, animals or personal data were involved; the workshop, employees, hours, wages and owner draw are a declared invented composite teaching scenario created for this analysis.",
+    "funding": "No external funding was received for this article.",
+    "license": "This article is published under the CC BY 4.0 license."
+  },
+  "discipline": "Mathematics",
+  "equations": [
+    "mean_headcount = 27280/8 = 3410.00 reais; median_monthly = (2750 + 3300)/2 = 3025.00 reais",
+    "mean_pooled = (27280 + 18000)/9 = 45280/9 = 5031.11 reais",
+    "FTE_220 = 1386/220 = 6.30; payroll_per_FTE = 27280/6.30 = 4330.16 reais",
+    "hourly_weighted = 27280/1386 = 19.68 reais/hour; hourly_unweighted = 152.25/8 = 19.03 reais/hour",
+    "mean_normalised = 33495/8 = 4186.88 reais; median_normalised = (3300 + 4400)/2 = 3850.00 reais",
+    "hourly_weighted - hourly_unweighted = Cov(hours, rate)/mean(hours) = 112.84/173.25 = 0.65 reais/hour",
+    "Gini = (2 sum_i i y_(i))/(n sum_i y_i) - (n+1)/n; G_monthly = 0.278, G_normalised = 0.192, G_pooled = 0.435",
+    "owner_share = 18000/45280 = 0.3975; bottom_half_share = 8030/27280 = 0.2944"
+  ],
+  "journal": "Dragonfly Journal of Mathematics",
+  "keywords": [
+    "workshop payroll",
+    "owner draw",
+    "hours normalisation",
+    "full-time equivalent",
+    "mean wage",
+    "wage inequality"
+  ],
+  "language": "en",
+  "orcid": "0009-0007-6299-2008",
+  "published_at": "2026-12-29T13:30:11Z",
+  "references": [
+    {
+      "authors": "Brasil. Ministério da Educação",
+      "database": "mec",
+      "source": "Ministério da Educação",
+      "source_site": "https://www.gov.br/mec/",
+      "title": "Base Nacional Comum Curricular",
+      "url": "https://www.gov.br/mec/",
+      "year": 2018
+    },
+    {
+      "authors": "International Labour Organization",
+      "database": "ilo",
+      "source": "International Labour Organization",
+      "source_site": "https://www.ilo.org/",
+      "title": "Global Wage Report 2024-25: Is Wage Inequality Decreasing Globally?",
+      "url": "https://social.desa.un.org/sdn/is-wage-inequality-decreasing-globally",
+      "year": 2024
+    },
+    {
+      "authors": "OECD",
+      "database": "oecd",
+      "source": "OECD Data Explorer",
+      "source_site": "https://www.oecd.org/",
+      "title": "Average Annual Wages",
+      "url": "https://data-explorer.oecd.org/vis?tm=DSD_EARNINGS%40MW_CURP&snb=8&df%5Bds%5D=dsDisseminateFinalDMZ&df%5Bid%5D=DSD_EARNINGS%40AV_AN_WAGE&df%5Bag%5D=OECD.ELS.SAE&df%5Bvs%5D=1.0",
+      "year": 2026
+    },
+    {
+      "authors": "Jenkins, S. P.",
+      "database": "oxford academic",
+      "source": "Oxford Open Economics",
+      "source_site": "https://academic.oup.com/",
+      "title": "Getting the Measure of Inequality",
+      "url": "https://doi.org/10.1093/ooec/odad037",
+      "year": 2024
+    },
+    {
+      "authors": "Cowell, F. A.",
+      "database": "oxford university press",
+      "source": "Oxford University Press",
+      "source_site": "https://academic.oup.com/",
+      "title": "Measuring Inequality",
+      "url": "https://www.oup.com.au/books/higher-education/economics-finance/9780199594047",
+      "year": 2011
+    },
+    {
+      "authors": "Jenkins, S. P.; Van Kerm, P.",
+      "database": "oxford academic",
+      "source": "The Oxford Handbook of Economic Inequality",
+      "source_site": "https://academic.oup.com/",
+      "title": "The Measurement of Economic Inequality",
+      "url": "https://doi.org/10.1093/oxfordhb/9780199606061.013.0003",
+      "year": 2009
+    },
+    {
+      "authors": "Atkinson, A. B.",
+      "database": "elsevier",
+      "source": "Journal of Economic Theory",
+      "source_site": "https://www.sciencedirect.com/",
+      "title": "On the Measurement of Inequality",
+      "url": "https://doi.org/10.1016/0022-0531(70)90039-6",
+      "year": 1970
+    },
+    {
+      "authors": "Shorrocks, A. F.",
+      "database": "jstor",
+      "source": "Econometrica",
+      "source_site": "https://www.jstor.org/",
+      "title": "The Class of Additively Decomposable Inequality Measures",
+      "url": "https://doi.org/10.2307/1913126",
+      "year": 1980
+    },
+    {
+      "authors": "Lerman, R. I.; Yitzhaki, S.",
+      "database": "jstor",
+      "source": "The Review of Economics and Statistics",
+      "source_site": "https://www.jstor.org/",
+      "title": "Income Inequality Effects by Income Source: A New Approach and Applications to the United States",
+      "url": "https://doi.org/10.2307/1928447",
+      "year": 1985
+    },
+    {
+      "authors": "Autor, D. H.; Katz, L. F.; Kearney, M. S.",
+      "database": "mit press",
+      "source": "The Review of Economics and Statistics",
+      "source_site": "https://direct.mit.edu/",
+      "title": "Trends in U.S. Wage Inequality: Revising the Revisionists",
+      "url": "https://doi.org/10.1162/rest.90.2.300",
+      "year": 2008
+    },
+    {
+      "authors": "Haughton, J.; Khandker, S. R.",
+      "database": "world bank",
+      "source": "World Bank",
+      "source_site": "https://www.worldbank.org/",
+      "title": "Handbook on Poverty and Inequality",
+      "url": "https://doi.org/10.1596/978-0-8213-7613-3",
+      "year": 2009
+    },
+    {
+      "authors": "OECD",
+      "database": "oecd",
+      "source": "OECD Publishing",
+      "source_site": "https://www.oecd.org/",
+      "title": "Society at a Glance 2024: OECD Social Indicators",
+      "url": "https://doi.org/10.1787/918d8db3-en",
+      "year": 2024
+    },
+    {
+      "authors": "World Bank",
+      "database": "world bank",
+      "source": "World Bank",
+      "source_site": "https://www.worldbank.org/",
+      "title": "Poverty and Shared Prosperity 2022: Correcting Course",
+      "url": "https://doi.org/10.1596/978-1-4648-1893-6",
+      "year": 2022
+    }
+  ],
+  "sections": [
+    {
+      "title": "Introduction",
+      "text": "A workshop owner can produce a flattering average without falsifying a single payslip. The trick is quieter than inventing numbers. It consists of choosing who counts as a worker, which hours form the denominator, and whether an owner's withdrawal is treated as if it were a wage. Each choice is arithmetically legal in isolation. Combined without disclosure, they can turn a modest payroll into an apparently generous one. This article audits exactly that combination in a small workshop, where eight employees work different monthly schedules and the owner withdraws a much larger monthly amount.\n\nThe audited claim is deliberately plain: the average monthly salary in the workshop is 5,031.11 reais. A reader hearing that sentence would naturally picture a typical employee. Perhaps the reader would compare the figure with a job offer, a minimum-wage multiple, or pay in a neighbouring firm. Yet the sentence hides three decisions. It does not say whether the owner is inside the average. It does not say whether a person contracted for 110 hours counts like a person contracted for 220 hours. It also does not say whether average means an arithmetic mean, a median, or payroll divided by full-time equivalents.\n\nThose omissions matter in Brazilian school mathematics because statistical tables are meant to be read critically, not merely calculated. The national curricular skill behind this audit asks students to analyse tables, graphs and samples, identify inadequacies, and judge whether a presentation supports its conclusion [1]. A payroll average is an ideal training object for that skill. Its inputs fit on one page. Its errors are not sampling errors, because the whole workshop is listed. The entire dispute concerns definitions, denominators and the social meaning attached to a summary number.\n\nInternational wage statistics face the same definitional problem at a larger scale. The International Labour Organization reports wage inequality from hourly wages in many countries, while warning that wage employees are only part of all workers and that self-employed labour income changes the picture [2]. That warning translates directly to the workshop. An owner draw may be labour income, profit, return on capital, compensation for risk, or a mixture of all four. Calling it a salary without qualification settles by vocabulary a question that accounting has not settled.\n\nOfficial average-wage series therefore state their unit with unusual care. The OECD average annual wage is expressed per full-time equivalent dependent employee, obtained by converting the wage bill and employee count to a full-time basis rather than averaging every head equally [3]. Nobody would learn that from the bare phrase average wage. The denominator is part of the measurement. Removing it does not simplify the statistic; it amputates the information that makes the statistic interpretable. A small workshop deserves the same discipline as a national statistical office, even though its table has only nine rows.\n\nRecent methodological writing reinforces that inequality and average-pay statements depend on the income concept, the receiving unit and the reference period before any formula is applied [4]. This article turns that general warning into a fully checkable numerical audit. Its contribution is a denominator ladder for one payroll: headcount mean, median, mean of individually normalised wages, payroll per full-time equivalent, hours-weighted hourly pay, and the owner-inclusive mean. The ladder shows which step changes the answer, by how much, and why. No step is presented as the single true wage, because each answers a different question.\n\nThe research question is therefore precise. How much of the claimed 5,031.11 reais survives when the owner draw is separated from employee wages, when part-time schedules are normalised to a common full-time standard, and when a median is placed beside every mean? The answer is not a small rounding correction. Separating the owner reduces the mean to 3,410.00 reais. Normalising hours raises the employee figure to 4,330.16 reais per full-time equivalent. The median monthly wage is lower still, at 3,025.00 reais. One payroll thus supports several correct numbers and one misleading sentence.\n\nThe scenario is a declared invented composite, not a disguised real firm. Its eight employees, hours, wages and owner draw were constructed so that every division can be checked by hand. That transparency is the point. A reader who distrusts any conclusion can recompute the payroll total, sort the wages, convert the hours and redraw the Lorenz shares. The audit also tests sensitivity to the owner draw, to the full-time standard and to plausible recording errors in part-time hours. If a headline average collapses under those ordinary checks, the headline was carrying more meaning than its arithmetic could bear.\n\nThe stakes extend beyond one invented workshop. Job advertisements quote average earnings, platforms quote average partner income, and public agencies quote average wages for whole sectors. Each audience deserves to know whether owners, contractors, part-time workers and inactive registrants sit inside the denominator. Averages travel farther than their footnotes, so the label must travel inside the sentence itself. This audit supplies a reusable checklist for any such claim, tested on numbers small enough for a student to verify with pencil, paper and patience [1]."
+    },
+    {
+      "title": "Theoretical Background",
+      "text": "A mean is a ratio before it is a description. It divides a total by a count, and both parts need a population definition. In payroll language, the numerator may contain wages, overtime, bonuses, benefits, employer charges or an owner draw. The denominator may contain heads, contracted hours, paid hours, worked hours or full-time equivalents. Changing either side changes the object being measured. Cowell's treatment of inequality measurement begins from such definitional choices, because an index cannot repair an unclear income concept after the numbers have been pooled [5]. The workshop claim fails at this preliminary stage, before any sophisticated index enters.\n\nThe median answers a different question from the mean. It locates the middle person after sorting, so one very large value can move it only by crossing the centre of the ranking. Jenkins and Van Kerm present quantiles, Lorenz curves and summary indices as complementary descriptions of a distribution rather than rivals for a single crown [6]. In an eight-person payroll, the median is the average of the fourth and fifth wages. That makes it stable against the owner's 18,000 reais, provided the owner is not silently inserted into the employee ranking. Stability, however, is not the same as completeness.\n\nAtkinson's classic argument adds a welfare warning to the measurement problem. Two distributions with the same mean can rank differently once society cares more about gains at the bottom than gains at the top [7]. A workshop average that rises because the owner withdraws more says nothing about whether the apprentice can pay rent. Even an employee-only mean can rise through a manager's raise while six colleagues stand still. The audit therefore reports shares and a Gini coefficient beside location measures. Those additions reveal who receives the payroll, not merely how large the payroll is per counted person.\n\nThe Gini coefficient summarises pairwise distances relative to the mean. It equals zero under perfect equality and approaches one when one recipient takes almost everything. Its geometry is the gap between the Lorenz curve and the equality diagonal. Shorrocks showed which inequality measures decompose cleanly across subgroups, a property that matters when employees and an owner might be treated as separate groups [8]. The Gini itself does not decompose as neatly as entropy measures, so this article uses it descriptively. Comparing employee-only, hours-normalised and owner-inclusive Gini values exposes the effect of pooling unlike incomes.\n\nSource decomposition gives another reason to separate the owner draw. Lerman and Yitzhaki derived how each income source contributes to overall inequality through its share, its own dispersion and its correlation with total-income rank [9]. A single owner receiving 39.75 percent of pooled money is not just another observation. That source dominates the pooled distribution and sits at its top rank. Treating the draw as a ninth salary therefore imports a profit-like source into a wage statistic. The resulting mean describes money leaving the firm per person present, not remuneration for contracted employee labour.\n\nHours normalisation addresses a second, independent distortion. Monthly wages combine a price of labour with a quantity of labour. A specialist paid 2,750 reais for 110 hours earns 25 reais per hour, while a mechanic paid 3,300 reais for 220 hours earns 15 reais per hour. Ranking them by monthly wage reverses their hourly order. Wage-inequality research usually studies hourly wages precisely to avoid confusing pay rates with working-time differences [10]. The workshop audit follows that logic by converting every wage to an hourly rate and to a 220-hour full-time equivalent wage.\n\nTwo normalised averages must still be distinguished. The mean of individually normalised wages gives each employee equal weight after conversion. Payroll per full-time equivalent gives each contracted hour equal weight, because total wages are divided by total standardised hours. These coincide only in special cases, such as identical hours or no association between hours and hourly pay. Haughton and Khandker emphasise that weighting choices define the population represented by an inequality or poverty statistic [11]. Here, equal-person weighting describes the average employee's pay rate, whereas equal-hour weighting describes the firm's average labour cost per standardised hour.\n\nThe distinction can be written through covariance. When employees with longer schedules also tend to earn higher hourly rates, the hours-weighted rate exceeds the unweighted mean rate. When highly paid specialists work short schedules, the gap narrows or reverses. In the composite payroll, longer schedules are mildly associated with higher rates, despite the part-time specialist. The covariance term is therefore positive but modest. This algebraic identity prevents a common audit error: attributing every difference between normalised averages to owner inclusion, when part of the difference is pure weighting arithmetic.\n\nInequality comparisons also depend on whether income is measured before or after taxes and transfers, at household or individual level, and over which period. OECD comparisons use equivalised disposable household income for their headline Gini coefficients, a concept far removed from a firm's monthly payroll [12]. That contrast is instructive rather than embarrassing. A workshop Gini of 0.278 cannot be ranked against a national disposable-income Gini without changing the subject. Within the workshop, however, the same coefficient can compare clearly defined variants of one payroll. Internal consistency, not external benchmarking, is the legitimate use here.\n\nGlobal poverty and inequality reports likewise warn that a rising mean can coexist with losses for particular groups, especially when shocks and fiscal responses are uneven [13]. The workshop version is smaller but structurally similar. A larger owner draw raises the pooled mean even if every employee wage is frozen. A new part-time hire at a high hourly rate can lower the headcount monthly mean while raising the firm's hourly labour cost. Neither movement is paradoxical once the denominator is visible. Paradox appears only when one number is asked to narrate every dimension of pay.\n\nThe theoretical conclusion is a reporting rule with four mandatory labels. First, name the population: employees only, or employees plus owner. Second, name the money: contractual monthly wages, excluding benefits and employer charges in this audit. Third, name the time unit: calendar month per head, contracted hour, or 220-hour full-time equivalent. Fourth, name the statistic: mean, median, share or Gini coefficient. A figure carrying those four labels can be debated productively. A figure carrying none of them is advertising copy wearing a statistical costume."
+    },
+    {
+      "title": "Approach",
+      "text": "The audit uses a declared invented composite workshop with eight employees and one owner. Monthly contracted hours range from 110 to 220. Monthly wages range from 1,210 to 6,600 reais. The owner withdraws 18,000 reais in the same month and has no contracted employee hours in the scenario. Benefits, overtime premiums, payroll taxes, thirteenth-salary accruals, profit sharing and in-kind payments are excluded by design. That exclusion is stated because including any of them would create another numerator. The audit isolates population and hours effects instead of mixing them with compensation-package effects, following the unit discipline of official average-wage series [3].\n\nThe first step reconstructs the claim exactly. Employee wages are added, the owner draw is added, and the pooled total is divided by nine people. If that calculation reproduces 5,031.11 reais, the claim's hidden recipe is identified. The second step removes the owner and recomputes the employee headcount mean and median. The third step converts each wage to an hourly rate by dividing by contracted monthly hours. The fourth step multiplies each rate by the 220-hour standard, producing an individually normalised full-time wage for every employee.\n\nThe fifth step aggregates hours before averaging. Total contracted hours are divided by 220 to obtain full-time equivalents. Total employee payroll is then divided by that quantity. The same result is obtained by dividing payroll by total hours and multiplying by 220, which provides an arithmetic cross-check. The sixth step compares that hours-weighted figure with the unweighted mean of normalised wages. Their difference is decomposed through the covariance between hours and hourly rates, so the audit explains the gap instead of merely displaying it, as weighting theory requires [11].\n\nDistributional checks accompany every average. Wages are sorted for the median and quartiles. The bottom half's payroll share, the top employee's share and the top two employees' share are calculated. Gini coefficients are computed for monthly employee wages, normalised wages and the pooled owner-inclusive distribution. Because the payroll is a complete invented population, population standard deviations are reported rather than sample estimates. No confidence interval is attached, since there is no sampling from a larger workshop population. Uncertainty enters through definitions and recording errors, not random selection [5].\n\nSensitivity analysis then perturbs the ingredients that a headline usually hides. The owner draw is varied from 6,000 to 30,000 reais while employee wages stay fixed. The full-time standard is changed from 220 to 200 monthly hours, corresponding to a shorter standard week. The part-time specialist's recorded hours are raised from 110 to 132, as if a weekly shift had been missed. All part-time schedules are also inflated by ten percent. Each perturbation is applied one at a time, preserving a clear audit trail from changed input to changed conclusion.\n\nTwo pay-policy counterfactuals test whether averages respond in the direction a casual reader expects. In one, the four lowest monthly wages rise by ten percent. In another, every employee receives a flat 200 reais. A third comparison raises all wages by ten percent, which must leave relative inequality unchanged. These scenarios are not recommendations. They are instruments for checking whether the mean, median and Gini coefficient tell compatible stories. A reporting format that cannot distinguish a bottom-focused raise from an owner-draw increase is too coarse for public claims.\n\nRounding is controlled throughout the audit. Money inputs are exact to the real. Hourly rates are exact to the cent in the composite design. Reported means are rounded to cents, shares to two decimal places in percentages, and Gini coefficients to three decimal places. Recomputations in the text use unrounded totals wherever a ratio is formed. Small last-digit differences from multiplying rounded intermediates are therefore expected and immaterial. The central gaps are hundreds or thousands of reais, far beyond any rounding tolerance.\n\nThe inclusion criteria are explicit. A person enters the employee population only with a contractual wage and contracted monthly hours. The owner enters only in the clearly labelled pooled sensitivity, never in the employee wage statistics. Hours are contracted hours, not attendance, productivity or billable time. The standard month is 220 hours, chosen as a transparent full-time benchmark for the scenario. Changing that benchmark rescales full-time equivalent pay but does not change hourly rates, rankings or the Gini coefficient of normalised wages. Those invariances are checked rather than assumed.\n\nFinally, the audit applies a plain-language test to every candidate headline. A sentence passes only if a reader can tell who is counted, what money is counted, over what time unit, and which statistic is used. The original claim fails all four parts. Revised sentences are proposed in the discussion with the labels restored. This qualitative test matters because numerical correctness alone does not prevent misreading. The pooled mean is correctly calculated and still misleading when called an average salary without qualification.\n\nA final procedural safeguard is independent recomputation from the raw table alone. Totals are rebuilt without using any intermediate headline, sorted lists are rewritten from scratch, and each ratio is formed in two algebraically equivalent ways where possible. Payroll per full-time equivalent, for example, is checked both as payroll divided by standardised workers and as hourly cost multiplied by the standard month. Agreement between those routes catches transcription slips. Disagreement between differently weighted averages is not treated as an error until the covariance identity has been checked [11]."
+    },
+    {
+      "title": "Development and Discussion",
+      "text": "The claim reconstructs perfectly once its hidden recipe is exposed. Employee wages sum to 27,280 reais. Adding the owner's 18,000 reais gives 45,280 reais. Dividing by nine people, eight employees plus the owner, gives 5,031.11 reais. No arithmetic mistake is required. The misleading step is semantic: an owner draw has been renamed as salary, and the owner has been counted as one more employee. The audit's first finding is therefore about classification, not calculation. A correct division can still answer the wrong question [4].\n\nRemoving the owner changes the story immediately. The employee headcount mean is 27,280 divided by eight, or 3,410.00 reais per month. The claimed figure exceeds that mean by 1,621.11 reais, an inflation of 47.54 percent. The median employee wage is 3,025.00 reais, the midpoint between 2,750 and 3,300 reais in the sorted list. Against the median, the claim is 66.32 percent too high. Six of the eight employees earn less than the advertised average. Only the foreman and the manager exceed it, which should already make a reader suspicious, because the median exposes what the mean conceals [6].\n\nThe sorted monthly wages are 1,210, 1,650, 2,420, 2,750, 3,300, 4,400, 4,950 and 6,600 reais. Their range is 5,390 reais, and the highest wage is 5.45 times the lowest. The first quartile is 2,227.50 reais and the third quartile is 4,537.50 reais under the inclusive convention, giving an interquartile range of 2,310 reais. The population standard deviation is 1,691.64 reais, almost half the mean. This is a dispersed payroll, not a cluster around 5,031 reais. The headline sits in the upper tail while pretending to occupy the centre.\n\nPayroll shares sharpen that conclusion. The bottom four employees together receive 8,030 reais, only 29.44 percent of employee payroll. The manager alone receives 6,600 reais, or 24.19 percent. The top two employees receive 11,550 reais, or 42.34 percent, considerably more than the entire bottom half. A mean drawn upward by that top tail cannot describe the typical monthly experience. The median and shares are not decorative supplements. They are the evidence that the mean's location in the distribution is unrepresentative of most employees.\n\nHours explain part of the monthly dispersion, but not all of it. Contracted hours total 1,386 per month. At a 220-hour standard, the workshop employs 6.30 full-time equivalents, not eight full-time workers. Payroll per full-time equivalent is 27,280 divided by 6.30, or 4,330.16 reais. That figure is 920.16 reais above the headcount mean. The increase does not mean anyone received a raise. It means part-time wages are no longer averaged as if they purchased a full month of labour. Denominator repair raises the average because the denominator shrinks from eight heads to 6.30 standardised workers.\n\nHourly rates reveal the pay structure hidden by monthly totals. The apprentice earns 11.00 reais per hour, the helper 12.50, the clerk 13.75, the mechanic 15.00, the senior mechanic 20.00, the part-time specialist and foreman 25.00, and the manager 30.00. The median hourly rate is 17.50 reais. The part-time specialist, fourth from the bottom in monthly wage, is tied for second from the top in hourly pay. Any audit that ranks workers only by monthly wage misclassifies that specialist as low-paid. Monthly income and pay rate are both real, but they are not interchangeable [10].\n\nNormalising each wage to 220 hours gives 2,420, 2,750, 3,025, 5,500, 3,300, 4,400, 5,500 and 6,600 reais. Sorted, the median normalised wage is 3,850 reais. The mean of these individually normalised wages is 4,186.88 reais. That equals the unweighted mean hourly rate, 19.03 reais, multiplied by 220. It is lower than payroll per full-time equivalent by 143.28 reais. The gap is not an inconsistency. It records that hours and hourly rates are positively associated overall, so hours-weighted pay exceeds equal-person-weighted pay.\n\nThe covariance identity makes that gap exact. Mean contracted hours equal 173.25. The population covariance between hours and hourly rates is 112.84 real-hours in the corresponding product units. Dividing covariance by mean hours gives 0.65 reais per hour, precisely the difference between the hours-weighted rate of 19.68 reais and the unweighted mean rate of 19.03 reais. Multiplied by 220, that hourly gap becomes the 143.28 reais monthly gap. An auditor who cannot explain this identity may falsely accuse one of the two normalised averages of being wrong. Both are right, for different weighting populations.\n\nInequality falls when hours are normalised, because part of monthly inequality was schedule inequality. The Gini coefficient for monthly employee wages is 0.278. For hourly rates, and equivalently for 220-hour normalised wages, it is 0.192. The bottom half's share rises from 29.44 percent of monthly payroll to 34.32 percent of the sum of normalised wages. That second share is a constructed comparison, not money actually paid, and the article labels it as such. Still, the direction is informative: equalising time units compresses measured pay dispersion substantially.\n\nPooling the owner reverses that compression dramatically. The owner receives 39.75 percent of all pooled money, more than the bottom six employees combined. The pooled Gini coefficient rises to 0.435, far above the employee monthly value of 0.278. The pooled median, however, is only 3,300 reais, because inserting one huge value into a nine-person list moves the middle rank by one employee. Mean and Gini explode while the median barely moves. That contrast is the cleanest possible demonstration that the claim's average is an owner-draw artefact [2].\n\nSensitivity to the draw confirms the mechanism. If the owner withdrew 6,000 reais, the pooled nine-person mean would be 3,697.78 reais. At 12,000 reais, it would be 4,364.44 reais. At 24,000 reais, it would reach 5,697.78 reais, and at 30,000 reais it would reach 6,364.44 reais. Every additional 9,000 reais withdrawn by the owner adds exactly 1,000 reais to the pooled mean, with no employee paid a cent more. A statistic that can be raised at will by the person advertising it needs especially clear labelling.\n\nThe corresponding pooled Gini values move from 0.276 at a 6,000 reais draw to 0.366 at 12,000, 0.435 at 18,000, 0.488 at 24,000 and 0.530 at 30,000 reais. Interestingly, a modest draw near the manager's wage can slightly reduce pooled inequality by filling the upper-middle range. Beyond that point, concentration dominates. This non-monotonic start warns against slogans. Owner inclusion does not automatically raise every inequality index at every draw level. It does, however, always change the population and therefore the meaning of the average.\n\nChanging the full-time standard rescales the normalised headline without changing any worker's pay. At 200 hours per standard month, total hours equal 6.93 full-time equivalents. Payroll per full-time equivalent becomes 3,936.51 reais instead of 4,330.16 reais. The ratio between the two figures is exactly 200 divided by 220. Hourly rates, rankings and normalised Gini values remain untouched. A report that quotes full-time equivalent pay without naming its standard month invites false comparisons between firms using different schedules. The standard is a unit definition, not a footnote [3].\n\nRecording errors in part-time hours have smaller but visible effects. If the specialist actually worked 132 hours rather than the recorded 110, total hours would rise to 1,408 and full-time equivalents to 6.40. Payroll per full-time equivalent would fall to 4,262.50 reais, a decrease of 67.66 reais. The specialist's true hourly rate would be 20.83 reais, not 25.00. If all part-time schedules were understated by ten percent, payroll per full-time equivalent would fall to 4,171.25 reais. Hours data quality therefore matters, although it cannot explain the original 5,031.11 reais claim.\n\nPay-policy counterfactuals show why the median and Gini coefficient should accompany any mean. Raising the four lowest monthly wages by ten percent costs 803 reais per month. The employee mean rises to 3,510.38 reais, and the monthly Gini coefficient falls from 0.278 to 0.258. A flat 200 reais raise for everyone costs 1,600 reais, lifts the mean to 3,610 reais, and reduces the Gini coefficient to 0.263. The cheaper bottom-focused policy reduces inequality slightly more, while the flat policy raises the mean more. One average cannot rank those outcomes by itself [7].\n\nA uniform ten percent raise for all employees would raise the mean to 3,751 reais and leave the Gini coefficient exactly at 0.278. Relative inequality is scale-invariant, even though absolute gaps widen in reais. The apprentice would gain 121 reais and the manager 660 reais. Calling that outcome equal treatment is defensible in percentage terms and contestable in cash terms. The audit does not settle the value judgement. It insists that the chosen statistic not smuggle the judgement in unnoticed. Mean, median, shares and Gini values expose different faces of the same policy.\n\nLow-pay thresholds add another useful lens. Two thirds of the median hourly rate equals 11.67 reais. Only the apprentice, at 11.00 reais per hour, falls below that relative threshold. By monthly wage, by contrast, four employees fall below two thirds of the claimed 5,031.11 reais average, a threshold of 3,354.07 reais. The second statement sounds alarming but mixes part-time schedules with an owner-inflated benchmark. The hourly threshold identifies a pay-rate problem affecting one employee. The monthly comparison identifies low monthly income, which may reflect chosen or imposed short hours. Policy responses differ, so the diagnosis must differ [12].\n\nThe honest headline is longer than the original claim, and that is unavoidable. A defensible sentence reads: eight employees receive 27,280 reais for 1,386 contracted hours, a median monthly wage of 3,025 reais, a headcount mean of 3,410 reais, and payroll of 4,330.16 reais per 220-hour full-time equivalent, while the owner separately withdraws 18,000 reais. Every number in that sentence can be recomputed from the table. No reader needs to guess who was counted. Brevity purchased by deleting the denominator is false economy in statistical communication.\n\nFor classroom use, the payroll offers a compact exercise in critical reading. Students can first reproduce the advertised average and discover the owner inside it. They can then sort wages, compute the median, convert hours, and explain why two normalised averages differ. The covariance identity may be extension material, but the denominator ladder is accessible with school arithmetic. The deeper lesson is civic as much as mathematical. Averages presented by employers, governments or platforms should trigger four questions before admiration or outrage: counted whom, counted what, over what time, and summarised how?\n\nLimitations remain explicit. The composite payroll excludes benefits, overtime, taxes, seniority, productivity, job risk and household needs. Contracted hours may differ from worked hours. The owner draw may partly compensate managerial labour, so excluding it from wages does not imply the owner contributed nothing. It implies only that a draw is not an employee salary. A fuller compensation audit would value the owner's managerial hours separately and split the draw into labour income, capital return and profit. That richer accounting would refine the pooled figure, not rehabilitate the unlabelled claim.\n\nA hiring scenario illustrates the same denominator logic in motion. Suppose the workshop hires another apprentice for 110 hours at 11 reais per hour, adding 1,210 reais to payroll. The headcount mean falls from 3,410.00 to 3,165.56 reais, because a ninth employee enters below the old mean. Payroll per full-time equivalent falls from 4,330.16 to 4,189.71 reais, since total hours rise to 1,496 and standardised employment to 6.80. The median monthly wage falls to 2,750 reais. Nothing about existing employees changed, yet every average moved. Composition effects are real effects on statistics, and honest reporting names them instead of attributing the fall to pay cuts [13]."
+    },
+    {
+      "title": "Conclusion",
+      "text": "The objective was to audit a workshop claim of a 5,031.11 reais average monthly salary. The method separated the owner draw from employee wages, normalised contracted hours to a 220-hour full-time equivalent standard, and compared means, medians, shares and Gini coefficients on one declared composite payroll. The results are unambiguous. The claim is reproduced only by pooling an 18,000 reais owner draw with eight employee wages and dividing by nine people. It is not the average employee salary under any labelled employee-only definition examined here.\n\nEmployees receive 27,280 reais for 1,386 monthly hours. Their headcount mean wage is 3,410.00 reais and their median monthly wage is 3,025.00 reais. Standardising contracted time yields 6.30 full-time equivalents; payroll per standardised worker reaches 4,330.16 reais, while equal-person weighting of normalised wages gives 4,186.88 reais. The difference between those normalised figures is explained by positive covariance between hours and hourly rates. Monthly-wage inequality, measured by a Gini coefficient of 0.278, falls to 0.192 after hours normalisation and rises to 0.435 when the owner draw is pooled.\n\nThe conclusion is a reporting rule rather than a preferred single number. Every payroll average should name its population, money concept, time denominator and summary statistic. Owner draws should be reported beside wages, not dissolved into them. Part-time schedules should be normalised when pay rates are compared, while monthly medians should remain visible when lived income is the subject. International wage statistics already separate hourly pay, employee status and self-employed income for related reasons [2]. Methodological work on inequality likewise begins with concepts and units before indices [4].\n\nA small workshop table can teach that discipline with unusual clarity. One payroll produced 3,025, 3,410, 4,186.88, 4,330.16 and 5,031.11 reais, each from correct arithmetic. Only the last figure misleads, because its label hides the owner and the denominator. The contribution of this audit is the denominator ladder that separates those values and assigns each one a question it can honestly answer. Average salary is not a fact waiting to be read off a payroll. It is a construction, and constructions must show their joints.\n\nThree practical recommendations follow for any small firm publishing pay statistics. First, print the employee count, total contracted hours and payroll total beside every average, so readers can rebuild the ratio. Second, report the owner draw on its own line with a short explanation of what it compensates, rather than blending profit-like withdrawals into wages. Third, pair every mean with a median and state the full-time standard whenever normalised pay is quoted. Those habits cost one extra sentence. They prevent the most common misreading, in which a pooled, owner-inflated, hours-blind figure is mistaken for a typical employee's monthly salary [3].\n\nFor students, the exercise also separates three ideas that everyday language compresses into the single word average. A typical person is located by a median. A total spread over heads is a headcount mean. A total spread over standardised labour input is payroll per full-time equivalent. Each idea is legitimate, and each becomes false advertising when substituted for another. Recognising that substitution in a workshop payroll builds the same critical reflex needed for national wage releases, platform earnings claims and school survey graphs [1].\n\nThe audit also leaves a compact test for future claims in any discipline where a total is divided by a contested count. Ask what happens when the most extreme recipient is removed, when the time unit is standardised, and when the middle observation replaces the mean. If those three operations move the headline by hundreds of reais, the original sentence was never a summary; it was a selection. Publishing the sensitivity beside the headline converts that selection back into evidence. Readers can then disagree about interpretation while agreeing completely about arithmetic, which is exactly where statistical argument should begin [6]. That discipline protects workers, owners and readers alike from confident numbers with invisible denominators."
+    }
+  ],
+  "slug": "workshop-payroll-hours-normalisation-owner-draw-fte-mean-audit-mathematics",
+  "tables": [
+    {
+      "caption": "Declared invented composite workshop payroll inputs, hourly rates and 220-hour normalised wages.",
+      "rows": [
+        [
+          "Person",
+          "Contracted hours/month",
+          "Monthly wage or draw (reais)",
+          "Hourly rate (reais)",
+          "Normalised 220-hour wage (reais)"
+        ],
+        [
+          "Apprentice",
+          "110",
+          "1210",
+          "11.00",
+          "2420"
+        ],
+        [
+          "Helper",
+          "132",
+          "1650",
+          "12.50",
+          "2750"
+        ],
+        [
+          "Clerk",
+          "176",
+          "2420",
+          "13.75",
+          "3025"
+        ],
+        [
+          "Part-time specialist",
+          "110",
+          "2750",
+          "25.00",
+          "5500"
+        ],
+        [
+          "Mechanic",
+          "220",
+          "3300",
+          "15.00",
+          "3300"
+        ],
+        [
+          "Senior mechanic",
+          "220",
+          "4400",
+          "20.00",
+          "4400"
+        ],
+        [
+          "Foreman",
+          "198",
+          "4950",
+          "25.00",
+          "5500"
+        ],
+        [
+          "Manager",
+          "220",
+          "6600",
+          "30.00",
+          "6600"
+        ],
+        [
+          "All employees",
+          "1386",
+          "27280",
+          "19.68 weighted",
+          "4330.16 per FTE"
+        ],
+        [
+          "Owner draw (separate)",
+          "not contracted",
+          "18000",
+          "not applicable",
+          "not applicable"
+        ]
+      ],
+      "source": "Invented composite teaching scenario stated in this article."
+    },
+    {
+      "caption": "Denominator ladder for the same composite payroll: each statistic with its population and time unit.",
+      "rows": [
+        [
+          "Statistic",
+          "Population",
+          "Time unit",
+          "Value",
+          "Gini coefficient"
+        ],
+        [
+          "Median monthly wage",
+          "8 employees",
+          "month per head",
+          "3025.00 reais",
+          "0.278 monthly"
+        ],
+        [
+          "Headcount mean wage",
+          "8 employees",
+          "month per head",
+          "3410.00 reais",
+          "0.278 monthly"
+        ],
+        [
+          "Median normalised wage",
+          "8 employees",
+          "220-hour month",
+          "3850.00 reais",
+          "0.192 normalised"
+        ],
+        [
+          "Mean normalised wage",
+          "8 employees, equal person weight",
+          "220-hour month",
+          "4186.88 reais",
+          "0.192 normalised"
+        ],
+        [
+          "Payroll per full-time equivalent",
+          "6.30 FTE, equal hour weight",
+          "220-hour month",
+          "4330.16 reais",
+          "0.192 hourly"
+        ],
+        [
+          "Pooled mean with owner draw",
+          "8 employees plus owner",
+          "month per person",
+          "5031.11 reais",
+          "0.435 pooled"
+        ]
+      ],
+      "source": "Calculations from the declared invented composite inputs in this article."
+    }
+  ],
+  "title": "One Owner Draw Is Not a Wage: Hours Normalisation and Full-Time Equivalent Means in a Small Workshop Payroll"
+}
