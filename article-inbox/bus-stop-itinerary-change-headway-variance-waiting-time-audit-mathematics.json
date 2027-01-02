@@ -1,0 +1,323 @@
+{
+  "abstract": "Objective: this article examines how an itinerary change can lengthen passenger waiting time at a bus stop while the mean headway stays fixed. Method: a declared invented composite scenario compares regular twelve-minute gaps with alternating eight and sixteen, four and twenty, and two and twenty-two minute gaps under exact recomputation for uniformly arriving passengers. Expected waits, variance penalties, long-wait shares and break-even frequencies are derived from the squared-gap formula. Result: the expected wait rises from 6.00 minutes to 6.67, 8.67 and 10.17 minutes although every regime provides five buses per hour. Half of passengers wait over ten minutes in the severe regime. A bunched pattern needs a mean headway near 8.3 minutes to match the regular benchmark. The analysis also separates supply, regularity and passenger experience so that each can be audited independently after a route revision. The framework is transferable to any stop with observed headway records. Conclusion: unchanged frequency does not mean unchanged service. Audits after itinerary changes should report mean headway, regularity, expected passenger wait and long-wait shares together.",
+  "article_type": "theoretical",
+  "author": "Paulo Sérgio de Andrade",
+  "bncc": "EM13MAT101",
+  "classification": [
+    "Mathematics"
+  ],
+  "declarations": {
+    "ai_use": "AI assistance was used in drafting and checking this article; the author reviewed the content and takes responsibility for it.",
+    "author_contributions": "The author conceived the analysis, performed all calculations, wrote the article and approved the final version.",
+    "conflict_of_interest": "The author declares no conflict of interest.",
+    "data_availability": "All invented composite inputs, tables, equations and recomputations are stated in full in the article; cited sources are publicly available.",
+    "ethics": "No human participants, animals or personal data were involved; the bus stop, itinerary change, gaps and passengers are a declared invented composite teaching scenario created for this analysis, and no real person or organisation is described.",
+    "funding": "No external funding was received for this article.",
+    "license": "This article is published under the CC BY 4.0 license."
+  },
+  "discipline": "Mathematics",
+  "equations": [
+    "expected wait: E[W] = sum(H_i^2) / (2 sum(H_i)) for observed headways H_i under uniform arrivals",
+    "mean-variance form: E[W] = mu/2 + Var(H)/(2 mu), where mu is the mean headway",
+    "coefficient form: E[W] = (mu/2)(1 + CV^2), where CV is the standard deviation divided by the mean",
+    "benchmark: gaps 12 and 12 minutes give E[W] = (144+144)/(2 x 24) = 6.00 minutes",
+    "mild regime: gaps 8 and 16 minutes give E[W] = (64+256)/48 = 6.67 minutes",
+    "bunched regime: gaps 4 and 20 minutes give E[W] = (16+400)/48 = 8.67 minutes",
+    "severe regime: gaps 2 and 22 minutes give E[W] = (4+484)/48 = 10.17 minutes",
+    "long-wait share: P(W > t) = sum(max(H_i - t, 0)) / sum(H_i)",
+    "break-even mean: mu* = 12/(1+CV^2); bunched CV = 2/3 gives mu* = 8.31 minutes",
+    "severe break-even: CV = 5/6 gives mu* = 12/(1+25/36) = 7.08 minutes"
+  ],
+  "journal": "Dragonfly Journal of Mathematics",
+  "keywords": [
+    "bus headway",
+    "waiting time paradox",
+    "headway variance",
+    "bus bunching",
+    "passenger waiting time",
+    "itinerary change"
+  ],
+  "language": "en",
+  "orcid": "0009-0007-6299-2008",
+  "published_at": "2026-12-30T03:23:36Z",
+  "references": [
+    {
+      "authors": "Masuda, N.; Porter, M. A.",
+      "database": "crossref",
+      "doi": "10.3389/frym.2020.582433",
+      "source": "Frontiers for Young Minds",
+      "source_site": "https://doi.org/",
+      "title": "The Waiting-Time Paradox",
+      "url": "https://doi.org/10.3389/frym.2020.582433",
+      "year": 2021
+    },
+    {
+      "authors": "Wilson, R.",
+      "database": "crossref",
+      "doi": "10.1016/0167-6377(83)90061-5",
+      "source": "Operations Research Letters",
+      "source_site": "https://doi.org/",
+      "title": "The inspection paradox in renewal-reward processes",
+      "url": "https://doi.org/10.1016/0167-6377(83)90061-5",
+      "year": 1983
+    },
+    {
+      "authors": "Gakis, K.; Sivazlian, B. D.",
+      "database": "crossref",
+      "doi": "10.1080/07362999308809300",
+      "source": "Stochastic Analysis and Applications",
+      "source_site": "https://doi.org/",
+      "title": "A generalization of the inspection paradox in an ordinary renewal process",
+      "url": "https://doi.org/10.1080/07362999308809300",
+      "year": 1993
+    },
+    {
+      "authors": "Nagatani, T.",
+      "database": "crossref",
+      "doi": "10.1103/physreve.63.036115",
+      "source": "Physical Review E",
+      "source_site": "https://doi.org/",
+      "title": "Bunching transition in a time-headway model of a bus route",
+      "url": "https://doi.org/10.1103/physreve.63.036115",
+      "year": 2001
+    },
+    {
+      "authors": "Vismara, L.; Saw, V.-L.; Chew, L. Y.",
+      "database": "crossref",
+      "doi": "10.2139/ssrn.4004960",
+      "source": "SSRN",
+      "source_site": "https://doi.org/",
+      "title": "Can Bus Bunching Reduce Waiting Time?",
+      "url": "https://doi.org/10.2139/ssrn.4004960",
+      "year": 2022
+    },
+    {
+      "authors": "Olvera-Toscano, C. M.; Ríos-Solís, Y. Á.; Ríos-Mercado, R. Z.; Sánchez Nigenda, R.",
+      "database": "europepmc",
+      "doi": "10.1007/s12469-023-00326-7",
+      "source": "Public Transport",
+      "source_site": "https://doi.org/",
+      "title": "Holding times to maintain quasi-regular headways and reduce real-time bus bunching",
+      "url": "https://doi.org/10.1007/s12469-023-00326-7",
+      "year": 2023
+    },
+    {
+      "authors": "Drabicki, A.; Kucharski, R.; Cats, O.",
+      "database": "europepmc",
+      "doi": "10.1007/s11116-022-10270-3",
+      "source": "Transportation",
+      "source_site": "https://doi.org/",
+      "title": "Mitigating bus bunching with real-time crowding information",
+      "url": "https://doi.org/10.1007/s11116-022-10270-3",
+      "year": 2023
+    },
+    {
+      "authors": "Ge, L.; Voß, S.; Xie, L.",
+      "database": "europepmc",
+      "doi": "10.1007/s12469-022-00301-8",
+      "source": "Public Transport",
+      "source_site": "https://doi.org/",
+      "title": "Robustness and disturbances in public transport",
+      "url": "https://doi.org/10.1007/s12469-022-00301-8",
+      "year": 2022
+    },
+    {
+      "authors": "Moosavi, S. M. H.; Ismail, A.; Yuen, C. W.",
+      "database": "europepmc",
+      "doi": "10.1371/journal.pone.0232799",
+      "source": "PLOS ONE",
+      "source_site": "https://doi.org/",
+      "title": "Using simulation model as a tool for analyzing bus service reliability and implementing improvement strategies",
+      "url": "https://doi.org/10.1371/journal.pone.0232799",
+      "year": 2020
+    },
+    {
+      "authors": "Khan, Z. S.; He, W.; Menendez, M.",
+      "database": "arxiv",
+      "source": "arXiv",
+      "source_site": "https://arxiv.org/",
+      "title": "Application of Modular Vehicle Technology to Mitigate Bus Bunching",
+      "url": "https://arxiv.org/abs/2202.06039",
+      "year": 2022
+    },
+    {
+      "authors": "Masuda, N.; Hiraoka, T.",
+      "database": "arxiv",
+      "source": "arXiv",
+      "source_site": "https://arxiv.org/",
+      "title": "Waiting-time paradox in 1922",
+      "url": "https://arxiv.org/abs/2004.14081",
+      "year": 2020
+    },
+    {
+      "authors": "Arratia, R.; Goldstein, L.",
+      "database": "arxiv",
+      "source": "arXiv",
+      "source_site": "https://arxiv.org/",
+      "title": "Size bias, sampling, the waiting time paradox, and infinite divisibility: when is the increment independent?",
+      "url": "https://arxiv.org/abs/1007.3910",
+      "year": 2010
+    }
+  ],
+  "sections": [
+    {
+      "title": "Introduction",
+      "text": "A bus stop can look unchanged on a timetable and still become worse for the people standing at it. The scheduled interval between buses may stay at twelve minutes before and after an itinerary change. The number of buses per hour may also stay exactly the same. Yet passengers may wait longer on average after the change than they waited before it. The reason is not a missing bus or a slower vehicle. The reason is the pattern in which the gaps between buses are arranged. When gaps become uneven, more passengers arrive during the long gaps than during the short ones. That simple fact changes the average wait even when the average gap does not move at all [1].\n\nThis article examines that effect for a single neighbourhood bus stop. The setting is a declared invented composite teaching scenario, not a real route or a real city service. Before the itinerary change, buses pass every twelve minutes in a regular pattern. After the change, the route is longer, two services overlap near the stop, and the gaps alternate between short and long values. The mean gap remains twelve minutes in the main comparison. Only the spread of the gaps changes, from perfectly regular to mildly uneven, then bunched, then severe. Holding the mean fixed isolates the mathematical role of variance.\n\nThe waiting-time paradox is the classical name for part of this phenomenon. A passenger who arrives at a random moment is more likely to land in a long interval than in a short one. The interval that contains a random arrival is therefore longer, on average, than a typical interval chosen from the timetable. Masuda and Porter present this paradox in an accessible form for general readers [1]. Earlier work connected the same idea with the inspection paradox in renewal processes [2]. A later generalisation treated the inspection paradox for an ordinary renewal process in more formal terms [3].\n\nTransport practice adds a second layer to the same mathematics. Buses do not merely have random gaps drawn once and for all. They interact with traffic, boarding passengers, signals and each other along the route. A delayed bus collects more waiting passengers at the next stop. Boarding then takes longer, so the delay grows. The following bus finds fewer passengers, boards quickly and catches up. Nagatani modelled a bunching transition in a time-headway model of a bus route [4]. That feedback explains how pairs of buses can arrive together after a long empty gap.\n\nThe question studied here is narrower than the full dynamics of bunching. It asks what a passenger-facing audit should report when an itinerary changes. A report that gives only buses per hour can declare the service unchanged. A report that gives only the mean headway can do the same. Both reports would miss the increase in expected waiting time. They would also miss the increase in the share of passengers who wait more than ten or fifteen minutes. The contribution of this article is a novel audit framework that separates frequency, regularity and passenger-experienced waiting time.\n\nThree quantities organise the whole analysis. The first is the mean headway, which measures how often buses pass in the long run. The second is the variance of the headway, which measures how uneven the gaps are. The third is the expected waiting time for a passenger who arrives uniformly at random. The central formula links all three quantities in one line. Expected wait equals half the mean headway plus a variance penalty. When the variance is zero, the familiar half-headway rule is exact. When the variance grows, the penalty grows with it, and the half-headway rule becomes optimistic.\n\nThe itinerary change in the invented scenario makes the penalty visible in minutes. With regular twelve-minute gaps, the expected wait is six minutes. With alternating eight- and sixteen-minute gaps, it rises to about six minutes and forty seconds. With alternating four- and twenty-minute gaps, it rises to eight minutes and forty seconds. With alternating two- and twenty-two-minute gaps, it rises above ten minutes. In every case the mean headway is still twelve minutes. A passenger would feel a large deterioration that a frequency-only report cannot see. The numbers are exact consequences of the stated gaps, not estimates from field data.\n\nThe article also asks how much extra frequency would be needed to compensate for irregularity. That question matters because an itinerary change is often defended with added buses. Added buses help, but they may not help enough if the gaps stay uneven. The analysis derives a break-even mean headway for each level of irregularity. It shows that a bunched service needs a mean headway near eight minutes merely to match a regular twelve-minute service. A severely uneven service needs a mean near seven minutes to match the same benchmark. Frequency and regularity are therefore substitutes only at a steep exchange rate.\n\nThe scope of the article is deliberately limited and should be read that way. Passengers are assumed to arrive uniformly at random, without consulting a timetable. That assumption suits a frequent urban service better than a rare rural one. Buses are assumed to have enough capacity for everyone waiting. Travel time inside the bus is not modelled, and neither are fares, crowding or transfers. Those omissions are stated openly so that the waiting-time result is not oversold. Within its scope, however, the result is exact and does not depend on simulation. Any reader can recompute every number from the gaps given in the tables.\n\nThe rest of the article proceeds in a fixed order. The theoretical background derives the waiting-time formula and connects it with bunching research. The approach fixes the invented scenario, the regimes and the comparison criteria before any result is reported. The development section computes expected waits, long-wait shares and break-even frequencies. It also discusses what an audit should publish after an itinerary change. The conclusion states the practical rule that follows from the mathematics. That rule is short enough to print on a timetable notice. Report the mean gap, report its spread, and report the wait that passengers actually experience."
+    },
+    {
+      "title": "Theoretical Background",
+      "text": "A headway is the time between two successive buses passing the same stop. If buses pass at times separated by gaps H1, H2 and so on, the headway sequence describes the service at that stop. The mean headway is the ordinary average of those gaps over a long period. Its reciprocal is the frequency, usually expressed as buses per hour. A mean headway of twelve minutes means five buses per hour. That statement is true for regular gaps and for wildly uneven gaps alike. Frequency alone therefore cannot distinguish a calm service from a bunched one.\n\nWaiting time depends on where a passenger lands inside a gap. Suppose a passenger arrives at a uniformly random moment during a long observation window. The probability of landing in a particular gap is proportional to the length of that gap. Long gaps occupy more of the clock, so they collect more arrivals. Conditional on landing in a gap of length h, the expected remaining wait is h divided by two. Combining those two facts gives the expected wait as a length-weighted average. In symbols, the expected wait is the sum of squared gaps divided by twice the sum of gaps. Squaring is the mathematical signature of the length bias.\n\nThe same formula can be rewritten with the mean and the variance of the headway. The average of the squared gaps equals the variance plus the square of the mean. Dividing by twice the mean gives half the mean plus the variance divided by twice the mean. The second term is the irregularity penalty studied in this article. It is zero only when every gap is identical. It grows with the variance, and it shrinks when the mean headway is larger. For a fixed mean, doubling the standard deviation multiplies the penalty by four. Variance, not standard deviation, is the quantity that enters the passenger wait directly.\n\nThis length-biased sampling is the heart of the waiting-time paradox [1]. The paradox is not that buses conspire against passengers. It is that the passenger's viewpoint samples time, while the timetable samples vehicles. A gap chosen by pointing at the timetable has the ordinary mean length. A gap chosen by pointing at a random moment on the clock is length-biased. Wilson studied the inspection paradox in renewal-reward processes, where the interval containing an inspection point is systematically longer [2]. Gakis and Sivazlian generalised the inspection paradox in an ordinary renewal process [3]. The bus stop is a concrete renewal process in which the reward is a shorter or longer wait.\n\nBus bunching turns this static sampling effect into a dynamic problem. In a time-headway model, a bus that falls behind meets more waiting passengers and falls further behind. Nagatani showed a bunching transition in such a model of a bus route [4]. Vismara, Saw and Chew asked whether bus bunching can ever reduce waiting time, which shows that the answer depends on the operating regime [5]. Their question is a useful warning against slogans. Bunching is usually harmful for waiting passengers, but the size of the harm must be computed, not assumed. The present article computes that harm for fixed gap patterns after an itinerary change.\n\nControl strategies try to restore regularity after disturbances appear. Holding a bus briefly at a stop can prevent it from catching the bus ahead. Olvera-Toscano and co-authors studied holding times to maintain quasi-regular headways and reduce real-time bus bunching [6]. Real-time information can also change passenger behaviour and crowding patterns. Drabicki, Kucharski and Cats examined mitigating bus bunching with real-time crowding information [7]. These studies share a common premise with the present analysis. Regularity is a service quality in its own right, separate from the number of vehicles deployed.\n\nRobustness research makes the same point from the planning side. A timetable that is optimal under nominal travel times may degrade sharply under disturbances. Ge, Voß and Xie reviewed robustness and disturbances in public transport [8]. Simulation studies of bus service reliability likewise treat headway regularity as a performance dimension. Moosavi, Ismail and Yuen used a simulation model to analyse bus service reliability and improvement strategies [9]. An audit after an itinerary change belongs to this family of checks. It should measure whether the new route pattern preserved regularity, not only whether it preserved frequency.\n\nNew vehicle concepts enter the discussion when bunching is severe. Khan, He and Menendez studied modular vehicle technology as a way to mitigate bus bunching [10]. The historical literature shows that the underlying paradox was recognised long before modern control systems. Masuda and Hiraoka traced the waiting-time paradox back to a discussion in 1922 [11]. The probability theory behind length-biased sampling is also well developed. Arratia and Goldstein analysed size bias, sampling and the waiting-time paradox together [12]. Size bias is the general name for the effect in which larger intervals are sampled with higher probability.\n\nA coefficient of variation gives a scale-free measure of irregularity. It is the standard deviation of the headway divided by its mean. In terms of this coefficient, the expected wait equals half the mean headway times one plus its square. A coefficient of one third therefore raises the wait by about eleven percent. A coefficient of two thirds raises it by about forty-four percent. A coefficient of five sixths raises it by about sixty-nine percent. These percentages explain why modest-looking unevenness already matters to passengers. They also give planners a compact target: keep the coefficient of variation small, or pay for frequency.\n\nLong-wait shares add a distributional view that the mean alone cannot provide. Two services can share the same expected wait and still differ in the tail. The share of passengers waiting more than a threshold t has an exact formula for fixed gaps. It is the total length of gap portions lying more than t minutes before the next bus, divided by the total time. For a gap of length h, that portion is the positive part of h minus t. This formula needs no distributional assumption beyond uniform arrivals. It lets an audit report, for example, the share waiting over ten minutes. Passengers remember those long waits more than they remember the average.\n\nThe theory therefore supplies three complementary audit quantities. The mean headway measures supply. The variance or coefficient of variation measures regularity. The expected wait and long-wait shares measure passenger experience. A change that preserves the first quantity while damaging the second will damage the third. That is the precise sense in which an itinerary change can worsen a stop without removing a single bus. The next section fixes a concrete scenario in which each quantity can be computed exactly. Exact computation matters because the dispute in practice is often about arithmetic, not about philosophy.\n\nA further distinction separates scheduled headways from observed headways at the stop. The schedule may promise even spacing at the terminal where buses depart. Travel-time variation along the route then reshapes the gaps before the stop is reached. Passengers experience the observed gaps, not the departure plan. An audit based on scheduled headways can therefore certify regularity that nobody at the stop receives. Observed headways from vehicle location records are the correct input for the waiting-time formula. This distinction is central to robustness thinking in public transport planning [8]. It also explains why an itinerary that lengthens the route can damage a downstream stop. More route before the stop means more accumulated variation in the gaps that arrive there."
+    },
+    {
+      "title": "Approach",
+      "text": "The method is exact recomputation on a declared invented composite scenario. No field data were collected, and no real route, stop or passenger is described. The scenario was fixed before any comparison was made, so that the criteria could not drift toward a preferred answer. A single neighbourhood bus stop is observed over a repeating cycle of gaps. Passengers arrive uniformly at random over time and board the first bus that arrives. Every bus has enough capacity, and boarding time does not change the stated gaps. These assumptions isolate the effect of gap pattern from every other service feature.\n\nThe first step of the protocol defines the before regime. Before the itinerary change, buses pass every twelve minutes without variation. The gap pattern is twelve minutes repeated, so the mean headway is twelve and the variance is zero. This regime is the benchmark for every later comparison. Its expected wait under uniform arrivals is six minutes. Its share of passengers waiting more than ten minutes is one sixth, about sixteen point seven percent. No passenger waits more than twelve minutes, because no gap is longer than twelve. The benchmark is intentionally calm so that irregularity effects are easy to see.\n\nThe second step defines three after regimes with the same mean headway. In the mild regime, gaps alternate between eight and sixteen minutes. In the bunched regime, gaps alternate between four and twenty minutes. In the severe regime, gaps alternate between two and twenty-two minutes. Each pair sums to twenty-four minutes, so each mean headway is exactly twelve minutes. Each regime therefore provides five buses per hour, exactly like the benchmark. The only difference across regimes is the spread of the gaps. Any difference in waiting time is thus attributable to variance alone.\n\nThe selection criteria for these regimes were stated in advance. The gaps had to be whole minutes, so that readers could verify the arithmetic by hand. The mean had to stay at twelve minutes, so that frequency could not explain the results. The spread had to increase in clear steps, from mild to severe. The severe regime had to remain physically plausible, with a two-minute gap rather than simultaneous buses. These criteria make the scenario a teaching instrument rather than a forecast. A real audit would replace the invented gaps with observed headways from vehicle location data. The formulas and the audit logic would remain unchanged.\n\nThe third step defines the quantities computed for every regime. The analysis computes the mean headway, the variance, the standard deviation and the coefficient of variation. It computes the expected waiting time from the squared-gap formula. It computes the share of passengers waiting more than ten minutes and more than fifteen minutes. It also computes the share of passengers who land in the longer gap of each pair. That last quantity exposes the length-bias mechanism in plain language. Together these measures describe supply, regularity and passenger experience without redundancy.\n\nThe fourth step adds a frequency-compensation comparison. Two extra regimes test whether more buses can offset irregularity. One regime has alternating three- and fifteen-minute gaps, with a mean of nine minutes. The other has regular ten-minute gaps, with a mean of ten minutes. The first regime offers more buses per hour but keeps the bunched pattern. The second offers fewer additional buses but restores perfect regularity. Comparing them shows the exchange rate between frequency and regularity. The comparison also yields break-even mean headways for the bunched and severe patterns.\n\nThe data source for every number is the stated gap pattern itself. No external dataset is imported, and no parameter is estimated from observations. This is a deliberate choice for a theoretical article. Exact inputs produce exact outputs, and disagreements can be settled by recomputation. The cited literature supplies the concepts, the paradox and the bunching mechanisms [1][4][5]. It does not supply the numerical scenario, which is invented and declared as such. Holding strategies and robustness studies motivate the audit recommendations [6][8]. They are not used as evidence for the arithmetic, which stands on its own derivation.\n\nThe procedure for checking the arithmetic has three layers. First, each expected wait is computed from the squared-gap formula. Second, the same wait is recomputed from the mean-plus-variance-penalty formula. The two routes must agree exactly, and they do in every regime. Third, the long-wait shares are computed from gap portions and checked against the total cycle length. Shares must lie between zero and one and must fall as the threshold rises. These checks guard against the most common spreadsheet errors in headway audits. They also mirror the triple-checking habit that a public audit should adopt.\n\nTwo limitations of the approach are declared before the results. Uniform random arrivals ignore timetable-aware behaviour, which matters more as headways grow. Capacity limits are ignored, although a crowded first bus after a long gap can leave passengers behind. Both limitations would change the size of the effect in a real service. Neither limitation changes the direction of the variance penalty under the stated assumptions. The article therefore claims an exact result inside the scenario and a transferable audit method outside it. It does not claim that any real stop has the invented gap pattern. That boundary between scenario and evidence is maintained throughout the discussion.\n\nThe comparison criteria were also fixed before the results were examined. A regime counts as worse when its expected wait exceeds the benchmark wait. It counts as materially worse when the excess reaches one full minute. Long-wait shares use thresholds of ten and fifteen minutes, chosen as round passenger-relevant values. Break-even frequency is judged against the six-minute benchmark wait, not against the after regimes. These criteria prevent a common reporting manoeuvre after service changes. That manoeuvre compares the new service with its own worst month instead of with the previous service. A fixed benchmark, declared in advance, keeps the comparison honest. The same discipline should govern any real audit that follows an itinerary revision [9]."
+    },
+    {
+      "title": "Development and Discussion",
+      "text": "The first result is that expected waiting time rises steeply while frequency stays fixed. The regular benchmark gives an expected wait of exactly six minutes. The mild eight-and-sixteen regime gives six minutes and forty seconds. The bunched four-and-twenty regime gives eight minutes and forty seconds. The severe two-and-twenty-two regime gives ten minutes and ten seconds. Each step keeps five buses per hour and a twelve-minute mean headway. The evidence shows that a frequency report would call all four regimes identical. Passengers, however, would experience waits differing by more than four minutes on average. That gap between the report and the experience is the central finding of this article.\n\nThe variance penalty explains the whole increase, minute by minute. In the mild regime the variance is sixteen square minutes. Dividing by twice the mean headway gives a penalty of two thirds of a minute. In the bunched regime the variance is sixty-four square minutes. The penalty becomes two minutes and forty seconds. In the severe regime the variance is one hundred square minutes. The penalty becomes four minutes and ten seconds. Adding each penalty to the six-minute benchmark reproduces the expected waits exactly. The decomposition demonstrates that irregularity is not a vague quality concern. It is an additive term in the passenger wait, with a formula that fits on one line.\n\nThe length-bias mechanism is visible in who lands where. In the mild regime, two thirds of passengers arrive during the sixteen-minute gap. In the bunched regime, five sixths arrive during the twenty-minute gap. In the severe regime, eleven twelfths arrive during the twenty-two-minute gap. The short gap looks comforting on a timetable but serves very few arrivals. Most passengers meet the long gap, and their conditional expected wait is half its length. This is the waiting-time paradox operating at a single stop [1][12]. An audit that averages gaps over buses understates what passengers meet. An audit that averages over arrival moments tells the passenger-side truth.\n\nLong-wait shares sharpen the picture further. In the benchmark, about sixteen point seven percent of passengers wait more than ten minutes. The share rises to twenty-five percent in the mild regime. It rises to about forty-one point seven percent in the bunched regime. It reaches fifty percent in the severe regime, where half of all arrivals wait over ten minutes. Waits over fifteen minutes are impossible in the benchmark and rare in the mild regime. They affect about twenty point eight percent of passengers in the bunched regime. In the severe regime they affect about twenty-nine point two percent. The tail of the wait distribution deteriorates even faster than its mean.\n\nThese tail results matter for how a service feels and how it is judged. A passenger who waits eighteen minutes tells that story to neighbours and officials. Averages in a press release do not cancel that story, because the story is also true. The mathematics shows why both can be true at once. The mean headway can be unchanged while long waits become common. Complaints after an itinerary change may therefore be accurate even when the operator's frequency claim is accurate. The dispute is usually about which quantity deserves to be called the service level. This article argues that passenger-experienced waiting time deserves that title.\n\nFrequency compensation turns out to be expensive when irregularity persists. The alternating three-and-fifteen regime has a mean headway of nine minutes. That is a one-third increase in frequency over the benchmark. Its expected wait is still six minutes and thirty seconds. It remains worse than the regular twelve-minute benchmark despite the extra buses. By contrast, regular ten-minute gaps give an expected wait of five minutes. A modest frequency increase with regularity beats a larger increase without it. The result shows that buying buses is an inefficient remedy for a pattern problem. Fixing the pattern, where possible, buys more waiting-time reduction per vehicle.\n\nBreak-even calculations state the exchange rate precisely. A bunched pattern with a coefficient of variation of two thirds needs a mean headway of about eight point three minutes. Only then does its expected wait fall to the six-minute benchmark. A severe pattern with a coefficient of variation of five sixths needs a mean near seven point one minutes. In frequency terms, those means require roughly seven point two and eight point five buses per hour. The benchmark needs only five buses per hour. Irregularity thus imposes a vehicle tax of roughly forty-four to sixty-nine percent. An operator who cannot restore regularity must pay that tax or accept longer waits. There is no third option inside the arithmetic.\n\nThe itinerary-change story makes these numbers operationally plausible. A longer route accumulates more travel-time variation before reaching the stop. Overlapping services can produce pairs of buses followed by empty stretches. Neither mechanism requires any bus to be removed from the schedule. Bunching feedback then amplifies the initial unevenness along the route [4][5]. Holding control can counteract the feedback by spacing buses deliberately [6]. Crowding information can spread passengers across the paired buses [7]. Robust timetabling can absorb disturbances before they become pairs [8][9]. Each remedy targets variance, which is exactly the term that enters the wait.\n\nA passenger-facing audit after an itinerary change should therefore publish four numbers. It should publish the mean headway before and after the change. It should publish the coefficient of variation of observed headways in both periods. It should publish the expected waiting time implied by the observed gaps. It should publish the share of passengers waiting beyond a stated threshold, such as ten minutes. Those four numbers fit in a small table and need no technical vocabulary. They also prevent the most misleading claim in service reporting. That claim is that unchanged frequency means unchanged service. The present scenario is a counterexample with exact arithmetic.\n\nSeveral objections deserve direct answers. One objection says that passengers consult timetables and time their arrivals. That behaviour reduces waiting time when headways are long and services are reliable. It helps much less when gaps are irregular, because the timetable stops predicting arrivals. A second objection says that the first bus of a pair is crowded and the second is empty. That is true, and it makes the passenger experience worse than the wait alone suggests. A third objection says that real headways are not perfectly alternating pairs. The formula does not need alternating pairs; it applies to any observed gap sequence. The invented pairs are a transparent special case of a general identity.\n\nThe general identity is worth restating for practitioners. Given observed gaps, square each gap, average the squares, and divide by twice the mean gap. The result is the expected wait for uniform arrivals. Equivalently, take half the mean gap and add the variance penalty. Both forms use only the observed headway sequence at the stop. Vehicle location systems already record the arrival times needed for this computation. The barrier to publishing passenger-experienced waiting time is therefore not data collection. It is the habit of reporting supply instead of experience. Changing that habit costs nothing and would make itinerary debates more honest.\n\nThe educational value of the scenario should not be overlooked. The mathematics uses only averages, squares and proportions. Yet it overturns a plausible intuition that equal frequency means equal service. That combination suits the school level of the underlying curriculum theme. Students can simulate arrivals on a timeline and watch the long gap collect most of them. They can then derive the squared-gap formula from their own simulation. The historical depth of the paradox, traced to 1922, adds a human story [11]. Size-bias theory connects the bus stop to sampling problems in many fields [12]. Few elementary topics reward this much insight per formula.\n\nThe limits of the analysis remain important in discussion. The scenario is invented, so its minutes are illustrations, not measurements. Uniform arrivals, unlimited capacity and fixed gaps are simplifications. Real services have peak periods, skipped stops, short turns and passenger information systems. Each feature can move the realised wait away from the computed value. None of them removes the variance penalty from the uniform-arrival benchmark. A serious field audit would estimate arrivals and capacity alongside headways. It would then report how far reality departs from the benchmark and why. The benchmark is the reference point that makes such departures interpretable.\n\nWhat, then, should change after an itinerary revision is announced? The operator should commit in advance to the four audit numbers named above. The before period should be measured with the same method as the after period. Thresholds for acceptable regularity should be stated before results are known. If the coefficient of variation rises, the remedy should target spacing first. Added frequency should be evaluated against the break-even exchange rate, not by intuition. These steps convert a public argument about impressions into a checkable comparison. They also protect the operator when a change genuinely improves the service. Evidence of shorter passenger waits is stronger than a claim about buses per hour.\n\nSensitivity to the arrival assumption deserves a closer look. If passengers arrive in a pulse, for example after a train reaches a nearby station, timing matters more. A pulse that lands just after a bus departs can produce very long waits for many people. A pulse that lands just before a bus arrives can produce very short waits. Uniform arrivals average over those possibilities in a neutral way. They are therefore the right benchmark when no arrival pattern has been measured. A field audit with smart-card or count data could replace the uniform assumption with observed arrivals. The variance penalty would then be recomputed under the measured pattern. Until such data exist, the uniform benchmark remains the transparent default [1][12].\n\nThe interaction between waiting time and crowding strengthens the case for regularity. After a long gap, the first bus meets the accumulated crowd at every stop. Boarding slows, the bus falls further behind, and the following bus catches up. Passengers on the crowded bus also travel more slowly and less comfortably. The paired second bus may run almost empty, wasting capacity that the crowd needed. Bunching models capture this feedback between headway and boarding time [4][5]. Holding control interrupts the feedback by restoring spacing early [6]. The waiting-time audit proposed here detects the outcome of the feedback at the stop. It does not need to model every cause in order to measure the passenger harm.\n\nEquity across stops is another reason to audit locally rather than only by route averages. An itinerary change may improve the average headway along the whole route. At the same time, it may concentrate irregularity at stops near the end of the route. Those stops often serve passengers with the fewest alternatives. A route-level average would hide their deterioration inside an overall improvement. Stop-level headway audits make such transfers of harm visible. They allow a planner to ask who gained, who lost, and by how many minutes. That question is mathematical before it is political, because the minutes can be computed exactly. Publishing them stop by stop is a modest extension of data already collected [8][9]."
+    },
+    {
+      "title": "Conclusion",
+      "text": "The conclusion is that frequency is not service. A bus stop can keep five buses per hour and a twelve-minute mean headway while passengers wait much longer. In the declared invented scenario, the expected wait rises from six minutes to more than ten. Only the spread of the gaps changes across that comparison. The variance penalty in the waiting-time formula accounts for every added second. That penalty is the mathematical reason an itinerary change can harm a stop without removing buses. It is also the quantity that a responsible audit must measure and publish.\n\nThe practical rule follows directly from the derivation. Report the mean headway, the coefficient of variation, the expected passenger wait and a long-wait share. Compare those four numbers before and after any itinerary change, using the same method. Treat regularity as a service quality with a price, because the break-even arithmetic gives it one. A bunched pattern needs roughly forty-four percent more frequency to match a regular service. A severe pattern needs roughly sixty-nine percent more. Spacing control, robust timetabling and passenger information attack the cheaper side of that equation [6][7][8].\n\nThe theoretical lesson is equally compact. Passengers sample time, not vehicles, so long gaps collect most arrivals [1][2][3]. Squaring the gaps in the waiting-time formula is the trace of that sampling. Whoever averages only over buses will systematically flatter an irregular service. Whoever averages over arrival moments will see the service passengers actually receive. The new framework proposed here simply institutionalises the second viewpoint. It turns a classical paradox into a routine audit for timetable changes. That is the contribution this article offers to operators, teachers and passengers alike.\n\nFor teachers, the scenario offers a complete modelling cycle in miniature. Students state assumptions, derive a formula, compute exact cases and interpret the result for a real decision. They also learn to distrust a single summary statistic when a distribution has changed shape. That lesson transfers far beyond buses, to queues, deliveries, appointments and machine failures. Wherever arrivals sample time unevenly, length bias is waiting to mislead an average. Recognising it is a durable piece of mathematical literacy. The bus stop after an itinerary change is simply the place where the lesson becomes visible. A timetable that looks unchanged can still leave people standing longer, and now the reason has a formula."
+    }
+  ],
+  "slug": "bus-stop-itinerary-change-headway-variance-waiting-time-audit-mathematics",
+  "tables": [
+    {
+      "caption": "Invented headway regimes at one bus stop, all with a twelve-minute mean headway in the main comparison.",
+      "rows": [
+        [
+          "Regime",
+          "Gaps (min)",
+          "Mean headway",
+          "Variance",
+          "Coefficient of variation",
+          "Expected wait"
+        ],
+        [
+          "Before, regular",
+          "12, 12",
+          "12",
+          "0",
+          "0.00",
+          "6.00 min"
+        ],
+        [
+          "After, mild",
+          "8, 16",
+          "12",
+          "16",
+          "0.33",
+          "6.67 min"
+        ],
+        [
+          "After, bunched",
+          "4, 20",
+          "12",
+          "64",
+          "0.67",
+          "8.67 min"
+        ],
+        [
+          "After, severe",
+          "2, 22",
+          "12",
+          "100",
+          "0.83",
+          "10.17 min"
+        ]
+      ],
+      "source": "Declared invented composite teaching scenario stated in this article; no real route, stop, passenger or operator is described."
+    },
+    {
+      "caption": "Passenger-experienced waiting outcomes under uniform arrivals in the invented regimes.",
+      "rows": [
+        [
+          "Regime",
+          "Share in long gap",
+          "Wait over 10 min",
+          "Wait over 15 min",
+          "Variance penalty"
+        ],
+        [
+          "Before, regular",
+          "50.0%",
+          "16.7%",
+          "0.0%",
+          "0.00 min"
+        ],
+        [
+          "After, mild",
+          "66.7%",
+          "25.0%",
+          "4.2%",
+          "0.67 min"
+        ],
+        [
+          "After, bunched",
+          "83.3%",
+          "41.7%",
+          "20.8%",
+          "2.67 min"
+        ],
+        [
+          "After, severe",
+          "91.7%",
+          "50.0%",
+          "29.2%",
+          "4.17 min"
+        ]
+      ],
+      "source": "Declared invented composite scenario stated in this article; all values recomputed exactly from the stated gaps."
+    },
+    {
+      "caption": "Frequency compensation compared with restoring regularity in the invented scenario.",
+      "rows": [
+        [
+          "Option",
+          "Gaps (min)",
+          "Mean headway",
+          "Buses per hour",
+          "Expected wait"
+        ],
+        [
+          "Regular benchmark",
+          "12, 12",
+          "12.00",
+          "5.0",
+          "6.00 min"
+        ],
+        [
+          "More buses, still bunched",
+          "3, 15",
+          "9.00",
+          "6.7",
+          "6.50 min"
+        ],
+        [
+          "Regular and more frequent",
+          "10, 10",
+          "10.00",
+          "6.0",
+          "5.00 min"
+        ],
+        [
+          "Bunched break-even",
+          "pattern CV 0.67",
+          "8.31",
+          "7.2",
+          "6.00 min"
+        ],
+        [
+          "Severe break-even",
+          "pattern CV 0.83",
+          "7.08",
+          "8.5",
+          "6.00 min"
+        ]
+      ],
+      "source": "Declared invented composite scenario stated in this article; break-even means derived exactly from the coefficient-of-variation formula."
+    }
+  ],
+  "title": "Same Buses, Longer Waits: Headway Variance and Passenger Waiting Time After an Itinerary Change"
+}
