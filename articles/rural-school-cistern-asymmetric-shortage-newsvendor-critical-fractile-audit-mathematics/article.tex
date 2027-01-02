@@ -1,0 +1,269 @@
+% Dragonfly article - professional LaTeX, compiled to article.pdf.
+% Journal: Dragonfly Journal of Mathematics (no author name in the paper; ORCID only).
+% Dragonfly code: Dragonfly-MaJUjVSgPfxS
+% Published: 30 December 2026, 09:49 UTC (GMT) (2026-12-30T09:49:47Z)
+% ORCID: https://orcid.org/0009-0007-6299-2008
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[english]{babel}
+\usepackage{amsmath}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage{mathptmx}\usepackage[scaled=0.92]{helvet}\usepackage{courier}
+\else
+  \usepackage{fontspec}
+  \setmainfont{texgyretermes}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic]
+  \setsansfont{texgyreheros}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic]
+  \setmonofont{texgyrecursor}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic,Scale=0.88]
+\fi
+\usepackage[a4paper,top=22mm,bottom=24mm,left=24mm,right=24mm,headheight=14pt]{geometry}
+\usepackage{microtype}
+\usepackage{setspace}\setstretch{1.08}
+\usepackage{parskip}\setlength{\parskip}{0.45em}\setlength{\parindent}{0pt}
+\usepackage[table]{xcolor}
+\definecolor{dgnavy}{HTML}{14213D}
+\definecolor{dggold}{HTML}{B7791F}
+\definecolor{dggray}{HTML}{5A6472}
+\definecolor{dglight}{HTML}{F2F0E9}
+\usepackage{titlesec}
+\titleformat{\section}{\normalfont\large\bfseries\color{dgnavy}}{\thesection}{0.7em}{}
+\titlespacing*{\section}{0pt}{1.5em}{0.55em}
+\titleformat{\paragraph}[runin]{\normalfont\normalsize\bfseries\color{dgnavy}}{}{0pt}{}
+\titlespacing*{\paragraph}{0pt}{0.7em}{0.6em}
+\usepackage{fancyhdr}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{dggray}DRAGONFLY JOURNAL OF MATHEMATICS}
+\fancyhead[R]{\small\sffamily\color{dggray}Theoretical}
+\fancyfoot[L]{\footnotesize\color{dggray}Dragonfly Journal of Mathematics \textperiodcentered{} ORCID 0009-0007-6299-2008}
+\fancyfoot[R]{\footnotesize\color{dggray}\thepage}
+\renewcommand{\headrulewidth}{0.6pt}\renewcommand{\footrulewidth}{0pt}
+\fancypagestyle{firstpage}{\fancyhf{}
+  \fancyfoot[L]{\footnotesize\color{dggray}Dragonfly Journal of Mathematics \textperiodcentered{} ORCID 0009-0007-6299-2008 \textperiodcentered{} CC BY 4.0}
+  \fancyfoot[R]{\footnotesize\color{dggray}\thepage}
+  \renewcommand{\headrulewidth}{0pt}}
+\usepackage{graphicx}\usepackage{booktabs}\usepackage{tabularx}\usepackage{caption}
+\captionsetup{font=small,labelfont={bf,color=dgnavy},margin=6pt}
+\usepackage{tcolorbox}
+\usepackage{enumitem}
+\usepackage{url}\usepackage{xurl}
+\usepackage[colorlinks=true,linkcolor=dgnavy,citecolor=dgnavy,urlcolor=dggold,
+  pdftitle={Bigger Than the Average Drought: Asymmetric Shortage Costs and the Rural School Cistern},pdfauthor={Dragonfly Journal of Mathematics},
+  pdfsubject={Dragonfly Journal of Mathematics},pdfkeywords={rainwater harvesting, cistern sizing, newsvendor model, critical fractile, storage reliability, asymmetric loss}]{hyperref}
+\usepackage{bookmark}
+\widowpenalty=10000\clubpenalty=10000
+\begin{document}
+\thispagestyle{firstpage}
+\begin{center}
+{\sffamily\bfseries\color{dgnavy}\fontsize{13}{16}\selectfont DRAGONFLY JOURNAL OF MATHEMATICS\par}
+\vspace{2pt}
+{\small\sffamily\color{dggray}A science communication journal \textperiodcentered{} Theoretical\par}
+\vspace{6pt}
+{\color{dggold}\rule{\linewidth}{1.6pt}\par}
+\vspace{14pt}
+{\LARGE\bfseries\color{dgnavy}Bigger Than the Average Drought: Asymmetric Shortage Costs and the Rural School Cistern\par}
+\vspace{12pt}
+{\small ORCID: \href{https://orcid.org/0009-0007-6299-2008}{https://orcid.org/0009-0007-6299-2008}\par}
+\vspace{3pt}
+{\small\sffamily\color{dggray}Published: 30 December 2026, 09:49 UTC (GMT)\par}
+\vspace{3pt}{\small\color{dggray}BNCC EM13MAT201 · Mathematics\par}
+\end{center}
+\vspace{8pt}
+\begin{tcolorbox}[colback=dglight,colframe=dggold,boxrule=0.9pt,
+  arc=1.5mm,left=10pt,right=10pt,top=8pt,bottom=8pt]
+{\sffamily\bfseries\color{dgnavy}Abstract\par}\vspace{4pt}
+Objective: this article audits how asymmetric costs should size a rural school rainwater cistern. Method: a declared invented composite states a 120 square metre roof, daily non-potable demand of 0.60 cubic metres, and a five-state distribution for the critical dry-spell net deficit, with mean 9.4 cubic metres. Exact expected-cost analysis applies the newsvendor critical fractile, comparing continuous capacity with commercial sizes of 5, 10, 15 and 20 cubic metres. Result: with shortage costing 180 units per cubic metre and unused capacity costing 30 units per cubic metre per season, the critical fractile is about 0.857 and the continuous optimum is 14 cubic metres. The best commercial size is 15 cubic metres, with expected seasonal cost 252 units, reliability 0.90 and expected shortage 0.4 cubic metres, against 333 units at 10 cubic metres and 318 at 20. Conclusion: when running dry is much costlier than carrying spare capacity, optimal storage is a high quantile of net deficit, not its mean, and valuation thresholds show exactly when the recommendation changes.
+\par\vspace{7pt}
+{\small\textbf{Keywords:} rainwater harvesting, cistern sizing, newsvendor model, critical fractile, storage reliability, asymmetric loss}
+\end{tcolorbox}
+\vspace{6pt}
+\begin{tcolorbox}[colback=white,colframe=dgnavy!45,boxrule=0.5pt,arc=1.5mm,
+  left=10pt,right=10pt,top=7pt,bottom=7pt]
+\footnotesize\raggedright
+\textbf{Article identifiers}\\[2pt]
+Dragonfly code: \texttt{Dragonfly-MaJUjVSgPfxS} (\url{https://andradepsa.github.io/dragonfly-mathematics/articles/rural-school-cistern-asymmetric-shortage-newsvendor-critical-fractile-audit-mathematics/})\\[3pt]
+\textbf{Published:} 30 December 2026, 09:49 UTC (GMT)\\[3pt]
+\textbf{How to cite:} Bigger Than the Average Drought: Asymmetric Shortage Costs and the Rural School Cistern. Dragonfly Journal of Mathematics. Published 30 December 2026, 09:49 UTC (GMT). \texttt{Dragonfly-MaJUjVSgPfxS}\\[3pt]
+\textbf{License:} CC BY 4.0 (\url{https://creativecommons.org/licenses/by/4.0/})
+\end{tcolorbox}
+
+\section{Introduction}
+A rural school that harvests roof rainwater faces a sizing question with two unlike errors. A cistern that is too small runs dry during a long spell without useful rain. A cistern that is too large ties up money, space and maintenance in capacity that may sit unused for years. Treating those errors as if they were equal is already a decision, although it is rarely stated as one. This article makes the asymmetry explicit and prices it.
+
+The setting is a declared invented composite, not a surveyed school. Its roof has an area of 120 square metres. A runoff coefficient of 0.80 is assumed after ordinary losses. One millimetre of rain therefore yields 96 litres, or 0.096 cubic metres, before any first-flush diversion. Non-potable demand for flushing, cleaning and a small garden is set at 0.60 cubic metres per school day. A full 15 cubic metre tank thus holds twenty-five days of gross demand, ignoring inflow during those days.
+
+Rainwater storage research usually relates capacity, demand, catchment area and reliability, rather than naming one universally correct volume \cite{ref1}. Behavioural simulation follows storage through time under an operating rule such as yield after spillage \cite{ref2}. Performance also depends on the pattern of dry periods, not only on annual rainfall totals \cite{ref3}. Those facts matter here because the relevant random quantity is a cumulative deficit. It is not a single day of demand and it is not a monthly average rainfall depth.
+
+The contribution of this article is a new framework for the school decision, joining storage reliability to asymmetric loss. The random variable is the net deficit of the critical dry spell in a season. Net deficit means cumulative demand minus cumulative usable inflow over that spell. If capacity at least equals that deficit, and the tank starts the spell full, no shortage occurs. If capacity is smaller, the difference is the shortage volume. This reduction is deliberately simple, and its limits are examined rather than hidden.
+
+Probabilistic tank design already recognises that required active storage has a distribution, not a single deterministic value \cite{ref4}. Recent stochastic optimisation likewise treats precipitation and demand uncertainty, cost and risk together \cite{ref5}. The present audit asks a narrower classroom-sized question. Given a stated distribution of net deficit, and stated unit costs for shortage and unused capacity, which capacity minimises expected seasonal cost? The answer is a quantile, not the mean deficit.
+
+That quantile logic comes from inventory theory. The classical single-period model chooses stock before demand is known, balancing the cost of having too little against the cost of having too much \cite{ref6}. Reviews of that model show many extensions, but the core trade-off remains the critical fractile \cite{ref7}\cite{ref8}. A cistern differs from a newspaper stock because unused capacity is not thrown away. The adaptation used here therefore charges unused capacity only a seasonal carrying cost. That distinction is central, and it is why the overage cost is much smaller than the shortage cost.
+
+The invented deficit distribution has five possible values. The net deficit is 4 cubic metres with probability 0.20, 7 with probability 0.30, 10 with probability 0.25, 14 with probability 0.15, and 19 with probability 0.10. Its mean is 9.4 cubic metres. A rule that sizes to the mean would therefore point near a commercial 10 cubic metre tank. The audit shows why that apparently natural rule can be expensive when running dry costs six times as much per cubic metre as carrying unused capacity.
+
+Three questions organise the analysis. First, what capacity does the critical fractile select? Second, how do the commercially available sizes of 5, 10, 15 and 20 cubic metres compare in expected cost, reliability and expected shortage? Third, how sensitive is the recommendation to the shortage price that a school community implicitly assigns to running dry? The third question is the most important for practice. A formula cannot tell a community what a dry week is worth, but it can show exactly which valuation changes the decision.
+
+The objective is therefore not to prescribe 15 cubic metres for real schools. No real rainfall record, enrolment, plumbing layout or price was measured. The objective is to audit the decision structure. A transparent invented case lets every number be recomputed by hand. It also exposes where a fuller design would need daily simulation, water-quality rules, structural checks and local prices before any construction decision could be defended.
+
+The problem also belongs to community measurement, not only to engineering. Perimeter, area, volume, capacity and mass become decisions when a school measures its roof and chooses a tank. A roof area in square metres and a rainfall depth in millimetres must be converted into a volume before they can be compared with demand. That conversion is elementary, yet it is where many sizing errors begin. Mixing litres with cubic metres, or annual rainfall with dry-spell deficit, produces a tank that is wrong by an order of magnitude or by a whole season. The audit keeps units visible at every step for that reason.
+
+There is a further reason to state the model in public. Storage decisions are often presented as purely technical, as if the correct volume were read off a chart. Charts embed reliability targets, and reliability targets embed valuations. A community that is told only the final volume cannot debate the valuation it is being asked to fund. A community shown the deficit distribution, the shortage valuation and the carrying cost can debate each input separately. Transparency about inputs is therefore part of the contribution, alongside the arithmetic itself.
+
+\section{Theoretical Background}
+Storage sizing begins with a water balance. In each period, stored volume increases by usable inflow and decreases by demand actually supplied. Storage cannot fall below zero or rise above capacity. Inflow above the available space spills. Demand above the available water is unmet, unless another source supplies it. Behavioural models implement exactly this bookkeeping over a rainfall and demand time series \cite{ref2}. The order of operations inside a time step matters, which is why yield-after-spillage and yield-before-spillage rules can give different results \cite{ref2}\cite{ref5}.
+
+Reliability is usually defined as the fraction of periods, or of demand, that the system supplies without failure. Storage, reliability and yield are linked, so a larger tank buys reliability at a diminishing rate \cite{ref1}. Dimensionless design parameters help transfer results between sites with different roofs, demands and rainfall regimes \cite{ref9}. Even so, local rainfall timing remains decisive. Two places with the same annual rainfall can need different storage if one receives rain in frequent small events and the other in rare bursts separated by long dry spells \cite{ref3}.
+
+The critical-spell reduction compresses that time series into one random variable. Let D denote the largest cumulative net deficit that the tank must bridge in a season. Formally, D is the maximum, over intervals in the season, of cumulative demand minus cumulative usable inflow. This is the same cumulative-deficit idea behind sequent-peak reservoir sizing. If the tank starts the critical interval full, capacity Q prevents shortage exactly when Q is at least D. Shortage volume is then the positive part of D minus Q. Unused capacity at the deepest drawdown is the positive part of Q minus D.
+
+This reduction has a clear virtue and a clear cost. The virtue is that uncertainty becomes a distribution that a school committee can inspect. The cost is that within-season refills, multiple separate dry spells and the starting level are compressed away. A tank that survives the worst interval may still face a second interval before refilling. Conversely, a tank may not start the critical interval full. The model is therefore an audit of capacity against a stated deficit distribution, not a substitute for daily simulation in final design \cite{ref1}\cite{ref4}.
+
+Probabilistic approaches make the same point from the design side. Active storage required for a chosen non-exceedance probability can be derived from rainfall and demand characteristics \cite{ref4}. Choosing that probability is unavoidable. A 90 percent reliability target and a 75 percent target are different social decisions, even when the hydrology is identical. The contribution of asymmetric-loss analysis is to derive the target probability from costs, instead of picking a round reliability number first and never asking what it implies.
+
+The single-period inventory model supplies that derivation. Stock is chosen before demand is realised, and both shortage and leftover stock carry unit costs \cite{ref6}. Let the underage cost, written cu, be the cost of one cubic metre of shortage. Let the overage cost, written co, be the seasonal cost of carrying one cubic metre of capacity that the critical spell does not use. Expected seasonal cost at capacity Q is cu times expected shortage plus co times expected unused capacity. Both expectations are taken over the distribution of D.
+
+The marginal argument is more instructive than differentiating a formula. Consider adding a thin slice of capacity at level Q. That slice is used only when the deficit exceeds Q, which happens with probability one minus F(Q), where F is the cumulative distribution function of D. When used, it avoids cu per unit of shortage. When unused, which happens with probability F(Q), it costs co per unit. The slice is worth adding while cu times one minus F(Q) exceeds co times F(Q). At the optimum the two sides balance, giving F(Q) equal to cu divided by cu plus co. That ratio is the critical fractile \cite{ref7}\cite{ref8}.
+
+For a discrete distribution, the optimum is the smallest capacity whose cumulative probability reaches the critical fractile. Capacity between two possible deficit values is never strictly better than the lower value, unless commercial sizes force a jump. This discreteness is practically important. It explains why a continuous optimum of 14 cubic metres and a commercial choice of 15 cubic metres can both be correct answers to slightly different questions. One is the mathematical minimiser, and the other is the best purchasable size in a stated catalogue.
+
+The mean deficit plays a different role from the optimal capacity. Expected unused capacity minus expected shortage always equals Q minus the mean of D. That identity is a useful arithmetic check. It does not make the mean an optimal choice. Sizing to the mean is optimal only when the critical fractile happens to select a capacity near the mean. With symmetric unit costs, the critical fractile is one half, so the optimum is a median, which need not equal the mean either. Asymmetry moves the optimum away from both centre measures, toward the tail that is more expensive to miss.
+
+Regional and economic context also enter through the unit costs. Viability studies of rainwater systems combine technical sizing with economic criteria, because a hydraulically adequate tank can still be a poor use of funds \cite{ref10}. Hydrological variables such as dry-period length affect water-saving efficiency, so the deficit distribution should be estimated from local series where possible \cite{ref11}. In this invented case, the distribution is simply declared. The audit therefore tests decision logic conditional on that declaration, and sensitivity analysis shows which inputs would change the answer.
+
+Risk aversion is a further layer beyond expected cost. A school may care not only about average shortage, but also about the worst seasons in which classes lose flushing water. Conditional value-at-risk summarises the average loss in a specified tail, rather than the loss at a single quantile \cite{ref12}. Stochastic rainwater optimisation has used such risk measures to protect against dry, high-demand scenarios \cite{ref5}. Here the tail is small enough to inspect directly. At the recommended commercial size, shortage occurs only in the worst declared state, and its size can be stated exactly.
+
+Three cautions complete the theory. First, shortage cost is not purely monetary, because health, dignity and lost teaching time resist pricing. The unit cost cu should be read as an explicit valuation device, not as a market fact. Second, unused capacity is not waste in the way unsold newspapers are waste. It remains available next season, so co is a carrying cost, including annualised capital, maintenance and space. Third, water quality, first-flush diversion, mosquito control, structural loading and plumbing separation are constraints, not optional extras. A capacity that wins the cost audit still needs those checks before it is a design.
+
+Expected cost as a function of capacity is convex, and that shape explains the whole decision. Between two adjacent deficit values, the slope of expected cost is minus cu times one minus F(Q), plus co times F(Q). In the invented distribution, the slope is minus 180 below 4 cubic metres. It is minus 138 between 4 and 7, minus 75 between 7 and 10, and minus 22.5 between 10 and 14. It becomes plus 9 between 14 and 19, and plus 30 above 19. The minimum sits where the slope changes sign, which is exactly the critical-fractile condition stated in marginal form \cite{ref7}\cite{ref8}.
+
+Convexity also warns against two opposite mistakes. Far below the optimum, each added cubic metre saves a great deal, because shortage is almost certain. Far above the optimum, each added cubic metre saves almost nothing, because it is almost never used. Near the optimum, the cost curve is comparatively flat, so small rounding to a commercial size is cheap. Decision effort should therefore concentrate on avoiding a grossly wrong size and on estimating the tail, rather than on squeezing the final cubic metre. That is a general property of quantile decisions under asymmetric loss, not a quirk of this example.
+
+A fixed reliability target can be translated into the same language. Choosing capacity for 90 percent reliability in this distribution means choosing 14 cubic metres. That choice is cost-optimal for any critical fractile above 0.75 and at most 0.90. With co fixed at 30, it corresponds to a shortage valuation above 90 and at most 270 units. A designer who announces a 90 percent target is therefore implicitly valuing shortage within that range, whether or not the valuation is acknowledged. Storage-reliability-yield curves make the reliability side of that statement precise \cite{ref1}. The critical fractile makes the valuation side equally precise.
+
+Fixed costs would change the analysis in a stated way. If any shortage at all triggers an emergency delivery fee, expected cost gains a term proportional to the probability of shortage. That term rewards capacity that crosses a deficit state, because crossing removes a whole probability mass of failure. The optimum can then jump further than the linear model suggests. Similarly, if tank prices rise in steps rather than smoothly with volume, the commercial catalogue matters more than the continuous optimum. Both extensions are natural, and both require local data that the invented case does not pretend to supply.
+
+\section{Approach}
+The method is an exact audit of a declared invented composite, using stated data and reproducible arithmetic. The sample is not a sample of schools. It is a five-state probability distribution for one season at one imagined rural school. The source of every input is this article itself, so no external dataset is claimed. The protocol has six steps, and each step can be checked with a hand calculator or a short spreadsheet. It follows the storage-reliability framing of \cite{ref1}, the behavioural water-balance accounting of \cite{ref2}, and the critical-fractile selection rule of \cite{ref6}\cite{ref7}.
+
+Step one states the physical scale. The roof area is 120 square metres and the runoff coefficient is 0.80. One millimetre of rain gives 120 times 0.001 times 0.80 cubic metres, which is 0.096 cubic metres. A 25 millimetre event therefore yields 2.4 cubic metres before first-flush diversion. Daily non-potable demand is 0.60 cubic metres. These values only set the scale. The optimisation itself uses the deficit distribution, which already nets demand against inflow over the critical spell.
+
+Step two states the deficit distribution and its criteria. The possible net deficits are 4, 7, 10, 14 and 19 cubic metres. Their probabilities are 0.20, 0.30, 0.25, 0.15 and 0.10, summing to one. The mean is 9.4 cubic metres and the variance is 20.04, so the standard deviation is about 4.48 cubic metres. The cumulative probabilities are 0.20, 0.50, 0.75, 0.90 and 1.00. A median deficit is 7 cubic metres, because the cumulative probability first reaches one half there.
+
+Step three states the cost criteria. Shortage costs cu equal to 180 currency units per cubic metre. That figure bundles emergency water delivery, rationing disruption and staff time into one declared valuation. Unused capacity costs co equal to 30 currency units per cubic metre per season. That figure bundles annualised capital, maintenance and space for capacity the critical spell does not use. The ratio is six to one. No claim is made that these are market prices in any particular place.
+
+Step four applies the selection rule. The critical fractile is 180 divided by 210, which is about 0.857. The smallest deficit value whose cumulative probability reaches 0.857 is 14 cubic metres, with cumulative probability 0.90. The continuous optimum is therefore 14 cubic metres. Commercial sizes are then restricted to 5, 10, 15 and 20 cubic metres, and each is evaluated exactly rather than rounded by habit.
+
+Step five computes, for each candidate capacity, expected shortage, expected unused capacity, expected seasonal cost and reliability. Reliability here means the probability of no shortage in the critical spell, namely the cumulative probability at capacity. Expected shortage is the probability-weighted positive part of D minus Q. Expected unused capacity is the probability-weighted positive part of Q minus D. The identity that their difference equals Q minus 9.4 is used as an internal check on every row.
+
+Step six is sensitivity analysis. The shortage valuation cu is varied while co stays at 30, to find the thresholds at which the optimal capacity jumps. Commercial-size thresholds are computed separately, because a catalogue can move a threshold away from the continuous fractile threshold. The analysis also compares the cost-optimal rule with three familiar heuristics. Those heuristics are sizing to the median deficit, sizing to the mean deficit, and sizing to the worst declared deficit. The comparison shows what each heuristic implicitly assumes about the cost ratio.
+
+Several exclusions define the scope. The model does not simulate daily rainfall, so it cannot estimate the deficit distribution from weather data. It does not model first-flush losses, evaporation, leakage, pump energy or treatment. It assumes the tank starts the critical spell full. It treats one critical spell per season and ignores correlation between successive seasons. It also assumes shortage cost is linear in volume, with no fixed cost for the first dry day. Each exclusion is a reason to treat the result as a decision audit, not as construction guidance.
+
+The review standard is exactness within the stated model, plus honesty about what the model omits. Calculations are reported to enough digits to be checked, and rounded values are labelled as approximate. References are used for the storage, reliability and inventory theory, not as evidence that the invented school exists. The invented scenario is declared in the abstract, the approach and the declarations, so that no reader can mistake the numbers for field measurements.
+
+Units and rounding follow fixed criteria throughout the analysis. Volumes are in cubic metres, rainfall depth in millimetres, roof area in square metres and costs in generic currency units per season. Probabilities are exact decimals as declared, so expected values are exact before rounding. Reported costs are whole units because the inputs produce whole units at the candidate sizes. The critical fractile is reported to three decimal places, with the exact fraction 180 over 210 available for checking. No result depends on a rounding choice, and the nearest threshold is far from the stated valuation.
+
+A spreadsheet implementation needs only five rows and a few columns. Each row holds a deficit state and its probability. For a candidate capacity, two further columns compute shortage and unused capacity state by state. Probability-weighted sums give the two expectations, and one multiplication each converts them into cost. Copying that block across candidate capacities reproduces the comparison table. Varying the shortage valuation in a single cell reproduces the sensitivity thresholds. This reproducibility is deliberate, because a school committee should be able to challenge an input and see the consequence immediately.
+
+The comparison set is also stated in advance, to avoid cherry-picking. It includes every commercial size in the declared catalogue, the continuous optimum, and the three heuristic rules. A result is called better only in expected seasonal cost under the declared inputs. Reliability, expected shortage and worst-state shortage are reported as separate criteria, not folded silently into the cost figure. Where those criteria would support a different choice, the text says so and prices the difference.
+
+\section{Development and Discussion}
+The result is that asymmetric costs move the recommended capacity well above the mean deficit. The critical fractile is about 0.857, so the audit selects the 90th percentile state of the discrete distribution. The continuous optimum is 14 cubic metres. Among commercial sizes, 15 cubic metres has the lowest expected seasonal cost, at 252 currency units. The evidence is exact within the declared model, and every row of the comparison can be recomputed from the five deficit states.
+
+The candidate comparison shows the trade-off plainly. A 5 cubic metre tank has expected shortage 4.6 cubic metres, expected unused capacity 0.2, reliability 0.20 and expected cost 834 units. A 10 cubic metre tank has expected shortage 1.5, expected unused capacity 2.1, reliability 0.75 and expected cost 333 units. A 15 cubic metre tank has expected shortage 0.4, expected unused capacity 6.0, reliability 0.90 and expected cost 252 units. A 20 cubic metre tank has no shortage in any declared state, expected unused capacity 10.6, reliability 1.00 and expected cost 318 units.
+
+The finding that 20 cubic metres is not optimal is as informative as the finding that 10 is not optimal. Eliminating the last expected shortage is expensive, because the final capacity is used only in the worst state, with probability 0.10. Between 14 and 19 cubic metres, an extra slice of capacity is used with probability 0.10, so it saves 180 times 0.10, which is 18 units. It costs 30 times 0.90, which is 27 units, when unused. The slice therefore loses 9 units in expectation. Perfect reliability within the declared states is available, but the stated costs do not justify buying it.
+
+The marginal calculation also explains why capacity should rise from 10 to 14. Between 10 and 14 cubic metres, an extra slice is used whenever the deficit is 14 or 19, with total probability 0.25. It saves 180 times 0.25, which is 45 units. It is unused with probability 0.75, costing 30 times 0.75, which is 22.5 units. The slice gains 22.5 units in expectation. Four such cubic metres gain 90 units, which matches the expected-cost fall from 333 at 10 cubic metres to 243 at the continuous optimum of 14.
+
+Commercial rounding then costs a little, but not much. Moving from the continuous optimum of 14 to the purchasable 15 adds one cubic metre that is used only in the worst state. Its expected saving is 18 units and its expected carrying cost is 27 units, so expected cost rises by 9, from 243 to 252. That small penalty is the price of the catalogue. It is far smaller than the 81-unit penalty for choosing 10 instead of 15, or the 66-unit penalty for choosing 20 instead of 15. Rounding up from 14 to 15 is therefore not the decision that deserves argument. The argument belongs to the cost ratio and the deficit tail.
+
+Heuristic rules perform worse because each hides an implicit valuation. Sizing to the median deficit gives 7 cubic metres, expected shortage 3.0, reliability 0.50 and expected cost 558 units. That rule behaves as if shortage and unused capacity cost the same, which contradicts the stated six-to-one ratio. Sizing to the mean deficit, 9.4 cubic metres, gives expected shortage 1.8, expected unused capacity 1.8 and expected cost 378 units. The equality of the two expectations looks balanced, but balance in volumes is not balance in costs. Sizing to the worst declared deficit, 19 cubic metres, gives expected cost 288 units, which is safer but still 36 units above the commercial optimum.
+
+Sensitivity analysis shows where the recommendation would change. With co fixed at 30, the continuous optimum is 7 cubic metres when cu is 30, because the fractile is 0.50. It is 10 when cu is 60 or 90, because the fractiles 0.667 and 0.75 are first reached at 10. It is 14 at the stated cu of 180, and 19 when cu is 360 or 900. The jump from 10 to 14 occurs once the fractile exceeds 0.75, which means cu exceeds 90. The jump from 14 to 19 occurs once the fractile exceeds 0.90, which means cu exceeds 270.
+
+Commercial thresholds differ slightly from continuous thresholds, and the difference demonstrates why catalogues must be evaluated directly. Comparing 10 and 15 cubic metres, expected costs are 1.5 cu plus 63 and 0.4 cu plus 180. They are equal when cu is about 106.4 units. So a community that values shortage below about 106 units per cubic metre should buy the 10 cubic metre tank, given the other inputs. Comparing 15 and 20, expected costs are 0.4 cu plus 180 and a constant 318. They are equal when cu is 345 units. Above that valuation, the 20 cubic metre tank wins among commercial sizes, even though the continuous optimum jumps to 19 already at cu above 270.
+
+These thresholds turn a vague argument about prudence into three answerable questions. Is a cubic metre of shortage worse than about 106 units of seasonal carrying cost? If not, the smaller tank is rational. Is it worse than 345 units? If so, the largest tank is rational. Between those values, the middle-large tank is rational. The mathematics does not supply the valuation, but it prevents the valuation from remaining invisible. That is the practical contribution for a school committee, a municipality or a classroom modelling exercise.
+
+Tail risk deserves separate statement, because expected cost can hide a bad season. At 15 cubic metres, shortage occurs only when the deficit is 19, with probability 0.10, and the shortage is then 4 cubic metres. Conditional on any shortage occurring, the shortage is therefore exactly 4 cubic metres in this discrete model. At 0.60 cubic metres per day, that is about six to seven days of demand to cover from another source. At 10 cubic metres, shortage occurs with probability 0.25, and the conditional expected shortage is 1.5 divided by 0.25, which is 6 cubic metres. The larger tank thus improves both the chance and the conditional size of failure.
+
+A risk-averse community might still choose 20 cubic metres, and the audit does not call that choice irrational. It prices the choice. The extra expected cost over 15 cubic metres is 66 units per season, and it removes the declared worst-state shortage entirely. Framed that way, the community is buying insurance with a stated premium. Conditional value-at-risk and related tail measures formalise such preferences in larger models \cite{ref5}\cite{ref12}. In this small model, the same honesty is achieved by reporting reliability, expected shortage and worst-state shortage beside expected cost.
+
+The deficit distribution itself is the weakest input, and the discussion must say so. Five invented states cannot represent climate variability, enrolment change or demand growth. If the worst state were more probable, the optimum would move up. If demand were reduced by fixing leaks or using efficient fixtures, every deficit state would shrink and the optimum would move down. Storage-reliability-yield relationships estimated from long daily records are the proper way to build the distribution for a real site \cite{ref1}. Probabilistic design methods likewise tie the distribution to rainfall structure rather than to a committee's guess \cite{ref4}.
+
+Operating rules and physical details can also shift the effective deficit. First-flush diversion protects quality but discards the first part of each event, reducing usable inflow. A tank that does not start the critical spell full effectively has less capacity than its nameplate volume. Multiple dry spells in one season can produce repeated shortages that the single-deficit model counts once. Behavioural simulation with yield-after-spillage accounting is the standard check on these effects \cite{ref2}. The audit's role is earlier in the decision, when the question is what reliability target the community is willing to pay for.
+
+There is also an equity dimension that a single unit cost compresses. A shortage at a school with a reliable municipal backup is an inconvenience. A shortage at a school where the alternative is carrying water from far away is a health and attendance problem. The same hydrology can therefore justify different capacities in different places, through a different cu. Conversely, an oversized tank consumes funds that could repair roofs, gutters or sanitation. The overage cost co is where that opportunity cost belongs. Making both costs explicit is fairer than hiding them inside a rule of thumb.
+
+For teaching, the case joins several curriculum ideas in one honest problem. Area and volume convert roof rainfall into cubic metres. Frequency and probability describe the deficit states. Expected value weights shortage and unused capacity. A cumulative distribution selects the critical fractile. Sensitivity thresholds show that a decision can be robust over a range of valuations and fragile outside it. Students can also criticise the model, by naming what daily simulation, water-quality rules and local prices would add. That criticism is part of the mathematics, not an afterthought.
+
+A climate-shift scenario tests how fragile the recommendation is to the deficit tail. Suppose probability mass moves toward longer dry spells, giving probabilities 0.15, 0.25, 0.25, 0.20 and 0.15 for the same five deficit values. The mean deficit rises from 9.4 to 10.5 cubic metres. Cumulative probability at 14 cubic metres becomes 0.85, which is just below the critical fractile of about 0.857. The continuous optimum therefore jumps to 19 cubic metres. Among commercial sizes, expected cost is about 436.5 units at 10 cubic metres, 261 at 15 and 285 at 20, so the 15 cubic metre tank still wins commercially. The example shows a useful distinction. The continuous optimum can jump on a small tail change, while the purchasable recommendation remains stable because the catalogue is coarse.
+
+Demand reduction is the mirror image of that scenario. If leak repair and efficient fixtures scale every deficit state down by ten percent, the states become 3.6, 6.3, 9, 12.6 and 17.1 cubic metres. The continuous optimum becomes 12.6 cubic metres. Expected cost is about 277.2 units at 10 cubic metres and 240.3 at 15, so the commercial recommendation is unchanged. Demand reduction still saves expected cost at every size, and it reduces worst-state shortage from 4 to 2.1 cubic metres at the recommended tank. The lesson is that conservation and storage are complements in welfare terms, even when conservation does not change which catalogue size is bought. Viability analysis that prices only the tank would miss that benefit \cite{ref10}.
+
+Modularity offers a third response to uncertainty. A school could install 10 cubic metres now, reserve space and plumbing for a second module, and expand only if dry seasons prove harsher than declared. That staged strategy buys information before committing the full capital. Its value depends on the cost of retrofitting, the delay before expansion, and how quickly seasons reveal the true deficit distribution. The single-period model cannot price that option, because it assumes one irreversible choice. Multi-period inventory theory exists precisely for such staged decisions \cite{ref6}\cite{ref8}. Naming the limitation matters, because a modular plan may dominate every fixed size compared here.
+
+The same caution applies to correlation across seasons. The audit treats one critical spell in isolation. If dry years cluster, a tank that is adequate on average may fail in consecutive seasons, with cumulative effects on attendance and trust. If wet and dry years alternate, carryover storage can refill and the single-spell model is closer to reality. Long rainfall records, not invented states, are needed to estimate that dependence \cite{ref1}\cite{ref11}. A prudent real design would therefore test the chosen capacity against the driest recorded sequences, not only against an average distribution.
+
+None of these extensions overturns the central finding. They refine the inputs, the timing or the risk criterion. The core audit question remains whether the community has stated what shortage costs, what spare capacity costs, and which deficit tail it is designing against. A sizing rule that cannot answer those three questions is hiding its most important assumptions.
+
+\section{Conclusion}
+The conclusion is that cistern size should be chosen by asymmetric loss, not by the mean deficit. In the declared invented case, the mean net deficit is 9.4 cubic metres, yet the cost-optimal continuous capacity is 14 cubic metres. Among commercial sizes of 5, 10, 15 and 20 cubic metres, the 15 cubic metre tank minimises expected seasonal cost at 252 units, with reliability 0.90 and expected shortage 0.4 cubic metres. The result follows from a six-to-one ratio between shortage cost and the carrying cost of unused capacity \cite{ref6}\cite{ref7}.
+
+The audit also prices the alternatives instead of merely ranking them. Choosing 10 cubic metres costs 81 more units in expectation and accepts shortage in one season in four. Choosing 20 cubic metres costs 66 more units and removes shortage within the declared states. Either choice can be defended by a different valuation of running dry. The thresholds are explicit. Below a shortage valuation of about 106 units per cubic metre, the 10 cubic metre tank wins commercially. Above 345 units, the 20 cubic metre tank wins. Between those values, 15 cubic metres is the rational purchase under the stated inputs.
+
+The contribution is a transferable decision structure for community water storage. Estimate the distribution of critical net deficit from local rainfall and demand, using storage-reliability methods rather than annual averages \cite{ref1}\cite{ref4}. State the shortage valuation and the carrying cost of unused capacity in the open. Select capacity by the critical fractile, then evaluate the actual commercial sizes directly. Report reliability, expected shortage and worst-state shortage beside expected cost, so that tail risk is visible \cite{ref5}\cite{ref12}.
+
+The limits remain firm. This is a declared invented composite with five deficit states, one critical spell, a full starting tank and linear unit costs. It is not a design for any real school. Real sizing needs daily water-balance simulation, first-flush and quality provisions, structural and plumbing checks, and local prices \cite{ref2}\cite{ref10}. Within those limits, the mathematics is clear. When running dry is much more expensive than carrying spare capacity, the right tank is larger than the average deficit, and the size of that difference is a quantile, not a guess.
+
+For a real community, the practical sequence is short. Measure the roof and the demand. Build the deficit distribution from the longest local rainfall record available. Price shortage and spare capacity honestly, including the non-monetary harm of running dry. Choose capacity by the critical fractile, check the commercial catalogue, and report the tail risk beside the expected cost. That sequence turns a rule of thumb into a decision that can be explained, challenged and revised.
+
+The wider lesson reaches beyond rainwater. Many community decisions share the same structure, from sizing a clinic store room to stocking spare parts for a water pump. In each case, the average requirement is the wrong design point when the two directions of error carry different costs. The correct design point is a quantile chosen by the cost ratio, checked against what can actually be bought, and reported with its tail risk. That structure is the durable contribution, and the cistern is its concrete illustration \cite{ref7}\cite{ref8}.
+
+A final word concerns humility about inputs. The arithmetic in this article is exact, but exact arithmetic on invented inputs produces an invented answer. Its value is to show which real inputs matter, how strongly they matter, and where a community's valuation changes the decision. Field measurement, local rainfall records and honest pricing must supply those inputs before concrete is poured \cite{ref1}\cite{ref10}. Mathematics can make a decision transparent. It cannot make the decision for the community that will live with the tank.
+
+\begin{table}[htbp]\centering\small\setlength{\tabcolsep}{4pt}\caption{Declared invented distribution of critical dry-spell net deficit. Source: Declared invented composite scenario stated in this article; probabilities sum to one.}\begin{tabularx}{\linewidth}{>{\hsize=1.137\hsize\raggedright\arraybackslash}X>{\hsize=0.883\hsize\raggedright\arraybackslash}X>{\hsize=0.960\hsize\raggedright\arraybackslash}X>{\hsize=1.020\hsize\raggedright\arraybackslash}X}\toprule Net deficit D (cubic metres) & Probability & Cumulative probability & Interpretation \\ 4 & 0.20 & 0.20 & Mild critical spell \\ 7 & 0.30 & 0.50 & Median state \\ 10 & 0.25 & 0.75 & Near the mean of 9.4 \\ 14 & 0.15 & 0.90 & Continuous optimum state \\ 19 & 0.10 & 1.00 & Worst declared state \\ \bottomrule\end{tabularx}\end{table}
+\begin{table}[htbp]\centering\small\setlength{\tabcolsep}{4pt}\caption{Expected seasonal cost by candidate cistern capacity. Source: Exact recomputation from the declared invented deficit distribution, shortage cost 180 and unused-capacity cost 30 units per cubic metre.}\begin{tabularx}{\linewidth}{>{\hsize=1.135\hsize\raggedright\arraybackslash}X>{\hsize=0.954\hsize\raggedright\arraybackslash}X>{\hsize=0.954\hsize\raggedright\arraybackslash}X>{\hsize=0.954\hsize\raggedright\arraybackslash}X>{\hsize=1.004\hsize\raggedright\arraybackslash}X}\toprule Capacity Q (cubic metres) & Expected shortage & Expected unused & Reliability & Expected cost (units) \\ 5 & 4.6 & 0.2 & 0.20 & 834 \\ 7 (median rule) & 3.0 & 0.6 & 0.50 & 558 \\ 9.4 (mean rule) & 1.8 & 1.8 & 0.50 & 378 \\ 10 & 1.5 & 2.1 & 0.75 & 333 \\ 14 (continuous optimum) & 0.5 & 5.1 & 0.90 & 243 \\ 15 (best commercial) & 0.4 & 6.0 & 0.90 & 252 \\ 19 (worst-state rule) & 0 & 9.6 & 1.00 & 288 \\ 20 & 0 & 10.6 & 1.00 & 318 \\ \bottomrule\end{tabularx}\end{table}
+\begin{table}[htbp]\centering\small\setlength{\tabcolsep}{4pt}\caption{Sensitivity of optimal capacity to the shortage valuation, with unused-capacity cost fixed at 30. Source: Exact critical-fractile and commercial-size threshold recomputation from the declared invented distribution.}\begin{tabularx}{\linewidth}{>{\hsize=1.108\hsize\raggedright\arraybackslash}X>{\hsize=0.958\hsize\raggedright\arraybackslash}X>{\hsize=0.958\hsize\raggedright\arraybackslash}X>{\hsize=0.975\hsize\raggedright\arraybackslash}X}\toprule Shortage cost cu (units) & Critical fractile & Continuous optimum & Best commercial size \\ 30 & 0.500 & 7 & 10 \\ 60 & 0.667 & 10 & 10 \\ 90 & 0.750 & 10 & 10 \\ 180 & 0.857 & 14 & 15 \\ 360 & 0.923 & 19 & 20 \\ 900 & 0.968 & 19 & 20 \\ \bottomrule\end{tabularx}\end{table}
+\begin{equation}roof yield per millimetre: 120 x 0.001 x 0.80 = 0.096 cubic metres, or 96 litres\end{equation}
+\begin{equation}yield of a 25 millimetre event: 25 x 0.096 = 2.4 cubic metres before first-flush diversion\end{equation}
+\begin{equation}mean net deficit: 4x0.20 + 7x0.30 + 10x0.25 + 14x0.15 + 19x0.10 = 9.4 cubic metres\end{equation}
+\begin{equation}critical fractile: cu/(cu+co) = 180/(180+30) = 0.857, approximately\end{equation}
+\begin{equation}continuous optimum: smallest Q with F(Q) at least 0.857 is Q = 14 cubic metres, where F(14) = 0.90\end{equation}
+\begin{equation}expected cost at 15 cubic metres: 180x0.4 + 30x6.0 = 72 + 180 = 252 currency units\end{equation}
+\begin{equation}expected cost at 10 cubic metres: 180x1.5 + 30x2.1 = 270 + 63 = 333 currency units\end{equation}
+\begin{equation}expected cost at 20 cubic metres: 180x0 + 30x10.6 = 318 currency units\end{equation}
+\begin{equation}marginal slice between 10 and 14: saving 180x0.25 = 45 exceeds carrying cost 30x0.75 = 22.5\end{equation}
+\begin{equation}marginal slice between 14 and 19: saving 180x0.10 = 18 is below carrying cost 30x0.90 = 27\end{equation}
+\begin{equation}commercial threshold 10 versus 15: 1.5cu + 63 = 0.4cu + 180 gives cu = 106.4 units, approximately\end{equation}
+\begin{equation}commercial threshold 15 versus 20: 0.4cu + 180 = 318 gives cu = 345 units\end{equation}
+
+\section*{Declarations}
+\addcontentsline{toc}{section}{Declarations}
+\paragraph{Ethics} No human participants, animals or personal data were involved; the rural school, roof, demand, deficit distribution and costs are a declared invented composite scenario created for this analysis, and no real person or organisation is described.
+\paragraph{Funding} No external funding was received for this article.
+\paragraph{Conflict of Interest} The author declares no conflict of interest.
+\paragraph{Data Availability} All invented composite inputs, tables, equations and recomputations are stated in full in the article; cited sources are publicly available.
+\paragraph{Author Contributions} The author conceived the analysis, performed all calculations, wrote the article and approved the final version.
+\paragraph{License} This article is published under the CC BY 4.0 license.
+
+\small\raggedright
+\renewcommand{\refname}{References}
+\begin{thebibliography}{99}
+\setlength{\itemsep}{3pt}\setlength{\parskip}{0pt}
+\bibitem{ref1} Hanson, L. S.; Vogel, R. M. (2014). Generalized storage-reliability-yield relationships for rainwater harvesting systems. \textit{Environmental Research Letters}. \href{https://doi.org/10.1088/1748-9326/9/7/075007}{https://doi.org/10.1088/1748-9326/9/7/075007}
+\bibitem{ref2} Fewkes, A.; Butler, D. (2000). Simulating the performance of rainwater collection and reuse systems using behavioural models. \textit{Building Services Engineering Research and Technology}. \href{https://doi.org/10.1177/014362440002100204}{https://doi.org/10.1177/014362440002100204}
+\bibitem{ref3} Palla, A.; Gnecco, I.; Lanza, L. G.; La Barbera, P. (2012). Performance analysis of domestic rainwater harvesting systems under various European climate zones. \textit{Resources, Conservation and Recycling}. \href{https://doi.org/10.1016/j.resconrec.2012.02.006}{https://doi.org/10.1016/j.resconrec.2012.02.006}
+\bibitem{ref4} Di Chiano, M. G.; Marchioni, M.; Raimondi, A.; Sanfilippo, U.; Becciu, G. (2023). Probabilistic approach to tank design in rainwater harvesting systems. \textit{Hydrology}. \href{https://doi.org/10.3390/hydrology10030059}{https://doi.org/10.3390/hydrology10030059}
+\bibitem{ref5} Shefaei, A.; Maleki, A.; van der Hoek, J. P.; van de Giesen, N.; Abraham, E. (2025). Optimising rainwater harvesting systems under uncertainty: A multi-objective stochastic approach with risk considerations. \textit{Resources, Conservation and Recycling Advances}. \href{https://doi.org/10.1016/j.rcradv.2025.200254}{https://doi.org/10.1016/j.rcradv.2025.200254}
+\bibitem{ref6} Arrow, K. J.; Harris, T.; Marschak, J. (1951). Optimal inventory policy. \textit{Econometrica}. \href{https://doi.org/10.2307/1906813}{https://doi.org/10.2307/1906813}
+\bibitem{ref7} Khouja, M. (1999). The single-period (news-vendor) problem: Literature review and suggestions for future research. \textit{Omega}. \href{https://doi.org/10.1016/S0305-0483(99)00017-1}{https://doi.org/10.1016/S0305-0483(99)00017-1}
+\bibitem{ref8} Qin, Y.; Wang, R.; Vakharia, A. J.; Chen, Y.; Seref, M. M. H. (2011). The newsvendor problem: Review and directions for future research. \textit{European Journal of Operational Research}. \href{https://doi.org/10.1016/j.ejor.2010.11.024}{https://doi.org/10.1016/j.ejor.2010.11.024}
+\bibitem{ref9} Liaw, C. H.; Chiang, Y. C. (2014). Dimensionless analysis for designing domestic rainwater harvesting systems at the regional level in Northern Taiwan. \textit{Water}. \href{https://doi.org/10.3390/w6123913}{https://doi.org/10.3390/w6123913}
+\bibitem{ref10} Sampaio, F. E. O. V.; Alves, C. M. A. (2017). A procedure to analyze the viability of rainwater harvesting systems in urban areas based on pre-defined diagrams. \textit{Revista Brasileira de Recursos Hidricos}. \href{https://doi.org/10.1590/2318-0331.0217160012}{https://doi.org/10.1590/2318-0331.0217160012}
+\bibitem{ref11} Andrade, L. R.; Maia, A. G.; Lucio, P. S. (2017). Relevance of hydrological variables in water-saving efficiency of domestic rainwater tanks: Multivariate statistical analysis. \textit{Journal of Hydrology}. \href{https://doi.org/10.1016/j.jhydrol.2016.12.027}{https://doi.org/10.1016/j.jhydrol.2016.12.027}
+\bibitem{ref12} Rockafellar, R. T.; Uryasev, S. (2000). Optimization of conditional value-at-risk. \textit{Journal of Risk}. \href{https://doi.org/10.21314/JOR.2000.038}{https://doi.org/10.21314/JOR.2000.038}
+\end{thebibliography}
+\end{document}
