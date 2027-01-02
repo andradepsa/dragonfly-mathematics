@@ -1,0 +1,321 @@
+{
+  "abstract": "Objective: this article asks how a narrow access ramp should be judged when a wheelchair user meets a baby stroller and neither can pass. Method: a declared invented parish hall scenario fixes a 0.72-metre rise, a 1:12 run of 8.64 metres and a 1.20-metre clear width, and exact minimax refuge spacing, holding-force, rollback and Poisson meeting calculations compare landing-only, passing-bay and level mid-landing designs. Result: one widened bay centred on the run halves the worst retreat from 4.32 to 2.16 metres, waiting on the slope requires holding about 69 newtons for an 85-kilogram user and chair, and releasing that hold rolls the chair back about 0.36 metres in one second and 1.43 metres in two seconds. A level bay squeezed into the same footprint steepens the segments to about 1:9.5. Conclusion: ramp audits should report refuge positions, worst retreat, holding force, rollback and meeting probability beside the gradient, because a ramp that works for one user can still fail two users who meet on it.",
+  "article_type": "theoretical",
+  "author": "Paulo Sérgio de Andrade",
+  "bncc": "EM13MAT201",
+  "classification": [
+    "Mathematics"
+  ],
+  "declarations": {
+    "ai_use": "AI assistance was used in drafting and checking this article; the author reviewed the content and takes responsibility for it.",
+    "author_contributions": "The author conceived the analysis, performed all calculations, wrote the article and approved the final version.",
+    "conflict_of_interest": "The author declares no conflict of interest.",
+    "data_availability": "All invented composite inputs, tables, equations and recomputations are stated in full in the article; cited sources are publicly available.",
+    "ethics": "No human participants, animals or personal data were involved; the parish hall, ramp, wheelchair user and stroller are a declared invented composite scenario created for this analysis, and no real person or organisation is described.",
+    "funding": "No external funding was received for this article.",
+    "license": "This article is published under the CC BY 4.0 license."
+  },
+  "discipline": "Mathematics",
+  "equations": [
+    "gradient: rise/run = 0.72/8.64 = 0.08333 = 8.33 percent = 1:12, angle = arctan(1/12) = 4.76 degrees",
+    "slope length: sqrt(8.64^2 + 0.72^2) = 8.67 metres for the 1:12 ramp",
+    "width deficit: wheelchair 0.70 m + stroller 0.60 m = 1.30 m against clear width 1.20 m, deficit 0.10 m before clearance",
+    "worst retreat: half the longest refuge interval; landings only 8.64/2 = 4.32 m, one centred bay 4.32/2 = 2.16 m, two optimal bays 2.88/2 = 1.44 m",
+    "holding force: F = m g sin(theta) = 85 x 9.81 x sin(arctan(1/12)) = 69.2 newtons at 1:12",
+    "rollback: a = g(sin(theta) - 0.01 cos(theta)) = 0.72 m/s^2 at 1:12; distance from rest = 0.36 m in 1 s and 1.43 m in 2 s",
+    "gravitational work: m g h = 85 x 9.81 x 0.72 = 600 joules on every gradient",
+    "meeting probability: P = 1 - exp(-lambda T); lambda = 0.5/min and T = 17.3 s gives P = 13.5 percent at 1:12",
+    "squeezed level bay: sloped run 8.64 - 1.80 = 6.84 m, gradient 0.72/6.84 = 10.53 percent = about 1:9.5"
+  ],
+  "journal": "Dragonfly Journal of Mathematics",
+  "keywords": [
+    "access ramp",
+    "passing bay",
+    "refuge spacing",
+    "holding force",
+    "rollback",
+    "wheelchair and stroller"
+  ],
+  "language": "en",
+  "orcid": "0009-0007-6299-2008",
+  "published_at": "2026-12-30T04:00:12Z",
+  "references": [
+    {
+      "authors": "Sweeney, G. M.; Harrison, R. A.; Clarke, A. K.",
+      "database": "crossref",
+      "doi": "10.3109/03790798909166390",
+      "source": "International Disability Studies",
+      "source_site": "https://doi.org/",
+      "title": "Portable ramps for wheelchair users--an appraisal",
+      "url": "https://doi.org/10.3109/03790798909166390",
+      "year": 1989
+    },
+    {
+      "authors": "Canale, I.; Felici, F.; Marchetti, M.; Ricci, B.",
+      "database": "crossref",
+      "doi": "10.1038/sc.1991.65",
+      "source": "Paraplegia",
+      "source_site": "https://doi.org/",
+      "title": "Ramp length/grade prescriptions for wheelchair dependent individuals",
+      "url": "https://doi.org/10.1038/sc.1991.65",
+      "year": 1991
+    },
+    {
+      "authors": "Kim, C. S.; Lee, D.; Kwon, S.; Chung, M. K.",
+      "database": "crossref",
+      "doi": "10.1016/j.ergon.2014.07.001",
+      "source": "International Journal of Industrial Ergonomics",
+      "source_site": "https://doi.org/",
+      "title": "Effects of ramp slope, ramp height and users' pushing force on performance, muscular activity and subjective ratings during wheelchair driving on a ramp",
+      "url": "https://doi.org/10.1016/j.ergon.2014.07.001",
+      "year": 2014
+    },
+    {
+      "authors": "Choi, Y. O.; Lee, H. Y.; Lee, M. H.; Kwon, O. H.",
+      "database": "crossref",
+      "doi": "10.1589/jpts.27.7",
+      "source": "Journal of Physical Therapy Science",
+      "source_site": "https://doi.org/",
+      "title": "Effects of ramp slope on physiological characteristic and performance time of healthy adults propelling and pushing wheelchairs",
+      "url": "https://doi.org/10.1589/jpts.27.7",
+      "year": 2015
+    },
+    {
+      "authors": "Gagnon, D. H.; Babineau, A.-C.; Champagne, A.; Desroches, G.; Aissaoui, R.",
+      "database": "crossref",
+      "doi": "10.1682/JRRD.2013.07.0168",
+      "source": "Journal of Rehabilitation Research and Development",
+      "source_site": "https://doi.org/",
+      "title": "Pushrim biomechanical changes with progressive increases in slope during motorized treadmill manual wheelchair propulsion in individuals with spinal cord injury",
+      "url": "https://doi.org/10.1682/JRRD.2013.07.0168",
+      "year": 2014
+    },
+    {
+      "authors": "Lemaire, E. D.; O'Neill, P. A.; Desrosiers, M. M.; Robertson, D. G.",
+      "database": "crossref",
+      "doi": "10.1016/j.apmr.2010.07.215",
+      "source": "Archives of Physical Medicine and Rehabilitation",
+      "source_site": "https://doi.org/",
+      "title": "Wheelchair ramp navigation in snow and ice-grit conditions",
+      "url": "https://doi.org/10.1016/j.apmr.2010.07.215",
+      "year": 2010
+    },
+    {
+      "authors": "Lenker, J. A.; Damle, U.; D'Souza, C.; Paquet, V.; Mashtare, T.; Steinfeld, E.",
+      "database": "crossref",
+      "doi": "10.5038/2375-0901.19.2.7",
+      "source": "Journal of Public Transportation",
+      "source_site": "https://doi.org/",
+      "title": "Usability Evaluation of Access Ramps in Transit Buses: Preliminary Findings",
+      "url": "https://doi.org/10.5038/2375-0901.19.2.7",
+      "year": 2016
+    },
+    {
+      "authors": "Bertocci, G.; Frost, K.; Smalley, C.",
+      "database": "crossref",
+      "doi": "10.3109/17483107.2014.913714",
+      "source": "Disability and Rehabilitation: Assistive Technology",
+      "source_site": "https://doi.org/",
+      "title": "Public transit bus ramp slopes measured in situ",
+      "url": "https://doi.org/10.3109/17483107.2014.913714",
+      "year": 2016
+    },
+    {
+      "authors": "Bertocci, G.; Smalley, C.; Page, A.; Digiovine, C.",
+      "database": "crossref",
+      "doi": "10.1080/17483107.2018.1465602",
+      "source": "Disability and Rehabilitation: Assistive Technology",
+      "source_site": "https://doi.org/",
+      "title": "Manual wheelchair propulsion on ramp slopes encountered when boarding public transit buses",
+      "url": "https://doi.org/10.1080/17483107.2018.1465602",
+      "year": 2019
+    },
+    {
+      "authors": "Hashizume, T.; Kitagawa, H.; Lee, H.; Ueda, H.; Yoneda, I.; Booka, M.",
+      "database": "crossref",
+      "doi": "10.3233/978-1-61499-566-1-447",
+      "source": "Studies in Health Technology and Informatics",
+      "source_site": "https://doi.org/",
+      "title": "Biomechanics and Physiology for Propelling Wheelchair Uphill Slope",
+      "url": "https://doi.org/10.3233/978-1-61499-566-1-447",
+      "year": 2015
+    },
+    {
+      "authors": "Rouvier, T.; Louessard, A.; Simonetti, E.; Hybois, S.; Bascou, J.; Pontonnier, C.; Pillet, H.; Sauret, C.",
+      "database": "crossref",
+      "doi": "10.1371/journal.pone.0269657",
+      "source": "PLOS ONE",
+      "source_site": "https://doi.org/",
+      "title": "Manual wheelchair biomechanics while overcoming various environmental barriers: A systematic review",
+      "url": "https://doi.org/10.1371/journal.pone.0269657",
+      "year": 2022
+    },
+    {
+      "authors": "Tatano, V.; Revellini, R.",
+      "database": "crossref",
+      "doi": "10.1016/j.apergo.2022.103938",
+      "source": "Applied Ergonomics",
+      "source_site": "https://doi.org/",
+      "title": "An alternative system to improve accessibility for wheelchair users: The stepped ramp",
+      "url": "https://doi.org/10.1016/j.apergo.2022.103938",
+      "year": 2023
+    }
+  ],
+  "sections": [
+    {
+      "title": "Introduction",
+      "text": "A ramp is usually audited as a one-way object. The drawing shows a rise, a run, a width and a gradient, and the checker asks whether one wheelchair user can climb it. Real entrances are two-way. At the end of a community event, one person leaves while another arrives late. A wheelchair user meets a parent pushing a baby stroller on the same narrow slope. Neither can pass without one of them retreating, waiting on the gradient, or squeezing against a handrail. That meeting, not the solitary climb, is the design event examined here.\n\nThe variant behind this article is the access ramp to a parish hall, measured for a wheelchair and a baby stroller. The scenario is a declared invented composite, stated in full below, and no real hall or person is described. Its entrance floor sits 0.72 metres above the pavement. A straight ramp at a gradient of 1:12 therefore needs a horizontal run of 8.64 metres. The clear width between handrails is 1.20 metres. The wheelchair occupies 0.70 metres of width and the stroller occupies 0.60 metres. Their widths sum to 1.30 metres, already wider than the ramp before any clearance is allowed.\n\nEarly ramp research already showed that gradient, length and user strength interact. Portable-ramp trials found that most users could negotiate steep short gradients, with effort varying widely between groups [1]. Prescription work then tied the allowable gradient to the ramp length, allowing steeper slopes only over short distances [2]. Later experiments varied slope and height together and found that accessibility differences grew as the height increased [3]. Physiological measurements likewise separated gentle slopes from steep ones through pulse, blood pressure and performance time [4]. None of those designs, however, prices the moment when two users meet halfway.\n\nThe contribution of this article is a novel refuge-spacing framework for that meeting. It treats the bottom landing, a widened passing bay and the top landing as refuges on a line segment. It then asks three linked questions. How far must someone retreat in the worst meeting position? What force must the waiting user hold while the other person passes? How far does the chair roll back if that hold is released for one or two seconds? These questions turn a familiar gradient check into a minimax covering problem with a force and a rollback audit attached.\n\nThe framework is deliberately elementary. It uses ratio, Pythagoras, trigonometry, a Poisson meeting model and constant-acceleration kinematics. That elementariness is the point for a community measurement exercise. A tape measure, a level and a spreadsheet can reproduce every number. Yet the result is not trivial, because the cheapest-looking remedy can be the worst one. A passing bay placed near the door, where builders often put extra width, leaves the longest unprotected stretch near the pavement. A level bay squeezed into the same footprint quietly steepens both sloped segments. A gentler gradient reduces holding force but lengthens exposure time, so meetings become more likely during each crossing.\n\nThree findings organise the argument. First, one bay centred on the run halves the worst retreat, from 4.32 metres to 2.16 metres. Second, waiting on a 1:12 slope requires holding about 69 newtons for an 85-kilogram user and chair, and releasing that hold produces about 0.36 metres of rollback in the first second. Third, a level mid-landing removes the holding force at the refuge but adds footprint, while a sloped widened bay keeps the gradient honest and adds only about one square metre. The choice between them is therefore a real trade-off, not a slogan.\n\nThe article also separates three quantities that are often confused in ramp discussions. Gravitational work depends only on the rise and is the same on every gradient. Holding force depends on the gradient and falls as the ramp becomes gentler. Meeting probability depends on crossing time and rises as the ramp becomes longer. A design can improve one quantity while worsening another. Reporting only the gradient hides that tension. Reporting retreat distance, holding force, rollback and meeting probability exposes it in numbers a hall committee can debate.\n\nThe structure follows that logic. The theoretical background reviews slope, force, surface and space constraints from the cited studies. The approach states the invented scenario, the selection criteria and the exact formulas. The development computes gradient options, refuge placements, meeting probabilities, rollback distances and the squeezed level-bay trap. The conclusion states a practical audit rule. Throughout, the mathematics is kept visible, because a hidden model cannot be checked by the community that must build the ramp."
+    },
+    {
+      "title": "Theoretical Background",
+      "text": "Gradient is a ratio before it is a feeling. A slope written as 1:12 means one unit of rise for twelve units of horizontal run. The corresponding angle is the arctangent of one twelfth, about 4.76 degrees. The percentage gradient is 8.33 percent. These three descriptions are equivalent, but they invite different errors. Percentages invite comparison with road grades. Ratios invite multiplication by the rise. Degrees invite the mistaken belief that a small angle must be easy. The force calculation below shows why that belief fails for a heavy user on a long slope.\n\nLength matters as much as steepness. The portable-ramp appraisal tested gradients from 1:14 to 1:6 on ramps of one metre and 1.8 metres [1]. Most attendant-propelled, self-propelling and powered users could negotiate 1:8 and even 1:6 on the shorter ramp. The authors still treated 1:10 on a short ramp as presenting few difficulties, rather than endorsing steepness generally. Shortness protected the users in that study. A gradient that is tolerable for one metre can become a barrier over nine metres, because fatigue and control demands accumulate with distance.\n\nThe prescription study made the same point in design language. It proposed a maximum incline of 15 percent for a one-metre ramp and 10 percent for ramps up to three metres [2]. Those numbers are sometimes quoted without their length limits. Detached from length, they sound like permission for steep community ramps. Attached to length, they say the opposite. The longer the climb, the gentler the gradient must be. A parish hall ramp with a run near nine metres sits far beyond the short-ramp regime.\n\nSlope and height experiments sharpen the warning. One factorial study crossed five slopes with three heights and three pushing-force groups [3]. Accessibility decreased as slope increased, and the difference between slopes grew with height. The recommended maximum slope depended on height, reaching 1:12 at the greatest height tested. That interaction matters here because the hall rise is 0.72 metres. It is larger than the heights in many laboratory ramps. Extrapolating a short, low laboratory success to this entrance would therefore be careless.\n\nPhysiology adds a second currency beside geometry. In a study of healthy adults propelling and pushing wheelchairs, pulse rose with slope [4]. Blood pressure and performance time also separated the steepest slope from the gentler ones. The authors judged 1:12 and 1:10 suitable for wheelchairs in their setting. Healthy volunteers, however, are not a promise about every hall visitor. Older users, users with weaker shoulders and attendants pushing a heavier chair all sit outside that comfortable sample. Design margins exist precisely for the people a small study did not recruit.\n\nPushrim biomechanics explains where the cost is paid. As treadmill slope increased through values corresponding to common ramp ratios, pushrim forces rose sharply [5]. Mean total force was roughly double to triple the level value at the steeper slopes. Recovery time between pushes also shortened, so the user pushed more often as well as harder. That combination is relevant to a meeting on the slope. A user who stops to let a stroller pass must restart from rest on the gradient. Restarting demands a strong first push while the chair is already trying to roll backwards.\n\nSurface condition can overturn a compliant drawing. Winter ramp experiments found that snow on a 1:10 grade could make the ramp inaccessible without assistance [6]. The transition from level ground to the incline was especially difficult. A gentler 1:16 grade was preferred for winter navigation in that study. The hall in this scenario is not a snow scene, and no winter claim is made for it. The transferable lesson is narrower. Friction, contamination and the bottom transition belong in the audit, because the nominal gradient is only the dry, clean, geometric part of access.\n\nUsability studies of vehicle ramps supply another caution about descent. Access-ramp evaluations found 1:8 and 1:12 usable for most participants, while 1:4 was too steep for safe unassisted use [7]. Many manual wheelchair users lacked the strength for unassisted ascent on the steeper slopes. Power wheelchair users and people with vision impairment raised safety concerns about descent. Descent is not ascent played backwards. The user must brake continuously, steer while braking, and stop if someone enters the ramp below. A meeting during descent therefore loads judgement and grip at the same time.\n\nField measurement shows that built slopes drift from intended slopes. Bus ramp slopes measured in service varied widely with deployment level and kneeling [8]. A substantial share of street-level deployments exceeded the proposed maximum slope. The setting differs from a fixed hall ramp, but the measurement moral transfers directly. A ramp should be audited as built and as used, not as drawn. Pavement settlement, a raised threshold lip or a shortened run can move the real gradient away from the nominal one. Refuge spacing should likewise be measured between usable refuges, not between decorative widenings blocked by planters.\n\nForce measurements on transit ramps confirm the gradient penalty in newtons. Peak pushrim force more than doubled between a gentle slope and a steep one in laboratory boarding trials [9]. Power output and the rate of force rise increased with slope as well. Those results support the simple sine model used here, while also showing its limits. Real propulsion is intermittent, with pushes and recoveries, not a smooth constant force. The holding-force number in this article is therefore a floor for the effort, not a full description of propulsion.\n\nLong-slope physiology adds fatigue to the picture. A long uphill study recorded speed and power falling as the climb continued [10]. Different gradients also separated users by the normalised power they could sustain. A hall ramp is shorter than that long slope, yet the direction of the effect matters. The user who meets a stroller near the top has already spent most of the climb. Asking that user to retreat uphill, or to hold position while tired, is different from asking the same at the bottom. Refuge placement should therefore consider who retreats and in which direction, not only the distance.\n\nWidth is the second geometric constraint, and it is less forgiving than gradient. Two users either fit side by side with clearance or they do not. In the scenario, the wheelchair and stroller widths sum to 1.30 metres against a clear width of 1.20 metres. The deficit is 0.10 metres before hands, elbows, steering wobble or a shopping bag are counted. Widening the whole ramp to 1.50 metres would leave 0.20 metres of total clearance. Widening only a bay to 1.80 metres leaves 0.50 metres at the bay. The bay is thus a local purchase of width where the meeting is resolved.\n\nThat local purchase creates a covering problem. Refuges divide the run into intervals. A meeting inside an interval is resolved by retreat to the nearer refuge, if the protocol assigns retreat that way. The worst meeting point in an interval is its midpoint. The worst retreat is half the longest interval. Minimising the worst retreat means equalising the intervals. This is the same mathematics as placing a rest stop, a water point or a passing loop. The novelty here is applying it to a ramp meeting and attaching holding force and rollback to the wait that follows.\n\nHolding force follows from resolving weight along the slope. For mass m, gravity g and slope angle theta, the along-slope component is m g sin(theta). Rolling resistance slightly assists holding, because it opposes the impending rollback. A prudent audit should not spend that assistance in advance. Wet leaves, smooth tyres or a polished surface can reduce it. The article therefore reports the gravitational holding force as the headline number. Rollback acceleration, by contrast, subtracts a stated rolling-resistance coefficient, because it models motion rather than a safety promise.\n\nRollback is where a pause becomes a hazard. If the hold is released from rest, distance grows with the square of time. The first second is deceptively short. The second second adds three times as much distance as the first. A user who lets go to wave, adjust a bag or catch a stroller handle can therefore be moving backwards at more than a metre per second within two seconds on a 1:12 slope. Handrails, wheel locks and an attendant change that outcome. The calculation isolates the unheld case so the value of those protections is visible.\n\nMeeting probability completes the theory. If opposing users enter as a Poisson process with rate lambda, the chance of at least one entry during a crossing of duration T is one minus the exponential of minus lambda T. The model is not a claim about real hall arrivals. It is a sensitivity device. It shows how exposure time converts a busy doorway into frequent meetings. A gentler, longer ramp lowers force but raises T. A steeper, shorter ramp lowers T but raises force and rollback. The optimum cannot be read from gradient alone."
+    },
+    {
+      "title": "Approach",
+      "text": "The method is a declared invented composite scenario analysed exactly, with no field data and no human participants. This step fixes the scenario before any result is computed. The entrance rise is 0.72 metres. The straight ramp clear width is 1.20 metres. The wheelchair width is 0.70 metres and the stroller width is 0.60 metres. The combined mass of wheelchair user and chair is 85 kilograms. The stroller with child and bags is treated only through its width and through a holding-force comparison at 18 kilograms. Gravity is 9.81 metres per second squared.\n\nThe selection criteria for design options were stated before comparison. Each option had to serve the same 0.72-metre rise. Each option had to state its run, gradient, footprint and refuge positions. Options were compared on worst retreat distance, holding force, rollback distance, crossing time and meeting probability. Cost was represented only by footprint area, because inventing prices would add false precision. A design that hid a steeper segment inside a level bay was flagged rather than averaged away. That criteria set follows the review lesson that slope, cross-slope, curb and ground type act as distinct barriers [11].\n\nThe data source for the scenario is the statement in this section, and the source for behavioural context is the cited literature. A systematic review of manual wheelchair biomechanics classified barriers into slope, cross-slope, curb and ground type [11]. That classification guided the audit categories used here. Space-constrained historic settings also show why a locally widened or stepped solution may be considered when a full gentle ramp cannot fit [12]. The present framework differs by keeping the sloped surface continuous and widening it locally, rather than stepping it. The comparison is included so the bay is not mistaken for the only constrained-space idea.\n\nThe protocol has five steps. Step one computes gradient options for the fixed rise. Step two places refuges on the run and computes worst retreat by the minimax rule. Step three computes holding force and rollback for each gradient. Step four computes meeting probability for stated opposing-arrival rates and crossing speeds. Step five tests two traps, namely a bay near the door and a level bay squeezed into the original footprint. Each step uses only the stated inputs, so the analysis can be replicated from the tables and equations.\n\nThe sample in this theoretical study is a set of design configurations, not people. Five gradients are sampled, from 1:20 to a 12 percent slope that fits a six-metre run. Four single-bay placements are sampled along the 1:12 run. A two-bay placement and a level mid-landing are sampled as alternatives. Three opposing-arrival rates are sampled for the meeting model. This sample design is a sensitivity grid. It does not estimate how often any real hall produces a meeting, and it must not be read as a survey.\n\nThe formulas are elementary and are stated here in words before use. Gradient equals rise divided by horizontal run. Slope length equals the square root of run squared plus rise squared. Holding force equals mass times gravity times the sine of the slope angle. Rollback acceleration equals gravity times sine of the angle minus the rolling coefficient times cosine of the angle. Rollback distance from rest equals one half times acceleration times time squared. Meeting probability equals one minus the exponential of minus rate times crossing time.\n\nTwo modelling choices need explicit defence. The first is the retreat protocol. The nearer user retreats to the nearer refuge, while the other user waits or advances slowly. Real meetings are negotiated socially, and an attendant may reverse the assignment. The minimax calculation still bounds the problem, because someone must clear the narrow section. The second choice is the refuge idealisation. A bay is represented by its centre point, although a real bay has length. Using the centre is conservative for retreat distance when the bay is 1.80 metres long. It also keeps the covering mathematics transparent.\n\nSpeed assumptions are stated as scenarios, not measurements. The reference crossing speed along the slope is 0.50 metres per second. That value gives a crossing time of about 17.3 seconds on the 1:12 slope length. Faster users reduce meeting exposure but increase descent braking demand. Slower users increase exposure and may need the refuge as a rest point as well. The meeting table therefore varies arrival rate rather than pretending that one speed fits every visitor. A hall committee can insert its own event rate into the same formula.\n\nThe review step compares each computed claim against the cited evidence qualitatively. Force growth with gradient is checked against pushrim and transit-ramp studies [5][9]. Descent concern is checked against usability findings [7]. Surface and transition caution is checked against winter and in-service measurement studies [6][8]. No cited study is treated as measuring this invented hall. The literature supplies direction and plausibility. The arithmetic supplies the scenario-specific magnitudes. Keeping those roles separate prevents a citation from laundering an invented input into a fact.\n\nLimitations are part of the method, not an afterthought. The model ignores cross-slope, handrail height, door swing, turning circles and surface friction variation. It treats the stroller as a width and a light mass, although a parent may lift or tilt it. It treats rollback as unheld motion from rest, although wheel locks and rails normally intervene. It assumes opposing arrivals are Poisson, although event egress is bursty. Each limitation biases the result in a known direction, and the discussion states that direction where it matters. A theoretical audit that hides its limits would fail its own criteria."
+    },
+    {
+      "title": "Development and Discussion",
+      "text": "The first result is the gradient menu for the fixed rise. At 1:20 the run is 14.40 metres and the slope length is 14.42 metres. At 1:16 the run is 11.52 metres and the slope length is 11.54 metres. At 1:12 the run is 8.64 metres and the slope length is 8.67 metres. At 1:10 the run falls to 7.20 metres. A slope squeezed into a six-metre run has a gradient of 12 percent, about 1:8.33. The table shows that footprint and force move in opposite directions across this menu. Evidence from slope-height experiments supports treating the steeper end as a different regime, not a minor variation [3].\n\nHolding force makes that regime change concrete. For the 85-kilogram user and chair, the along-slope gravitational force is about 42 newtons at 1:20. It is about 52 newtons at 1:16 and about 69 newtons at 1:12. It reaches about 83 newtons at 1:10 and about 99 newtons on the six-metre squeeze. The stroller comparison is much lighter, about 15 newtons at 1:12 for an 18-kilogram load. That asymmetry suggests a protocol rule. When a wheelchair user meets a stroller, the stroller should normally retreat or wait, because its holding and restarting costs are far smaller. The finding demonstrates that retreat assignment is a force decision, not merely politeness.\n\nGravitational work tells a different story and prevents a common error. Raising 85 kilograms by 0.72 metres requires about 600 joules against gravity on every gradient. A gentler ramp does not reduce that work. It spreads the work over a longer distance at lower force. Rolling resistance adds a small distance-dependent term, so total work can even rise slightly on the gentler option. Committees sometimes argue that a steep ramp saves effort because it is shorter. The work calculation shows the saving is illusory for gravity and small for rolling resistance. What steepness saves is land and time, and it pays for them in force.\n\nCrossing time is the price of gentleness. At 0.50 metres per second along the slope, the 1:20 crossing takes about 28.8 seconds. The 1:16 crossing takes about 23.1 seconds and the 1:12 crossing about 17.3 seconds. The six-metre squeeze takes about 12.1 seconds. During a busy egress, those seconds are exposure to an opposing entry. The result shows a genuine trade-off rather than a dominant design. A very gentle ramp is kinder to shoulders and harsher to traffic flow. A steep ramp is quicker and harsher to shoulders, grip and control.\n\nMeeting probability quantifies the exposure. With an opposing-arrival rate of 0.5 users per minute, the chance of at least one opposing entry during a 1:12 crossing is about 13.5 percent. At 1:16 it rises to about 17.5 percent, and at 1:20 to about 21.4 percent. With a surge rate of two users per minute, the same probabilities become about 43.9, 53.7 and 61.8 percent. These are scenario probabilities, not observed frequencies. Their value is comparative. They show that refuge provision matters most exactly when the hall is busiest and tempers are shortest.\n\nThe refuge result is the centre of the article. With refuges only at the two landings, the run is one interval of 8.64 metres. The worst meeting point is the midpoint, and the worst retreat is 4.32 metres. One bay centred at 4.32 metres splits the run into two equal intervals. The worst retreat falls to 2.16 metres. That single centred bay therefore halves the worst retreat. The evidence is arithmetic, but its design implication is sharp. Bay position matters as much as bay existence, and a centred bay is the minimax optimum for one bay.\n\nMisplaced bays waste the purchase. A bay centred at 2.16 metres leaves intervals of 2.16 and 6.48 metres. The worst retreat is then 3.24 metres. A bay centred at 6.48 metres gives the same worst retreat by symmetry. A bay centred at 7.20 metres, near the door where extra width is often placed for appearance, leaves a worst retreat of 3.60 metres. That placement is only modestly better than no bay at all. The finding shows why an audit must record bay position along the run. A photograph of a wide patch near the entrance does not prove that meetings are resolvable.\n\nTwo bays improve the bound further, with diminishing returns. Optimal centres at 2.88 and 5.76 metres split the run into three equal intervals. The worst retreat falls to 1.44 metres. Compared with one centred bay, the gain is 0.72 metres of worst-case retreat. The cost is a second widened patch and more handrail interruption. For a hall with frequent two-way traffic, that gain may be worthwhile. For occasional use, one centred bay captures most of the benefit. The mathematics thus supports a staged decision rather than an all-or-nothing demand.\n\nBay size and footprint are modest when the bay is sloped and widened. A bay 1.80 metres long widened from 1.20 to 1.80 metres adds 1.08 square metres of surface. At the bay, total width clearance for the two users is 0.50 metres. That clearance allows passing with hands and steering wobble included. The straight ramp with top and bottom landings occupies about 13.97 square metres in plan. The centred sloped bay raises that to about 15.05 square metres. The result demonstrates that meeting resolution can be bought locally. It does not require widening the whole ramp.\n\nA level mid-landing is the stronger refuge and the larger purchase. Splitting the rise into two 0.36-metre climbs at 1:12 gives two runs of 4.32 metres. Adding a 1.50-metre level landing between them, plus end landings, gives a total horizontal length of 13.14 metres. Plan area at 1.20 metres width is about 15.77 square metres. The worst retreat to a level refuge remains 2.16 metres, matching the centred bay. The advantage is that waiting there requires no holding force. The disadvantage is footprint, drainage detailing and a longer path.\n\nThe squeezed level bay is the trap that the audit exists to catch. If a 1.80-metre level section is inserted while keeping the total run at 8.64 metres, only 6.84 metres remain for climbing. The sloped gradient becomes 0.72 divided by 6.84, about 10.53 percent or 1:9.5. The drawing may still say 1:12 because the total rise and total length were divided naively. The built segments are steeper than the label. This is the same family of error as treating slope length as run. Averaging over a level section hides the gradient that muscles actually meet.\n\nRollback numbers explain why a level refuge or a held position matters. With a rolling coefficient of 0.01, rollback acceleration at 1:12 is about 0.72 metres per second squared. From rest, the chair rolls about 0.36 metres in one second and about 1.43 metres in two seconds. Speed after two seconds is about 1.43 metres per second. At 1:16 the two-second rollback is about 1.03 metres. On the 12 percent squeeze it is about 2.14 metres. The evidence shows that a brief distraction on a steep slope becomes a fast backward motion. Handrails and locks are therefore part of the meeting protocol, not accessories.\n\nDescent braking adds a related load. At a steady 0.50 metres per second down the 1:12 slope, gravity supplies about 34.6 watts. Rolling resistance absorbs roughly 4.2 watts at that speed. The user, attendant or braking system must absorb about 30.5 watts continuously. That power is modest as a number and demanding as a grip task, because it must be modulated while steering. Usability evidence about descent concern supports treating this as a control problem, not only an energy problem [7]. A meeting during descent forces a stop, a hold and a restart under that braking load.\n\nRestarting after the meeting is the hidden peak effort. Pushrim studies show forces rising with slope and recovery time shortening [5]. A restart from rest removes momentum that normally carries the chair between pushes. The first push must overcome the holding force and accelerate the mass. If the user retreated uphill to a bay, the restart repeats part of the climb. The retreat work calculation makes that repetition visible. Retreating 2.16 metres uphill along the slope raises the user by about 0.18 metres and costs about 168 joules including rolling resistance. Retreating 4.32 metres costs about 335 joules.\n\nDirection of retreat therefore matters. A downhill retreat is assisted by gravity but risks rollback speed. An uphill retreat is controlled but expensive and fatiguing. The stroller, with its far smaller holding force, should usually take the uphill retreat or wait at a refuge. A powered wheelchair changes the assignment again, because motor holding replaces shoulder force. The framework accommodates those cases by reporting force and distance separately. A single accessibility score would hide exactly the information needed to assign the retreat fairly.\n\nSurface condition can shift every number in the unsafe direction. Winter evidence showed that contamination can make a nominally acceptable grade inaccessible [6]. In-service slope measurement showed built gradients drifting from intended values [8]. For the hall, wet leaves at the bottom transition or a polished bay surface would raise rollback risk and lower braking control. The audit should therefore measure gradient segment by segment and inspect the bay surface. A centred bay that is slippery, blocked or used for storage is not a refuge. Its position on the drawing would still satisfy the covering calculation while failing the user.\n\nConstrained-space alternatives deserve a fair comparison. Stepped ramps in historic cities trade continuous slope for a compact assisted solution where length is unavailable [12]. That trade may be rational where the alternative is no access at all. The parish hall scenario has enough length for a 1:12 run, so the trade is unnecessary here. The relevant lesson is honesty about assistance. A design that needs an attendant should say so. A design that claims independence should provide refuges where an independent user can wait, hold and restart safely.\n\nThe combined audit rule follows from the results. Report the segment gradient, not only the overall rise over total length. Report refuge positions and the worst retreat distance. Report holding force for a stated mass at the steepest waiting point. Report rollback distance after one and two seconds if the hold is released. Report meeting probability for a stated busy-period arrival rate. Those five numbers fit on one page. Together they show whether two users can meet, wait, pass and restart without one of them being stranded on the slope.\n\nSensitivity checks show which inputs deserve careful measurement. Worst retreat depends linearly on refuge spacing, so a tape error of a few centimetres matters little. Holding force depends on mass and sine of angle, so an understated user mass matters directly. Rollback depends on the rolling coefficient, which varies with surface and tyres. Meeting probability depends strongly on arrival rate during egress. A committee should therefore measure width and bay position exactly, state the design mass honestly, and observe one busy exit before choosing between one bay and two. The model tells them what to observe.\n\nThe limitations qualify, but do not erase, the findings. Cross-slope would add a sideways drift force and could make waiting harder. Door swing could consume part of the top landing and move the effective refuge. Turning into a bay requires width and length beyond the point-refuge idealisation. Bursty egress arrivals would produce more meetings than the Poisson model at the same average rate. Each omission makes the real meeting harder than the model. The computed worst retreat and holding force should therefore be read as lower bounds on difficulty, not as guarantees of comfort."
+    },
+    {
+      "title": "Conclusion",
+      "text": "A ramp that works for one user can still fail two users who meet on it. In the declared invented parish hall scenario, a 0.72-metre rise at 1:12 needs an 8.64-metre run. The wheelchair and stroller widths sum to more than the 1.20-metre clear width, so passing requires a refuge. With refuges only at the landings, the worst retreat is 4.32 metres. One widened bay centred on the run halves that worst retreat to 2.16 metres. Bay position is therefore a design variable with a provable optimum, not a decorative choice.\n\nWaiting on the slope is the second half of the meeting. An 85-kilogram user and chair must hold about 69 newtons at 1:12. Releasing that hold produces about 0.36 metres of rollback in one second and about 1.43 metres in two seconds. A level mid-landing removes the holding force at the refuge but needs more footprint. A sloped widened bay adds only about 1.08 square metres and keeps the gradient honest. Squeezing a level bay into the original footprint steepens the segments to about 1:9.5 and should be rejected or relabelled.\n\nThe practical recommendation is a one-page refuge audit beside the usual gradient check. It should state segment gradients, refuge positions, worst retreat, holding force, rollback distances and a busy-period meeting probability. The cited evidence supports the direction of each term, from slope-height interaction [3] to pushrim force growth [5] and descent concern [7]. The contribution is the combined framework, which turns a meeting on a narrow ramp into measurable mathematics. A hall that passes that audit has not merely built a slope. It has built a place where two people can meet with dignity and continue."
+    }
+  ],
+  "slug": "parish-hall-ramp-passing-bay-refuge-spacing-rollback-holding-force-audit-mathematics",
+  "tables": [
+    {
+      "caption": "Gradient options for the fixed 0.72-metre rise in the invented scenario, with holding force and crossing time at 0.50 metres per second.",
+      "rows": [
+        [
+          "Gradient",
+          "Run (m)",
+          "Slope length (m)",
+          "Holding force (N)",
+          "Crossing time (s)"
+        ],
+        [
+          "1:20",
+          "14.40",
+          "14.42",
+          "41.6",
+          "28.8"
+        ],
+        [
+          "1:16",
+          "11.52",
+          "11.54",
+          "52.0",
+          "23.1"
+        ],
+        [
+          "1:12",
+          "8.64",
+          "8.67",
+          "69.2",
+          "17.3"
+        ],
+        [
+          "1:10",
+          "7.20",
+          "7.24",
+          "83.0",
+          "14.5"
+        ],
+        [
+          "12 percent (about 1:8.33)",
+          "6.00",
+          "6.04",
+          "99.3",
+          "12.1"
+        ]
+      ],
+      "source": "Declared invented composite scenario stated in this article; all values computed exactly from the stated rise, mass and speed."
+    },
+    {
+      "caption": "Refuge placements on the 8.64-metre run and the resulting worst retreat distance under the nearer-refuge protocol.",
+      "rows": [
+        [
+          "Refuges",
+          "Longest interval (m)",
+          "Worst retreat (m)"
+        ],
+        [
+          "Landings only",
+          "8.64",
+          "4.32"
+        ],
+        [
+          "One bay centred at 2.16 m",
+          "6.48",
+          "3.24"
+        ],
+        [
+          "One bay centred at 4.32 m",
+          "4.32",
+          "2.16"
+        ],
+        [
+          "One bay centred at 7.20 m",
+          "7.20",
+          "3.60"
+        ],
+        [
+          "Two bays centred at 2.88 m and 5.76 m",
+          "2.88",
+          "1.44"
+        ],
+        [
+          "Level mid-landing at 4.32 m",
+          "4.32",
+          "2.16"
+        ]
+      ],
+      "source": "Declared invented composite scenario stated in this article; worst retreat equals half the longest interval between refuges."
+    },
+    {
+      "caption": "Rollback from rest if the hold is released, and meeting probability during one crossing, by gradient.",
+      "rows": [
+        [
+          "Gradient",
+          "Rollback in 1 s (m)",
+          "Rollback in 2 s (m)",
+          "Meeting probability"
+        ],
+        [
+          "1:20",
+          "0.20",
+          "0.78",
+          "21.4%"
+        ],
+        [
+          "1:16",
+          "0.26",
+          "1.03",
+          "17.5%"
+        ],
+        [
+          "1:12",
+          "0.36",
+          "1.43",
+          "13.5%"
+        ],
+        [
+          "1:10",
+          "0.44",
+          "1.76",
+          "11.4%"
+        ],
+        [
+          "12 percent",
+          "0.54",
+          "2.14",
+          "9.6%"
+        ]
+      ],
+      "source": "Declared invented composite scenario stated in this article; rolling coefficient 0.01, speed 0.50 metres per second, opposing-arrival rate 0.5 per minute."
+    }
+  ],
+  "title": "The Meeting on the Slope: Passing-Bay Refuge Spacing, Holding Force and Rollback on a Parish Hall Ramp"
+}
