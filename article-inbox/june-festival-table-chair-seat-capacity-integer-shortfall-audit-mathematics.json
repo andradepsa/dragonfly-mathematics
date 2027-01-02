@@ -1,0 +1,283 @@
+{
+  "abstract": "The objective of this article is to audit a June festival table and chair rental claim through integer seat capacity. The method uses a declared invented composite for a residents association, simultaneous linear equations for the invoice, a bottleneck capacity rule, cost comparisons and sensitivity analysis. The audited order contains thirty-two tables and one hundred sixty-eight chairs, so two hundred rented pieces are easily misread as two hundred seats. With six places at each table, table places reach one hundred ninety-two, yet chairs limit real seating to one hundred sixty-eight. Results show a twelve-seat shortfall against a one hundred eighty guest target, although a balanced order of thirty tables and one hundred eighty chairs costs only twelve currency units more. The same budget as the audited order can seat one hundred seventy-seven guests after rebalancing. Adding chairs alone repairs the target at higher cost, while adding tables alone adds no seat at all. Changes in places per table, damaged chairs and unsplit family groups can move the binding constraint. The conclusion is that piece counts and table places are not seat capacity. Honest rental planning must report chairs, table places, the smaller of the two, the guest target and the integer cost of removing the shortfall.",
+  "article_type": "theoretical",
+  "author": "Paulo Sérgio de Andrade",
+  "bncc": "EM13MAT301",
+  "classification": [
+    "Mathematics"
+  ],
+  "declarations": {
+    "ai_use": "AI assistance was used in drafting and checking this article; the author reviewed the content and takes responsibility for it.",
+    "author_contributions": "The author conceived the analysis, performed all calculations, wrote the article and approved the final version.",
+    "conflict_of_interest": "The author declares no conflict of interest.",
+    "data_availability": "All composite inputs, tables, equations and recomputations are stated in full in the article; cited sources are publicly available.",
+    "ethics": "No human participants, animals or personal data were involved; the residents association, festival, furniture counts, prices and attendance levels are a declared invented composite teaching scenario created for this analysis.",
+    "funding": "No external funding was received for this article.",
+    "license": "This article is published under the CC BY 4.0 license."
+  },
+  "discipline": "Mathematics",
+  "equations": [
+    "C + T = 200; 4C + 18T = 1248; T = 32; C = 168",
+    "capacity = min(C, 6T) = min(168, 192) = 168 seats",
+    "shortfall = 180 - 168 = 12 seats; surplus places = 192 - 168 = 24",
+    "balanced cost = 4(180) + 18(30) = 720 + 540 = 1260",
+    "budget optimum = 18(30) + 4(177) = 540 + 708 = 1248; capacity = min(177, 180) = 177",
+    "target 181 cost = 4(181) + 18(31) = 724 + 558 = 1282"
+  ],
+  "journal": "Dragonfly Journal of Mathematics",
+  "keywords": [
+    "June festival seating",
+    "integer programming",
+    "linear optimization",
+    "seat capacity",
+    "sensitivity analysis",
+    "mathematical modelling"
+  ],
+  "language": "en",
+  "orcid": "0009-0007-6299-2008",
+  "published_at": "2026-12-29T19:15:00Z",
+  "references": [
+    {
+      "authors": "Brasil. Ministério da Educação",
+      "database": "mec",
+      "source": "Ministério da Educação",
+      "source_site": "https://www.gov.br/mec/",
+      "title": "Base Nacional Comum Curricular",
+      "url": "https://www.gov.br/mec/",
+      "year": 2018
+    },
+    {
+      "authors": "OECD",
+      "database": "oecd",
+      "source": "OECD Publishing",
+      "source_site": "https://www.oecd.org/",
+      "title": "PISA 2022 Assessment and Analytical Framework",
+      "url": "https://doi.org/10.1787/dfe0bf9c-en",
+      "year": 2023
+    },
+    {
+      "authors": "Dantzig, G. B.",
+      "database": "princeton university press",
+      "source": "Princeton University Press",
+      "source_site": "https://press.princeton.edu/",
+      "title": "Linear Programming and Extensions",
+      "url": "https://press.princeton.edu/books/paperback/9780691059136/linear-programming-and-extensions",
+      "year": 1963
+    },
+    {
+      "authors": "Bertsimas, D.; Tsitsiklis, J. N.",
+      "database": "athena scientific",
+      "source": "Athena Scientific",
+      "source_site": "http://athenasc.com/",
+      "title": "Introduction to Linear Optimization",
+      "url": "http://athenasc.com/linoptpreface.html",
+      "year": 1997
+    },
+    {
+      "authors": "Cornuéjols, G.",
+      "database": "siam",
+      "source": "Society for Industrial and Applied Mathematics",
+      "source_site": "https://www.siam.org/",
+      "title": "Combinatorial Optimization: Packing and Covering",
+      "url": "https://doi.org/10.1137/1.9780898717105",
+      "year": 2001
+    },
+    {
+      "authors": "Nemhauser, G. L.; Wolsey, L. A.",
+      "database": "wiley",
+      "source": "Wiley",
+      "source_site": "https://onlinelibrary.wiley.com/",
+      "title": "Integer and Combinatorial Optimization",
+      "url": "https://doi.org/10.1002/9781118627372",
+      "year": 1988
+    },
+    {
+      "authors": "Conforti, M.; Cornuéjols, G.; Zambelli, G.",
+      "database": "springer",
+      "source": "Springer",
+      "source_site": "https://link.springer.com/",
+      "title": "Integer Programming",
+      "url": "https://doi.org/10.1007/978-3-319-11008-0",
+      "year": 2014
+    },
+    {
+      "authors": "Leontief, W.",
+      "database": "oxford academic",
+      "source": "Oxford University Press",
+      "source_site": "https://academic.oup.com/",
+      "title": "Input-Output Economics",
+      "url": "https://global.oup.com/",
+      "year": 1986
+    },
+    {
+      "authors": "Korte, B.; Vygen, J.",
+      "database": "springer",
+      "source": "Springer",
+      "source_site": "https://link.springer.com/",
+      "title": "Combinatorial Optimization: Theory and Algorithms",
+      "url": "https://doi.org/10.1007/978-3-662-56039-6",
+      "year": 2018
+    },
+    {
+      "authors": "Hillier, F. S.; Lieberman, G. J.",
+      "database": "mcgraw hill",
+      "source": "McGraw-Hill Education",
+      "source_site": "https://www.mheducation.com/",
+      "title": "Introduction to Operations Research",
+      "url": "https://www.mheducation.com/",
+      "year": 2021
+    },
+    {
+      "authors": "Stillman, G. A.; Kaiser, G.; Lampen, C. E.",
+      "database": "springer",
+      "source": "Springer",
+      "source_site": "https://link.springer.com/",
+      "title": "Mathematical Modelling Education and Sense-making",
+      "url": "https://doi.org/10.1007/978-3-030-37673-4",
+      "year": 2020
+    },
+    {
+      "authors": "Saltelli, A.; Annoni, P.; Azzini, I.; Campolongo, F.; Ratto, M.; Tarantola, S.",
+      "database": "elsevier",
+      "source": "Computer Physics Communications",
+      "source_site": "https://www.sciencedirect.com/",
+      "title": "Variance based sensitivity analysis of model output. Design and estimator for the total sensitivity index",
+      "url": "https://doi.org/10.1016/j.cpc.2009.09.018",
+      "year": 2010
+    }
+  ],
+  "sections": [
+    {
+      "title": "Introduction",
+      "text": "A June festival begins long before music, food stalls and coloured flags. Somebody counts expected guests. Somebody else telephones a rental firm. Tables and chairs arrive in stacks, and the invoice looks reassuringly large. In the composite case examined here, the order contains two hundred pieces. That round total invites a dangerous reading. Two hundred pieces can sound like room for two hundred people. The audit question is whether that reading survives arithmetic.\n\nThe residents association expects one hundred eighty seated guests. Its order holds thirty-two tables and one hundred sixty-eight chairs. Each table is assumed to offer six places. Multiplication gives one hundred ninety-two table places. That figure also looks comfortable, because it exceeds the guest target by twelve. Yet a guest needs two things at once. A chair must exist, and a place at a table must exist. Either shortage can leave somebody standing.\n\nBrazilian secondary mathematics asks students to solve and formulate everyday problems involving simultaneous linear equations [1]. A rental invoice fits that skill neatly. Total pieces and total cost form two equations in two unknowns. Solving them recovers the numbers of chairs and tables. The harder lesson starts after that solution. Capacity is not another linear total. It is governed by the smaller of two complementary stocks.\n\nInternational assessment frameworks likewise value mathematical modelling of real situations, including assumptions, constraints and interpretation [2]. This case is small enough for hand calculation. It still contains a general planning trap. Adding the wrong resource can raise cost without raising service. A surplus in one input cannot compensate for a deficit in its partner. The binding constraint, not the largest inventory figure, decides capacity.\n\nJune festivals are practical tests of community arithmetic. Volunteers estimate attendance from previous years, ticket sales, food orders and neighbourhood memory. That estimate is uncertain, so furniture planning needs a margin. Margin, however, must be placed on the binding side. Extra tables create an appearance of generosity while chairs remain short. A careful audit therefore asks where the margin sits, not only how large the order looks [2].\n\nThe distinction also matters for fairness. Standing guests are rarely distributed randomly. Older residents, children and people with limited mobility need seats most. If twelve guests cannot sit, the burden may fall on those least able to stand through speeches and performances. Capacity arithmetic thus has a social edge. A shortfall hidden by a round piece total can become an inclusion failure on the day.\n\nSchool problems often stop when the linear system is solved. That stopping point is understandable in an algebra lesson. It is not enough for a planning decision. The solution gives inventory counts, while the organiser needs service capacity. This article keeps both layers visible. Algebra identifies what was rented. Bottleneck reasoning identifies what the rental can actually do [1].\n\nThree numbers should therefore travel together in every report. The first is chairs. The second is table places. The third is the smaller of those figures. When only one number travels, readers fill the gap with optimism. The composite case shows how optimism survives correct multiplication. One hundred ninety-two places are correctly computed and still misleading as a seating claim.\n\nThe problem has three linked parts. First, the invoice must be decoded correctly. Second, seat capacity must be defined as a bottleneck rather than a sum. Third, repairs must be compared as integer purchases. Chairs and tables cannot be rented in fractions. A table also arrives as a block of six places. That block structure creates jumps in cost when the guest target crosses a multiple of six.\n\nA common reply is to rent more of everything. That reply works, but it wastes money when only one side is short. Another reply is to trust table places because tables look like the main furniture. In the audited order, that reply overstates seating by twenty-four places. A third reply is to trust the piece count. That overstates seating by thirty-two. Each shortcut hides the same missing twelve chairs.\n\nThis article makes a novel contribution by separating three quantities that rental talk often merges. The quantities are pieces, table places and seats. It then prices four responses to the shortfall. The responses are patching with chairs, patching with tables, rebalancing the order and trimming surplus tables. A budget optimisation and stress tests complete the audit. The result is a decision rule that students and organisers can reuse.\n\nThe headline finding is stark. The audited order seats one hundred sixty-eight guests, not one hundred eighty. It falls short by twelve seats, or 6.7 percent of the target. A balanced order seats all one hundred eighty guests for only twelve currency units more. Under the original budget, rebalancing seats one hundred seventy-seven guests. Money was not the main problem. Allocation between complementary inputs was the problem."
+    },
+    {
+      "title": "Theoretical Background",
+      "text": "Linear programming studies decisions constrained by linear equalities and inequalities [3]. The rental choice has two decision variables. Let C denote rented chairs and T denote rented tables. Both variables must be nonnegative integers. A guest target G imposes two separate requirements. Enough chairs must be present, so C must reach G. Enough table places must be present, so six times T must reach G. Neither inequality can replace the other.\n\nLinear optimisation theory also explains why a feasible region matters more than a single total [4]. Points with the same value of C plus T can have very different seating value. Two hundred chairs with no tables seat nobody at a table. Two hundred tables with no chairs do the same. Between those extremes, capacity rises only when the scarcer partner rises. The objective therefore depends on balance, not merely scale.\n\nInteger programming adds the requirement that decisions take whole-number values [5]. That requirement is natural for furniture. It also changes marginal reasoning. One extra guest may need one extra chair alone. At a table boundary, one extra guest may need a chair and a whole table. The cost of the one hundred eighty-first guest is therefore much larger than the cost of the one hundred eightieth guest.\n\nClassical integer and combinatorial optimisation treats such discrete choices as structures in their own right [6]. Rounding a fractional answer is not always harmless. If a calculation suggests 30.2 tables, renting thirty tables leaves places short. Renting thirty-one tables creates spare places. The ceiling operation is part of the model. Ignoring it converts an exact integer problem into a false promise.\n\nModern integer programming texts emphasise formulation quality before algorithmic power [7]. A weak formulation might maximise pieces under a budget. That objective rewards cheap chairs and can starve tables. A better formulation maximises seated guests directly. It introduces a seat variable bounded by chairs and by table places. The model then refuses to count a seat without both partners.\n\nThe capacity function has an L-shaped geometry. Fix tables at thirty-two and increase chairs. Capacity rises one-for-one until chairs reach one hundred ninety-two. After that point, extra chairs add nothing. Fix chairs at one hundred sixty-eight and increase tables. Capacity rises until places reach one hundred sixty-eight, then flattens. The corner of the L marks balance between complementary stocks [4][8].\n\nLinear relaxation removes the integer requirement temporarily. For one hundred eighty-one guests, fractional tables would be 30.17. Fractional cost would be about 1,267 currency units. The true integer cost is 1,282 units. The fifteen-unit gap is the price of whole tables. Relaxation gives a useful lower bound, but it cannot be delivered by a rental truck [5][6].\n\nDuality language can clarify marginal values without heavy machinery. A binding chair constraint has positive value because relaxing it seats another guest. A slack table-place constraint has zero marginal value in the audited order. At exact balance, both constraints bind and further growth needs both inputs. Shadow prices are therefore local statements. They expire when the bottleneck switches sides [3][4].\n\nFormulation choice can hide or reveal the bottleneck. Maximising pieces under a budget favours cheap chairs. Maximising table places favours tables. Maximising seated guests forces both constraints into the model. Good formulation is not cosmetic. It decides which failure modes the optimiser is allowed to see. Integer programming literature treats that modelling step as central [7][9].\n\nComplementarity also explains why ratios matter. Full use requires six chairs per table in the base case. The audited ratio is 5.25 chairs per table. That ratio signals chair scarcity before any cost calculation. A ratio above six would signal place scarcity. Ratio checks are quick, but they do not replace target checks. A balanced ratio can still be too small for expected attendance.\n\nUncertainty does not abolish the minimum rule. Attendance may be random, chairs may break and groups may refuse to split. Each uncertainty changes an input or a constraint. None allows a surplus table place to become a chair. Robust planning therefore protects the binding side first. Operations research validation asks whether the model output matches the promised service [10].\n\nCombinatorial optimisation likewise distinguishes feasible configurations from attractive aggregates [9]. A configuration is feasible only when every constraint holds together. The audited order satisfies a piece-count story and a table-place story. It fails the chair constraint for the stated target. Calling it adequate because two of three numbers look large would be a category error. Feasibility is conjunctive, not a vote among indicators.\n\nFixed-proportion production models offer a useful analogy. In input-output economics, complementary inputs cannot freely substitute for one another [8]. The festival version is simpler and stricter. Six chairs match one table at full use. A seventh chair near that table has nowhere to go. A second table without chairs adds polished surface, not seating. The minimum function captures that complementarity in one line.\n\nOperations research teaching stresses model validation against the decision being made [10]. Validation here asks what the organiser actually promises. The promise is seated guests, not delivered objects. A model that predicts pieces answers the delivery question. A model that predicts the minimum of chairs and places answers the seating question. Confusing those outputs is the central audit failure.\n\nShadow-price intuition also changes at a bottleneck. When chairs bind, one more chair creates one more seat. One more table creates none. When table places bind, the values reverse. At exact balance, both inputs matter for further growth. This kink is why average cost per piece misleads. Marginal value depends on which side of the minimum is smaller."
+    },
+    {
+      "title": "Approach",
+      "text": "The approach uses a declared invented composite, not a real association invoice. Every input is stated so readers can recompute each result. The guest target is one hundred eighty. Each table offers six places in the base case. A chair rents for four currency units. A table rents for eighteen currency units. Delivery, deposits, taxes and discounts are excluded from the base comparison.\n\nThe audited order contains one hundred sixty-eight chairs and thirty-two tables. Its piece total is two hundred. Its rental cost is 1,248 currency units. Those two totals also serve as a simultaneous-equation exercise. Students can recover the chair and table counts from pieces and cost. The audit then asks a second question that the linear system alone cannot answer.\n\nSeat capacity is defined as the minimum of chairs and table places. Shortfall is the positive part of target minus capacity. Surplus places are table places minus capacity when chairs bind. Surplus chairs are chairs minus capacity when places bind. These definitions keep waste visible on both sides. They also prevent a surplus on one side from cancelling a deficit on the other.\n\nFour repairs are compared against the audited order. The chair patch adds twelve chairs and keeps thirty-two tables. The table patch adds two tables and keeps one hundred sixty-eight chairs. The balanced order uses thirty tables and one hundred eighty chairs. The trimmed order keeps one hundred sixty-eight chairs but drops to twenty-eight tables. Each option reports seats, cost and cost change.\n\nAttendance uncertainty is tested at three levels. A low turnout of one hundred sixty-five guests fits inside the audited capacity. The base target remains one hundred eighty. A high turnout of one hundred ninety-five guests exceeds even table places. These levels show when the audited order is adequate, when rebalancing helps and when genuine expansion is required. One target should not carry the whole decision.\n\nPrice sensitivity is tested separately. Chair price rises from four to six units while table price stays at eighteen. Table price then falls to twelve units while chair price returns to four. These cases check whether rebalancing remains attractive when relative prices move. They also show that the cheapest feasible configuration can change even when capacity arithmetic does not.\n\nEnumeration bounds were kept deliberately small. Table counts near the balanced point were checked one by one. That is enough because capacity falls away on both sides of the optimum. Far fewer tables cap places too low. Far more tables consume budget that chairs need. A transparent neighbourhood search suits a community audit better than a black-box solver claim [6][9].\n\nBundle pricing is treated as a procurement alternative, not as base evidence. A set containing one table and six chairs matches the seating ratio exactly. If such a set were cheaper than separate rental, balance would be built into purchasing. Bundles can still overshoot attendance in blocks of six. The audit therefore compares bundles against the same target and capacity rule.\n\nClassroom replication needs only paper, a calculator and the stated inputs. Students can solve the invoice system, compute capacity, price repairs and enumerate the budget optimum. They can then change places per table and defend a new order. That sequence links algebra, inequalities, integer reasoning and interpretation. Modelling research supports such assumption-rich tasks when students must justify decisions [11].\n\nA separate budget test holds spending at 1,248 currency units. Nearby integer table counts are enumerated exactly. For each table count, remaining money buys as many chairs as possible. Capacity is then computed from the minimum rule. Enumeration is transparent because the search space is tiny. It also proves that the audited allocation is not budget-optimal.\n\nSensitivity analysis varies one assumption at a time. Places per table take values four, five, six and eight. Chair damage removes five percent of usable chairs. Table damage removes whole tables. Family groups that refuse to split create a fragmentation stress test. Sensitivity thinking asks which assumptions can change the decision, following the spirit of variance-based sensitivity analysis [12].\n\nMathematical modelling education treats assumption checking as part of sense-making, not as decoration [11]. That stance shapes the reporting rule proposed here. Organisers should state the target, chairs, tables, places per table and capacity. They should also state which constraint binds. A single total, whether pieces or places, is not enough evidence for a seating claim.\n\nAudit criteria were fixed before comparing repairs. A repair passes only if capacity reaches one hundred eighty. Among passing repairs, lower cost is better. Among failing options, seats gained per extra unit matter. Robustness checks then ask whether the verdict survives damage and comfort changes. These criteria separate arithmetic accuracy from practical adequacy.\n\nA final check compares every claim against the same guest target. Capacity claims, cost claims and robustness claims can otherwise drift apart. The audited order is cheap in pieces, generous in places and short in chairs. Only the target comparison reveals which description matters. Fixed criteria prevent the most flattering number from winning by default [10][11]. Each step uses the same data, so options compare cleanly."
+    },
+    {
+      "title": "Development and Discussion",
+      "text": "Decoding the invoice is straightforward. Chairs plus tables equal two hundred pieces. Four times chairs plus eighteen times tables equal 1,248 currency units. Subtracting four times the first equation from the second leaves fourteen times tables equal to 448. Tables therefore equal thirty-two. Chairs equal one hundred sixty-eight. The linear system has a unique solution because chair and table prices differ [1][3].\n\nCapacity tells a different story. Thirty-two tables at six places provide one hundred ninety-two places. One hundred sixty-eight chairs provide one hundred sixty-eight chair seats. The minimum is one hundred sixty-eight. Against one hundred eighty guests, the shortfall is twelve. The order covers 93.3 percent of the target. Its surplus of twenty-four table places cannot seat the missing twelve people.\n\nTwo tempting claims fail by different margins. A claim of two hundred seats, based on pieces, overstates capacity by thirty-two. That is 19.0 percent above the true one hundred sixty-eight seats. A claim of one hundred ninety-two seats, based on places, overstates capacity by twenty-four. That is 14.3 percent above true capacity. The second claim sounds more technical, yet it remains wrong.\n\nThe chair patch repairs the target directly. Adding twelve chairs raises chairs to one hundred eighty. Table places stay at one hundred ninety-two. Capacity becomes one hundred eighty. Extra cost is forty-eight currency units. Total cost reaches 1,296. Each added chair creates exactly one seat, because chairs were binding. The patch is simple, but it preserves two surplus tables.\n\nThe table patch fails completely. Adding two tables raises tables to thirty-four. Table places rise to two hundred four. Chairs remain at one hundred sixty-eight. Capacity remains one hundred sixty-eight. Extra cost is thirty-six currency units for zero added seats. This is the clearest evidence that marginal value depends on the bottleneck [4][8]. More furniture is not automatically more service.\n\nRebalancing beats patching. Thirty tables provide exactly one hundred eighty places. One hundred eighty chairs match those places. Capacity reaches the target with no surplus on either side. Cost is 540 for tables plus 720 for chairs, totalling 1,260. Compared with the audited order, cost rises by only twelve units. Twelve seats are gained for twelve units, because two tables are released.\n\nThe swap behind rebalancing is instructive. Removing two tables saves thirty-six currency units. Adding twelve chairs costs forty-eight units. The net increase is twelve units. Organisers who only add items miss the saving from releasing surplus stock. Integer optimisation searches over the whole configuration, not only over additions [5][7]. That wider search finds the cheaper feasible point.\n\nTrimming shows the value of surplus tables from the other direction. Twenty-eight tables provide one hundred sixty-eight places. With one hundred sixty-eight chairs, capacity stays at one hundred sixty-eight. Cost falls to 1,176 currency units. The saving against the audited order is seventy-two units. Seats do not change. If the target were truly one hundred sixty-eight, the audited order would waste seventy-two units.\n\nBudget optimisation sharpens the verdict. Spending is capped at the audited cost of 1,248 units. With thirty tables, table cost is 540 units. Remaining money buys one hundred seventy-seven chairs for 708 units. Capacity is the minimum of one hundred seventy-seven chairs and one hundred eighty places. That gives one hundred seventy-seven seats at exactly the original budget. Nine seats were available without new money.\n\nNeighbouring table counts confirm the optimum. Twenty-nine tables leave money for one hundred eighty-one chairs, but places cap capacity at one hundred seventy-four. Thirty-one tables leave money for one hundred seventy-two chairs, so capacity falls to one hundred seventy-two. The best budget point is therefore thirty tables and one hundred seventy-seven chairs [6][9]. Enumeration proves the claim without appeal to intuition.\n\nTarget steps reveal integer jumps. Seating one hundred seventy-five guests needs thirty tables and one hundred seventy-five chairs. Cost is 1,240 units, below the audited order. Seating one hundred eighty-one guests needs thirty-one tables and one hundred eighty-one chairs. Cost jumps to 1,282 units. The one hundred eighty-first guest triggers a whole table, so marginal cost becomes twenty-two units.\n\nLow attendance changes the verdict without changing the furniture. If only one hundred sixty-five guests arrive, the audited order seats everyone. It even leaves three spare chairs. A purpose-built order for one hundred sixty-five guests would use twenty-eight tables and one hundred sixty-five chairs. Cost would be 1,164 units. The audited order is wasteful for low turnout, yet not inadequate.\n\nHigh attendance exposes a second wall. With one hundred ninety-five guests, adding twenty-seven chairs to the audited order gives one hundred ninety-five chairs. Table places remain one hundred ninety-two, so three guests still lack places. A feasible order needs thirty-three tables and one hundred ninety-five chairs. Cost is 1,374 units. Patching only the first bottleneck eventually reveals the next one.\n\nCost per seat summarises efficiency after feasibility is checked. The audited order costs about 7.43 units per seat. The balanced order costs exactly 7.00 units per seat. The trimmed order also costs 7.00 units per seat, but seats fewer guests. The budget optimum costs about 7.05 units per seat. Efficiency ratios must never override the target constraint [10].\n\nChair-price inflation preserves the rebalancing lesson. If chairs cost six units, the audited order costs 1,584 units. The balanced order costs 1,620 units, a difference of thirty-six. Under the audited budget, thirty tables and one hundred seventy-four chairs seat one hundred seventy-four guests. Rebalancing still gains six seats without new money. Expensive chairs make surplus tables even harder to justify.\n\nCheaper tables narrow, but do not erase, the gap. If tables cost twelve units, the audited order costs 1,056 units. The balanced order costs 1,080 units. Trimming to twenty-eight tables costs 1,008 units for the same one hundred sixty-eight seats. Surplus tables become less costly, yet they still add no seats. Price changes alter waste size, not bottleneck logic.\n\nBundle pricing could prevent the original mistake. Suppose one table with six chairs rents as a set for thirty-eight units. Separate rental of that set costs forty-two units in the base case. Thirty sets seat one hundred eighty guests for 1,140 units. That saves one hundred twenty units against the balanced separate order. The saving depends entirely on the invented bundle price, so it is a negotiation prompt, not a finding.\n\nBundles also create their own integer step. Twenty-nine sets seat one hundred seventy-four guests. Thirty sets seat one hundred eighty. There is no twenty-nine-and-a-half set for one hundred seventy-seven guests. Organisers may mix bundles with single chairs if the firm allows it. Procurement design should match the ratio while preserving small adjustments at the margin [5][7].\n\nA ratio check would have flagged the problem early. Six chairs per table are needed for full use. The audited order provides 5.25 chairs per table. That shortfall ratio predicts chair binding immediately. Multiplying the ratio gap by thirty-two tables gives twenty-four missing chairs for full table use. Only twelve of those chairs are needed for the guest target. Ratio and target checks answer related but distinct questions.\n\nDelivery logistics can impose another minimum. A truck may carry limited table stacks or chair stacks. Volunteers may have limited time to unfold and arrange furniture. Those constraints do not change seat capacity once furniture is placed. They can change which feasible order is practical. A complete plan should list transport and setup limits beside the seating calculation.\n\nWeather adds a further conditional layer. Rain may move the festival under a hall roof or tents. Floor area then limits table count, and aisle rules may reduce places per table. The same rental order can seat fewer guests indoors. Capacity is therefore a property of furniture, layout and setting together. Reporting only delivered pieces hides those conditions [12][11].\n\nInvoice errors can also move the inferred configuration. With piece total fixed at two hundred, cost equals 800 plus fourteen times tables. A recorded cost fourteen units too high implies thirty-three tables and one hundred sixty-seven chairs. Capacity would fall to one hundred sixty-seven. A cost fourteen units too low implies thirty-one tables and one hundred sixty-nine chairs. Small bookkeeping errors shift the bottleneck count.\n\nRounding creates a useful consistency check. If cost were rounded to 1,250 units, the equation would give about 32.14 tables. That non-integer result signals rounding, a discount, delivery charges or an error. It should not be rounded silently to thirty-two tables. Integer feasibility can audit the invoice itself [5]. A clean system should return whole furniture counts.\n\nPrice gaps control how fragile that decoding is. Here the table-chair price gap is fourteen units. A fourteen-unit cost error shifts the inferred table count by one. If prices differed by only two units, the same error would shift tables by seven. Simultaneous equations can be exact yet sensitive. Students should inspect the determinant-like price gap, not only solve mechanically [3][4].\n\nComfort assumptions can reverse the binding side. If each table comfortably holds four people, thirty-two tables offer one hundred twenty-eight places. Capacity falls to one hundred twenty-eight, despite one hundred sixty-eight chairs. Seating one hundred eighty then needs forty-five tables and one hundred eighty chairs. Cost rises to 1,530 units. A generous places-per-table assumption is therefore a major risk.\n\nAt five places per table, the audited order seats one hundred sixty guests. Places bind before chairs. Adding chairs alone cannot repair that version. Thirty-six tables and one hundred eighty chairs are needed for the target. Cost becomes 1,368 units. At eight places per table, chairs still bind in the audited order. The balanced target order then needs twenty-three tables and costs 1,134 units.\n\nDamage tests show asymmetric fragility. Losing one table leaves thirty-one tables and one hundred eighty-six places. Capacity remains one hundred sixty-eight because chairs still bind. Losing four tables leaves exactly one hundred sixty-eight places. Losing five tables drops capacity to one hundred sixty-two. Chair damage bites immediately. Five percent chair loss leaves about one hundred fifty-nine usable chairs.\n\nProtecting against chair damage requires spare chairs. To keep one hundred eighty usable chairs after five percent loss, organisers must rent one hundred ninety chairs. With thirty tables, cost becomes 1,300 units. That insurance costs forty units above the balanced order. Whether it is worthwhile depends on rental quality and replacement speed. Sensitivity analysis makes the price of robustness explicit [12].\n\nFamily groups create a subtler capacity loss. Suppose one hundred eighty guests arrive as twenty-four groups of five, twelve groups of four and four groups of three. If groups refuse to split or share, packing becomes difficult. Two tables can hold paired groups of three. Twenty-four tables hold the groups of five. Remaining tables hold only part of the groups of four. Thirty tables then seat about one hundred forty-eight guests under that strict rule.\n\nThat fragmentation result is a stress bound, not the base forecast. Real festival guests often share tables, move chairs and split across neighbouring places. The stress test still warns against treating capacity as perfectly fluid. Social grouping can waste places even when furniture counts balance. Modelling sense-making requires naming such behavioural assumptions [11]. A seat count is conditional on how people actually sit.\n\nAccessibility changes the chair count in the opposite direction. Six wheelchair users need table places but may not need rented chairs. For one hundred eighty guests including six wheelchair users, one hundred seventy-four chairs and thirty tables could suffice. Cost would be 1,236 units. Aisle width and turning space might still reduce places per table. Inclusion therefore needs layout checking, not chair subtraction alone.\n\nThese results support a compact reporting rule. State guests expected, chairs rented, tables rented and places assumed per table. Report capacity as the smaller of chairs and places. Name the binding constraint in plain language. Price the cheapest integer repair that reaches the target. That rule would have exposed the twelve-seat shortfall before delivery day [10][11].\n\nThe decision can also be read as a small optimisation table in words. Keep the audited order and twelve guests stand. Patch chairs and everyone sits at higher cost. Rebalance and everyone sits for twelve extra units. Hold the budget fixed and one hundred seventy-seven guests sit. Each option is feasible or infeasible for a stated reason. No option needs a vague appeal to having ordered plenty of furniture [7][9]."
+    },
+    {
+      "title": "Conclusion",
+      "text": "The objective was to audit whether a June festival rental order really seats its expected guests. The method combined simultaneous linear equations, integer seat capacity, bottleneck reasoning, cost comparison and sensitivity analysis. The audited order contains two hundred pieces and one hundred ninety-two table places. Its real seat capacity is one hundred sixty-eight chairs. The shortfall against one hundred eighty guests is twelve seats.\n\nResults show that allocation mattered more than total spending. Adding twelve chairs repairs the target for forty-eight extra units. Adding tables adds cost and no seats. Rebalancing to thirty tables and one hundred eighty chairs reaches the target for only twelve extra units. Under the original budget, one hundred seventy-seven guests can be seated. Pieces and places both overstated capacity.\n\nThe integer structure explains the sharp cost steps. One guest beyond a table multiple can require a whole extra table. Invoice rounding and small cost errors can also shift inferred counts. Places per table, damaged chairs, unsplit groups and accessibility layout can move or reshape the binding constraint. A capacity claim without those assumptions is incomplete.\n\nOrganisers can apply the audit in five minutes. Write expected guests at the top of the order sheet. Write chairs and tables beneath that target. Multiply tables by places per table. Circle the smaller of chairs and places. If that circled number is below expected guests, change the order before signing.\n\nRental firms can help by printing capacity honestly. An invoice could show chairs, tables, assumed places per table and bottleneck capacity. That small change would prevent piece totals from masquerading as seats. It would also make bundle offers easier to compare. Transparency costs little once the minimum rule is understood.\n\nTeachers can use the case to connect simultaneous equations with inequalities. The equations recover the order. Inequalities test whether the order serves the target. Integer reasoning prices the repair. Sensitivity checks ask what happens when comfort, damage or attendance changes. Few everyday examples join those ideas so cleanly [1][2].\n\nThe main limitation is deliberate simplicity. Real festivals face layout, weather, transport, accessibility, group behaviour and uncertain turnout. Those factors can lower effective capacity below the furniture minimum. They cannot raise capacity above that minimum. The minimum rule is therefore a ceiling on honest claims, even when real seating falls short of it.\n\nThat ceiling is the lasting lesson. A plan may fall below capacity for social or spatial reasons. It cannot exceed the smaller of chairs and table places. Any claim above that ceiling is arithmetically false. Keeping the ceiling visible protects guests, budgets and volunteers from a preventable surprise.\n\nTwo hundred pieces arrived in the composite story. One hundred sixty-eight guests could sit. The difference between those sentences is the whole audit. Count the bottleneck, price the integer repair and report capacity plainly. Then the June festival can begin with every expected guest already seated.\n\nThe conclusion is that seat capacity is a minimum, not a sum. Organisers should report chairs, table places, the smaller figure, the guest target and the cheapest integer repair. That reporting rule protects a residents association from buying surplus tables while guests stand. It also turns a school linear-system exercise into genuine mathematical modelling [1][11].\n\nFor classroom use, the case rewards a second question after solving the equations. Students first recover thirty-two tables and one hundred sixty-eight chairs. They then ask how many guests can actually sit. That shift from inventory to service is the contribution of this audit. Two hundred pieces are not two hundred seats, and one hundred ninety-two places are not a promise.\n\nFuture work could add delivery vehicle limits, table shapes, aisle geometry and uncertain attendance. Those extensions should preserve the bottleneck discipline established here. Each added constraint should be reported beside chairs and places. The cheapest feasible integer configuration should remain the benchmark [7][9]. A festival plan is credible only when every guest has both a chair and a place.\n\nA shortfall of twelve seats may look minor beside two hundred pieces. For the twelve guests involved, it is the difference between joining the festival and standing at its edge. Small integer gaps deserve exact treatment precisely because they are easy to dismiss. The audit gives organisers a fairer count before the music starts."
+    }
+  ],
+  "slug": "june-festival-table-chair-seat-capacity-integer-shortfall-audit-mathematics",
+  "tables": [
+    {
+      "caption": "Declared invented composite June festival rental inputs and audited capacity.",
+      "rows": [
+        [
+          "Quantity",
+          "Value",
+          "Unit or meaning"
+        ],
+        [
+          "Guest target",
+          "180",
+          "seated guests"
+        ],
+        [
+          "Audited chairs",
+          "168",
+          "chairs at 4 units each"
+        ],
+        [
+          "Audited tables",
+          "32",
+          "tables at 18 units each"
+        ],
+        [
+          "Places per table",
+          "6",
+          "base-case places"
+        ],
+        [
+          "Table places",
+          "192",
+          "32 times 6"
+        ],
+        [
+          "Seat capacity",
+          "168",
+          "minimum of chairs and places"
+        ],
+        [
+          "Shortfall",
+          "12",
+          "seats below target"
+        ]
+      ],
+      "source": "Invented composite teaching scenario stated in this article."
+    },
+    {
+      "caption": "Integer repair and budget options for the June festival seating target.",
+      "rows": [
+        [
+          "Option",
+          "Tables",
+          "Chairs",
+          "Seats",
+          "Cost units",
+          "Verdict"
+        ],
+        [
+          "Audited order",
+          "32",
+          "168",
+          "168",
+          "1248",
+          "12 seats short"
+        ],
+        [
+          "Chair patch",
+          "32",
+          "180",
+          "180",
+          "1296",
+          "passes, costly"
+        ],
+        [
+          "Table patch",
+          "34",
+          "168",
+          "168",
+          "1284",
+          "fails, no gain"
+        ],
+        [
+          "Balanced order",
+          "30",
+          "180",
+          "180",
+          "1260",
+          "passes, cheapest repair"
+        ],
+        [
+          "Trimmed order",
+          "28",
+          "168",
+          "168",
+          "1176",
+          "same seats, cheaper"
+        ],
+        [
+          "Budget optimum",
+          "30",
+          "177",
+          "177",
+          "1248",
+          "best at audited budget"
+        ]
+      ],
+      "source": "Calculations from the declared invented composite inputs in this article."
+    }
+  ],
+  "title": "Two Hundred Pieces, One Hundred Sixty-Eight Seats: Integer Shortfall in June Festival Table and Chair Rental"
+}
