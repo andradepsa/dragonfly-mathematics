@@ -1,0 +1,278 @@
+{
+  "abstract": "The objective of this article is to audit a school lunch survey answered only by third-year students but reported as the opinion of the whole school. The method treats the three grades as strata in a declared invented composite school of 900 students, then applies coverage-bias arithmetic, sensitivity bounds and a tipping-point analysis. Third-year students form 25 percent of enrolment, and 126 of 180 respondents approve of the lunch, giving the headline figure of 70 percent. Results show that this percentage describes the respondents, not the school, because the younger grades carry 75 percent of the population weight and supplied no answers at all. If younger approval were 50 percent, whole-school approval would be 55 percent, so the headline would overstate approval by 15 percentage points. The majority claim is sturdier than the percentage claim, since it survives unless younger approval falls below about 43.3 percent. This novel contribution separates claims by the size of the unseen grade gap each claim can tolerate. The conclusion is therefore conditional: report the third-year result honestly, state the tipping point beside any majority claim, and sample every grade before naming a whole-school percentage.",
+  "article_type": "theoretical",
+  "author": "Paulo Sérgio de Andrade",
+  "bncc": "EM13MAT102",
+  "classification": [
+    "Mathematics"
+  ],
+  "declarations": {
+    "ai_use": "AI assistance was used in drafting and checking this article; the author reviewed the content and takes responsibility for it.",
+    "author_contributions": "The author conceived the analysis, performed all calculations, wrote the article and approved the final version.",
+    "conflict_of_interest": "The author declares no conflict of interest.",
+    "data_availability": "All composite inputs, tables, equations and recomputations are stated in full in the article; cited sources are publicly available.",
+    "ethics": "No human participants, animals or personal data were involved; the school, grades, enrolments, responses and approval counts are a declared invented composite teaching scenario created for this analysis.",
+    "funding": "No external funding was received for this article.",
+    "license": "This article is published under the CC BY 4.0 license."
+  },
+  "discipline": "Mathematics",
+  "equations": [
+    "P = 0.25(0.70) + 0.75y = 0.175 + 0.75y",
+    "bias = 0.70 - P = 0.75(0.70 - y) = 0.75d",
+    "y_tip(T) = (T - 0.175)/0.75; y_tip(0.50) = 0.4333",
+    "bounds_no_assumption = [126/900, 846/900] = [0.14, 0.94]",
+    "SE_third_year = sqrt(0.70(0.30)/180) = 0.0342",
+    "Var_stratified = sum_h w_h^2 p_h(1-p_h)/n_h = 0.001328; SE = 0.0364"
+  ],
+  "journal": "Dragonfly Journal of Mathematics",
+  "keywords": [
+    "school lunch survey",
+    "coverage bias",
+    "tipping point",
+    "sensitivity bounds",
+    "survey sampling",
+    "school meal majority"
+  ],
+  "language": "en",
+  "orcid": "0009-0007-6299-2008",
+  "published_at": "2026-12-29T20:05:00Z",
+  "references": [
+    {
+      "authors": "Brasil. Ministério da Educação",
+      "database": "mec",
+      "source": "Ministério da Educação",
+      "source_site": "https://www.gov.br/mec/",
+      "title": "Base Nacional Comum Curricular",
+      "url": "https://www.gov.br/mec/",
+      "year": 2018
+    },
+    {
+      "authors": "Zuercher, M. D.; Orta-Aleman, D.; French, C. D.; Hecht, C. A.; Hecht, K.; Cohen, J. F. W.; Polacsek, M.; Schwartz, M. B.; Ritchie, L. D.; Gosliner, W.",
+      "database": "elsevier",
+      "source": "Journal of Nutrition Education and Behavior",
+      "source_site": "https://www.jneb.org/",
+      "title": "Student Perceptions of School Lunch and Their Association With Self-Reported Participation in School Meal Programs",
+      "url": "https://doi.org/10.1016/j.jneb.2025.12.012",
+      "year": 2026
+    },
+    {
+      "authors": "Smith, S.; Cunningham-Sabo, L.; Auld, G.",
+      "database": "eric",
+      "source": "Journal of Child Nutrition & Management",
+      "source_site": "https://eric.ed.gov/",
+      "title": "Satisfaction of Middle School Lunch Program Participants and Non-Participants with the School Lunch Experience",
+      "url": "https://eric.ed.gov/?id=EJ1082489",
+      "year": 2015
+    },
+    {
+      "authors": "Kjosen, M. M.; Moore, C. E.; Cullen, K. W.",
+      "database": "eric",
+      "source": "Journal of Child Nutrition & Management",
+      "source_site": "https://eric.ed.gov/",
+      "title": "Middle School Student Perceptions of School Lunch Following Revised Federal School Meal Guidelines",
+      "url": "https://eric.ed.gov/?id=EJ1082484",
+      "year": 2015
+    },
+    {
+      "authors": "Groves, R. M.; Peytcheva, E.",
+      "database": "oxford academic",
+      "source": "Public Opinion Quarterly",
+      "source_site": "https://academic.oup.com/poq",
+      "title": "The Impact of Nonresponse Rates on Nonresponse Bias: A Meta-Analysis",
+      "url": "https://doi.org/10.1093/poq/nfn011",
+      "year": 2008
+    },
+    {
+      "authors": "Schanze, J.-L.; Zins, S.",
+      "database": "survey methods insights",
+      "source": "Survey Methods: Insights from the Field",
+      "source_site": "https://surveyinsights.org/",
+      "title": "Undercoverage of the Elderly Institutionalized Population: The Risk of Biased Estimates and the Potentials of Weighting",
+      "url": "https://surveyinsights.org/?p=11275",
+      "year": 2019
+    },
+    {
+      "authors": "Lohr, S. L.",
+      "database": "taylor francis",
+      "source": "Taylor & Francis",
+      "source_site": "https://www.taylorfrancis.com/",
+      "title": "Sampling: Design and Analysis",
+      "url": "https://doi.org/10.1201/9780429298899",
+      "year": 2021
+    },
+    {
+      "authors": "Cochran, W. G.",
+      "database": "wiley",
+      "source": "Wiley",
+      "source_site": "https://www.wiley.com/",
+      "title": "Sampling Techniques",
+      "url": "https://www.wiley.com/",
+      "year": 1977
+    },
+    {
+      "authors": "Torres, C.; Levin, G.; Rubin, D.; Koh, W.; Chiu, R.; Permutt, T.",
+      "database": "wiley",
+      "source": "Pharmaceutical Statistics",
+      "source_site": "https://onlinelibrary.wiley.com/",
+      "title": "A Tipping Point Method to Evaluate Sensitivity to Potential Violations in Missing Data Assumptions",
+      "url": "https://doi.org/10.1002/pst.70002",
+      "year": 2025
+    },
+    {
+      "authors": "Liublinska, V.; Rubin, D. B.",
+      "database": "wiley",
+      "source": "Statistics in Medicine",
+      "source_site": "https://onlinelibrary.wiley.com/",
+      "title": "Sensitivity Analysis for a Partially Missing Binary Outcome in a Two-Arm Randomized Clinical Trial",
+      "url": "https://doi.org/10.1002/sim.6197",
+      "year": 2014
+    },
+    {
+      "authors": "Dillman, D. A.; Smyth, J. D.; Christian, L. M.",
+      "database": "wiley",
+      "source": "Wiley",
+      "source_site": "https://www.wiley.com/",
+      "title": "Internet, Phone, Mail, and Mixed-Mode Surveys: The Tailored Design Method",
+      "url": "https://www.wiley.com/",
+      "year": 2014
+    },
+    {
+      "authors": "Swaney-Stueve, M.; Elmore, J.; Hanson, N.",
+      "database": "eric",
+      "source": "Journal of Child Nutrition & Management",
+      "source_site": "https://eric.ed.gov/",
+      "title": "Students' In-School Meal Experiences: A Study of K-5th Graders' Level of Satisfaction",
+      "url": "https://eric.ed.gov/?id=EJ1274740",
+      "year": 2020
+    }
+  ],
+  "sections": [
+    {
+      "title": "Introduction",
+      "text": "A poster in the school corridor announces that 70 percent of students approve of the lunch. The number looks decisive, and it fits neatly into a meeting slide. Yet the questionnaires behind it were handed out only to third-year classes. First-year and second-year students, who eat in the same canteen every day, never received a form. The problem is therefore not arithmetic inside the returned questionnaires. The problem is the silent jump from one grade to the whole school, a jump that no percentage sign can justify by itself.\n\nThis distinction sits at the heart of the Brazilian curricular expectation that students read tables, graphs and survey samples critically, spotting inadequacies that invite mistaken interpretations [1]. A sample can be large, tidy and honestly counted while still describing the wrong population. In the composite case audited here, 180 third-year students answered and 126 approved. Those counts are internally consistent. What they cannot do, without further assumptions, is speak for the 675 younger students who were excluded before data collection began.\n\nSchool lunch opinion is a real survey topic, not a decorative example. Recent research on student perceptions of school lunch links liking the meal with self-reported participation in meal programmes [2]. Earlier work compared satisfaction between participants and non-participants in a middle school lunch programme, using separate validated surveys for the two groups [3]. Such studies remind the reader that who is asked shapes what is found. A canteen queue, a classroom and a grade cohort are different frames, even when the questionnaire wording stays identical.\n\nGrade itself can matter for lunch satisfaction. A study of middle school perceptions after revised federal meal guidelines found that sixth graders reported greater satisfaction than students in other grades [4]. That finding does not tell us the direction of any gap in a Brazilian secondary school. It does, however, remove the comfortable assumption that age cohorts automatically agree about food, queues, portion size or menu variety. Once grade differences are plausible, excluding two grades becomes a substantive choice rather than a harmless shortcut.\n\nThe research question of this article is precise: which whole-school claims survive the exclusion of the younger grades, and how large must the unseen grade gap be before each claim fails? Three claims are separated. The strongest claim says that 70 percent of the school approves. A weaker claim says that at least 60 percent approves. The weakest claim says only that a majority approves. Each claim has a different tolerance for disagreement among the students who were never asked.\n\nThe contribution of this audit is a claim-by-claim tipping point for a familiar school survey. Instead of replacing one unsupported percentage with another, the analysis maps every possible younger-grade approval rate to the whole-school value it would imply. That map shows exactly where the headline breaks, where the 60 percent claim breaks, and where even the majority claim breaks. Readers can then judge plausibility against local knowledge, rather than accepting a single number whose denominator has quietly changed.\n\nAll enrolments, responses and approval counts in this article form a declared invented composite teaching scenario. No real school, student or canteen was measured. The value of the scenario lies in its transparency: every weight, gap and threshold can be recomputed by hand. A school with different enrolment shares can reuse the same formulas, substituting its own grade sizes. The method travels even though the particular numbers belong to the composite case alone.\n\nThe stakes are practical, not merely pedantic. A canteen manager who believes that 70 percent of the school approves may keep a menu unchanged, cancel a tasting panel, or dismiss complaints from younger students as unrepresentative. Each decision spends money or goodwill on the strength of a denominator that was never examined. Conversely, a manager who learns that approval might be 55 percent, with a majority still intact, faces a different conversation. The food may be acceptable while still leaving ample room for improvement among the youngest diners.\n\nA classroom reading of the poster can therefore teach three habits at once. Students can identify the target population named in the claim. They can identify the frame that actually supplied respondents. They can then ask what assumption bridges the gap between frame and population. Those habits match the curricular goal of detecting inadequacies in published statistical material [1]. They also protect students outside mathematics lessons, where surveys about products, politics and school life routinely quote percentages without naming who was asked.\n\nOne further distinction guides the reading that follows. Auditing a claim is not accusing the people who collected the forms of dishonesty. The third-year count may be perfectly accurate, the spreadsheet may be flawless, and the poster designer may simply have shortened a caption. Error can enter at the reporting stage even when fieldwork was careful. Keeping that distinction in view makes the correction easier to accept, because nobody needs to defend a percentage that was never the real finding in the first place."
+    },
+    {
+      "title": "Theoretical Background",
+      "text": "Survey error has several distinct sources, and confusing them leads to false reassurance. Sampling error arises because a subset is observed instead of everyone. Coverage error arises earlier, when part of the target population has no chance of entering the sample at all. Nonresponse error arises later, when selected people do not answer. The third-year lunch survey contains all three layers, but coverage dominates, because three quarters of the school had an inclusion probability of exactly zero from the start.\n\nA meta-analysis of nonresponse studies showed that response rates alone predict nonresponse bias only weakly, since bias depends on how strongly the survey variable relates to who responds [5]. The lesson transfers directly to coverage. Knowing that 80 percent of third-year students answered says little about younger students. A high response rate inside a narrow frame can coexist with a badly wrong whole-population estimate. Precision within the frame must never be mistaken for representativeness beyond it.\n\nUndercoverage research makes the same point from the frame side. A study of the institutionalised elderly population showed that deliberate exclusion can bias estimates, and that weighting helps only under conditions linking the covered and uncovered groups [6]. Weighting redistributes the voices that were heard. It cannot manufacture voices that were never recorded. When an entire grade is absent, there is no respondent in that grade to receive a larger weight, so post-stratification has nothing to act upon.\n\nSampling theory states the requirement plainly: design-based estimation needs known, positive inclusion probabilities for population units [7]. Stratified sampling exploits known group sizes by drawing respondents from every stratum and combining stratum estimates with population weights [8]. The lunch survey inverted that logic. It sampled one stratum thoroughly and the others not at all, then reported the single stratum mean as if the weights of the missing strata were zero. Enrolment records say those weights are 0.40 and 0.35, not zero.\n\nThe bias formula for an excluded group is short enough to memorise. If the covered share is w, the covered mean is a, and the uncovered mean is b, then the population mean equals w times a plus (1 minus w) times b. Reporting a instead creates bias equal to (1 minus w) times (a minus b). Two factors therefore govern the damage: how much of the population is missing, and how differently the missing group would answer. Either factor can rescue or ruin an estimate.\n\nHere the missing share is large, at 0.75, so even a modest grade gap is amplified. A gap of 10 percentage points between third-year and younger approval produces 7.5 points of headline bias. A gap of 20 points produces 15 points of bias. Conversely, if younger students happened to approve at exactly 70 percent, the headline would be numerically right by luck. Correctness by coincidence is not a design property, and it cannot be verified from the returned questionnaires alone.\n\nSensitivity analysis offers an honest language for this uncertainty. Tipping-point methods vary assumptions about unobserved outcomes until the substantive conclusion changes, then ask whether that change point is plausible [9]. Work on partially missing binary outcomes likewise displays conclusions across combinations of missing values rather than hiding behind one imputation [10]. Approval here is binary, the missing group is huge, and the conclusion of interest is a threshold claim, which makes the tipping-point display especially transparent.\n\nBounds complete the theoretical toolkit. With no assumptions about younger students, whole-school approval can range across almost the entire percentage scale. Such worst-case bounds are logically correct and practically unhelpful. The useful middle ground is a graded set of statements: what follows under no assumption, what follows under a bounded grade gap, and what follows only under exact equality between grades. Each statement carries its assumption on its face, so a reader can accept or reject it knowingly.\n\nFinite population correction deserves a brief mention, because it sometimes creates false comfort in school surveys. When 180 of 225 third-year students respond, the correction factor shrinks the standard error for that grade considerably. The surveyed grade is nearly a census, so its approval rate is known quite precisely. Nothing in that correction touches the younger grades, whose sampling fraction is zero. Precision about a quarter of the school must not be confused with knowledge about the remaining three quarters.\n\nDesign effects and clustering point in the same direction. Questionnaires distributed by classroom may produce correlated answers within classes that share a break time or a menu day. Accounting for clustering would widen intervals for the third year somewhat. It would not create information about first-year or second-year students. Every refinement of variance estimation operates inside the frame. Coverage error lives outside the frame, which is why it needs bounds and tipping points rather than larger samples from the same classes.\n\nPartial identification formalises the bounds used in this audit. When part of a population is unobserved, the data identify a set of possible values rather than a single point. Extra assumptions shrink that set, and each assumption should be priced by how much shrinkage it buys. Exact grade equality shrinks the interval to one point, which reveals how strong that assumption really is. A bounded gap of 10 points shrinks the interval to a width of 15 points, a more modest and defensible purchase.\n\nThreshold claims deserve special care because they compress a distribution into a yes-or-no statement. A majority claim discards information about how far approval sits from 50 percent, yet it gains robustness in exchange. That trade explains the pattern found later in the audit: weaker claims survive larger unseen gaps. Choosing a claim is therefore partly a statistical decision and partly a communication decision. The tipping point prices that choice openly instead of letting headline wording choose by accident."
+    },
+    {
+      "title": "Approach",
+      "text": "The method follows a fixed protocol with six steps, stated here so that any reader can repeat the audit. Step one defines the target population as all 900 enrolled students in the composite school. Step two records the grade strata and their enrolment shares. Step three separates the observed third-year respondents from the unobserved remainder. Step four writes whole-school approval as a weighted average with one unknown term. Step five solves that equation for each claim threshold. Step six compares the resulting tipping points with plausible grade gaps.\n\nThe composite school enrols 360 first-year students, 315 second-year students and 225 third-year students. The corresponding population shares are 0.40, 0.35 and 0.25. Questionnaires reached only the third year, where 180 of 225 students responded, a response rate of 80 percent within that grade. Among respondents, 126 approved of the lunch and 54 did not. The respondent approval rate is therefore 70 percent, and this is the figure that the corridor poster promoted to a whole-school claim.\n\nSelection criteria for the audit are deliberately narrow. The outcome is binary approval, coded as one for approve and zero otherwise. Inclusion required third-year enrolment, so younger students faced exclusion by design rather than by chance. No sampling weights were supplied with the poster, and no younger-grade data source exists in the scenario. These criteria mirror the curricular skill of inspecting a published sample for inadequacies before interpreting its headline [1]. Survey design references likewise insist that target populations, frames and exclusions be documented explicitly, because interpretation depends on them [11].\n\nTwo unknown quantities must not be merged. The first unknown is approval among the 45 third-year nonrespondents. The second, far larger unknown is approval among all 675 younger students. The audit handles them in sequence. A baseline calculation assumes third-year nonrespondents resemble respondents, giving an expected third-year approval of 70 percent. A stricter calculation then drops even that assumption and counts only the 126 known approvers, producing assumption-free bounds for the whole school.\n\nLet y denote the unknown approval rate among younger students, expressed as a proportion. Under the baseline assumption, whole-school approval P equals 0.25 times 0.70 plus 0.75 times y, which simplifies to 0.175 plus 0.75y. Every scenario in the analysis is a point on this line. The headline bias, defined as 0.70 minus P, equals 0.75 times (0.70 minus y). The grade gap d, defined as 0.70 minus y, therefore enters the bias multiplied by the missing population share.\n\nTipping points come from inverting the same line. For any claim threshold T, the younger approval needed to reach it is (T minus 0.175) divided by 0.75. The analysis evaluates T at 0.70, 0.60 and 0.50, matching the three claims separated in the introduction. It also computes the largest grade gap each claim can tolerate, which is often easier for school staff to judge than an abstract approval rate. A gap stated in percentage points invites comparison with menu changes, queue lengths and age-related tastes.\n\nFinally, the protocol compares the flawed design with a feasible alternative using the same 180 questionnaires. A proportional stratified sample would allocate 72 forms to the first year, 63 to the second year and 45 to the third year. Grade-level satisfaction differences observed in other settings justify treating grade as a design stratum rather than an afterthought [12]. The comparison uses standard stratified variance formulas and a declared scenario for grade approval rates. Cost is held roughly constant, since the number of forms does not change.\n\nArithmetic checks were built into the protocol rather than added afterwards. Grade shares sum to one, respondent counts sum to the third-year enrolment when nonrespondents are included, and every scenario value was recomputed from the weighted-average line. The tipping-point formula was verified by substitution: inserting younger approval of 43.33 percent returns whole-school approval of exactly 50 percent. Table values were rounded only after calculation, so small rounding differences do not accumulate across rows. These checks guard against the very denominator slips that the audit criticises.\n\nJudgement criteria for plausibility are stated separately from the mathematics. A grade gap under 5 points would be small for cohorts sharing one canteen. A gap between 10 and 15 points would be noticeable but credible where queues or portions differ by age. A gap above 25 points would demand a strong mechanism, such as younger students receiving a different menu or eating at a rushed time. Readers may dispute these bands, yet the thresholds themselves remain fixed points for discussion.\n\nExclusion rules also apply to interpretation. The audit does not estimate the true approval rate, rank menu items, or evaluate nutritional quality. It does not treat participation as approval, since students may eat a lunch they dislike when no alternative exists [2] [3]. It does not borrow a grade gap from foreign studies and present the result as local evidence. Keeping those exclusions explicit prevents the sensitivity analysis from quietly becoming the kind of unsupported claim it was built to expose.\n\nSensitivity grids were chosen to match decisions rather than to fill space. Younger approval values of 30, 40, 50, 60, 70 and 80 percent span the plausible range in even steps. Threshold values of 50, 60 and 70 percent match the claims a school might actually print. Crossing those two grids produces the table reported later, where each row can be read as a complete alternative world. No simulation was needed, because the weighted average is exact and the unknown enters linearly."
+    },
+    {
+      "title": "Development and Discussion",
+      "text": "The first result is a denominator correction. The 126 approving respondents represent 70 percent of 180 respondents, 56 percent of the 225 third-year students, and only 14 percent of the 900 students in the school. Each percentage is arithmetically correct, yet each answers a different question. The poster chose the largest percentage and attached it to the largest population. That pairing is the entire error, and it can be detected by a student who simply asks: seventy percent of whom, exactly?\n\nAssumption-free bounds show how little the returned forms prove about the school. Known approvers number 126, while 720 students have unknown views: 45 third-year nonrespondents plus 675 younger students. If none of the unknown students approved, whole-school approval would be 14 percent. If all of them approved, it would reach 94 percent. The interval from 14 to 94 percent is honest but useless for menu policy. Its width, 80 percentage points, equals the unknown share of the population.\n\nGranting the mild assumption that third-year nonrespondents match respondents narrows the bounds only slightly. Expected third-year approvers become 157.5 of 225, contributing 17.5 percent of the whole school. Younger students still contribute an unknown amount between zero and 75 percentage points. Whole-school approval then lies between 17.5 and 92.5 percent. The interval remains 75 points wide, because the dominant unknown was never nonresponse within the third year. It was the excluded younger majority of the school.\n\nSampling error, by contrast, is small. The standard error of the respondent approval rate is the square root of 0.70 times 0.30 divided by 180, about 3.4 percentage points. A conventional 95 percent interval for third-year respondent approval runs roughly from 63.3 to 76.7 percent. That interval describes uncertainty about the surveyed grade. It says nothing about younger students, and widening it cannot repair coverage error. Reporting this interval beside a whole-school headline would dress a structural flaw in statistical clothing.\n\nScenario arithmetic makes the coverage risk concrete. If younger approval equals 70 percent, whole-school approval is 70 percent and the poster is accidentally right. If younger approval is 60 percent, the school value falls to 62.5 percent. At 50 percent younger approval, the school value is 55 percent. At 40 percent, it drops to 47.5 percent, below a majority. At 30 percent, only 40 percent of the school approves. Each 10-point drop among younger students pulls the school figure down by 7.5 points.\n\nThe bias column tells the same story from the poster's perspective. Younger approval of 60, 50, 40 or 30 percent implies headline overstatement of 7.5, 15, 22.5 or 30 percentage points respectively. These biases dwarf the 3.4-point standard error inside the third year. A root mean square error calculation at younger approval of 50 percent combines 15 points of bias with 3.4 points of sampling noise, giving about 15.4 points overall. Collecting more third-year forms would shrink only the smaller term.\n\nQuadrupling the third-year sample illustrates the trap. Interviewing all 225 third-year students would remove sampling error for that grade entirely. It would also leave the younger 75 percent of the school completely unmeasured. The headline could still overstate approval by 15 points if younger approval were 50 percent. Effort spent polishing the covered stratum has diminishing value once coverage error dominates. The marginal questionnaire belongs in a first-year classroom, not in another third-year class that has already answered.\n\nThe tipping point for the strongest claim is unforgiving. Whole-school approval reaches 70 percent only when younger approval also equals 70 percent, because a weighted average of 70 and y equals 70 only at y equal to 70. Any younger approval below 70 makes the poster figure too high, and any value above 70 makes it too low. The exact percentage claim therefore tolerates a grade gap of precisely zero. As a public statement, it asserts equality between grades without having measured two of them.\n\nThe 60 percent claim tolerates more disagreement. Solving 0.175 plus 0.75y equals 0.60 gives y equal to about 0.567, so younger approval of 56.7 percent suffices. Equivalently, the claim survives a grade gap of up to 13.3 percentage points. A school leader might judge that tolerance plausible if menus, portions and queues are shared across grades. The judgement remains an assumption, but at least its size is now visible and debatable in plain language.\n\nThe majority claim is the sturdiest of the three. Whole-school approval exceeds 50 percent whenever younger approval exceeds about 43.3 percent. The tolerated grade gap is 26.7 percentage points, meaning younger students could approve at barely three fifths of the third-year rate while a school majority still approved. This is a genuinely useful finding. It converts a vague worry about excluded grades into a bounded statement: the majority conclusion fails only under a large, specified disagreement.\n\nClaim strength and robustness therefore trade off in a measurable way. The poster percentage needs exact grade equality. The 60 percent claim needs younger approval within 13.3 points of the third year. The majority claim needs agreement within 26.7 points. Presenting all three thresholds lets decision makers choose the strongest statement they are willing to defend. It also prevents a common rhetorical slide, in which evidence for a majority is quoted as if it were evidence for the original percentage.\n\nPlausibility judgement should use local mechanisms, not optimism. Younger students may face longer queues because their break starts later, or smaller portions relative to appetite, or less familiarity with the menu. Older students may value the canteen as a social space, or may compare it with food bought outside school. Grade differences in lunch satisfaction have been observed elsewhere, in both directions depending on setting [4] [12]. The audit takes no position on the sign of the gap. It insists only that the gap be discussed numerically.\n\nDirection matters as much as size. If younger students approved at 80 percent, whole-school approval would be 77.5 percent, and the poster would understate approval by 7.5 points. Coverage bias is not automatically flattering to the institution. A third-year-only survey could hide enthusiasm among younger students just as easily as discontent. That symmetry strengthens the case for measuring every grade: the school might be underselling a lunch programme that its youngest students genuinely like.\n\nWeighting cannot rescue the existing data, and the reason is algebraic. A design weight is the reciprocal of an inclusion probability. Younger students had inclusion probability zero, so their weight would require division by zero. Calibration to enrolment totals fails for the same reason: there are no younger respondents whose weights could be inflated to represent 675 missing students. Any software output that appears to adjust for grade in such data has silently imposed a model, usually equality of grade means. That model is exactly the assumption under audit.\n\nModel-based imputation deserves the same scrutiny. Predicting younger approval from third-year answers, perhaps adjusted by age trends borrowed from other schools, can produce a number. The number inherits every borrowed assumption, and its uncertainty interval rarely reflects how wrong the borrowing could be. Sensitivity bounds are more candid, because they display the whole line of possibilities. A single imputed value at y equal to 70 percent is just the poster claim wearing a modelling costume, unless external evidence supports that value.\n\nThe stratified alternative shows that honesty need not cost more. Allocating the same 180 forms proportionally gives 72 first-year, 63 second-year and 45 third-year respondents. Suppose true grade approval rates were 50, 55 and 70 percent. Whole-school approval would then be 56.75 percent, and the stratified standard error would be about 3.6 percentage points. The resulting interval, roughly 49.6 to 63.9 percent, honestly reflects sampling uncertainty about the actual target population. No coverage term remains, because every grade had a chance to answer.\n\nEqual allocation across grades performs similarly. Sixty forms per grade would give a standard error near 3.7 percentage points in the same scenario, slightly larger than proportional allocation because the smallest grade is oversampled relative to its weight. Either allocation beats the third-year-only design for whole-school inference, despite interviewing fewer third-year students. The comparison exposes a general principle: sample size counts for little when the frame excludes most of the population. Allocation across the target population is what purchases relevance.\n\nNonresponse inside a stratified design still needs attention. If younger students who dislike the lunch skip the questionnaire, grade estimates can bias upward within each stratum. The meta-analytic lesson applies here: response rates alone do not certify the absence of bias [5]. Follow-up of absentees, anonymous forms and administration outside the canteen queue can reduce that risk. These are second-order refinements, worth doing after the first-order coverage flaw is removed. Fixing nonresponse while excluding grades would polish the wrong problem.\n\nReporting standards follow directly from the arithmetic. An honest poster would read: 70 percent of responding third-year students approved; younger grades were not surveyed. A bolder poster could add: a whole-school majority holds unless younger approval falls below 43 percent. That sentence is longer, but it is also true, informative and checkable. It invites the school to test the threshold with a small younger-grade sample rather than arguing about whose intuition about teenagers is stronger.\n\nA small validation sample would be remarkably informative. Interviewing even 60 younger students, split across the first two grades, would estimate y with a standard error near 6.4 percentage points at approval near 50 percent. That precision easily distinguishes y near 70 from y near 43, the two values that decide between the poster claim and the majority tipping point. The audit thus ends with a cheap empirical exit: measure the missing majority, even modestly, instead of debating assumptions in the abstract.\n\nLimitations of the audit should be stated plainly. The composite enrolments and counts are invented, so no conclusion about any real canteen follows. Approval is treated as binary, although real questionnaires often use graded scales with neutral options. Menu variation across days could confound grade comparisons if grades were surveyed on different days. None of these limitations weakens the central identity: a weighted average cannot be recovered from one stratum unless the other strata are assumed, bounded or measured.\n\nA worked classroom exercise can reproduce the whole audit on one page. Students first compute the grade shares from enrolment. They then plot whole-school approval against younger approval, marking the three claim thresholds where the line crosses 70, 60 and 50 percent. The picture shows a straight line with slope 0.75, rising from 17.5 percent at younger approval of zero to 92.5 percent at younger approval of one hundred. Slope itself carries the lesson: the missing share determines how strongly unseen opinion moves the school figure.\n\nThe graph also clarifies why the poster point sits where it does. The headline value of 70 percent corresponds to the single point where younger approval equals third-year approval. Every point to the left of that crossing makes the poster too optimistic, and every point to the right makes it too pessimistic. A claim that occupies one point on a line, while the data allow the whole line, should be reported with its coordinates visible. Otherwise readers mistake a chosen point for a measured one.\n\nAge composition inside the younger group adds a second layer worth checking. First-year students carry weight 0.40 and second-year students carry weight 0.35, so their approval rates need not move together. If first-year approval were 40 percent and second-year approval were 60 percent, combined younger approval would be about 49.3 percent. Whole-school approval would then be about 54.5 percent. Reporting younger students as one block is a simplification for the tipping point, not a claim that the two grades agree with each other.\n\nThat refinement suggests a richer sensitivity display for schools with time to use it. Axes could show first-year approval horizontally and second-year approval vertically, with contour lines for whole-school approval of 50, 60 and 70 percent. Each contour is a straight line because the weighted average is linear. Staff could mark the region they consider plausible and see which claims survive across the whole region. The display turns an argument about intuition into a visible region of agreement and disagreement."
+    },
+    {
+      "title": "Conclusion",
+      "text": "The objective of this audit was to test a whole-school lunch claim built from third-year answers alone. The method combined grade weights, coverage-bias arithmetic, sensitivity bounds and tipping points in a transparent composite school. Results show that the 70 percent headline requires exact equality between surveyed and unsurveyed grades. That requirement was never measured, and the returned questionnaires cannot verify it, however carefully they were counted.\n\nWeaker claims fare better, and the difference is quantifiable. Approval of at least 60 percent survives a grade gap of 13.3 percentage points. A whole-school majority survives a gap of 26.7 points, failing only if younger approval drops below about 43.3 percent. Therefore the honest summary is conditional rather than absolute. The majority claim is defensible as a bounded statement, while the exact percentage claim is not defensible at all.\n\nThe contribution of this article is the separation of claims by tolerated disagreement. That separation turns a familiar survey flaw into a decision tool for school staff and a teaching example for students reading published samples [1]. It also aligns with sensitivity practice in missing-data research, where conclusions are reported together with the assumptions that would overturn them [9]. A tipping point stated beside a claim is more informative than a false precision that hides the missing grades.\n\nPractical guidance follows without extra cost. Report the surveyed grade in the headline, not only in a footnote. State the population share that was excluded. Attach the tipping point to any majority language. Then reallocate the same number of questionnaires across all grades in the next round, so that every stratum contributes respondents [7] [8]. These steps convert an embarrassing denominator error into a routine quality check for school surveys.\n\nFuture work could extend the audit to graded satisfaction scales, where bounds widen or narrow with the scale range. It could also add menu-day effects, absentee follow-up and class-level clustering, each of which complicates variance without changing the coverage identity. Empirical studies of lunch satisfaction across grades would help schools judge which grade gaps are plausible in their own setting [2] [12]. Until such evidence is local, thresholds should be presented as assumptions to test, not facts to assume.\n\nSeventy percent of whom? That single question dissolves the poster claim and replaces it with better ones. Third-year respondents approved at 70 percent. The whole school approved at a rate that depends on students nobody asked. A majority probably approved, unless younger disagreement was large. Naming the denominator, the missing share and the tipping point is therefore the conclusion that the data can honestly support.\n\nFor students, the transferable skill is denominator discipline. Before quoting any percentage, name the population in the claim, the frame that supplied answers, and the share left unobserved. Then ask how differently the unobserved group would need to answer before the claim changed. Those four moves fit on an index card and apply far beyond school lunch. They work for product ratings, neighbourhood consultations and opinion polls whose headlines travel faster than their methods sections.\n\nFor the school in the composite scenario, the next step is refreshingly concrete. Survey the younger grades, even with a modest stratified sample, and replace the tipping-point discussion with measurement. Until then, keep the majority language conditional and retire the exact percentage. A canteen that asks every grade will learn more from 180 well-allocated forms than from 225 forms in one grade. Representation, not volume, is what makes a school survey speak for the school.\n\nThe composite numbers will not match any particular school, and they are not meant to. Enrolment shares, response counts and approval rates should be replaced with local values before any real poster is printed. The formulas, thresholds and reporting habits are the portable part of the work. A school that adopts them will quote fewer dramatic percentages and more defensible ones. That exchange is the practical payoff of the audit, and it costs nothing beyond one honest denominator check before publication.\n\nThat is the standard this audit recommends for every future school survey headline, without exception."
+    }
+  ],
+  "slug": "third-year-lunch-survey-majority-tipping-point-younger-grade-bounds-audit-mathematics",
+  "tables": [
+    {
+      "caption": "Declared invented composite school enrolment and lunch survey coverage by grade.",
+      "rows": [
+        [
+          "Grade",
+          "Enrolled",
+          "Population share",
+          "Questionnaires returned",
+          "Approving"
+        ],
+        [
+          "First year",
+          "360",
+          "0.40",
+          "0",
+          "unknown"
+        ],
+        [
+          "Second year",
+          "315",
+          "0.35",
+          "0",
+          "unknown"
+        ],
+        [
+          "Third year",
+          "225",
+          "0.25",
+          "180",
+          "126"
+        ],
+        [
+          "Whole school",
+          "900",
+          "1.00",
+          "180",
+          "unknown"
+        ]
+      ],
+      "source": "Invented composite teaching scenario stated in this article."
+    },
+    {
+      "caption": "Whole-school approval implied by younger-grade approval, with third-year approval fixed at 70 percent.",
+      "rows": [
+        [
+          "Younger approval",
+          "Grade gap points",
+          "Whole-school approval",
+          "Headline bias points",
+          "Majority holds"
+        ],
+        [
+          "70%",
+          "0",
+          "70.0%",
+          "0",
+          "Yes"
+        ],
+        [
+          "60%",
+          "10",
+          "62.5%",
+          "7.5",
+          "Yes"
+        ],
+        [
+          "56.7%",
+          "13.3",
+          "60.0%",
+          "10.0",
+          "Yes"
+        ],
+        [
+          "50%",
+          "20",
+          "55.0%",
+          "15.0",
+          "Yes"
+        ],
+        [
+          "43.3%",
+          "26.7",
+          "50.0%",
+          "20.0",
+          "Tipping point"
+        ],
+        [
+          "40%",
+          "30",
+          "47.5%",
+          "22.5",
+          "No"
+        ],
+        [
+          "30%",
+          "40",
+          "40.0%",
+          "30.0",
+          "No"
+        ]
+      ],
+      "source": "Calculations from the declared invented composite inputs in this article."
+    }
+  ],
+  "title": "Seventy Percent of Whom? A Tipping-Point Audit of a Third-Year-Only School Lunch Survey"
+}
