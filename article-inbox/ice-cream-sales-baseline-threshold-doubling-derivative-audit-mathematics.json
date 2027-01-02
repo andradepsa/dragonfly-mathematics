@@ -1,0 +1,381 @@
+{
+  "abstract": "Objective: this article audits how a non-zero axis baseline transforms steady ice-cream sales growth into an apparent multiplication. Method: a declared invented composite scenario uses weekly sales of 412, 428, 445 and 461 units, with a published bar-chart baseline of 400. The baseline is treated as a parameter, and apparent length ratios, exaggeration factors, verbal-claim thresholds and derivatives are computed exactly. Result: true growth is 11.89 percent, but the final bar is 5.0833 times as tall as the first, giving an exaggeration factor of 4.543. An apparent doubling already occurs at a baseline of 363, and sensitivity rises sharply near the data minimum. The audit also compares four repair designs and derives a pre-publication checklist for non-specialist chart makers. Sensitivity, pixel reconstruction and rounding bounds are also reported, so that minor measurement issues are not confused with the main geometric fault. Conclusion: bars encoding value by length require a zero baseline. Zoomed views should use dots, an index or a change chart instead.",
+  "article_type": "theoretical",
+  "author": "Paulo Sérgio de Andrade",
+  "bncc": "EM13MAT102",
+  "classification": [
+    "Mathematics"
+  ],
+  "declarations": {
+    "ai_use": "AI assistance was used in drafting and checking this article; the author reviewed the content and takes responsibility for it.",
+    "author_contributions": "The author conceived the analysis, performed all calculations, wrote the article and approved the final version.",
+    "conflict_of_interest": "The author declares no conflict of interest.",
+    "data_availability": "All invented composite inputs, tables, equations and recomputations are stated in full in the article; cited sources are publicly available.",
+    "ethics": "No human participants, animals or personal data were involved; the ice-cream shop, weekly sales totals and chart are a declared invented composite scenario created for this analysis, and no real person or organisation is described.",
+    "funding": "No external funding was received for this article.",
+    "license": "This article is published under the CC BY 4.0 license."
+  },
+  "discipline": "Mathematics",
+  "equations": [
+    "true ratio: R_true = b / a = 461 / 412 = 1.1189",
+    "true growth: g_true = (b - a) / a = 49 / 412 = 0.1189",
+    "drawn lengths at baseline c: L_a = a - c and L_b = b - c, up to a common scale",
+    "apparent ratio: R_app(c) = (b - c) / (a - c)",
+    "exaggeration factor: E(c) = R_app(c) / R_true",
+    "published case: R_app(400) = 61 / 12 = 5.0833 and E(400) = 4.543",
+    "threshold inversion: c(k) = (k a - b) / (k - 1) for target apparent ratio k > 1",
+    "doubling threshold: c(2) = 2 x 412 - 461 = 363",
+    "derivative: dR_app/dc = (b - a) / (a - c)^2 = 49 / (412 - c)^2",
+    "index values: I_t = 100 x y_t / y_1, giving 100, 103.88, 108.01 and 111.89"
+  ],
+  "journal": "Dragonfly Journal of Mathematics",
+  "keywords": [
+    "truncated axis",
+    "bar chart",
+    "baseline threshold",
+    "exaggeration factor",
+    "graphical perception",
+    "sales chart"
+  ],
+  "language": "en",
+  "orcid": "0009-0007-6299-2008",
+  "published_at": "2026-12-30T09:12:04Z",
+  "references": [
+    {
+      "authors": "Yang, Brenda W.; Vargas Restrepo, Camila; Stanley, Matthew L.; Marsh, Elizabeth J.",
+      "database": "crossref",
+      "doi": "10.1016/j.jarmac.2020.10.002",
+      "source": "Journal of Applied Research in Memory and Cognition",
+      "source_site": "https://doi.org/",
+      "title": "Truncating bar graphs persistently misleads viewers",
+      "url": "https://doi.org/10.1016/j.jarmac.2020.10.002",
+      "year": 2021
+    },
+    {
+      "authors": "Correll, Michael; Bertini, Enrico; Franconeri, Steven",
+      "database": "crossref",
+      "doi": "10.1145/3313831.3376222",
+      "source": "Proceedings of the CHI Conference on Human Factors in Computing Systems",
+      "source_site": "https://doi.org/",
+      "title": "Truncating the y-axis: Threat or menace?",
+      "url": "https://doi.org/10.1145/3313831.3376222",
+      "year": 2020
+    },
+    {
+      "authors": "Pandey, Anshul Vikram; Rall, Katharina; Satterthwaite, Margaret L.; Nov, Oded; Bertini, Enrico",
+      "database": "crossref",
+      "doi": "10.1145/2702123.2702608",
+      "source": "Proceedings of the 33rd Annual ACM Conference on Human Factors in Computing Systems",
+      "source_site": "https://doi.org/",
+      "title": "How deceptive are deceptive visualizations?: An empirical analysis of common distortion techniques",
+      "url": "https://doi.org/10.1145/2702123.2702608",
+      "year": 2015
+    },
+    {
+      "authors": "Cleveland, William S.; McGill, Robert",
+      "database": "crossref",
+      "doi": "10.1080/01621459.1984.10478080",
+      "source": "Journal of the American Statistical Association",
+      "source_site": "https://doi.org/",
+      "title": "Graphical perception: Theory, experimentation, and application to the development of graphical methods",
+      "url": "https://doi.org/10.1080/01621459.1984.10478080",
+      "year": 1984
+    },
+    {
+      "authors": "Heer, Jeffrey; Bostock, Michael",
+      "database": "crossref",
+      "doi": "10.1145/1753326.1753357",
+      "source": "Proceedings of the SIGCHI Conference on Human Factors in Computing Systems",
+      "source_site": "https://doi.org/",
+      "title": "Crowdsourcing graphical perception: Using Mechanical Turk to assess visualization design",
+      "url": "https://doi.org/10.1145/1753326.1753357",
+      "year": 2010
+    },
+    {
+      "authors": "Franconeri, Steven L.; Padilla, Lace M.; Shah, Priti; Zacks, Jeffrey M.; Hullman, Jessica",
+      "database": "crossref",
+      "doi": "10.1177/15291006211051956",
+      "source": "Psychological Science in the Public Interest",
+      "source_site": "https://doi.org/",
+      "title": "The science of visual data communication: What works",
+      "url": "https://doi.org/10.1177/15291006211051956",
+      "year": 2021
+    },
+    {
+      "authors": "Long, Sheng; Kay, Matthew",
+      "database": "crossref",
+      "doi": "10.1145/3613904.3642102",
+      "source": "Proceedings of the CHI Conference on Human Factors in Computing Systems",
+      "source_site": "https://doi.org/",
+      "title": "To cut or not to cut? A systematic exploration of y-axis truncation",
+      "url": "https://doi.org/10.1145/3613904.3642102",
+      "year": 2024
+    },
+    {
+      "authors": "Witt, Jessica K.",
+      "database": "crossref",
+      "doi": "10.15626/MP.2018.895",
+      "source": "Meta-Psychology",
+      "source_site": "https://doi.org/",
+      "title": "Graph construction: An empirical investigation on setting the range of the y-axis",
+      "url": "https://doi.org/10.15626/MP.2018.895",
+      "year": 2019
+    },
+    {
+      "authors": "Driessen, Jannetje E. P.; Vos, Daniël A. C.; Smeets, Ionica; Albers, Casper J.",
+      "database": "crossref",
+      "doi": "10.1371/journal.pone.0265823",
+      "source": "PLOS ONE",
+      "source_site": "https://doi.org/",
+      "title": "Misleading graphs in context: Less misleading than expected",
+      "url": "https://doi.org/10.1371/journal.pone.0265823",
+      "year": 2022
+    },
+    {
+      "authors": "Lo, Leo Yu-Ho; Gupta, Ayush; Shigyo, Kento; Wu, Aoyu; Bertini, Enrico; Qu, Huamin",
+      "database": "arxiv",
+      "doi": "10.48550/arXiv.2204.09548",
+      "source": "arXiv",
+      "source_site": "https://doi.org/",
+      "title": "Misinformed by visualization: What do we learn from misinformative visualizations?",
+      "url": "https://doi.org/10.48550/arXiv.2204.09548",
+      "year": 2022
+    },
+    {
+      "authors": "Hullman, Jessica; Diakopoulos, Nicholas",
+      "database": "crossref",
+      "doi": "10.1109/TVCG.2011.255",
+      "source": "IEEE Transactions on Visualization and Computer Graphics",
+      "source_site": "https://doi.org/",
+      "title": "Visualization rhetoric: Framing effects in narrative visualization",
+      "url": "https://doi.org/10.1109/TVCG.2011.255",
+      "year": 2011
+    },
+    {
+      "authors": "Bateman, Scott; Mandryk, Regan L.; Gutwin, Carl; Genest, Aaron; McDine, David; Brooks, Christopher",
+      "database": "crossref",
+      "doi": "10.1145/1753326.1753716",
+      "source": "Proceedings of the SIGCHI Conference on Human Factors in Computing Systems",
+      "source_site": "https://doi.org/",
+      "title": "Useful junk?: The effects of visual embellishment on comprehension and memorability of charts",
+      "url": "https://doi.org/10.1145/1753326.1753716",
+      "year": 2010
+    }
+  ],
+  "sections": [
+    {
+      "title": "Introduction",
+      "text": "A small ice-cream shop can announce a good month with four bars and one confident headline. The bars rise from left to right, each one visibly taller than the one before it. The last bar looks about five times as tall as the first bar. A reader who trusts bar length therefore receives a story of explosive growth. The numbers printed above the bars tell a much quieter story. Weekly sales move from 412 units to 461 units in the declared invented composite scenario studied here. That is an increase of 49 units, or 11.89 percent, across the four weeks. The vertical axis, however, begins at 400 rather than at zero. Only the small slice above 400 is drawn as bar length. This article audits that gap between drawn length and numerical value. It asks how a baseline choice transforms a modest increase into an apparent multiplication.\n\nThe phenomenon is not a curiosity of one shop window or one social media post. Experiments show that truncating bar graphs persistently makes viewers judge differences as larger [1]. The effect survived explanation, warning and differences in graph literacy in those studies [1]. A separate experimental programme found the same inflation across bar and line charts [2]. Explicit cues marking the truncation did not remove the subjective exaggeration there either [2]. Deceptive visualisation research likewise treats a non-zero bar baseline as a distortion technique [3]. Such work establishes that the visual message can depart from the numerical message. It does not, by itself, tell a shop owner where the dangerous baseline begins. That missing threshold is a mathematical question with an exact answer.\n\nThis distinction matters because small businesses rarely publish charts with malicious intent. A spreadsheet default may zoom the axis to the range of the data automatically. A design template may crop empty space so that the bars fill the poster. A manager may honestly believe that starting near the minimum makes change easier to see. None of those motives changes the arithmetic of the resulting lengths. Once the baseline rises, equal numerical steps occupy unequal visual proportions. The first bar is shortened proportionally far more than the last bar. Ratios of lengths then cease to equal ratios of values. A chart can therefore be numerically labelled correctly and proportionally false at the same time. Auditing that condition requires more than repeating a general rule about zero.\n\nThe contribution of this article is a threshold and sensitivity audit for one declared case. It treats the axis baseline as a free parameter rather than as a fixed design detail. For each candidate baseline, the article computes the apparent length ratio between the last and first bars. It compares that ratio with the true ratio of sales values. It then solves exactly for the baseline that would make growth look like a doubling. It also solves for baselines producing apparent ratios of one and a half, three, five and ten. Finally, it differentiates the apparent ratio with respect to the baseline. That derivative shows why baselines near the smallest value are especially unstable. A one-unit shift there can change the visual story far more than the same shift near zero.\n\nThe invented composite scenario is deliberately plain, because plainness exposes the mechanism. Four weekly totals are used: 412, 428, 445 and 461 units sold. The weekly increments are 16, 17 and 16 units respectively. True week-to-week growth rates stay close to four percent throughout the month. Nothing in the underlying sales pattern accelerates dramatically. The published chart nevertheless starts its axis at 400 units. The drawn bar lengths are consequently 12, 28, 45 and 61 units on the axis scale. Those lengths grow by 133.33 percent, then 60.71 percent, then 35.56 percent. A reader comparing lengths sees a surge followed by a slowdown. A reader comparing values sees steady growth of roughly four percent each week. The two readings cannot both describe the same month faithfully.\n\nThree questions organise the analysis that follows. First, how large is the exaggeration at the published baseline of 400? Second, at which baselines do familiar verbal claims such as doubling become visually true but numerically false? Third, which replacement chart preserves the legitimate wish to show change without inventing multiplication? The answers are exact for the declared numbers and general in algebraic form. They can be reused for any two positive values drawn as bars. The general formulas also reveal a simple safety condition for bar charts. If length is meant to encode value, the baseline must be zero. If a zoomed view is genuinely needed, the encoding should change from length to position. That recommendation follows from the mathematics, not merely from taste.\n\nThe case also has a teaching value that extends beyond one shop. Students often meet percentages first as tidy exercises with clean numbers. A truncated chart shows them why the base of a percentage must always be named. Growth from 412 to 461 is 11.89 percent of the starting sales. Growth from a drawn length of 12 to a drawn length of 61 is 408.33 percent of the starting length. Both calculations are arithmetically correct, yet only the first describes sales. The second describes ink. Naming the base separates a true statement about a business from a true statement about a picture. That separation is the statistical literacy skill this audit is designed to practise."
+    },
+    {
+      "title": "Theoretical Background",
+      "text": "A bar chart encodes value through length measured from a common baseline. That encoding is the source of both its clarity and its fragility. Cleveland and McGill placed length among the elementary perceptual tasks used to decode graphs [4]. Position along a common scale was judged more accurately than length in their ordering [4]. Later crowdsourced replication broadly confirmed the hierarchy of graphical perception tasks [5]. Readers therefore do compare bar lengths quickly and with reasonable precision. The problem is not that readers measure the bars badly. The problem is that a truncated chart gives them accurately measured lengths with the wrong meaning. Precision in perception cannot repair a broken proportionality in the drawing itself.\n\nProportionality can be stated as a simple requirement on two values. Let the smaller value be a and the larger value be b, with b greater than a. Let the axis baseline be c, below a so that both bars remain visible. The drawn lengths are a minus c and b minus c, up to a common scale factor. Their ratio is (b - c)/(a - c), whereas the value ratio is b/a. These two ratios are equal for all choices of a and b only when c equals zero. For any positive baseline below a, the length ratio exceeds the value ratio. The excess grows without bound as c approaches a from below. At c equal to a, the first bar vanishes entirely. The mathematics thus contains a singularity exactly where a zoomed chart looks most dramatic.\n\nVisual communication research explains why this algebraic fact reaches the reader so forcefully. Franconeri and colleagues summarise evidence that salient visual differences guide interpretation before labels are read [6]. A fivefold difference in bar height is salient in exactly that sense [6]. Numerical labels may correct the impression for a careful reader who stops to compute. Most poster, slide and feed contexts do not reward that extra computation. The headline, the colours and the rising silhouette are absorbed first. By the time the axis is inspected, an impression of scale has already formed. This ordering of perception and reading is central to the audit. A chart should not require arithmetic rescue from its own geometry.\n\nThe literature also warns against treating every non-zero axis as identical misconduct. Long and Kay distinguished difference tasks from relative growth tasks in grouped bar charts [7]. Truncation had little effect on judging absolute differences between bars in their experiments [7]. Non-monotonic truncation, however, seriously impaired percentage-change judgements [7]. That distinction maps neatly onto the ice-cream case. The vertical gap between bar tops still represents 49 units correctly at any baseline. What truncation corrupts is the ratio and percentage reading of the bars. A claim about selling 49 more units can survive a zoomed axis. A claim implying that sales multiplied cannot. The audit therefore separates absolute difference, which is preserved, from relative growth, which is not.\n\nAxis range involves a genuine trade-off in some scientific settings. Witt showed that very narrow ranges make effects look large in research graphs [8]. Very wide ranges can make meaningful effects look negligible by comparison [8]. A range related to data spread improved detection and reduced bias in that setting [8]. Those results caution against a mechanical rule for every chart type. They do not rescue truncated bars, because bars carry a specific length encoding. A dot plot or line chart encodes position and can legitimately zoom. A bar encodes length from its base, so moving the base rewrites the quantity. The correct response to a narrow data range is to change the mark, not to amputate the bar.\n\nContext can moderate, but does not abolish, the misleading potential of a truncated axis. Driessen and colleagues found context more influential than a truncated line axis for opinions [9]. Their study concerned line charts, where position rather than length carries the value [9]. Even there, the authors treated truncation as a recognised misleading technique [9]. For bars, the experimental record is less forgiving. Yang and colleagues found the truncation effect in most participants across five studies [1]. Correll and colleagues found that stronger truncation produced stronger judged effects [2]. A shop poster supplies little corrective context beyond a headline celebrating growth. That context points in the same direction as the distortion. It is therefore the least favourable setting for relying on reader scepticism.\n\nSurveys of real-world misleading visualisations show that truncated axes are common rather than exotic. Lo and colleagues coded more than a thousand reported misleading visualisations from the web [10]. Their taxonomy placed axis manipulation among the recurring families of problems [10]. Frequency alone does not prove harm in any single case. It does show that automated defaults and design habits repeatedly produce the pattern. A small business chart is thus part of a much larger statistical literacy problem. Teaching the threshold calculation gives non-specialists a concrete test. Instead of memorising a slogan, they can compute what their baseline does. That computation is short enough to perform before publishing a poster.\n\nRhetorical framing adds a further layer beyond geometry. Hullman and Diakopoulos described how design choices prioritise particular interpretations of narrative visualisations [11]. Axis choice is one such framing device, because it selects the comparison the eye performs [11]. A baseline at 400 frames the month as a contest against 400, not against zero sales. Yet no customer, supplier or tax authority measures the shop against that arbitrary floor. The meaningful reference points are previous sales, costs, capacity and seasonal expectations. None of those references equals the bottom of the plotting area by accident. If a reference line at 400 were commercially meaningful, it should be drawn and labelled as a target. Hiding it inside the axis converts a possible target into a silent distortion.\n\nDecoration cannot compensate for a distorted scale, although it can affect memory. Bateman and colleagues found embellished charts were remembered better without worse comprehension [12]. That result is sometimes used to defend lively commercial graphics. It does not defend incorrect proportions, because the embellished charts retained their data encoding [12]. An ice-cream cone icon above each bar is harmless if the bars remain proportional. The same icon becomes misleading when its height replaces the bar and starts at 400. The audit therefore separates style from scale. Colour, icons and typography may stay playful and memorable. The quantitative geometry must remain honest. This separation gives the shop a practical path to repair without losing visual appeal.\n\nA further theoretical point concerns the difference between a scale and a picture of a scale. In a proportional bar chart, the plotting area is a scaled model of the quantity itself. Doubling the quantity doubles the length, just as doubling a distance doubles its length on a map. Truncation breaks the model while retaining its visual grammar. The bars still look like measured lengths, and readers still treat them as measured lengths. Experiments on graphical perception show that such length judgements are systematic rather than random [4][5]. The reader is therefore not careless, but faithful to a broken model. Blaming the audience for believing bar lengths misses the design fault entirely. The chart promised proportionality and then withdrew it at the axis.\n\nThe idea of a lie factor, comparing the size of an effect in the graphic with its size in the data, captures part of this problem. The exaggeration factor used here is a ratio version of that idea, specialised to two bars. It equals one for a proportional chart and grows as the baseline approaches the smaller value. Unlike a purely verbal warning, it can be printed in a design review beside the chart. A factor of 4.543 is difficult to dismiss as a matter of taste. It states plainly that the visual ratio is more than four and a half times the numerical ratio. Quantifying distortion in this way aligns with the empirical programme on deceptive visualisation [3]. It turns an aesthetic argument into a measurement."
+    },
+    {
+      "title": "Approach",
+      "text": "The method is a deterministic audit of a declared invented composite scenario, not a survey of real shops. The sample consists of four weekly sales totals chosen to represent steady growth. The values are 412, 428, 445 and 461 units, in that order. The published baseline under audit is 400 units. No customer records, prices, flavours or weather variables enter the calculation. This restriction is intentional, because the research question concerns chart geometry alone. A real sales explanation would require data that the scenario does not claim to possess. The protocol therefore compares encodings of the same four numbers. Every conclusion is conditional on those declared inputs and on the formulas stated below.\n\nThe first step defines the true ratio and the true percentage growth. The true ratio divides the final value, 461, by the initial value, 412. The result is 1.1189, corresponding to growth of 11.89 percent. The second step defines the apparent ratio for a general baseline c. That ratio divides 461 minus c by 412 minus c. The third step defines an exaggeration factor as the apparent ratio divided by the true ratio. A factor of one means that length and value agree proportionally. A factor above one means that the chart overstates relative growth. These definitions follow the distortion framing used in deceptive visualisation research [3]. They also keep absolute and relative claims separate, as the task distinction requires [7].\n\nThe selection of candidate baselines follows a transparent set of criteria. The audit evaluates baselines of 0, 200, 300, 350, 363, 380, 400, 405 and 410 units. Zero represents the proportional reference chart. The values 200 and 300 represent mild and moderate zooming. The value 363 is included because it is the exact doubling threshold derived below. The values 380 and 400 represent aggressive zooming near the data minimum. The values 405 and 410 probe the unstable region close to 412. This grid is not a statistical sample and carries no sampling uncertainty. It is a sensitivity sweep across the design space available to the chart maker.\n\nThe threshold analysis inverts the apparent-ratio formula algebraically. For a target apparent ratio k greater than one, the baseline satisfies a linear equation. Solving that equation gives c equal to (k times a minus b) divided by (k minus one). The audit applies this inversion for k equal to 1.5, 2, 3, 5 and 10. Each solution is checked by substituting it back into the length ratio. The derivative analysis then differentiates the apparent ratio with respect to c. The derivative simplifies to (b - a) divided by (a - c) squared. It is evaluated at the same candidate baselines as the ratio itself. Together, thresholds and derivatives describe both level and local instability.\n\nA pixel reconstruction check tests whether the audit could be performed from a printed poster. The procedure assumes a plotting height of 350 pixels for an axis from 400 to 470. That scale gives five pixels per sales unit. The four bar lengths are then 60, 140, 225 and 305 pixels. A measurement error of one pixel corresponds to one fifth of a unit. The analysis asks how such an error affects the recovered apparent ratio. It also asks whether rounding the printed labels could explain the distortion. Label rounding to whole units changes values by less than half a unit. That effect is compared with the 400-unit baseline shift. The comparison prevents a minor rounding issue from being confused with the main geometric fault.\n\nThe final step compares four repair designs against stated criteria. The first repair keeps bars and restores a zero baseline. The second replaces bars with dots on a zoomed position scale. The third indexes sales to 100 in the first week and plots the index. The fourth plots weekly changes as bars starting at zero change. Criteria include proportionality, visibility of the 49-unit increase, and resistance to ratio misreading. The review also considers whether a non-specialist can implement each repair in common spreadsheet software. Evidence from graphical perception research informs the choice between length and position encodings [4][5]. Evidence on framing informs the headline and annotation that should accompany the repair [11].\n\nTwo quality checks guard the arithmetic throughout the audit. The first check recomputes every ratio from the original four totals rather than from rounded intermediate values. Percentages are rounded only at the reporting stage, to two decimal places. The second check verifies each threshold by substitution into the apparent-ratio formula. For example, a baseline of 363 gives lengths of 49 and 98, whose ratio is exactly two. A baseline of 314 gives lengths of 98 and 147, whose ratio is exactly one and a half. These exact integer checks confirm that the inversion formula was applied correctly. They also give readers a hand-checkable example without any software. An audit that cannot be checked by hand invites the same blind trust it criticises."
+    },
+    {
+      "title": "Development and Discussion",
+      "text": "The central result is stark. At the published baseline of 400, the drawn lengths are 12, 28, 45 and 61 scale units. The final bar is therefore 5.0833 times as tall as the first bar. The true final-to-initial sales ratio is only 1.1189. Dividing the apparent ratio by the true ratio gives an exaggeration factor of 4.543. In percentage language, the chart shows length growth of 408.33 percent. The sales themselves grew by 11.89 percent. The evidence shows a visual claim roughly thirty-four times larger in percentage terms. That last comparison must be read carefully, because percentages of different bases are being contrasted. Even with that caution, no reasonable headline could describe both numbers as the same growth.\n\nThe week-to-week pattern is distorted as well as the overall ratio. True growth rates are 3.88 percent, 3.97 percent and 3.60 percent. The underlying month is therefore steady, with no dramatic acceleration or collapse. Apparent length growth rates are 133.33 percent, 60.71 percent and 35.56 percent. The chart invents a spectacular second week followed by rapid cooling. A manager reading lengths might credit a promotion in week two that never happened. The same manager might then worry that momentum faded by week four. Both decisions would respond to geometry rather than to customers. This finding demonstrates that truncation distorts the shape of change, not only its total. A single correction factor for the whole chart cannot restore the weekly story.\n\nThe sensitivity sweep shows how quickly the distortion escalates. At a baseline of zero, the apparent ratio equals the true ratio, 1.1189. At a baseline of 200, the apparent ratio rises to 1.2311. At a baseline of 300, it reaches 1.4375. At a baseline of 350, it reaches 1.7903. None of those baselines is close to the data minimum in an obvious visual sense. Yet each already overstates relative growth materially. The exaggeration factor at 300 is 1.2847, or about twenty-eight percent too much ratio. A designer who merely crops half the empty space has already changed the claim. The result refutes the intuition that only extreme truncation matters.\n\nThresholds make the danger concrete in ordinary language. An apparent ratio of 1.5 occurs at a baseline of exactly 314 units. An apparent doubling occurs at a baseline of exactly 363 units. An apparent tripling occurs at a baseline of 387.5 units. An apparent fivefold ratio occurs at a baseline of 399.75 units. The published baseline of 400 therefore sits just beyond the fivefold threshold. An apparent tenfold ratio requires a baseline of about 406.56 units. These thresholds are uncomfortably close to values a spreadsheet might choose automatically. A default axis beginning at 400 is not a freak accident. It is a round number near the data, and round numbers invite selection.\n\nThe doubling threshold deserves special attention because doubling is a common verbal claim. With initial sales of 412 and final sales of 461, any baseline above 363 makes the last bar more than twice the first. The shop could then print bars that visually support a doubling headline. The headline would remain numerically false, since sales rose by less than twelve percent. Conversely, a baseline below 363 keeps the visual ratio below two. That does not make the chart honest, because ratios between 1.1189 and 2 still exaggerate. The threshold is a warning line, not a safe harbour. It marks where exaggeration becomes a familiar false claim. Auditors should report both the exaggeration factor and the nearest verbal threshold crossed.\n\nDerivative analysis explains why the region near the minimum is so treacherous. The derivative of the apparent ratio with respect to the baseline is 49 divided by (412 - c) squared. At a zero baseline, the derivative is only 0.00029 ratio units per baseline unit. At a baseline of 300, it is 0.00391. At a baseline of 363, it is 0.02041. At the published baseline of 400, it jumps to 0.34028. At a baseline of 405, it reaches exactly 1.0. At a baseline of 410, it reaches 12.25. The same one-unit design adjustment therefore has wildly different consequences depending on location. Near the minimum, axis editing becomes claim editing.\n\nThis instability also affects collaboration and version control in a small business. One employee may export a chart with an axis starting at 400. Another may tighten the axis to 405 to remove white space before printing. The apparent ratio then rises from 5.0833 to exactly 8.0. No sales figure has changed, and no one intended to deceive. A third version starting at 410 produces an apparent ratio of 25.5. The poster now suggests a twenty-fivefold explosion from a twelve percent increase. Each edit looks like harmless layout tightening in isolation. The derivative shows that layout tightening near the minimum is not harmless. Design review should therefore treat baseline changes as data changes requiring approval.\n\nPixel reconstruction confirms that the distortion is detectable from the artefact itself. With five pixels per unit, the bar heights are 60, 140, 225 and 305 pixels. Their ratio, 305 divided by 60, equals the apparent ratio of 5.0833. A one-pixel measurement error in the shortest bar changes that ratio noticeably. If the first bar is measured as 61 pixels, the ratio falls to exactly 5.0. If it is measured as 59 pixels, the ratio rises to about 5.169. The uncertainty is real but small compared with the gap from the true ratio. Even a crude ruler measurement on paper exposes the problem. An auditor does not need the original spreadsheet to reject the visual claim.\n\nRounding is not an alternative explanation for the distortion. Suppose each weekly total was rounded to the nearest unit before plotting. The true initial value then lies between 411.5 and 412.5 units. The true final value lies between 460.5 and 461.5 units. The true ratio remains between about 1.116 and 1.122 under those bounds. The apparent ratio at a baseline of 400 remains near five under the same bounds. Rounding moves the second decimal place, while truncation moves the integer part. This comparison matters because data discussions often stall on minor precision issues. The audit assigns responsibility in proportion to magnitude. Baseline choice is the first-order fault; rounding is a third-order detail.\n\nAbsolute difference is the one quantity the truncated chart preserves. The gap between the tops of the first and last bars represents 49 units at any baseline. A reader who reads both labels and subtracts obtains the correct increase. Long and Kay found that difference judgements were comparatively robust to truncation [7]. That robustness explains why some designers defend zoomed bars. They imagine a reader comparing bar tops against the axis. Many readers instead compare bar lengths against each other, especially in a poster. The experimental truncation effect shows that the length comparison dominates judgement [1][2]. A design that is correct only under the less natural reading is not adequately correct. It privileges the designer's intended task over the audience's actual task.\n\nThe first repair, restoring a zero baseline, is the simplest and most faithful bar chart. Bar lengths then stand in exactly the same ratios as sales values. The final bar is 11.89 percent taller than the first, matching the numerical growth. The visual difference is modest because the real difference is modest. That modesty is information, not a design failure. A headline can still celebrate four consecutive weeks of growth. An annotation can state the increase of 49 units and 11.89 percent. Colour can highlight the final bar without changing its length. The chart becomes less dramatic and more trustworthy at the same time.\n\nThe second repair replaces bars with dots when a zoomed view is genuinely useful. Dots encode position along a common scale, the most accurate elementary task in the classic ordering [4]. A dot plot may therefore use an axis from 400 to 470 without implying length ratios. The axis limits and tick labels must remain clearly visible. A faint reference line at the first week's value can aid comparison. This design shows the steady climb more clearly than zero-based bars. It also avoids the vanishing-first-bar singularity entirely. The key is that no filled length stretches from the baseline to each dot. Once filled bars return, the zero-baseline requirement returns with them.\n\nThe third repair indexes the series to 100 in the first week. The indexed values are 100, 103.88, 108.01 and 111.89. A line or dot chart of the index communicates percentage growth directly. Its axis may start near 95 if position encoding and clear labels are used. Bars of the index would still require a zero baseline to preserve length ratios. Indexing also helps when comparing the shop with a competitor of different size. It does not help readers who need absolute unit sales for staffing or stock. The audit therefore recommends printing the original totals beside the index. Relative and absolute information should travel together rather than compete.\n\nThe fourth repair plots weekly changes instead of weekly levels. The changes are 16, 17 and 16 units, drawn as bars from zero change. Those bars are nearly equal, which is exactly the operational story of the month. A cumulative annotation can add that the total increase was 49 units. This design answers the manager's question about momentum without exaggerating levels. It also exposes how unremarkable the second week really was. If a future week showed a change of 60 units, its bar would legitimately dominate. Change charts thus reserve drama for genuinely dramatic movements. They are especially suitable for internal dashboards and staff noticeboards.\n\nA practical pre-publication checklist follows from the analysis. First, identify whether the mark encodes length, position, area or angle. Second, if length encodes value, verify that the axis begins at zero. Third, compute the apparent ratio of the longest to the shortest bar. Fourth, compare it with the ratio of the corresponding values. Fifth, check whether any verbal claim in the headline matches the value ratio. Sixth, record the baseline in the chart file so later edits are visible. This checklist operationalises the taxonomy of axis problems found in real misleading charts [10]. It also respects the framing responsibility described in visualisation rhetoric research [11]. A chart that passes the checklist may still be ugly, but it will not multiply growth by geometry.\n\nThe comparison with a line chart clarifies which part of the fault belongs to bars specifically. If the same four totals were plotted as points joined by a line on an axis from 400 to 470, the slope would look steep. That steepness would still require honest labelling, because slope depends on aspect ratio as well as data. Yet no length from a baseline would invite a ratio reading. Driessen and colleagues studied exactly that line-chart setting and found context influential [9]. The bar setting is stricter, because the filled rectangle asserts a magnitude from its base. Changing the mark therefore changes the contract with the reader. Designers who want the zoom must accept the mark that permits it. Keeping the bars while borrowing the zoom of a line chart mixes two contracts.\n\nSensitivity to the starting week provides another check on robustness. If the audit compared the second week, 428 units, with the fourth week, 461 units, true growth would be 7.71 percent. At a baseline of 400, the drawn lengths would be 28 and 61, an apparent ratio of 2.1786. The exaggeration factor would still be about 2.02. Even discarding the shortest bar does not rescue the chart. If the audit compared only the last two weeks, true growth would be 3.60 percent. The drawn lengths of 45 and 61 would give an apparent ratio of 1.3556. Every adjacent comparison inherits the same geometric inflation. The fault is therefore a property of the axis, not of one unlucky pair of bars.\n\nOne objection deserves a direct answer, because it is the defence most often offered for zoomed bars. The objection says that a zero baseline wastes most of the plotting area on empty space. In the declared case, bars from zero would indeed occupy a narrow band near the top of the axis. The differences between them would look small at a glance. That visual smallness, however, is the truthful representation of an 11.89 percent increase. Empty space below 400 units is not wasted; it is the scale that makes the lengths mean what they appear to mean. If the differences need emphasis, annotation, colour and a change chart can supply it honestly. Cropping the axis to save space spends the reader's trust to buy drama. The audit's position is that the exchange rate, an exaggeration factor of 4.543, is far too high. A chart may be compact or proportional, and good design usually achieves both. It may not quietly sacrifice proportionality and keep the visual authority of bars."
+    },
+    {
+      "title": "Conclusion",
+      "text": "The declared ice-cream sales rose from 412 to 461 units, an increase of 11.89 percent. A bar chart starting at 400 nevertheless makes the final bar 5.0833 times as tall as the first. The exaggeration factor is 4.543, and the doubling threshold was crossed already at a baseline of 363. Derivative analysis shows why baselines near the minimum are unstable design choices. At a baseline of 400, each additional baseline unit raises the apparent ratio by about 0.34. These results confirm the experimental warning that truncated bars persistently inflate perceived differences [1][2]. They also give that warning a computable threshold for everyday chart makers.\n\nThe novel framework proposed here is simple enough for a classroom, a shop office or a newsroom. Treat the baseline as a parameter, compute the apparent ratio, invert it for verbal thresholds, and inspect its derivative. If bars encode value by length, keep the baseline at zero. If a zoomed view is needed, switch to dots, an index or a change chart. That contribution preserves the legitimate desire to show steady growth. It refuses only the accidental invention of explosive growth. A twelve percent increase is a good month for a small shop. It does not need to borrow the silhouette of a fivefold triumph.\n\nFor the shop itself, the honest chart is also the better advertisement. Four weeks of steady growth, totalling 49 extra units, suggest reliability rather than a one-week fad. Suppliers, staff and returning customers all benefit from that steadier story. A fivefold silhouette might win a glance, but it invites a correction that damages trust. The mathematics in this audit shows that honesty costs only a baseline. Set it to zero for bars, or change the mark for a zoomed view. Either choice lets the real increase speak at its real size."
+    }
+  ],
+  "slug": "ice-cream-sales-baseline-threshold-doubling-derivative-audit-mathematics",
+  "tables": [
+    {
+      "caption": "Declared invented weekly sales and drawn bar lengths at the published baseline of 400 units.",
+      "rows": [
+        [
+          "Week",
+          "Sales (units)",
+          "True weekly growth",
+          "Drawn length above 400",
+          "Apparent length growth"
+        ],
+        [
+          "1",
+          "412",
+          "-",
+          "12",
+          "-"
+        ],
+        [
+          "2",
+          "428",
+          "3.88%",
+          "28",
+          "133.33%"
+        ],
+        [
+          "3",
+          "445",
+          "3.97%",
+          "45",
+          "60.71%"
+        ],
+        [
+          "4",
+          "461",
+          "3.60%",
+          "61",
+          "35.56%"
+        ],
+        [
+          "Overall",
+          "412 to 461",
+          "11.89%",
+          "12 to 61",
+          "408.33%"
+        ]
+      ],
+      "source": "Declared invented composite scenario stated in this article; exact recomputation from the stated values."
+    },
+    {
+      "caption": "Sensitivity of the apparent final-to-first bar ratio to the axis baseline.",
+      "rows": [
+        [
+          "Baseline c",
+          "First length",
+          "Final length",
+          "Apparent ratio",
+          "Exaggeration factor",
+          "Derivative dR/dc"
+        ],
+        [
+          "0",
+          "412",
+          "461",
+          "1.1189",
+          "1.0000",
+          "0.00029"
+        ],
+        [
+          "200",
+          "212",
+          "261",
+          "1.2311",
+          "1.1003",
+          "0.00109"
+        ],
+        [
+          "300",
+          "112",
+          "161",
+          "1.4375",
+          "1.2847",
+          "0.00391"
+        ],
+        [
+          "350",
+          "62",
+          "111",
+          "1.7903",
+          "1.6000",
+          "0.01275"
+        ],
+        [
+          "363",
+          "49",
+          "98",
+          "2.0000",
+          "1.7874",
+          "0.02041"
+        ],
+        [
+          "380",
+          "32",
+          "81",
+          "2.5312",
+          "2.2622",
+          "0.04785"
+        ],
+        [
+          "400",
+          "12",
+          "61",
+          "5.0833",
+          "4.5430",
+          "0.34028"
+        ],
+        [
+          "405",
+          "7",
+          "56",
+          "8.0000",
+          "7.1497",
+          "1.00000"
+        ],
+        [
+          "410",
+          "2",
+          "51",
+          "25.5000",
+          "22.7896",
+          "12.25000"
+        ]
+      ],
+      "source": "Declared invented composite scenario stated in this article; exact recomputation with the apparent-ratio and derivative formulas."
+    },
+    {
+      "caption": "Baseline thresholds at which familiar verbal ratio claims become visually true, and repair options.",
+      "rows": [
+        [
+          "Target apparent ratio k",
+          "Threshold baseline c(k)",
+          "Status at published baseline 400"
+        ],
+        [
+          "1.5",
+          "314.00",
+          "crossed"
+        ],
+        [
+          "2 (doubling)",
+          "363.00",
+          "crossed"
+        ],
+        [
+          "3 (tripling)",
+          "387.50",
+          "crossed"
+        ],
+        [
+          "5 (fivefold)",
+          "399.75",
+          "crossed"
+        ],
+        [
+          "10 (tenfold)",
+          "406.56",
+          "not crossed"
+        ],
+        [
+          "Repair: zero-based bars",
+          "baseline 0",
+          "length ratio equals value ratio"
+        ],
+        [
+          "Repair: dot plot",
+          "zoomed position scale allowed",
+          "no length ratio implied"
+        ],
+        [
+          "Repair: indexed series",
+          "100, 103.88, 108.01, 111.89",
+          "percentage growth explicit"
+        ],
+        [
+          "Repair: change bars",
+          "16, 17, 16 units from zero",
+          "momentum shown honestly"
+        ]
+      ],
+      "source": "Declared invented composite scenario stated in this article; exact threshold inversion and design comparison stated in the text."
+    }
+  ],
+  "title": "Five Times Taller, Twelve Percent Higher: Baseline Thresholds and Derivative Sensitivity in an Ice-Cream Shop Sales Chart"
+}
