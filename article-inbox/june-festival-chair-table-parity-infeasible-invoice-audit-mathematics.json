@@ -1,0 +1,347 @@
+{
+  "abstract": "Objective: this article audits an invented June festival rental invoice that cannot describe whole chairs and tables. Method: a declared invented composite scenario states eighty-six rented items, chairs at four currency units, tables at ten currency units, and an invoice total of 431 currency units. The simultaneous equations are solved over the reals, then tested modulo two and modulo six, against bounds, seating ratios and controlled corrections to the total, the item count and an added fee. Result: the real solution is 71.5 chairs and 14.5 tables. No integer solution exists, because every rental total from prices four and ten is even, while 431 is odd. The nearest feasible totals are 428, giving seventy-two chairs and fourteen tables, and 434, giving seventy-one chairs and fifteen tables. Changing the item count alone can never repair the parity failure. Conclusion: an impossible invoice should be diagnosed by congruence before rounding, and repaired by the smallest explained correction rather than by silently rounding half a chair.",
+  "article_type": "theoretical",
+  "author": "Paulo Sérgio de Andrade",
+  "bncc": "EM13MAT301",
+  "classification": [
+    "Mathematics"
+  ],
+  "declarations": {
+    "ai_use": "AI assistance was used in drafting and checking this article; the author reviewed the content and takes responsibility for it.",
+    "author_contributions": "The author conceived the analysis, performed all calculations, wrote the article and approved the final version.",
+    "conflict_of_interest": "The author declares no conflict of interest.",
+    "data_availability": "All invented composite inputs, tables, equations and recomputations are stated in full in the article; cited sources are publicly available.",
+    "ethics": "No human participants, animals or personal data were involved; the festival, committee, supplier, chairs, tables and invoice are a declared invented composite scenario created for this analysis, and no real person or organisation is described.",
+    "funding": "No external funding was received for this article.",
+    "license": "This article is published under the CC BY 4.0 license."
+  },
+  "discipline": "Mathematics",
+  "equations": [
+    "count equation: c + t = 86",
+    "money equation: 4c + 10t = 431",
+    "real solution: c = (860 - 431)/6 = 71.5 and t = (431 - 344)/6 = 14.5",
+    "parity obstruction: 4c + 10t is even for all integers c and t, but 431 is odd",
+    "gcd criterion: gcd(4, 10) = 2 does not divide 431, so no integer solution exists",
+    "feasible totals: S = 860 - 6c, so S is congruent to 2 modulo 6; 431 is congruent to 5 modulo 6",
+    "nearest feasible totals: 428 = 4(72) + 10(14) and 434 = 4(71) + 10(15)",
+    "sensitivity: dc/dS = -1/6 and dt/dS = 1/6, so six extra units swap one chair for one table",
+    "general condition: S congruent to qN modulo (q - p), with pN <= S <= qN",
+    "discrepancy size: 3/431 = 0.00696, about 0.70 percent of the stated total"
+  ],
+  "journal": "Dragonfly Journal of Mathematics",
+  "keywords": [
+    "simultaneous linear equations",
+    "linear Diophantine equation",
+    "parity",
+    "integer feasibility",
+    "modular arithmetic",
+    "invoice audit"
+  ],
+  "language": "en",
+  "orcid": "0009-0007-6299-2008",
+  "published_at": "2026-12-30T09:22:19Z",
+  "references": [
+    {
+      "authors": "Mudavanhu, Young; Chagwiza, Conilius Jaison; Mashungu, Andrew",
+      "database": "crossref",
+      "doi": "10.33902/ijods.202318622",
+      "source": "International Journal of Didactical Studies",
+      "source_site": "https://doi.org/",
+      "title": "Ordinary-level learners' errors in solving simultaneous linear equations at a Zimbabwean secondary school",
+      "url": "https://doi.org/10.33902/ijods.202318622",
+      "year": 2023
+    },
+    {
+      "authors": "Dudley, Underwood",
+      "database": "crossref",
+      "doi": "10.5948/UPO9780883859186.004",
+      "source": "A Guide to Elementary Number Theory",
+      "source_site": "https://doi.org/",
+      "title": "Linear Diophantine Equations",
+      "url": "https://doi.org/10.5948/UPO9780883859186.004",
+      "year": 2009
+    },
+    {
+      "authors": "Caprara, Alberto; Fischetti, Matteo",
+      "database": "springer",
+      "doi": "10.1007/BF02592196",
+      "source": "Mathematical Programming",
+      "source_site": "https://doi.org/",
+      "title": "{0, 1/2}-Chvátal-Gomory cuts",
+      "url": "https://doi.org/10.1007/BF02592196",
+      "year": 1996
+    },
+    {
+      "authors": "Gomory, Ralph E.",
+      "database": "crossref",
+      "doi": "10.1090/S0002-9904-1958-10224-4",
+      "source": "Bulletin of the American Mathematical Society",
+      "source_site": "https://doi.org/",
+      "title": "Outline of an algorithm for integer solutions to linear programs",
+      "url": "https://doi.org/10.1090/S0002-9904-1958-10224-4",
+      "year": 1958
+    },
+    {
+      "authors": "Chvátal, Vašek",
+      "database": "elsevier",
+      "doi": "10.1016/0012-365X(73)90167-2",
+      "source": "Discrete Mathematics",
+      "source_site": "https://doi.org/",
+      "title": "Edmonds polytopes and a hierarchy of combinatorial problems",
+      "url": "https://doi.org/10.1016/0012-365X(73)90167-2",
+      "year": 1973
+    },
+    {
+      "authors": "Williams, H. Paul",
+      "database": "elsevier",
+      "doi": "10.1016/0166-218X(83)90024-0",
+      "source": "Discrete Applied Mathematics",
+      "source_site": "https://doi.org/",
+      "title": "A characterisation of all feasible solutions to an integer program",
+      "url": "https://doi.org/10.1016/0166-218X(83)90024-0",
+      "year": 1983
+    },
+    {
+      "authors": "Lenstra, Hendrik W.",
+      "database": "crossref",
+      "doi": "10.1287/moor.8.4.538",
+      "source": "Mathematics of Operations Research",
+      "source_site": "https://doi.org/",
+      "title": "Integer programming with a fixed number of variables",
+      "url": "https://doi.org/10.1287/moor.8.4.538",
+      "year": 1983
+    },
+    {
+      "authors": "Aardal, Karen; Hurkens, Cor A. J.; Lenstra, Arjen K.",
+      "database": "crossref",
+      "doi": "10.1287/moor.25.3.427.12219",
+      "source": "Mathematics of Operations Research",
+      "source_site": "https://doi.org/",
+      "title": "Solving a system of linear diophantine equations with lower and upper bounds on the variables",
+      "url": "https://doi.org/10.1287/moor.25.3.427.12219",
+      "year": 2000
+    },
+    {
+      "authors": "Cook, William J.; Hartmann, Mark; Kannan, Ravi; McDiarmid, Colin",
+      "database": "springer",
+      "doi": "10.1007/BF01191202",
+      "source": "Combinatorica",
+      "source_site": "https://doi.org/",
+      "title": "On integer points in polyhedra",
+      "url": "https://doi.org/10.1007/BF01191202",
+      "year": 1992
+    },
+    {
+      "authors": "Kannan, Ravi",
+      "database": "springer",
+      "doi": "10.1007/BF01204720",
+      "source": "Combinatorica",
+      "source_site": "https://doi.org/",
+      "title": "Lattice translates of a polytope and the Frobenius problem",
+      "url": "https://doi.org/10.1007/BF01204720",
+      "year": 1992
+    },
+    {
+      "authors": "Armentano, Diego",
+      "database": "elsevier",
+      "doi": "10.1016/j.jco.2010.01.003",
+      "source": "Journal of Complexity",
+      "source_site": "https://doi.org/",
+      "title": "Stochastic perturbations and smooth condition numbers",
+      "url": "https://doi.org/10.1016/j.jco.2010.01.003",
+      "year": 2010
+    },
+    {
+      "authors": "Aliev, Iskander; Averkov, Gennadiy; De Loera, Jesús A.; Oertel, Timm",
+      "database": "springer",
+      "doi": "10.1007/s10107-021-01657-8",
+      "source": "Mathematical Programming",
+      "source_site": "https://doi.org/",
+      "title": "Sparse representation of vectors in lattices and semigroups",
+      "url": "https://doi.org/10.1007/s10107-021-01657-8",
+      "year": 2022
+    }
+  ],
+  "sections": [
+    {
+      "title": "Introduction",
+      "text": "A festival committee can rent half a hall, but not half a chair. That plain sentence is the whole problem of this article. A declared invented composite scenario describes a June festival rental. The invoice states eighty-six items in total. Chairs cost four currency units each, and tables cost ten currency units each. The invoice total is 431 currency units. No real committee, supplier, festival or invoice is described. Every number was invented so that the arithmetic can be checked exactly.\n\nThe usual school method begins with two unknowns. Let c be the number of chairs and t be the number of tables. The item count gives c plus t equals eighty-six. The money gives four c plus ten t equals 431. Solving those simultaneous equations is easy. Substitution gives 71.5 chairs and 14.5 tables. The algebra has produced a perfectly good pair of real numbers. It has not produced a possible rental. Chairs and tables arrive whole, and they are returned whole.\n\nMany learners meet simultaneous equations as a purely procedural topic. Research on ordinary level learners found repeated procedural errors with substitution, elimination and matrix methods [1]. Those errors matter, but they are not the deepest issue here. A learner can perform every step correctly and still accept an impossible answer. The missing step is a feasibility check after the solving step. Whole objects impose integer constraints that the two equations alone do not state. This article makes that hidden constraint visible and auditable.\n\nThe first clue is parity, the distinction between even and odd. Four times any whole number of chairs is even. Ten times any whole number of tables is also even. Their sum must therefore be even. The stated total, 431, is odd. No search through possible chair counts can change that fact. The invoice is impossible before any detailed solving begins. Elementary number theory treats such restrictions through linear Diophantine equations [2]. The word Diophantine simply signals that integer solutions are required.\n\nParity is only the coarsest obstruction in the scenario. A sharper test uses modulo six, because the price gap is six units. Replacing one chair by one table, while keeping eighty-six items, raises the total by six. Feasible totals therefore jump in steps of six, not steps of one. The nearest feasible totals to 431 are 428 and 434. Each is three units away. The half chair and half table sit exactly between two genuine rentals. That midpoint position is informative, not merely embarrassing.\n\nThe contribution of this article is a small new framework for invoice repair. It separates solving, feasibility testing and correction into distinct steps. First, solve the simultaneous equations over the real numbers. Second, test the result against parity, modulo, bounds and practical ratios. Third, enumerate the smallest corrections that restore feasibility. Fourth, ask what real-world story each correction would imply. A correction might be a mistyped total, an added delivery fee or a discount. Mathematics can rank corrections by size, but it cannot choose their story alone.\n\nThree questions organise the audit. Why exactly is the stated invoice impossible? Which nearby invoices are possible, and what rentals do they describe? Which kinds of error could explain the impossibility, and which kinds cannot? The third question is the most useful for a committee. It prevents wasted effort on explanations that arithmetic already rules out. For example, miscounting the items by one cannot fix an odd total. Even prices always produce an even rental sum, whatever the item count.\n\nThe scenario also has a classroom purpose beyond festival bookkeeping. Simultaneous equations in everyday life usually concern whole tickets, animals, vehicles or pieces of furniture. Textbooks often choose numbers that yield tidy integer answers. That tidiness can hide the modelling assumption behind the equations. An impossible invoice exposes the assumption in a memorable way. Students must decide whether the equations, the data or the interpretation is wrong. That decision is mathematical modelling, not just equation solving.\n\nA warning about rounding belongs at the start. Rounding 71.5 chairs up to seventy-two and 14.5 tables down to fourteen gives eighty-six items. That rounded rental costs 428 units, not 431. Rounding the other way gives seventy-one chairs and fifteen tables. That rental costs 434 units. Either rounding silently changes the money by three units. A committee that rounds without comment has altered the invoice. The audit instead names the three-unit discrepancy and investigates it.\n\nAn invoice is also a small piece of institutional memory. Months later, nobody may remember how many chairs were stacked in the hall. The paper record, however, will still state eighty-six items and 431 units. If that record is impossible, every later summary built on it inherits the error. A treasurer might divide the total by eighty-six and report an average item cost. That average, about 5.01 units, looks harmless and precise. It quietly assumes that the underlying mix existed. Auditing the mix protects every statistic computed downstream.\n\nThere is an analogy with parity checks in error detection. A single parity bit can reveal that a transmitted message was corrupted. It cannot, by itself, say which bit flipped. Likewise, the odd total reveals that something in the invoice is wrong. It cannot say whether the total, a price or an extra charge is responsible. The modulo six test narrows the possibilities further, much like a stronger checksum. Error detection first, error location second, and correction last is the right order. Committees often reverse that order and start by adjusting numbers."
+    },
+    {
+      "title": "Theoretical Background",
+      "text": "A linear Diophantine equation has integer coefficients and requires integer solutions. The classical criterion uses the greatest common divisor of the coefficients [2]. For an equation a x plus b y equals s, integer solutions exist only when the gcd of a and b divides s. Here the money equation is four c plus ten t equals 431. The gcd of four and ten is two. Two does not divide 431, so no integer pair can satisfy the money equation. That conclusion holds even before the item count is imposed. It is stronger than a statement about this particular festival.\n\nParity is the gcd criterion seen through modulo two. Reducing four c plus ten t modulo two gives zero. Reducing 431 modulo two gives one. A congruence that demands zero equals one has no solution. Half-integer cutting planes in integer programming exploit exactly this kind of parity reasoning [3]. Caprara and Fischetti studied Chvátal-Gomory cuts with multipliers zero and one half [3]. Their setting is far more general than one invoice. The shared idea is that fractional multipliers can expose integer restrictions invisible to ordinary solving.\n\nInteger programming begins where continuous solving stops being enough. Gomory outlined a finite cutting-plane algorithm for integer solutions to linear programs in 1958 [4]. The method adds constraints that cut away fractional solutions while preserving integer ones [4]. Chvátal later organised such rounding arguments into a hierarchy of combinatorial problems [5]. In the present miniature case, no algorithm is needed. One parity cut already separates the fractional point from every feasible rental. The example is a doorway into that larger theory, not a substitute for it.\n\nFeasibility can also be characterised without optimisation. Williams showed how feasible solutions of an integer program can be reduced to a Diophantine equation with congruences [6]. That result matches the structure of the invoice audit. The count equation and money equation determine a single real point. Congruences then decide whether that point can be an integer point. Bounds and ratios decide whether an integer point is practically acceptable. Each layer answers a different question, and none should be skipped silently.\n\nDimension matters for how hard integer feasibility can become. Lenstra proved that integer programming with a fixed number of variables is polynomially solvable [7]. Two variables, as here, sit at the easiest end of that landscape. Aardal, Hurkens and Lenstra developed algorithms for Diophantine systems with lower and upper bounds on variables [8]. Their work underlines that bounds are part of feasibility, not decoration. A negative chair count would be integer, but it would not be a rental. Nonnegativity must therefore be stated alongside integrality.\n\nGeometry gives a second language for the same facts. The count equation is a line in the chair-table plane. The money equation is another line with a different slope. Their intersection is the fractional point with coordinates 71.5 and 14.5. Feasible rentals are lattice points, meaning points with integer coordinates. Cook and colleagues studied integer points in polyhedra as a central object [9]. Here the relevant integer points lie on the count line segment between zero and eighty-six items. The money line passes exactly between two neighbouring lattice points on that segment.\n\nNonnegative integer combinations form a third viewpoint. Kannan studied the Frobenius problem, which asks which totals can be formed from given denominations [10]. With denominations four and ten, every attainable total is even. Large even totals are attainable in many ways, but odd totals never are. The item count adds a second restriction that selects one combination. Without the count, a total of 428 could be formed in several ways. With eighty-six items fixed, only seventy-two chairs and fourteen tables work. Two restrictions together are much sharper than either alone.\n\nSensitivity theory asks how solutions move when inputs move. Condition numbers measure worst-case sensitivity of outputs to perturbations of inputs [11]. Armentano developed smooth condition numbers for stochastic perturbations in a general framework [11]. The invoice system is tiny, so its sensitivity can be computed exactly. Each extra currency unit in the total moves the chair count by one sixth. That small derivative might suggest that errors are harmless. Integrality reverses the impression, because one unit can destroy feasibility completely. Small numerical change and large logical change can coexist.\n\nSparse and structured integer solutions provide a final theoretical lens. Aliev and colleagues studied sparsity in solutions of linear Diophantine systems and integer programs [12]. Their question concerns how many entries of a solution must be nonzero. The festival problem has the opposite flavour, since both entries should be large and positive. Yet the shared lesson is that solution structure matters beyond existence. A repair that sets one variable to zero would be sparse but absurd. Practical structure, such as chairs per table, must guide the choice among repairs.\n\nThe price gap controls the modular structure of feasible totals. Suppose chairs cost p and tables cost q, with q greater than p. With N items fixed, the total is q N minus (q minus p) c. As c runs over integers, totals form an arithmetic progression with step q minus p. Feasibility therefore requires the total to match q N modulo the price gap. In the scenario, q N is 860 and the gap is six. Feasible totals are congruent to two modulo six. The stated 431 is congruent to five modulo six, exactly halfway between classes.\n\nBounds complete the characterisation of feasible totals. The cheapest rental of eighty-six items is eighty-six chairs, costing 344 units. The dearest is eighty-six tables, costing 860 units. Between those extremes there are 517 integer totals. Only eighty-seven of them are feasible, one for each chair count from zero to eighty-six. That is about 16.83 percent of the integer totals in the range. Most totals in the range are impossible, even though the range looks generous. A plausible-looking total is therefore weak evidence of a correct invoice.\n\nRatios add a practical layer that pure feasibility cannot supply. A festival table normally needs several chairs around it. The scenario will use a stated planning rule of at least five chairs per table. That rule is an invented operational assumption, not a mathematical theorem. It will discriminate between the two nearest repairs. Seventy-two chairs with fourteen tables gives about 5.14 chairs per table. Seventy-one chairs with fifteen tables gives about 4.73 chairs per table. Only the first repair satisfies the planning rule.\n\nThe determinant of the system has a direct economic meaning here. It equals the price gap, ten minus four, which is six. A large price gap makes the two equations strongly independent. A small price gap would make chairs and tables hard to distinguish by cost. If both prices were equal, money would reveal nothing about the mix at all. The count equation would then be the only information about composition. Determinant size therefore measures how informative the total is. In this scenario the gap of six is large enough to pin down the mix. It is also exactly the step size between feasible totals.\n\nDigit transposition deserves a theoretical mention, because invoices are typed by people. Swapping two digits of a number changes it by a multiple of nine. The stated total 431 differs from the nearest feasible totals by three. Three is not a multiple of nine, so a pure transposition cannot explain it. A single mistyped digit, however, can change a total by three. Changing 428 into 431 alters only the final digit. That observation supports the typo version of the 428 repair. Number theory thus discriminates even among clerical error stories.\n\nPercentage charges behave differently from flat fees. A tax or service percentage applied to 428 would rarely give a whole number. Three units on 428 is about 0.70 percent, an unusual rate. A flat three-unit delivery fee is more plausible as a stated charge. Conversely, a percentage discount on 434 would also need an odd rate. The audit cannot rule out percentage stories, but it can price them. Any proposed percentage must reproduce 431 exactly after rounding rules are stated. Unstated rounding is another place where invoices hide inconsistency."
+    },
+    {
+      "title": "Approach",
+      "text": "The method is a deterministic audit of the declared invented composite scenario. The data source is the scenario statement itself, with no external records. The sample, in audit language, is a single invoice with eighty-six items. Chairs cost four currency units and tables cost ten currency units. The stated total is 431 currency units. A planning rule requires at least five chairs per table. Every quantity is exact, and no statistical estimation is involved. The analysis is therefore a sequence of proofs and enumerations, not a survey.\n\nThe first step solves the simultaneous equations over the real numbers. Substitution and elimination are both applied as a cross-check. The determinant of the coefficient matrix is also computed. A nonzero determinant guarantees exactly one real solution. That solution is then inspected for integrality, nonnegativity and ratio compliance. Learner research shows that procedural success does not guarantee interpretation [1]. The protocol therefore forbids reporting the real solution as the rental. It is reported only as the fractional point that needs explanation.\n\nThe second step applies congruence tests in order of increasing sharpness. The parity test reduces the money equation modulo two. The gcd test formalises that reduction using the criterion for Diophantine equations [2]. The modulo six test then uses the price gap and the fixed item count. Each test either rules out the invoice or restricts the possible repairs. Half-integer cut reasoning supports treating parity as a genuine constraint [3]. No test is treated as a rounding instruction. A failed congruence is a proof of impossibility, not an invitation to adjust quietly.\n\nThe third step enumerates feasible rentals near the fractional point. Chair counts near 71.5 are listed with their matching table counts. Each pair is priced exactly and compared with 431. The selection criteria for a repair are stated in advance. A repair must keep whole nonnegative items. It should change the stated data as little as possible. It should also respect the five chairs per table planning rule. Bounds on variables are part of feasibility in the Diophantine literature [8]. The enumeration respects those bounds explicitly.\n\nThe fourth step perturbs one input at a time. The total is moved by one, three and six currency units in each direction. The item count is moved down and up by one. An added fee and a discount are tested as alternative explanations. A changed chair price is also tested. For each perturbation, the real solution and its integrality are recomputed. This sensitivity analysis separates explanations that arithmetic permits from those it forbids. Condition number ideas motivate measuring how input changes move the solution [11].\n\nThe fifth step generalises from the numbers to the price structure. Prices p and q, item count N and total S are treated symbolically. The audit derives formulas for c and t in terms of those quantities. It states the exact congruence condition for feasibility. It also derives the derivative of each count with respect to the total. Generalisation prevents the lesson from depending on one festival. Any two-price rental, ticket sale or mixture problem has the same skeleton. The review compares the general condition with the numerical case at each stage.\n\nTwo quality checks guard the arithmetic throughout. First, every proposed rental is substituted back into both equations. Item counts and money totals must match exactly before any interpretation. Second, the two solution methods, substitution and determinant formulas, must agree. Percentages are computed from unrounded values and reported to two decimal places. Ratios are likewise computed exactly before rounding. A reader needs only integer arithmetic and modular reduction to verify the audit. That hand-checkability is deliberate for classroom and committee use.\n\nThe protocol also states what it will not do. It will not invent a real supplier, a real price list or a real festival. It will not treat the planning ratio as a law of nature. It will not choose between a fee story and a typo story without evidence. It will not present the nearest repair as certainly the true rental. Those refusals are part of the method, because an audit must mark its own limits. The invented scenario can prove impossibility and rank repairs. It cannot recover facts that were never stated.\n\nThe audit also records a decision rule before examining repairs. Corrections are ranked first by feasibility, then by size of change. Among equal-size corrections, operational rules break the tie. Only after those steps may narrative plausibility be considered. That ordering prevents a good story from rescuing an impossible rental. It also prevents a merely possible rental from beating a better supported one. The criteria are deliberately boring, because audits should be reproducible. Two auditors applying the same criteria should reach the same ranking.\n\nA second invoice from the same supplier would strengthen the analysis. If another rental total were also odd under even prices, a systematic fee would be likely. If all other totals were feasible, a one-off typo would be more plausible. The protocol therefore recommends comparing invoices before paying a disputed one. In the invented scenario, no second invoice is stated. The audit marks that comparison as unavailable rather than imagining it. Missing evidence is reported as missing, in line with the refusal rules above."
+    },
+    {
+      "title": "Development and Discussion",
+      "text": "The central result is that the invoice has no integer solution at all. The real solution is 71.5 chairs and 14.5 tables. That pair satisfies both equations exactly over the reals. It fails the unstated but essential requirement that furniture comes whole. The parity proof is even shorter than the solving process. Four c plus ten t is even for all integers c and t. The total 431 is odd, so equality is impossible. The evidence shows a data or interpretation error, not a solving error.\n\nThe determinant calculation confirms that the fractional point is unique. The coefficient matrix has rows for count and money. Its determinant is ten minus four, which equals six. Because six is nonzero, the two lines meet in exactly one point. There is no second real solution hiding elsewhere. Inverse formulas give c equals (860 minus S) divided by six. They give t equals (S minus 344) divided by six. Substituting S equals 431 yields 429 over six and 87 over six. Those fractions reduce to 71.5 and 14.5 respectively.\n\nModulo six sharpens the parity obstruction into a complete diagnosis. Feasible totals for eighty-six items are congruent to two modulo six. The stated total 431 is congruent to five modulo six. The residue gap is three, exactly half the price gap. That is why the solution lands on half integers rather than thirds or sixths. A total congruent to three or four modulo six would give other fractions. The residue class of the total determines the fractional parts completely. Reading the residue is therefore a diagnostic skill worth teaching.\n\nThe nearest feasible rentals are easy to enumerate and compare. Seventy-two chairs and fourteen tables cost 428 units. Seventy-one chairs and fifteen tables cost 434 units. Each total differs from 431 by exactly three units. No feasible total lies closer, because feasible totals step by six. The two repairs are equally near in money. They are not equally plausible under the planning rule. The first gives about 5.14 chairs per table and passes. The second gives about 4.73 chairs per table and fails the stated minimum.\n\nThat ratio comparison shows why feasibility alone does not finish an audit. Both repairs are integer, nonnegative and consistent with eighty-six items. A committee that only checks integrality cannot choose between them. The seating rule supplies the missing operational criterion. If the rule is firm, the 428 repair is the unique nearest acceptable rental. If the rule is flexible, both repairs remain candidates. The mathematics ranks and filters; the committee must still supply judgement. Williams characterised feasible sets through equations and congruences [6]. Practical filters then act on that feasible set.\n\nPerturbing the total by one unit does not restore feasibility. A total of 430 gives 71.67 chairs and 14.33 tables. A total of 432 gives 71.33 chairs and 14.67 tables. Both totals are even, so parity is satisfied. Neither is congruent to two modulo six, so integrality still fails. This finding demonstrates that parity is necessary but not sufficient. Passing the evenness test must not be mistaken for a valid invoice. The modulo six test is the decisive one for fixed item count.\n\nPerturbing the total by six units moves between feasible rentals. From 428, adding six gives 434 and swaps one chair for one table. From 434, adding six gives 440, with seventy chairs and sixteen tables. Each six-unit step preserves feasibility and changes the mix by one item. The derivative formulas explain the pattern exactly. One extra currency unit moves c down by one sixth and t up by one sixth. Six extra units therefore move each count by one whole item. Sensitivity is small per unit but perfectly structured.\n\nChanging the item count cannot repair the stated total. With eighty-five items and 431 units, the solution is about 69.83 chairs and 15.17 tables. With eighty-seven items, it is about 73.17 chairs and 13.83 tables. Neither is integral, and the parity proof explains why no count can work. Even prices always sum to an even total, whatever the count. A miscount story is therefore ruled out as the sole explanation. That negative result saves a committee from recounting furniture pointlessly. The error must involve money, prices or an extra charge.\n\nAn added fee story, by contrast, fits the arithmetic beautifully. If the rental itself cost 428 units, a three-unit delivery fee gives 431. The rental would be seventy-two chairs and fourteen tables. That pair also satisfies the five chairs per table rule. A discount story fits the other repair. If the rental cost 434 units, a three-unit discount gives 431. That rental is seventy-one chairs and fifteen tables, which fails the seating rule. The fee story is therefore the most coherent single explanation. Coherence is evidence, but it is not proof of what happened.\n\nThe size of the discrepancy is small in percentage terms. Three units is about 0.70 percent of 431. A fee of three units on a 428 rental is about 0.70 percent as well. Smallness explains how such an invoice could pass a casual glance. It does not make the discrepancy harmless. The same three units decide between two different furniture mixes. They also decide whether the seating rule is met. Audits exist precisely for discrepancies that are small but decisive. Rounding would hide exactly the information that matters.\n\nA changed price story can also be tested and mostly ruled out. Suppose chairs actually cost five units while tables cost ten. Then five c plus ten t equals 431 with eighty-six items. Solving gives c equals 85.8, which is not an integer. Suppose instead that tables cost eleven and chairs cost four. Then the equations give a non-integer solution as well. Price changes alter both the gcd structure and the price gap. Each candidate price pair must pass its own congruence test. Guessing a new price without that test is not an explanation.\n\nThe general condition summarises all of these observations. With prices p and q, count N and total S, feasibility requires S congruent to q N modulo (q minus p). It also requires S between p N and q N inclusive. When both hold, c and t are automatically nonnegative integers. The condition is necessary and sufficient, not merely a heuristic. Gomory cuts and Chvátal rounding give the broader theory behind such restrictions [4][5]. In two variables, the single congruence captures the whole integer structure. That simplicity makes the festival case an ideal teaching example.\n\nThe geometry reinforces the algebra in a way students can draw. Lattice points on the count line are spaced one chair apart. The money line crosses that line halfway between two lattice points. Moving the money line by three units of total shifts the crossing onto a lattice point. Moving it by one unit shifts the crossing only one sixth of the way. Cook and colleagues treated integer points in polyhedra as fundamental objects [9]. A drawing of two lines and marked lattice points makes that abstraction concrete. The half chair becomes visible as a point between dots.\n\nThe Frobenius viewpoint adds a warning about totals without counts. Kannan studied which totals nonnegative combinations of denominations can form [10]. A total of 428 with prices four and ten has several representations. For example, 107 chairs alone cost 428, as do other mixes. Only the eighty-six item count selects seventy-two chairs and fourteen tables. An invoice that states only money is therefore underdetermined. An invoice that states money and count can still be impossible. Both pieces of information are needed, and both must be consistent.\n\nLimitations must be stated plainly. The scenario is invented, so it estimates nothing about real rental prices. The seating rule is an assumption that a real committee might reject. Delivery fees, discounts, taxes and deposits were modelled only as simple additions. Real invoices may include several of those at once. The audit also assumes exactly two item types with fixed unit prices. A third item type would add a variable and change the feasibility structure. Those limits mark where a real investigation would need documents, not just equations.\n\nThe classroom lesson is equally concrete. Students can solve the system and obtain the half chair. They can then prove impossibility by parity in two lines. They can find the nearest feasible totals by stepping in sixes. They can debate the fee story against the discount story. That debate teaches that modelling includes judging explanations, not only solving. Learner error research shows procedural slips are common in this topic [1]. This scenario adds the complementary lesson that correct procedure can still yield nonsense. Checking the answer against the world is part of the mathematics.\n\nA final check concerns the condition of the linear system itself. The infinity norm condition number of the coefficient matrix is about 25.67. That is modest, so the real solution is not numerically fragile. Small input changes move the real solution only slightly, as the derivatives show. Armentano condition numbers formalise that kind of sensitivity measurement [11]. Yet feasibility flips completely with a one-unit change. Numerical stability and integer feasibility are different properties. Confusing them would lead a committee to trust a stable but impossible answer. The audit keeps the two properties separate throughout.\n\nTotal seating capacity adds another operational check. Fourteen tables with seventy-two chairs can seat seventy-two people at tables. Fifteen tables with seventy-one chairs seat only seventy-one people that way. If the committee expects seventy-two seated guests, the first repair fits exactly. If it expects seventy guests, both repairs leave spare chairs. Spare chairs are not waste if some guests sit away from tables. The point is that capacity targets can discriminate between feasible repairs. Each additional stated requirement shrinks the acceptable set. Auditors should therefore ask what the furniture was for, not only what it cost.\n\nThe average cost per item illustrates how errors propagate. Dividing 431 by eighty-six gives about 5.01 units per item. Dividing the repaired 428 by eighty-six gives about 4.98 units. The difference looks trivial in a summary table. Yet one average describes a rental that cannot exist. Precision in the average does not cure impossibility in the mix. This is why feasibility checks precede summary statistics in the framework. Averages computed from impossible components are precise nonsense. Committees deserve warnings at the component level, where correction is cheap.\n\nExtending the problem to three item types shows the value of the method. Suppose benches were added at seven units each. The count and money equations would then have three unknowns and two equations. Many integer solutions might exist, and parity would no longer forbid 431. Seven times an odd number of benches is odd, which could explain the total. The audit would then need a third piece of information to pin down the mix. That contrast highlights why two item types are so diagnosable. Fewer unknowns mean stronger congruence restrictions and clearer error signals. Lenstra fixed-dimension results sit behind that intuition [7].\n\nUncertainty about rounding the total can also be modelled. Suppose 431 were rounded to the nearest whole unit from a decimal amount. The true amount would lie between 430.5 and 431.5 units. No feasible rental total lies in that interval, since feasible totals are 428 and 434. Rounding to the nearest unit therefore cannot explain the invoice. Rounding to the nearest five units could, but that would be a strange invoice practice. Interval reasoning of this kind complements the congruence tests. Bounds on variables and totals are central in Diophantine feasibility work [8].\n\nA graphical classroom activity makes the lattice structure tangible. Students plot chair count horizontally and table count vertically. They mark every lattice point with eighty-six items as a dot. They then draw the money line for a total of 431. The line passes between two dots, touching neither. Sliding the line to 428 or 434 makes it pass through a dot. That single picture contains the whole audit in miniature. Integer points in polyhedra become dots that a line must hit [9]. Few textbook diagrams deliver so much understanding so cheaply.\n\nThe repair ranking can be summarised as a short decision sequence. First, reject the stated invoice as impossible by parity. Second, list the two nearest feasible rentals, 428 and 434. Third, apply the seating rule, which selects the 428 rental. Fourth, ask the supplier whether a three-unit fee was charged. Fifth, pay only after the invoice is reissued consistently. Each step is cheap, and none requires new furniture counts. The sequence also creates a paper trail for future committees. Good audit practice is mostly the discipline of writing steps down."
+    },
+    {
+      "title": "Conclusion",
+      "text": "The invented invoice states eighty-six items for 431 currency units. Chairs at four units and tables at ten units cannot produce that total. The real solution, 71.5 chairs and 14.5 tables, is a diagnostic midpoint. Parity proves impossibility, and modulo six locates the nearest feasible totals. Those totals are 428 and 434, each three units away. Half-integer cut reasoning supports treating that parity obstruction as decisive [3]. Rounding the half chair away would silently change the money.\n\nThe novel framework proposed here is a four-step invoice repair audit. Solve the simultaneous equations over the reals first. Test integrality with gcd and price-gap congruences second. Enumerate the smallest feasible corrections third. Judge correction stories against operational rules, such as chairs per table, fourth. That contribution fits a classroom, a festival committee or a small association. It uses only elementary arithmetic, yet it rests on genuine integer programming ideas [4][8]. Simplicity and rigour are not in conflict here.\n\nThe most coherent repair is seventy-two chairs and fourteen tables for 428 units. A three-unit delivery fee then explains the stated 431 total. That rental also satisfies the five chairs per table planning rule. The alternative repair remains arithmetically possible but operationally weaker. A miscount of items, by contrast, cannot explain an odd total at all. Naming what cannot be true is as valuable as naming what might be. Committees save time when impossible explanations are eliminated early.\n\nA chair is whole, a table is whole, and an invoice should respect both facts. When equations return half a chair, the correct response is investigation. Check parity, check the price gap, and enumerate nearby feasible totals. Then ask which small correction tells a believable story. That habit turns a school exercise into a genuine audit tool. It also honours the integer structure that everyday counting problems always contained.\n\nFor teachers, the scenario offers a complete modelling cycle in one page. Students formulate equations, solve them, and confront an impossible answer. They prove impossibility, enumerate repairs and argue about explanations. That cycle mirrors professional auditing more faithfully than tidy exercises do. Learner research on simultaneous equations shows procedure alone is fragile [1]. Adding feasibility and repair steps strengthens the whole topic. The half chair, properly investigated, teaches more than a whole one would."
+    }
+  ],
+  "slug": "june-festival-chair-table-parity-infeasible-invoice-audit-mathematics",
+  "tables": [
+    {
+      "caption": "Declared invented festival rental invoice and its nearest feasible repairs.",
+      "rows": [
+        [
+          "Case",
+          "Chairs",
+          "Tables",
+          "Items",
+          "Total",
+          "Chairs per table"
+        ],
+        [
+          "Stated invoice (real solution)",
+          "71.5",
+          "14.5",
+          "86",
+          "431",
+          "4.93"
+        ],
+        [
+          "Nearest repair below",
+          "72",
+          "14",
+          "86",
+          "428",
+          "5.14"
+        ],
+        [
+          "Nearest repair above",
+          "71",
+          "15",
+          "86",
+          "434",
+          "4.73"
+        ],
+        [
+          "Next feasible below",
+          "73",
+          "13",
+          "86",
+          "422",
+          "5.62"
+        ],
+        [
+          "Next feasible above",
+          "70",
+          "16",
+          "86",
+          "440",
+          "4.38"
+        ]
+      ],
+      "source": "Declared invented composite scenario stated in this article; exact recomputation from the stated values."
+    },
+    {
+      "caption": "Controlled perturbations of the declared invented invoice.",
+      "rows": [
+        [
+          "Perturbation",
+          "Chairs",
+          "Tables",
+          "Integer feasible"
+        ],
+        [
+          "Total 430 instead of 431",
+          "71.67",
+          "14.33",
+          "no, wrong residue modulo 6"
+        ],
+        [
+          "Total 432 instead of 431",
+          "71.33",
+          "14.67",
+          "no, wrong residue modulo 6"
+        ],
+        [
+          "Total 428 instead of 431",
+          "72",
+          "14",
+          "yes"
+        ],
+        [
+          "Total 434 instead of 431",
+          "71",
+          "15",
+          "yes"
+        ],
+        [
+          "85 items, total 431",
+          "69.83",
+          "15.17",
+          "no, parity still fails"
+        ],
+        [
+          "87 items, total 431",
+          "73.17",
+          "13.83",
+          "no, parity still fails"
+        ],
+        [
+          "Rental 428 plus fee 3",
+          "72",
+          "14",
+          "yes, fee explains 431"
+        ],
+        [
+          "Rental 434 minus discount 3",
+          "71",
+          "15",
+          "yes, discount explains 431"
+        ]
+      ],
+      "source": "Declared invented composite scenario stated in this article; exact recomputation stated in the text."
+    },
+    {
+      "caption": "Congruence tests for the declared invented invoice, from coarsest to sharpest.",
+      "rows": [
+        [
+          "Test",
+          "Requirement",
+          "Stated invoice",
+          "Verdict"
+        ],
+        [
+          "Parity modulo 2",
+          "total even",
+          "431 odd",
+          "impossible"
+        ],
+        [
+          "GCD criterion",
+          "gcd(4,10)=2 divides total",
+          "2 does not divide 431",
+          "impossible"
+        ],
+        [
+          "Price gap modulo 6",
+          "total congruent to 2 mod 6",
+          "431 congruent to 5 mod 6",
+          "impossible, halfway between classes"
+        ],
+        [
+          "Bounds",
+          "344 to 860 for 86 items",
+          "431 inside range",
+          "passes, but not sufficient"
+        ],
+        [
+          "Seating rule",
+          "at least 5 chairs per table",
+          "repair dependent",
+          "428 repair passes, 434 repair fails"
+        ]
+      ],
+      "source": "Declared invented composite scenario stated in this article; exact recomputation stated in the text."
+    }
+  ],
+  "title": "Half a Chair on the Invoice: Parity, Modulo Six and the Repair of an Impossible Festival Rental"
+}
