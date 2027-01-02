@@ -1,0 +1,331 @@
+{
+  "abstract": "This article audits a market fruit basket frequency table when mango stock runs out before closing. The objective is to separate intended demand from purchased fruit in weekly baskets. The method uses a declared invented composite of two hundred and forty customers, an intention to purchase transition table, row distortions, Wilson intervals, sensitivity checks, and bounds for censored demand. Mango falls from 20.8 percent of intended baskets to 9.2 percent of purchases, while banana rises from 25.0 to 32.5 percent through stockout substitution. Total variation distance between the two distributions is 13.75 percent. Purchases alone bound intended mango demand only between 9.2 and 28.3 percent. Ordering next week from purchased shares repeats the stockout and confirms the false table. The conclusion recommends recording intention or availability beside every frequency table, or reporting bounds instead of a single censored share. The market fruit basket frequency table is therefore treated as evidence about availability and substitution, not only about taste, and the audit gives teachers and stallholders a checkable rule for separating the two.",
+  "article_type": "theoretical",
+  "author": "Paulo Sérgio de Andrade",
+  "bncc": "EM13MAT406",
+  "classification": [
+    "Mathematics"
+  ],
+  "declarations": {
+    "ai_use": "AI assistance was used in drafting and checking this article; the author reviewed the content and takes responsibility for it.",
+    "author_contributions": "The author conceived the analysis, performed all calculations, wrote the article and approved the final version.",
+    "conflict_of_interest": "The author declares no conflict of interest.",
+    "data_availability": "All composite inputs, tables, equations and recomputations are stated in full in the article; cited sources are publicly available.",
+    "ethics": "No human participants, animals or personal data were involved; the market, stall, customers, fruit counts and stockout are a declared invented composite teaching scenario created for this analysis.",
+    "funding": "No external funding was received for this article.",
+    "license": "This article is published under the CC BY 4.0 license."
+  },
+  "discipline": "Mathematics",
+  "equations": [
+    "mango intended share = 50/240 = 20.8%; mango purchased share = 22/240 = 9.2%",
+    "mango distortion = 9.2% - 20.8% = -11.7 percentage points; banana distortion = 32.5% - 25.0% = +7.5 points",
+    "total variation distance = 0.5*(7.5+2.9+3.3+11.7+0.4+1.7)/100 = 13.75%",
+    "mango retention rate = 22/50 = 44.0%; mango switchers = 50 - 22 = 28",
+    "bounds for intended mango count from purchases alone = [22, 22+46] = [22, 68], share [9.2%, 28.3%]",
+    "Wilson 95% interval intended mango = [16.2%, 26.4%]; purchased mango = [6.1%, 13.5%]"
+  ],
+  "journal": "Dragonfly Journal of Mathematics",
+  "keywords": [
+    "market fruit",
+    "stockout substitution",
+    "censored demand",
+    "frequency table",
+    "consumer response",
+    "sampling bias"
+  ],
+  "language": "en",
+  "orcid": "0009-0007-6299-2008",
+  "published_at": "2026-12-29T19:07:02Z",
+  "references": [
+    {
+      "authors": "Brasil. Ministério da Educação",
+      "database": "mec",
+      "source": "Ministério da Educação",
+      "source_site": "https://www.gov.br/mec/",
+      "title": "Base Nacional Comum Curricular",
+      "url": "https://www.gov.br/mec/",
+      "year": 2018
+    },
+    {
+      "authors": "Fitzsimons, G. J.",
+      "database": "oxford academic",
+      "source": "Journal of Consumer Research",
+      "source_site": "https://academic.oup.com/",
+      "title": "Consumer Response to Stockouts",
+      "url": "https://doi.org/10.1086/314323",
+      "year": 2000
+    },
+    {
+      "authors": "Campo, K.; Gijsbrechts, E.; Nisol, P.",
+      "database": "elsevier",
+      "source": "Journal of Retailing",
+      "source_site": "https://www.sciencedirect.com/",
+      "title": "Towards Understanding Consumer Response to Stock-Outs",
+      "url": "https://doi.org/10.1016/S0022-4359(00)00026-9",
+      "year": 2000
+    },
+    {
+      "authors": "Anderson, E. T.; Fitzsimons, G. J.; Simester, D.",
+      "database": "crossref",
+      "source": "Management Science",
+      "source_site": "https://doi.org/",
+      "title": "Measuring and Mitigating the Cost of Stockouts",
+      "url": "https://doi.org/10.1287/mnsc.1060.0577",
+      "year": 2006
+    },
+    {
+      "authors": "Li, S.; Lu, L. X.; Lu, S. F.; Huang, S.",
+      "database": "crossref",
+      "source": "Manufacturing & Service Operations Management",
+      "source_site": "https://doi.org/",
+      "title": "Estimating the Stockout-Based Demand Spillover Effect in a Fashion Retail Setting",
+      "url": "https://doi.org/10.1287/msom.2022.1135",
+      "year": 2023
+    },
+    {
+      "authors": "Agresti, A.",
+      "database": "wiley",
+      "source": "Wiley",
+      "source_site": "https://onlinelibrary.wiley.com/",
+      "title": "Categorical Data Analysis",
+      "url": "https://doi.org/10.1002/9780470593885",
+      "year": 2013
+    },
+    {
+      "authors": "Wilson, E. B.",
+      "database": "taylor francis",
+      "source": "Journal of the American Statistical Association",
+      "source_site": "https://www.tandfonline.com/",
+      "title": "Probable Inference, the Law of Succession, and Statistical Inference",
+      "url": "https://doi.org/10.1080/01621459.1927.10502953",
+      "year": 1927
+    },
+    {
+      "authors": "Newcombe, R. G.",
+      "database": "wiley",
+      "source": "Statistics in Medicine",
+      "source_site": "https://onlinelibrary.wiley.com/",
+      "title": "Two-Sided Confidence Intervals for the Single Proportion: Comparison of Seven Methods",
+      "url": "https://doi.org/10.1002/(SICI)1097-0258(19980430)17:8%3C873::AID-SIM777%3E3.0.CO;2-E",
+      "year": 1998
+    },
+    {
+      "authors": "Lohr, S. L.",
+      "database": "taylor francis",
+      "source": "Taylor & Francis",
+      "source_site": "https://www.taylorfrancis.com/",
+      "title": "Sampling: Design and Analysis",
+      "url": "https://doi.org/10.1201/9780429298899",
+      "year": 2021
+    },
+    {
+      "authors": "Little, R. J. A.; Rubin, D. B.",
+      "database": "wiley",
+      "source": "Wiley",
+      "source_site": "https://onlinelibrary.wiley.com/",
+      "title": "Statistical Analysis with Missing Data",
+      "url": "https://doi.org/10.1002/9781119482260",
+      "year": 2019
+    },
+    {
+      "authors": "Meng, X.-L.",
+      "database": "project euclid",
+      "source": "The Annals of Applied Statistics",
+      "source_site": "https://projecteuclid.org/",
+      "title": "Statistical Paradises and Paradoxes in Big Data (I): Law of Large Populations, Big Data Paradox, and the 2016 US Presidential Election",
+      "url": "https://doi.org/10.1214/18-AOAS1161SF",
+      "year": 2018
+    },
+    {
+      "authors": "OECD",
+      "database": "oecd",
+      "source": "OECD Publishing",
+      "source_site": "https://www.oecd.org/",
+      "title": "PISA 2022 Assessment and Analytical Framework",
+      "url": "https://doi.org/10.1787/dfe0bf9c-en",
+      "year": 2023
+    }
+  ],
+  "sections": [
+    {
+      "title": "Introduction",
+      "text": "A frequency table looks innocent at a street market. A stallholder asks which fruit each customer chose for the weekly basket. The answers are tallied in six rows. Banana leads, apple follows, and mango sits near the bottom. The table seems to describe taste. This article audits a quieter possibility. The table may describe availability instead. When one fruit runs out before the market closes, later customers cannot choose it. Their baskets record a substitute. The tally then mixes preference with stock. Reading that tally as pure demand understates the missing fruit. It also overstates every fruit that absorbed the displaced buyers.\n\nThe setting is the fruit choice variant in the Brazilian national curriculum. Skill EM13MAT406 asks students to build and interpret frequency tables and graphs from sample surveys [1]. That skill is often taught as counting and dividing. The audit here adds a prior question. What exactly was counted? A purchased fruit and an intended fruit are different variables. They coincide only while every option remains on the stall. Once mango sells out, the two variables separate. A correct percentage can still answer the wrong question.\n\nConsumer research has long treated stockouts as a behavioural event, not a clerical footnote. Fitzsimons studied how an unavailable option changes satisfaction and later store choice [2]. Campo, Gijsbrechts and Nisol organised the reactions available to a shopper who finds an empty shelf [3]. A shopper may switch product, switch store, postpone, or abandon the purchase [3]. Each reaction writes a different record into sales data. Switching inflates a substitute. Postponing deletes the observation. Abandoning deletes it too, but for another reason. A frequency table that ignores the empty shelf cannot tell these records apart.\n\nThe declared scenario in this article is invented and composite. It is not fieldwork and it names no real market. Two hundred and forty customers state their intended primary fruit before shopping. Their purchased primary fruit is recorded at the stall. Mango stock runs out during the morning. Of fifty customers who intended mango, only twenty-two leave with mango. Twenty-eight buy something else. Banana, the leading substitute, rises from sixty intended baskets to seventy-eight purchased baskets. The naive purchase table therefore reports mango at 9.2 percent. The intention table reports mango at 20.8 percent. Both divisions are arithmetically correct. Only one of them measures demand before censoring.\n\nThree audit questions organise the analysis. First, how large is the distortion in each row of the frequency table? Second, what can be recovered when only purchases and a stockout note survive? Third, what happens when next week's order is placed from the distorted table? The third question matters most for practice. Ordering mango from its purchased share guarantees another early stockout. The next tally then confirms the false lesson. Censoring becomes a feedback loop. The stallholder learns, with growing confidence, a demand pattern that the stall itself created.\n\nThe contribution is deliberately elementary. No advanced estimator is required to see the problem. A transition table from intention to purchase exposes it. Simple bounds show what purchases alone can and cannot prove. A sensitivity check shows how much misreporting would be needed to erase the gap. The mathematics stays at the level of the curriculum skill [1]. The discipline lies in naming the estimand before computing the estimate. That naming step is where the naive table fails.\n\nA short preview of the verdict may help. The purchase table is a valid description of what left the stall. It is not a valid estimate of what customers wanted. Mango demand is censored from below by the stock that remained. Banana demand is contaminated from above by displaced mango buyers. Any ranking, chart, or order built on purchases alone inherits both errors. The repair is also elementary. Record intention, record availability by time, or report bounds instead of a single share. Each repair costs less than one crate of unsold fruit.\n\nThe rest of the article proceeds in four steps. The theoretical background separates preference, availability, and purchase as three variables. The approach defines the composite data, the transition matrix, and the audit statistics. The development computes the distortion, the bounds, the uncertainty intervals, and the ordering feedback. The conclusion states a reporting rule that a school class or a stallholder can apply directly.\n\nOne more distinction frames the whole audit. A table can be descriptive, inferential, or decisional. As description, purchased shares faithfully summarise the morning. As inference about demand, they fail under censoring. As a decision rule for ordering, they actively cause the next stockout. The same six percentages therefore deserve three different verdicts. Much confusion comes from sliding between these uses without renaming them. A stallholder who says mango sold poorly is describing. A stallholder who says customers do not want mango is inferring. A stallholder who orders less mango is deciding. Only the first sentence is supported by the purchase table alone [2]. The audit keeps the three sentences apart from start to finish."
+    },
+    {
+      "title": "Theoretical Background",
+      "text": "Three variables must be kept apart. Preference is what a customer would choose from a full stall. Availability is what the stall still holds when the customer arrives. Purchase is the intersection of the two, filtered through substitution. Sales records observe only the third variable. Survey questions at the exit usually observe the third variable as well. Asking what someone bought is easy. Asking what someone wanted requires asking before the empty crate answers for them.\n\nStockout research explains why the gap between preference and purchase is not random noise. Anderson, Fitzsimons and Simester measured the cost of stockouts through lost sales and substitution [4]. Their framing treats the substitute purchase as evidence of a frustrated first choice [4]. The substitute is not a revealed preference for the substitute. It is a revealed preference among the options that remained. Revealed preference logic requires the chosen option to beat the alternatives actually offered. Mango was not offered to the late customer. Banana therefore did not beat mango in that basket. It beat apple, orange, papaya, and grape, which is a weaker statement.\n\nRecent operations research makes the same point from the demand side. Li and coauthors estimated stockout based demand spillover in a retail setting [5]. Spillover is precisely the flow from a missing product to its substitutes [5]. Estimating primary demand from transactions alone requires modelling that flow. Without a model, the transaction table attributes spillover demand to the receiving product. The receiving product then looks more popular than it is. In the present scenario banana receives twelve of the twenty eight displaced mango customers. Almost one sixth of banana purchases are spillover. A table that hides the flow hides that fact.\n\nCategorical data analysis supplies the natural language for the audit. Agresti treats contingency tables as joint distributions of two categorical variables [6]. Intention and purchase form exactly such a table. Rows are intended fruit. Columns are purchased fruit. The diagonal counts customers who got what they wanted. Off diagonal cells count switchers. Row margins give the intention frequency table. Column margins give the purchase frequency table. The naive analyst publishes the column margins and discards the joint table. The audit insists on the joint table, because the distortion lives off the diagonal.\n\nUncertainty language also needs care. A share such as fifty mango intentions in two hundred and forty customers is a binomial proportion. Wilson proposed a score interval for such proportions almost a century ago [7]. The Wilson interval behaves better than the textbook normal interval near the boundaries [7]. Newcombe compared interval methods for proportions and for differences of proportions [8]. His recommendation favours score based intervals for routine reporting [8]. This article therefore reports Wilson intervals for the headline shares. The intervals describe sampling uncertainty. They do not describe censoring bias. Confusing the two is a central error under audit. A narrow interval around a censored share is precise and wrong at the same time.\n\nThe distinction between bias and variance deserves emphasis. Sampling variance shrinks as more customers are counted. Censoring bias does not shrink with sample size. Counting ten thousand baskets after mango runs out estimates the censored share very precisely. The estimate remains eleven point seven percentage points below intended demand in this scenario. Larger samples can therefore increase confidence in a false conclusion. This is why the audit reports bias and interval width side by side. One number without the other invites misreading.\n\nMissing data theory offers a second vocabulary. The intended fruit of a late customer is missing from the purchase record. It is not missing at random. It is missing because mango was gone, which depends on the missing value itself. Customers who wanted mango are exactly those whose intention the purchase record conceals. That dependence is what makes simple imputation dangerous. Replacing a missing intention with the observed purchase share assumes away the mechanism. The bounds approach taken later avoids that assumption. It asks what range of intentions remains compatible with the purchases. Honest width is preferable to false precision.\n\nSubstitution patterns carry information too. Displaced mango customers did not scatter evenly across the stall. Twelve chose banana, seven chose orange, five chose apple, and only two each chose papaya and grape. Substitution follows similarity, price, habit, and what the basket still needs. A uniform redistribution of the twenty eight switchers would misstate every row. It would credit papaya and grape with demand they never received. It would understate the banana inflation that matters for ordering. The transition table preserves these asymmetries. Any correction that ignores them trades one distortion for another.\n\nFinally, timing converts a static table into a censored process. Early customers faced a full stall. Late customers faced a stall without mango. Pooling both groups into one frequency table averages two different choice sets. The pooled share depends on when mango ran out. An earlier stockout produces a smaller mango share with identical preferences. The table therefore measures the stockout clock as much as taste. Recording the stockout time is not administrative decoration. It is part of the data generating process. Without it, two markets with identical customers can publish different tables. The difference would be logistics, not demand.\n\nChoice set variation also breaks a hidden assumption of elementary frequency work. Textbook exercises usually present categories as fixed and always available. Every respondent can select every category. Real markets violate that condition whenever stock, time, or money runs out [3]. The category list on the questionnaire stays fixed. The category list on the stall does not. Analysts who copy questionnaire categories into a results table import the false assumption. The empty mango crate is a category that existed on paper and vanished in practice. Naming that vanishing is the first step of the audit.\n\nThere is also a fairness dimension worth naming. Late customers are often those with less flexible schedules. Workers arriving after a shift meet the depleted stall. Early customers with free mornings meet the full stall. Censoring can therefore correlate with income, age, or caring duties. The purchase table then over represents the preferences of the time rich. It under represents everyone who arrived after the stockout. A demand table built from purchases quietly weights citizens by arrival time. Recording availability by hour at least makes that weighting visible [9]."
+    },
+    {
+      "title": "Approach",
+      "text": "The data are a declared invented composite, built for teaching and audit. No real customers were interviewed. No real stall was observed. The numbers were chosen to be round, checkable, and large enough to show the mechanism. Two hundred and forty customers each name one intended primary fruit for the weekly basket. The six fruits are banana, apple, orange, mango, papaya, and grape. Intended counts are sixty, forty five, forty, fifty, twenty five, and twenty. These sum to two hundred and forty. Each customer then buys one primary fruit. Purchased counts are seventy eight, fifty two, forty eight, twenty two, twenty four, and sixteen. These also sum to two hundred and forty. Nobody leaves empty handed in the composite. That simplification isolates substitution from abandonment.\n\nMango is the censored fruit. Its stock runs out during the morning. Twenty two of the fifty mango intenders buy mango. The other twenty eight switch. Twelve switch to banana, five to apple, seven to orange, two to papaya, and two to grape. Smaller switching also occurs among other fruits. Eighteen customers whose intended fruit remained available still switch for ordinary reasons. A bruised apple, a price change, or a child's request can move a basket. Total switchers number forty six. Mango switchers are twenty eight of those forty six. The audit must separate ordinary switching from stockout switching. Only the second kind is censoring.\n\nSurvey methodology clarifies what kind of sample this is. Lohr distinguishes the target population, the sampling frame, and the realised sample [9]. Here the target is weekly basket demand at the market. The frame is customers who visited this stall on this morning. The realised purchase record further filters customers through availability. Each filter can move the estimate. The audit focuses on the last filter, because it is the one the naive table hides. Frame and coverage problems would add further bias in a real study. They are set aside so the censoring mechanism can be seen cleanly.\n\nFour audit statistics are computed. The first is the row distortion, purchased share minus intended share for each fruit. The second is total variation distance between the two distributions. It equals half the sum of absolute row distortions. It can be read as the share of baskets that would need relabelling to turn purchases back into intentions. The third is the mango retention rate, twenty two divided by fifty. The fourth is a set of bounds for intended mango demand when only purchases survive. Bounds are computed under progressively stronger assumptions. The weakest assumption uses only the purchase count and the number of switchers. Stronger assumptions use the stockout note and the substitution pattern.\n\nMissing data reasoning governs the bounds. Little and Rubin formalise mechanisms under which missing values can be ignored or must be modelled [10]. Intended mango status is missing in a purchase only record. The missingness depends on the unobserved intention and on stock. That is the hardest mechanism in their taxonomy [10]. Under it, no unbiased point estimate exists from purchases alone. Bounds are the honest output. The width of the bounds measures how much the stockout destroyed. Narrowing them requires extra data, not extra algebra.\n\nUncertainty intervals accompany the headline shares. Wilson intervals at ninety five percent are reported for intended mango, purchased mango, and banana shares. The intervals answer a sampling question. If another similar morning drew another two hundred and forty customers, how much would shares move? They do not answer the censoring question. The gap between intended and purchased mango is eleven point seven percentage points. That gap dwarfs the interval half widths of about five points. Bias, not sampling noise, is the dominant error. Reporting only the interval would mislead by omission.\n\nA sensitivity analysis tests the intention data itself. Stated intentions can be misreported. A customer might name mango to please the interviewer. Another might forget the original plan after switching. The audit asks how many of the twenty eight mango switchers would need to be false reports. Erasing the gap entirely requires all twenty eight to be false. Halving the gap requires fourteen false reports. Even ten false reports leave intended mango at forty customers, or 16.7 percent. That remains far above the purchased 9.2 percent. The conclusion survives plausible misreporting. Sensitivity analysis converts a qualitative worry into a quantity.\n\nThe ordering feedback is simulated in simple arithmetic. Suppose next week's mango order equals this week's purchased count, twenty two. Suppose intended demand repeats at fifty. Then twenty eight customers again switch. The purchase table again shows mango near 9.2 percent. The stallholder again orders twenty two. The loop is stable and wrong. A second scenario orders from intended demand, fifty, and the stockout disappears. A third scenario orders from the upper bound and wastes some fruit. Comparing the three scenarios prices the information that the intention question provides. Information has a crate value, and the audit computes it.\n\nTwo design choices deserve explicit defence. First, intention is recorded before shopping rather than recalled at exit. Exit recall would let the purchased fruit rewrite the stated intention. Customers rationalise substitutes they already hold. Pre shopping recording prevents that contamination, at the cost of an extra interview moment. Second, one primary fruit per basket keeps the transition table square and readable. Real baskets contain several fruits, but a primary fruit question is common in market surveys. It also matches the classroom skill, where each respondent contributes one count [1]. The protocol for a real replication would state selection criteria, inclusion and exclusion rules, the search for stockout times, and each procedure step before data collection begins. Both choices favour audit clarity over full realism. Their costs are acknowledged in the limitations."
+    },
+    {
+      "title": "Development and Discussion",
+      "text": "The results begin with the two frequency tables side by side. Intended shares are banana 25.0 percent, apple 18.8 percent, orange 16.7 percent, mango 20.8 percent, papaya 10.4 percent, and grape 8.3 percent. Purchased shares are banana 32.5 percent, apple 21.7 percent, orange 20.0 percent, mango 9.2 percent, papaya 10.0 percent, and grape 6.7 percent. The modal fruit is banana in both tables. That stability hides the damage. Mango falls from second place in intentions to fifth place in purchases. A chart of purchases would place mango below papaya. A chart of intentions places mango above apple and orange. Rankings, not only shares, are artefacts of the stockout.\n\nRow distortions quantify the damage. Banana gains 7.5 percentage points. Apple gains 2.9 points and orange gains 3.3 points. Mango loses 11.7 points. Papaya loses 0.4 points and grape loses 1.7 points. The gains and losses sum to zero, as they must. Total variation distance is 13.75 percent. Roughly one basket in seven would need a different label to recover intentions from purchases. That is the scale of relabelling hidden inside a tidy table. A student who reports only purchased percentages has silently relabelled those baskets.\n\nThe transition table shows where the relabelling happened. Mango intenders retained their fruit at a rate of only 44.0 percent. Banana intenders retained at 96.7 percent. Apple retained at 93.3 percent and orange at 95.0 percent. Papaya retained at 80.0 percent and grape at 70.0 percent. Retention is therefore not a general fickleness of customers. It collapses exactly where stock ran out. Ordinary switching exists, as papaya and grape show. Stockout switching is larger and one directional. Mango sends twenty eight customers to other fruits and receives none back. No customer switched into mango, because there was no mango to switch into. That empty column entry is the fingerprint of censoring.\n\nSubstitution destinations matter for the receiving rows. Banana received twenty switchers in total. Twelve of them came from mango. Banana purchases therefore contain a spillover block equal to 15.4 percent of its column. Apple received ten switchers, five from mango. Orange received ten switchers, seven from mango. Papaya received four switchers and grape received two. The inflation of each row is proportional to its attractiveness as a substitute. Banana and orange, the closest everyday alternatives, absorb most of the flow. A correction that spread mango demand evenly would overcredit papaya and grape. It would also understate how much banana ordering should fall once mango returns.\n\nUncertainty intervals sharpen rather than soften the verdict. The Wilson interval for intended mango share runs from 16.2 to 26.4 percent [7]. The interval for purchased mango runs from 6.1 to 13.5 percent [7]. The intervals do not overlap. Sampling variation alone cannot explain the gap. Banana intended share has an interval from 19.9 to 30.8 percent. Purchased banana runs from 26.9 to 38.7 percent. Those intervals overlap, so banana inflation is less precisely separated. The asymmetry is instructive. Censoring hits the missing fruit hardest and most detectably. Receiving fruits share the spillover, so each gain is smaller. Audits should therefore start with the fruit that disappeared, not the fruit that grew.\n\nMeng's warning about data quality over data quantity applies directly here [11]. A bigger purchase tally would narrow every interval. It would not move the purchased mango share toward intended demand. The estimand is wrong, so precision accumulates around the wrong target [11]. Market data systems that record only transactions face exactly this trap. Their dashboards grow smoother as censoring repeats. The audit recommendation is to record availability alongside transactions. One extra column, mango in stock yes or no by hour, breaks the trap. Without that column, scale makes the error more confident.\n\nBounds show what purchases alone can prove. Suppose the intention interviews are lost. Only purchased counts and the fact of a mango stockout survive. Intended mango customers number at least twenty two, those who bought mango. They number at most twenty two plus all forty six switchers, if every switcher had wanted mango. The intended share therefore lies between 9.2 and 28.3 percent. That interval is honest and almost useless for ordering. It spans the difference between a minor fruit and the market leader. The width is the price of not asking intentions. Each additional recorded fact narrows it. Knowing that twenty eight switchers left mango after the stockout time would collapse the bound to a point. Knowing substitution rates from a previous full stock week would narrow it partially.\n\nStronger assumptions must be labelled as assumptions. If ordinary switching rates from a full stock week are borrowed, mango intention can be estimated. The estimate inherits the borrowed rates' uncertainty. If substitution destinations are assumed proportional to purchased shares, another estimate appears. Both are model based, not data based. Little and Rubin's taxonomy warns that such estimates rest on untestable mechanism assumptions [10]. The audit does not forbid modelling. It forbids presenting modelled demand as counted demand. A frequency table for a school assignment should show counts. A demand estimate for ordering may show a model, with its assumptions printed beside it.\n\nSensitivity to misreported intention was computed in the approach. Ten false mango intentions still leave intended demand at 16.7 percent. Fourteen false reports, half the switchers, leave it at 15.0 percent. Both remain well above purchased 9.2 percent. The qualitative conclusion is robust. Mango was a major fruit that the purchase table demoted. Only wholesale fabrication of intentions would rescue the naive table. That robustness matters because intention questions are imperfect. Imperfect intention data still beat perfect purchase data for measuring demand. The relevant comparison is not intention versus truth. It is intention versus a censored record.\n\nThe ordering feedback converts statistical bias into repeated loss. Ordering twenty two mangoes against demand of fifty turns away twenty eight customers weekly. Some buy substitutes at this stall. Others may switch stores next week, as stockout research predicts [2]. The stall then loses the whole basket, not only the mango. Meanwhile banana is over ordered by roughly the spillover block. Twelve extra bananas weekly ripen unsold or are discounted. The naive table thus creates waste in one crate and shortage in another. Both errors trace to the same missing column. Availability recording is cheaper than either error.\n\nA corrected ordering rule uses intended shares with a safety margin. Ordering fifty mangoes meets stated demand in the composite. Ordering from the Wilson upper bound, about sixty three, covers sampling variation. The gap between twenty two and fifty is the information value of the intention question. Priced in fruit, asking two hundred and forty customers one question is worth twenty eight mangoes a week. Few survey questions pay for themselves so visibly. The same arithmetic applies to school canteens, library reservations, and clinic appointment slots. Wherever stock censors choice, purchase shares understate the censored option.\n\nGraphical reporting should show both distributions. A paired bar chart with intended and purchased shares per fruit makes censoring visible. Mango's bar shrinks by more than half. Banana's bar grows by almost a third. The chart teaches the curriculum skill and the audit lesson together [1]. OECD assessment frameworks value exactly this move from computation to interpretation [12]. Interpreting a frequency table includes asking how the table was generated [12]. A single purchased share chart, by contrast, teaches false confidence. It rewards division and punishes curiosity about the empty crate.\n\nLimitations of the composite must be stated plainly. Nobody abandoned the purchase, which real stockouts cause [3]. Prices were held fixed, although scarcity can move prices. Intentions were recorded before shopping, which real stalls rarely do. One primary fruit per basket ignores multi fruit baskets. Each simplification isolates substitution at the cost of realism. The direction of bias, however, does not depend on these simplifications. Abandonment would shrink the denominator and distort shares further. Multi fruit baskets would spread censoring across more rows. Realism complicates the correction. It does not rescue the naive table.\n\nAlternative explanations were checked against the transition pattern. A sudden taste shift away from mango would produce switching before the stockout too. The composite instead concentrates mango switching after stock exhaustion. A price rise would send switchers toward cheaper fruits in a price ordered pattern. Destinations instead follow everyday substitutability. Interviewer suggestion would inflate intentions for all fruits, not only mango. The empty switch into mango column remains unexplained by any taste story. Censoring is the only mechanism that predicts a one directional flow. That prediction is the audit's strongest evidence.\n\nThe time dimension can be reconstructed from the composite numbers. Suppose the first one hundred and twenty customers arrived before the stockout. Suppose the remaining one hundred and twenty arrived after it. Mango intentions split roughly evenly across the morning would place about twenty five intenders in each half. All twenty two mango purchases necessarily came from the early half. The late half therefore contributed zero mango purchases despite holding about half the mango demand. A pooled table averages a regime where mango was available with a regime where it was impossible. The pooled 9.2 percent belongs to neither regime. Early customers bought mango at a high rate. Late customers bought it at a rate of exactly zero. Reporting the pooled figure without the regime split is a category error, not a rounding choice.\n\nSplitting by regime also suggests the cheapest repair. A stallholder who notes the stockout hour can report two tables. The pre stockout table estimates demand under full availability. The post stockout table describes substitution under scarcity. Both tables are honest. Neither pretends to be the other. Customers, students, and ordering decisions can each use the appropriate one. The extra cost is one handwritten time on the tally sheet. Few measurement repairs in applied statistics are this cheap. The barrier is habit, not resources. Tally sheets were designed for counts, and availability never got a column [9].\n\nCompare the audit with a price based explanation once more, quantitatively. If mango had simply become expensive, switchers would flow toward the cheapest fruits. Grape and papaya would absorb a large share of the twenty eight. Instead they absorb four combined. Banana and orange absorb nineteen combined. That pattern matches habit and basket role, not price flight. It also matches the spillover structure estimated in retail demand studies [5]. Substitution follows the customer's mental shelf, where banana and orange sit beside mango as everyday fruits. Papaya and grape occupy different basket roles. The destination pattern therefore corroborates censoring with ordinary substitution. No exotic behaviour is required to explain the table.\n\nA final quantitative check concerns the denominator. All shares here use two hundred and forty customers. If abandonment existed, say fifteen mango intenders left without any fruit, the purchase denominator would fall to two hundred and twenty five. Mango purchased share would become twenty two over two hundred and twenty five, or 9.8 percent. Banana share would rise further if its count stayed at seventy eight. Abandonment therefore does not rescue mango's row. It slightly raises every surviving share while deleting the most frustrated customers. The customers who cared most about mango vanish from the table entirely. That is the extreme form of censoring, and real stockouts produce it regularly [3]."
+    },
+    {
+      "title": "Conclusion",
+      "text": "The audit verdict is simple to state. A purchase frequency table after a stockout does not measure demand. In the composite market, mango demand was 20.8 percent of intended baskets. Purchases showed 9.2 percent. The difference was not sampling noise and not customer fickleness. It was censoring, visible as a one directional flow of twenty eight switchers. Banana's apparent popularity contained twelve displaced mango customers. Ordering from purchases would repeat the stockout every week. The table would confirm itself while losing sales.\n\nThe reporting rule follows directly. Whenever an option can run out, record intention or availability alongside purchases [1]. If neither was recorded, report bounds instead of a single share. The bounds here ran from 9.2 to 28.3 percent for mango. Their width honestly priced the missing information. A point estimate inside those bounds requires a stated model [10]. Presenting purchased share as demand requires no model, only silence about the empty crate. Silence is the one option the audit rejects.\n\nFor teaching, the example fits the frequency table skill without extra machinery [1]. Students build both tables, compute distortions, and draw paired bars. They then decide which table should guide next week's order. The mathematics is counting, dividing, and comparing. The lesson is that counting correctly is not the same as counting the right thing. Stockout research reached the same lesson from behaviour [2]. Categorical analysis reaches it from the joint table [6]. The market stall reaches it from an empty crate and a queue of disappointed customers.\n\nFuture work could relax the composite simplifications one at a time. Allowing abandonment would add a no purchase column. Recording stockout time would split the morning into full and censored regimes. Multi fruit baskets would turn the transition table into a set valued record. Each extension keeps the same audit spine. Name the estimand, show the joint distribution, bound what purchases cannot prove, and never let a censored share set next week's order. The mango that ran out still has something to teach. It teaches that absence in a table can be the loudest number in it.\n\nThree practical recommendations close the article. First, add an availability column to every tally where stock can run out. Note the hour each option disappears. Second, ask intention before choice whenever demand, rather than sales, is the quantity of interest. One short question prevents the feedback loop. Third, when only purchases survive, publish bounds and label any point estimate as modelled [10]. These recommendations cost almost nothing. They protect ordering, teaching, and market comparison alike.\n\nThe broader lesson travels beyond fruit. Library books that are always on loan look unpopular in borrowing tables. Clinic slots that fill by dawn look unwanted by afternoon patients. Course electives capped early look like minority tastes. In each case the record shows successful transactions, not frustrated demand. Frequency tables built from transactions inherit the cap. Auditing them requires asking who could not choose, and when the option vanished. That question is elementary, empirical, and decisive. It turns a tidy table back into evidence about people, rather than evidence about stock.\n\nThe classroom skill and the stallholder's order book thus need the same habit [1]. Count carefully, divide correctly, and then interrogate the generating process before believing the shares. Mango at 9.2 percent was never a fact about taste. It was a fact about a crate that emptied too soon. Tables that remember the crate tell the truth. Tables that forget it repeat the stockout, week after week, with improving precision and worsening judgement.\n\nA last word concerns honesty in small tables. Six rows and two hundred and forty customers may look too modest for the word audit. Yet the mechanism found here operates at every scale. Supermarket scanners, platform dashboards, and national surveys all record completed transactions. All of them can censor the option that ran out. The defence is never scale alone. The defence is a recorded choice set. Where the choice set is known, substitution can be measured and demand can be bounded. Where it is unknown, the most precise table remains a description of stock. Naming that limit is not pessimism about data. It is respect for the customers whose first choice never reached the tally, and for the readers who will order, teach, or decide from the numbers that remain [12]."
+    }
+  ],
+  "slug": "market-fruit-stockout-substitution-censored-demand-basket-audit-mathematics",
+  "tables": [
+    {
+      "caption": "Declared invented composite intended and purchased primary fruit counts for 240 weekly baskets.",
+      "rows": [
+        [
+          "Fruit",
+          "Intended count",
+          "Intended share",
+          "Purchased count",
+          "Purchased share",
+          "Distortion points"
+        ],
+        [
+          "Banana",
+          "60",
+          "25.0%",
+          "78",
+          "32.5%",
+          "+7.5"
+        ],
+        [
+          "Apple",
+          "45",
+          "18.8%",
+          "52",
+          "21.7%",
+          "+2.9"
+        ],
+        [
+          "Orange",
+          "40",
+          "16.7%",
+          "48",
+          "20.0%",
+          "+3.3"
+        ],
+        [
+          "Mango",
+          "50",
+          "20.8%",
+          "22",
+          "9.2%",
+          "-11.7"
+        ],
+        [
+          "Papaya",
+          "25",
+          "10.4%",
+          "24",
+          "10.0%",
+          "-0.4"
+        ],
+        [
+          "Grape",
+          "20",
+          "8.3%",
+          "16",
+          "6.7%",
+          "-1.7"
+        ],
+        [
+          "Total",
+          "240",
+          "100%",
+          "240",
+          "100%",
+          "0"
+        ]
+      ],
+      "source": "Invented composite teaching scenario stated in this article."
+    },
+    {
+      "caption": "Transition counts from intended fruit rows to purchased fruit columns in the composite scenario.",
+      "rows": [
+        [
+          "Intended / Purchased",
+          "Banana",
+          "Apple",
+          "Orange",
+          "Mango",
+          "Papaya",
+          "Grape",
+          "Row total"
+        ],
+        [
+          "Banana",
+          "58",
+          "1",
+          "1",
+          "0",
+          "0",
+          "0",
+          "60"
+        ],
+        [
+          "Apple",
+          "2",
+          "42",
+          "1",
+          "0",
+          "0",
+          "0",
+          "45"
+        ],
+        [
+          "Orange",
+          "1",
+          "1",
+          "38",
+          "0",
+          "0",
+          "0",
+          "40"
+        ],
+        [
+          "Mango",
+          "12",
+          "5",
+          "7",
+          "22",
+          "2",
+          "2",
+          "50"
+        ],
+        [
+          "Papaya",
+          "3",
+          "2",
+          "0",
+          "0",
+          "20",
+          "0",
+          "25"
+        ],
+        [
+          "Grape",
+          "2",
+          "1",
+          "1",
+          "0",
+          "2",
+          "14",
+          "20"
+        ],
+        [
+          "Column total",
+          "78",
+          "52",
+          "48",
+          "22",
+          "24",
+          "16",
+          "240"
+        ]
+      ],
+      "source": "Calculations from the declared invented composite inputs in this article."
+    }
+  ],
+  "title": "The Mango That Ran Out: Stockout Substitution and Censored Demand in a Market Fruit Basket Frequency Table"
+}
