@@ -1,0 +1,308 @@
+{
+  "abstract": "The objective of this article is to audit a rural school cistern using monthly rainfall totals alone. The method applies an exact daily water-balance ledger to a declared invented composite scenario. A 200-square-metre roof, a runoff coefficient of 0.85 and 120 millimetres of rain supply 20.4 cubic metres. Demand is 0.4 cubic metres daily for thirty days, and the 10-cubic-metre tank starts half full. Four calendars deliver identical monthly rain with different timing: even, weekly, early and late. Results show overflow of 3.8, 7.0, 14.2 and 9.2 cubic metres respectively. Even and weekly rain meet all demand, while early rain misses 0.8 cubic metres. Late rain misses 5.4 cubic metres, or 45 percent of demand, despite an 8.4-cubic-metre monthly surplus. Enlarging capacity repairs early clustering but never repairs demand missed before late rain arrives. Starting storage buffers that earlier failure almost one-for-one. The conclusion is that monthly aggregates cannot determine daily water service. Honest reporting must state starting storage, overflow, unmet demand, ending storage and the simulation time step.",
+  "article_type": "theoretical",
+  "author": "Paulo Sérgio de Andrade",
+  "bncc": "EM13MAT201",
+  "classification": [
+    "Mathematics"
+  ],
+  "declarations": {
+    "ai_use": "AI assistance was used in drafting and checking this article; the author reviewed the content and takes responsibility for it.",
+    "author_contributions": "The author conceived the analysis, performed all calculations, wrote the article and approved the final version.",
+    "conflict_of_interest": "The author declares no conflict of interest.",
+    "data_availability": "All composite inputs, tables, equations and recomputations are stated in full in the article; cited sources are publicly available.",
+    "ethics": "No human participants, animals or personal data were involved; the school, roof, rainfall calendars, demand and cistern are a declared invented composite teaching scenario created for this analysis.",
+    "funding": "No external funding was received for this article.",
+    "license": "This article is published under the CC BY 4.0 license."
+  },
+  "discipline": "Mathematics",
+  "equations": [
+    "collectable inflow = 0.120 m x 200 m2 x 0.85 = 20.4 m3",
+    "monthly demand = 30 x 0.4 = 12.0 m3; monthly surplus = 20.4 - 12.0 = 8.4 m3",
+    "demand ratio = 12.0/20.4 = 0.588; capacity ratio = 10.0/20.4 = 0.490",
+    "one 30 mm pulse = 0.030 x 200 x 0.85 = 5.1 m3 = 12.75 days of demand",
+    "mass balance: 5.0 + 20.4 = supplied + overflow + ending storage = 25.4 m3",
+    "late unmet demand = 0.2 + 13 x 0.4 = 5.4 m3 = 45% of 12.0 m3",
+    "weekly overflow = 0.1 + 3 x 2.3 = 7.0 m3; early overflow = 0.1 + 3 x 4.7 = 14.2 m3"
+  ],
+  "journal": "Dragonfly Journal of Mathematics",
+  "keywords": [
+    "rainwater harvesting",
+    "cistern sizing",
+    "water balance",
+    "rainfall timing",
+    "overflow",
+    "unmet demand"
+  ],
+  "language": "en",
+  "orcid": "0009-0007-6299-2008",
+  "published_at": "2026-12-29T18:35:58Z",
+  "references": [
+    {
+      "authors": "Brasil. Ministério da Educação",
+      "database": "mec",
+      "source": "Ministério da Educação",
+      "source_site": "https://www.gov.br/mec/",
+      "title": "Base Nacional Comum Curricular",
+      "url": "https://www.gov.br/mec/",
+      "year": 2018
+    },
+    {
+      "authors": "Perius, C. F.; Tassi, R.; Lamberti, L. A.; Silva, A. G.; Böck, L. E.",
+      "database": "scielo",
+      "source": "Revista Brasileira de Recursos Hídricos",
+      "source_site": "https://www.scielo.br/",
+      "title": "Influence of rainfall and design criteria on performance of rainwater harvesting systems placed in different Brazilian climatological conditions",
+      "url": "https://doi.org/10.1590/2318-0331.262120210067",
+      "year": 2021
+    },
+    {
+      "authors": "Fewkes, A.; Butler, D.",
+      "database": "sage journals",
+      "source": "Building Services Engineering Research and Technology",
+      "source_site": "https://journals.sagepub.com/",
+      "title": "Simulating the performance of rainwater collection and reuse systems using behavioural models",
+      "url": "https://doi.org/10.1177/014362440002100204",
+      "year": 2000
+    },
+    {
+      "authors": "Mitchell, V. G.",
+      "database": "wiley",
+      "source": "Hydrological Processes",
+      "source_site": "https://onlinelibrary.wiley.com/",
+      "title": "How important is the selection of computational analysis method to the accuracy of rainwater tank behaviour modelling?",
+      "url": "https://doi.org/10.1002/hyp.6499",
+      "year": 2007
+    },
+    {
+      "authors": "Ghisi, E.",
+      "database": "elsevier",
+      "source": "Building and Environment",
+      "source_site": "https://www.sciencedirect.com/",
+      "title": "Potential for potable water savings by using rainwater in the residential sector of Brazil",
+      "url": "https://doi.org/10.1016/j.buildenv.2005.03.018",
+      "year": 2006
+    },
+    {
+      "authors": "Palla, A.; Gnecco, I.; Lanza, L. G.",
+      "database": "elsevier",
+      "source": "Journal of Hydrology",
+      "source_site": "https://www.sciencedirect.com/",
+      "title": "Non-dimensional design parameters and performance assessment of rainwater harvesting systems",
+      "url": "https://doi.org/10.1016/j.jhydrol.2011.02.009",
+      "year": 2011
+    },
+    {
+      "authors": "Campisano, A.; Modica, C.",
+      "database": "elsevier",
+      "source": "Resources, Conservation and Recycling",
+      "source_site": "https://www.sciencedirect.com/",
+      "title": "Optimal sizing of storage tanks for domestic rainwater harvesting in Sicily",
+      "url": "https://doi.org/10.1016/j.resconrec.2012.03.007",
+      "year": 2012
+    },
+    {
+      "authors": "Ward, S.; Memon, F. A.; Butler, D.",
+      "database": "pubmed",
+      "source": "Water Science and Technology",
+      "source_site": "https://pubmed.ncbi.nlm.nih.gov/20057094/",
+      "title": "Rainwater harvesting: model-based design evaluation",
+      "url": "https://doi.org/10.2166/wst.2010.783",
+      "year": 2010
+    },
+    {
+      "authors": "Associação Brasileira de Normas Técnicas",
+      "database": "abnt",
+      "source": "ABNT",
+      "source_site": "https://www.abnt.org.br/",
+      "title": "ABNT NBR 15527: Aproveitamento de água de chuva de coberturas para fins não potáveis em áreas urbanas — Requisitos",
+      "url": "https://www.abnt.org.br/",
+      "year": 2019
+    },
+    {
+      "authors": "Santos, V. C.; Neves, M. G. F. P.; Souza, V. C. B.",
+      "database": "scielo",
+      "source": "Revista Brasileira de Recursos Hídricos",
+      "source_site": "https://www.scielo.br/",
+      "title": "Assessment of rainwater harvesting system through continuous simulation with sub-daily data",
+      "url": "https://doi.org/10.1590/2318-0331.282320230029",
+      "year": 2023
+    },
+    {
+      "authors": "Londra, P. A.; Kotsatos, I.-E.; Theotokatos, N.; Theocharis, A. T.; Dercas, N.",
+      "database": "mdpi",
+      "source": "Hydrology",
+      "source_site": "https://www.mdpi.com/",
+      "title": "Reliability Analysis of Rainwater Harvesting Tanks for Irrigation Use in Greenhouse Agriculture",
+      "url": "https://doi.org/10.3390/hydrology8030132",
+      "year": 2021
+    },
+    {
+      "authors": "OECD",
+      "database": "oecd",
+      "source": "OECD Publishing",
+      "source_site": "https://www.oecd.org/",
+      "title": "PISA 2022 Assessment and Analytical Framework",
+      "url": "https://doi.org/10.1787/dfe0bf9c-en",
+      "year": 2023
+    }
+  ],
+  "sections": [
+    {
+      "title": "Introduction",
+      "text": "A monthly rainfall total looks reassuringly complete on a school noticeboard. It fits in one cell of a spreadsheet. It can be multiplied by a roof area in seconds. It also hides the order in which water actually arrived. That order decides whether a cistern overflows on Monday and runs dry three weeks later. This article audits that gap for a rural school cistern fed by roof rain. The school, roof, rainfall calendar, demand and tank are a declared invented composite teaching scenario. No real school was measured, and no field claim is made anywhere below. Every number can be recomputed from the inputs stated in the Approach section. The curricular anchor is the Brazilian skill on community measurements of perimeter, area, volume, capacity and mass [1]. That skill invites exactly this kind of situated arithmetic with units attached [1]. Brazilian research likewise treats rainfall pattern and design criteria as joint drivers of harvesting performance [2]. A total alone therefore answers a weaker question than families usually ask. They ask whether water will be there on each school day. They also ask how much captured rain is thrown away as overflow. Those questions need a ledger, not a single product. Behavioural tank models were developed precisely to track such daily mass flows through storage [3]. The audit here keeps that ledger deliberately small enough for hand checking.\n\nThirty days, one tank and four rainfall calendars carry the whole argument. Each calendar delivers exactly 120 millimetres during the month. Each calendar also sends exactly 20.4 cubic metres toward the same tank. Demand stays fixed at 0.4 cubic metres on every one of the thirty days. The tank starts half full, holding 5.0 of its 10.0 cubic metres. Only the timing of rain changes between the four calendars. If monthly totals were sufficient, all four outcomes would coincide. They do not coincide, and the differences are neither tiny nor mysterious. Even rain overflows 3.8 cubic metres and never misses demand. Weekly bursts overflow 7.0 cubic metres and also never miss demand. Rain crowded into the first four days overflows 14.2 cubic metres. That early calendar still leaves 0.8 cubic metres of demand unmet. Rain postponed to the final four days is harsher still for users. It leaves 5.4 cubic metres unmet, which is 45 percent of monthly demand. Yet its monthly inflow exceeds monthly demand by 8.4 cubic metres. A surplus month can therefore contain a long dry failure inside it. The tank ends that late calendar with 9.6 cubic metres stored. Water arriving after the failure cannot travel backwards in time. Overflow and shortage are not opposite ends of one monthly scale. They can grow together when rain is badly timed.\n\nThe late calendar overflows 9.2 cubic metres while missing 5.4 cubic metres. Reporting only captured volume would flatter that calendar badly. Reporting only ending storage would flatter it even more. A fair audit must report overflow, unmet demand and ending storage together. It must also state the starting storage, because yesterday's water is today's buffer. Three audiences benefit from separating these quantities cleanly. Students learn that multiplication and simulation answer different questions. School managers learn why a bigger tank cannot fix every calendar. Designers learn which failure a proposed enlargement actually repairs. Enlarging the tank helps the early calendar a great deal. The same enlargement does nothing for demand missed before late rain arrives. That asymmetry is the practical heart of the audit. Capacity stores water across time, but only forwards in time. Timing failures before the first storm are storage-at-the-start failures. Timing failures after clustered storms are capacity failures. Confusing those two failures leads to buying the wrong remedy. The article therefore treats the monthly total as an accounting identity. Identities must balance, but they do not guarantee daily service. Service is a path-dependent property of the whole sequence. Path dependence sounds abstract until a tap runs dry on day twenty. Then it becomes the only property that matters to the school. The contribution of this article is a new model ledger that separates four quantities monthly reports merge.\n\nThat contribution extends classroom volume arithmetic into a checkable audit of daily service. The sections below formalise the ledger, run the four calendars and stress the assumptions. Sensitivity checks vary capacity, starting storage, demand and runoff coefficient. A yield-before-spillage variant checks the within-day ordering convention too. The aim is not to size a real cistern for construction. Real sizing needs local rainfall series, water-quality rules and professional design. The aim is narrower and fully checkable by the reader. It shows, with exact arithmetic, what a monthly total cannot see. A useful analogy is a household budget paid once a month. Rent due on day two cannot wait for salary arriving on day twenty-eight. Annual income may exceed annual rent while eviction still threatens. Water storage plays the role of savings between income and bills. Overflow resembles income discarded because the savings account is full. Unmet demand resembles a bill that savings could not cover. The analogy is imperfect, because water cannot be borrowed against future rain. That imperfection strengthens rather than weakens the audit point. Credit can sometimes bridge a salary gap; a cistern cannot bridge a rain gap. Only water already stored, or supplied from elsewhere, serves today's demand. Schools feel this constraint through flushing, cleaning and garden watering. Those uses can be postponed unevenly, which adds a management lever.\n\nRationing non-essential use during a dry spell stretches the buffer. The Development section quantifies that lever for the late calendar. Halving demand during the dry spell nearly eliminates unmet demand. It does so without adding a single litre of rain. Management of timing therefore complements construction of capacity. A complete audit reports both levers instead of praising tank size alone. The four calendars also expose a reporting temptation in sustainability projects. Photographs of a full tank after storms prove storage, not service. Service evidence requires a dated record across dry days too. That distinction protects communities from well-meant but empty assurances [2]."
+    },
+    {
+      "title": "Theoretical Background",
+      "text": "Storage arithmetic begins with a conservation identity that no design can escape. Water entering a tank either leaves through use, leaves through overflow, or remains stored. Behavioural models apply that identity step by step at a chosen time interval [3]. Fewkes and Butler compared behavioural models across intervals and reservoir operating rules [3]. Their work warns that the modelling step itself shapes the answer [3]. A monthly step silently assumes rain can serve demand earlier in that month. A daily step forbids that impossible loan from the future. Mitchell examined how computational method selection affects rainwater tank modelling accuracy [4]. Time step, operating rule and record length all enter that accuracy question [4]. The present audit isolates one member of that family, namely rainfall timing. Roof runoff converts a rainfall depth into a volume through area and losses. One millimetre over one square metre equals one litre before losses. A runoff coefficient then discounts splashing, wetting, leakage and first-flush diversion. Brazilian estimates of potable-water savings depend on which end uses rainwater may serve [5]. Ghisi showed that residential savings potential varies strongly with demand composition [5]. A school cistern for flushing, cleaning and garden use faces the same boundary. Demand that rainwater is not allowed to serve cannot count as savings. Dimensionless parameters help compare systems of different sizes fairly [6].\n\nPalla, Gnecco and Lanza built performance assessment around non-dimensional design parameters [6]. Two ratios matter most in the composite scenario below. The demand ratio divides monthly demand by monthly collectable inflow. Here it equals 12.0 divided by 20.4, or about 0.588. Demand therefore claims roughly fifty-nine percent of collectable rain. The capacity ratio divides tank capacity by monthly collectable inflow. Here it equals 10.0 divided by 20.4, or about 0.490. The tank can hold roughly half of one month's collectable rain. A third ratio divides capacity by daily demand. That quotient is 25 days of demand stored in a full tank. Twenty-five days sounds generous until rain arrives in four large pulses. Each 30-millimetre pulse sends 5.1 cubic metres toward the tank. One pulse equals 12.75 days of demand arriving in a single step. The tank can accept a pulse only up to its free space that morning. Free space, not nominal capacity, is the operative variable each day. A half-full tank offers 5.0 cubic metres of free space. The first weekly pulse therefore overflows only 0.1 cubic metres immediately. Later pulses meet a tank refilled by earlier rain and drained slowly. Slow drainage between pulses is what converts clustering into overflow. Demand removes only 0.4 cubic metres per day from storage. A week of demand removes 2.8 cubic metres between weekly pulses.\n\nEach weekly pulse adds 5.1 cubic metres, a net gain of 2.3. Storage therefore ratchets upward until overflow becomes substantial. Even rain adds 0.68 cubic metres daily against 0.4 of demand. Its net gain is a gentle 0.28 cubic metres per day. The tank fills gradually and overflows only near the month's end. Early rain fills the tank almost immediately and wastes most inflow. Then twenty-six dry days drain storage at 0.4 per day. Draining 10.0 cubic metres takes exactly twenty-five days of demand. The early calendar consequently fails only near the final day. Late rain reverses the story in a crueller order. Twenty-six dry days first drain the starting 5.0 cubic metres. That starting store covers only twelve and a half days of demand. Demand then goes unmet while the sky withholds the monthly total. When rain finally arrives, the tank refills and overflows. The month closes looking abundant after failing for two weeks. Campisano and Modica used daily water-balance simulations across Sicilian rainfall stations [7]. Their dimensionless sizing methodology still rested on daily simulation underneath [7]. Regional regression equations summarised those simulations; they did not replace sequence. Ward, Memon and Butler evaluated simple design methods against continuous simulation [8]. Simple methods can misstate performance when sequence effects are strong [8]. Reliability language needs the same care as volume language.\n\nVolumetric reliability divides supplied volume by total demand volume. Daily reliability counts days on which demand was met in full. The early calendar supplies 93.3 percent of volume yet fails two days. The late calendar supplies only 55.0 percent of volume. It meets demand fully on just sixteen of thirty days. A single reliability percentage without its definition invites misreading. Overflow fraction divides overflow by collectable inflow. Even rain wastes 18.6 percent of collectable inflow as overflow. Weekly bursts waste 34.3 percent under identical monthly rain. Early rain wastes 69.6 percent, and late rain wastes 45.1 percent. Those four percentages describe timing, not climate generosity. Climate generosity was held fixed by construction in every calendar. The theory section therefore ends with a disciplined vocabulary. Inflow, overflow, supplied volume, unmet demand and storage are distinct ledgers. Any audit that merges them into one score hides the failure mode. Keeping them separate costs nothing and prevents expensive confusion. A gradient of clustering connects the even and weekly calendars smoothly. Rain every second day at 8 millimetres overflows 4.2 cubic metres. Rain every third day at 12 millimetres overflows 4.6 cubic metres. Rain every fifth day at 20 millimetres overflows 5.4 cubic metres. Rain every tenth day at 40 millimetres overflows 7.4 cubic metres. Each pattern still totals 120 millimetres across the month.\n\nEach pattern still meets all demand in this composite setting. Overflow nevertheless climbs steadily as pulses grow larger and rarer. The mechanism is free-space regeneration at only 0.4 cubic metres daily. Longer gaps regenerate more space, but pulses grow faster than gaps. A 40-millimetre pulse delivers 6.8 cubic metres in one step. Nine dry days regenerate only 3.6 cubic metres of free space. The mismatch guarantees spillage once storage is moderately full. Splitting each weekly pulse across two days helps only slightly. Eight pulses of 15 millimetres overflow 6.6 cubic metres in total. That is barely below the 7.0 from four weekly pulses. Demand between the paired pulses removes just 0.4 cubic metres. Fine splitting must approach the demand timescale to matter much. Daily even rain is the limiting case of perfect splitting. Its overflow of 3.8 cubic metres reflects surplus, not clustering. Even perfect timing cannot store a surplus beyond capacity forever. Starting half full with an 8.4-cubic-metre surplus forces some overflow. Minimum possible overflow here is bounded below by that arithmetic. Timing determines how far above the minimum a calendar sits. Weekly timing adds 3.2 cubic metres above the even benchmark. Early timing adds 10.4 cubic metres above that benchmark. Benchmarking against even rain separates surplus waste from timing waste. That separation is a second contribution of the ledger approach [6]."
+    },
+    {
+      "title": "Approach",
+      "text": "The composite school has a horizontal roof projection of 200 square metres. The runoff coefficient is fixed at 0.85 for every rainfall event. Monthly rainfall is fixed at 120 millimetres in all four calendars. Collectable inflow follows from depth, area and coefficient multiplied together. In cubic metres, that product is 0.120 times 200 times 0.85. The result is 20.4 cubic metres of collectable rain per month. Demand is 0.4 cubic metres per day for thirty days. Monthly demand therefore equals exactly 12.0 cubic metres. The cistern capacity is 10.0 cubic metres of usable storage. Starting storage is 5.0 cubic metres on the morning of day one. Dead storage below the outlet is excluded by defining usable capacity. Evaporation, leakage and treatment losses are set to zero by declaration. Those omissions favour the tank, so failures cannot blame hidden losses. First-flush diversion is folded into the single runoff coefficient. Water quality is outside the audit, although real systems must address it. Brazilian technical requirements restrict roof rainwater to suitable non-potable uses [9]. The composite demand is therefore understood as flushing, cleaning and irrigation only. Four calendars distribute the same 120 millimetres differently. The even calendar rains 4 millimetres on each of thirty days. Each even day sends 0.68 cubic metres toward the tank. The weekly calendar rains 30 millimetres on days 1, 8, 15 and 22.\n\nEach weekly pulse sends 5.1 cubic metres toward the tank. The early calendar rains 30 millimetres on days 1, 2, 3 and 4. The late calendar rains 30 millimetres on days 27, 28, 29 and 30. Every calendar sums to 120 millimetres and 20.4 cubic metres. The daily update follows a yield-after-spillage ordering convention. Inflow first joins storage, and any excess above capacity overflows. Demand is then withdrawn from whatever storage remains. Unmet demand records any part of the 0.4 that storage cannot cover. Storage can never fall below zero or rise above capacity. Santos and colleagues assessed harvesting through continuous simulation with sub-daily data [10]. Finer time steps reveal within-day ordering that daily steps compress [10]. The audit therefore also runs a yield-before-spillage variant as a check. That variant withdraws demand before computing overflow each day. Comparing both orderings bounds the effect of the daily convention. The procedure follows a fixed protocol at each step of the analysis. Selection criteria for calendars required identical monthly totals and different timing only. Data sources for parameters are declared assumptions, not measurements, and exclusion of losses is explicit. We compare each calendar against the monthly-only method using the same criteria. Four outcome ledgers are recorded for every calendar. Overflow totals water rejected because the tank was already full. Supplied volume totals water actually delivered to demand.\n\nUnmet demand totals the shortfall against the 12.0 cubic metres requested. Ending storage records what remains for the following month. A mass-balance check must close for every single run. Starting storage plus inflow must equal supplied plus overflow plus ending storage. That identity is verified numerically for all four calendars below. Sensitivity runs then vary one assumption at a time. Capacity takes values of 6, 8, 10, 12, 15 and 18 cubic metres. Starting storage takes values from empty to completely full. Daily demand takes values of 0.3, 0.4 and 0.5 cubic metres. The runoff coefficient takes values of 0.70, 0.85 and 0.95. Each sensitivity keeps the four rainfall calendars unchanged. One-at-a-time variation attributes each change to a single cause. Londra and colleagues likewise used daily water balance to study tank reliability [11]. Their greenhouse setting differs, but the ledger logic is identical [11]. Reliability there also depended jointly on capacity and demand pattern [11]. No statistical inference is attempted from four invented calendars. They are counterexamples, not a sample from a climate distribution. A counterexample needs only exact arithmetic and honest labelling. Its force comes from holding every monthly aggregate constant. Any method using only those aggregates must predict identical outcomes. Observed outcomes differ, so such a method is refuted for service questions. That logical structure is stronger than a correlation across many sites.\n\nIt also keeps the mathematics accessible to secondary-school readers. Every run can be reproduced in a spreadsheet with three columns. Storage, overflow and unmet demand update row by row. Readers are invited to rebuild the ledger before trusting it. Two extension runs probe management responses inside the same ledger. The first extension rations demand during the late dry spell. Demand falls to 0.2 cubic metres daily for twenty-six days. It returns to 0.4 during the final four rainy days. Requested volume then totals 6.8 cubic metres instead of 12.0. The second extension adds garden use on weekly pulse days. Demand rises to 0.6 cubic metres on those four days. Requested volume then totals 12.8 cubic metres instead of 12.0. Both extensions keep rainfall, capacity and starting storage unchanged. They test whether behaviour can substitute for construction. A carryover run then appends a second month of even rain. Each calendar's ending storage becomes the next month's starting storage. That run checks whether one month's failure poisons the following month. It also checks whether a full ending gauge guarantees smooth service. All extension arithmetic uses the same yield-after-spillage update rule. No new parameters enter beyond the stated demand changes. Results are reported with the same four outcome ledgers. Mass balance is checked again for every extension run. Rounding is kept to one decimal place in cubic metres.\n\nPercentages are rounded to one decimal place as well. Exact fractions are given where rounding might hide a discrepancy. The spreadsheet logic needs only maximum and minimum functions. Overflow is the excess of storage plus inflow over capacity. Supplied volume is the smaller of demand and available storage. Those two formulas, copied down thirty rows, reproduce everything below [3]."
+    },
+    {
+      "title": "Development and Discussion",
+      "text": "Start with the prediction a monthly method would naturally make. Monthly inflow is 20.4 cubic metres and monthly demand is 12.0. The monthly surplus is therefore 8.4 cubic metres. Adding surplus to starting storage gives 13.4 cubic metres. Capping that figure at capacity predicts a full tank at month end. Implied overflow would be 3.4 cubic metres, with zero unmet demand. That prediction matches none of the four daily calendars exactly. Even rain comes closest, overflowing 3.8 and ending at 9.6. The small gap comes from overflow occurring before some demand withdrawals. Weekly bursts overflow 7.0 cubic metres, double the monthly prediction. Their ending storage is 6.4 cubic metres, far from full. Early rain overflows 14.2 cubic metres, over four times the prediction. It ends empty and still misses 0.8 cubic metres of demand. Late rain overflows 9.2 cubic metres and misses 5.4 cubic metres. It nevertheless ends at 9.6 cubic metres, nearly full. One monthly prediction thus misses overflow by up to 10.8 cubic metres. It misses unmet demand by up to 5.4 cubic metres. Those errors arise with perfect knowledge of every monthly aggregate. Better monthly data cannot repair a method blind to sequence. The mass balance nevertheless closes in every calendar. Even rain satisfies 5.0 plus 20.4 equals 12.0 plus 3.8 plus 9.6. Weekly bursts satisfy 25.4 equals 12.0 plus 7.0 plus 6.4.\n\nEarly rain satisfies 25.4 equals 11.2 plus 14.2 plus 0.0. Late rain satisfies 25.4 equals 6.6 plus 9.2 plus 9.6. Conservation holds while service varies dramatically across calendars. That contrast is the cleanest statement of the audit result. Accounting identities constrain totals; they do not schedule water. Walk through the weekly calendar to see the ratchet working. Day one adds 5.1 to the starting 5.0, reaching 10.1. Overflow discards 0.1, demand withdraws 0.4, and storage closes at 9.6. Six dry days then remove 2.4 cubic metres of demand. Storage stands at 7.2 before the second pulse on day eight. That pulse lifts storage to 12.3, so 2.3 overflows at once. Demand leaves 9.6 again after the second pulse day. The pattern repeats with pulses on days fifteen and twenty-two. Overflow on those days is 2.3 cubic metres each time. Total overflow is 0.1 plus three times 2.3, equalling 7.0. The arithmetic is simple enough to check on paper. Its lesson is that free space regenerates only at the demand rate. Pulses arriving faster than demand can empty space must spill. Even rain shows the opposite rhythm in miniature. Daily net gain is 0.68 minus 0.4, or 0.28 cubic metres. Starting from 5.0, storage reaches capacity during day nineteen. Overflow then continues at 0.28 cubic metres on later days. Total overflow accumulates to 3.8 cubic metres by day thirty.\n\nNo demand is missed because storage never approaches empty. Gentle rain wastes less water and serves every day. Early rain concentrates waste at the very beginning. Day one overflows 0.1, and each later pulse overflows 4.7. Three pulses at 4.7 plus the first 0.1 give 14.2 total. Storage then drains from 9.6 after day four. Twenty-four further days of demand remove exactly 9.6 cubic metres. Day twenty-nine and day thirty consequently receive nothing. Unmet demand is two days times 0.4, equalling 0.8. Volumetric reliability is 11.2 divided by 12.0, or 93.3 percent. Daily reliability is twenty-eight full days out of thirty. Both figures look respectable while the tank stands empty. Next month would begin with no buffer at all. Ending storage is therefore part of honest performance reporting. Late rain fails in the middle rather than at the end. Starting storage covers days one through twelve completely. Day thirteen receives only 0.2 of its 0.4 demand. Days fourteen through twenty-six receive nothing from the cistern. Unmet demand accumulates to 0.2 plus thirteen times 0.4. That sum is 5.4 cubic metres, or 45 percent of demand. Rain then arrives on four consecutive days and refills storage. Overflow during those four days totals 9.2 cubic metres. The month ends with 9.6 cubic metres stored. A visitor inspecting only the final gauge would call it success.\n\nStudents who lived through days thirteen to twenty-six would disagree. Timing audits exist to protect those students from gauge-based complacency. Capacity sensitivity separates the two failure modes sharply. At 6 cubic metres, early rain misses 4.8 and late rain misses 5.4. At 8 cubic metres, early unmet demand falls to 2.8. At 10 cubic metres, it falls further to 0.8. At 12 cubic metres, early rain misses nothing at all. Late rain still misses 5.4 at every capacity tested. Even an 18-cubic-metre tank cannot serve demand before rain falls. Capacity buys protection against clustering after rain has arrived. It buys no protection against drought before the first storm. Starting storage is the only buffer against that second failure. With an empty start, late rain misses 10.4 cubic metres. With a full start, late rain misses only 0.4 cubic metres. Starting storage shifts late failure almost one-for-one. Each extra cubic metre at the start prevents one cubic metre unmet. That holds until the starting store nearly covers the dry spell. Early rain, by contrast, misses 0.8 regardless of starting storage. Extra starting water simply overflows during the opening pulses. The same input is precious in one calendar and worthless in another. Context decides the value of stored water, not volume alone. Demand sensitivity tells a similarly asymmetric story. At 0.3 cubic metres daily, early rain misses nothing.\n\nLate rain still misses 2.8 cubic metres at that lower demand. At 0.5 daily, early unmet demand rises to 3.5. Late unmet demand rises to 8.0, two-thirds of the 15.0 requested. Higher demand drains buffers faster and deepens every dry spell. It also reduces overflow, because space regenerates more quickly. Even rain overflow falls from 6.7 at low demand to 0.9 at high demand. Using more water can therefore reduce waste while raising shortage risk. Runoff sensitivity moves overflow without touching late failure. At a coefficient of 0.70, collectable inflow falls to 16.8 cubic metres. Even overflow shrinks to 0.2 and weekly overflow to 3.4. Early overflow remains large at 10.6 cubic metres. Late unmet demand stays fixed at 5.4 cubic metres. At a coefficient of 0.95, inflow rises to 22.8 cubic metres. Overflow grows in every calendar, reaching 16.6 for early rain. Late unmet demand still stays at 5.4 cubic metres. Roof improvements cannot help before any rain reaches the roof. That sentence sounds obvious, yet monthly methods obscure it completely. The ordering convention check gives reassuringly small differences. Yield-before-spillage reduces overflow by 0.4 in three calendars. Early unmet demand halves from 0.8 to 0.4 under that variant. Late unmet demand is unchanged at 5.4 cubic metres. Within-day ordering matters at the margin, not for the headline. Mitchell's warning about computational method remains relevant at finer scales [4].\n\nSub-daily data would matter for hourly demand peaks [10]. Neither refinement rescues a purely monthly calculation. Perius and colleagues found performance sensitive to rainfall and design criteria jointly [2]. The composite calendars dramatise that joint sensitivity in miniature [2]. Design guidance follows directly from the failure taxonomy. If storms cluster early, enlarge capacity or find overflow uses. Garden irrigation during wet weeks can absorb some surplus. If rain arrives late, protect starting storage and ration early demand. A reserve rule that restricts non-essential use extends the buffer. Backup supply must cover the dry spell that storage cannot. Reporting guidance is equally concrete for school projects. Always state starting storage beside any monthly rainfall figure. Always report overflow and unmet demand as separate quantities. Always name the time step used in the simulation. Always show ending storage, because next month inherits it. Those four habits convert a flattering total into an audit. They also align classroom arithmetic with professional practice [8]. Continuous simulation earned its place by respecting sequence [8]. Dimensionless ratios then help compare audited systems across sizes [6]. The ratios describe exposure; the ledger decides service. Mathematical literacy includes knowing which tool answers which question [12]. International assessment frameworks value modelling real situations with explicit assumptions [12]. This audit models one situation with every assumption declared. Its numbers are invented, but its logical refutation is exact.\n\nMonthly aggregates cannot determine daily service, in any climate. That conclusion survives every sensitivity run performed above. The clustering gradient deserves a slower reading. Alternate-day rain overflows 4.2 cubic metres and ends at 9.2. Three-day spacing overflows 4.6 and ends at 8.8 cubic metres. Five-day spacing overflows 5.4 and ends at 8.0 cubic metres. Ten-day spacing overflows 7.4 and ends at 6.0 cubic metres. Service remains perfect across that whole gradient. Waste, however, rises by 3.2 cubic metres from alternate-day to ten-day spacing. A project reporting only service would call those calendars identical. A project reporting only overflow would miss their shared reliability. Both ledgers are needed because they answer different stakeholder questions. Water managers care about wasted capture and drainage load. School users care about taps working every single day. Funders should care about both, weighted by local scarcity. Rationing transforms the late calendar more than any tank enlargement. Halving dry-spell demand cuts unmet volume from 5.4 to 0.2. Requested volume falls to 6.8, and supplied volume reaches 6.6. Volumetric reliability against the rationed request is 97.1 percent. The tank still overflows 9.2 cubic metres when rain finally arrives. Rationing protects users; it does not capture the late surplus. Combining rationing with overflow uses would address both ledgers. Garden irrigation after the storms could absorb part of that surplus.\n\nSuch scheduling is cheaper than concrete and available immediately. It requires, however, honest forecasting of the dry spell length. Rationing too late wastes the buffer on non-essential uses. Rationing too early imposes hardship that rain would have spared. A reserve threshold rule can automate that judgement call. For example, restrict garden use whenever storage falls below 3.0 cubic metres. That threshold preserves seven and a half days of essential demand. The exact threshold belongs to local priorities, not this audit. Extra garden use on pulse days shows the mirror-image lever. Raising pulse-day demand to 0.6 cuts weekly overflow to 6.4. Supplied volume rises to 12.8 cubic metres with zero unmet demand. Ending storage falls slightly, from 6.4 to 6.2 cubic metres. Using water when it is abundant converts waste into benefit. That conversion is modest here because extra use totals only 0.8. Larger wet-season uses could absorb far more overflow. Carryover into a second even month softens several verdicts. Starting from empty, the early calendar then overflows nothing. It meets all second-month demand and ends at 8.4 cubic metres. Starting from 9.6, even and late calendars overflow 8.4 in month two. Their full gauges become a liability when rain turns gentle. Weekly carryover starting at 6.4 overflows 5.2 cubic metres. Every calendar meets all demand during the even second month.\n\nOne bad month therefore need not poison the next month. Conversely, one full gauge guarantees nothing about the month after. Multi-month audits should carry storage forward explicitly, month by month. Annual totals hide even more sequence than monthly totals do. A wet year can contain a dry term that empties the cistern. Term-time service is what students actually experience at school. Reporting by school term aligns the ledger with lived experience [1]. That alignment is a practical recommendation, not a mathematical necessity. Mathematics supplies the ledger; institutions choose the reporting window. Choosing a window longer than the failure duration hides failures. Choosing the daily step reveals them at negligible computational cost. The audit therefore recommends daily ledgers with term-level summaries. Summaries should list worst dry-spell unmet demand separately. Averages across a term can dilute a two-week failure. Worst-spell reporting keeps the lived failure visible to decision-makers. These recommendations extend the original four-calendar comparison [8]. They remain testable in any spreadsheet by any reader."
+    },
+    {
+      "title": "Conclusion",
+      "text": "The objective was to audit what a monthly rainfall total cannot see. Four invented calendars delivered identical rain to an identical school cistern. Even rain overflowed 3.8 cubic metres and met every day of demand. Weekly bursts overflowed 7.0 cubic metres and also met all demand. Early rain overflowed 14.2 cubic metres yet missed 0.8 cubic metres. Late rain overflowed 9.2 cubic metres and missed 5.4 cubic metres. Monthly inflow exceeded monthly demand by 8.4 cubic metres throughout. Surplus and shortage therefore coexisted inside the same month. Mass balance closed exactly in all four calendars. Conservation constrained the totals without scheduling the water. Capacity enlargement repaired clustering failures after rain arrived. It never repaired demand missed before late rain fell. Starting storage, not capacity, buffered that earlier failure. Demand growth reduced overflow while deepening dry-spell shortage. Runoff improvements raised overflow without helping the late calendar. Within-day ordering changed results only at the margin. The method was a declared composite ledger, not field measurement. Its counterexamples refute monthly-only reasoning for daily service questions. Real design still needs local rainfall series and professional judgement. Brazilian rules on non-potable use bound any real application [9]. Classroom use needs only a spreadsheet and honest labels [1]. Report starting storage, overflow, unmet demand and ending storage together. Name the time step whenever a simulation result is quoted.\n\nA monthly total is an identity, not a promise of water. The cistern keeps its promises one day at a time. Three practical rules summarise the whole audit for practitioners. First, never size storage from a monthly or annual total alone. Second, diagnose whether failure comes from clustering or from drought order. Third, report overflow, unmet demand and ending storage as separate ledgers. Clustering failures respond to capacity, overflow uses and pulse splitting. Drought-order failures respond to starting reserves, rationing and backup supply. Confusing those remedies wastes money that schools rarely have. The clustering gradient showed waste rising with pulse size and spacing. Alternate-day rain wasted 4.2 cubic metres; ten-day spacing wasted 7.4. Service stayed perfect across that gradient, proving waste and reliability differ. Rationing showed behaviour substituting for construction in a dry spell. Halving dry-spell demand cut unmet volume from 5.4 to 0.2. Extra wet-day garden use converted some overflow into benefit. Carryover runs showed ending storage shaping the following month. An empty start then wasted nothing under gentle even rain. A nearly full start wasted 8.4 cubic metres in that same month. Gauges photograph a moment; ledgers narrate the whole sequence. Sustainability claims deserve narration, not just photographs. Students can rebuild every run with maximum and minimum formulas. That rebuildability is the pedagogical core of the contribution. A new model ledger, openly declared, beats a hidden simulation.\n\nReaders who distrust any figure can recompute it in minutes. Disagreement then targets assumptions, where it productively belongs. Local rainfall series can replace the invented calendars directly. Local demand patterns can replace the fixed daily demand. The ledger structure survives those substitutions unchanged. Water-quality treatment and plumbing design remain professional tasks. Nothing here licenses building a cistern without qualified design [9]. The mathematics licenses only a narrower, firmer claim. Sequence determines service when storage is finite. Totals determine only what conservation permits. Keeping those two truths separate is the audit's lasting lesson. A wet month and a dry tap are fully compatible. Planning that respects sequence can prevent that surprise. Future classroom work can replace each invented calendar with local gauge records. Students can then compare their own town against the four benchmarks. A local month resembling the late calendar deserves reserve planning. A local month resembling the early calendar deserves overflow planning. Benchmarks turn abstract timing into a recognisable local pattern. That recognition is where mathematics becomes civic usefulness. The cistern itself remains simple concrete, pipe and stored rain. Intelligence lies in the ledger kept beside it. Keep that ledger daily, and the month will stop lying."
+    }
+  ],
+  "slug": "rural-school-cistern-monthly-rainfall-timing-overflow-unmet-demand-audit-mathematics",
+  "tables": [
+    {
+      "caption": "Declared invented composite cistern inputs and the four rainfall calendars with identical monthly totals.",
+      "rows": [
+        [
+          "Item",
+          "Value",
+          "Unit or timing",
+          "Role in audit"
+        ],
+        [
+          "Roof projection",
+          "200",
+          "square metres",
+          "Catchment area"
+        ],
+        [
+          "Runoff coefficient",
+          "0.85",
+          "dimensionless",
+          "Loss discount"
+        ],
+        [
+          "Monthly rainfall",
+          "120",
+          "millimetres",
+          "Identical in all calendars"
+        ],
+        [
+          "Collectable inflow",
+          "20.4",
+          "cubic metres",
+          "Monthly supply"
+        ],
+        [
+          "Daily demand",
+          "0.4",
+          "cubic metres per day",
+          "Non-potable use"
+        ],
+        [
+          "Tank capacity",
+          "10.0",
+          "cubic metres usable",
+          "Storage limit"
+        ],
+        [
+          "Starting storage",
+          "5.0",
+          "cubic metres",
+          "Initial buffer"
+        ],
+        [
+          "Even calendar",
+          "4 mm daily",
+          "30 days",
+          "Gentle timing"
+        ],
+        [
+          "Weekly calendar",
+          "30 mm pulses",
+          "days 1, 8, 15, 22",
+          "Clustered timing"
+        ],
+        [
+          "Early calendar",
+          "30 mm pulses",
+          "days 1 to 4",
+          "Front-loaded timing"
+        ],
+        [
+          "Late calendar",
+          "30 mm pulses",
+          "days 27 to 30",
+          "Postponed timing"
+        ]
+      ],
+      "source": "Invented composite teaching scenario stated in this article."
+    },
+    {
+      "caption": "Daily-ledger outcomes for identical monthly rain, inflow, demand, capacity and starting storage.",
+      "rows": [
+        [
+          "Calendar",
+          "Overflow m3",
+          "Supplied m3",
+          "Unmet m3",
+          "Ending storage m3",
+          "Volumetric reliability"
+        ],
+        [
+          "Even",
+          "3.8",
+          "12.0",
+          "0.0",
+          "9.6",
+          "100%"
+        ],
+        [
+          "Weekly",
+          "7.0",
+          "12.0",
+          "0.0",
+          "6.4",
+          "100%"
+        ],
+        [
+          "Early",
+          "14.2",
+          "11.2",
+          "0.8",
+          "0.0",
+          "93.3%"
+        ],
+        [
+          "Late",
+          "9.2",
+          "6.6",
+          "5.4",
+          "9.6",
+          "55.0%"
+        ],
+        [
+          "Monthly-only prediction",
+          "3.4",
+          "12.0",
+          "0.0",
+          "10.0",
+          "100%"
+        ]
+      ],
+      "source": "Calculations from the declared invented composite inputs in this article."
+    }
+  ],
+  "title": "The Month Was Wet and the Tap Was Dry: Rainfall Timing, Overflow and Unmet Demand in a Rural School Cistern"
+}
