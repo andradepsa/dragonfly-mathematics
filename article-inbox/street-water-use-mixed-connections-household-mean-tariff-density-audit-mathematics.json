@@ -1,0 +1,285 @@
+{
+  "abstract": "The objective of this article is to audit how frequency bins, histogram density and an increasing block tariff can distort a mixed street water mean. The method uses a declared invented composite street with 48 houses, 12 small businesses, unequal class intervals, exact mixture arithmetic and sensitivity checks. Houses average 14.0 cubic metres monthly, businesses average 34.0, and all 60 connections average 18.0, so calling the mixed figure a household mean overstates house use by 28.6 percent. Results show a grouped median of 14.44 cubic metres, while frequency density peaks at 3.60 connections per cubic metre in the 10 to 15 bin. The 30 to 50 bin contains seven connections yet has density only 0.35, because its width spreads those cases across twenty units. Under a two-block tariff, the mixed mean bill is 100.4 tariff units against a house mean bill of 72.0, an overstatement of 39.4 percent. Between-group differences supply 44.4 percent of total variance, confirming that composition, not only behaviour, drives the headline. The conclusion is that frequency tables for street water should report houses and businesses separately, draw density rather than raw counts for unequal bins, and state bills beside volumes. This novel audit contributes a compact reporting protocol for classrooms, residents and utilities.",
+  "article_type": "theoretical",
+  "author": "Paulo Sérgio de Andrade",
+  "bncc": "EM13MAT406",
+  "classification": [
+    "Mathematics"
+  ],
+  "declarations": {
+    "ai_use": "AI assistance was used in drafting and checking this article; the author reviewed the content and takes responsibility for it.",
+    "author_contributions": "The author conceived the analysis, performed all calculations, wrote the article and approved the final version.",
+    "conflict_of_interest": "The author declares no conflict of interest.",
+    "data_availability": "All composite inputs, tables, equations and recomputations are stated in full in the article; cited sources are publicly available.",
+    "ethics": "No human participants, animals or personal data were involved; the street, houses, businesses, volumes, bills and tariff are a declared invented composite teaching scenario created for this analysis.",
+    "funding": "No external funding was received for this article.",
+    "license": "This article is published under the CC BY 4.0 license."
+  },
+  "discipline": "Mathematics",
+  "equations": [
+    "mu_mixed = 0.80(14.0) + 0.20(34.0) = 18.0 cubic metres",
+    "overstatement = (18.0 - 14.0)/14.0 = 0.286 = 28.6 percent",
+    "density_j = f_j/w_j; modal density = 18/5 = 3.60 connections per cubic metre",
+    "grouped mean = 1057.5/60 = 17.625 cubic metres",
+    "median = 10 + ((30 - 14)/18)(5) = 14.44 cubic metres",
+    "Var_total = 80.0 + 64.0 = 144.0; SD_total = 12.0 cubic metres",
+    "B(x) = 4 min(x,10) + 7 max(x-10,0) tariff units",
+    "mean bill = (48(72.0) + 12(214.0))/60 = 100.4 tariff units",
+    "h_Scott = 3.49(12.0)(60^(-1/3)) = 10.70; h_FD = 2(11.94)(60^(-1/3)) = 6.10"
+  ],
+  "journal": "Dragonfly Journal of Mathematics",
+  "keywords": [
+    "household water consumption",
+    "frequency table",
+    "histogram density",
+    "class interval",
+    "increasing block tariff",
+    "mixture mean"
+  ],
+  "language": "en",
+  "orcid": "0009-0007-6299-2008",
+  "published_at": "2026-12-29T17:51:44Z",
+  "references": [
+    {
+      "authors": "Brasil. Ministério da Educação",
+      "database": "mec",
+      "source": "Ministério da Educação",
+      "source_site": "https://www.gov.br/mec/",
+      "title": "Base Nacional Comum Curricular",
+      "url": "https://www.gov.br/mec/",
+      "year": 2018
+    },
+    {
+      "authors": "Grespan, A.; Garcia, J.; Brikalski, M. P.; Henning, E.; Kalbusch, A.",
+      "database": "elsevier",
+      "source": "Sustainable Cities and Society",
+      "source_site": "https://www.sciencedirect.com/",
+      "title": "Assessment of water consumption in households using statistical analysis and regression trees",
+      "url": "https://doi.org/10.1016/j.scs.2022.104186",
+      "year": 2022
+    },
+    {
+      "authors": "Cominola, A.; Preiss, L.; Thyer, M.; Maier, H. R.; Prevos, P.; Stewart, R. A.; Castelletti, A.",
+      "database": "nature",
+      "source": "npj Clean Water",
+      "source_site": "https://www.nature.com/",
+      "title": "The determinants of household water consumption: A review and assessment framework for research and practice",
+      "url": "https://doi.org/10.1038/s41545-022-00208-8",
+      "year": 2023
+    },
+    {
+      "authors": "Hussien, W. A.; Memon, F. A.; Savic, D. A.",
+      "database": "springer",
+      "source": "Water Resources Management",
+      "source_site": "https://link.springer.com/",
+      "title": "Assessing and modelling the influence of household characteristics on per capita water consumption",
+      "url": "https://doi.org/10.1007/s11269-016-1314-x",
+      "year": 2016
+    },
+    {
+      "authors": "Grafton, R. Q.; Ward, M. B.; To, H.; Kompas, T.",
+      "database": "wiley",
+      "source": "Water Resources Research",
+      "source_site": "https://agupubs.onlinelibrary.wiley.com/",
+      "title": "Determinants of residential water consumption: Evidence and analysis from a 10-country household survey",
+      "url": "https://doi.org/10.1029/2010WR009685",
+      "year": 2011
+    },
+    {
+      "authors": "Nauges, C.; Whittington, D.",
+      "database": "elsevier",
+      "source": "World Development",
+      "source_site": "https://www.sciencedirect.com/",
+      "title": "Evaluating the performance of alternative municipal water tariff designs: Quantifying the tradeoffs between equity, economic efficiency, and cost recovery",
+      "url": "https://doi.org/10.1016/j.worlddev.2016.10.014",
+      "year": 2017
+    },
+    {
+      "authors": "Qin, P.; Li, J.; Qin, Y.; Tan-Soo, J.-S.",
+      "database": "nature communications",
+      "source": "Nature Communications",
+      "source_site": "https://www.nature.com/",
+      "title": "Tariff familiarity sustains household water conservation",
+      "url": "https://doi.org/10.1038/s41467-025-66453-w",
+      "year": 2025
+    },
+    {
+      "authors": "Cesconetto, A. da R.; Fleischmann, L. H.; Henning, E.; Kalbusch, A.",
+      "database": "scielo",
+      "source": "Ambiente Construído",
+      "source_site": "https://www.scielo.br/",
+      "title": "Predicting residential water and electricity consumption: A case study using time series analysis",
+      "url": "https://doi.org/10.1590/s1678-86212026000100971",
+      "year": 2026
+    },
+    {
+      "authors": "Sturges, H. A.",
+      "database": "taylor francis",
+      "source": "Journal of the American Statistical Association",
+      "source_site": "https://www.tandfonline.com/",
+      "title": "The choice of a class interval",
+      "url": "https://doi.org/10.1080/01621459.1926.10502161",
+      "year": 1926
+    },
+    {
+      "authors": "Scott, D. W.",
+      "database": "oxford academic",
+      "source": "Biometrika",
+      "source_site": "https://academic.oup.com/",
+      "title": "On optimal and data-based histograms",
+      "url": "https://doi.org/10.1093/biomet/66.3.605",
+      "year": 1979
+    },
+    {
+      "authors": "Freedman, D.; Diaconis, P.",
+      "database": "springer",
+      "source": "Zeitschrift für Wahrscheinlichkeitstheorie und Verwandte Gebiete",
+      "source_site": "https://link.springer.com/",
+      "title": "On the histogram as a density estimator: L2 theory",
+      "url": "https://doi.org/10.1007/BF01025868",
+      "year": 1981
+    },
+    {
+      "authors": "Wand, M. P.",
+      "database": "taylor francis",
+      "source": "The American Statistician",
+      "source_site": "https://www.tandfonline.com/",
+      "title": "Data-based choice of histogram bin width",
+      "url": "https://doi.org/10.1080/00031305.1997.10473599",
+      "year": 1997
+    }
+  ],
+  "sections": [
+    {
+      "title": "Introduction",
+      "text": "A notice pinned beside a bakery door can turn one division into a neighbourhood verdict. Suppose the notice announces that the average household on the street uses 18.0 cubic metres of water each month. Residents whose meters rarely pass 12 cubic metres may read the sentence as an accusation. A shopkeeper with a laundry sink, a café dishwasher and a pavement hose may recognise a different reality. Both reactions can be reasonable because the announced denominator may not be households at all. It may be every metered connection, including premises where water supports trade rather than domestic life.\n\nThe problem examined here is therefore a question of naming before it is a question of arithmetic. When houses and small businesses share one frequency table, which mean deserves the household label? A second question follows from the table itself. If class intervals have unequal widths, should a histogram bar rise with the count in the class or with the density of cases per unit? A third question concerns money. When an increasing block tariff charges more after a threshold, does a distorted volume mean distort the mean bill by the same percentage, or by more?\n\nBrazilian secondary mathematics gives this audit a precise curricular home. Skill EM13MAT406 asks students to build and interpret frequency tables and graphs from sample surveys [1]. The skill is often practised with tidy equal-width classes and a single kind of respondent. Street water data are less obedient. Connections differ by activity, monthly volumes are right-skewed, and the classes printed by a utility or a school project may widen in the tail to avoid nearly empty rows. Those practical choices are exactly where interpretation can slip.\n\nEmpirical household research shows why a single centre should be handled cautiously. In Joinville, Grespan and colleagues analysed 394 households and reported mean monthly consumption of about 14.53 cubic metres per household [2]. Their average per capita consumption was about 143.67 litres per person per day [2]. Such figures describe surveyed homes, not a blend of homes and commercial premises. Transferring a household interpretation to a mixed connection mean would quietly change the population while keeping the reassuring word household.\n\nDeterminants research adds another warning against treating every high reading as waste. A broad review by Cominola and colleagues classifies household water determinants as observable, latent and external [3]. Occupant numbers, income, appliances, gardens, climate and habits can all move consumption [3]. A small business adds opening hours, customers, cleaning routines and process water to that list. The gap between a house mean and a shop mean may therefore express function, not carelessness. An audit must separate composition from behaviour before any conservation message is written.\n\nThe objective of this article is to quantify three linked distortions in one transparent composite street. First, mixture arithmetic measures how twelve businesses pull a sixty-connection mean away from the forty-eight-house mean. Second, frequency density corrects the visual message of unequal bins whose counts cannot be compared as bar heights. Third, a convex two-block tariff shows how the same mixture inflates a mean bill more strongly than it inflates mean volume. Variance decomposition and sensitivity checks then test whether the findings survive plausible relabelling, conversion and conservation scenarios.\n\nThe contribution is a novel audit protocol rather than a claim about a real street. Every count, volume, standard deviation and bill in the composite scenario is invented and declared as such. That invention is a strength for teaching because each input can be inspected and every result recomputed by hand. The new approach joins three topics usually taught apart: weighted means, histogram density and piecewise linear pricing. It also supplies exact language for reporting, so a correct table is not followed by an incorrect headline.\n\nA notice can be arithmetically correct and civically misleading at the same time. The division 1080 by 60 truly equals eighteen, yet the noun attached to that quotient decides whether neighbours feel accused, reassured or ignored. Public statistics therefore need a grammar of denominators: connections, households, residents, premises and bills cannot be swapped for rhetorical convenience. This article treats that grammar as mathematics, because each noun selects a different set, weight and policy response. The audit begins whenever a headline average sounds simpler than the street it claims to describe.\n\nThree audiences can use the protocol without specialist software. Students can audit a frequency table before drawing its histogram or naming its average. Residents can ask whether a street figure includes shops, vacant premises or shared meters. Utility staff can publish connection, household and business summaries side by side when a tariff change is debated. The sections that follow review the relevant theory, state the composite design, develop the calculations and close with a reporting checklist."
+    },
+    {
+      "title": "Theoretical Background",
+      "text": "Household water consumption is a ratio waiting for its denominator. Hussien, Memon and Savic modelled per capita consumption from household characteristics in an urban developing-world setting [4]. Their work illustrates a general principle: a dwelling total and a person-based rate answer different questions [4]. The present audit applies the same discipline one level higher. A connection total, a household mean and a business mean are distinct estimands, even when one spreadsheet column contains all the readings. Naming the unit is part of the measurement, not a caption added afterwards.\n\nPrice also belongs in the background because volume and bill need not move in proportion. Grafton and colleagues used a ten-country household survey to study residential consumption determinants [5]. They found that average volumetric price predicted differences in consumption after household characteristics were considered [5]. That evidence does not estimate demand on the invented street. It does justify examining the tariff as a mathematical function rather than treating the bill as a fixed multiple of volume. Once price per unit changes at a threshold, distribution shape matters.\n\nTariff design research makes the equity issue explicit. Nauges and Whittington modelled alternative municipal water tariff designs and their trade-offs among equity, efficiency and cost recovery [6]. Increasing block tariffs can protect a basic quantity while charging more for higher use [6]. Yet a block boundary drawn per connection treats a large household, a small café and a single resident through the same volumetric gate. The audit therefore separates two judgements: whether blocks are desirable policy, and whether a mixed mean describes who crosses them.\n\nComprehension is a further reason to report bills plainly. Qin and colleagues studied tariff familiarity and household conservation in Chinese counties over seven years [7]. Their results indicate that reforms changing structure and rates together produced weaker lasting conservation than rate changes under a familiar structure [7]. A street notice that mixes households with businesses adds avoidable confusion to an already nonlinear price signal. Clear strata, thresholds and mean bills cannot guarantee saving, but they remove one source of misreading.\n\nBrazilian time-series work shows that aggregation level changes the story again. Cesconetto and colleagues modelled residential water and electricity consumption in Joinville from January 2013 to March 2024 [8]. City totals, per capita series and household distributions each support different decisions [8]. A single street sits between the dwelling and the city. Its total helps estimate local demand, its household median describes a typical home, and its business tail may identify premises needing leak checks or efficient equipment. No one statistic performs all three jobs.\n\nFrequency classes have their own long theoretical history. Sturges proposed a rule for choosing a class interval from the range and number of observations [9]. The rule aims at a readable number of classes for a single series [9]. It does not license unequal widths to be drawn as if they were equal. In the composite table, widths of 5, 10, 20 and 30 cubic metres appear because the upper tail is sparse. Readability may justify those widths in print, but the histogram must then encode area, not merely count.\n\nScott derived an optimal histogram bin width under integrated mean squared error criteria [10]. His normal-reference rule uses sample size and standard deviation to balance roughness against oversmoothing [10]. Freedman and Diaconis developed the histogram as a density estimator and proposed a width based on the interquartile range [11]. Their approach is less easily stretched by extreme observations than a standard-deviation rule [11]. Wand later reviewed data-based bin-width choice and its dependence on the underlying density [12]. Together, these sources frame bin choice as estimation, not decoration.\n\nDensity is the bridge between the frequency table and the picture. For a class containing f connections across width w, frequency density is f divided by w. Multiplying density by width returns the count, so bar area carries the frequency. Relative density divides further by the number of connections, making total bar area equal one. With equal widths, count height and density height differ only by a constant scale. With unequal widths, plotting counts as heights gives wide tail classes a visual weight they have not earned.\n\nMixture means obey an equally simple identity. If houses form share p of connections with mean mu_h, and businesses form share 1 minus p with mean mu_b, the mixed mean is p mu_h plus (1 minus p) mu_b. The distortion relative to houses is (1 minus p)(mu_b minus mu_h). A minority can therefore move the headline substantially when its mean is far away. Here businesses are one fifth of connections and average twenty cubic metres more than houses, producing a four-unit lift before any behaviour changes.\n\nVariance decomposition explains why the mixed distribution looks so dispersed. Total variance equals average within-group variance plus variance between group means. The second term is not noise inside homes or shops; it is separation between kinds of premises. Reporting only the pooled standard deviation invites readers to imagine equally variable households. Reporting strata reveals that much of the spread is structural. That distinction matters for leak detection, because a business reading far above the house median may still sit near the business centre.\n\nCumulative frequency adds a threshold reading that density alone cannot supply. An ogive through the class boundaries shows that 53.3 percent of connections lie below fifteen cubic metres and 71.7 percent below twenty. Those shares answer how many premises sit under a policy line, whereas density answers where cases crowd along the scale. Confusing the two can make a wide upper class look like a surge in users. A complete frequency report keeps count, share, cumulative share and density in separate columns, each with its own unit and question.\n\nComposition effects also resemble Simpson-type reversals, even without a full reversal here. A street can appear thirstier after shops arrive, calmer after a workshop closes, or more wasteful after small households replace larger ones, although no continuing resident changes behaviour. Fixed-weight standardisation separates such roster changes from within-group change. The distinction is familiar in price indices and mortality comparisons, and it belongs in neighbourhood water reporting whenever land use is shifting. Without it, planning decisions may punish residents for a change in the commercial mix.\n\nThe tariff function introduces convexity. A bill charging four units per cubic metre up to ten, then seven units beyond ten, has a slope that rises at the threshold. For a convex function, the mean of bills is at least the bill evaluated at mean volume, with equality only in special cases. This is Jensen's inequality in everyday dress. Spread across the threshold raises average bills beyond the bill of the average connection. Mixture and convexity can consequently compound, which the calculations below quantify exactly."
+    },
+    {
+      "title": "Approach",
+      "text": "The composite street contains sixty metered connections observed for one invented month. Forty-eight are houses and twelve are small businesses such as cafés, salons, bakeries and workshops. The design is theoretical and educational, not a sample from a named place. No resident, customer, meter or utility record was accessed. Declaring the invention at the start prevents the arithmetic from borrowing authority it has not earned. Readers should judge the identities, sensitivities and reporting rules, not treat the volumes as field evidence.\n\nExact stratum inputs are fixed before any grouping is imposed. Houses use 672 cubic metres in total, giving a mean of 14.0 per house, with population standard deviation 6.0. Businesses use 408 cubic metres, giving a mean of 34.0 per business, with population standard deviation 16.0. The combined total is 1080 cubic metres across sixty connections, so the mixed mean is exactly 18.0. Mean bills under the stated tariff are 72.0 tariff units for houses and 214.0 for businesses. These exact values anchor every grouped approximation that follows.\n\nThe frequency table uses six classes in cubic metres: 0 to under 10, 10 to under 15, 15 to under 20, 20 to under 30, 30 to under 50, and 50 to under 80. House counts are 14, 18, 9, 5, 2 and 0. Business counts are 0, 0, 2, 4, 5 and 1. Combined counts are therefore 14, 18, 11, 9, 7 and 1. The widening upper classes imitate a practical table that avoids several sparse tail rows. Boundary convention is lower-inclusive and upper-exclusive, so each reading belongs to exactly one class.\n\nThe audit follows six steps with explicit criteria. Step one names the estimand and checks whether the label matches the denominator. Step two recomputes stratum and mixed means from totals rather than averaging printed averages. Step three converts counts to frequency density and cumulative shares. Step four estimates quartiles by linear interpolation inside classes and compares grouped midpoint totals with exact totals. Step five applies the tariff function to means and to declared mean bills. Step six stresses the result through conversion, misclassification, leakage, winsorising and conservation scenarios.\n\nSelection and exclusion rules are deliberately plain. Every invented connection is included once, with no missing readings, shared meters, vacant premises or estimated bills. That completeness isolates mixture, bin width and tariff effects from data-cleaning disputes. A real application would need a protocol for estimated readings, partial months, leaks under repair and premises changing activity mid-period. Exclusion of a high business reading would require a documented reason, never merely discomfort with its effect on the mean. Sensitivity analysis shows the consequence without hiding the case.\n\nSearch and source criteria were set before calculations were interpreted. Curriculum alignment comes from the Brazilian national curriculum document [1]. Household evidence and tariff studies supply context for denominators, price and comprehension [2][6][7]. Histogram theory supplies class-interval and density principles [9][10][11][12]. Sources were not used to calibrate the invented volumes, because that would blur illustration with estimation. Their role is to test whether the audit questions are recognised problems rather than algebraic curiosities.\n\nAnalysis choices favour recomputable arithmetic over black-box modelling. Percentages use the house mean or house mean bill as denominator when the claim concerns household overstatement. Density is reported as connections per cubic metre, with relative density available by dividing by sixty. Quartiles use the common grouped-data interpolation formula and are labelled estimates, not exact order statistics. Population standard deviations describe the complete composite street. Standard errors appear only in a clearly marked thought experiment about sampling a similar street.\n\nComparison rules prevent a common spreadsheet error. Averaging the house mean and business mean without weights would give 24.0, which corresponds to equal numbers of each group. The correct connection-weighted mean is 18.0 because houses supply eighty percent of connections. Likewise, averaging class counts or bar heights without widths would misstate the distribution. Each formula in the article therefore carries its weights visibly. A reader with a pocket calculator should be able to reproduce every headline number from the two tables.\n\nReview of the method includes three internal consistency checks. Counts sum to forty-eight houses, twelve businesses and sixty connections. Grouped midpoint volume is compared with the exact total to expose approximation error. Variance decomposition must return total variance 144 and standard deviation 12.0 from the declared stratum inputs. If any check failed, the scenario would be revised rather than explained away. This discipline mirrors the reporting protocol recommended at the end: totals, strata, density and bills must reconcile.\n\nRounding policy is stated to keep small discrepancies from masquerading as findings. Volumes are shown to one decimal place, percentages to one decimal place, and densities to two decimal places, except the sparse final class where 0.03 rounds 0.033. Exact fractions remain visible in the equations when a rounded display could hide the audit trail. Currency is avoided in favour of tariff units, because the lesson concerns slope and threshold rather than a named utility price. A local adaptation should substitute the current schedule, taxes and fixed charges, then recompute mean bills from microdata or declared strata.\n\nAn audit trail accompanies each derived figure in the text. Mixture percentages name their denominator, quartile estimates name their interpolation class, and grouped totals are compared with exact totals before interpretation. Scenario calculations state whether connections are added, removed, relabelled or merely reweighted. That habit prevents a sensitivity check from being mistaken for a forecast. It also lets a teacher mark reasoning rather than only final numbers, because every transformation leaves a visible footprint from input to claim.\n\nLimitations are part of the design rather than an apology after it. One month cannot show seasonality, rainfall, tourism, school holidays or tariff response over time. Business type is aggregated, although a bakery and a hair salon use water differently. Household size is not modelled in the main audit, because the chosen distortion is connection type, bin width and tariff convexity. Per capita analysis would be a valuable companion, but adding it here would mix two denominator corrections and weaken the lesson. The conclusion keeps that boundary explicit."
+    },
+    {
+      "title": "Development and Discussion",
+      "text": "The mixture result is immediate once totals are kept in view. Houses contribute 672 of 1080 cubic metres, or 62.2 percent of volume, while supplying 80.0 percent of connections. Businesses contribute 408 cubic metres, or 37.8 percent of volume, from only 20.0 percent of connections. The mixed mean is 0.8 times 14.0 plus 0.2 times 34.0, which equals 18.0. Calling 18.0 a household average overstates the house mean by 4.0 cubic metres, or 28.6 percent. The error is not rounding; it is a population substitution.\n\nA share interpretation makes the mechanism memorable for students. Each business connection carries an excess of twenty cubic metres relative to the house mean. Twelve such excesses add 240 cubic metres above a counterfactual street where every connection used the house mean. Spread across sixty connections, that excess contributes exactly four cubic metres to the headline. If businesses were ten percent of connections with the same stratum means, the mixed mean would be 16.0. If they were thirty percent, it would be 20.0. Composition alone can move the announced average across a four-unit range.\n\nThe median tells a calmer story than the mixed mean. Cumulative combined counts reach 14 below ten cubic metres and 32 below fifteen, so the grouped median lies in the 10 to 15 class. Linear interpolation gives 10 plus ((30 minus 14) divided by 18) times 5, equal to 14.44 cubic metres. That estimate sits close to the exact house mean of 14.0, although the concepts differ. Half the connections lie below roughly fourteen and a half, while the mean is pulled to eighteen by the business tail.\n\nQuartiles sharpen the contrast between centre and spread. Grouped interpolation gives a first quartile of 10.28 and a third quartile of 22.22 for all connections, hence an interquartile range of 11.94. For houses alone, the estimated quartiles are 8.57, 12.78 and 17.22, with interquartile range 8.65. For businesses, they are 22.50, 30.00 and 42.00, with interquartile range 19.50. A single pooled boxplot would hide the fact that the upper quartile is heavily populated by a different kind of premises.\n\nFrequency density reverses the visual ranking suggested by raw counts. Combined densities are 1.40, 3.60, 2.20, 0.90, 0.35 and 0.03 connections per cubic metre across the six classes. The modal density class is 10 to under 15, where eighteen cases crowd into five units. The 30 to under 50 class holds seven cases, more than one third of the modal count, yet its density is less than one tenth of the modal density. A count-height histogram would make that wide tail bar look substantial; an area-correct histogram shows a thin spread.\n\nArea checks expose the drawing error in one line. Density times width returns 14, 18, 11, 9, 7 and 1, exactly the class counts. If counts were used as heights over unequal widths, bar areas would be 140, 90, 55, 90, 140 and 30 in arbitrary units. The first and fifth classes would appear equal in area although they contain fourteen and seven connections. That is not a stylistic preference. It is a false quantitative encoding, and students should be taught to audit area before interpreting shape [10][11].\n\nGrouped midpoint arithmetic adds a smaller, separate approximation. Using midpoints 5, 12.5, 17.5, 25, 40 and 65 gives estimated volumes of 657.5 for houses and 400.0 for businesses. The combined grouped estimate is 1057.5 cubic metres, 22.5 below the exact 1080, an underestimate of 2.1 percent. The grouped mean is 17.63 rather than 18.0. Midpoint error is modest here, but it should not be confused with the 28.6 percent labelling error. One comes from approximation inside classes; the other comes from naming the wrong population.\n\nClass-width rules help explain why the printed bins are a compromise. Sturges' rule for sixty observations suggests about 6.91 classes [9]. The composite uses six classes, close in count but unequal in width to manage the tail. Scott's normal-reference width, using total standard deviation 12.0, is about 10.70 cubic metres [10]. The Freedman-Diaconis width, using interquartile range 11.94, is about 6.10 cubic metres [11]. Wand's review warns that such rules estimate an underlying density under assumptions [12]. None of them repairs a mixed denominator.\n\nVariance decomposition shows how much dispersion is structural. Within-group variance averages to 80.0, from house variance 36 and business variance 256 weighted by connection shares. Between-group variance is 64.0, because house and business means sit four units below and sixteen units above the mixed mean. Total variance is therefore 144.0 and total standard deviation is 12.0. Between-group separation supplies 44.4 percent of total variance. A pooled standard deviation of twelve should never be read as typical variation among houses, whose standard deviation is six.\n\nThe tariff magnifies the labelling error. The bill function charges four tariff units for each of the first ten cubic metres and seven units for each additional cubic metre. At the house mean of 14.0, the bill would be 68.0 units; the declared house mean bill is 72.0, a Jensen gap of 4.0 from spread across the threshold. At the business mean of 34.0, the bill would be 208.0; the declared business mean bill is 214.0, a gap of 6.0. Convexity raises both mean bills above bills at mean volumes.\n\nCombining those mean bills gives (48 times 72 plus 12 times 214) divided by 60, equal to 100.4 tariff units. Against the house mean bill of 72.0, the mixed figure overstates by 28.4 units, or 39.4 percent. Volume overstatement was 28.6 percent, so the tariff adds almost eleven percentage points to the distortion. The reason is visible in the slope change: business excess volume is priced mainly at seven units, not at the initial four. A household reading the mixed bill could overestimate a typical house bill by more than one third.\n\nThreshold counts reinforce the point without needing individual readings. Forty-six of sixty connections exceed ten cubic metres and enter the higher block. Among houses, thirty-four of forty-eight cross the threshold; among businesses, all twelve do. A conservation message aimed only at crossing the block boundary would therefore address most houses and every business, despite very different distances beyond the boundary. Reporting the share above threshold beside mean excess volume would separate participation in the higher block from intensity within it. Tariff familiarity research suggests such clarity matters for response [7].\n\nComposition change can mimic behaviour change. Suppose six houses convert into small businesses with the business mean, while every remaining house keeps exactly its previous use. Total volume rises by six times twenty, from 1080 to 1200, and the mixed mean rises from 18.0 to 20.0. A headline could announce an 11.1 percent surge in household use although no household used more. Standardising to fixed eighty-twenty weights would prevent that false trend. Longitudinal street reports should publish both observed composition and a fixed-weight index.\n\nMisclassification is less dramatic but still material. If three businesses are wrongly labelled as houses, the labelled house group contains fifty-one connections using 774 cubic metres. Its mean becomes 15.18 rather than 14.0, an overstatement of 8.4 percent. The remaining nine businesses still average 34.0, so a careful auditor might notice a suspicious upper tail inside the house table. Activity labels deserve the same checking as meter digits. A small coding error can survive because the total volume and mixed mean remain unchanged.\n\nExtreme readings test robustness rather than justify deletion. Removing the largest invented business reading of 72 cubic metres lowers the mixed mean to 17.08 across fifty-nine connections. Winsorising readings of 72 and 58 down to 50 lowers it to 17.50 across sixty. Neither operation reaches the house mean of 14.0, because the distortion is systematic across twelve businesses. Robust summaries help against isolated outliers; they do not cure a mixed population. Stratification remains the primary correction, with median and quartiles as companions.\n\nA leak scenario shows the opposite risk of overreacting to one case. If one house leaks an extra twenty cubic metres in a month, the house mean rises from 14.0 to 14.42 and the mixed mean from 18.0 to 18.33. The leaking household, if already above the tariff threshold, pays about 140 extra tariff units. Street averages move little, while the affected bill moves a lot. Leak policy therefore needs household-level alerts and high-percentile review, not only a street mean. Aggregation can hide both commercial composition and domestic distress.\n\nConservation scenarios reveal where volume savings concentrate. A ten percent reduction by houses alone lowers total volume to 1012.8 and the mixed mean to 16.88. A ten percent reduction by businesses alone lowers the mixed mean to 17.32. Equal percentage effort yields different street effects because houses supply more total volume despite lower use per connection. Per-connection intensity and aggregate share must both be reported before effort is praised or blamed. Equity analysis of tariffs faces the same dual accounting [6].\n\nSampling uncertainty is secondary in a complete composite census, but a thought experiment is instructive. If the sixty connections were a stratified sample from a larger similar area, the standard error of the weighted mixed mean would be about 1.15 cubic metres. The standard error of the business-minus-house difference would be about 4.70, against an observed difference of 20.0. Even generous uncertainty would not explain away the stratum gap. In real surveys, however, nonresponse by busy premises could bias the business share and must be audited separately [3][5].\n\nA defensible street report can fit on one page. It should state total volume, connection count, house count, business count and the exact period. It should give house and business means, medians, quartiles and shares of volume. Its histogram should use density heights for unequal bins and label class boundaries clearly. Its tariff panel should show threshold, block prices, share above threshold and mean bill by stratum. Finally, it should name exclusions and estimated readings. That template turns a provocative headline into an auditable public statistic.\n\nClassroom use can proceed by staged revelation. Students first receive only combined counts and are asked for the household mean, exposing the naming trap. They then receive activity labels, recompute strata and draw density bars. Next they apply the block tariff and discover why bill distortion exceeds volume distortion. A final task asks them to rewrite the bakery-door notice in two honest sentences. The sequence serves EM13MAT406 while connecting frequency, weighted means, piecewise functions and civic interpretation [1]. Assessment should reward denominator language as explicitly as numerical accuracy.\n\nAlternative explanations deserve a hearing before the protocol is adopted. A utility might argue that connection mean is the operationally relevant figure for network capacity. That is true for total demand, provided the label says connection rather than household. A teacher might prefer equal-width bins for simplicity. That is reasonable when raw readings exist, although sparse tail classes then need honest handling. A policymaker might defend block tariffs on conservation grounds. The audit does not settle that policy; it insists that incidence be described by stratum. Each objection refines the report instead of defeating it."
+    },
+    {
+      "title": "Conclusion",
+      "text": "The conclusion returns to the bakery-door notice and asks what it may honestly claim. In the composite street, frequency bins, histogram density and an increasing block tariff jointly distort a mixed street water mean when businesses are folded into a household label. Houses average 14.0 cubic metres, businesses average 34.0, and all connections average 18.0. The mixed figure overstates house volume by 28.6 percent. That single correction changes the moral of the notice from household excess to population definition.\n\nDensity supplies the visual counterpart to the corrected mean. The grouped median is 14.44 cubic metres, close to the house centre, while the mean is lifted by the business tail. Density reaches its highest level, 3.60 connections for each cubic metre, inside the 10 to 15 class. The wide 30 to 50 bin contains seven connections but has density only 0.35. Drawing raw counts as heights would exaggerate that tail and mislead the eye. Area must encode frequency whenever class intervals are unequal.\n\nThe tariff result is stronger than the volume result. Under the two-block schedule, the mixed mean bill is 100.4 tariff units and the house mean bill is 72.0. The overstatement is 39.4 percent, compared with 28.6 percent for volume. Convex pricing therefore compounds mixture distortion. Reports that publish only cubic metres hide the financial incidence of crossing the threshold. Bills beside volumes are not optional detail when a block tariff is being explained to residents.\n\nVariance decomposition confirms that composition is not a footnote. Between-group differences supply 44.4 percent of total variance, while pooled standard deviation reaches 12.0 against a house standard deviation of 6.0. Sensitivity checks show that conversion of six houses can raise the mixed mean to 20.0 without any house using more. Misclassifying three businesses still inflates the labelled house mean to 15.18. Removing or winsorising extremes cannot substitute for stratification. These results support the reporting protocol proposed in this article.\n\nThe recommended protocol is compact enough for a classroom poster or a utility leaflet. Report houses and businesses separately, with counts, totals, means, medians and quartiles. Draw density rather than raw counts for unequal bins, and print widths beside the frequency table. State the tariff threshold, block prices, share above threshold and mean bill by stratum. Declare exclusions, estimated readings and the observation period. Use the word household only when the denominator contains households, as the frequency skill EM13MAT406 requires honest tables before interpretation [1].\n\nAn honest replacement notice needs only two sentences. It could say that forty-eight houses averaged 14.0 cubic metres while twelve small businesses averaged 34.0, giving 18.0 across all sixty connections. It could add that the median connection used about 14.44 cubic metres and that mean bills were 72.0 tariff units for houses against 214.0 for businesses. Those sentences are longer than a slogan, but they let each reader locate the relevant comparison. Brevity purchased by deleting the denominator is false economy.\n\nDecision rules follow from the same separation. Leak teams should inspect high household percentiles and sudden within-premises jumps, not chase a pooled mean inflated by cafés. Conservation campaigns should address aggregate share and per-connection intensity together, so numerous houses and thirsty premises both receive proportionate attention. Tariff consultations should model block incidence by activity and household size before claiming protection for basic use. Classroom assessment should credit students who challenge a label, redraw unequal bins by density and explain why a bill can rise faster than volume.\n\nThis novel audit contributes a transferable way to join weighted means, histogram density and piecewise pricing in one civic statistic. Its composite numbers are invented, so they prove arithmetic relationships rather than describe a real neighbourhood. Real streets will add seasonality, household size, business type, vacancies and meter error. Those complications strengthen rather than weaken the central lesson. Before asking whether residents use too much water, ask whose meters were averaged, how the bins were drawn and which tariff slope priced the excess."
+    }
+  ],
+  "slug": "street-water-use-mixed-connections-household-mean-tariff-density-audit-mathematics",
+  "tables": [
+    {
+      "caption": "Declared invented composite street inputs by connection type for one month.",
+      "rows": [
+        [
+          "Group",
+          "Connections",
+          "Total cubic metres",
+          "Mean cubic metres",
+          "Standard deviation",
+          "Mean bill tariff units"
+        ],
+        [
+          "Houses",
+          "48",
+          "672",
+          "14.0",
+          "6.0",
+          "72.0"
+        ],
+        [
+          "Small businesses",
+          "12",
+          "408",
+          "34.0",
+          "16.0",
+          "214.0"
+        ],
+        [
+          "All connections",
+          "60",
+          "1080",
+          "18.0",
+          "12.0",
+          "100.4"
+        ]
+      ],
+      "source": "Invented composite teaching scenario stated in this article."
+    },
+    {
+      "caption": "Frequency counts and density for unequal monthly water-use classes.",
+      "rows": [
+        [
+          "Class cubic metres",
+          "Width",
+          "Houses",
+          "Businesses",
+          "Total",
+          "Density per cubic metre",
+          "Cumulative percent"
+        ],
+        [
+          "0 to under 10",
+          "10",
+          "14",
+          "0",
+          "14",
+          "1.40",
+          "23.3"
+        ],
+        [
+          "10 to under 15",
+          "5",
+          "18",
+          "0",
+          "18",
+          "3.60",
+          "53.3"
+        ],
+        [
+          "15 to under 20",
+          "5",
+          "9",
+          "2",
+          "11",
+          "2.20",
+          "71.7"
+        ],
+        [
+          "20 to under 30",
+          "10",
+          "5",
+          "4",
+          "9",
+          "0.90",
+          "86.7"
+        ],
+        [
+          "30 to under 50",
+          "20",
+          "2",
+          "5",
+          "7",
+          "0.35",
+          "98.3"
+        ],
+        [
+          "50 to under 80",
+          "30",
+          "0",
+          "1",
+          "1",
+          "0.03",
+          "100.0"
+        ]
+      ],
+      "source": "Calculations from the declared invented composite counts in this article."
+    }
+  ],
+  "title": "Frequency Bins, Histogram Density and Block Tariffs in a Mixed Street Water Mean"
+}
