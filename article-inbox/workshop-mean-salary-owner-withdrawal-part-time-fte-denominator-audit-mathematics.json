@@ -1,0 +1,310 @@
+{
+  "abstract": "The objective of this article is to audit the average salary of a small workshop when the owner's monthly withdrawal is added to the employees' payroll, and to show that the denominator can reverse the story even after the owner is removed. The method is a declared invented composite scenario with nine employees, two of them part-time apprentices, an owner withdrawal of 18,000 reais, and a second year in which every incumbent receives a 5 percent raise while three apprentices are hired. The result is that including the owner raises the mean from 2,644 to 4,180 reais, an increase of 58.1 percent, while the median moves only from 2,600 to 2,700 reais; in the second year the mean per head falls 12.7 percent despite the universal raise, and for apprentice pay between 1,091 and 2,248 reais the mean per head and the mean per full-time equivalent move in opposite directions. The conclusion is that a small firm should report the employee median, the payroll per full-time equivalent, the headcount and full-time equivalent counts, and the owner withdrawal separately, because no single average can answer questions about typical pay, labour cost and owner income at once.",
+  "article_type": "theoretical",
+  "author": "Paulo Sérgio de Andrade",
+  "bncc": "EM13MAT102",
+  "classification": [
+    "Mathematics"
+  ],
+  "declarations": {
+    "ai_use": "AI assistance was used in drafting and checking this article; the author reviewed the content and takes responsibility for it.",
+    "author_contributions": "The author conceived the analysis, performed all calculations, wrote the article and approved the final version.",
+    "conflict_of_interest": "The author declares no conflict of interest.",
+    "data_availability": "All composite inputs, tables, equations and recomputations are stated in full in the article; cited sources are publicly available.",
+    "ethics": "No human participants, animals or personal data were involved; the workshop, employees, salaries, hours and owner withdrawal are a declared invented composite teaching scenario created for this analysis, and the article gives no accounting or legal advice about any specific business.",
+    "funding": "No external funding was received for this article.",
+    "license": "This article is published under the CC BY 4.0 license."
+  },
+  "discipline": "Mathematics",
+  "equations": [
+    "employee payroll: 900 + 900 + 2200 + 2400 + 2600 + 2800 + 3000 + 4200 + 4800 = 23800 reais; mean per head = 23800 / 9 = 2644.44 reais; median = 2600 reais",
+    "combined mean with owner: (23800 + 18000) / 10 = 4180 reais, up 58.1 percent; combined median = (2600 + 2800) / 2 = 2700 reais, up 3.8 percent; owner share = 18000 / 41800 = 43.1 percent",
+    "sensitivity: d(combined mean) / d(owner withdrawal) = 1/10, so each extra 1000 reais of withdrawal adds 100 reais to the mean and 0 to the median; break-even withdrawal for mean = 2600 is 2200 reais",
+    "full-time equivalents: 7 full-time + 2 x 0.5 part-time = 8.0 FTE; payroll per FTE = 23800 / 8.0 = 2975 reais, 12.5 percent above the per-head mean",
+    "second year: payroll = 23800 x 1.05 + 3 x 900 = 27690 reais; mean per head = 27690 / 12 = 2307.50 reais, down 12.7 percent; per FTE = 27690 / 9.5 = 2914.74 reais, down 2.0 percent",
+    "decomposition of per-head mean change: within effect = 2776.67 - 2644.44 = +132.22 reais; composition effect = 2307.50 - 2776.67 = -469.17 reais; total = -336.94 reais",
+    "reversal window for apprentice wage a: per-head mean falls when (24990 + 3a) / 12 < 2644.44, that is a < 2247.78 reais; per-FTE mean rises when (24990 + 3a) / 9.5 > 2975, that is a > 1090.83 reais"
+  ],
+  "journal": "Dragonfly Journal of Mathematics",
+  "keywords": [
+    "average salary",
+    "median wage",
+    "full-time equivalent",
+    "composition effect",
+    "proprietors income",
+    "statistical literacy"
+  ],
+  "language": "en",
+  "orcid": "0009-0007-6299-2008",
+  "published_at": "2026-12-30T01:26:06Z",
+  "references": [
+    {
+      "authors": "Huff, D.",
+      "database": "archive.org",
+      "source": "W. W. Norton & Company",
+      "source_site": "https://archive.org/",
+      "title": "How to Lie with Statistics",
+      "url": "https://archive.org/stream/HowToLieWithStatistics_201608/How-to-Lie-With-Statistics-1954-Huff_djvu.txt",
+      "year": 1954
+    },
+    {
+      "authors": "Brasil. Ministério da Educação",
+      "database": "mec",
+      "source": "Ministério da Educação",
+      "source_site": "https://www.gov.br/mec/",
+      "title": "Base Nacional Comum Curricular",
+      "url": "https://www.gov.br/mec/",
+      "year": 2018
+    },
+    {
+      "authors": "Organisation for Economic Co-operation and Development",
+      "database": "oecd",
+      "source": "OECD Data Explorer",
+      "source_site": "https://www.oecd.org/",
+      "title": "Average annual wages",
+      "url": "https://www.oecd.org/en/data/indicators/average-annual-wages.html",
+      "year": 2026
+    },
+    {
+      "authors": "Eurostat",
+      "database": "eurostat",
+      "source": "Eurostat",
+      "source_site": "https://ec.europa.eu/eurostat/",
+      "title": "Structure of earnings survey 2022: mean hourly, monthly and annual gross earnings",
+      "url": "https://ec.europa.eu/eurostat/cache/metadata/en/earn_ses2022_esms.htm",
+      "year": 2022
+    },
+    {
+      "authors": "Gal, I.",
+      "database": "wiley",
+      "doi": "10.1111/j.1751-5823.2002.tb00336.x",
+      "source": "International Statistical Review",
+      "source_site": "https://onlinelibrary.wiley.com/",
+      "title": "Adults' Statistical Literacy: Meanings, Components, Responsibilities",
+      "url": "https://doi.org/10.1111/j.1751-5823.2002.tb00336.x",
+      "year": 2002
+    },
+    {
+      "authors": "Tukey, J. W.",
+      "database": "open library",
+      "source": "Addison-Wesley",
+      "source_site": "https://openlibrary.org/",
+      "title": "Exploratory Data Analysis",
+      "url": "https://openlibrary.org/works/OL9572429W",
+      "year": 1977
+    },
+    {
+      "authors": "Office for National Statistics",
+      "database": "ons",
+      "source": "Office for National Statistics",
+      "source_site": "https://www.ons.gov.uk/",
+      "title": "Average household income, UK: financial year ending 2025",
+      "url": "https://www.ons.gov.uk/peoplepopulationandcommunity/personalandhouseholdfinances/incomeandwealth/bulletins/householddisposableincomeandinequality/latest",
+      "year": 2026
+    },
+    {
+      "authors": "U.S. Bureau of Labor Statistics",
+      "database": "bls",
+      "source": "U.S. Bureau of Labor Statistics",
+      "source_site": "https://www.bls.gov/",
+      "title": "Usual Weekly Earnings of Wage and Salary Workers, 2025",
+      "url": "https://www.bls.gov/news.release/archives/wkyeng_01282026.pdf",
+      "year": 2026
+    },
+    {
+      "authors": "U.S. Bureau of Economic Analysis",
+      "database": "bea",
+      "source": "U.S. Bureau of Economic Analysis",
+      "source_site": "https://www.bea.gov/",
+      "title": "NIPA Handbook, Chapter 11: Nonfarm Proprietors' Income",
+      "url": "https://web-wp.archive.org/web/20210430035224/https://www.bea.gov/resources/methodologies/nipa-handbook/pdf/chapter-11.pdf",
+      "year": 2020
+    },
+    {
+      "authors": "U.S. Bureau of Economic Analysis",
+      "database": "bea",
+      "source": "U.S. Bureau of Economic Analysis",
+      "source_site": "https://www.bea.gov/",
+      "title": "What are full-time equivalent employees?",
+      "url": "https://bea.gov/help/faq/368",
+      "year": 2007
+    },
+    {
+      "authors": "International Labour Organization",
+      "database": "ilo",
+      "source": "International Labour Organization",
+      "source_site": "https://www.ilo.org/",
+      "title": "Global Wage Report 2022-23: The impact of inflation and COVID-19 on wages and purchasing power",
+      "url": "https://webapps.ilo.org/static/english/reports/flagship/global_wage_report_2022-2023/executive%20summary.html",
+      "year": 2022
+    },
+    {
+      "authors": "Fortin, N. M.; Lemieux, T.; Firpo, S.",
+      "database": "elsevier",
+      "doi": "10.1016/S0169-7218(11)00407-2",
+      "source": "Handbook of Labor Economics",
+      "source_site": "https://www.sciencedirect.com/",
+      "title": "Decomposition Methods in Economics",
+      "url": "https://doi.org/10.1016/S0169-7218(11)00407-2",
+      "year": 2011
+    }
+  ],
+  "sections": [
+    {
+      "title": "Introduction",
+      "text": "A small workshop can truthfully announce an average salary of 4,180 reais in a month when eight of its nine employees earn less than that amount, the middle employee earns 2,600 reais, and nobody on the payroll receives anything close to the announced figure. The trick is not arithmetic error. The owner withdraws 18,000 reais from the business, that withdrawal is added to the payroll as if it were one more salary, and the total is divided by ten people instead of nine. Every operation is elementary, every number can be checked on a pocket calculator, and yet the resulting average describes a worker who does not exist. This is the classic warning about the well-chosen average, stated for income data more than seventy years ago and still routinely ignored whenever a single mean is quoted without its population, its denominator and its spread [1].\n\nThe Brazilian national curriculum treats exactly this situation as a competence to be built, not as a curiosity. Skill EM13MAT102 asks students to analyse tables, graphs and samples from statistical research published in different media, identifying inadequacies that can induce errors of interpretation [2]. A workshop average that mixes an owner withdrawal with employee salaries is a compact laboratory for that skill, because the inadequacy is visible in three separate places at once. The numerator mixes two kinds of income, the denominator mixes people who work different hours, and the choice of the mean rather than the median lets one large value dominate nine smaller ones. Each inadequacy is small enough to compute by hand and large enough to change a decision about hiring, pricing or a pay claim.\n\nMost textbook treatments stop at the first inadequacy. They show that the owner inflates the mean, recommend the median, and close the example. That advice is correct as far as it goes, but it leaves a second reversal untouched, and the second reversal is the subject of this article. Suppose the owner is removed, as he should be, and only employees remain. The average salary per head can still fall in a year when every single incumbent employee received a raise, simply because the firm hired part-time apprentices whose monthly pay is below the previous mean. Worse, the average per head and the average per full-time equivalent can move in opposite directions in the same year, for the same payroll, with no error anywhere. A manager reading only the per-head mean would conclude that pay is falling; an accountant reading only the cost per full-time equivalent would conclude that labour is becoming more expensive. Both would be reading a correct number and drawing a wrong conclusion about the question they actually care about.\n\nThis article therefore audits three denominators rather than one average. The first denominator is the headcount of employees plus owner, which produces the flattering 4,180 reais. The second is the headcount of employees only, which produces 2,644 reais and still treats a half-time apprentice as a whole person. The third is the full-time equivalent count of employees, which converts part-time hours into fractions of a full-time job and produces 2,975 reais per full-time equivalent. Official statistics already make these distinctions at national scale: average wages are adjusted to a full-time equivalent basis precisely so that part-time work does not silently depress the mean [3], and earnings surveys define hourly and monthly means with explicit reference to hours paid [4]. The contribution here is to bring that discipline down to the scale of one workshop, where a student or a manager can see every person in the list and check every division.\n\nTwo questions organise the analysis. First, how much of the announced average is the owner, and how sensitive is each summary statistic to the size of the withdrawal? The answer turns out to be a simple derivative: each extra 1,000 reais of owner withdrawal adds exactly 100 reais to the ten-person mean and nothing at all to the median, as long as the owner remains the largest value. Second, when does hiring part-time apprentices make the per-head mean fall while the per-full-time-equivalent mean rises? The answer is an interval, not a point: for the scenario studied here, any apprentice monthly pay between about 1,091 and 2,248 reais produces the reversal, and the interval can be derived from two linear inequalities that a secondary-school student can solve. That interval is the new angle of this audit, because it converts a vague warning about composition effects into a testable condition on a wage the firm itself chooses.\n\nThe scenario is invented and is declared as such throughout. No real workshop, employee or owner is described, and no claim is made about Brazilian workshops in general. What the scenario offers is a fully stated list of nine salaries, two working-time fractions and one withdrawal, so that every mean, median, share and percentage in the article can be recomputed from the inputs without trusting the author. That recomputability matters for statistical literacy, which is not only the ability to calculate a summary but also the disposition to ask who was included, what was divided by what, and what question the resulting number can legitimately answer [5]. The article closes with a four-number reporting protocol that a small firm, a school class or a local newspaper can apply whenever an average salary is about to be published."
+    },
+    {
+      "title": "Theoretical Background",
+      "text": "The arithmetic mean is the total divided by the count, and its defining virtue is also its weakness: it uses the size of every value. Move any observation and the mean moves by one nth of that movement, however extreme the observation already was. The median, by contrast, uses only rank. Move the largest value further out and the median does not move at all, because the middle of the ordered list is unchanged. Tukey built a whole exploratory discipline around this contrast between sensitive and resistant summaries, recommending medians and hinges precisely because a small fraction of extreme observations should not be allowed to drag the picture of the bulk of the data [6]. Income is the canonical case in which the contrast matters, because incomes are bounded below by zero and unbounded above, so the right tail is long and the mean sits well above the middle person.\n\nOfficial statisticians state the same point in plainer language. The United Kingdom Office for National Statistics warns that the mean income can be influenced by just a few individuals with very high incomes and therefore does not necessarily reflect the standard of living of the typical person, while the median is the income of the middle person when everyone is sorted from poorest to richest [7]. The United States Bureau of Labor Statistics headlines median weekly earnings for the same reason and defines the median as the midpoint of the earnings distribution, with half of workers above it and half below [8]. Neither agency claims that the mean is wrong. The mean is the right statistic for totals, because the mean multiplied by the count recovers the payroll, the wage bill or the national income aggregate. The error is to use a total-oriented statistic to answer a typical-person question, or a typical-person statistic to answer a cost question. Much of this article is an exercise in matching each number to the question it can answer.\n\nThe owner withdrawal raises a prior question that no choice between mean and median can settle: is the value a salary at all? In national accounting, the income of unincorporated businesses is recorded separately as proprietors' income, precisely because it is not compensation of employees; it is the return to the owner's labour, capital, risk and entrepreneurship combined, and the accounts do not pretend to split it into a wage part and a profit part [9]. A sole proprietor who withdraws 18,000 reais in a good month and 4,000 reais in a bad month has not received two different salaries. The withdrawal is a residual, taken after suppliers, rent and payroll are paid, and it can be negative in a month when the owner puts money back into the firm. Adding such a residual to a payroll and dividing by headcount therefore mixes a flow that is contractually fixed for employees with a flow that absorbs all the volatility of the business. The resulting mean inherits that volatility: it will jump in good months and collapse in bad months even if every employee's salary is unchanged, which makes it useless as a measure of what the firm pays its workers.\n\nHours are the third ingredient, and they are the one most often left invisible. A part-time apprentice who works 20 hours a week for 900 reais and a full-time mechanic who works 40 hours for 2,600 reais are both one head, but they are not the same quantity of labour. The Bureau of Economic Analysis defines full-time equivalent employees as full-time employees plus part-time employees converted to a full-time basis, so that two half-time workers count as one full-time equivalent [10]. The OECD applies the same conversion to average wages, dividing the total wage bill by the number of employees and then adjusting by the ratio of usual hours of full-time employees to usual hours of all employees [3]. Eurostat's structure of earnings survey goes further and defines mean hourly earnings as gross earnings in the reference month divided by hours paid, while its annual earnings are expressed per full-time equivalent employee [4]. These are not bureaucratic refinements. Without an hours conversion, a firm that replaces one full-time mechanic with two half-time apprentices at the same hourly rate will report a falling average salary even though the price of an hour of labour has not changed by one centavo.\n\nComposition effects complete the theoretical picture. An average over a group can move because the values inside the group changed, because the membership of the group changed, or both, and the two sources can push in opposite directions. The International Labour Organization documented a striking national case during the pandemic, when average wages rose in several countries largely because low-paid workers lost their jobs and left the denominator, a composition effect that raised the measured average while the labour market was deteriorating [11]. Decomposition methods in labour economics exist to separate exactly these two components, dividing a change in a distributional statistic into a composition effect and a wage-structure effect [12]. A workshop with nine employees is a miniature of the same phenomenon, with the sign reversed: hiring low-paid apprentices into the denominator depresses the measured average while every incumbent is receiving a raise. The mathematics is identical, and at workshop scale it can be displayed person by person instead of being estimated.\n\nThree denominators therefore answer three different questions, and the theory can be stated as a matching rule. If the question is what a typical employee earns, the answer is a median over employees, with hours stated, because the median resists both the owner and the senior tail [6][7]. If the question is what an hour or a full-time job costs the firm, the answer is payroll divided by full-time equivalents, because cost must be measured per unit of labour actually bought [3][10]. If the question is how much income the owner takes from the business, the answer is the withdrawal itself and its share of the combined flow, reported separately and never averaged into salaries, because proprietors' income is a different accounting category from compensation of employees [9]. The audit that follows computes all three, shows how each one can be misread, and derives the condition under which two of them move in opposite directions."
+    },
+    {
+      "title": "Approach",
+      "text": "The scenario is a declared invented composite, built to be small enough to check by hand and rich enough to contain all three inadequacies at once. The workshop employs nine people. Two apprentices work 20 hours per week and earn 900 reais per month each. Five full-time employees earn 2,200, 2,400, 2,600, 2,800 and 3,000 reais. Two senior mechanics work full time and earn 4,200 and 4,800 reais. Full time is defined as 40 hours per week, so each apprentice counts as 0.5 full-time equivalents and the employee full-time equivalent count is 8.0. The owner works in the business and withdraws 18,000 reais in the reference month. All values are gross monthly amounts in reais, with no taxes, benefits, overtime or thirteenth salary, because the audit concerns the structure of the average rather than the level of Brazilian pay.\n\nFour summaries are computed from this list. The employee mean per head is the payroll of 23,800 reais divided by nine heads. The combined mean per head adds the owner withdrawal to the payroll and divides 41,800 reais by ten heads. The employee median is the fifth value of the ordered salary list, and the combined median is the average of the fifth and sixth values of the ten-person list. The payroll per full-time equivalent divides the same 23,800 reais by 8.0 full-time equivalents. Each summary is reported with its numerator and denominator visible, following the principle that an average without its population and its divisor is an unfinished statement [1][5]. Shares are also computed: the owner's share of the combined flow, and the proportion of employees earning less than each mean, because a mean that almost nobody reaches is a diagnostic in its own right.\n\nSensitivity to the owner withdrawal is examined in two ways. First, the withdrawal is varied over 6,000, 12,000, 18,000 and 30,000 reais while salaries stay fixed, and the combined mean and median are recomputed at each level. Second, the derivative of the combined mean with respect to the withdrawal is derived analytically, together with the break-even withdrawal at which the combined mean would equal the employee median. These two exercises separate a local statement, valid near the scenario values, from a structural statement that holds for any withdrawal as long as the owner remains the largest value in the list.\n\nThe second year introduces the composition experiment. Every incumbent employee receives a 5 percent raise, so the incumbent payroll rises from 23,800 to 24,990 reais, and the firm hires three additional part-time apprentices at 900 reais per month and 20 hours per week. Headcount rises from nine to twelve, full-time equivalents rise from 8.0 to 9.5, and payroll rises to 27,690 reais. The per-head mean, the median and the payroll per full-time equivalent are recomputed and compared with the first year. A decomposition then splits the change in the per-head mean into a within effect, which is the change that would have occurred with unchanged membership, and a composition effect, which is the remainder attributable to the new entrants, in the spirit of the decomposition literature [12] but computed exactly for twelve named people rather than estimated for a population.\n\nFinally, the apprentice wage in the second year is treated as a variable, denoted a, and two inequalities are solved. The first asks for which values of a the per-head mean falls below its first-year level despite the 5 percent incumbent raise. The second asks for which values of a the payroll per full-time equivalent rises above its first-year level. The intersection of the two solution sets is the reversal window, the range of apprentice pay for which the two denominators give opposite signs for the change in average pay. The owner withdrawal in the second year is also raised by 10 percent, to 19,800 reais, to check what happens to the combined mean when everyone, owner included, receives more and the combined average still falls.\n\nThe procedure follows five steps, and the selection criteria for each step are stated so that the analysis can be repeated on another salary list. The first step is data assembly from a single declared source, the invented list itself, with inclusion of every employee and exclusion of the owner from salary summaries. The second step computes the four summaries under a fixed protocol that keeps numerator and denominator visible. The third step varies the owner withdrawal to compare sensitive and resistant statistics. The fourth step applies the composition decomposition to the second year. The fifth step solves the two inequalities for the apprentice wage and compares the sign of each mean. This method is deliberately elementary: a review of the arithmetic by any reader with the list in hand is the intended verification, and no software, search or external data source is required beyond the cited definitions.\n\nNo sampling is involved, so there are no standard errors, confidence intervals or significance tests in this article, and none should be invented for it. The nine salaries are a complete list, not a sample from a larger workshop population, and every statistic is an exact function of that list. The limitations are therefore conceptual rather than statistical: the scenario cannot say how common owner withdrawals of this size are, whether apprentices in real workshops earn 900 reais, or how Brazilian small firms actually report pay. What it can do, and what a theoretical article should do, is prove that the reversals are arithmetically possible under stated conditions, measure their size in a transparent case, and give the reader the inequalities needed to test the same conditions in any real list of salaries. That is the sense in which the results generalise: the formulas travel, even though the particular numbers are invented."
+    },
+    {
+      "title": "Development and Discussion",
+      "text": "Start with the payroll itself. The nine employee salaries sum to 23,800 reais, so the employee mean per head is 23,800 divided by 9, which is 2,644.44 reais. The ordered list is 900, 900, 2,200, 2,400, 2,600, 2,800, 3,000, 4,200 and 4,800 reais, so the median, the fifth value, is 2,600 reais. Mean and median are close here, within 44 reais or 1.7 percent, because the two low apprentice salaries roughly balance the two senior salaries. A reader who saw only these two numbers might conclude that the choice of average hardly matters in this workshop. That conclusion survives exactly until the owner enters the list.\n\nAdd the withdrawal of 18,000 reais and the combined total becomes 41,800 reais over ten people, a mean of 4,180 reais. The increase over the employee mean is 1,535.56 reais, or 58.1 percent, produced by adding one person who is 10 percent of the new headcount but 43.1 percent of the new total. The combined median, the average of the fifth and sixth ordered values, is 2,700 reais, only 100 reais or 3.8 percent above the employee median. Eight of the nine employees earn less than the combined mean, and eight of the ten people in the combined list earn less than it as well, because only the senior mechanic at 4,800 reais and the owner stand above 4,180 reais. An average that 80 percent of the group falls below is not describing the group; it is describing the weight of its largest member. This is the resistant-versus-sensitive contrast in concrete form [6], and it is why official earnings releases headline the median [7][8].\n\nThe sensitivity table shows how mechanical the distortion is. With a withdrawal of 6,000 reais the combined mean is 2,980 reais; with 12,000 reais it is 3,580 reais; with 18,000 reais it is 4,180 reais; with 30,000 reais it is 5,380 reais. Each step of 6,000 reais in the withdrawal adds exactly 600 reais to the mean, because the derivative of the ten-person mean with respect to one of its components is one tenth. The median stays at 2,700 reais across the whole table, because the owner is the largest value at every level shown and the middle of the list never changes. The break-even calculation is equally stark: the combined mean would equal the employee median of 2,600 reais only if the withdrawal were 2,200 reais, since 23,800 plus 2,200 equals 26,000, divided by ten. Any withdrawal above the salary of the lowest full-time employee already pulls the combined mean above what the middle employee earns. A firm that reports this mean is therefore reporting, in disguised form, the size of the owner's draw divided by ten, plus a constant.\n\nRemoving the owner is necessary, but the audit now shows that it is not sufficient. The two apprentices each work half of full-time hours, so the nine heads are 8.0 full-time equivalents, and payroll per full-time equivalent is 23,800 divided by 8, which is 2,975 reais. That figure is 330.56 reais, or 12.5 percent, above the per-head mean of 2,644.44 reais, and the entire gap is the hours conversion: the denominator shrank by one full-time equivalent while the numerator stayed fixed. Each apprentice's salary annualised to full-time hours would be 1,800 reais, still the lowest rate in the workshop, but no longer the dramatic outlier that 900 reais appears to be in a per-head list. This is why the OECD converts average wages to a full-time equivalent basis before comparing them [3] and why Eurostat expresses annual earnings per full-time equivalent employee [4]. A per-head mean in a firm with part-time staff understates the price of labour, and the understatement grows with the part-time share.\n\nThe second year turns that level difference into a sign reversal. Every incumbent receives 5 percent more: the apprentices rise to 945 reais, the five full-time salaries become 2,310, 2,520, 2,730, 2,940 and 3,150 reais, and the seniors become 4,410 and 5,040 reais. Incumbent payroll is 24,990 reais. Three new apprentices are hired at 900 reais for 20 hours a week, adding 2,700 reais of payroll, three heads and 1.5 full-time equivalents. Total payroll is 27,690 reais, up 16.3 percent on the first year. Headcount is twelve and full-time equivalents are 9.5. Nobody's pay was cut, total pay rose by almost a sixth, and the firm created three jobs. By any plain-language account, this is a year of rising pay and expanding employment.\n\nThe per-head mean tells the opposite story. It is 27,690 divided by 12, which is 2,307.50 reais, down 336.94 reais or 12.7 percent from 2,644.44 reais. The median also falls, from 2,600 to 2,415 reais, because with twelve employees the middle pair is 2,310 and 2,520 reais, and the three new apprentices have pushed the middle of the distribution down even though every incumbent moved up. The payroll per full-time equivalent falls too, but only slightly: 27,690 divided by 9.5 is 2,914.74 reais, down 60.26 reais or 2.0 percent from 2,975 reais. The three summaries agree on the sign in this version of the scenario, but they disagree wildly on the size, and the per-head mean exaggerates the fall by a factor of more than six relative to the per-full-time-equivalent figure. A headline saying that average pay at the workshop fell 12.7 percent in a year of universal 5 percent raises would be arithmetically correct and substantively false, which is exactly the kind of inadequacy that skill EM13MAT102 trains students to identify [2].\n\nThe decomposition makes the mechanism exact. If membership had stayed at the nine incumbents, the 5 percent raise would have taken the per-head mean from 2,644.44 to 2,776.67 reais, a within effect of plus 132.22 reais. The actual mean is 2,307.50 reais, so the composition effect of adding three apprentices at 900 reais is 2,307.50 minus 2,776.67, which is minus 469.17 reais. The composition effect is three and a half times the within effect and opposite in sign, so the total change is negative. This is the workshop-scale version of the pandemic composition effect documented by the International Labour Organization, with the direction reversed: there, low-paid workers leaving the denominator raised the average during a crisis [11]; here, low-paid apprentices entering the denominator lower the average during an expansion. Decomposition methods formalise this split for large populations [12], but in a list of twelve people the split is an identity, and any reader can verify that 132.22 minus 469.17 equals minus 336.94, the observed change.\n\nNow let the apprentice wage in the second year be a variable a, keeping the 5 percent incumbent raise, the three hires and their half-time hours. Payroll becomes 24,990 plus 3a reais, headcount stays at twelve and full-time equivalents stay at 9.5. The per-head mean falls below its first-year level of 2,644.44 reais whenever 24,990 plus 3a is less than 31,733.33, that is whenever a is less than 2,247.78 reais. Since a part-time apprentice paid more than 2,248 reais for 20 hours a week would be earning a full-time-equivalent rate above 4,496 reais, close to the senior mechanics, this condition holds for any plausible apprentice wage: hiring three apprentices essentially guarantees a falling per-head mean, whatever the firm pays them within reason. The per-full-time-equivalent mean, by contrast, rises above its first-year level of 2,975 reais whenever 24,990 plus 3a exceeds 28,262.50, that is whenever a exceeds 1,090.83 reais. An apprentice paid 1,200 reais for half-time work has a full-time-equivalent rate of 2,400 reais, still below the workshop average rate, yet already enough to push the cost per full-time equivalent upward once the incumbents' 5 percent raise is included.\n\nThe intersection of the two conditions is the reversal window: for apprentice pay strictly between 1,090.83 and 2,247.78 reais, the mean per head falls while the mean per full-time equivalent rises, in the same firm, in the same year, from the same payroll. At a equals 1,600 reais, for example, payroll is 29,790 reais, the per-head mean is 2,482.50 reais, down 6.1 percent, and payroll per full-time equivalent is 3,135.79 reais, up 5.4 percent. The window is wide, more than 1,150 reais from end to end, and it contains the most plausible apprentice wages for a workshop whose full-time salaries run from 2,310 to 5,040 reais. This is the central quantitative result of the article: the disagreement between denominators is not a knife-edge curiosity but the normal case whenever a firm hires part-time staff at a rate that is low per head and moderate per hour. Any reporting practice that publishes only one of the two means will, in this window, assert the opposite of the other with complete arithmetical propriety.\n\nThe owner makes the combined figure worse still. Raise the withdrawal by 10 percent in the second year, to 19,800 reais, so that the owner, like every incumbent, receives more. The combined total with three apprentices at 900 reais is 27,690 plus 19,800, which is 47,490 reais over thirteen people, a combined mean of 3,653.08 reais. That is down 526.92 reais, or 12.6 percent, from the first-year combined mean of 4,180 reais, in a year when the owner took 10 percent more, every incumbent earned 5 percent more, total payroll rose 16.3 percent and three jobs were created. The combined median falls from 2,700 to 2,520 reais. A local newspaper using the combined mean would report a collapse in workshop pay during an expansion, and the error would not be in its division but in its population: it averaged a residual proprietor flow with salaries [9] and counted half-time apprentices as whole people [10], compounding both inadequacies in a single number.\n\nWhat should be reported instead can be stated as a protocol of four numbers, each tied to its question. First, the median employee salary, with the hours basis stated, answers what a typical employee earns: 2,600 reais in the first year, resistant to the owner and to the senior tail [6][7]. Second, payroll per full-time equivalent answers what labour costs per unit bought: 2,975 reais in the first year, the figure that belongs in pricing and hiring decisions [3][4]. Third, the two denominators themselves, nine heads and 8.0 full-time equivalents, must be printed next to any mean, because the gap between them is the part-time share and it predicts how far per-head and per-full-time-equivalent figures will diverge [10]. Fourth, the owner withdrawal and its share of the combined flow, 18,000 reais and 43.1 percent, are reported on their own line as proprietors' income, never inside a salary average [9]. A table with these four entries cannot be summarised by one headline number, and that is precisely its virtue.\n\nThe protocol also disciplines comparisons over time. When the second year arrives, the median employee salary of 2,415 reais must be read alongside the fact that three of twelve employees are new apprentices, the payroll per full-time equivalent of 2,914.74 reais alongside the 5 percent incumbent raise, and the decomposition, within effect plus 132.22 reais and composition effect minus 469.17 reais, should accompany any claim about whether pay rose or fell [11][12]. Statistical literacy, in Gal's sense, is the habit of demanding exactly this accompanying information before accepting a summary [5], and the curriculum skill behind this article asks for the same habit in the classroom [2]. The workshop is invented, but the habit is the deliverable: whoever can audit these twelve salaries can audit a ministry release, a company report or a newspaper headline, because the three questions, who is in the numerator, what is in the denominator and which average was chosen, are the same at every scale [1]."
+    },
+    {
+      "title": "Conclusion",
+      "text": "The audit began with a workshop that could announce an average salary of 4,180 reais while its middle employee earned 2,600 reais, and it ends with a sharper result than the familiar warning that owners inflate averages. Including the owner withdrawal raised the mean by 58.1 percent and the median by only 3.8 percent, with a sensitivity of exactly 100 reais of mean per 1,000 reais of withdrawal and a break-even withdrawal of only 2,200 reais. Those figures confirm the textbook lesson in resistant statistics [1][6] and the official practice of headlining medians for earnings [7][8], but they are not the whole story, because the denominator continued to mislead after the owner was removed.\n\nThe second result is the one with practical reach. In a year when every incumbent received a 5 percent raise, payroll rose 16.3 percent and three apprentices were hired, the mean salary per head fell 12.7 percent, the median fell 7.1 percent and payroll per full-time equivalent fell only 2.0 percent. The decomposition assigned plus 132.22 reais to the raises and minus 469.17 reais to the change in composition, the same composition mechanism that raised national average wages when low-paid workers left employment during the pandemic, here running in reverse [11][12]. Treating the apprentice wage as a variable showed that the disagreement is structural: for any apprentice pay between 1,090.83 and 2,247.78 reais per month at half-time hours, the per-head mean and the per-full-time-equivalent mean move in opposite directions. A firm inside that window, which is where plausible apprentice wages lie, cannot describe its pay movement with one average without contradicting another equally correct average.\n\nThe conclusion for practice is the four-number protocol. Report the median employee salary for the typical worker, payroll per full-time equivalent for the cost of labour, both denominators so the part-time share is visible, and the owner withdrawal separately as proprietors' income with its share of the combined flow [3][10][9][4]. Each number answers one question and refuses the others, and together they make the composition effect impossible to hide. The conclusion for teaching is that a list of nine salaries and one withdrawal, small enough for a classroom blackboard, contains the full logic of a national wage release: numerator, denominator and choice of average, audited in that order [2][5]. Whoever learns to ask those three questions of a workshop will not be deceived by an average again, at any scale.\n\nThis article extends the classic well-chosen-average warning in one specific direction: it treats the denominator as a variable to be audited, not as a fixed frame, and it derives the exact apprentice-wage window in which two legitimate denominators contradict each other. That window is the novel element of the analysis, because it turns a qualitative caution about composition into a quantitative condition that a manager can test before hiring and a student can test before believing a headline. The same test applies wherever part-time work is expanding, from retail and care work to platform delivery, because the algebra depends only on the incumbent payroll, the number of entrants and their hours fraction, not on the trade the firm practises. A reader with a different list can substitute its own payroll, headcount and full-time equivalent count into the two inequalities and obtain its own reversal window in minutes.\n\nThe limits of the result should be kept in view. The scenario is invented, the salaries are round numbers, benefits and taxes are absent, and the owner withdrawal is treated as a single monthly flow rather than a volatile residual averaged over a year. None of those simplifications affects the sign logic, but all of them affect the size of the effects in any real firm, which is why the article claims the formulas and the protocol, not the particular percentages, as its contribution. Reported with its four numbers, an average salary becomes an honest, checkable statement; reported alone, it remains what it was in 1954, a well-chosen average waiting for a reader who asks who was counted, what was divided by what, and which question the number was built to answer [1]."
+    }
+  ],
+  "slug": "workshop-mean-salary-owner-withdrawal-part-time-fte-denominator-audit-mathematics",
+  "tables": [
+    {
+      "caption": "Declared invented composite workshop scenario and the four salary summaries computed from it.",
+      "rows": [
+        [
+          "Summary",
+          "Numerator (reais)",
+          "Denominator",
+          "Value (reais)",
+          "Question answered"
+        ],
+        [
+          "Employee mean per head",
+          "23800",
+          "9 heads",
+          "2644.44",
+          "Payroll spread over employees"
+        ],
+        [
+          "Employee median",
+          "ordered list",
+          "9 heads",
+          "2600",
+          "Typical employee"
+        ],
+        [
+          "Payroll per full-time equivalent",
+          "23800",
+          "8.0 FTE",
+          "2975",
+          "Cost per unit of labour"
+        ],
+        [
+          "Combined mean with owner",
+          "41800",
+          "10 heads",
+          "4180",
+          "None: mixes salary and withdrawal"
+        ],
+        [
+          "Combined median with owner",
+          "ordered list",
+          "10 heads",
+          "2700",
+          "Middle person including owner"
+        ]
+      ],
+      "source": "Invented composite teaching scenario stated in this article."
+    },
+    {
+      "caption": "Combined mean and median by owner withdrawal, employee salaries fixed.",
+      "rows": [
+        [
+          "Owner withdrawal (reais)",
+          "Combined total (reais)",
+          "Combined mean (reais)",
+          "Combined median (reais)"
+        ],
+        [
+          "6000",
+          "29800",
+          "2980",
+          "2700"
+        ],
+        [
+          "12000",
+          "35800",
+          "3580",
+          "2700"
+        ],
+        [
+          "18000",
+          "41800",
+          "4180",
+          "2700"
+        ],
+        [
+          "30000",
+          "53800",
+          "5380",
+          "2700"
+        ]
+      ],
+      "source": "Sensitivity recomputation from the equations stated in this article."
+    },
+    {
+      "caption": "First year against second year: 5 percent incumbent raise plus three part-time apprentices at 900 reais.",
+      "rows": [
+        [
+          "Measure",
+          "First year",
+          "Second year",
+          "Change"
+        ],
+        [
+          "Payroll (reais)",
+          "23800",
+          "27690",
+          "+16.3 percent"
+        ],
+        [
+          "Headcount",
+          "9",
+          "12",
+          "+3 apprentices"
+        ],
+        [
+          "Full-time equivalents",
+          "8.0",
+          "9.5",
+          "+1.5 FTE"
+        ],
+        [
+          "Mean per head (reais)",
+          "2644.44",
+          "2307.50",
+          "-12.7 percent"
+        ],
+        [
+          "Median (reais)",
+          "2600",
+          "2415",
+          "-7.1 percent"
+        ],
+        [
+          "Payroll per FTE (reais)",
+          "2975",
+          "2914.74",
+          "-2.0 percent"
+        ]
+      ],
+      "source": "Recomputation from the scenario inputs stated in this article."
+    }
+  ],
+  "title": "The Average That Fell While Everyone Got a Raise: Owner Withdrawals, Part-Time Denominators and a Small Workshop Salary Audit"
+}
