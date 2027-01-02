@@ -1,0 +1,393 @@
+{
+  "abstract": "Objective: this article audits an invented parish hall ramp whose average slope passes an accessibility ceiling while one interior segment fails it. Method: a declared invented composite scenario states a rise of 0.84 metres over a 10.50 metre run, surveyed at eleven points spaced 1.05 metres apart. Segment slopes, rolling-window slopes, measurement uncertainty, cross slope and climbing forces are computed exactly from the stated profile. Result: the endpoint average is 8.00 percent, below the 8.33 percent ceiling, but the fifth segment slopes at 11.05 percent. Rolling windows need 6.30 metres before the maximum window slope falls to the ceiling. Holding force for a ninety-kilogram user and chair rises from about 70.4 to 97.0 newtons on the defective segment. Conclusion: ramps should be audited segment by segment with stated uncertainty, designed with a tolerance margin below the ceiling, and repaired by regrading a length rather than adjusting single points, which only relocate the steepness to a neighbouring segment.",
+  "article_type": "theoretical",
+  "author": "Paulo Sérgio de Andrade",
+  "bncc": "EM13MAT201",
+  "classification": [
+    "Mathematics"
+  ],
+  "declarations": {
+    "ai_use": "AI assistance was used in drafting and checking this article; the author reviewed the content and takes responsibility for it.",
+    "author_contributions": "The author conceived the analysis, performed all calculations, wrote the article and approved the final version.",
+    "conflict_of_interest": "The author declares no conflict of interest.",
+    "data_availability": "All invented composite inputs, tables, equations and recomputations are stated in full in the article; cited sources are publicly available.",
+    "ethics": "No human participants, animals or personal data were involved; the parish hall, ramp, builder, survey and users are a declared invented composite scenario created for this analysis, and no real person or organisation is described.",
+    "funding": "No external funding was received for this article.",
+    "license": "This article is published under the CC BY 4.0 license."
+  },
+  "discipline": "Mathematics",
+  "equations": [
+    "average slope: 0.84 / 10.50 = 0.0800, that is 8.00 percent or one in 12.5",
+    "ceiling slope: 1 / 12 = 0.08333, that is 8.33 percent",
+    "defective segment slope: 0.116 / 1.05 = 0.11048, that is 11.05 percent or about one in 9.05",
+    "segment height margin at the ceiling: 1.05 / 12 = 0.0875 metres, so the defect exceeds it by 0.0285 metres",
+    "cross slope: 0.045 / 1.50 = 0.0300, that is 3.00 percent",
+    "resultant gradient on the defect: sqrt(11.05^2 + 3.00^2) = 11.45 percent",
+    "holding force: F = m g sin(arctan(slope)); for 90 kg, 70.4 N at 8.00 percent and 97.0 N at 11.05 percent",
+    "gravitational work: 90 x 9.81 x 0.84 = 741.6 joules, independent of the profile shape",
+    "segment slope uncertainty: at most 0.006 / 1.05 = 0.0057, that is 0.57 percentage points",
+    "regrade slope: (0.672 - 0.075) / 7.35 = 0.0812, that is 8.12 percent"
+  ],
+  "journal": "Dragonfly Journal of Mathematics",
+  "keywords": [
+    "access ramp",
+    "local slope",
+    "finite differences",
+    "tolerance audit",
+    "wheelchair accessibility",
+    "measurement uncertainty"
+  ],
+  "language": "en",
+  "orcid": "0009-0007-6299-2008",
+  "published_at": "2026-12-30T09:30:02Z",
+  "references": [
+    {
+      "authors": "Martins, Kaisy Pereira; Costa, Tatiana Ferreira da; Medeiros, Thayris Mariano de; Fernandes, Maria das Graças Melo; França, Inácia Sátiro Xavier de; Costa, Kátia Nêyla de Freitas Macêdo",
+      "database": "scielo",
+      "doi": "10.1590/1413-812320152110.20052016",
+      "source": "Ciência & Saúde Coletiva",
+      "source_site": "https://doi.org/",
+      "title": "Internal structure of Family Health Units: access for people with disabilities",
+      "url": "https://doi.org/10.1590/1413-812320152110.20052016",
+      "year": 2016
+    },
+    {
+      "authors": "Apolinário, Bruna de Souza; Lucatelli, Luis Gustavo; Monari, Marcelo; Masiero, Érico",
+      "database": "crossref",
+      "doi": "10.20396/parc.v16i00.8675854",
+      "source": "PARC: Pesquisa em Arquitetura e Construção",
+      "source_site": "https://doi.org/",
+      "title": "Proposing and applying a method to measure accessibility in urban parks",
+      "url": "https://doi.org/10.20396/parc.v16i00.8675854",
+      "year": 2025
+    },
+    {
+      "authors": "Kim, Chung Sik; Lee, Donghun; Kwon, Sunghyuk; Chung, Min K.",
+      "database": "crossref",
+      "doi": "10.1016/j.ergon.2014.07.001",
+      "source": "International Journal of Industrial Ergonomics",
+      "source_site": "https://doi.org/",
+      "title": "Effects of ramp slope, ramp height and users' pushing force on performance, muscular activity and subjective ratings during wheelchair driving on a ramp",
+      "url": "https://doi.org/10.1016/j.ergon.2014.07.001",
+      "year": 2014
+    },
+    {
+      "authors": "Kim, Chung Sik; Lee, Donghun; Lee, Jeehea; Kwon, Sunghyuk; Chung, Min K.",
+      "database": "crossref",
+      "doi": "10.1037/e578702012-004",
+      "source": "Proceedings of the Human Factors and Ergonomics Society Annual Meeting",
+      "source_site": "https://doi.org/",
+      "title": "Effects of ramp slope and height on usability and physiology during wheelchair driving",
+      "url": "https://doi.org/10.1037/e578702012-004",
+      "year": 2010
+    },
+    {
+      "authors": "Choi, Young Oh; Lee, Ho Young; Lee, Myoung Hee; Kwon, Oh Hyun",
+      "database": "crossref",
+      "doi": "10.1589/jpts.27.7",
+      "source": "Journal of Physical Therapy Science",
+      "source_site": "https://doi.org/",
+      "title": "Effects of ramp slope on physiological characteristic and performance time of healthy adults propelling and pushing wheelchairs",
+      "url": "https://doi.org/10.1589/jpts.27.7",
+      "year": 2015
+    },
+    {
+      "authors": "Bertocci, Gina; Smalley, Craig; Page, Amanda; Digiovine, Carmen",
+      "database": "crossref",
+      "doi": "10.1080/17483107.2018.1465602",
+      "source": "Disability and Rehabilitation: Assistive Technology",
+      "source_site": "https://doi.org/",
+      "title": "Manual wheelchair propulsion on ramp slopes encountered when boarding public transit buses",
+      "url": "https://doi.org/10.1080/17483107.2018.1465602",
+      "year": 2019
+    },
+    {
+      "authors": "Chow, John W.; Millikan, Tim A.; Carlton, Les G.; Chae, Woen-sik; Lim, Young-tae; Morse, Marty I.",
+      "database": "crossref",
+      "doi": "10.1016/j.apmr.2008.07.019",
+      "source": "Archives of Physical Medicine and Rehabilitation",
+      "source_site": "https://doi.org/",
+      "title": "Kinematic and electromyographic analysis of wheelchair propulsion on ramps of different slopes for young men with paraplegia",
+      "url": "https://doi.org/10.1016/j.apmr.2008.07.019",
+      "year": 2009
+    },
+    {
+      "authors": "Holloway, Catherine; Tyler, Nick",
+      "database": "crossref",
+      "doi": "10.1080/03081060.2013.845434",
+      "source": "Transportation Planning and Technology",
+      "source_site": "https://doi.org/",
+      "title": "A micro-level approach to measuring the accessibility of footways for wheelchair users using the Capability Model",
+      "url": "https://doi.org/10.1080/03081060.2013.845434",
+      "year": 2013
+    },
+    {
+      "authors": "Lenker, James A.; Damle, Uma; D'Souza, Clive; Paquet, Victor; Mashtare, Terry; Steinfeld, Edward",
+      "database": "crossref",
+      "doi": "10.5038/2375-0901.19.2.7",
+      "source": "Journal of Public Transportation",
+      "source_site": "https://doi.org/",
+      "title": "Usability Evaluation of Access Ramps in Transit Buses: Preliminary Findings",
+      "url": "https://doi.org/10.5038/2375-0901.19.2.7",
+      "year": 2016
+    },
+    {
+      "authors": "Bertocci, Gina; Frost, Karen; Smalley, Craig",
+      "database": "crossref",
+      "doi": "10.3109/17483107.2014.913714",
+      "source": "Disability and Rehabilitation: Assistive Technology",
+      "source_site": "https://doi.org/",
+      "title": "Public transit bus ramp slopes measured in situ",
+      "url": "https://doi.org/10.3109/17483107.2014.913714",
+      "year": 2016
+    },
+    {
+      "authors": "Tatano, Valeria; Revellini, Rosaria",
+      "database": "crossref",
+      "doi": "10.1016/j.apergo.2022.103938",
+      "source": "Applied Ergonomics",
+      "source_site": "https://doi.org/",
+      "title": "An alternative system to improve accessibility for wheelchair users: The stepped ramp",
+      "url": "https://doi.org/10.1016/j.apergo.2022.103938",
+      "year": 2023
+    },
+    {
+      "authors": "Mendonça, Eduardo Alves de; Manzione, Leonardo; Hjelseth, Eilif",
+      "database": "crossref",
+      "doi": "10.46421/2706-6568.37.2020.paper021",
+      "source": "Proceedings of the 37th International Conference of CIB W78",
+      "source_site": "https://doi.org/",
+      "title": "Converting Brazilian Accessibility Standard for BIM-based code checking using RASE and SMC",
+      "url": "https://doi.org/10.46421/2706-6568.37.2020.paper021",
+      "year": 2020
+    }
+  ],
+  "sections": [
+    {
+      "title": "Introduction",
+      "text": "A ramp can pass on paper and still fail under a wheelchair. That is the problem examined in this article. A declared invented composite scenario describes a parish hall entrance reached by one straight ramp. The design rise is 0.84 metres over a horizontal run of 10.50 metres. The design slope is therefore exactly 8.00 percent, or one unit of rise in 12.5 units of run. No real hall, builder, wheelchair user or survey is described. Every measurement was invented so that each calculation can be checked exactly.\n\nThe finished ramp, in the scenario, was surveyed at eleven equally spaced points. The points stand 1.05 metres apart along the horizontal run. Their heights rise from zero to 0.84 metres, so the endpoint average is still 8.00 percent. A checker who measures only the two ends would approve the ramp. Yet one interior segment rises 11.6 centimetres in 1.05 metres. That local slope is 11.05 percent, about one in 9.05. The average has hidden the steepest metre of the climb.\n\nThis hiding effect is not a curiosity. Field audits repeatedly find built ramps that do not match accessibility requirements. In one Brazilian audit of ninety family health units, fewer than half had a wheelchair ramp at all [1]. Among the ramps that existed, only a minority met the maximum slope requirement [1]. Those findings concern presence and headline slope. The present article asks a finer question about ramps that already look compliant. How much local steepness can an acceptable average conceal?\n\nBrazilian accessibility parameters give the audit its reference limits. A recent method for measuring accessibility in urban parks summarises the national standard parameters [2]. The summary lists ramp width above 1.20 metres and running slope up to 8.33 percent. It also lists cross slope below 3 percent and landings at changes of direction [2]. The invented ramp is 1.50 metres wide, so width is not the issue. Its average running slope of 8.00 percent sits below the 8.33 percent ceiling. Only the local profile and the cross slope create doubt.\n\nThe contribution of this article is a new framework for as-built ramp tolerance auditing. The framework treats a ramp profile as a function and its slope as a derivative. It then asks at which measurement scale the derivative should be judged. A whole-ramp average, a segment slope and a rolling-window slope answer different questions. The audit reports all three, together with measurement uncertainty and the force implied by each slope. That combination turns a single pass-or-fail number into a diagnosis with a repair attached.\n\nThree questions organise the analysis. First, how steep is the worst part of the invented ramp, and over what length does the excess persist? Second, could ordinary measurement error explain the apparent excess away? Third, what repair actually removes the excess, and what tolerance margin should the design have carried? Each question is answered with exact arithmetic from the stated profile. No statistical model is fitted and no hidden data are invoked.\n\nThe human meaning of a local excess is force, not geometry alone. Research varying ramp slope, ramp height and pushing force found that accessibility falls as slope grows [3]. The same research found that differences between slopes widen as ramp height increases [3]. A wheelchair user does not experience an average slope. The user experiences the slope under the wheels at each moment. One steep metre demands a burst of force that the gentle metres cannot refund. Gravity collects its toll locally, even when the total work is unchanged.\n\nA baby stroller makes the same point from the other side of the handrail. A parent pushing a stroller also feels the local slope, not the average. The scenario therefore computes forces for a wheelchair user and chair together, and for a stroller with a child. Both masses are stated assumptions, not measurements of real people. The comparison shows that a tolerance failure is shared by everyone who pushes wheels uphill. Accessibility geometry and everyday convenience fail at the same metre.\n\nThe article also warns against two opposite mistakes. The first mistake is approving a ramp from its endpoints alone. The second mistake is condemning a ramp from one very short, noisy measurement. Slope estimated over a few centimetres amplifies every millimetre of reading error. A fair audit must choose a segment length long enough to measure reliably. It must also be short enough to catch the steepness a wheel actually meets. Balancing those demands is the mathematical heart of the audit.\n\nWhat follows is deliberately elementary. Ratios, percentages, angles, finite differences and one force formula carry the whole argument. That elementariness is a virtue for a parish committee or a school class. Anyone with a tape, a level and a spreadsheet can repeat the audit. The invented profile is small enough to print in one table. Yet it exposes a general truth about averages, derivatives and tolerance. A mean can satisfy a limit that its parts violate.\n\nThere is also a fairness point hidden in the geometry. The people most affected by a steep metre are those least able to absorb it. A strong athlete in a lightweight chair may power through without noticing. An older user, a child, or a person with limited arm strength meets a wall. Standards exist precisely because ability varies across the population. Designing to the average user repeats the same error as measuring the average slope. Both averages erase the very cases the rule was written to protect [3].\n\nThe parish setting sharpens that point. A hall entrance serves weddings, funerals, food banks and toddler groups. Its users include exactly the people a tolerance failure excludes. Nobody chooses a different hall because one metre of ramp is steep. They simply stop coming, and the exclusion stays invisible in attendance figures. Auditing the profile is therefore a small act of institutional honesty. The numbers in this article give that honesty a repeatable form."
+    },
+    {
+      "title": "Theoretical Background",
+      "text": "Slope is a ratio before it is a percentage. Running slope equals vertical rise divided by horizontal run. A rise of 0.84 metres over 10.50 metres gives a ratio of 0.08. Multiplied by one hundred, that ratio is 8.00 percent. Written as one in 12.5, it says that each unit of rise needs 12.5 units of run. The ceiling of 8.33 percent corresponds to one in twelve [2]. Percentages and ratios are the same number wearing different clothes.\n\nThe angle of the ramp is a third view of the same incline. The angle whose tangent is 0.08 measures about 4.57 degrees. The ceiling slope of one in twelve gives an angle of about 4.76 degrees. The steep local segment, at 11.05 percent, tilts at about 6.30 degrees. Small angles can sound harmless when quoted in degrees. That is one reason slope standards are usually written as ratios or percentages. A change from 4.57 to 6.30 degrees is a thirty-eight percent increase in angle.\n\nForce supplies the fourth and most human view. The component of weight acting along a slope equals mass times gravity times the sine of the angle. For small slopes, that sine is close to the slope ratio itself. Doubling the slope therefore roughly doubles the holding force. Experiments confirm that slope effects on usability and physiology grow with ramp height [4]. Kim and colleagues varied five slopes and three heights in wheelchair driving trials [4]. Their results warn against judging a slope without asking how long it lasts.\n\nPhysiological studies point in the same direction. Choi and colleagues tested slopes from one in twelve to one in six [5]. Pulse tended to rise as slope increased, and performance times worsened on steeper ramps [5]. They judged one in twelve and one in ten to be suitable ramp slopes. The steep segment in the invented profile, near one in nine, sits beyond that suitable pair. It lasts only 1.05 metres, but the body still has to climb it.\n\nPushrim measurements sharpen the force story. Bertocci and colleagues measured manual wheelchair propulsion on ramps of three slopes [6]. Peak resultant force more than doubled between the gentlest and steepest slopes tested [6]. Power output also rose significantly as slope increased. Those ramps were far steeper than a parish hall ramp should be. The mechanism, however, is identical at gentler grades. Local slope sets local force, whatever the average may say.\n\nMuscle activity studies add a further layer. Chow and colleagues analysed wheelchair propulsion on ramps from level to twelve degrees [7]. Forward trunk lean increased as slope increased, and several muscles worked harder [7]. Major adjustments appeared across the middle range of slopes they tested. A user meeting an unexpected steep metre must reorganise posture mid-climb. That reorganisation is hardest exactly where the ramp was supposed to be predictable. Predictability is itself an accessibility feature.\n\nCross slope is the sideways companion of running slope. A ramp can tilt across its width as well as along its length. Holloway and Tyler studied how footway crossfall affects wheelchair users [8]. A crossfall forces the user to push unevenly with the two arms to travel straight [8]. The invented ramp has a 4.5 centimetre height difference across its 1.50 metre width. That is a cross slope of exactly 3.00 percent. It sits at the boundary summarised for external ramps in the Brazilian parameters [2].\n\nUsability trials in transit settings reinforce the slope ceiling. Lenker and colleagues evaluated access ramp slopes with twenty-seven adults [9]. Slopes of one in eight and one in twelve were usable for most participants [9]. A slope of one in four was too steep for safe unassisted use. Transit ramps are short and deployed, unlike a built parish ramp. Still, the ordering of slopes by usability is consistent across settings. Steeper is harder, and the difficulty is felt segment by segment.\n\nBuilt slopes also wander away from their drawings. Bertocci, Frost and Smalley measured bus ramp slopes in everyday service [10]. Deployed slopes ranged widely, from negative values to 15.5 degrees [10]. The setting differs, but the lesson transfers directly. A slope written in a specification is not automatically the slope delivered. Measurement after construction is therefore part of accessibility, not bureaucratic decoration. The invented profile is a gentle version of that familiar drift.\n\nWhere space is tight, designers sometimes reach for steeper systems. Tatano and Revellini studied a stepped ramp system used on Venetian bridges [11]. That system is steeper than regulations allow and requires assistance for the wheelchair user [11]. Their analysis shows what is traded away when geometry is squeezed. Independent use is the first casualty of excessive slope. A parish ramp that secretly contains a one-in-nine metre makes a smaller version of the same trade.\n\nRules themselves can be written as testable statements. Mendonça, Manzione and Hjelseth converted the Brazilian accessibility standard into logical rules for model checking [12]. Their work shows that each requirement must name exactly what is measured [12]. A rule about slope must say over what length the slope is computed. Without that clause, an average and a local maximum both claim to be the slope. The audit framework below supplies the missing clause explicitly.\n\nFinite differences give the mathematics of local slope. If height is a function of horizontal position, segment slope is a difference quotient. It equals the height change divided by the position change over that segment. The whole-ramp average is the same quotient over the full length. A theorem of elementary calculus says the average of segment slopes, weighted by length, equals the total average. That identity is exactly why gentle segments can hide a steep one. The books always balance, even when one page is alarming.\n\nRolling windows interpolate between the segment and the whole. A window slope averages the profile over a chosen length, such as two or three segments. As the window grows, the maximum window slope falls toward the overall average. The rate of that fall describes how localised the defect is. A defect that vanishes in a short window is a bump. A defect that survives long windows is a systematically steep ramp. The invented profile will show which kind it contains.\n\nMeasurement uncertainty completes the theory. Each height reading carries an error, assumed here to be at most three millimetres. A segment slope uses two readings, so its worst-case error is six millimetres over the segment length. Short segments therefore produce noisy slopes, while long averages are precise but blind. This trade-off is the classic problem of estimating a derivative from noisy data. The audit must report the uncertainty beside every slope it judges. A verdict that ignores its own error bars is only half a verdict.\n\nDescent deserves separate theoretical attention. Climbing a steep segment demands force, but descending it demands braking. A wheelchair user controls descent by gripping the pushrims against gravity. The same 97.0 newtons must be resisted through the hands on the defective segment. Wet rims, gloves or weak grip turn that resistance into a safety problem. Lenker and colleagues recorded safety concerns about descent on steeper transit ramps [9]. A built ramp used in rain inherits the same concern at gentler angles.\n\nStopping on a slope is a third regime, distinct from climbing and descending. A user who stops mid-ramp must hold position while resting or turning. On the average slope that hold costs about 70.4 newtons for the stated mass. On the defective segment it costs about 97.0 newtons, sustained. Rest that requires near-maximal grip is not rest. Landings exist to break climbs into holdable pieces [2]. A hidden steep segment creates an unplanned stopping problem between landings.\n\nThe derivative viewpoint also explains why defects cluster at transitions. Builders screed concrete in bays, and each bay meets the next at a joint. Height errors accumulate within a bay and are corrected at its end. The correction segment then carries the accumulated error all at once. That is exactly the sag-and-jump shape in the invented profile. Understanding the mechanism suggests where inspectors should measure most densely. Joints, bay ends and changes of crew are prime suspects.\n\nFinally, tolerance theory distinguishes accuracy from precision in this setting. A ramp built precisely to a wrong level is accurate in shape but wrong in place. A ramp built imprecisely around the right design line wobbles around compliance. The invented ramp is the second kind, centred on its design average. Its failure is variance, not bias. Different failures need different remedies, and the profile distinguishes them. Endpoint measurement alone cannot tell variance from bias at all."
+    },
+    {
+      "title": "Approach",
+      "text": "The method is a deterministic audit of the declared invented composite scenario. The data source is the scenario statement itself, with no external records. The sample, in audit language, is one straight ramp with eleven surveyed points. The points are spaced 1.05 metres apart over a 10.50 metre horizontal run. Heights are stated in centimetres above the lower pavement. The ramp width is 1.50 metres, with a 4.5 centimetre crossfall across it. Every quantity is exact as stated, and no estimation from samples is involved.\n\nThe first step computes the endpoint average and the design comparison. Total rise divided by total run gives the average slope. That average is compared with the 8.33 percent ceiling from the accessibility parameters [2]. The design slope of 8.00 percent is also recorded. The difference between design and ceiling is the tolerance margin. That margin, only 0.33 percentage points, will prove central to the diagnosis. A design that hugs the ceiling leaves almost no room for construction drift.\n\nThe second step computes every segment slope by finite differences. Each height difference is divided by the 1.05 metre spacing. The ten segment slopes are listed, and their maximum is identified. The selection criteria for a defect are stated in advance. A segment is defective if its slope exceeds 8.33 percent. It is severely defective if it also exceeds 10 percent, or one in ten. Choi and colleagues judged one in ten suitable in their trials [5]. Exceeding even that gentler benchmark marks a segment for repair.\n\nThe third step computes rolling-window slopes at several scales. Windows of two, three, four, five and six segments are examined. For each window length, the steepest window is found and reported. This step distinguishes a local bump from a systematically steep ramp. It also mirrors how a wheelchair wheelbase averages the surface. A chair touches the ramp at separated wheels, not at a mathematical point. The window analysis therefore has a physical meaning beyond smoothing.\n\nThe fourth step propagates measurement uncertainty. Each height reading is assumed accurate to within three millimetres. Worst-case and root-sum-square errors are computed for segment slopes. The same calculation is repeated for the whole-ramp average. A much shorter hypothetical segment is also tested. That comparison shows why very short segments cannot be judged fairly. The protocol requires the defect to survive its own error bars. Only then is the word defective used without qualification.\n\nThe fifth step converts slopes into forces and power. A wheelchair user and chair together are assigned a mass of ninety kilograms. A stroller with a child is assigned twenty-five kilograms. Gravity is taken as 9.81 metres per second squared. Holding force along the slope is computed from the sine of the slope angle. Power at a steady climbing speed of half a metre per second follows directly. Rolling resistance is added as a stated assumption in the discussion. Research on pushing force and slope supports treating force as the decisive quantity [3].\n\nThe sixth step tests repairs before recommending any. Lowering the high point, raising the low point and regrading a longer stretch are each computed. Each candidate repair must bring every segment slope to 8.33 percent or below. It must also preserve the total rise and the endpoint heights. A repair that merely moves the steepness to the next segment is rejected. That rejection rule is the heart of the method. Local fixes to a profile defect usually relocate the defect.\n\nTwo quality checks guard the arithmetic throughout. First, the ten height differences must sum to the total rise of 84.0 centimetres. Second, the length-weighted average of segment slopes must equal the endpoint average. Percentages are reported to two decimal places from exact fractions. Angles and forces are computed from unrounded slopes. A reader needs only division, one square root and one inverse tangent to verify everything. That hand-checkability is deliberate for committee and classroom use.\n\nThe protocol also states what it will not do. It will not certify the invented ramp against any real regulation. It will not treat the stated masses as measurements of real people. It will not infer the builder's intent from the profile shape. It will not recommend a repair without checking every segment afterwards. Those refusals are part of the method, because an audit must mark its limits. The scenario can prove that an average hides a defect. It cannot prove that any real ramp contains one.\n\nThe audit also records a decision rule before examining repairs. Corrections are ranked first by whether every segment passes afterwards. Among passing repairs, the one disturbing the least length is preferred. Only after those steps may cost and disruption be considered. That ordering prevents a cheap cosmetic fix from beating a real cure. It also prevents a grand rebuilding from beating a sufficient regrade. The criteria are deliberately boring, because audits should be reproducible. Two auditors applying the same criteria should reach the same ranking.\n\nA second survey line strengthens the analysis when available. Measuring along both edges and the centreline would map crossfall variation. In the invented scenario only one crossfall value is stated. The audit therefore treats cross slope as constant and flags that simplification. A real inspection should repeat the profile on at least two lines. Differences between lines would reveal twisting that one line cannot see. Missing evidence is reported as missing, in line with the refusal rules above. The method names its blind spots instead of papering over them."
+    },
+    {
+      "title": "Development and Discussion",
+      "text": "The central result is that the ramp passes on average and fails locally. The endpoint average is exactly 8.00 percent, below the 8.33 percent ceiling. Nine of the ten segments also sit below the ceiling. The fifth segment, from 4.20 to 5.25 metres, rises 11.6 centimetres. Its slope is 11.05 percent, or about one in 9.05. That single segment exceeds the ceiling by 2.72 percentage points. The evidence shows a localised construction defect, not a design error.\n\nThe full profile explains how the defect formed. Heights at the eleven points are 0, 7.5, 15.3, 23.3 and 31.5 centimetres. They continue with 43.1, 51.5, 59.1, 67.2, 75.5 and 84.0 centimetres. Compared with the design line, the profile sags progressively before the defect. At 4.20 metres it lies 2.1 centimetres below the design height. One segment later it lies 1.1 centimetres above the design height. The steep segment is a catch-up jump between a sag and a crest.\n\nThat shape matters for repair. The defect is not a spike at one point but a transition between two levels. The first four segments average only 7.50 percent. The last five segments average 8.18 percent. The middle segment pays for both neighbours' gentleness. Averages over halves of the ramp therefore also hide the problem. Only segment-level measurement exposes where the height was recovered.\n\nSegment slopes range from 7.14 to 11.05 percent. Their mean is 8.00 percent, as the weighted-average identity requires. Their population standard deviation is about 1.06 percentage points. The root-mean-square slope is about 8.07 percent. That last figure is instructive, because squaring punishes the steep segment. Even so, the root-mean-square value stays below the ceiling. Summary statistics, however clever, keep forgiving the worst metre.\n\nThe length exposed to excessive slope is exactly one segment. That is 1.05 metres, or ten percent of the run. A wheelchair user spends roughly two seconds on it at half a metre per second. Two seconds is long enough to stall, roll back or need help. Lenker and colleagues found one in eight usable for most participants in short transit ramps [9]. The defective segment is gentler than one in eight but steeper than one in ten. It sits in the band where independence becomes person-dependent.\n\nRolling windows show how slowly the defect dissolves. The steepest two-segment window, covering 2.10 metres, slopes at 9.52 percent. The steepest three-segment window slopes at 8.95 percent. Four segments still give 8.62 percent, and five give 8.38 percent. Only at six segments, covering 6.30 metres, does the maximum window fall to 8.33 percent. A defect that needs a 6.30 metre window to look legal is not a pebble. It is a substantial portion of the climb.\n\nThat window behaviour also answers the wheelbase objection. A wheelchair wheelbase of roughly half a metre cannot average away a 1.05 metre segment. Even a hypothetical device averaging over two metres would meet 9.52 percent. The user therefore genuinely experiences slope above the ceiling. Bertocci and colleagues showed pushrim force rising sharply with slope [6]. The force calculation below puts a number on that experience for this profile.\n\nFor the ninety-kilogram user and chair, weight is about 883 newtons. Holding force on the average 8.00 percent slope is about 70.4 newtons. On the defective 11.05 percent segment it is about 97.0 newtons. The increase is 26.6 newtons, or about thirty-eight percent. That extra force equals the weight of a 2.7 kilogram mass. It arrives suddenly, halfway up, where momentum is already spent. Kim and colleagues found accessibility differences widening with height [3]. Here the widening happens within a single ramp.\n\nPower tells the same story in watts. Climbing at half a metre per second against gravity needs about 35.2 watts on the average slope. On the defective segment it needs about 48.5 watts. The total gravitational work is unchanged at about 742 joules. Work is conserved, but peak power is not. Human arms are limited by peak force and power, not by total work. That is why a ramp can be energetically fair and practically unfair.\n\nRolling resistance adds a roughly constant tax. With an assumed coefficient of 0.01, it contributes about 8.8 newtons. Total push then rises from about 79.2 to about 105.8 newtons. The percentage increase softens slightly, to about thirty-four percent. The absolute increase is untouched, because rolling resistance does not care about slope. Chow and colleagues observed trunk and muscle adjustments growing with slope [7]. The defective metre demands those adjustments without warning.\n\nThe stroller comparison shows the defect is not niche. A twenty-five kilogram stroller and child weigh about 245 newtons. Holding force rises from about 19.6 newtons on the average slope to 26.9 newtons on the defect. The extra 7.4 newtons is small but noticeable with one hand on a rail. A parent who stops on that segment to open a door must hold the extra force. Doors, landings and defects should never be allowed to coincide. In this scenario the defect sits mid-ramp, which is the only mercy.\n\nCross slope compounds the local problem. The 3.00 percent crossfall pulls the chair sideways with about 26.5 newtons. Combined with the defective running slope, the resultant gradient is about 11.45 percent. Its direction points about fifteen degrees away from the line of travel. Holloway and Tyler showed crossfall demands uneven arm forces to travel straight [8]. On the defective segment, the user must push harder and unevenly at once. The two tilts multiply each other's difficulty rather than merely adding.\n\nMeasurement error cannot rescue the ramp. With readings accurate to three millimetres, a segment slope error is at most 0.57 percentage points. The defective segment therefore lies between 10.48 and 11.62 percent in the worst case. Even its lowest possible value exceeds the ceiling by more than two points. The root-sum-square error estimate is 0.40 percentage points. By either accounting, the defect is real within the scenario. The audit verdict survives its own uncertainty, as the protocol required.\n\nThe same error analysis vindicates the segment length chosen. Over the whole 10.50 metre ramp, slope error is at most 0.06 percentage points. That precision is useless, because the average answers the wrong question. Over a hypothetical 0.35 metre segment, error could reach 1.71 percentage points. That noise could manufacture or erase an apparent defect. The 1.05 metre segment balances blindness against noise. Derivative estimation always lives on that balance.\n\nRepair by lowering the crest point fails, as the method predicted. Lowering the 5.25 metre point by 2.85 centimetres would tame the fifth segment. The sixth segment would then rise 11.25 centimetres and slope at 10.71 percent. The defect would simply move one segment uphill. Raising the sag point fails symmetrically. Splitting the correction between both points leaves both neighbouring segments too steep. Point repairs cannot fix a transition defect.\n\nRegrading a longer stretch succeeds. Regrading from 1.05 to 8.40 metres, a length of 7.35 metres, gives a uniform slope of 8.12 percent. Every regraded segment then sits below the ceiling. The endpoints of the regraded stretch keep their surveyed heights. Material is added to the sag and shaved from the crest. The repair is honest because it redistributes height over distance. Slope defects are cured by length, not by local cosmetics.\n\nThe deeper lesson concerns tolerance margin in design. The design slope of 8.00 percent left only 0.35 centimetres of height margin per segment. Any segment rising more than 8.75 centimetres breaks the ceiling. Construction drift of a few millimetres per segment is normal. A design at 7.50 percent would need an 11.20 metre run for the same rise. Its per-segment margin would grow to 0.88 centimetres, two and a half times larger. Gentler design buys forgiveness for imperfect building.\n\nThat trade-off should be stated before construction, not discovered after. Extra run costs space and material, and sometimes space simply does not exist. Tatano and Revellini documented the compromises forced by tight historic sites [11]. Where run cannot grow, inspection must grow instead. Segment-level surveying during construction catches a sag before it becomes a jump. Mendonça and colleagues showed rules can be made machine-testable [12]. A segment rule is exactly the kind of rule such checking needs.\n\nLimitations must be stated plainly. The profile is invented, so it estimates nothing about real parish ramps. The masses, speed and rolling coefficient are assumptions, not measurements. The audit ignores handrails, surface friction, drainage and lighting. It treats the ramp as a one-dimensional profile plus a single crossfall. Real surfaces have bumps at centimetre scale that this model smooths away. Those limits mark where a real inspection would need instruments and users, not just arithmetic.\n\nThe classroom lesson is equally concrete. Students can plot the eleven points and draw the design line. They can compute segment slopes and find the hidden steep metre. They can test repairs and watch point fixes fail. They can debate how much margin a design should carry. That debate teaches that averages, derivatives and tolerance belong together. The ramp becomes a lesson in why the mean is not the whole story.\n\nA final check concerns the landing at the top. The scenario gives the top landing a tilt of 2.4 centimetres over 1.50 metres. That is a slope of 1.60 percent where the user must stop and turn. It is gentler than the ramp, but it is not level. A chair released there would creep toward the ramp edge. Landings are rest places, and rest requires near-level ground [2]. The audit therefore flags the landing as a secondary correction. Small slopes matter most where people stop.\n\nSensitivity to the assumed mass is linear and reassuring. Every ten kilograms of user and chair adds about 7.8 newtons on the average slope. The same ten kilograms adds about 10.8 newtons on the defective segment. Heavier users therefore pay a larger absolute penalty for the same defect. Powered chairs change the picture without erasing it. Motors supply the extra force, but battery drain and descent braking still rise. The geometry tax is collected from someone, in some currency, every crossing.\n\nSensitivity to the ceiling choice is equally instructive. Against a gentler seven percent target, even the average slope would fail. Against a looser ten percent ceiling, the defect would still fail. The verdict is therefore not an artefact of one particular standard. Only a ceiling above 11.05 percent would absolve the fifth segment. No accessibility tradition surveyed here recommends such a ceiling for independent use [5][9]. The defect is robust across plausible rulebooks.\n\nWhat if the survey spacing had been twice as wide? Points every 2.10 metres would report a maximum slope of 9.52 percent. The defect would still be caught, though understated. Points every 5.25 metres would report at most 8.38 percent. That survey would nearly miss a segment at 11.05 percent. Sampling interval is thus a policy choice disguised as a measurement detail. Standards that specify slope without spacing invite exactly this evasion [12].\n\nThe profile also illustrates a general warning about regression lines. A least-squares line through the eleven points would slope near eight percent. Its residuals would show the sag and crest pattern clearly. Reporting only the fitted slope would hide the defect once more. Reporting residuals would expose it immediately. Good audit practice always inspects residuals, not just fitted summaries. The segment table in this article is that residual inspection in elementary form.\n\nCost reasoning can be sketched without inventing prices. Regrading 7.35 metres of a 1.50 metre wide ramp touches about eleven square metres. That is a modest area for grinding and overlay work. Rebuilding the whole ramp would touch about 15.75 square metres plus demolition. The regrade also keeps the hall entrance usable sooner. Cheapness here aligns with correctness, which is not always the case. The audit ranking reaches the regrade on geometric grounds alone.\n\nThere is a maintenance sequel worth stating. Concrete creeps, joints settle and tree roots lift edges over years. A ramp that passes segment by segment today may drift tomorrow. Periodic re-surveying at the same eleven points would catch drift early. The baseline profile makes each future survey comparable. Without a baseline, every inspection starts from ignorance. Storing eleven numbers is a trivial price for that continuity.\n\nThe stroller and wheelchair calculations together suggest a design slogan. Build for the worst metre, not the average metre. That slogan generalises beyond ramps to kerbs, thresholds and corridor widths. Accessibility is a chain, and chains are judged by their weakest link. A single steep segment, narrow door or high threshold breaks the journey. Averages describe the chain; minima decide whether it holds. The mathematics of this article is one worked example of that principle."
+    },
+    {
+      "title": "Conclusion",
+      "text": "The invented ramp rises 0.84 metres over 10.50 metres, averaging exactly 8.00 percent. That average satisfies the 8.33 percent ceiling with room to spare. Yet its fifth segment slopes at 11.05 percent, near one in nine. Rolling windows need 6.30 metres before the defect looks legal. Measurement error of three millimetres cannot explain the excess away. The average approved what the profile condemns.\n\nThe novel framework proposed here is a four-part as-built tolerance audit. Compute the endpoint average and the design margin first. Compute every segment slope and the steepest rolling windows second. Propagate measurement uncertainty and convert slopes to forces third. Test repairs segment by segment, rejecting fixes that relocate steepness, fourth. That contribution fits a parish committee, a school class or a small builder. It uses only elementary mathematics, yet it rests on genuine accessibility research [3][6].\n\nThe practical verdict is specific. Regrading from 1.05 to 8.40 metres at a uniform 8.12 percent removes the defect. Lowering or raising single points merely moves the steep segment. Future designs should carry a larger tolerance margin below the ceiling. A 7.50 percent design would more than double the per-segment height margin. Where space forbids a gentler design, segment surveying during construction becomes essential.\n\nA wheelchair user climbs metres, not averages. When a ramp passes on paper, the correct response is to measure its profile. Check each segment, check the windows, and check the crossfall. Then ask what force the worst metre demands. That habit turns a school exercise in ratios into a genuine audit tool. It also honours the people for whom one steep metre is the whole ramp.\n\nFor teachers, the scenario offers a complete modelling cycle in one table. Students compute an average, distrust it, and measure the parts. They propagate error, convert slope to force and test repairs. They argue about margin, spacing and fairness with numbers in hand. That cycle mirrors professional auditing more faithfully than tidy exercises do. The fifth metre, properly investigated, teaches more than a perfect ramp would. Averages are summaries, and summaries must always answer to their parts."
+    }
+  ],
+  "slug": "parish-hall-ramp-as-built-local-slope-tolerance-audit-mathematics",
+  "tables": [
+    {
+      "caption": "Declared invented as-built ramp profile and segment slopes.",
+      "rows": [
+        [
+          "Segment",
+          "From (m)",
+          "To (m)",
+          "Rise (cm)",
+          "Slope (%)",
+          "Verdict"
+        ],
+        [
+          "1",
+          "0.00",
+          "1.05",
+          "7.5",
+          "7.14",
+          "passes"
+        ],
+        [
+          "2",
+          "1.05",
+          "2.10",
+          "7.8",
+          "7.43",
+          "passes"
+        ],
+        [
+          "3",
+          "2.10",
+          "3.15",
+          "8.0",
+          "7.62",
+          "passes"
+        ],
+        [
+          "4",
+          "3.15",
+          "4.20",
+          "8.2",
+          "7.81",
+          "passes"
+        ],
+        [
+          "5",
+          "4.20",
+          "5.25",
+          "11.6",
+          "11.05",
+          "fails ceiling"
+        ],
+        [
+          "6",
+          "5.25",
+          "6.30",
+          "8.4",
+          "8.00",
+          "passes"
+        ],
+        [
+          "7",
+          "6.30",
+          "7.35",
+          "7.6",
+          "7.24",
+          "passes"
+        ],
+        [
+          "8",
+          "7.35",
+          "8.40",
+          "8.1",
+          "7.71",
+          "passes"
+        ],
+        [
+          "9",
+          "8.40",
+          "9.45",
+          "8.3",
+          "7.90",
+          "passes"
+        ],
+        [
+          "10",
+          "9.45",
+          "10.50",
+          "8.5",
+          "8.10",
+          "passes"
+        ],
+        [
+          "Whole ramp",
+          "0.00",
+          "10.50",
+          "84.0",
+          "8.00",
+          "average passes"
+        ]
+      ],
+      "source": "Declared invented composite scenario stated in this article; exact recomputation from the stated heights."
+    },
+    {
+      "caption": "Steepest rolling-window slope at each window length.",
+      "rows": [
+        [
+          "Window length (m)",
+          "Segments",
+          "Steepest window slope (%)",
+          "Against 8.33 percent ceiling"
+        ],
+        [
+          "1.05",
+          "1",
+          "11.05",
+          "fails"
+        ],
+        [
+          "2.10",
+          "2",
+          "9.52",
+          "fails"
+        ],
+        [
+          "3.15",
+          "3",
+          "8.95",
+          "fails"
+        ],
+        [
+          "4.20",
+          "4",
+          "8.62",
+          "fails"
+        ],
+        [
+          "5.25",
+          "5",
+          "8.38",
+          "fails"
+        ],
+        [
+          "6.30",
+          "6",
+          "8.33",
+          "at ceiling"
+        ],
+        [
+          "10.50",
+          "10",
+          "8.00",
+          "passes"
+        ]
+      ],
+      "source": "Declared invented composite scenario stated in this article; exact recomputation stated in the text."
+    },
+    {
+      "caption": "Forces implied by the average and defective slopes.",
+      "rows": [
+        [
+          "Case",
+          "Slope (%)",
+          "Angle (degrees)",
+          "Holding force, 90 kg (N)",
+          "Power at 0.5 m/s (W)",
+          "Holding force, 25 kg stroller (N)"
+        ],
+        [
+          "Design average",
+          "8.00",
+          "4.57",
+          "70.4",
+          "35.2",
+          "19.6"
+        ],
+        [
+          "Ceiling one in twelve",
+          "8.33",
+          "4.76",
+          "73.3",
+          "36.7",
+          "20.4"
+        ],
+        [
+          "Defective segment",
+          "11.05",
+          "6.30",
+          "97.0",
+          "48.5",
+          "26.9"
+        ],
+        [
+          "Cross slope alone",
+          "3.00",
+          "1.72",
+          "26.5 sideways",
+          "not applicable",
+          "7.4 sideways"
+        ]
+      ],
+      "source": "Declared invented composite scenario stated in this article; masses and speed are stated assumptions."
+    }
+  ],
+  "title": "The Average Passed, the Fifth Metre Failed: Local Slope, Tolerance and Force in an As-Built Parish Hall Ramp"
+}
