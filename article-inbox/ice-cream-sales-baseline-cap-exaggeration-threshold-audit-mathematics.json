@@ -1,0 +1,330 @@
+{
+  "abstract": "Objective: this article asks how high the baseline of an ice-cream sales bar chart may rise before the drawn growth exceeds the numerical growth by a chosen factor. Method: a declared invented composite scenario fixes weekly sales of 412 and 448 scoops, derives the exaggeration factor for any baseline below the smaller value, and inverts that formula into an explicit baseline cap. Sensitivity checks vary the baseline, the tolerated factor, the reference week and small reading errors near the axis start. Result: a baseline of 400 scoops makes an 8.74 percent increase look like a 300 percent increase, an exaggeration factor of 34.33. Keeping the factor at or below 1.25 requires a baseline no higher than 82.4 scoops, while a factor of 2 allows at most 206 scoops. The absolute difference of 36 scoops stays invariant, so difference tasks and ratio tasks need different design rules. Conclusion: a defensible chart either starts bars at zero, caps the baseline by the stated formula, or switches to dots and labelled differences.",
+  "article_type": "theoretical",
+  "author": "Paulo Sérgio de Andrade",
+  "bncc": "EM13MAT102",
+  "classification": [
+    "Mathematics"
+  ],
+  "declarations": {
+    "ai_use": "AI assistance was used in drafting and checking this article; the author reviewed the content and takes responsibility for it.",
+    "author_contributions": "The author conceived the analysis, performed all calculations, wrote the article and approved the final version.",
+    "conflict_of_interest": "The author declares no conflict of interest.",
+    "data_availability": "All invented composite inputs, tables, equations and recomputations are stated in full in the article; cited sources are publicly available.",
+    "ethics": "No human participants, animals or personal data were involved; the ice-cream shop, weekly sales and poster are a declared invented composite scenario created for this analysis, and no real person or organisation is described.",
+    "funding": "No external funding was received for this article.",
+    "license": "This article is published under the CC BY 4.0 license."
+  },
+  "discipline": "Mathematics",
+  "equations": [
+    "numerical growth: g = (y - x)/x, with x = 412 and y = 448 scoops, so g = 36/412 = 0.0874",
+    "drawn growth: g_drawn = (y - x)/(x - t), with baseline t = 400 scoops, so g_drawn = 36/12 = 3",
+    "exaggeration factor: E = g_drawn/g = x/(x - t) = 412/12 = 34.33",
+    "removed fraction form: E = 1/(1 - f), where f = t/x is the fraction of the reference bar removed",
+    "baseline cap: t <= x(1 - 1/K) for tolerated factor K, giving t <= 82.4 scoops at K = 1.25",
+    "visible height ratio: (y - t)/(x - t) = 48/12 = 4, against the numerical ratio y/x = 1.0874",
+    "sensitivity derivative: dE/dt = x/(x - t)^2 = 412/144 = 2.86 per scoop at t = 400",
+    "difference invariance: (y - t) - (x - t) = y - x = 36 scoops at every baseline",
+    "decline case: from 448 to 441 scoops at t = 400, E = 448/48 = 9.33"
+  ],
+  "journal": "Dragonfly Journal of Mathematics",
+  "keywords": [
+    "truncated axis",
+    "bar chart",
+    "exaggeration factor",
+    "baseline cap",
+    "relative growth",
+    "graphical perception"
+  ],
+  "language": "en",
+  "orcid": "0009-0007-6299-2008",
+  "published_at": "2026-12-30T03:48:50Z",
+  "references": [
+    {
+      "authors": "Correll, M.; Bertini, E.; Franconeri, S.",
+      "database": "crossref",
+      "doi": "10.1145/3313831.3376222",
+      "source": "Proceedings of the 2020 CHI Conference on Human Factors in Computing Systems",
+      "source_site": "https://doi.org/",
+      "title": "Truncating the Y-Axis: Threat or Menace?",
+      "url": "https://doi.org/10.1145/3313831.3376222",
+      "year": 2020
+    },
+    {
+      "authors": "Yang, B. W.; Vargas Restrepo, C.; Stanley, M. L.; Marsh, E. J.",
+      "database": "crossref",
+      "doi": "10.1016/j.jarmac.2020.10.002",
+      "source": "Journal of Applied Research in Memory and Cognition",
+      "source_site": "https://doi.org/",
+      "title": "Truncating bar graphs persistently misleads viewers",
+      "url": "https://doi.org/10.1016/j.jarmac.2020.10.002",
+      "year": 2021
+    },
+    {
+      "authors": "Pandey, A. V.; Rall, K.; Satterthwaite, M. L.; Nov, O.; Bertini, E.",
+      "database": "crossref",
+      "doi": "10.1145/2702123.2702608",
+      "source": "Proceedings of the 33rd Annual ACM Conference on Human Factors in Computing Systems",
+      "source_site": "https://doi.org/",
+      "title": "How Deceptive are Deceptive Visualizations?: An Empirical Analysis of Common Distortion Techniques",
+      "url": "https://doi.org/10.1145/2702123.2702608",
+      "year": 2015
+    },
+    {
+      "authors": "Cleveland, W. S.; McGill, R.",
+      "database": "crossref",
+      "doi": "10.1080/01621459.1984.10478080",
+      "source": "Journal of the American Statistical Association",
+      "source_site": "https://doi.org/",
+      "title": "Graphical Perception: Theory, Experimentation, and Application to the Development of Graphical Methods",
+      "url": "https://doi.org/10.1080/01621459.1984.10478080",
+      "year": 1984
+    },
+    {
+      "authors": "Cleveland, W. S.",
+      "database": "crossref",
+      "doi": "10.1080/00031305.1984.10483224",
+      "source": "The American Statistician",
+      "source_site": "https://doi.org/",
+      "title": "Graphical Methods for Data Presentation: Full Scale Breaks, Dot Charts, and Multibased Logging",
+      "url": "https://doi.org/10.1080/00031305.1984.10483224",
+      "year": 1984
+    },
+    {
+      "authors": "Heer, J.; Bostock, M.",
+      "database": "crossref",
+      "doi": "10.1145/1753326.1753357",
+      "source": "Proceedings of the SIGCHI Conference on Human Factors in Computing Systems",
+      "source_site": "https://doi.org/",
+      "title": "Crowdsourcing Graphical Perception: Using Mechanical Turk to Assess Visualization Design",
+      "url": "https://doi.org/10.1145/1753326.1753357",
+      "year": 2010
+    },
+    {
+      "authors": "Talbot, J.; Setlur, V.; Anand, A.",
+      "database": "crossref",
+      "doi": "10.1109/TVCG.2014.2346320",
+      "source": "IEEE Transactions on Visualization and Computer Graphics",
+      "source_site": "https://doi.org/",
+      "title": "Four Experiments on the Perception of Bar Charts",
+      "url": "https://doi.org/10.1109/TVCG.2014.2346320",
+      "year": 2014
+    },
+    {
+      "authors": "Franconeri, S. L.; Padilla, L. M.; Shah, P.; Zacks, J. M.; Hullman, J.",
+      "database": "crossref",
+      "doi": "10.1177/15291006211051956",
+      "source": "Psychological Science in the Public Interest",
+      "source_site": "https://doi.org/",
+      "title": "The Science of Visual Data Communication: What Works",
+      "url": "https://doi.org/10.1177/15291006211051956",
+      "year": 2021
+    },
+    {
+      "authors": "Lo, L. Y.; Gupta, A.; Shigyo, K.; Wu, A.; Bertini, E.; Qu, H.",
+      "database": "arxiv",
+      "source": "arXiv",
+      "source_site": "https://arxiv.org/",
+      "title": "Misinformed by Visualization: What Do We Learn From Misinformative Visualizations?",
+      "url": "https://arxiv.org/abs/2204.09548",
+      "year": 2022
+    },
+    {
+      "authors": "Lisnic, M.; Polychronis, C.; Lex, A.; Kogan, M.",
+      "database": "crossref",
+      "doi": "10.1145/3544548.3580910",
+      "source": "Proceedings of the 2023 CHI Conference on Human Factors in Computing Systems",
+      "source_site": "https://doi.org/",
+      "title": "Misleading Beyond Visual Tricks: How People Actually Lie with Charts",
+      "url": "https://doi.org/10.1145/3544548.3580910",
+      "year": 2023
+    },
+    {
+      "authors": "Long, S.; Kay, M.",
+      "database": "crossref",
+      "doi": "10.1145/3613904.3642102",
+      "source": "Proceedings of the CHI Conference on Human Factors in Computing Systems",
+      "source_site": "https://doi.org/",
+      "title": "To Cut or Not To Cut? A Systematic Exploration of Y-Axis Truncation",
+      "url": "https://doi.org/10.1145/3613904.3642102",
+      "year": 2024
+    },
+    {
+      "authors": "McNutt, A.; Kindlmann, G.; Correll, M.",
+      "database": "crossref",
+      "doi": "10.1145/3313831.3376420",
+      "source": "Proceedings of the 2020 CHI Conference on Human Factors in Computing Systems",
+      "source_site": "https://doi.org/",
+      "title": "Surfacing Visualization Mirages",
+      "url": "https://doi.org/10.1145/3313831.3376420",
+      "year": 2020
+    }
+  ],
+  "sections": [
+    {
+      "title": "Introduction",
+      "text": "An ice-cream shop posts a bar chart in its window after a warm week. The first bar reports 412 scoops sold in the earlier week. The second bar reports 448 scoops sold in the later week. The vertical axis, however, begins at 400 scoops rather than at zero. Only the small tops of the two bars therefore appear inside the plotting area. The first visible stump has length proportional to 12 scoops. The second visible stump has length proportional to 48 scoops. A passer-by who compares those stumps sees one bar four times as tall as the other. The numbers underneath tell a much quieter story. Sales rose by 36 scoops, which is an increase of about 8.74 percent. The drawn increase, measured from the first stump to the second, is 300 percent. Nothing in the arithmetic of the labels is false. The distortion lives entirely in the geometry that the eye reads first.\n\nThis tension is familiar in the visualization literature. Bar charts whose axes do not begin at zero can visually exaggerate effect sizes, even when every tick label is printed correctly [1]. Experiments with truncated bar graphs show that viewers judge the illustrated differences as larger than the same differences in zero-baseline graphs [2]. The effect is not a rare slip by careless readers. In five studies reported by Yang and colleagues, most participants showed the truncation effect, and teaching them about truncation beforehand did not remove it [2]. Earlier empirical work on deceptive visualizations likewise found that common distortion techniques, including axis manipulation, shift the message that readers take from a chart [3]. A shop window poster is a small setting for such a large perceptual problem. Yet the small setting is useful, because every quantity can be checked by hand.\n\nThe usual advice is categorical: bars should start at zero. That advice is sound for length encoding, and this article does not overturn it. Still, a categorical rule leaves a practical question unanswered. Designers, teachers and auditors often meet a chart that already has a raised baseline. They need to know how bad the distortion is, not merely that a rule was broken. A baseline of 20 scoops and a baseline of 400 scoops both violate the zero rule. Their visual consequences differ by more than an order of magnitude. Treating them as equivalent hides the quantity that matters for correction. It also makes negotiation difficult when space, legibility or an existing template pushes against a full axis. A measured factor gives the discussion a number that both sides can inspect.\n\nThe contribution of this article is a new framework for that measurement in the two-bar growth setting. It defines an exaggeration factor that compares drawn relative growth with numerical relative growth. It then inverts the definition, so a chosen tolerance becomes an explicit cap on the baseline. The inversion is the novel part of the audit. Instead of asking only whether a given axis is misleading, the reader can ask which baselines would keep the distortion within a stated bound. That question has a closed-form answer. For sales rising from a positive reference value, the cap depends on the reference value and the tolerated factor alone. The size of the increase cancels out of the factor, which is a surprising and useful simplification. The cancellation also explains why a modest percentage rise can look dramatic when the axis starts near the data.\n\nThe scenario is a declared invented composite, created for this analysis. No real shop, week, poster or customer is described. The values 412 and 448 were chosen so that the baseline of 400 leaves stumps of 12 and 48. Those stumps make the fourfold visual ratio easy to verify. The same formulas apply to any positive pair of values with a baseline below the smaller one. Four weekly values are added later to test declines and reference changes. Sensitivity checks then move the baseline toward the data and record how fast the factor grows. The aim is not to estimate how any particular reader will react. Human judgment studies already address that question [1][2]. The aim is to audit the drawing itself, before perception enters.\n\nThree distinctions organise the argument. The first is between absolute difference and relative growth. Truncation leaves the difference between bar tops unchanged in data units. It changes the denominator against which that difference is visually judged. The second distinction is between length encoding and position encoding. Bars invite length comparison, while dots invite position comparison along a scale. A raised axis is therefore far more dangerous for bars than for dots. The third distinction is between disclosure and repair. Printing the baseline value is honest, but honesty alone does not restore the ratio that the lengths suggest. Repair requires changing the geometry, the encoding or the quantity being plotted. Each distinction returns in the discussion, with numbers attached.\n\nThe article proceeds as follows. The theoretical background derives the exaggeration factor and its inverse. It also explains why the factor depends on the reference bar rather than on the gap. The approach section states the audit protocol, its criteria and its sensitivity checks. The development section applies the protocol to the invented shop, to four weeks of sales and to common repairs. It compares zero-baseline bars, capped baselines, dot plots and difference charts. The conclusion restates the cap rule in a form that a teacher or auditor can apply directly. Throughout, citations support the perceptual claims, while the algebra is proved from the stated definitions. That separation matters. The formulas do not depend on any experiment, and the experiments do not depend on the formulas. Together they show both that the distortion is real and exactly how large the drawing makes it.\n\nA concrete audit question shows why the factor is worth computing. Suppose a teacher projects the poster and asks whether sales doubled. The labels answer no, while the stumps answer that sales quadrupled. Neither answer is a reading error in the ordinary sense. Each follows a legitimate channel of the chart, and the channels disagree. Naming the disagreement is the first step toward resolving it. The factor E then measures how far apart the channels stand. A factor near 1 means the channels agree and the chart can be trusted at a glance. A factor of 34.33 means the glance and the label belong to different stories. That distinction is exactly what a quick visual check is supposed to provide."
+    },
+    {
+      "title": "Theoretical Background",
+      "text": "Let x denote sales in the reference week and y denote sales in the comparison week. Both values are positive, and the main case assumes y is greater than x. Let t denote the value at which the vertical axis begins. A truncated bar chart has t greater than zero. For both bars to appear, t must also be smaller than x. The drawn length of the first bar is then proportional to x minus t. The drawn length of the second bar is proportional to y minus t. The constant of proportionality is the axis scale, measured in pixels or centimetres per scoop. That constant cancels in every ratio considered here. Only the data values and the baseline survive, which is why the audit needs no image measurement.\n\nNumerical relative growth is the increase divided by the reference value. In symbols, g equals (y minus x) divided by x. For the invented shop, g equals 36 divided by 412, or about 0.0874. Drawn relative growth replaces the reference value with the visible stump. It equals (y minus x) divided by (x minus t). For the poster, that quotient is 36 divided by 12, which is exactly 3. The eye is offered a tripling on top of the first stump, or a second stump four times as tall. The exaggeration factor E is the ratio of drawn growth to numerical growth. Dividing the two expressions cancels the increase y minus x. What remains is E equals x divided by (x minus t). With x equal to 412 and t equal to 400, E equals 412 divided by 12, or about 34.33. The drawn growth is therefore more than thirty-four times the numerical growth.\n\nThe cancellation deserves emphasis, because it overturns a common intuition. Many readers expect a bigger increase to produce a bigger distortion. For relative growth, that expectation is wrong. A rise of 36 scoops and a rise of 360 scoops share the same exaggeration factor, provided x and t stay fixed. The drawn growth and the numerical growth both scale with the increase. Their ratio does not. What controls the factor is the fraction of the reference bar that the axis has removed. Writing t as a fraction f of x gives E equals 1 divided by (1 minus f). Removing half the reference bar doubles the apparent growth. Removing ninety percent multiplies it by ten. Removing all but 12 of 412 scoops, about 97.1 percent, multiplies it by about 34.33. The relevant design variable is thus proximity to the reference value, not the headline change.\n\nInverting the formula turns measurement into a design constraint. Suppose the auditor tolerates an exaggeration factor of at most K, where K is at least 1. The condition x divided by (x minus t) is at most K rearranges to t at most x times (1 minus 1/K). That upper bound is the baseline cap. For x equal to 412 and K equal to 1.25, the cap is 412 times 0.2, which is 82.4 scoops. For K equal to 2, the cap is exactly half the reference value, or 206 scoops. For K equal to 1.1, the cap falls to about 37.5 scoops. Even a generous tolerance of K equal to 10 caps the baseline at 370.8 scoops, still below the poster's 400. The cap formula also shows why strict tolerances force the axis close to zero. As K approaches 1, the term 1 minus 1/K approaches zero. Near-faithful length ratios and substantially raised baselines cannot coexist.\n\nA related quantity is the ratio of bar lengths itself. Numerically, y divided by x is about 1.0874 for the invented weeks. Visually, (y minus t) divided by (x minus t) equals 48 divided by 12, which is 4. The ratio of those ratios is about 3.68, far smaller than 34.33. Both numbers are correct, but they answer different questions. The first compares total heights, while the factor E compares growth rates. Growth language is what posters and headlines usually use. Claims such as sales soared, jumped or tripled refer to change, not to total height. Auditing the growth factor therefore matches the claim that the chart invites. An auditor who reports only the height ratio understates the distortion of the change message. Conversely, an auditor who reports E must say clearly that it concerns relative growth. Precision about the estimand prevents a correct number from becoming a misleading one.\n\nThe algebra aligns with established results on graphical perception. Cleveland and McGill ranked position along a common scale above length for accurate quantitative judgment [4]. Bars rely heavily on length, so cutting their common origin attacks the very channel that carries the value. Cleveland later proposed dot charts and full scale breaks as replacements in settings where bar charts decode poorly [5]. Crowdsourced replications confirmed that encoding choice strongly affects the accuracy of ratio judgments [6]. Follow-up experiments on bar chart designs showed that alignment and baseline structure change how viewers compare bars [7]. A broad synthesis of visual communication research likewise stresses that intuitive readings follow the encoding, not the footnote [8]. The present formulas quantify one specific failure of length encoding. They do not replace that perceptual literature. They give it a computable companion for the growth claim.\n\nTwo boundary cases complete the theory. When t equals zero, E equals 1 and the drawing is faithful for both height and growth. When t approaches x from below, the denominator x minus t approaches zero and E grows without bound. At t equal to x, the reference bar vanishes and drawn growth is undefined. Above x, the reference bar disappears entirely, and the chart stops showing the comparison it claims to show. The derivative of E with respect to t is x divided by (x minus t) squared. At the poster baseline, that derivative is 412 divided by 144, or about 2.86 per scoop. Raising the baseline by a single scoop near 400 therefore adds almost three units to the factor. This steepness explains why small axis adjustments near the data have outsized effects. It also warns auditors to record the baseline exactly, not approximately.\n\nDeclines obey the same formula with a sign change. If sales fall from a reference value x to a lower value y, numerical growth is negative. Drawn growth divides the same negative change by the visible stump x minus t. The ratio of the two growth rates is still x divided by (x minus t), provided t stays below y so both bars appear. The factor is therefore symmetric in direction but not in reference choice. Measuring a fall from the higher week uses the higher value as x. Measuring the reverse rise uses the lower value as x. The two factors differ, because the removed fraction differs. Any audit must state which week is the reference. That requirement mirrors ordinary percentage change, where the denominator must always be named. Truncation magnifies the cost of leaving the denominator implicit.\n\nThe cap formula can also be read as a budget for removed bar. The quantity x minus t is the visible stump, and the cap requires that stump to be at least x divided by K. For a tolerance of 1.25, at least eighty percent of the reference bar must remain visible. For a tolerance of 2, at least half must remain. For a tolerance of 10, at least a tenth must remain, which still excludes the poster stump of 12 from 412. This reading is useful when a designer thinks in pixels rather than data units. If the full reference bar would occupy 412 pixels at one pixel per scoop, the stump must occupy at least 330 pixels under the 1.25 tolerance. Space saved by truncation is therefore bounded by the same tolerance. There is no design in which a tiny stump and a faithful growth ratio coexist. The budget form makes that impossibility visible before any software is opened."
+    },
+    {
+      "title": "Approach",
+      "text": "The method is an exact algebraic audit under declared assumptions. No sample was drawn and no real shop was observed. The data source is the invented composite scenario stated in this article. That choice follows the article type, which is theoretical. It also makes every number reproducible from the values printed here. The protocol has five steps, applied in a fixed order. Each step produces a quantity that the next step can check. The sequence moves from description to measurement, then to design limits and repairs. This ordering prevents a repair from being recommended before the distortion is sized.\n\nStep one records the chart as drawn. The auditor writes down the reference value x, the comparison value y and the baseline t. The selection criteria require positive values and a baseline below the smaller bar. Charts that hide a bar entirely fall outside the protocol, because drawn growth is then undefined. Step two computes numerical growth and drawn growth from the definitions. Their ratio gives the exaggeration factor E. Step three inverts the factor for a grid of tolerances K. The grid runs from 1.1 to 20, covering near-faithful charts through severely distorted ones. Each tolerance yields a baseline cap through the formula x times (1 minus 1/K). Step four varies the baseline directly and recomputes E, drawn growth and the visible height ratio. Step five evaluates repairs against the same quantities. A repair passes only if it restores the growth message or changes the encoding honestly.\n\nThe analysis compares three families of sensitivity checks. The first family moves t from zero toward x in unequal steps. Unequal steps are deliberate, because E is convex and accelerates near x. Equal steps would waste rows where nothing happens and crowd the region where everything happens. The second family varies the tolerance K and reads off the cap. This family answers the design question in the direction a practitioner asks it. The third family perturbs the recorded baseline by a few scoops. That perturbation tests how much trust the audit needs in reading the axis. Near t equal to 400, a five-scoop reading error changes E dramatically. Far from the data, the same error barely matters. Reporting that contrast is part of the result, not a footnote to it.\n\nFour weekly values extend the protocol beyond a single pair. The invented series is 412, 428, 448 and 441 scoops. The first three weeks rise, and the fourth week falls slightly. Pairwise audits use the earlier week as the reference, matching how growth claims are usually phrased. One additional audit reverses the final pair, treating the lower week as the reference. Comparing the two directions exposes the reference dependence proved in the theory section. The series also tests a common poster practice. Shops often show several bars and invite the reader to compare the tallest with the shortest. That comparison uses the shortest bar as the implicit reference. Its exaggeration factor is the largest in the chart, because its stump is smallest. The protocol therefore audits the extreme pair as well as adjacent pairs.\n\nClassification of the problem follows published taxonomies of misleading visualization. Lo and colleagues coded over a thousand reported examples and found truncated axes among the most common issues [9]. Their taxonomy places the fault at the design stage, before plotting or interpretation begins. That placement supports auditing the axis choice itself rather than blaming the reader. Lisnic and colleagues add a caution from social media charts [10]. They found that design violations alone did not dominate misleading posts, and that missing context mattered greatly. The caution shapes the repair criteria used here. A repair must restore context, such as labels, units and the reference value, not merely move the axis. Geometry and context are checked together, because either one can mislead without the other.\n\nThe review criteria for repairs are stated before any repair is scored. First, the growth message must match the numbers within the chosen tolerance. Second, the absolute difference must remain readable, since managers may need the 36 scoops themselves. Third, the chart must not require the reader to undo the geometry mentally. Evidence that warnings and labels alone leave much of the truncation effect intact motivates this criterion [1][2]. Fourth, the repair must survive being photographed and shared without its caption. A chart that is honest only beside its explanation is fragile in exactly the setting where posters circulate. These criteria are stricter than mere label accuracy. They are meant to be. The poster already had accurate labels, and it still misled.\n\nComputation is exact rational arithmetic, rounded only for display. Percentages are shown to two decimal places where the rounding could affect a conclusion. Factors are shown to two or four decimal places depending on their size. Tables state the scenario in their captions and sources. Equations collect the definitions in one place for reuse. No statistical inference is attempted, because there is no sample and no population. Uncertainty enters only through the deliberate perturbations of the recorded baseline. That restraint keeps the claims aligned with the design. The article proves what the drawing does to ratios. It cites experiments for what readers do with such drawings. Confusing those two claims would weaken both.\n\nOne further protocol rule guards against silent changes of estimand. Every reported factor must name its reference value, its baseline and its direction. A factor without those three items cannot be checked and should not be quoted. The same rule applies to caps, which depend on the reference value. A cap computed for the smallest bar protects every larger reference in the same chart. That property makes the smallest bar the conservative choice for design review. If the axis satisfies the cap for the smallest value, it satisfies the cap for all values. If it fails there, the chart fails at its most vulnerable comparison. Recording the rule in advance prevents the auditor from choosing whichever pair flatters the chart."
+    },
+    {
+      "title": "Development and Discussion",
+      "text": "The first result concerns the poster itself. Sales rose from 412 to 448 scoops, a numerical growth of 8.74 percent. With the axis starting at 400, the visible stumps measure 12 and 48 units. Drawn growth is therefore 300 percent, and the exaggeration factor is 34.33. The evidence shows a chart whose labels and geometry tell different stories. A reader who trusts the lengths concludes that sales roughly quadrupled. A reader who trusts the labels concludes that sales grew by less than a tenth. Both readers are reasoning correctly from different parts of the same poster. That split is the finding that the audit must report. It cannot be summarised as a small rounding issue or a matter of taste. The factor of 34.33 is larger than the entire numerical growth it distorts.\n\nVarying the baseline shows how the distortion accumulates. At t equal to zero, drawn growth equals numerical growth and E equals 1. At t equal to 100, E is about 1.32 and drawn growth is about 11.54 percent. At t equal to 200, E is about 1.94 and drawn growth is about 16.98 percent. At t equal to 300, E reaches about 3.68, with drawn growth near 32.14 percent. At t equal to 350, E is about 6.65 and drawn growth is about 58.06 percent. At t equal to 380, the stumps are 32 and 68 units, so drawn growth is 112.5 percent. The pattern demonstrates the convexity predicted by the derivative. Each additional hundred scoops of baseline costs more than the previous hundred. The final twenty scoops, from 380 to 400, nearly triple the factor. Auditors who sample baselines evenly will miss where the damage concentrates.\n\nThe cap table inverts the same relationship for design use. A tolerance of K equal to 1.1 allows a baseline of only about 37.5 scoops. A tolerance of 1.25 allows 82.4 scoops, and a tolerance of 1.5 allows 137.3 scoops. Doubling the apparent growth, K equal to 2, already requires the baseline to stay at or below 206 scoops. Even K equal to 5 caps the baseline at 329.6 scoops. K equal to 10 caps it at 370.8, and K equal to 20 caps it at 391.4. The poster's baseline of 400 exceeds every cap in the grid. This result reframes the usual argument about wasted space. A designer who wants a compact axis must state which exaggeration is being accepted. Without that statement, compactness is purchased with an unpriced distortion. With the cap formula, the price is explicit and negotiable.\n\nReading error near the axis start is the third result. Suppose the baseline is recorded as 400 but the printed axis actually starts at 395. The factor falls from 34.33 to about 24.24, and drawn growth falls to about 211.76 percent. Suppose instead that the axis starts at 405. The factor rises to about 58.86, and drawn growth reaches about 514.29 percent. A five-scoop uncertainty, barely one percent of the reference value, swings the factor across a range wider than most tolerances. The finding has a practical consequence for audits of photographed charts. Pixel measurements of stump lengths can recover the baseline only with error. Near the data, that error dominates the audit conclusion. The honest report is then an interval for E, not a point value. Far from the data, the same pixel error is harmless, which the derivative already predicted.\n\nThe four-week series adds declines and reference effects. From 412 to 428 scoops, numerical growth is about 3.88 percent. At a baseline of 400, the stumps are 12 and 28, so drawn growth is about 133.33 percent. The factor is again 34.33, exactly as the cancellation result requires. From 428 to 448, numerical growth is about 4.67 percent and drawn growth is about 71.43 percent. The factor falls to about 15.29, because the reference stump is now 28 units. From 448 down to 441, numerical growth is about minus 1.56 percent. Drawn growth is about minus 14.58 percent, giving a factor of about 9.33. Reversing that pair, from 441 up to 448, gives numerical growth near 1.59 percent. Drawn growth becomes about 17.07 percent, and the factor rises to about 10.76. The same two bars thus carry different factors in different directions. Any headline that omits the reference week hides which factor applies.\n\nComparing the tallest and shortest bars gives the most dramatic reading. The extreme pair is again 412 against 448, with stumps of 12 and 48. A poster that highlights the tallest bar invites exactly this comparison. Intermediate bars do not dilute the effect, because the eye anchors on extremes. The evidence therefore supports auditing the extreme pair in multi-bar charts. Adjacent-pair factors can look moderate while the headline comparison remains severe. This point generalises beyond ice cream. Any chart with a raised baseline has its worst growth distortion at its smallest bar. The smallest bar is also the one most likely to be cropped, dimmed or overlooked. Design review should start there, not with the average bar.\n\nDifference tasks behave differently, and the contrast matters. The gap between bar tops is 36 scoops at every baseline. A reader asked how many more scoops were sold can answer correctly from the axis scale. Long and Kay found experimentally that truncation had little effect on comparing absolute differences between bars [11]. Their work also showed that relative growth judgments are the fragile ones, especially under non-monotonic truncation [11]. The algebra explains that division of labour. Differences subtract the baseline away, while growth rates divide by what remains of the reference bar. An audit that tests only difference reading will certify a chart that still distorts growth. Conversely, a chart used purely for differences may tolerate a raised axis if the scale is clear. The intended task must therefore be declared before the baseline is judged. Posters almost always invite growth readings, so the strict standard applies to them.\n\nRepairs can now be scored against the stated criteria. Restoring a zero baseline makes E equal to 1 and passes every criterion. Its cost is visual: the 36-scoop rise occupies a small fraction of the bar height. That smallness is the truth about an 8.74 percent change, not a defect. A capped baseline at 82.4 scoops keeps E at 1.25 and saves little space. The saving is modest precisely because honest length ratios need most of the bar. Switching to a dot plot changes the encoding from length to position [5][8]. Dots at 412 and 448 on an axis from 400 to 460 show the gap without inventing stumps. Labels must carry the values, since position alone will not give exact scoops. A difference chart plots changes from the first week: 0, 16, 36 and 29 scoops. Its zero line is meaningful, and negative changes would extend below it honestly. Indexing the first week to 100 gives 100, about 103.88, about 108.74 and about 107.04. An indexed bar chart must still start at zero, or it recreates the same fault in new units.\n\nDisclosure alone fails the repair criteria. Printing axis starts at 400 in bold type does not change the stump ratio. Experiments show that explicit cues and prior teaching reduce but do not eliminate the truncation effect [1][2]. McNutt and colleagues describe such silent failures as visualization mirages, where a cursory reading supports a conclusion the data do not [12]. The poster is a clean example of that pattern. Its mirage survives accurate labels, good intentions and a visible axis. Only geometry, encoding or plotted quantity can remove it. This conclusion also answers the fairness objection. The shop may have chosen the axis innocently, perhaps from a software default. Innocence explains the chart but does not repair it. The audit judges the drawing, not the motive, and the cap formula gives the shop a concrete fix.\n\nLimitations bound every claim made here. The factor E measures drawn geometry, not perceived magnitude. Real readers fall between the label reading and the length reading, as the cited experiments show [1][2][3]. The audit therefore bounds the distortion rather than predicting a single response. The formulas assume a linear axis and bars of equal width. Logarithmic axes, broken axes and pictorial area encodings need separate treatment. The scenario uses counts of scoops, where zero is a natural origin. Measures without a natural zero, such as temperature in degrees Celsius, raise different questions. For those measures, position encoding is usually the honest default. Finally, the tolerance K is a judgement, not a theorem. The mathematics converts a chosen tolerance into a cap. Choosing the tolerance belongs to editors, teachers and the audience being addressed.\n\nSoftware defaults deserve separate scrutiny, because many truncated axes are born there. Plotting libraries often choose axis limits from the data range to use space efficiently. For values between 412 and 448, an automatic limit near 400 looks tidy to an algorithm. The algorithm optimises occupancy of the plotting area, not fidelity of length ratios. Bar charts are the dangerous case for such defaults, since length carries the value. Line and dot charts tolerate data-driven limits far better, because position carries the value instead [8]. A safe default would therefore depend on the encoding. Bars would start at zero unless the user explicitly overrides the limit. Dots and lines could start near the data, with labels supplying exact values. Until defaults change, the cap formula gives reviewers a fast screen. Any bar chart whose baseline exceeds the cap for the stated tolerance returns for redesign.\n\nBar width and area add a secondary channel that truncation also distorts. With equal widths, bar area is proportional to stump length, so the area ratio equals the height ratio of four. Readers who judge area rather than height receive the same exaggerated message. Widening the taller bar, a common poster flourish, would multiply the area ratio further. Pictorial versions that scale an ice-cream cone icon in both dimensions square the distortion. The audit therefore treats equal width as a requirement, not a decoration. Unequal widths need their own factor, combining height and width ratios. That extension is straightforward but outside the present protocol. Its absence is a stated limit, and charts with scaled icons should not be certified by this audit alone.\n\nChoosing the tolerance K is a governance decision with mathematical consequences. A school worksheet might accept K equal to 1.25 to start a discussion about approximation. A public poster making a commercial claim should arguably accept far less. A scientific figure reporting an effect size should accept essentially none for bars. The cap formula does not choose among these standards. It makes each standard operational and comparable. Two editors who disagree about K can still agree about the cap each value implies. That separation of judgement from arithmetic is the framework's main practical virtue. Arguments move from impressions of a chart to explicit tolerances. Once a tolerance is on record, compliance is a subtraction and a comparison.\n\nA worked classroom version shows the protocol at human scale. Students first read the poster quickly and vote on whether sales doubled. They then compute numerical growth from the labels and drawn growth from the stumps. The disagreement between the vote and the labels motivates the factor definition. Next, each group chooses a tolerance and computes its baseline cap. Groups redraw the chart under their cap and compare the visual message. Finally, the class plots the same values as dots and as differences. The exercise teaches percentage change, inverse functions and graphical perception in one sitting. It also teaches that a correct label does not guarantee an honest picture. That lesson transfers to news charts, advertisements and dashboards far beyond the ice-cream shop."
+    },
+    {
+      "title": "Conclusion",
+      "text": "A raised baseline does not merely bend a bar chart. It divides the growth message by whatever fraction of the reference bar remains visible. For the invented ice-cream poster, that fraction turned 8.74 percent growth into a drawn 300 percent. The exaggeration factor of 34.33 states the damage in one auditable number. Its inverse, the baseline cap x times (1 minus 1/K), states the repair in one usable rule. Keeping drawn growth within a quarter of the truth required a baseline below 82.4 scoops. Even accepting a doubling of apparent growth capped the baseline at 206 scoops. The poster's axis, starting at 400, satisfied no tolerance in the grid.\n\nThe practical guidance follows directly. Bars that invite growth readings should start at zero, as the experimental literature already urges [1][2]. If space truly forbids a full axis, the designer should state a tolerance and respect its cap. If the message is a difference rather than a growth rate, dots or a difference chart carry it honestly [5][11]. Labels and warnings remain necessary for context, but they cannot substitute for geometry. Auditors should record the baseline exactly, audit the smallest bar, and report an interval when the baseline is uncertain. Teachers can turn the cap formula into a classroom exercise with any pair of values. The contribution is small in scope and exact in content. It replaces an argument about whether an axis looks wrong with a calculation of how wrong it is, and how far it must move to be right.\n\nThe rule can be carried on an index card. Name the reference value, record the baseline, and compute x divided by (x minus t). If that factor exceeds the tolerance the audience deserves, move the axis or change the encoding. No further equipment is needed, and no reader should be blamed for believing the lengths."
+    }
+  ],
+  "slug": "ice-cream-sales-baseline-cap-exaggeration-threshold-audit-mathematics",
+  "tables": [
+    {
+      "caption": "Exaggeration factor and drawn growth by baseline in the invented ice-cream scenario, with sales rising from 412 to 448 scoops.",
+      "rows": [
+        [
+          "Baseline t (scoops)",
+          "Reference stump",
+          "Exaggeration factor E",
+          "Drawn growth"
+        ],
+        [
+          "0",
+          "412",
+          "1.00",
+          "8.74%"
+        ],
+        [
+          "100",
+          "312",
+          "1.32",
+          "11.54%"
+        ],
+        [
+          "200",
+          "212",
+          "1.94",
+          "16.98%"
+        ],
+        [
+          "300",
+          "112",
+          "3.68",
+          "32.14%"
+        ],
+        [
+          "350",
+          "62",
+          "6.65",
+          "58.06%"
+        ],
+        [
+          "380",
+          "32",
+          "12.88",
+          "112.50%"
+        ],
+        [
+          "400",
+          "12",
+          "34.33",
+          "300.00%"
+        ]
+      ],
+      "source": "Declared invented composite scenario stated in this article; all values computed exactly from the stated formulas."
+    },
+    {
+      "caption": "Baseline cap by tolerated exaggeration factor for a reference value of 412 scoops in the invented scenario.",
+      "rows": [
+        [
+          "Tolerated factor K",
+          "Baseline cap (scoops)",
+          "Drawn growth at cap"
+        ],
+        [
+          "1.10",
+          "37.5",
+          "9.61%"
+        ],
+        [
+          "1.25",
+          "82.4",
+          "10.92%"
+        ],
+        [
+          "1.50",
+          "137.3",
+          "13.11%"
+        ],
+        [
+          "2",
+          "206.0",
+          "17.48%"
+        ],
+        [
+          "5",
+          "329.6",
+          "43.69%"
+        ],
+        [
+          "10",
+          "370.8",
+          "87.38%"
+        ],
+        [
+          "20",
+          "391.4",
+          "174.76%"
+        ]
+      ],
+      "source": "Declared invented composite scenario stated in this article; caps computed from t = x(1 - 1/K)."
+    },
+    {
+      "caption": "Four invented weeks of ice-cream sales with a baseline of 400 scoops, showing stumps, index and change from the first week.",
+      "rows": [
+        [
+          "Week",
+          "Sales (scoops)",
+          "Visible stump",
+          "Index",
+          "Change from week 1"
+        ],
+        [
+          "1",
+          "412",
+          "12",
+          "100.00",
+          "0"
+        ],
+        [
+          "2",
+          "428",
+          "28",
+          "103.88",
+          "16"
+        ],
+        [
+          "3",
+          "448",
+          "48",
+          "108.74",
+          "36"
+        ],
+        [
+          "4",
+          "441",
+          "41",
+          "107.04",
+          "29"
+        ]
+      ],
+      "source": "Declared invented composite scenario stated in this article; index sets the first week to 100."
+    }
+  ],
+  "title": "How High May the Axis Start? A Baseline Cap for Truncated Ice-Cream Sales Bars"
+}
