@@ -1,0 +1,360 @@
+{
+  "abstract": "The objective of this article is to audit the mean monthly pay of a small workshop when the owner withdrawal is counted as if it were a salary. The method compares eight declared invented employee salaries with the same payroll after one owner draw of BRL 12,000 is added as a ninth payment. Employees alone total BRL 18,000, with mean BRL 2,250, median BRL 2,150 and Gini coefficient 0.092. Adding the owner raises the total to BRL 30,000 and the mean to BRL 3,333.33, an increase of 48.1 percent. The median moves only to BRL 2,200, an increase of 2.3 percent, while the Gini coefficient rises to 0.338. Leave-one-out analysis shows that removing the owner lowers the mean by BRL 1,083.33, more than five times the largest employee effect. Threshold algebra shows that a draw above BRL 9,000 pushes mean pay above every employee salary. Thirty extra employees paid at the old mean would be needed to dilute the reported mean back to BRL 2,500. The novel contribution is a joint influence, inequality and threshold audit for one-person contamination of a payroll mean. The conclusion is practical: report employee pay and owner withdrawal separately, with median and shares beside any mean.",
+  "article_type": "theoretical",
+  "author": "Paulo Sérgio de Andrade",
+  "bncc": "EM13MAT102",
+  "classification": [
+    "Mathematics"
+  ],
+  "declarations": {
+    "ai_use": "AI assistance was used in drafting and checking this article; the author reviewed the content and takes responsibility for it.",
+    "author_contributions": "The author conceived the analysis, performed all calculations, wrote the article and approved the final version.",
+    "conflict_of_interest": "The author declares no conflict of interest.",
+    "data_availability": "All composite inputs, tables, equations and recomputations are stated in full in the article; cited sources are publicly available.",
+    "ethics": "No human participants, animals or personal data were involved; the workshop, employees, owner, salaries and withdrawal are a declared invented composite teaching scenario created for this analysis.",
+    "funding": "No external funding was received for this article.",
+    "license": "This article is published under the CC BY 4.0 license."
+  },
+  "discipline": "Mathematics",
+  "equations": [
+    "employee mean = 18000 / 8 = BRL 2,250; employee median = (2,100 + 2,200) / 2 = BRL 2,150",
+    "combined mean with owner draw D: m(D) = (18,000 + D) / 9; m(12,000) = BRL 3,333.33",
+    "leave-one-out effect of person i: m - m(-i) = (x_i - m) / (n - 1); owner effect = (12,000 - 3,333.33) / 8 = BRL 1,083.33",
+    "threshold for target mean T: D = 9T - 18,000; T = 3,000 gives D = BRL 9,000; T = 4,500 gives D = BRL 22,500",
+    "dilution by k employees at BRL 2,250: (30,000 + 2,250k) / (9 + k) = T; T = 2,500 gives k = 30",
+    "Gini coefficient G = mean absolute pairwise difference / (2 x mean); employees G = 0.092, with owner G = 0.338",
+    "median-based Gini variant G2 = G x mean / median; employees G2 = 0.096, with owner G2 = 0.512"
+  ],
+  "journal": "Dragonfly Journal of Mathematics",
+  "keywords": [
+    "workshop payroll",
+    "owner draw",
+    "arithmetic mean",
+    "median",
+    "Gini coefficient",
+    "leave-one-out influence"
+  ],
+  "language": "en",
+  "orcid": "0009-0007-6299-2008",
+  "published_at": "2026-12-30T01:00:24Z",
+  "references": [
+    {
+      "authors": "Brasil. Ministério da Educação",
+      "database": "mec",
+      "source": "Ministério da Educação",
+      "source_site": "https://www.gov.br/mec/",
+      "title": "Base Nacional Comum Curricular",
+      "url": "https://www.gov.br/mec/",
+      "year": 2018
+    },
+    {
+      "authors": "Hoffmann, R.",
+      "database": "scielo",
+      "doi": "10.1590/0101-31571983-1031",
+      "source": "Revista de Economia Política",
+      "source_site": "https://www.scielo.br/",
+      "title": "Distribuição da renda no Brasil, em 1980, por unidades da Federação",
+      "url": "https://doi.org/10.1590/0101-31571983-1031",
+      "year": 1983
+    },
+    {
+      "authors": "Atkinson, A. B.",
+      "database": "elsevier",
+      "doi": "10.1016/0022-0531(70)90039-6",
+      "source": "Journal of Economic Theory",
+      "source_site": "https://www.sciencedirect.com/",
+      "title": "On the Measurement of Inequality",
+      "url": "https://doi.org/10.1016/0022-0531(70)90039-6",
+      "year": 1970
+    },
+    {
+      "authors": "Yitzhaki, S.",
+      "database": "jstor",
+      "doi": "10.2307/1883197",
+      "source": "The Quarterly Journal of Economics",
+      "source_site": "https://www.jstor.org/",
+      "title": "Relative Deprivation and the Gini Coefficient",
+      "url": "https://doi.org/10.2307/1883197",
+      "year": 1979
+    },
+    {
+      "authors": "Huber, P. J.",
+      "database": "project euclid",
+      "doi": "10.1214/aoms/1177703732",
+      "source": "The Annals of Mathematical Statistics",
+      "source_site": "https://projecteuclid.org/",
+      "title": "Robust Estimation of a Location Parameter",
+      "url": "https://doi.org/10.1214/aoms/1177703732",
+      "year": 1964
+    },
+    {
+      "authors": "Hampel, F. R.",
+      "database": "taylor and francis",
+      "doi": "10.1080/01621459.1974.10482962",
+      "source": "Journal of the American Statistical Association",
+      "source_site": "https://www.tandfonline.com/",
+      "title": "The Influence Curve and Its Role in Robust Estimation",
+      "url": "https://doi.org/10.1080/01621459.1974.10482962",
+      "year": 1974
+    },
+    {
+      "authors": "Rousseeuw, P. J.; Hubert, M.",
+      "database": "wiley",
+      "doi": "10.1002/widm.2",
+      "source": "WIREs Data Mining and Knowledge Discovery",
+      "source_site": "https://onlinelibrary.wiley.com/",
+      "title": "Robust Statistics for Outlier Detection",
+      "url": "https://doi.org/10.1002/widm.2",
+      "year": 2011
+    },
+    {
+      "authors": "Bickel, P. J.",
+      "database": "project euclid",
+      "doi": "10.1214/aoms/1177700058",
+      "source": "The Annals of Mathematical Statistics",
+      "source_site": "https://projecteuclid.org/",
+      "title": "On Some Robust Estimates of Location",
+      "url": "https://doi.org/10.1214/aoms/1177700058",
+      "year": 1965
+    },
+    {
+      "authors": "Lugosi, G.; Mendelson, S.",
+      "database": "project euclid",
+      "doi": "10.1214/20-AOS1961",
+      "source": "The Annals of Statistics",
+      "source_site": "https://projecteuclid.org/",
+      "title": "Robust Multivariate Mean Estimation: The Optimality of Trimmed Mean",
+      "url": "https://doi.org/10.1214/20-AOS1961",
+      "year": 2021
+    },
+    {
+      "authors": "Deltas, G.",
+      "database": "mit press",
+      "doi": "10.1162/rest.2003.85.1.226",
+      "source": "The Review of Economics and Statistics",
+      "source_site": "https://direct.mit.edu/",
+      "title": "The Small-Sample Bias of the Gini Coefficient: Results and Implications for Empirical Research",
+      "url": "https://doi.org/10.1162/rest.2003.85.1.226",
+      "year": 2003
+    },
+    {
+      "authors": "Gastwirth, J. L.",
+      "database": "ios press",
+      "doi": "10.3233/SJI-140842",
+      "source": "Statistical Journal of the IAOS",
+      "source_site": "https://journals.sagepub.com/",
+      "title": "Median-Based Measures of Inequality: Reassessing the Increase in Income Inequality in the U.S. and Sweden",
+      "url": "https://doi.org/10.3233/SJI-140842",
+      "year": 2014
+    },
+    {
+      "authors": "Hurst, E.; Li, G.; Pugsley, B.",
+      "database": "mit press",
+      "doi": "10.1162/REST_a_00363",
+      "source": "The Review of Economics and Statistics",
+      "source_site": "https://direct.mit.edu/",
+      "title": "Are Household Surveys Like Tax Forms? Evidence from Income Underreporting of the Self-Employed",
+      "url": "https://doi.org/10.1162/REST_a_00363",
+      "year": 2014
+    }
+  ],
+  "sections": [
+    {
+      "title": "Introduction",
+      "text": "A small workshop can look generous on paper without raising any salary. The owner withdraws BRL 12,000 in a good month. A spreadsheet adds that withdrawal to eight employee salaries. It then divides by nine people. The reported mean pay jumps by almost one half. No mechanic, assistant or apprentice receives one extra real. Only the population inside the average has changed. This article audits that quiet substitution. The question is not whether the division is correct. The division is exact. The question is what the resulting number describes, and whom it misleads.\n\nThe catalogue theme is the mean salary of a small workshop calculated together with the withdrawal of its owner. It belongs to the study of tables, graphs and statistical samples. The corresponding curricular skill asks learners to interpret statistical information critically, including how samples and summaries can distort a conclusion [1]. A payroll mean is an ideal test case. The data set is tiny enough to inspect person by person. Yet one classification decision changes the headline by BRL 1,083.33 per person. That change is larger than half of the lowest salary in the workshop.\n\nThree different objects are easily confused here. The first object is employee pay. It answers what workers earn for their labour. The second object is total cash taken out by everyone attached to the firm. It answers how much money left the business through people. The third object is the owner's return. A withdrawal may mix payment for management work, profit, rent for owned premises, compensation for risk and repayment of past investment. Calling all three objects salary erases those distinctions. Arithmetic cannot repair a category error made before the calculation begins.\n\nIncome statistics has faced the same boundary problem at national scale. Hoffmann used census distributions to describe income concentration in Brazil, reporting shares received by poorer and richer groups beside summary indices [2]. Atkinson showed that inequality measurement depends on explicit judgements about distribution, not on a single neutral statistic [3]. Yitzhaki connected the Gini coefficient to relative deprivation, the average shortfall below richer members of a reference group [4]. Those works concern whole populations. The workshop is the same mathematics reduced to nine rows, where every row has a name and a role.\n\nThe owner is also not a typical observation in a statistical sense. Robust statistics studies estimators under contamination, where a small fraction of observations comes from a different mechanism [5]. Hampel's influence curve measures how one added point moves an estimate [6]. In the workshop, contamination is not an accident or a typing error. It is a deliberate accounting inclusion. That makes the audit sharper. We can ask exactly how much influence one known, labelled person exerts. We can also ask whether robust summaries resist that influence, and at what cost.\n\nFour research questions organise the analysis. First, how far do the mean, median, dispersion and Gini coefficient move when the owner draw enters the payroll? Second, how large is the owner's leave-one-out influence compared with each employee? Third, at what withdrawal does the mean stop describing any employee at all, crossing first the median and then the highest salary? Fourth, how many ordinary employees would be needed to dilute the distorted mean back toward the employee level? A fifth question is practical. Which small set of reported numbers prevents the distortion from hiding?\n\nThe contribution is a joint audit rather than another warning that averages can mislead. Influence analysis identifies who moves the mean. Inequality indices show how the shape of the distribution changes. Threshold algebra converts a vague concern about a large withdrawal into exact crossing values. Dilution arithmetic shows why hiring a few more workers cannot quickly repair a contaminated headline. Together, these tools separate three claims that are often merged: the firm paid out more cash, workers earned more, and distribution became more unequal. Only the first and third claims are true in the scenario.\n\nThe scenario is invented and declared as such. Eight monthly employee salaries run from BRL 1,800 to BRL 3,000. They sum to BRL 18,000. Their mean is exactly BRL 2,250 and their median is BRL 2,150. The owner then withdraws BRL 12,000. The nine payments sum to BRL 30,000. Their mean is BRL 3,333.33 and their median is BRL 2,200. These round totals are chosen so that every step can be checked by hand. Real workshops have overtime, taxes, benefits, part-time contracts and irregular withdrawals. Those complications matter for accounting. They do not change the direction of the mathematical effect isolated here.\n\nA preview of the result is stark. Adding one person who is 11.1 percent of the headcount adds 40.0 percent of the money. The mean rises 48.1 percent. The median rises 2.3 percent. The standard deviation grows more than eightfold. The Gini coefficient rises from 0.092 to 0.338. Eight of the nine people, and all eight employees, earn below the reported mean. The mean is therefore not a typical salary in any ordinary sense. It is a total divided by a mixed headcount.\n\nThe article proceeds in four steps. The theoretical background defines location, influence, breakdown and inequality measures. The approach states the composite payroll, the comparisons and the exact formulas. The development computes the audit, tests robust alternatives, derives thresholds and examines counterfactuals. The conclusion gives a reporting rule for small firms, classrooms and public claims about average pay. The rule is short. Never let one withdrawal speak in the voice of every salary."
+    },
+    {
+      "title": "Theoretical Background",
+      "text": "The arithmetic mean is a balance point. For payments x1 to xn, it is their sum divided by n. Every real contributes equally to the numerator. Every person contributes equally to the denominator. That symmetry is the source of both its usefulness and its fragility. If the question concerns total cost per person, the mean is exactly right. If the question concerns typical earnings, the mean answers only when the distribution is not strongly skewed. A single large payment pulls the balance point toward itself with force proportional to its distance from the centre.\n\nThe median answers a different question. It is the middle payment after sorting. Half of the people earn at most the median, and half earn at least the median, apart from ties and conventions for even counts. Distance does not matter to the median. A top payment of BRL 12,000 and a top payment of BRL 120,000 can leave the median unchanged. That indifference is a virtue when the top value belongs to another category. It is a limitation when the size of the top payment is itself the subject. Median and mean are therefore complements, not rivals for a single crown.\n\nHuber formalised robust location estimation for contaminated distributions, seeking estimators between the mean and the median with controlled worst-case behaviour [5]. The workshop problem is a finite, labelled version of contamination. Eight observations are salaries. One observation is an owner draw. The contamination fraction is 1/9, or 11.1 percent. That fraction is small. Its magnitude is not. Robustness theory warns that fraction alone does not determine damage. Damage also depends on how far the contaminating value sits from the bulk of the data.\n\nHampel's influence curve gives the local version of that warning [6]. For the mean, the influence function at a value x is x minus the mean. It is unbounded. Move x far enough away and the mean follows without limit. For the median, influence is bounded, because only the side of the median matters, not the distance. Rousseeuw and Hubert summarise the same contrast through breakdown points: one aberrant value can carry the mean arbitrarily far, while the median resists until about half of the data is replaced [7]. In a nine-person payroll, the mean has breakdown 1/9 in the finite-sample sense. The median needs five replacements to be carried away.\n\nLeave-one-out analysis makes influence concrete without asymptotic language. Remove person i, recompute the mean of the remaining people, and compare it with the full mean. The difference has a closed form. It equals the person's deviation from the full mean, divided by n minus 1. A person far above the mean has a large positive removal effect. A person below the mean has a negative effect, because removing a low salary raises the average of those who remain. This identity turns a vague claim about one influential owner into an exact BRL amount.\n\nTrimmed and Winsorised means offer intermediate defences. A trimmed mean deletes equal numbers from both tails before averaging. A Winsorised mean caps extreme values at a chosen neighbouring value instead of deleting them. Bickel studied the asymptotic behaviour of trimmed and Winsorised means as robust location estimates [8]. Lugosi and Mendelson later showed that trimmed means achieve optimal robust mean estimation under adversarial contamination in high dimensions [9]. In the workshop, trimming one value from each tail deletes the owner and the lowest-paid employee together. That repairs the headline, but it also silences a real worker. Robustness has a representational price in very small samples.\n\nInequality indices describe shape rather than centre. The Lorenz curve plots cumulative population share against cumulative income share, after sorting from poorest to richest. The Gini coefficient is twice the area between that curve and the line of equality. Equivalently, it is the mean absolute difference between all pairs of payments, divided by twice the mean. Atkinson placed such indices inside a welfare framework, where the choice of index expresses aversion to inequality [3]. Yitzhaki showed that the Gini coefficient also summarises relative deprivation across the reference group [4]. In a workshop, that reference group is visible across the room.\n\nSmall samples add a further caution. Deltas showed that the usual Gini estimator is downward biased in small populations under common income distributions, and proposed an upward adjustment [10]. Here the nine payments are treated as a complete finite population, not as a sample from a larger workshop. The descriptive Gini coefficient is therefore exact for the stated group. Still, its maximum for n people is (n-1)/n, not 1. A normalised version multiplies by n/(n-1). Reporting both values prevents a false comparison with national Gini coefficients computed over millions of people.\n\nGastwirth argued that normalising inequality by the mean can understate change when income shifts toward the top, because the shift raises the denominator as well as the numerator [11]. His median-based modification replaces the mean in the denominator by the median. The workshop is an extreme miniature of that mechanism. The owner draw raises total income, so the mean denominator grows. The same draw creates large pairwise differences in the numerator. The ordinary Gini coefficient still rises sharply here. The median-based version rises much more, because the median barely moves. Comparing the two exposes how much of the inequality signal the inflated mean absorbs.\n\nClassification is the final theoretical ingredient. Hurst, Li and Pugsley found that self-employed income is systematically underreported in household surveys, showing that owner income is hard to measure even before it is averaged with wages [12]. A withdrawal is not automatically a wage. It may be irregular across months. It may include profit that belongs to capital rather than labour. It may also understate the owner's total return if value stays inside the firm. The audit therefore treats the draw as a labelled payment, not as an error to delete. The error lies only in renaming it salary.\n\nThese ideas yield testable expectations. The mean should move far more than the median. The owner's leave-one-out effect should dwarf every employee effect. Dispersion measures based on squared deviations should explode, while median-based dispersion should barely change. The Gini coefficient should rise, and its median-based variant should rise faster. Thresholds should exist where the mean passes the highest employee salary. Dilution by new employees should be slow, because each new salary near the old mean closes only a small part of the gap. The development checks each expectation with exact arithmetic."
+    },
+    {
+      "title": "Approach",
+      "text": "The method is a declared composite audit, not a survey of real workshops. The first step was to fix eight employee salaries. In BRL per month, they are 1,800, 1,900, 2,000, 2,100, 2,200, 2,400, 2,600 and 3,000. The values are invented. They resemble a small team with one apprentice-level salary, a central group near BRL 2,100 to BRL 2,400, and one experienced worker at BRL 3,000. Their sum is BRL 18,000. The round sum is deliberate. It lets readers verify the mean of BRL 2,250 without a calculator.\n\nThe second step added one owner withdrawal of BRL 12,000. That value is 5.33 times the employee mean. It is 4.00 times the highest employee salary. It is large enough to dominate the total, yet not so extreme that the example becomes fantasy. A successful small workshop can plausibly withdraw such an amount in a strong month. The audit does not claim that the withdrawal is unfair, excessive or improper. It claims only that the withdrawal is not an employee salary. The distinction is categorical before it is numerical.\n\nTwo populations were then compared. Population E contains the eight employees. Population E plus O contains the eight employees and the owner. For each population, the audit computed total, mean, median, range, population standard deviation, coefficient of variation, quartiles by Tukey hinges, median absolute deviation, geometric mean, harmonic mean, Gini coefficient, normalised Gini coefficient and the median-based Gini variant. It also counted how many people fall below the mean. Those counts translate abstract skewness into a sentence any reader can judge.\n\nLeave-one-out influence was computed for every person in the nine-payment population. For each removal, the mean of the remaining eight payments was recorded. The removal effect is the full mean minus the leave-one-out mean. Positive values identify people who pull the mean upward. Negative values identify people who pull it downward. The owner's effect was compared with the largest employee effect in absolute value. That ratio measures dominance inside the average itself, separate from income share.\n\nThreshold analysis treated the owner draw D as a variable. Employee salaries stayed fixed at a total of BRL 18,000. The reported mean is then (18,000 + D) / 9. Solving that linear equation gives the draw needed for any target mean. Targets included BRL 2,500, BRL 3,000, BRL 4,000 and BRL 4,500. The BRL 3,000 target has a direct interpretation. It equals the highest employee salary. Above that draw, mean pay exceeds what every employee earns. The BRL 4,500 target is twice the employee mean. It marks a headline that has doubled without any raise.\n\nDilution analysis asked the reverse question. Suppose the owner draw stays at BRL 12,000. How many additional employees, each paid the old employee mean of BRL 2,250, must join before the reported mean falls to a chosen target? The equation is (30,000 + 2,250k) / (9 + k) equals the target. Solving for k gives exact headcounts for targets of BRL 3,000, BRL 2,500 and BRL 2,400. Fractional solutions were checked against whole people. In this scenario the solutions are exact integers, which keeps the interpretation clean.\n\nRobust alternatives were computed on the nine payments. The trimmed mean removed the smallest and largest payments. The Winsorised mean capped the owner draw at BRL 3,000, the highest employee salary. Geometric and harmonic means were included because they penalise large values less explosively than the arithmetic mean, though neither is a standard payroll headline. Each alternative was judged on two criteria. First, how close does it stay to employee pay? Second, what information does it hide about the owner, the lowest-paid worker or the total?\n\nCounterfactuals separated distribution from total. In one counterfactual, the BRL 12,000 is shared equally among the eight employees as a bonus of BRL 1,500 each. Total cash is unchanged, but every employee really earns more. In another, the owner draw rises by 10 percent while salaries stay fixed. In a third, every employee receives BRL 100 more while the draw stays fixed. Comparing those cases shows which changes move the headline, which move workers' lives, and which move both.\n\nAll calculations are exact rational arithmetic rounded only for display. Percentages use the employee population as the base unless stated otherwise. Standard deviations are population values, because the nine payments are the whole stated group. No sampling uncertainty is claimed. No real firm, worker or owner is described. The curricular anchor is the critical reading of statistical summaries in tables and samples [1]. The income-measurement caution follows the evidence that self-employment income is difficult to capture consistently [12]."
+    },
+    {
+      "title": "Development and Discussion",
+      "text": "The first result is the size of the headline jump. Employees alone have mean BRL 2,250. Adding the owner gives mean BRL 3,333.33. The increase is BRL 1,083.33, or 48.1 percent. A reader who sees only the second number may infer a well-paid team. A reader who sees the payroll knows that the best-paid employee earns BRL 3,000. The reported mean is BRL 333.33 above that maximum. It describes nobody. It sits in empty space between the highest salary and the owner draw, closer to the salary only because eight salaries anchor the denominator.\n\nThe median tells the opposite story. Employees alone have median BRL 2,150, the average of BRL 2,100 and BRL 2,200. With the owner included, nine payments have a single middle value, BRL 2,200. The median rises by BRL 50, or 2.3 percent. That small rise is itself an artefact of moving from an even count to an odd count. No employee crossed from BRL 2,150 to BRL 2,200. The middle of the sorted list simply landed on an existing salary. Even that artefact is twenty times smaller, in percentage terms, than the movement of the mean.\n\nThe mean-median gap summarises the skew in one line. Among employees, the mean exceeds the median by BRL 100, or 4.7 percent of the median. That gap reflects a mild right tail, mainly the BRL 3,000 salary. With the owner included, the gap becomes BRL 1,133.33, or 51.5 percent of the median. A gap above half of the median is a clear warning sign. It says that the balance point has been pulled far from the middle person. Any report that prints the mean without the median hides that warning.\n\nCounts below the mean make the same point without formulas. Among employees, five of eight salaries fall below BRL 2,250. That is 62.5 percent, a normal consequence of mild skew. With the owner included, eight of nine payments fall below BRL 3,333.33. That is 88.9 percent. Every employee is below average. The sentence sounds like a joke, but it is exact. When almost everyone is below the average, the average has stopped describing the group and started describing the outlier plus the group size.\n\nDispersion measures split into two families. The range grows from BRL 1,200 to BRL 10,200, a factor of 8.5. The population standard deviation grows from BRL 374.17 to BRL 3,084.37, a factor of 8.24. The coefficient of variation rises from 0.166 to 0.925. By that measure, spread is almost as large as the mean itself. Squared deviations explain the explosion. The owner deviates from the nine-person mean by BRL 8,666.67. Squaring that deviation gives about 75.1 million. The eight employees together contribute only about 10.6 million in squared deviations. One person supplies roughly 88 percent of the variance numerator.\n\nRobust dispersion barely notices the owner. The interquartile range by Tukey hinges rises from BRL 550 to BRL 850. The median absolute deviation rises from BRL 250 to BRL 300. Those increases are real, because the odd count shifts the hinges, but they are modest. They describe the spread of ordinary salaries. The contrast is instructive. Standard deviation answers how far payments lie from a mean that the owner already dragged upward. Median-based spread answers how far ordinary payments lie from the middle person. For payroll communication, the second question is usually the honest one.\n\nLeave-one-out analysis assigns the distortion to its owner, literally. Removing the owner returns the mean to BRL 2,250. The removal effect is BRL 1,083.33. Removing the lowest-paid employee, at BRL 1,800, raises the mean of the remaining eight to BRL 3,525. The effect is minus BRL 191.67. Removing the highest-paid employee lowers the mean only to BRL 3,375, an effect of minus BRL 41.67, because that salary still lies below the contaminated mean. Every employee effect is negative. Each employee, even the best paid, drags the reported average down. Only the owner pulls it up.\n\nThe dominance ratio is severe. The owner's absolute removal effect is 5.65 times the largest employee effect. It is 26 times the effect of the highest-paid employee. Hampel's unbounded influence function predicts exactly this pattern [6]. The mean gives influence in proportion to distance. The owner is BRL 8,666.67 above the mean. The farthest employee below the mean is only BRL 1,533.33 away. Distance, not headcount, governs the result. One person in nine controls the headline because the payment, not the person, carries the weight.\n\nElasticity states the same control in percentage terms. The owner receives 40.0 percent of all money paid out. A 10 percent rise in the draw, from BRL 12,000 to BRL 13,200, raises the nine-person mean by BRL 133.33. That is a 4.0 percent rise in reported mean pay. The elasticity of the mean with respect to the draw equals the owner's money share, 0.40. Meanwhile, a 10 percent rise in every employee salary adds BRL 1,800 to the total and raises the mean by BRL 200, or 6.0 percent. The headline responds to both, but only one response corresponds to workers earning more. A time series of mean pay could rise for months on owner withdrawals alone.\n\nEqual absolute raises expose another asymmetry. Give each of the eight employees BRL 100 more. Total pay rises by BRL 800 and the mean rises by BRL 88.89. Give the owner BRL 100 more instead. The mean rises by BRL 11.11. Per person, the mean treats both events through the same denominator. Per headline, broad raises move the average eight times as much because eight people receive them. That is correct arithmetic for total cost. It becomes misleading only when the headline is read as typical earnings, where the owner event should move the statistic by zero.\n\nInequality indices confirm that shape, not only centre, has changed. The Gini coefficient among employees is 0.092. That is a fairly equal small team. With the owner included, it rises to 0.338. The normalised version, adjusted for the finite maximum, rises from 0.105 to 0.380. Deltas warned that small-population Gini values need such care before comparison [10]. Even after adjustment, the message stands. One inclusion moves the workshop from low internal inequality to a level resembling a moderately unequal national income distribution. Hoffmann's Brazilian census distributions show how shares and indices must be read together at national scale [2]. The workshop shows why: the index alone does not reveal that one labelled person created the change.\n\nLorenz shares make the change visible. Among employees, the poorest four receive 43.3 percent of employee pay. They are half of the employees and receive close to half of the money. With the owner included, the poorest four receive 26.0 percent of all payments. The eight employees together are 88.9 percent of the people and receive 60.0 percent of the money. The owner is 11.1 percent of the people and receives 40.0 percent. Those three shares fit in one sentence. They prevent the mean from floating free of the distribution that produced it.\n\nThe median-based Gini variant rises even faster, as Gastwirth's argument predicts [11]. Among employees it is 0.096, barely above the ordinary 0.092, because mean and median are close. With the owner included, it reaches 0.512. The ordinary Gini coefficient divides pairwise differences by twice the inflated mean. The variant divides by twice the nearly unchanged median. The gap between 0.338 and 0.512 measures how much inequality the swollen denominator absorbs. Atkinson's framework reminds us that choosing between these indices is a judgement about what inequality should mean [3]. Yitzhaki's relative-deprivation reading adds a human translation [4]. Each employee now compares upward to a withdrawal four times the top salary.\n\nThreshold algebra turns the warning into a boundary. The reported mean equals (18,000 + D) / 9, where D is the owner draw. A draw of BRL 4,500 already lifts mean pay to BRL 2,500. That is BRL 250 above the employee mean, from a draw only twice the top salary. A draw of BRL 9,000 lifts the mean to BRL 3,000, exactly the highest employee salary. Any draw above BRL 9,000 makes mean pay exceed every salary in the workshop. The actual draw of BRL 12,000 is one third beyond that boundary. A draw of BRL 18,000 would report mean pay of BRL 4,000. A draw of BRL 22,500 would double the headline to BRL 4,500. None of those steps requires a single raise.\n\nThe threshold view also protects against a common defence. One might argue that the owner also works, so some payment belongs in salary. Suppose a fair management salary is BRL 3,000, equal to the top employee. Counting only that part gives total BRL 21,000 and mean BRL 2,333.33. That figure is defensible as pay per working person, if the remaining BRL 9,000 is reported as profit withdrawal. The audit does not forbid counting the owner's labour. It forbids counting profit as if it were labour income. Splitting the draw into a salary component and a residual component is the mathematically clean solution.\n\nDilution arithmetic shows why growth does not quickly fix the headline. Add four employees at BRL 2,250 each. The mean falls only to BRL 3,000, still equal to the old top salary. Add thirty such employees. The mean reaches BRL 2,500. Add fifty-six. The mean reaches BRL 2,400, still above the employee mean of BRL 2,250. Each new hire closes the gap by the distance between the current mean and BRL 2,250, divided by the new headcount. As headcount grows, each hire matters less. A workshop would need to become a medium-sized firm before the owner's draw stopped distorting mean pay. Classification repair is instant. Dilution repair takes thirty hires.\n\nRobust alternatives land near employee pay, with different costs. The trimmed mean, deleting BRL 1,800 and BRL 12,000, is BRL 2,314.29. The Winsorised mean, capping the owner at BRL 3,000, is BRL 2,333.33. The geometric mean is BRL 2,678.61 and the harmonic mean is BRL 2,412.51. Bickel's trimmed and Winsorised means behave as robust theory promises [8]. Lugosi and Mendelson's optimality results explain why trimming resists contamination so well [9]. Yet trimming deletes the lowest-paid worker from the summary. Winsorising invents a salary the owner did not receive. Both are useful diagnostics. Neither should replace separate reporting of salaries and withdrawal.\n\nThe equal-sharing counterfactual separates generosity from accounting. Share the BRL 12,000 equally among the eight employees. Each receives BRL 1,500 more. Salaries then run from BRL 3,300 to BRL 4,500. The employee mean becomes BRL 3,750 and the median becomes BRL 3,650. The Gini coefficient falls to 0.055, because adding a constant compresses relative differences. Total cash is identical to the owner-draw case. The human meaning is opposite. In one case the mean rises and nobody earns more. In the other case the mean rises because everybody earns more. A statistic that cannot distinguish those cases must not travel alone.\n\nSeveral limitations bound the audit. The payroll is invented, monthly and free of taxes, benefits, overtime and part-time weights. A full-time-equivalent denominator would change levels, though not the influence logic. The owner draw is treated as one month's payment. Annualising a volatile withdrawal would smooth it, and Hurst, Li and Pugsley show that self-employment income measurement is sensitive to reporting design [12]. The Gini coefficient is descriptive for nine people, not an estimate for a sector. None of these limits weakens the central identity. One large, differently classified payment moves the mean in proportion to its distance and share.\n\nThe practical reporting rule follows directly. Report employee mean and median together. Report the owner withdrawal on its own line. Report headcounts and money shares for each group. If a combined mean is needed for cost analysis, label it cash paid per person, never salary. Add the count or share of employees below the combined mean when that mean is publicised. Those five numbers fit in a table footnote. They make the distortion impossible to hide and easy to teach. Huber's contamination model, Hampel's influence curve and Gastwirth's denominator warning all point to the same footnote [5][6][11]."
+    },
+    {
+      "title": "Conclusion",
+      "text": "The workshop did not become generous when the owner withdrew BRL 12,000. It became misdescribed. Eight salaries totalling BRL 18,000 have mean BRL 2,250 and median BRL 2,150. Adding one withdrawal lifts the mean to BRL 3,333.33, above every employee salary, while the median moves only to BRL 2,200. Inequality, measured by the Gini coefficient, more than triples, from 0.092 to 0.338. Eight of nine people fall below the reported average. Those numbers are exact, and they are enough to reject the combined mean as a description of employee pay.\n\nThe audit contributes three portable tools. Leave-one-out influence assigns the distortion to a named person, with the owner's effect 5.65 times the largest employee effect. Threshold algebra gives the exact boundary, a draw of BRL 9,000, beyond which mean pay exceeds the top salary. Dilution arithmetic shows that thirty extra employees at the old mean would be needed to pull the headline back to BRL 2,500. Together, the tools convert a familiar classroom warning into measurable quantities. Averages do not merely mislead in general. They mislead by a computable amount, at a computable threshold, for a computable reason.\n\nThe remedy is classification, not a cleverer single number. Trimmed and Winsorised means resist the draw, but they delete or rewrite real payments. The median resists it, but stays silent about the size of the withdrawal. The Gini coefficient registers the new inequality, but does not name its source. Separate lines solve what no single statistic can. Employee pay belongs in one line, with mean and median. Owner withdrawal belongs in another, split into labour income and residual profit when that split is known. Combined cash per person may appear only under that honest label.\n\nFor teaching, the example fits the critical reading of statistical tables and samples [1]. Students can recompute every value by hand. They can watch one row change a headline, find the threshold where the headline leaves the salary range, and debate which summary a job advertisement should be allowed to print. For small firms, the same table protects trust. Workers can see that a rising average is not being used to claim raises that never happened. Owners can report a strong withdrawal openly, as return on the business, without borrowing the voice of every salary in the workshop.\n\nA concrete reporting template makes the remedy operational. Line one states the eight employees, their total of BRL 18,000, mean of BRL 2,250 and median of BRL 2,150. Line two states the owner withdrawal of BRL 12,000, labelled as withdrawal rather than salary, with any labour component shown separately. Line three, only if needed, states combined cash paid per person as BRL 3,333.33 across nine people, with the explicit note that all eight employees earn below that figure. Shares complete the template. Employees form eight ninths of the people yet take only three fifths of the cash. The owner forms one ninth of the people and takes two fifths. No reader needs statistical training to interpret those lines. Each line answers one question, and no line borrows the meaning of another.\n\nThe same template scales beyond one workshop. A cooperative, a clinic, a school or a family firm can separate member income, employee wages and owner return before averaging anything. The mathematics does not depend on the trade. It depends only on group sizes, money shares and the distance between a large payment and the bulk of ordinary payments. Wherever one category is few in people and large in money, the combined mean will speak with that category's voice. Influence, threshold and dilution calculations tell the reader exactly how loud that voice is. Reporting the median beside the mean is the minimum safeguard. Reporting the groups separately is the complete one.\n\nFuture work can extend the audit in three directions. First, monthly withdrawals can be modelled as a volatile series, so that annual mean pay inherits owner-income variance even when salaries are fixed. Second, part-time weights can replace headcounts, testing whether full-time-equivalent denominators amplify or soften the distortion. Third, several owners or partners can be added, showing how influence concentrates when a small ownership group receives a large share. Each extension keeps the same discipline. Define the population before averaging it. Name every category inside the denominator. Publish the shares beside the centre. A mean that survives those checks deserves trust. A mean that needs them hidden does not."
+    }
+  ],
+  "slug": "workshop-payroll-mean-owner-draw-leave-one-out-gini-threshold-audit-mathematics",
+  "tables": [
+    {
+      "caption": "Declared invented composite workshop payroll in BRL per month.",
+      "rows": [
+        [
+          "Person",
+          "Payment BRL",
+          "Role",
+          "Share of combined total"
+        ],
+        [
+          "Employee 1",
+          "1,800",
+          "salary",
+          "6.0 percent"
+        ],
+        [
+          "Employee 2",
+          "1,900",
+          "salary",
+          "6.3 percent"
+        ],
+        [
+          "Employee 3",
+          "2,000",
+          "salary",
+          "6.7 percent"
+        ],
+        [
+          "Employee 4",
+          "2,100",
+          "salary",
+          "7.0 percent"
+        ],
+        [
+          "Employee 5",
+          "2,200",
+          "salary",
+          "7.3 percent"
+        ],
+        [
+          "Employee 6",
+          "2,400",
+          "salary",
+          "8.0 percent"
+        ],
+        [
+          "Employee 7",
+          "2,600",
+          "salary",
+          "8.7 percent"
+        ],
+        [
+          "Employee 8",
+          "3,000",
+          "salary",
+          "10.0 percent"
+        ],
+        [
+          "Owner",
+          "12,000",
+          "withdrawal",
+          "40.0 percent"
+        ]
+      ],
+      "source": "Invented composite teaching scenario stated in this article."
+    },
+    {
+      "caption": "Summary statistics for employees alone and for employees plus owner withdrawal.",
+      "rows": [
+        [
+          "Statistic",
+          "Employees only (n=8)",
+          "With owner (n=9)",
+          "Change"
+        ],
+        [
+          "Total BRL",
+          "18,000",
+          "30,000",
+          "+66.7 percent"
+        ],
+        [
+          "Mean BRL",
+          "2,250",
+          "3,333.33",
+          "+48.1 percent"
+        ],
+        [
+          "Median BRL",
+          "2,150",
+          "2,200",
+          "+2.3 percent"
+        ],
+        [
+          "Mean minus median BRL",
+          "100",
+          "1,133.33",
+          "11.33 times"
+        ],
+        [
+          "Standard deviation BRL",
+          "374.17",
+          "3,084.37",
+          "8.24 times"
+        ],
+        [
+          "Median absolute deviation BRL",
+          "250",
+          "300",
+          "+20.0 percent"
+        ],
+        [
+          "Gini coefficient",
+          "0.092",
+          "0.338",
+          "+0.246"
+        ],
+        [
+          "Median-based Gini variant",
+          "0.096",
+          "0.512",
+          "+0.416"
+        ],
+        [
+          "People below the mean",
+          "5 of 8",
+          "8 of 9",
+          "62.5 to 88.9 percent"
+        ]
+      ],
+      "source": "Calculations from the declared invented composite payroll in this article."
+    },
+    {
+      "caption": "Owner-draw thresholds and employee dilution needed to reach target reported means.",
+      "rows": [
+        [
+          "Target mean BRL",
+          "Owner draw at threshold BRL",
+          "Extra employees at BRL 2,250 to dilute to target"
+        ],
+        [
+          "2,400",
+          "3,600",
+          "56"
+        ],
+        [
+          "2,500",
+          "4,500",
+          "30"
+        ],
+        [
+          "3,000",
+          "9,000",
+          "4"
+        ],
+        [
+          "3,333.33",
+          "12,000",
+          "0"
+        ],
+        [
+          "4,000",
+          "18,000",
+          "not applicable"
+        ],
+        [
+          "4,500",
+          "22,500",
+          "not applicable"
+        ]
+      ],
+      "source": "Threshold and dilution algebra stated in this article."
+    }
+  ],
+  "title": "The Owner Is Not a Salary: Leave-One-Out Influence, Gini Thresholds and Mean Pay in a Small Workshop"
+}
