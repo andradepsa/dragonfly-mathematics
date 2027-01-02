@@ -1,0 +1,269 @@
+% Dragonfly article - professional LaTeX, compiled to article.pdf.
+% Journal: Dragonfly Journal of Mathematics (no author name in the paper; ORCID only).
+% Dragonfly code: Dragonfly-ztYnM94XC3VY
+% Published: 30 December 2026, 03:15 UTC (GMT) (2026-12-30T03:15:27Z)
+% ORCID: https://orcid.org/0009-0007-6299-2008
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[english]{babel}
+\usepackage{amsmath}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage{mathptmx}\usepackage[scaled=0.92]{helvet}\usepackage{courier}
+\else
+  \usepackage{fontspec}
+  \setmainfont{texgyretermes}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic]
+  \setsansfont{texgyreheros}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic]
+  \setmonofont{texgyrecursor}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic,Scale=0.88]
+\fi
+\usepackage[a4paper,top=22mm,bottom=24mm,left=24mm,right=24mm,headheight=14pt]{geometry}
+\usepackage{microtype}
+\usepackage{setspace}\setstretch{1.08}
+\usepackage{parskip}\setlength{\parskip}{0.45em}\setlength{\parindent}{0pt}
+\usepackage[table]{xcolor}
+\definecolor{dgnavy}{HTML}{14213D}
+\definecolor{dggold}{HTML}{B7791F}
+\definecolor{dggray}{HTML}{5A6472}
+\definecolor{dglight}{HTML}{F2F0E9}
+\usepackage{titlesec}
+\titleformat{\section}{\normalfont\large\bfseries\color{dgnavy}}{\thesection}{0.7em}{}
+\titlespacing*{\section}{0pt}{1.5em}{0.55em}
+\titleformat{\paragraph}[runin]{\normalfont\normalsize\bfseries\color{dgnavy}}{}{0pt}{}
+\titlespacing*{\paragraph}{0pt}{0.7em}{0.6em}
+\usepackage{fancyhdr}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{dggray}DRAGONFLY JOURNAL OF MATHEMATICS}
+\fancyhead[R]{\small\sffamily\color{dggray}Theoretical}
+\fancyfoot[L]{\footnotesize\color{dggray}Dragonfly Journal of Mathematics \textperiodcentered{} ORCID 0009-0007-6299-2008}
+\fancyfoot[R]{\footnotesize\color{dggray}\thepage}
+\renewcommand{\headrulewidth}{0.6pt}\renewcommand{\footrulewidth}{0pt}
+\fancypagestyle{firstpage}{\fancyhf{}
+  \fancyfoot[L]{\footnotesize\color{dggray}Dragonfly Journal of Mathematics \textperiodcentered{} ORCID 0009-0007-6299-2008 \textperiodcentered{} CC BY 4.0}
+  \fancyfoot[R]{\footnotesize\color{dggray}\thepage}
+  \renewcommand{\headrulewidth}{0pt}}
+\usepackage{graphicx}\usepackage{booktabs}\usepackage{tabularx}\usepackage{caption}
+\captionsetup{font=small,labelfont={bf,color=dgnavy},margin=6pt}
+\usepackage{tcolorbox}
+\usepackage{enumitem}
+\usepackage{url}\usepackage{xurl}
+\usepackage[colorlinks=true,linkcolor=dgnavy,citecolor=dgnavy,urlcolor=dggold,
+  pdftitle={When Two Coffee Prices Converge: Price-Gap Narrowing and Recipe Recovery from Batch Totals},pdfauthor={Dragonfly Journal of Mathematics},
+  pdfsubject={Dragonfly Journal of Mathematics},pdfkeywords={coffee blend, simultaneous linear equations, price gap, recipe recovery, perturbation sensitivity, mixture proportions}]{hyperref}
+\usepackage{bookmark}
+\widowpenalty=10000\clubpenalty=10000
+\begin{document}
+\thispagestyle{firstpage}
+\begin{center}
+{\sffamily\bfseries\color{dgnavy}\fontsize{13}{16}\selectfont DRAGONFLY JOURNAL OF MATHEMATICS\par}
+\vspace{2pt}
+{\small\sffamily\color{dggray}A science communication journal \textperiodcentered{} Theoretical\par}
+\vspace{6pt}
+{\color{dggold}\rule{\linewidth}{1.6pt}\par}
+\vspace{14pt}
+{\LARGE\bfseries\color{dgnavy}When Two Coffee Prices Converge: Price-Gap Narrowing and Recipe Recovery from Batch Totals\par}
+\vspace{12pt}
+{\small ORCID: \href{https://orcid.org/0009-0007-6299-2008}{https://orcid.org/0009-0007-6299-2008}\par}
+\vspace{3pt}
+{\small\sffamily\color{dggray}Published: 30 December 2026, 03:15 UTC (GMT)\par}
+\vspace{3pt}{\small\color{dggray}BNCC EM13MAT301 · Mathematics\par}
+\end{center}
+\vspace{8pt}
+\begin{tcolorbox}[colback=dglight,colframe=dggold,boxrule=0.9pt,
+  arc=1.5mm,left=10pt,right=10pt,top=8pt,bottom=8pt]
+{\sffamily\bfseries\color{dgnavy}Abstract\par}\vspace{4pt}
+Objective: this article examines how narrowing the price gap between two coffees weakens recovery of a blend recipe from batch mass and batch value. Method: a declared invented composite scenario fixes a 50 kilogram batch with 18 kilograms of coffee A and 32 kilograms of coffee B, then compares four price gaps of 42, 22, 6 and 2 currency units under exact recomputation. Value, mass and price recording errors are perturbed one at a time, and accuracy budgets are derived for a half-kilogram recipe tolerance. Result: a ten-unit value error moves recovered coffee A by 0.24 kilograms at the widest gap but by 5.00 kilograms at the narrowest gap, changing the inferred fraction from 36 percent to 46 percent. A 0.1 kilogram mass error moves it by 3.45 kilograms in the narrowest regime. Conclusion: a unique simultaneous-equations solution can still be unreliable. Recipe audits should report the price gap, sensitivity factors and implied uncertainty, or record component masses directly. The contribution is a novel audit framework for identification by price contrast.
+\par\vspace{7pt}
+{\small\textbf{Keywords:} coffee blend, simultaneous linear equations, price gap, recipe recovery, perturbation sensitivity, mixture proportions}
+\end{tcolorbox}
+\vspace{6pt}
+\begin{tcolorbox}[colback=white,colframe=dgnavy!45,boxrule=0.5pt,arc=1.5mm,
+  left=10pt,right=10pt,top=7pt,bottom=7pt]
+\footnotesize\raggedright
+\textbf{Article identifiers}\\[2pt]
+Dragonfly code: \texttt{Dragonfly-ztYnM94XC3VY} (\url{https://andradepsa.github.io/dragonfly-mathematics/articles/coffee-blend-price-gap-narrowing-recipe-recovery-error-audit-mathematics/})\\[3pt]
+\textbf{Published:} 30 December 2026, 03:15 UTC (GMT)\\[3pt]
+\textbf{How to cite:} When Two Coffee Prices Converge: Price-Gap Narrowing and Recipe Recovery from Batch Totals. Dragonfly Journal of Mathematics. Published 30 December 2026, 03:15 UTC (GMT). \texttt{Dragonfly-ztYnM94XC3VY}\\[3pt]
+\textbf{License:} CC BY 4.0 (\url{https://creativecommons.org/licenses/by/4.0/})
+\end{tcolorbox}
+
+\section{Introduction}
+A small roastery blends two coffees and sells the mixture by the kilogram. One component is dearer, the other cheaper, and the recipe is a pair of masses. At the end of a batch, the notebook may preserve only two totals. The first total is the mass of the finished blend. The second total is the value assigned to that batch. A natural school problem then asks for the two component masses. Two linear equations appear to give a complete answer. This article shows why that appearance can fail in practice, even when the algebra remains exact and the solution remains unique.
+
+The question is not whether a solution exists. With different component prices, it does. The question is how much the recovered recipe moves when a total is rounded, copied with a small error, or measured on an imperfect scale. When the two prices are far apart, the value total separates the components strongly. When the prices converge, the same value total separates them weakly. A tiny recording error can then be converted into a large recipe error. The system has not become singular, but it has become practically fragile.
+
+Blend proportions are not a decorative detail in coffee work. Experimental studies vary arabica and robusta ratios because the ratio can affect cupping, caffeine, acidity and consumer response \cite{ref1}. Mixture designs are likewise used across beverages and foods when a response depends on proportions rather than on the separate amounts alone \cite{ref2}. Coffee blending also sits inside a longer chain of grading, storage and pre-treatment decisions \cite{ref3}. Those studies motivate care about proportions, although the present article does not estimate taste or chemistry. It examines a narrower accounting problem: whether batch totals can recover a proportion reliably.
+
+That narrower problem matters because records often outlive the act of blending. A later auditor, buyer, teacher or manager may see the batch mass and batch value, but not the two scoops that entered the mixer. If the prices were close, the surviving totals may be compatible with many recipes once ordinary rounding is admitted. Reporting one exact-looking pair of masses can therefore create false confidence. The pair may be arithmetically correct for the recorded totals and still be far from the recipe that was actually used.
+
+The contribution of this article is a novel audit framework for that situation. The framework treats the price gap as the key identification quantity. It derives exact sensitivities to value error, mass error and price error. It then converts those sensitivities into required recording accuracy for a stated recipe tolerance. This is a new framework for a familiar simultaneous-equations exercise, because the central output is not only the solution. The central output is a reliability statement attached to the solution.
+
+The scenario is a declared invented composite teaching scenario. An imaginary roastery prepares a 50 kilogram batch. The true recipe uses 18 kilograms of coffee A and 32 kilograms of coffee B. Coffee A is therefore 36 percent of the batch. Four price regimes are compared while the recipe stays fixed. The prices move from a wide gap to a very narrow gap. No real roastery, supplier, customer or transaction is described, and no market price is claimed.
+
+Holding the recipe fixed is deliberate. It isolates the effect of the price gap from changes in taste, demand or purchasing. In every regime, the exact totals recover 18 and 32 kilograms. The regimes differ only in how violently the answer reacts to small disturbances. That contrast is the evidence. If the same true recipe becomes hard to recover merely because prices converge, then price convergence itself is a measurement problem. It is not simply a commercial event recorded after the mathematics is finished.
+
+Three disturbances receive attention. First, the batch value may be rounded or misstated by a few currency units. Second, the batch mass may differ from the recorded mass by a tenth of a kilogram. Third, one component price may be copied one unit too high. Each disturbance is small in ordinary bookkeeping terms. Their effects, however, scale with the reciprocal of the price gap, or with a related ratio. The article computes those effects exactly rather than relying on a vague warning about sensitivity.
+
+The argument also has a geometric reading. The mass equation is a straight line with slope minus one. The value equation is another straight line whose slope is the negative ratio of the two prices. When prices are far apart, the lines cross at a clear angle. When prices are nearly equal, the slopes are nearly equal and the lines are nearly parallel. A small shift in either line then moves their intersection a long way. Geometry and algebra therefore tell the same story in two languages.
+
+A further issue is feasibility. The average price of the blend must lie between the two component prices. Its position inside that interval is exactly the mass fraction of the dearer component. When the interval is wide, a modest error in average price changes the position only slightly. When the interval is narrow, the same error can move the inferred fraction by many percentage points. It can even push the average price outside the interval, producing a negative mass. A negative answer is then a useful alarm, but a positive wrong answer may pass unnoticed.
+
+The article proceeds as follows. The theoretical background connects mixture proportions, simultaneous equations and perturbation theory. The approach defines the invented data, the criteria for judging recovery, and the exact comparisons. The development and discussion report the numerical results, the accuracy requirements and possible remedies. The conclusion states a practical audit rule. Throughout, the rule is simple to state. Never report a recovered recipe without also reporting the price gap that made recovery possible.
+
+This framing extends the usual classroom treatment in one important respect. Classroom exercises often choose numbers that give a clean answer and stop there. Real records, by contrast, arrive with rounding, scale limits and transcription risk. The mathematics needed to expose that risk is elementary, but its consequence is not trivial. A unique solution can still be an unreliable measurement. Recognising that distinction is the first step toward better records, better audits and more honest teaching examples.
+
+\section{Theoretical Background}
+Mixture problems begin with a constraint. Component proportions are nonnegative and sum to one, or component masses sum to the batch total. Scheffe developed a theory for experiments in which the response depends on the proportions of the components and not on the total amount of mixture \cite{ref4}. In a two-component blend, that constraint leaves one degree of freedom. Knowing the fraction of coffee A determines the fraction of coffee B. The whole recipe can therefore be represented by a single number between zero and one.
+
+Cornell later gave a comprehensive treatment of mixture designs, models and the analysis of mixture data \cite{ref5}. The present problem is simpler than a designed experiment, because no response surface is fitted. Yet the same constraint explains why one extra equation can identify the recipe. The mass equation fixes the total. A second equation must supply information that is not already contained in the total. A value equation does so only to the extent that the component prices differ. If the prices were identical, value would merely repeat mass in different units.
+
+Modern software for mixture experiments emphasises constrained regions, component bounds and the geometry of the simplex \cite{ref6}. For two components, the simplex is just a line segment. Its endpoints are the pure blends, and its interior points are the possible recipes. The audit question can be placed on that segment. A recorded average price selects one point on the segment. Recording error moves the selected point. The distance moved depends on how sharply average price changes as one moves along the segment, and that rate is exactly the price gap.
+
+Let x be the mass of coffee A and y the mass of coffee B, both in kilograms. Let M be the batch mass, let pA and pB be the component prices per kilogram, and let V be the batch value. The system is x plus y equals M, and pA x plus pB y equals V. Subtracting pB times the first equation from the second gives a single equation for x. The result is x equals V minus pB M, all divided by pA minus pB. The denominator is the price gap, denoted g. Every sensitivity in this article grows as g shrinks.
+
+The determinant of the coefficient matrix is pB minus pA, so its absolute value is also g. A zero determinant would mean dependent equations and no unique recipe. A small determinant means near dependence. Perturbation theory for linear equations studies exactly how changes in coefficients or right-hand sides move the solution \cite{ref7}. The coffee problem is a two-by-two case in which the perturbation formulas can be written in closed form. That transparency is valuable, because no numerical approximation hides the mechanism.
+
+Numerical linear algebra gives the general language of conditioning. Trefethen and Bau present condition numbers as measures of how sensitive a problem is to perturbations in its data \cite{ref8}. Higham likewise separates the accuracy of an algorithm from the sensitivity of the underlying problem \cite{ref9}. That separation matters here. Solving the two equations by elimination is not the weak point. Even perfect arithmetic applied to slightly wrong totals returns the wrong recipe. The fragility belongs to the identification problem itself.
+
+Golub and Van Loan provide the standard matrix-computation background for such sensitivity analysis, including the role of inverses and norms \cite{ref10}. In the present system, the inverse matrix contains entries divided by the price gap. As the gap narrows, those entries grow. A perturbation in the value total is multiplied by a large inverse entry before it reaches the recovered mass. The formula for x makes the same point without matrix notation, since the derivative of x with respect to V is one divided by g.
+
+Demmel also treats conditioning as a property that must be understood before trusting a computed answer \cite{ref11}. The coffee audit translates that principle into bookkeeping language. A computed recipe deserves trust only when the data errors, multiplied by the relevant amplification factors, stay below the tolerance that the decision requires. If the tolerance is half a kilogram, the allowed value error is half the price gap. That simple criterion follows directly from the derivative and needs no simulation.
+
+Recent work on predicting arabica and robusta blend ratios from measurements shows a different route to identification \cite{ref12}. Instead of relying on price totals, an assay or sensor can supply an equation whose coefficients differ substantially between components. The mathematical lesson is general. Identification improves when the second equation contrasts the components strongly. Price contrast is one such contrast, but it can disappear when market prices converge. A chemical or physical marker may retain contrast even when prices do not.
+
+The average-price representation clarifies the same mechanism. Dividing V by M gives the blend price per kilogram, denoted q. Then q equals pB plus g times the mass fraction of coffee A. Hence the fraction equals q minus pB, divided by g. An error in q is divided by g before it becomes an error in fraction. If g is 42 units, an average-price error of 0.2 units changes the fraction by less than half a percentage point. If g is 2 units, the same error changes the fraction by ten percentage points.
+
+This representation also shows why feasibility checks are necessary but not sufficient. The inferred fraction must lie between zero and one. Equivalently, q must lie between pB and pA. When g is narrow, that interval is narrow, so a moderate error may violate feasibility and reveal itself. A smaller error, however, can remain inside the interval while still shifting the recipe badly. Passing a feasibility check therefore does not prove accuracy. It only excludes the most extreme inconsistencies.
+
+Error in mass behaves differently from error in value. Holding V fixed, the derivative of x with respect to M is minus pB divided by g. The numerator is a price level, not merely a gap. A scale error is therefore amplified by the ratio of the cheaper price to the gap. When prices are 71 and 69, that ratio is 34.5 kilograms of inferred coffee A per kilogram of mass error. A tenth of a kilogram of scale error then moves the recipe by 3.45 kilograms. Mass accuracy can matter even more than value accuracy.
+
+Price error has its own amplification. If pA is recorded too high while the totals stay fixed, the denominator grows and the numerator is unchanged in the formula using pB. The recovered x falls. The derivative with respect to pA is minus x divided by g. With x equal to 18 and g equal to 2, the local rate is minus nine kilograms per unit of price error. The exact effect of a one-unit increase is smaller than the derivative suggests, because the denominator changes too, but it remains large. Exact recomputation is therefore preferable to linear approximation for finite errors.
+
+These formulas define three distinct audit channels. Value error enters through one over g. Mass error enters through pB over g. Price error enters through x over g, with a nonlinear correction for finite changes. All three channels share the same denominator. That shared denominator is the theoretical heart of the article. Price convergence does not merely make one calculation delicate. It weakens every route by which the surviving totals can identify the recipe.
+
+\section{Approach}
+The method is exact recomputation on a declared invented composite scenario. The data are fixed before any comparison is made. The batch mass M is 50 kilograms. The true component masses are 18 kilograms of coffee A and 32 kilograms of coffee B. The true mass fraction of coffee A is therefore 0.36. These values are the sample of one batch used for the audit, and they are not presented as observations from a real roastery.
+
+Four price regimes form the selection of cases. In the wide regime, coffee A costs 96 units per kilogram and coffee B costs 54, giving a gap of 42. In the medium regime, the prices are 84 and 62, giving a gap of 22. In the narrow regime, the prices are 74 and 68, giving a gap of 6. In the very narrow regime, the prices are 71 and 69, giving a gap of 2. The regimes are ordered by gap so that the effect of convergence can be read directly.
+
+The procedure has five steps. First, compute the exact batch value in each regime from the fixed recipe. Second, verify that the simultaneous equations recover 18 and 32 kilograms from the exact totals. Third, perturb one recorded quantity at a time and recompute the recovered recipe exactly. Fourth, compare the recovered masses with the true masses and record the error in kilograms and percentage points. Fifth, invert the sensitivity formulas to obtain the recording accuracy required for a stated tolerance.
+
+The criteria for judging recovery are stated in advance, following the mixture constraint that proportions must remain on the feasible segment \cite{ref4}. A recovered recipe is called adequate for this audit if coffee A is within half a kilogram of its true mass. That tolerance corresponds to one percentage point of the 50 kilogram batch. A stricter tolerance of a quarter of a kilogram is also considered. These criteria are not universal standards. They are explicit audit thresholds that make the accuracy requirements concrete and comparable across regimes.
+
+Three perturbations define the main analysis. The value perturbation adds ten currency units to the recorded batch value. The mass perturbation adds one tenth of a kilogram to the recorded batch mass while holding value fixed. The price perturbation adds one unit to the recorded price of coffee A while holding both totals fixed. Each perturbation is applied separately. Separate application is a deliberate protocol choice, because it attributes each recipe error to a single source and keeps every number traceable.
+
+Rounding is treated as a bounded error rather than as random noise. If batch value is rounded to the nearest twenty units, the largest possible rounding error is ten units. The value perturbation therefore also represents the worst case under that rounding rule. Similarly, a scale that reports mass to the nearest tenth of a kilogram can hide an error of up to five hundredths. The mass perturbation of one tenth is a slightly conservative check. Bounded analysis suits an audit, because it asks what could have happened under the stated recording rule, in the spirit of perturbation analysis for linear equations \cite{ref7}.
+
+The source of every number is the scenario stated in this section. No external price series, sales record or laboratory measurement is used. Cited literature supplies concepts and context, not data for the calculations. That separation is important for reproducibility. Any reader with the masses, prices and perturbation sizes can repeat the analysis with pencil and paper. The method is therefore transparent in the strongest sense: the full data set fits in one paragraph.
+
+Two comparisons extend the basic protocol. The first comparison asks how accurate each recorded quantity must be for the half-kilogram criterion. This reverses the usual direction of calculation. Instead of starting from an error and finding its effect, it starts from an acceptable recipe error and finds the largest tolerable recording error. The second comparison considers remedies, including direct component weighing, repeated batches with different gaps, and an independent marker equation.
+
+The marker comparison uses invented caffeine coefficients to illustrate a second identifying equation. Coffee A is assigned 1.2 percent caffeine and coffee B 2.2 percent, purely as scenario coefficients. The true blend then contains 1.84 percent caffeine. An assay error of two hundredths of a percentage point is examined. This part of the analysis does not claim that real coffees have those coefficients. It shows how a contrasting coefficient pair changes the sensitivity calculation.
+
+Repeated batches are analysed through inverse-variance weighting in a simple form. If several batches share the same recipe fraction and their value errors have the same variance, each batch contributes information proportional to the square of its price gap. The comparison between a gap of 42 and a gap of 2 is therefore a ratio of squares. This calculation assumes independent errors of equal size. It is included to show why one wide-gap batch can outweigh many narrow-gap batches, not to propose a full statistical estimator.
+
+Several exclusions protect the scope of the article. Moisture loss, roasting loss, spillage, taxes, discounts and credit terms are excluded. Component prices are treated as known constants within each regime, apart from the stated price perturbation. The recipe is fixed across regimes, so behavioural responses to price changes are outside the model. These exclusions are appropriate because the aim is to isolate identification sensitivity. Adding commercial complications would obscure the exact mechanism under study.
+
+The analysis also distinguishes exact solution from reliable recovery. Exactness is checked at the unperturbed totals. Reliability is judged under the perturbations and criteria above. A regime can pass the first test and fail the second. That distinction is the main methodological decision in the article. It prevents a correct algebraic answer from being mistaken for a trustworthy measurement of the recipe.
+
+\section{Development and Discussion}
+The exact batch values show how little the totals reveal at first glance. In the wide regime, the value is 3456 units and the average price is 69.12 per kilogram. In the medium regime, the value is 3496 and the average price is 69.92. In the narrow regime, the value is 3508 and the average price is 70.16. In the very narrow regime, the value is 3486 and the average price is 69.72. All four totals recover the same recipe exactly, yet their reliability differs sharply. The result already warns against judging a record by whether it yields a clean answer.
+
+The value perturbation makes the contrast concrete. Adding ten units to batch value moves recovered coffee A by ten divided by the gap. The movement is 0.24 kilograms in the wide regime and 0.45 kilograms in the medium regime. It rises to 1.67 kilograms in the narrow regime. In the very narrow regime it reaches 5.00 kilograms, so the recovered recipe becomes 23 kilograms of coffee A and 27 of coffee B. The inferred fraction rises from 36 percent to 46 percent. Evidence of this kind shows that a ten-unit bookkeeping error can rewrite the recipe when prices converge.
+
+Relative amplification tells the same story in percentage terms. The elasticity of recovered coffee A with respect to batch value is V divided by x times g. It equals about 4.57 in the wide regime and 8.83 in the medium regime. It rises to about 32.48 in the narrow regime and 96.83 in the very narrow regime. Thus a value error of one tenth of one percent produces a recipe error near 9.68 percent in the very narrow case. The finding demonstrates that small relative errors in totals need not remain small after inversion.
+
+Rounding deserves special attention because it is often treated as harmless presentation. If value is rounded to the nearest twenty units, the worst-case error is ten units. In the wide regime, that rounding can move the recipe by at most about a quarter of a kilogram. In the very narrow regime, it can move the recipe by five kilograms. The same display rule is therefore benign in one regime and destructive in another. An audit that ignores the gap cannot tell the difference. Reporting totals to a fixed number of digits is not the same as reporting them to adequate precision.
+
+Mass error is even more striking. Adding one tenth of a kilogram to recorded batch mass, while holding value fixed, lowers recovered coffee A by about 0.13 kilograms in the wide regime. The reduction is about 0.28 kilograms in the medium regime and 1.13 kilograms in the narrow regime. In the very narrow regime, recovered coffee A falls by 3.45 kilograms to 14.55 kilograms. The inferred fraction of the recorded batch falls to about 29 percent. A scale discrepancy that looks minor beside a 50 kilogram batch has moved the recipe by seven percentage points.
+
+The reason is visible in the derivative. Mass sensitivity equals the cheaper price divided by the gap. Price levels near seventy units are being divided by a gap of only two units. Intuition based on the size of the batch therefore misleads. The relevant comparison is not one tenth of a kilogram against fifty kilograms. The relevant comparison is the price level against the price gap. When that ratio is large, the mass equation and the value equation nearly repeat each other, and their small disagreement is magnified.
+
+Price transcription error completes the picture. Recording coffee A one unit too high changes recovered coffee A from 18 kilograms to about 17.58 in the wide regime. The medium regime gives about 17.22 kilograms, and the narrow regime gives about 15.43 kilograms. In the very narrow regime, the recorded prices become 72 and 69, the gap becomes three, and recovered coffee A falls to exactly 12 kilograms. A one-unit price error has removed six kilograms from the inferred recipe. No negative mass appears to warn the reader, so the wrong answer looks entirely plausible.
+
+These results support a simple accuracy budget. For recovered coffee A to stay within half a kilogram, the value error must not exceed half the gap. The limits are 21 units in the wide regime, 11 in the medium regime, 3 in the narrow regime and only 1 unit in the very narrow regime. For a quarter-kilogram tolerance, those limits halve. A roastery that rounds batch value to the nearest twenty units cannot meet the half-kilogram criterion in the narrow regimes, however carefully the equations are solved.
+
+The mass accuracy budget is stricter still. The allowed mass error for the half-kilogram criterion is half the gap divided by the cheaper price. It is about 0.389 kilograms in the wide regime and 0.177 kilograms in the medium regime. It falls to about 0.044 kilograms in the narrow regime. In the very narrow regime it is about 0.0145 kilograms, or fourteen and a half grams. Ordinary batch scales may not justify that precision once tare, residue and handling are considered. Direct weighing of components then becomes the honest alternative.
+
+Feasibility intervals reinforce the point. The batch value must lie between fifty times the cheaper price and fifty times the dearer price. The width of that interval is fifty times the gap. It is 2100 units in the wide regime, 1100 in the medium regime, 300 in the narrow regime and only 100 in the very narrow regime. A narrow feasibility interval means that the average price has little room to move before the recipe becomes impossible. It also means that movement inside the interval corresponds to large recipe change. Both readings point to weak identification.
+
+Geometry gives an intuitive check on the numbers, consistent with conditioning as sensitivity of the problem rather than failure of the solver \cite{ref8}\cite{ref9}. The value line has slope minus 96 over 54 in the wide regime, about minus 1.78, while the mass line has slope minus one. The lines cross clearly. In the very narrow regime, the value slope is minus 71 over 69, about minus 1.03. The lines are nearly parallel, so shifting one line slightly moves the intersection far along the other. Teachers can draw this contrast on one pair of axes. The picture explains why the algebra amplifies error before any formula is memorised.
+
+Remedies should match the source of weakness. The strongest remedy is to record component masses directly at blending time. That record removes the inversion entirely. If direct masses cannot be kept, the batch value and mass should be recorded with precision derived from the gap and the required tolerance. A generic rule such as two decimal places is not enough. Precision must be budgeted from the sensitivity formulas, and the budget must be recomputed when prices change.
+
+Repeated batches help only under conditions that should be stated. If the recipe fraction is constant and value errors are independent with equal variance, information grows with the square of the gap. One batch with a gap of 42 carries as much information as 441 batches with a gap of 2, under those assumptions. Repeating a weak measurement many times is therefore an inefficient substitute for one strongly identified measurement. If errors are systematic rather than independent, repetition may not help at all. A shared rounding rule or a shared scale bias can reproduce the same distortion in every batch.
+
+An independent marker equation can restore identification when prices converge, as blend-ratio prediction from measured signals illustrates in a different setting \cite{ref12}. In the invented caffeine illustration, the coefficients are 1.2 and 2.2 percent, a contrast of one percentage point. The true blend assay is 1.84 percent. An assay error of 0.02 percentage points over a 50 kilogram batch corresponds to one unit in the total marker equation. Dividing by the coefficient contrast gives a recipe error of one kilogram. An assay error of 0.01 points gives half a kilogram. The marker route is not automatically precise, but its precision does not collapse when coffee prices converge.
+
+Combining equations also changes the audit question, and matrix-computation practice treats such overdetermined reconciliation through residuals and least squares \cite{ref10}\cite{ref11}. With mass, value and marker totals, the system is overdetermined, so inconsistencies become visible as residuals. A large residual warns that at least one record is wrong, even if it does not identify which one. Least squares or bounded-error reconciliation can then report a range of compatible recipes instead of one fragile point. That range is often the more honest output. In the very narrow price regime, a value uncertainty of ten units already implies a five-kilogram half-width for coffee A.
+
+The discussion has limits that should be kept explicit. The scenario uses one batch, fixed prices within each regime and one-at-a-time perturbations. Real roasteries face moisture change, roast loss, inventory valuation rules and negotiated discounts. Those features can add further error channels or change the meaning of batch value. The article does not estimate their size. Its claim is narrower and stronger: even before those complications, price convergence alone can destroy recipe recovery from totals.
+
+A possible objection is that the very narrow regime is artificial. Prices of 71 and 69 for distinct coffees may seem too close to matter. The objection misses the purpose of a boundary case. The medium and narrow regimes already show material amplification, and the very narrow regime reveals the limiting mechanism. Moreover, component prices can converge because of harvest conditions, contracts, promotions or currency movements. The audit rule should not depend on assuming that a comfortable gap will persist.
+
+Another objection is that the true recipe is known in the scenario, which real auditors do not know. That knowledge is exactly what allows error to be measured. In practice, the auditor replaces the true recipe with a tolerance and asks whether the records could support it. The accuracy budget performs that replacement. It asks how precise the totals must be before a recovered recipe deserves confidence. The answer depends on the gap, and in narrow regimes the required precision may exceed what the recording system can deliver.
+
+For teaching, the example repairs a common misconception. Students often treat a unique solution as a settled answer. The coffee blend shows that uniqueness is only the first requirement. Stability under plausible recording error is the second. A complete solution should therefore report the recipe, the gap, the sensitivity factors and the implied uncertainty. Those four items turn a routine simultaneous-equations exercise into an audit of identification.
+
+A numerical interval makes the reporting recommendation operational. Suppose the very narrow regime is recorded with value uncertainty of plus or minus ten units and no other error. The compatible values of coffee A run from 13 to 23 kilograms. That interval contains the true value of 18 kilograms, but it also contains recipes with coffee A fractions from 26 percent to 46 percent. Naming the midpoint as the recipe would hide the width of the compatible set. Naming the interval preserves exactly what the record can and cannot prove. The same calculation in the wide regime gives an interval from about 17.76 to 18.24 kilograms. Its width is less than half a kilogram, so a point report with a small uncertainty statement is reasonable there. Interval width, not algebraic uniqueness, separates the two situations.
+
+The audit can also be run before prices change. A roastery that knows its scale precision and its rounding rule can compute the smallest gap at which totals still identify the recipe to the required tolerance. If value uncertainty is ten units and the tolerance is half a kilogram, the gap must be at least twenty units. Below that threshold, direct component records or a marker equation should be arranged in advance. Waiting until prices have converged and only totals survive leaves no way to recover information that was never recorded. Prevention is therefore part of the mathematics, not an administrative afterthought.
+
+\section{Conclusion}
+The central conclusion is that a coffee recipe recovered from batch totals is only as reliable as the price gap that identifies it. In the invented 50 kilogram batch, the true recipe of 18 kilograms of coffee A and 32 kilograms of coffee B is recovered exactly in every price regime. Reliability nevertheless collapses as the gap narrows from 42 units to 2 units. A ten-unit value error moves the recipe by 0.24 kilograms in the wide regime and by 5.00 kilograms in the very narrow regime. Exact algebra and dependable measurement are therefore different achievements.
+
+The contribution of this article is a novel way to audit that difference. The new framework reports sensitivity factors, accuracy budgets and feasibility widths alongside the recovered masses. It shows that value error is amplified by one over the gap, mass error by the cheaper price over the gap, and price error through a related ratio. These formulas convert a vague concern about close prices into exact recording requirements. For a half-kilogram tolerance in the very narrow regime, batch value must be accurate to one unit and batch mass to about fourteen grams.
+
+Practical guidance follows directly. Record component masses directly whenever the recipe matters. If only totals survive, state the price gap and propagate plausible rounding and scale errors before reporting a recipe. When the implied uncertainty exceeds the decision tolerance, report a compatible range rather than a single pair of masses. Consider an independent marker equation when prices converge, because chemical or physical contrast may remain after price contrast disappears. Mixture theory and blend studies support attention to proportions \cite{ref4}\cite{ref1}, while perturbation theory explains why near-parallel equations demand such care \cite{ref7}\cite{ref8}.
+
+The scenario is invented, and its numbers should not be read as market evidence. Its value lies in exact recomputation under declared inputs. Any roastery, classroom or audit can replace the masses and prices with its own and repeat the calculation. The rule that survives replacement is the main result. When two coffee prices converge, batch totals lose their power to reveal the blend, and honesty requires saying so in numbers.
+
+One sentence can carry the audit into daily practice. Report the gap with the recipe, or do not claim that the totals identified the recipe. That sentence protects buyers from false precision, protects roasteries from unjustified accusations, and protects students from mistaking a solvable system for a stable measurement. It also gives future records a clear design target. Either keep the identifying contrast strong, record the components directly, or preserve an independent measurement whose contrast does not depend on price.
+
+The implications reach beyond coffee. Any two-component mixture priced by component can face the same loss of identification, from grain lots and metal scrap to recycled plastic and blended fuel. The names and units change, but the denominator remains the contrast between component values. Where that contrast is large, totals are informative. Where it is small, totals mostly repeat the mass equation and leave the recipe weakly determined. Recognising the shared structure prevents each trade from rediscovering the same failure under a different label.
+
+For future work, the natural extension is a bounded-error audit with several batches and several identifying equations. Such an audit would report the full set of recipes compatible with stated rounding, scale and assay limits. It would also show which extra record would shrink that set most cheaply. The present article supplies the elementary core for that extension. One batch, two components and four price gaps are enough to prove the mechanism and to derive the accuracy budgets that any larger system must respect.
+
+The final test for any recovered recipe is therefore threefold. It must satisfy the equations, it must remain feasible, and it must stay within tolerance under the recording errors that the system actually allows. Passing only the first test is arithmetic. Passing all three is measurement. That distinction, stated plainly and checked in numbers, is the safeguard this article recommends.
+
+\begin{table}[htbp]\centering\small\setlength{\tabcolsep}{4pt}\caption{Invented price regimes for the same true 18 kilogram and 32 kilogram coffee recipe in a 50 kilogram batch. Source: Declared invented composite teaching scenario stated in this article; no real roastery, coffee, price or transaction is described.}\begin{tabularx}{\linewidth}{>{\hsize=1.000\hsize\raggedright\arraybackslash}X>{\hsize=1.000\hsize\raggedright\arraybackslash}X>{\hsize=1.000\hsize\raggedright\arraybackslash}X>{\hsize=1.000\hsize\raggedright\arraybackslash}X>{\hsize=1.000\hsize\raggedright\arraybackslash}X>{\hsize=1.000\hsize\raggedright\arraybackslash}X}\toprule Regime & Price A & Price B & Gap & Batch value & Average price \\ Wide & 96 & 54 & 42 & 3456 & 69.12 \\ Medium & 84 & 62 & 22 & 3496 & 69.92 \\ Narrow & 74 & 68 & 6 & 3508 & 70.16 \\ Very narrow & 71 & 69 & 2 & 3486 & 69.72 \\ \bottomrule\end{tabularx}\end{table}
+\begin{table}[htbp]\centering\small\setlength{\tabcolsep}{4pt}\caption{Exact recipe error in recovered coffee A under separate value, mass and price recording perturbations. Source: Declared invented composite scenario stated in this article; all values recomputed exactly from the stated masses and prices.}\begin{tabularx}{\linewidth}{>{\hsize=1.000\hsize\raggedright\arraybackslash}X>{\hsize=1.000\hsize\raggedright\arraybackslash}X>{\hsize=1.000\hsize\raggedright\arraybackslash}X>{\hsize=1.000\hsize\raggedright\arraybackslash}X>{\hsize=1.000\hsize\raggedright\arraybackslash}X}\toprule Regime & Gap & Value +10 units & Mass +0.1 kg & Price A +1 unit \\ Wide & 42 & +0.24 kg & -0.13 kg & -0.42 kg \\ Medium & 22 & +0.45 kg & -0.28 kg & -0.78 kg \\ Narrow & 6 & +1.67 kg & -1.13 kg & -2.57 kg \\ Very narrow & 2 & +5.00 kg & -3.45 kg & -6.00 kg \\ \bottomrule\end{tabularx}\end{table}
+\begin{table}[htbp]\centering\small\setlength{\tabcolsep}{4pt}\caption{Recording accuracy required for recovered coffee A to stay within half a kilogram of the true mass. Source: Declared invented composite scenario stated in this article; budgets derived exactly from the sensitivity formulas.}\begin{tabularx}{\linewidth}{>{\hsize=1.000\hsize\raggedright\arraybackslash}X>{\hsize=1.000\hsize\raggedright\arraybackslash}X>{\hsize=1.000\hsize\raggedright\arraybackslash}X>{\hsize=1.000\hsize\raggedright\arraybackslash}X>{\hsize=1.000\hsize\raggedright\arraybackslash}X}\toprule Regime & Gap & Value accuracy & Mass accuracy & Feasibility width \\ Wide & 42 & 21 units & 0.389 kg & 2100 units \\ Medium & 22 & 11 units & 0.177 kg & 1100 units \\ Narrow & 6 & 3 units & 0.044 kg & 300 units \\ Very narrow & 2 & 1 unit & 0.0145 kg & 100 units \\ \bottomrule\end{tabularx}\end{table}
+\begin{equation}mass balance: x + y = M = 50 kilograms, with true x = 18 and y = 32\end{equation}
+\begin{equation}value balance: pA x + pB y = V\end{equation}
+\begin{equation}recovery formula: x = (V - pB M) / (pA - pB) = (V - pB M) / g\end{equation}
+\begin{equation}value sensitivity: dx/dV = 1/g; at g = 2, a 10-unit error moves x by 5.00 kilograms\end{equation}
+\begin{equation}mass sensitivity: dx/dM = -pB/g; at pB = 69 and g = 2, a 0.1 kilogram error moves x by -3.45 kilograms\end{equation}
+\begin{equation}average price: q = V/M = pB + g(x/M), so x/M = (q - pB)/g\end{equation}
+\begin{equation}relative amplification: (V/x)(dx/dV) = V/(x g); very narrow regime 3486/(18 x 2) = 96.83\end{equation}
+\begin{equation}half-kilogram value budget: |dV| <= 0.5 g; limits 21, 11, 3 and 1 units across the four regimes\end{equation}
+\begin{equation}half-kilogram mass budget: |dM| <= 0.5 g/pB; very narrow regime 1/69 = 0.0145 kilograms\end{equation}
+\begin{equation}feasibility width: M(pA - pB) = 50g; widths 2100, 1100, 300 and 100 units across the four regimes\end{equation}
+
+\section*{Declarations}
+\addcontentsline{toc}{section}{Declarations}
+\paragraph{Ethics} No human participants, animals or personal data were involved; the roastery, coffees, prices and batch are a declared invented composite teaching scenario created for this analysis, and no real person or organisation is described.
+\paragraph{Funding} No external funding was received for this article.
+\paragraph{Conflict of Interest} The author declares no conflict of interest.
+\paragraph{Data Availability} All invented composite inputs, tables, equations and recomputations are stated in full in the article; cited sources are publicly available.
+\paragraph{Author Contributions} The author conceived the analysis, performed all calculations, wrote the article and approved the final version.
+\paragraph{License} This article is published under the CC BY 4.0 license.
+
+\small\raggedright
+\renewcommand{\refname}{References}
+\begin{thebibliography}{99}
+\setlength{\itemsep}{3pt}\setlength{\parskip}{0pt}
+\bibitem{ref1} Nur, N.; Asfar, M.; Reta; Nurmiah, S.; Darmawan; Thamrin, S.; Sumule, O. (2023). Production of drip bag coffee filled with blended arabica and robusta coffee beans by ohmic fermentation technology. \textit{IOP Conference Series: Earth and Environmental Science}. \href{https://doi.org/10.1088/1755-1315/1228/1/012029}{https://doi.org/10.1088/1755-1315/1228/1/012029}
+\bibitem{ref2} Galvan, D.; Effting, L.; Cremasco, H.; Conte-Junior, C. A. (2021). Recent Applications of Mixture Designs in Beverages, Foods, and Pharmaceutical Health: A Systematic Review and Meta-Analysis. \textit{Foods}. \href{https://doi.org/10.3390/foods10081941}{https://doi.org/10.3390/foods10081941}
+\bibitem{ref3} Clarke, R. J. (1987). Grading, Storage, Pre-treatments and Blending. \textit{Coffee}. \href{https://doi.org/10.1007/978-94-009-3417-7\_2}{https://doi.org/10.1007/978-94-009-3417-7\_2}
+\bibitem{ref4} Scheffe, H. (1958). Experiments with Mixtures. \textit{Journal of the Royal Statistical Society. Series B (Methodological)}. \href{https://doi.org/10.1111/j.2517-6161.1958.tb00299.x}{https://doi.org/10.1111/j.2517-6161.1958.tb00299.x}
+\bibitem{ref5} Cornell, J. A. (2002). Experiments with Mixtures: Designs, Models, and the Analysis of Mixture Data. \textit{John Wiley and Sons}. \href{https://doi.org/10.1002/9781118204221}{https://doi.org/10.1002/9781118204221}
+\bibitem{ref6} Lawson, J.; Willden, C. (2016). Mixture Experiments in R Using mixexp. \textit{Journal of Statistical Software}. \href{https://doi.org/10.18637/jss.v072.c02}{https://doi.org/10.18637/jss.v072.c02}
+\bibitem{ref7} Deif, A. S. (1986). Perturbation of Linear Equations. \textit{Sensitivity Analysis in Linear Systems}. \href{https://doi.org/10.1007/978-3-642-82739-6\_1}{https://doi.org/10.1007/978-3-642-82739-6\_1}
+\bibitem{ref8} Trefethen, L. N.; Bau, D. (1997). Numerical Linear Algebra. \textit{Society for Industrial and Applied Mathematics}. \href{https://doi.org/10.1137/1.9780898719574}{https://doi.org/10.1137/1.9780898719574}
+\bibitem{ref9} Higham, N. J. (2002). Accuracy and Stability of Numerical Algorithms. \textit{Society for Industrial and Applied Mathematics}. \href{https://doi.org/10.1137/1.9780898718027}{https://doi.org/10.1137/1.9780898718027}
+\bibitem{ref10} Golub, G. H.; Van Loan, C. F. (2013). Matrix Computations. \textit{Johns Hopkins University Press}. \href{https://doi.org/10.56021/9781421407944}{https://doi.org/10.56021/9781421407944}
+\bibitem{ref11} Demmel, J. W. (1997). Applied Numerical Linear Algebra. \textit{Society for Industrial and Applied Mathematics}. \href{https://doi.org/10.1137/1.9781611971446}{https://doi.org/10.1137/1.9781611971446}
+\bibitem{ref12} Gu, B. C.; Chung, K. J.; Hong, Z. W.; Yang, N. H.; Wu, C. C. (2026). Portable electrochemical sensing coupled with machine learning for rapid Arabica and Robusta coffee authentication and blend ratio prediction. \textit{Food Chemistry X}. \href{https://doi.org/10.1016/j.fochx.2026.104523}{https://doi.org/10.1016/j.fochx.2026.104523}
+\end{thebibliography}
+\end{document}
