@@ -1,0 +1,368 @@
+{
+  "abstract": "Objective: this article audits how three small shops distort the average water use of a mixed street. Method: a declared invented composite scenario contains twenty-seven houses using 6 to 22 cubic metres, three shops using 48, 57 and 71 cubic metres, and eighty-four house residents. Pooled and stratified means, medians, quartiles, robust alternatives, frequency bins, sensitivity perturbations and per capita rates are computed exactly. Result: the pooled mean is 17.83 cubic metres, the pooled median is 13.50, and twenty-two houses lie below the mean. Shops are 10.00 percent of meters but 32.90 percent of the 535 cubic metre total. A median-based total would understate demand by 24.30 percent. The audit also derives an exact threshold for the largest shop and a derivative showing how one meter moves the pooled mean while leaving the median unchanged. Conclusion: report total demand, typical house use and commercial share together, each with its population and unit named.",
+  "article_type": "theoretical",
+  "author": "Paulo Sérgio de Andrade",
+  "bncc": "EM13MAT406",
+  "classification": [
+    "Mathematics"
+  ],
+  "declarations": {
+    "ai_use": "AI assistance was used in drafting and checking this article; the author reviewed the content and takes responsibility for it.",
+    "author_contributions": "The author conceived the analysis, performed all calculations, wrote the article and approved the final version.",
+    "conflict_of_interest": "The author declares no conflict of interest.",
+    "data_availability": "All invented composite inputs, tables, equations and recomputations are stated in full in the article; cited sources are publicly available.",
+    "ethics": "No human participants, animals or personal data were involved; the street, houses, shops, residents and meter readings are a declared invented composite scenario created for this analysis, and no real person or organisation is described.",
+    "funding": "No external funding was received for this article.",
+    "license": "This article is published under the CC BY 4.0 license."
+  },
+  "discipline": "Mathematics",
+  "equations": [
+    "pooled total: T = 359 + 176 = 535 cubic metres",
+    "pooled mean: mean_all = 535 / 30 = 17.8333 cubic metres per meter",
+    "stratified identity: mean_all = (27/30)(13.2963) + (3/30)(58.6667) = 17.8333",
+    "commercial volume share: 176 / 535 = 0.3290, against a count share of 3 / 30 = 0.1000",
+    "median budget error: 30 x 13.50 = 405, so the shortfall is 535 - 405 = 130 cubic metres (24.30 percent)",
+    "influence derivative: d(mean)/d(x_i) = 1 / 30 = 0.0333 for any single meter",
+    "threshold for a pooled mean of 18: largest shop x satisfies 464 + x = 540, so x = 76 cubic metres",
+    "house per capita rate: 359000 / (84 x 30) = 142.46 litres per resident per day",
+    "incorrect pooled per capita rate: 535000 / (84 x 30) = 212.30 litres per resident per day",
+    "Pearson median skewness: 3(mean - median) / s = 3(17.8333 - 13.50) / 14.7697 = 0.8802"
+  ],
+  "journal": "Dragonfly Journal of Mathematics",
+  "keywords": [
+    "mean and median",
+    "stratified reporting",
+    "household water consumption",
+    "robust statistics",
+    "frequency table",
+    "mixture distribution"
+  ],
+  "language": "en",
+  "orcid": "0009-0007-6299-2008",
+  "published_at": "2026-12-30T09:18:24Z",
+  "references": [
+    {
+      "authors": "von Hippel, Paul T.",
+      "database": "crossref",
+      "doi": "10.1080/10691898.2005.11910556",
+      "source": "Journal of Statistics Education",
+      "source_site": "https://doi.org/",
+      "title": "Mean, median, and skew: Correcting a textbook rule",
+      "url": "https://doi.org/10.1080/10691898.2005.11910556",
+      "year": 2005
+    },
+    {
+      "authors": "Fan, Liangxin; Liu, Guobin; Wang, Fei; Geissen, Violette; Ritsema, Coen J.",
+      "database": "crossref",
+      "doi": "10.1371/journal.pone.0071977",
+      "source": "PLOS ONE",
+      "source_site": "https://doi.org/",
+      "title": "Factors affecting domestic water consumption in rural households upon access to improved water supply: Insights from the Wei River Basin, China",
+      "url": "https://doi.org/10.1371/journal.pone.0071977",
+      "year": 2013
+    },
+    {
+      "authors": "Grafton, R. Quentin; Ward, Michael B.; To, Hang; Kompas, Tom",
+      "database": "crossref",
+      "doi": "10.1029/2010WR009685",
+      "source": "Water Resources Research",
+      "source_site": "https://doi.org/",
+      "title": "Determinants of residential water consumption: Evidence and analysis from a 10-country household survey",
+      "url": "https://doi.org/10.1029/2010WR009685",
+      "year": 2011
+    },
+    {
+      "authors": "Cominola, Andrea; Preiss, L.; Thyer, Mark; Maier, Holger R.; Prevos, Peter; Stewart, Rodney A.; Castelletti, Andrea",
+      "database": "crossref",
+      "doi": "10.1038/s41545-022-00208-8",
+      "source": "npj Clean Water",
+      "source_site": "https://doi.org/",
+      "title": "The determinants of household water consumption: A review and assessment framework for research and practice",
+      "url": "https://doi.org/10.1038/s41545-022-00208-8",
+      "year": 2023
+    },
+    {
+      "authors": "Huber, Peter J.",
+      "database": "crossref",
+      "doi": "10.1214/aoms/1177703732",
+      "source": "The Annals of Mathematical Statistics",
+      "source_site": "https://doi.org/",
+      "title": "Robust estimation of a location parameter",
+      "url": "https://doi.org/10.1214/aoms/1177703732",
+      "year": 1964
+    },
+    {
+      "authors": "Hampel, Frank R.",
+      "database": "crossref",
+      "doi": "10.1080/01621459.1974.10482962",
+      "source": "Journal of the American Statistical Association",
+      "source_site": "https://doi.org/",
+      "title": "The influence curve and its role in robust estimation",
+      "url": "https://doi.org/10.1080/01621459.1974.10482962",
+      "year": 1974
+    },
+    {
+      "authors": "Kim, Seong-Ju",
+      "database": "crossref",
+      "doi": "10.1214/aos/1176348783",
+      "source": "The Annals of Statistics",
+      "source_site": "https://doi.org/",
+      "title": "The metrically trimmed mean as a robust estimator of location",
+      "url": "https://doi.org/10.1214/aos/1176348783",
+      "year": 1992
+    },
+    {
+      "authors": "Leys, Christophe; Ley, Christophe; Klein, Olivier; Bernard, Philippe; Licata, Laurent",
+      "database": "crossref",
+      "doi": "10.1016/j.jesp.2013.03.013",
+      "source": "Journal of Experimental Social Psychology",
+      "source_site": "https://doi.org/",
+      "title": "Detecting outliers: Do not use standard deviation around the mean, use absolute deviation around the median",
+      "url": "https://doi.org/10.1016/j.jesp.2013.03.013",
+      "year": 2013
+    },
+    {
+      "authors": "Rousseeuw, Peter J.; Croux, Christophe",
+      "database": "crossref",
+      "doi": "10.1080/01621459.1993.10476408",
+      "source": "Journal of the American Statistical Association",
+      "source_site": "https://doi.org/",
+      "title": "Alternatives to the median absolute deviation",
+      "url": "https://doi.org/10.1080/01621459.1993.10476408",
+      "year": 1993
+    },
+    {
+      "authors": "Hyndman, Rob J.; Fan, Yanan",
+      "database": "crossref",
+      "doi": "10.1080/00031305.1996.10473566",
+      "source": "The American Statistician",
+      "source_site": "https://doi.org/",
+      "title": "Sample quantiles in statistical packages",
+      "url": "https://doi.org/10.1080/00031305.1996.10473566",
+      "year": 1996
+    },
+    {
+      "authors": "Doane, David P.; Seward, Lori E.",
+      "database": "crossref",
+      "doi": "10.1080/10691898.2011.11889611",
+      "source": "Journal of Statistics Education",
+      "source_site": "https://doi.org/",
+      "title": "Measuring skewness: A forgotten statistic?",
+      "url": "https://doi.org/10.1080/10691898.2011.11889611",
+      "year": 2011
+    },
+    {
+      "authors": "Cominola, Andrea; Nguyen, Khoi; Giuliani, Matteo; Stewart, Rodney A.; Maier, Holger R.; Castelletti, Andrea",
+      "database": "crossref",
+      "doi": "10.1029/2019WR024897",
+      "source": "Water Resources Research",
+      "source_site": "https://doi.org/",
+      "title": "Data mining to uncover heterogeneous water use behaviors from smart meter data",
+      "url": "https://doi.org/10.1029/2019WR024897",
+      "year": 2019
+    }
+  ],
+  "sections": [
+    {
+      "title": "Introduction",
+      "text": "A street can look thirsty or modest depending on one word in a report. If the word is average, most readers imagine a typical household. They picture a family turning on taps, washing clothes and cooking dinner. They do not picture a small laundry, a bakery and a snack bar sharing the same meter list. Yet a mixed street contains exactly that mixture. Houses and small shops may sit side by side on one water main. Their monthly bills may arrive in one spreadsheet with one column of consumption. A single mean computed over that column silently treats unlike users as alike. This article audits what that silence does to the story. It uses a declared invented composite scenario, not records from a real street.\n\nThe scenario contains thirty meters observed for one invented month. Twenty-seven meters serve houses, and three serve small shops. House consumption ranges from 6 to 22 cubic metres. Shop consumption is 48, 57 and 71 cubic metres. The eighty-four residents of the houses are also stated in the scenario. No resident count is assigned to the shops, because customers are not residents. That asymmetry is deliberate and central to the argument. A denominator that fits a house does not automatically fit a business. Likewise, a summary that fits total supply does not automatically describe a typical home. The audit separates those questions instead of forcing one number to answer all of them.\n\nThe headline result can be stated before any theory. The mean over all thirty meters is 17.83 cubic metres. The median over all thirty meters is 13.50 cubic metres. Twenty-two of the thirty meters lie below the mean. Every one of those twenty-two is a house. Only five houses lie above the street mean. A resident told that the average meter uses 17.83 cubic metres may therefore feel unusually frugal. In fact, that resident may be using more than the median house. The mean is not wrong as arithmetic. It is wrong as a portrait of typical domestic use. The distinction between a correct calculation and a correct interpretation is the subject here.\n\nTextbook rules about mean, median and skew are often taught too simply. Von Hippel showed that the familiar ordering of mean and median can fail in some distributions [1]. That warning matters because students may treat any mean above a median as proof of one shape. The present case is more elementary and more practical. The distribution is a mixture of two kinds of user. Its right tail is not a mysterious statistical accident. It has names, opening hours and commercial purposes. Calling the shops outliers and deleting them would hide real water demand. Calling them households would invent a typical family that does not exist. Stratification, rather than deletion or denial, is the honest response.\n\nWater research gives several reasons to expect household consumption to vary. Fan and colleagues found that family size and other household features were associated with per capita domestic use [2]. Larger households used more water in total, but less per person in that study [2]. Grafton and colleagues likewise modelled residential consumption with household characteristics and price variables [3]. A review of household water determinants classified family size among the readily observed influences [4]. None of those findings licenses mixing shops into a household average. They point in the opposite direction. The unit of analysis and its denominator must be declared before a summary is interpreted. A meter is an accounting unit, not automatically a family.\n\nThe contribution of this article is a stratified reporting audit for a mixed street. It computes the pooled mean, the pooled median and robust alternatives. It then recomputes every summary separately for houses and shops. It measures how much of the total comes from the three commercial meters. It tests sensitivity by removing, replacing and enlarging the largest shop. It also converts house consumption to litres per resident per day. Finally, it proposes a three-number reporting rule for community bulletins. The rule reports total demand, typical house use and commercial share together. Each number answers a named question, and none impersonates the others.\n\nThree questions organise the analysis. First, how far does the pooled mean drift from the typical house? Second, which robust summaries repair that drift, and what do they sacrifice? Third, when is the pooled mean nevertheless the right number to publish? The third question prevents a simplistic moral against means. A water utility planning supply needs the total, and the total is the mean multiplied by the count. Replacing the mean with the median for that purpose would understate demand badly. In the scenario, thirty times the median is only 405 cubic metres. The actual invented total is 535 cubic metres. The shortfall is 130 cubic metres, or 24.30 percent of the total. A median is a better portrait, but a worse budget.\n\nThe case also has a classroom purpose. Frequency tables and graphs are often introduced with tidy, homogeneous examples. A mixed street is less tidy and therefore more instructive. Students must decide what a row represents before they average a column. They must ask whether a large value is an error, a different population or a genuine extreme. Those decisions precede formulas in any responsible analysis. The arithmetic that follows is deliberately elementary. Sorting, counting, adding and dividing are enough to expose the problem. More advanced robust statistics then explain why some summaries resist the shops. The lesson is that statistical literacy begins with units, not with buttons in software."
+    },
+    {
+      "title": "Theoretical Background",
+      "text": "A mean is a balance point and a total in disguise. Multiplying a mean by the number of observations recovers the sum exactly. That identity makes the mean indispensable for budgets, supply and billing totals. It also makes the mean sensitive to every large observation. If one value rises by thirty units in a sample of thirty, the mean rises by one unit. The location of that rise, whether in a house or a shop, does not matter to the formula. Interpretation must supply what the formula cannot. Huber founded much of modern robust estimation by seeking estimators between the mean and the median [5]. His work addressed contaminated distributions, where most values follow one pattern and some do not [5]. A mixed street is a visible, labelled version of that contamination idea.\n\nThe median answers a different question from the mean. It is the middle value after sorting, so half the observations lie on each side. Enlarging the largest shop does not move the median at all. That resistance is valuable when the question concerns a typical meter. It is harmful when the question concerns how much water must be supplied. Hampel formalised this sensitivity through the influence curve of an estimator [6]. The influence curve asks how a small contamination at a point changes an estimate [6]. For the mean, influence grows without bound as the contaminating value grows. For the median, influence remains bounded. The street example turns that abstract contrast into three shopfronts.\n\nTrimmed and winsorised means sit between those extremes. A trimmed mean discards a stated fraction from each tail before averaging. A winsorised mean replaces tail values with the nearest retained values instead. Kim studied a metrically trimmed mean that removes observations far from the median [7]. Such estimators can retain more information than the median alone. They also require the analyst to state a trimming rule in advance. In a mixed street, trimming has a further interpretive cost. Discarding the three shops also discards three small houses at the lower tail. The resulting number may describe the centre well, but it describes no actual subpopulation. Robustness is not the same as stratification.\n\nDispersion needs the same care as location. The standard deviation is built from squared distances to the mean. Large shops therefore inflate both the centre and the spread used to judge them. Leys and colleagues warned against detecting outliers with the mean and standard deviation [8]. They recommended the median absolute deviation as a more robust dispersion measure [8]. Rousseeuw and Croux proposed further robust scale estimators with high breakdown points [9]. In the present audit, the interquartile range and median absolute deviation play that resistant role. They describe the spread of the middle houses without letting shops dominate. A shop can then be recognised as belonging to another group, rather than merely as a statistical nuisance.\n\nQuantiles themselves require a stated convention. Different software packages have historically used different definitions of sample quantiles [10]. Hyndman and Fan catalogued those definitions and their consequences [10]. With thirty observations, the choice can move a quartile by a fraction of a unit. That movement is small beside the gap between houses and shops. It still matters for reproducibility in a classroom or community report. This audit therefore declares a linear interpolation convention for quartiles. The median of an even count is the average of the two middle values. Any reader with the listed data can reproduce every reported quartile. Transparency about convention is part of the method, not a footnote to it.\n\nSkewness statistics summarise asymmetry, but they do not explain it. Doane and Seward reviewed several measures of skewness and their differing behaviour [11]. Moment skewness cubes deviations, so a few large shops dominate it. A quartile-based measure is more resistant, but also less sensitive to the tail. Von Hippel cautioned that mean and median ordering is not a universal skew test [1]. The audit therefore reports skewness as description, not as diagnosis. The diagnosis comes from the labels attached to the meters. Three values are large because businesses use water commercially. No skewness coefficient can discover that fact from numbers alone. Context is data, even when it is not numeric.\n\nMixture is the key theoretical idea. A pooled distribution formed from houses and shops need not resemble either component. Its mean is a weighted average of the component means. The weights are the proportions of meters in each group. With twenty-seven houses and three shops, the shop weight is only one tenth. Yet the shop mean is more than four times the house mean. A small weight multiplied by a large component mean still shifts the pooled result. Smart meter research similarly finds heterogeneous behaviour clusters among households [12]. Cominola and colleagues identified distinct end-use profiles rather than one uniform pattern [12]. Heterogeneity is therefore expected even before commercial users are added.\n\nPer capita conversion adds a second mixture problem. Dividing house consumption by residents yields a meaningful domestic intensity. Dividing pooled consumption by residents assigns shop water to people who did not use it at home. Fan and colleagues reported domestic use in litres per capita per day [2]. That denominator was tied to household members in their rural study [2]. Grafton and colleagues also modelled residential consumption at household level [3]. A shop has workers, customers, products and cleaning needs instead of residents. Its proper intensity denominator might be customers served or days open. Those quantities are not stated in the invented scenario. The audit therefore refuses to compute a shop per capita figure. Refusal, when a denominator is absent, is a statistical result in its own right.\n\nFrequency tables reveal what a single average conceals. Bins of five cubic metres show a compact house distribution from 6 to 22. They also show three isolated commercial values far to the right. Empty bins between 25 and 45 cubic metres are informative, not wasted space. That gap signals a change of population rather than a smooth tail. A histogram with a broken axis could hide the gap if drawn carelessly. A table preserves it in plain counts. The theoretical point is simple. Shape should be inspected before location is summarised. A centre without a shape invites the reader to imagine symmetry that is absent.\n\nFinally, influence should be distinguished from error. An influential value is one that changes a summary when altered. An erroneous value is one that misrecords the underlying quantity. The largest shop is influential but, within the scenario, perfectly valid. Deleting it would improve the portrait of houses and damage the account of demand. Robust statistics sometimes treats contamination as a problem to resist [5][6]. Community reporting must also treat legitimate large users as stakeholders to name. The audit therefore keeps every meter in the total. It changes the reporting structure, not the data. That choice separates statistical resistance from administrative erasure.\n\nStratification has an algebraic virtue that robust estimation alone does not. The pooled mean decomposes exactly into weighted component means, with weights equal to group shares. That decomposition lets a reader attribute the pooled value to its sources. In the scenario, houses contribute 11.97 cubic metres to the pooled mean. Shops contribute the remaining 5.87 cubic metres, despite their small count share. Those contributions are obtained by multiplying each stratum mean by its weight. They sum exactly to 17.83, so nothing is hidden in a residual. A trimmed mean offers no comparable attribution, because discarded values simply vanish. Attribution matters when a community must decide who should act. It converts an abstract distortion into an accountable decomposition [4][12]."
+    },
+    {
+      "title": "Approach",
+      "text": "The method is a deterministic audit of a declared invented composite scenario. The sample consists of thirty monthly meter readings in cubic metres. Twenty-seven readings represent houses and three represent small shops. House readings, sorted, are 6, 7, 8, 8, 9, 9 and 10. They continue with 10, 11, 11, 12, 12, 12, 13 and 13. The remaining houses read 14, 14, 15, 15, 16, 17 and 17. The largest houses read 18, 19, 20, 21 and 22 cubic metres. Shop readings are 48, 57 and 71 cubic metres. The houses contain eighty-four residents in total. No real street, family, business or utility record is described.\n\nThe first step computes pooled summaries over all thirty meters. These include the total, mean, median, quartiles and interquartile range. The audit also computes the sample standard deviation and median absolute deviation. Moment skewness and a Pearson median-based skewness coefficient are reported. A frequency table with five-unit bins displays the shape. The second step repeats the location and spread calculations within each stratum. Houses and shops are summarised separately, with their own counts and totals. The third step compares pooled and stratified results directly. Differences are reported in cubic metres and in percentages where a base is clear. Every percentage names its denominator in the surrounding sentence.\n\nThe selection of robust alternatives follows stated criteria. The median represents maximum resistance to the commercial tail. A trimmed mean discarding the three smallest and three largest values is also computed. That trimming fraction is ten percent at each end of thirty observations. A winsorised mean with the same tail count replaces extremes instead of deleting them. The geometric mean is included as a multiplicative centre for positive values. Each alternative is judged on three criteria. It should approach the typical house, retain a clear interpretation and avoid hiding total demand. No alternative is allowed to pass merely because it is robust. The review asks what question each number answers.\n\nQuantiles use linear interpolation between closest ranks, as declared in the background. This protocol follows the warning that quantile definitions must be specified [10]. The median absolute deviation is reported without a normal consistency multiplier. That choice keeps it in original cubic metre units for non-specialist readers. Outlier fences use the familiar one and a half interquartile range rule. Fences are treated as flags for inspection, not as deletion rules. This restraint follows the robust outlier literature rather than a mechanical cutoff [8][9]. A flagged shop remains in every total and in its own stratum. The analysis never replaces a valid commercial reading with a house value in the main results.\n\nSensitivity analysis then perturbs the largest shop in controlled ways. The first perturbation removes the 71 cubic metre shop entirely. The second replaces it with the house median of 13 cubic metres. The third asks how large it must become for the pooled mean to reach 18. That threshold is solved exactly from the total identity. A derivative calculation generalises the lesson. The derivative of the mean with respect to any single reading is one over thirty. The median derivative is zero while the perturbed shop remains in the upper tail. Comparing those derivatives shows why one expanding business can move a headline average. It also shows why the median can stay silent about real growth in demand.\n\nThe per capita analysis uses only the house stratum. House consumption is converted from cubic metres to litres. The total is divided by eighty-four residents and by thirty days. A deliberately incorrect pooled conversion is computed for contrast. That contrast assigns all shop water to the eighty-four residents. The percentage inflation from that error is then calculated. Determinant research supports tying per capita use to household composition [2][4]. The audit does not estimate a causal effect of family size. Individual household sizes are not paired with individual readings in the scenario. Only the aggregate resident count is stated, so only an aggregate rate is computed.\n\nTwo quality checks guard the arithmetic. First, stratum totals must add to the pooled total. House and shop totals are 359 and 176 cubic metres, summing to 535. Second, the pooled mean must equal the weighted average of stratum means. The weights are twenty-seven thirtieths and three thirtieths respectively. Both checks are exact before rounding. Reported means are rounded to two decimal places only at the reporting stage. Percentages are likewise computed from unrounded totals. A reader can verify the audit with sorting, addition and division alone. That hand-checkability is intentional for classroom and community use.\n\nThe analysis also decomposes the pooled mean into stratum contributions. Each stratum mean is multiplied by that stratum share of meters. House and shop contributions are then compared with their count shares. This step is included because a difference between pooled and house means can otherwise seem mysterious. Decomposition shows exactly how much of the pooled figure each group supplies. It also provides a third arithmetic check, since contributions must sum to the pooled mean. The protocol reports contributions to two decimal places from unrounded inputs. No causal interpretation is attached to the decomposition. It is an accounting identity, not evidence about why shops use more water. Determinant questions would require additional data on activity, appliances and opening hours [4]."
+    },
+    {
+      "title": "Development and Discussion",
+      "text": "The central result is a gap between portrait and total. The pooled total is 535 cubic metres across thirty meters. The pooled mean is therefore 17.83 cubic metres per meter. The pooled median is 13.50 cubic metres. The mean exceeds the median by 4.33 cubic metres, or 32.10 percent of the median. Twenty-two meters, all houses, fall below the pooled mean. That is 73.33 percent of all meters on the street. A summary that most houses fall below cannot be called typical without qualification. The evidence shows that the word average, unaccompanied, does the misleading. The arithmetic itself is exact and easily checked.\n\nStratification explains the gap immediately. Houses total 359 cubic metres, with a mean of 13.30 and a median of 13.00. Shops total 176 cubic metres, with a mean of 58.67 and a median of 57.00. The shop mean is 4.41 times the house mean. Shops are only 10.00 percent of meters, yet they use 32.90 percent of the water. That contrast between count share and volume share is the audit in one line. A pooled mean blends a numerous modest group with a small intensive group. The blend is correct for total demand per meter. It is not a description of either group. Reporting the two strata restores both facts at once.\n\nThe house distribution itself is comparatively compact. House quartiles are 10.00 and 16.50 cubic metres, giving an interquartile range of 6.50. The house median absolute deviation is 3.00 cubic metres. The house sample standard deviation is 4.38 cubic metres. House moment skewness is 0.32, indicating only mild right asymmetry. No house crosses the upper fence of 26.25 cubic metres. Within the domestic stratum, mean and median nearly agree. Their difference is only 0.30 cubic metres. The familiar debate about mean versus median is therefore minor for houses alone. It becomes major only after commercial meters enter the pool. Mixture, not domestic behaviour, creates the headline distortion.\n\nPooled spread statistics are far less calm. Pooled quartiles are 10.25 and 17.75, so the interquartile range is 7.50. The pooled median absolute deviation is 3.50 cubic metres. Those resistant measures remain close to their house counterparts. By contrast, the pooled sample standard deviation jumps to 14.77 cubic metres. It is more than three times the house standard deviation. Pooled moment skewness reaches 2.63, driven by cubed shop deviations. The Pearson coefficient using mean, median and standard deviation is 0.88. These findings demonstrate why resistant spread should accompany a median. They also confirm the warning against judging outliers with a shop-inflated standard deviation [8].\n\nThe frequency table makes the mixture visible without any formula. Six meters fall from 5 to below 10 cubic metres. Eleven fall from 10 to below 15, and seven from 15 to below 20. Three houses fall from 20 to below 25. No meter at all falls from 25 to below 45. Then single shops appear in the bins beginning at 45, 55 and 70. The empty interval is the signature of two populations. A smooth right tail would fill the middle bins gradually. Instead, the table shows a domestic cluster and a commercial archipelago. Any graph of the scenario should preserve that empty space. Cropping it away would manufacture continuity where none exists.\n\nRobust alternatives move the centre toward the houses, as expected. The pooled median is 13.50 cubic metres. The ten percent trimmed mean, dropping three values at each end, is 14.08. The corresponding winsorised mean is 14.27 cubic metres. The geometric mean is 14.66 cubic metres. All four lie well below the pooled mean of 17.83. The trimmed mean is especially close to the house mean of 13.30. Yet it achieves that closeness by discarding the three shops and three smallest houses. Its interpretation is the centre of the middle twenty-four meters. That is a defensible statistical object, but a confusing community headline. Robust estimators resist contamination; they do not name it [5][7].\n\nSensitivity analysis shows how one business can steer the pooled mean. Removing the largest shop leaves twenty-nine meters totalling 464 cubic metres. The mean falls to exactly 16.00, while the median falls only to 13.00. Replacing that shop with the house median gives a total of 477. The mean becomes 15.90 and the median becomes 13.00. Neither perturbation is proposed as a correction to real data. Both are diagnostics showing influence, in the spirit of the influence curve [6]. A single meter changes the pooled mean by almost two cubic metres. It changes the median by only half a cubic metre. Influence is therefore concentrated exactly where commercial activity sits.\n\nThe threshold calculation sharpens that point. With all other readings fixed, the largest shop would need to reach 76 cubic metres. At that value, the pooled total would be 540 and the mean exactly 18.00. The current value of 71 is only five cubic metres short. A modest expansion of one business could thus push a headline average across a round number. No house need change its behaviour at all. Conversely, a shop closure could make the street appear suddenly more frugal. Residents might be praised for savings they never made. The derivative explains the mechanism in one fraction. Each extra cubic metre at any meter adds one thirtieth to the mean. The median does not respond while that meter stays in the upper tail.\n\nPer capita conversion shows a second, quieter distortion. Houses use 359,000 litres in the invented month. Divided by eighty-four residents and thirty days, that is 142.46 litres per resident per day. If pooled consumption were wrongly assigned to residents, the figure would be 212.30. The inflation is 69.84 litres, or 49.03 percent above the house rate. That error could trigger alarm about domestic waste. It could also misdirect a conservation campaign toward families. The shops, which actually use the extra water, would escape attention. Determinant studies tie per capita rates to household composition for good reason [2][4]. A denominator is a claim about who used the water. Getting it wrong redistributes blame.\n\nNone of this makes the pooled mean useless. For supply planning, the total of 535 cubic metres is the governing fact. The pooled mean recovers that total when multiplied by thirty. The median does not, understating the total by 130 cubic metres. A utility that budgeted from the median would plan for only 405 cubic metres. That is a shortfall of 24.30 percent. Robustness has a price when the tail is real demand. Huber sought estimators between mean and median for contaminated settings [5]. The present audit reaches a reporting conclusion rather than an estimator conclusion. Publish the mean for demand, the median for typicality and the shares for accountability. Do not ask one estimator to perform all three jobs.\n\nA three-number rule follows from the analysis. First, report total demand and the pooled mean per meter, labelled as such. Second, report the house median with its interquartile range. Third, report the commercial count share and volume share side by side. In the scenario, those shares are 10.00 percent of meters and 32.90 percent of volume. A per capita house rate may be added when resident counts are known. Each number should carry its unit and its population in the same sentence. This rule operationalises the heterogeneity found in smart meter research [12]. It also respects the determinant framework, where family size is observable and relevant [4]. A bulletin following the rule fits in one short paragraph. Brevity is no excuse for blending unlike users.\n\nObjections deserve direct answers. One objection says that shops are only three meters, so they cannot matter much. The volume share of 32.90 percent refutes that intuition. Another objection says that the median solves the problem completely. The supply shortfall of 24.30 percent refutes that simplification. A third objection says that trimming is more scientific than naming shops. Trimming discards small houses along with shops and explains neither. A fourth objection says that residents understand average loosely anyway. That looseness is precisely how a correct mean becomes a false portrait. Each objection protects a single-number habit. The audit replaces that habit with labelled numbers.\n\nThe classroom lesson is equally concrete. Students can sort the thirty readings and find the median by hand. They can add the strata and verify the pooled total. They can draw the frequency table and see the empty bins. They can then debate which summary a mayor, a utility and a resident each need. That debate teaches that statistical choice follows the question. It also teaches that a large value is not automatically an error. Context, supplied by the shop labels, changes the correct treatment. Von Hippel warned against mechanical mean and median rules [1]. This scenario gives that warning a street address, without describing any real street. The numbers are invented, but the reporting failure they expose is familiar.\n\nLimitations must be stated plainly. The scenario is invented, so its levels estimate nothing about any real place. One month cannot show seasonality, leaks, holidays or business cycles. Household size is known only in aggregate, so no household-level rate is computed. Shop intensity denominators, such as customers served, are absent by design. The audit also treats each meter as one observation within its stratum. A building with several flats behind one meter would need further stratification. Those limits do not weaken the arithmetic lesson. They mark where a real investigation would need more data. Honest reporting begins by declaring what a summary cannot support.\n\nThe decomposition result deserves its own emphasis. Houses contribute 11.97 of the 17.83 cubic metres in the pooled mean. Shops contribute 5.87 cubic metres, almost exactly one third of the pooled figure. That contribution share matches the commercial volume share of 32.90 percent. It must match, because the decomposition is an identity rather than an estimate. The value of stating it is rhetorical as much as mathematical. A reader can see that one third of the so-called average house is actually shop water. No resident showers, cooks or launders that third at home. The finding shows why labelling the pooled mean per meter is necessary but not sufficient. Even a correctly labelled pooled mean invites a domestic reading. The decomposition blocks that reading with arithmetic.\n\nA further check compares the pooled median with the house median. They differ by only half a cubic metre, 13.50 against 13.00. That closeness can create false comfort about pooled reporting. The median survives because shops occupy only the top three ranks. If commercial meters grew to half the street, the pooled median would migrate upward. Resistance is therefore conditional on the contaminating share staying below one half. Robust theory describes that limit through the breakdown point [6][9]. A growing commercial street could cross it gradually, one converted house at a time. Stratified reporting has no such cliff edge. It remains valid at any mixture proportion, because each group keeps its own summary. That durability is a practical argument for stratification over mere robustness.\n\nThe same reasoning applies to the interquartile range. Pooled quartiles stay close to house quartiles while shops remain a small minority. The upper quartile, however, already rises from 16.50 to 17.75 after pooling. That shift signals the tail beginning to enter the middle half of the distribution. With more shops, the upper quartile would eventually describe commercial rather than domestic use. A reader tracking only pooled quartiles might misread that migration as houses using more. Stratified quartiles prevent the misreading at its source. They also preserve the house spread needed for fair conservation comparisons. A house at 20 cubic metres is high among houses, though far below every shop. Only the domestic stratum can support that judgement fairly."
+    },
+    {
+      "title": "Conclusion",
+      "text": "The invented street uses 535 cubic metres of water in one month. Its pooled mean is 17.83 cubic metres per meter, but its median is 13.50. Houses average 13.30 cubic metres, while three shops average 58.67. Shops are 10.00 percent of meters and 32.90 percent of volume. Those four facts together tell the truth that no single average can. They confirm the robust statistics warning that large values steer means [5][6]. They also confirm that medians must not be used as budgets. A median-based total would miss 130 cubic metres of real demand.\n\nThe novel framework proposed here is a three-number reporting rule. Report total demand with the pooled mean, labelled per meter. Report the house median with its interquartile range, labelled as typical domestic use. Report commercial count share beside commercial volume share. Add a per capita house rate only when residents are counted. That contribution is simple enough for a classroom, a residents association or a utility bulletin. It preserves the mean where the mean is right. It refuses only the silent blending of houses and shops.\n\nA street is not a household, and a meter is not a family. Once those units are named, the statistics become straightforward. Sort, stratify, and let each number answer its own question. The average then stops impersonating a neighbour. It returns to its proper job of accounting for total demand. Typical use, commercial share and per capita intensity stand beside it, each honestly labelled. That is the whole audit, and it fits on one page of a community noticeboard.\n\nThe rule also scales beyond this invented street. Any mixed list of meters, bills, classrooms or clinics can be audited the same way. Sort the values, inspect the frequency table, and name the subpopulations before averaging. Where labels exist, stratification should precede robust estimation. Where labels do not exist, resistant summaries and influence diagnostics become more important [6][8]. Either way, the population behind every number should be printed beside it. That single habit would prevent most average-based misunderstandings in community reporting."
+    }
+  ],
+  "slug": "street-water-mean-median-shops-stratified-reporting-audit-mathematics",
+  "tables": [
+    {
+      "caption": "Declared invented monthly water consumption by stratum, in cubic metres per meter.",
+      "rows": [
+        [
+          "Stratum",
+          "Meters",
+          "Total",
+          "Mean",
+          "Median",
+          "Q1",
+          "Q3",
+          "IQR",
+          "MAD"
+        ],
+        [
+          "Houses",
+          "27",
+          "359",
+          "13.30",
+          "13.00",
+          "10.00",
+          "16.50",
+          "6.50",
+          "3.00"
+        ],
+        [
+          "Small shops",
+          "3",
+          "176",
+          "58.67",
+          "57.00",
+          "52.50",
+          "64.00",
+          "11.50",
+          "9.00"
+        ],
+        [
+          "Pooled street",
+          "30",
+          "535",
+          "17.83",
+          "13.50",
+          "10.25",
+          "17.75",
+          "7.50",
+          "3.50"
+        ],
+        [
+          "Share: shops",
+          "10.00% of meters",
+          "32.90% of volume",
+          "4.41 x house mean",
+          "-",
+          "-",
+          "-",
+          "-",
+          "-"
+        ]
+      ],
+      "source": "Declared invented composite scenario stated in this article; exact recomputation from the stated values."
+    },
+    {
+      "caption": "Frequency table of the declared invented readings in five cubic metre bins.",
+      "rows": [
+        [
+          "Bin (cubic metres)",
+          "Houses",
+          "Shops",
+          "All meters"
+        ],
+        [
+          "5 to below 10",
+          "6",
+          "0",
+          "6"
+        ],
+        [
+          "10 to below 15",
+          "11",
+          "0",
+          "11"
+        ],
+        [
+          "15 to below 20",
+          "7",
+          "0",
+          "7"
+        ],
+        [
+          "20 to below 25",
+          "3",
+          "0",
+          "3"
+        ],
+        [
+          "25 to below 45",
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "45 to below 50",
+          "0",
+          "1",
+          "1"
+        ],
+        [
+          "55 to below 60",
+          "0",
+          "1",
+          "1"
+        ],
+        [
+          "70 to below 75",
+          "0",
+          "1",
+          "1"
+        ]
+      ],
+      "source": "Declared invented composite scenario stated in this article; counts recomputed from the listed readings."
+    },
+    {
+      "caption": "Robust alternatives, sensitivity perturbations and per capita conversions.",
+      "rows": [
+        [
+          "Quantity",
+          "Value",
+          "Interpretation"
+        ],
+        [
+          "Pooled median",
+          "13.50",
+          "typical meter, resistant to shops"
+        ],
+        [
+          "Trimmed mean (drop 3 each end)",
+          "14.08",
+          "centre of middle 24 meters"
+        ],
+        [
+          "Winsorised mean (3 each end)",
+          "14.27",
+          "extremes replaced, not deleted"
+        ],
+        [
+          "Geometric mean, pooled",
+          "14.66",
+          "multiplicative centre"
+        ],
+        [
+          "Mean without largest shop (n=29)",
+          "16.00",
+          "influence diagnostic only"
+        ],
+        [
+          "Mean with largest shop set to 13",
+          "15.90",
+          "influence diagnostic only"
+        ],
+        [
+          "Largest shop needed for mean 18",
+          "76",
+          "threshold, other readings fixed"
+        ],
+        [
+          "House rate per resident per day",
+          "142.46 litres",
+          "359000 / (84 x 30)"
+        ],
+        [
+          "Incorrect pooled rate per resident",
+          "212.30 litres",
+          "shop water assigned to residents"
+        ]
+      ],
+      "source": "Declared invented composite scenario stated in this article; exact recomputation stated in the text."
+    }
+  ],
+  "title": "Ten Percent of Meters, a Third of the Water: Mean, Median and Stratified Reporting on a Mixed Street"
+}
