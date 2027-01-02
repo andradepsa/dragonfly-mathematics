@@ -1,0 +1,387 @@
+{
+  "abstract": "The objective of this article is to audit the dipstick of a horizontal cylindrical rainwater cistern at a rural school, where equally spaced depth marks are read as if volume grew in direct proportion to depth. The method derives the circular-segment volume for a declared invented composite tank of radius 0.80 metres and length 3.00 metres, compares the true calibration curve with the linear rule at every depth, inverts the curve for equal-volume marks and for reserve thresholds, and tests reading, tilt, radius and length errors against the derivative of volume with respect to depth. The result is that the linear rule overstates the contents by up to 348 litres in the lower half of the tank: at a depth of 0.40 metres it announces 1,508 litres where the segment contains 1,179 litres, and the mark believed to protect seven days of declared demand in fact protects only 5.13 days. Above the centre line the same rule understates the contents by the same amounts and hides overflow headroom. The conclusion is that a horizontal cistern needs a calibration table or unequal marks computed from the segment formula, with dead storage below the outlet and headspace above the overflow removed before any day of reserve is promised.",
+  "article_type": "theoretical",
+  "author": "Paulo Sérgio de Andrade",
+  "bncc": "EM13MAT201",
+  "classification": [
+    "Mathematics"
+  ],
+  "declarations": {
+    "ai_use": "AI assistance was used in drafting and checking this article; the author reviewed the content and takes responsibility for it.",
+    "author_contributions": "The author conceived the analysis, performed all calculations, wrote the article and approved the final version.",
+    "conflict_of_interest": "The author declares no conflict of interest.",
+    "data_availability": "All composite inputs, tables, equations and recomputations are stated in full in the article; cited sources are publicly available.",
+    "ethics": "No human participants, animals or personal data were involved; the school, cistern, roof, demand and readings are a declared invented composite teaching scenario created for this analysis, and no real institution or product is described or accused of any error.",
+    "funding": "No external funding was received for this article.",
+    "license": "This article is published under the CC BY 4.0 license."
+  },
+  "discipline": "Mathematics",
+  "equations": [
+    "segment volume: V(h) = L [R^2 arccos((R-h)/R) - (R-h) sqrt(2Rh - h^2)], with R = 0.80 m, L = 3.00 m, h depth from the bottom in metres, V converted to litres",
+    "full capacity: V(1.60) = pi x 0.80^2 x 3.00 = 6.0319 m^3 = 6031.9 litres; centre line V(0.80) = 3015.9 litres",
+    "dead storage V(0.10) = 157.0 litres; overflow volume V(1.50) = 5874.9 litres; usable capacity = 5874.9 - 157.0 = 5717.9 litres",
+    "slope: dV/dh = L x 2 sqrt(2Rh - h^2); at h = 0.80 m this is 48.0 litres per centimetre, at h = 0.40 m it is 41.6 litres per centimetre, at h = 0.10 m it is 23.2 litres per centimetre",
+    "linear rule: Vlin(h) = 6031.9 x h/1.60; at h = 0.40 m, Vlin = 1508.0 litres against true V = 1179.2 litres, an overstatement of 328.7 litres; maximum overstatement 348.0 litres near h = 0.30 m",
+    "reserve thresholds at 180 litres per day: 7 days = 1260 usable litres at h = 0.456 m; 14 days = 2520 litres at h = 0.729 m; 21 days = 3780 litres at h = 0.994 m; 28 days = 5040 litres at h = 1.286 m",
+    "roof capture: 120 m^2 x 0.010 m x 0.85 = 1.02 m^3 = 1020 litres; depth rise 29.9 cm from h = 0.10 m, 22.9 cm from h = 0.40 m, 21.5 cm from h = 0.80 m, 29.9 cm from h = 1.20 m",
+    "symmetry check: V(0.80 + x) + V(0.80 - x) = 6031.9 litres for every x between 0 and 0.80 m"
+  ],
+  "journal": "Dragonfly Journal of Mathematics",
+  "keywords": [
+    "horizontal cistern",
+    "dipstick calibration",
+    "circular segment",
+    "rainwater harvesting",
+    "usable volume",
+    "measurement uncertainty"
+  ],
+  "language": "en",
+  "orcid": "0009-0007-6299-2008",
+  "published_at": "2026-12-30T01:37:10Z",
+  "references": [
+    {
+      "authors": "Brasil. Ministério da Educação",
+      "database": "mec",
+      "source": "Ministério da Educação",
+      "source_site": "https://www.gov.br/mec/",
+      "title": "Base Nacional Comum Curricular",
+      "url": "https://www.gov.br/mec/",
+      "year": 2018
+    },
+    {
+      "authors": "Sousa Filho, J. F. de; Araújo, W. A. de; Sebastião, M.; Fonseca, A.; Tourinho, R.; Pimenta, D.; Santos, G.; Emanuel, L.; Andrade, R. F. S.; Casais, G.; Paixão, G.; Ferreira, A.; Coelho, R.; Ichihara, M. Y.; Pescarini, J.; Guimarães, J. M. N.; Costa, P. V. da; Silveira, I.; Silva, R.; Ribeiro, R.; Barreto, M. L.",
+      "database": "europe pmc",
+      "doi": "10.5334/aogh.4754",
+      "source": "Annals of Global Health",
+      "source_site": "https://www.ebi.ac.uk/europepmc/",
+      "title": "Water, Health, and Social Technologies: One Million Cisterns Programme Case Study",
+      "url": "https://doi.org/10.5334/aogh.4754",
+      "year": 2025
+    },
+    {
+      "authors": "Prieto-Jiménez, D.; Oviedo-Ocaña, E. R.; Gómez-Isidro, S.; Domínguez, I. C.",
+      "database": "europe pmc",
+      "doi": "10.1007/s11356-024-33734-8",
+      "source": "Environmental Science and Pollution Research",
+      "source_site": "https://www.ebi.ac.uk/europepmc/",
+      "title": "A multicriteria decision analysis for selecting rainwater harvesting systems in rural areas: a tool for developing countries",
+      "url": "https://doi.org/10.1007/s11356-024-33734-8",
+      "year": 2024
+    },
+    {
+      "authors": "Istchuk, R. N.; Ghisi, E.",
+      "database": "europe pmc",
+      "doi": "10.1016/j.jenvman.2022.116163",
+      "source": "Journal of Environmental Management",
+      "source_site": "https://www.ebi.ac.uk/europepmc/",
+      "title": "Influence of rainfall time series indicators on the performance of residential rainwater harvesting systems",
+      "url": "https://doi.org/10.1016/j.jenvman.2022.116163",
+      "year": 2022
+    },
+    {
+      "authors": "Carollo, M.; Butera, I.; Revelli, R.",
+      "database": "europe pmc",
+      "doi": "10.1371/journal.pone.0278107",
+      "source": "PLOS ONE",
+      "source_site": "https://www.ebi.ac.uk/europepmc/",
+      "title": "Water savings and urban storm water management: Evaluation of the potentiality of rainwater harvesting systems from the building to the city scale",
+      "url": "https://doi.org/10.1371/journal.pone.0278107",
+      "year": 2022
+    },
+    {
+      "authors": "Kim, J. E.; Teh, E. X.; Humphrey, D.; Hofman, J.",
+      "database": "europe pmc",
+      "doi": "10.1016/j.jenvman.2020.111847",
+      "source": "Journal of Environmental Management",
+      "source_site": "https://www.ebi.ac.uk/europepmc/",
+      "title": "Optimal storage sizing for indoor arena rainwater harvesting: Hydraulic simulation and economic assessment",
+      "url": "https://doi.org/10.1016/j.jenvman.2020.111847",
+      "year": 2021
+    },
+    {
+      "authors": "Yong, W.; Jiamin, L.; Yizai, L.",
+      "database": "iop publishing",
+      "doi": "10.1088/1742-6596/1965/1/012131",
+      "source": "Journal of Physics: Conference Series",
+      "source_site": "https://iopscience.iop.org/",
+      "title": "Analysis of Abnormal Tank Volume Curve in Calibration Process of Horizontal Metal Tank Volume Comparison Method",
+      "url": "https://doi.org/10.1088/1742-6596/1965/1/012131",
+      "year": 2021
+    },
+    {
+      "authors": "Nikolin, N.",
+      "database": "springer",
+      "doi": "10.1007/BF00976320",
+      "source": "Measurement Techniques",
+      "source_site": "https://link.springer.com/",
+      "title": "A technique of typical calibration tables for horizontal cylindrical tanks",
+      "url": "https://doi.org/10.1007/BF00976320",
+      "year": 1960
+    },
+    {
+      "authors": "Lessig, E.",
+      "database": "springer",
+      "doi": "10.1007/BF00974246",
+      "source": "Measurement Techniques",
+      "source_site": "https://link.springer.com/",
+      "title": "Calibration in centimeter steps of horizontal tanks with cylindrical bottoms",
+      "url": "https://doi.org/10.1007/BF00974246",
+      "year": 1959
+    },
+    {
+      "authors": "Joint Committee for Guides in Metrology",
+      "database": "bipm",
+      "doi": "10.59161/JCGM100-2008E2",
+      "source": "Bureau International des Poids et Mesures",
+      "source_site": "https://www.bipm.org/",
+      "title": "Evaluation of measurement data - Guide to the expression of uncertainty in measurement",
+      "url": "https://www.bipm.org/documents/20126/2071204/JCGM_100_2008_E.pdf",
+      "year": 2008
+    },
+    {
+      "authors": "Zhu, Q.",
+      "database": "springer",
+      "doi": "10.1007/978-981-287-964-6_3",
+      "source": "Rainwater Harvesting for Agriculture and Water Supply",
+      "source_site": "https://link.springer.com/",
+      "title": "Structural Design of the Rainwater Harvesting System",
+      "url": "https://doi.org/10.1007/978-981-287-964-6_3",
+      "year": 2015
+    },
+    {
+      "authors": "Ndiritu, J.",
+      "database": "wiley",
+      "doi": "10.1002/9781119478911.ch26",
+      "source": "Handbook of Water Harvesting and Conservation",
+      "source_site": "https://onlinelibrary.wiley.com/",
+      "title": "Rainwater Harvesting Storage-Yield-Reliability Relationships",
+      "url": "https://doi.org/10.1002/9781119478911.ch26",
+      "year": 2021
+    }
+  ],
+  "sections": [
+    {
+      "title": "Introduction",
+      "text": "A caretaker lowers a wooden rod into the inspection opening of a school cistern, pulls it out, and reads the wet line against marks painted every 20 centimetres. The tank lies on its side, as many prefabricated tanks do, and the rod reaches 1.60 metres from the lowest inside point to the highest. Because the painted marks divide that depth into eight equal bands, the notebook beside the tank divides the capacity into eight equal volumes as well. At the second mark, 0.40 metres of water, the notebook credits the school with one quarter of the tank. The credit is false, and it is false in the dangerous direction: the bottom of a horizontal cylinder is narrow, so the first bands of depth hold much less water than the bands near the centre. A quarter of the depth is not a quarter of the volume, and a school that plans flushing, cleaning and garden watering from the painted marks will believe it has water that is not there.\n\nThe scenario examined here is a declared invented composite, built for measurement teaching and not a report about any real school. Its numbers are chosen to be ordinary rather than extreme. The cistern is a horizontal circular cylinder with internal radius 0.80 metres and internal length 3.00 metres, flat ends, an outlet whose centre sits 0.10 metres above the bottom, and an overflow at 1.50 metres. Its full geometric capacity is 6,031.9 litres. The roof that feeds it has a projected area of 120 square metres. The declared non-potable demand is 180 litres per school day, a figure that bundles toilet flushing, floor washing and a small garden into one auditable number. Nothing in the argument depends on these being the dimensions of a particular product; they are stated so that every litre in the article can be recomputed by the reader, and so that the size of the linear error can be judged in days of school operation rather than in abstract percentages.\n\nThis is precisely the kind of community measurement problem that the Brazilian national curriculum places in secondary mathematics: proposing or joining actions that answer a local need through measurements and calculations of perimeter, area, volume, capacity or mass [1]. A cistern is a capacity problem before it is a plumbing problem, because the decisions taken from it, whether to ration water, whether to order a water truck, whether the garden can be watered during a dry spell, all consume the number that the rod appears to give. Rainwater storage in Brazil also carries a social weight that a purely geometric treatment should not erase. The One Million Cisterns Programme has been studied as a social technology linking water, health and territory in the semi-arid region [2], and rural rainwater systems elsewhere are selected under multicriteria constraints in which storage is only one criterion among cost, quality and maintenance [3]. A calibration error of a few hundred litres does not overturn those larger questions, but it quietly corrupts every local answer given in their name.\n\nThe research on rainwater harvesting usually asks how large a tank should be, given rainfall series, demand patterns and a target reliability [4][5][6]. Those sizing studies assume that the volume inside the tank is known, or at least that the simulated volume and the stored volume are the same quantity. In the field, the stored volume is known only through an instrument, and for a horizontal tank the cheapest instrument is a rod. Tank calibration has its own older technical literature, concerned with converting a measured level in a horizontal cylindrical vessel into a volume by tables rather than by proportion [7][8][9]. The gap this article fills is the meeting point of the two literatures at school scale: what happens to reserve decisions, the output that sizing research ultimately cares about, when the level-to-volume conversion is replaced by the linear rule that painted marks invite?\n\nThree questions organise the audit. First, how large is the linear error as a function of depth, and where is it worst? Second, what do correct marks look like if the school wants equal volumes, or wants marks that mean a stated number of days of reserve? Third, how do the ordinary imperfections of a rod reading, a slightly tilted tank, a radius measured from a catalogue rather than from the inside wall, compare in size with the calibration error itself? The third question matters because it prevents a familiar overcorrection: there is no point engraving a calibration table to the nearest litre if the rod is read to the nearest centimetre in a tank that is not level. Measurement uncertainty has a disciplined vocabulary for exactly this comparison [10], and the article uses it to rank the errors instead of merely listing them.\n\nIt is worth stating plainly what kind of error this is, because the remedy depends on the diagnosis. The proportional rod is not imprecise in the way a worn scale is imprecise, scattering readings around the truth. It is biased, returning the same wrong volume every time the same depth is read, and the bias has a sign that flips at the centre line. Repetition cannot cure it, care cannot cure it, and a more expensive rod with finer graduations cannot cure it, because the fault lies in the conversion, not in the observation. Only a different conversion cures it. That is why the article insists on the word audit: the object under examination is a rule that a community trusts, and the examination consists of recomputing what the rule claims against what the geometry contains.\n\nThe answer, stated in advance, is that the linear rule is the largest error in the system by a wide margin, that it is biased rather than random, and that it changes sign at the centre line. Below half depth it invents water, up to 348 litres of it near a depth of 0.30 metres. Above half depth it hides water by the same amounts, which sounds safe until the question becomes how much rain the tank can still accept before the overflow runs. The correct calibration is not difficult: one circular-segment formula, evaluated once, printed as a table and painted as unequal marks. What the mathematics adds is the proof that the unequal spacing is not a defect of the rod but the shape of the tank made visible."
+    },
+    {
+      "title": "Theoretical Background",
+      "text": "The geometry is elementary and worth deriving rather than quoting, because the derivation shows where each term of the formula earns its place. Consider the circular cross-section of the tank, radius R, and water standing at depth h measured from the lowest point. The water surface is a horizontal chord of the circle. The cross-section of the water is a circular segment: the region bounded below by the arc and above by the chord. Its area can be computed as a sector minus or plus a triangle, depending on whether the surface lies below or above the centre. A single expression covers both cases. Writing d = R - h for the signed distance from the centre to the surface, positive when the surface is below the centre, the segment area is A(h) = R squared times arccos(d/R) minus d times the square root of (R squared minus d squared). The first term is the sector swept by the two radii to the ends of the chord; the second term is the triangular correction that removes the part of the sector above the water when d is positive and adds the corresponding part when d is negative. Substituting d = R - h gives A(h) = R squared arccos((R-h)/R) - (R-h) sqrt(2Rh - h squared), valid for h between 0 and 2R. The volume is V(h) = L A(h) for a cylinder of length L with flat ends, because every cross-section along the axis is the same segment.\n\nThree checks discipline the formula before any number is trusted. At h = 0, arccos(1) = 0 and the square root vanishes, so the volume is zero. At h = R, arccos(0) = pi/2 and the correction term vanishes with (R-h), so the area is half the circle and the volume is half the capacity, as symmetry demands. At h = 2R, arccos(-1) = pi and the square root again vanishes, giving the full circle. A fourth check is symmetry: V(R + x) + V(R - x) = V(2R) for any x, because the empty segment above a surface at height R + x is congruent to the filled segment below a surface at height R - x. This symmetry will later explain why the linear error above the centre is the mirror image of the error below it, and it gives the school a free audit of any printed table: pairs of entries equidistant from the centre line must add to the full capacity.\n\nThe derivative of the volume carries the physical intuition that the painted marks lack. Differentiating, dV/dh = L times 2 sqrt(2Rh - h squared), which is the length of the tank multiplied by the width of the water surface. That is exactly what it should be: raising the surface by a small amount dh adds a slab whose base is the rectangle formed by the tank length and the chord width. At the centre line the chord is the diameter, 1.60 metres, and each additional centimetre of depth adds 3.00 times 1.60 times 0.01 cubic metres, or 48.0 litres. Near the bottom and near the top the chord shrinks towards zero and a centimetre of depth adds almost nothing. The calibration curve is therefore S-shaped, steep in the middle and flat at both ends, and any straight line drawn from empty to full must cut across it, lying above the curve in the lower half and below it in the upper half. The linear rule is not an approximation that happens to be inaccurate for this tank; for any horizontal cylinder it is structurally incapable of following the curve, and its error is largest not at the extremes, where both rules agree, but in the shoulder regions around one fifth and four fifths of the depth.\n\nThis geometry sits inside a wider design literature that the school scenario simplifies but should not contradict. Structural design of rainwater harvesting systems treats the tank as one component among catchment, conveyance, filtration and overflow [11], and storage-yield-reliability relationships formalise the trade-off between tank size, demand met and the probability of running dry [12]. Performance studies driven by rainfall time series show that the same tank can perform very differently under different rainfall indicator regimes [4], and evaluations from building to city scale show water savings depending on the match between roof, tank and demand [5]. Optimal sizing work for a single large roof combines hydraulic simulation with economic assessment [6]. None of these approaches is challenged here. The claim is narrower and, for a caretaker, more urgent: whatever size the tank ought to be, the number read from it must be the segment volume, or every reliability statement computed upstream is silently re-based on a fictitious inventory.\n\nThe calibration literature makes the same point from the instrument side. Horizontal metal tanks in industry are calibrated by volume comparison methods, and abnormal volume curves during calibration are treated as a fault to be diagnosed, not as a nuisance to be averaged [7]. Older work on calibration tables for horizontal cylindrical tanks [8] and on centimetre-step calibration of horizontal tanks [9] exists precisely because the level-to-volume relation is nonlinear and because custody, taxation or safety decisions were taken from the table. A school cistern transfers no custody and pays no tax, but it does decide whether children can flush toilets next week. The standard of care scales with the decision, not with the price of the liquid, and a printed segment table is the school-scale descendant of the industrial calibration table.\n\nTwo definitions complete the theoretical frame. Dead storage is the volume below the outlet, here the segment under h = 0.10 metres, which cannot leave by gravity and must be subtracted before any usable volume is quoted. Headspace is the volume above the overflow, here the segment above h = 1.50 metres, which cannot be counted as storage because incoming rain leaves by the overflow once the surface reaches it. By the symmetry noted above, dead storage and headspace in this scenario are equal, 157.0 litres each, since the outlet and the overflow sit symmetrically at 0.10 metres from the bottom and the top. Usable capacity is therefore 5,874.9 minus 157.0, or 5,717.9 litres, about 94.8 percent of the geometric capacity. Quoting the geometric capacity to a school community overstates the usable store by 314 litres before the rod is even lifted, a first, purely definitional error that compounds the calibration error studied below. Uncertainty language follows the guide to the expression of uncertainty in measurement [10]: reading errors are treated as standard uncertainties where a distribution can be defended, and as bounds where it cannot, and the article says which is which each time.\n\nA last theoretical remark concerns scaling, because schools rarely own exactly the tank in a worked example. If every linear dimension of a horizontal cylinder is multiplied by a factor k, volumes multiply by k cubed and the calibration curve keeps its shape when depth is expressed as a fraction of the diameter. The fractional error of the linear rule at a given fraction of depth is therefore the same for every horizontal cylinder, whatever its size: at one quarter of the depth, the true contents are 19.55 percent of capacity against the linear claim of 25 percent, for a garden tank and for an industrial vessel alike. Size changes only the litres and the days, not the percentages. This universality is what makes a single worked example instructive, and it is also what the calibration-table tradition exploited when it tabulated typical tanks once and reused the tables [8][9]. The school need not derive anything twice; it needs the fraction table once, its own capacity once, and the discipline to multiply them rather than to divide the rod by eye."
+    },
+    {
+      "title": "Approach",
+      "text": "The method has five steps, each reproducible with a hand calculator and the formula above, because a calibration that only software can check will not be checked. First, the declared composite scenario is fixed in full: radius, length, outlet height, overflow height, roof area, runoff coefficient and daily demand, each labelled as invented so that no real school is described and no real product is endorsed. Second, the segment volume is evaluated on a depth grid of 0.10 metres from empty to full, together with the linear estimate at the same depths, the difference between them, the surface width and the litres added by one centimetre of depth. Third, the curve is inverted numerically, by bisection on the monotone segment function, to find the depths that correspond to equal usable volumes of 500 litres and to reserve thresholds of 7, 14, 21 and 28 days at the declared demand. Bisection is chosen deliberately over a closed-form inverse, which does not exist in elementary terms, and over Newton iteration, whose derivative vanishes at the bottom and the top of the tank. Bisection on a monotone function cannot diverge and its accuracy is set by the number of halvings, here enough to fix depths to a tenth of a millimetre, far beyond the precision of any rod.\n\nFourth, the decision consequences are computed in the units the school actually uses. A volume error becomes a reserve error by dividing by the declared demand of 180 litres per day, after dead storage is subtracted from both the true and the believed inventory, so that the comparison is fair to the linear rule. A rainfall event becomes a depth rise by dividing the captured volume, roof area times rainfall depth times runoff coefficient, by the local slope of the calibration curve, evaluated exactly by inversion rather than by the derivative approximation, so that large rises that cross the steep middle of the curve are handled correctly. Fifth, an error budget compares the calibration bias with four rival imperfections: a rod reading uncertainty of one centimetre, a tank tilt of one percent along its axis with the rod read at the low end, a radius error of one centimetre between catalogue and internal dimension, and a length error of three centimetres. Each rival is propagated through the same segment formula, not through a generic percentage, because the geometry treats them very differently, as the results will show.\n\nThe choice of a single deterministic demand, 180 litres per day, is a modelling decision that needs defending. Real demand varies with attendance, weather and the garden calendar, and the sizing literature rightly treats demand as a time series interacting with rainfall [4][5]. For a calibration audit, however, demand variation is a distraction that would blur the quantity under study. The calibration error exists in litres before any demand is named; dividing by a fixed demand merely translates litres into days at a stated exchange rate. If the true demand were 240 litres per day, every day-count in the article would shrink by a factor of 180/240 and every litre-count would stand unchanged. The article therefore reports litres first and days second, and treats the day figures as an interpretation layer that the reader can re-scale. The same discipline applies to the roof calculation: a runoff coefficient of 0.85 and a 10 millimetre rain are declared assumptions for one illustrative event, not a hydrological claim about the school roof, and the point of the calculation is the dependence of depth rise on starting level, which holds for any captured volume.\n\nWhat the method does not do is equally explicit. It does not simulate a rainfall series, estimate reliability, or recommend a tank size, because those questions belong to the sizing literature and require local rainfall data that an invented scenario must not fabricate [6][12]. It does not assess water quality, first-flush diversion or treatment, which the Brazilian cistern experience shows to be inseparable from health outcomes [2] and which multicriteria selection treats as criteria in their own right [3]. It does not model dished or ribbed tank ends, sediment accumulation as a dynamic process, or evaporation, although sediment and end shape reappear as limitations with bounded magnitudes. The audit is confined to one conversion, depth to volume, and to the decisions that consume that conversion directly. Narrowness is the method's virtue here: a single conversion can be proved right or wrong, and the proof can be painted on a rod.\n\nOne further convention governs all reported numbers. Volumes are rounded to the nearest 0.1 litre and depths to the nearest millimetre in the text, not because the tank is known to that precision, but so that the reader's recomputation can be compared digit by digit and rounding cannot hide a discrepancy. Where a number is a decision threshold, such as the depth that protects seven days, it is rounded in the safe direction when translated into a painted mark, and the article says so. Percentages are computed against the true segment volume unless stated otherwise, because the true inventory is the denominator that a shortage will be felt against. With those conventions fixed, the results can be read as arithmetic, not as rhetoric.\n\nThe audit also specifies, in advance, what would count as the linear rule being good enough, so that the verdict is not improvised after the numbers are seen. A conversion used to promise days of reserve should not misstate the inventory by more than one day of declared demand at any depth where a decision is taken, and it should never overstate the inventory in the region where rationing decisions are made, because an overstatement there converts directly into an unplanned shortage. By that criterion, stated before the results, the linear rule fails on both counts in the lower half of the tank, as the next section shows, while a segment table read to the nearest centimetre passes comfortably. Criteria stated in advance are a small discipline with a large effect: they prevent the comfortable conclusion, available for almost any instrument, that its error is acceptable because it is familiar."
+    },
+    {
+      "title": "Development and Discussion",
+      "text": "The calibration table is the first result, and it already contains the whole argument. At depths of 0.20, 0.40, 0.60 and 0.80 metres, the true volumes are 435.2, 1,179.2, 2,066.0 and 3,015.9 litres. The linear rule at the same depths announces 754.0, 1,508.0, 2,261.9 and 3,015.9 litres. The overstatements are 318.8, 328.7, 195.9 and zero litres. Expressed against the true contents, the rod at the second painted mark overstates the inventory by 27.9 percent. The eight equal depth bands of 0.20 metres, which the notebook treats as eight equal volumes of 754.0 litres, in fact contain 435.2, 744.1, 886.8 and 949.9 litres in the lower half, and the mirror image 949.9, 886.8, 744.1 and 435.2 litres in the upper half. The middle band holds more than twice the bottom band. A caretaker who watches the wet line fall through one band near the centre and one band near the bottom is watching two very different quantities of water leave, although the rod reports the same 20 centimetres both times. Consumption estimated from depth differences, a natural way to detect a leak or a change in demand, inherits the same distortion. A steady daily use produces a depth fall that accelerates as the tank empties, which can be misread as a worsening leak precisely when the school can least afford a false alarm, or, in the upper half, a slowing fall that can be misread as improving discipline.\n\nThe worst point of the linear rule is not at a painted mark. The difference between the straight line and the segment curve is greatest where the slope of the curve equals the slope of the line, which occurs at a depth of about 0.30 metres, where the overstatement reaches 348.0 litres, and symmetrically at 1.30 metres, where the understatement reaches the same magnitude. Three hundred and forty-eight litres is 1.93 days of the declared demand, invented by arithmetic alone. It is also larger than the entire dead storage and headspace combined. Any audit that sampled only the painted marks would report a maximum error of 328.7 litres and miss the true maximum. This is a reminder that checking an instrument only at its own graduations is a weak form of verification, a point the industrial calibration literature makes in its own register when it treats the whole volume curve, not isolated points, as the object to be certified [7][8].\n\nReserve thresholds turn the error into a planning failure with a date attached. Seven days at 180 litres per day require 1,260 usable litres, which with dead storage means a segment volume of 1,417.0 litres and a true depth of 0.456 metres. The linear rule places the same reserve at a depth of 0.376 metres. If the school paints its seven-day warning mark by proportion and the wet line touches it, the tank actually holds 923.0 usable litres, which is 5.13 days. The warning arrives almost two days late, and it arrives silently, because nothing about the rod announces that its mark was computed from the wrong curve. Fourteen days require 2,520 usable litres at a true depth of 0.729 metres; the linear mark at 0.710 metres holds 2,428.3 usable litres, or 13.49 days, half a day short. The shortfall shrinks as the threshold approaches the centre line, where the two curves meet, and then reverses. Twenty-one days require a true depth of 0.994 metres, while the linear mark sits higher, at 1.044 metres, and actually protects 22.30 days. Twenty-eight days require 1.286 metres; the linear mark at 1.379 metres protects 29.83 days. Above the centre, proportion is conservative for reserves and wasteful for capacity. A school that rations water when the linear mark says 21 days remain is rationing with more than 22 days in hand. A school that believes the tank nearly full may turn away a water delivery it could have accepted, or, more subtly, may misjudge how much of the next storm will be captured and how much will leave by the overflow.\n\nThe overflow side of the mirror deserves its own calculation, because rain capture is where the upper-half error bites. A 10 millimetre rain on the 120 square metre roof with a runoff coefficient of 0.85 delivers 1,020 litres to the tank. Starting from the outlet level of 0.10 metres, that volume raises the surface to 0.400 metres, a rise of 29.9 centimetres. Starting from 0.40 metres, the same rain raises the surface to 0.628 metres, a rise of 22.9 centimetres. Starting at the centre line, 0.80 metres, the rise is 21.5 centimetres, the smallest possible, because the surface is widest there. Starting from 1.20 metres, the rise is again 29.9 centimetres, bringing the surface to 1.499 metres, a hair below the overflow, which is no coincidence: the headroom between 1.20 metres and the overflow at 1.50 metres is 1,022.3 litres, almost exactly the captured volume. The linear rule predicts a rise of 27.0 centimetres in every case, since 1,020 litres is 16.9 percent of capacity and 16.9 percent of 1.60 metres is 27.0 centimetres. A caretaker using proportion would therefore expect the tank starting at 1.20 metres to overflow comfortably, when in fact it just contains the storm, and would expect the tank starting at the centre to rise more than it does. Judgements about whether to pre-release water before a forecast storm, or whether a storm was captured or wasted, cannot be made from proportional marks. Sizing studies that simulate capture and spill from rainfall series [4][5][6] all embed the true curve in their water balance; the field reading must embed it too, or simulation and observation will disagree and the disagreement will be blamed on the rain.\n\nCorrect marks are easy to state once the curve is inverted. Equal usable volumes of 500 litres, counted from the outlet, stand at depths of 0.266, 0.395, 0.510, 0.620, 0.725, 0.829, 0.934, 1.041, 1.154, 1.276 and 1.419 metres, the last being 5,500 usable litres, still below the overflow. The spacing between successive marks starts at 16.6 centimetres for the first 500 litres above the outlet, narrows to about 10.4 centimetres around the centre line, and widens again to 14.3 centimetres near the top. Painted on the rod, these marks look irregular to an eye trained on rulers, and that irregularity is the teaching moment the curriculum intends: the marks are equal in the quantity that matters, volume, and unequal in the quantity that is merely read, depth [1]. Reserve marks can be painted in a second colour at 0.456, 0.729, 0.994 and 1.286 metres for 7, 14, 21 and 28 days at the declared demand, each rounded up to the next centimetre when painted, so that the painted mark never promises a day the tank does not hold. If demand changes, the volume marks stand and only the day marks move, which is exactly the separation between instrument and interpretation that a good calibration enforces.\n\nThe error budget now ranks the calibration bias against its rivals. A rod read to the nearest centimetre, with a standard uncertainty of one centimetre in the wet line, translates through the derivative into a volume uncertainty of 48.0 litres at the centre line, 41.6 litres at 0.40 metres, 31.8 litres at 0.20 metres and 23.2 litres at the outlet and overflow levels. Even at its worst, reading uncertainty is one seventh of the maximum calibration bias, and unlike the bias it is random between readings, so repeated readings average it down. A tank tilted by one percent along its axis, three centimetres end to end, with the rod read at the low end, overstates the mean depth by about 1.5 centimetres to first order, worth roughly 62 to 72 litres depending on level. This is a real bias, worth correcting by levelling the tank or reading at mid-length, but it is still five times smaller than the proportional error. A radius error of one centimetre, the difference between a catalogue external dimension and the internal radius, changes the full capacity by about 150 litres, or 2.5 percent, yet changes the volume at a fixed depth of 0.40 metres by only about 9 litres, because a wider circle at the same shallow depth adds mostly width near the surface where the segment is already counted. Radius error matters for capacity claims and for the upper marks, much less for low-level reserve readings. A length error of three centimetres scales every volume by one percent, 60.3 litres at full capacity and 11.8 litres at 0.40 metres. Sediment two centimetres deep on the bottom occupies 14.3 litres of segment volume and, more importantly, raises the effective bottom from which depth is read if the rod rests on the sediment; five centimetres of sediment occupies 56.0 litres and begins to rival the tilt error. \n\nThe ranking is unambiguous: fix the calibration curve first, level the tank and clean the sediment second, and refine dimensions third. Uncertainty analysis in the spirit of the measurement guide [10] does not merely attach error bars; it tells a school with one afternoon of labour where to spend it.\n\nBecause a real tank is never a perfect cylinder, the article closes the loop with an empirical check that a school can actually perform, modelled on the volume comparison method used for industrial horizontal tanks [7]. On a day when the tank can be drawn down, meter or bucket a known volume, for example ten buckets of a verified 20 litres, into or out of the tank, and record the depth before and after. The segment formula predicts the depth change for 200 litres at the starting level; agreement within the reading uncertainty of about one centimetre confirms the radius, the length and the levelness together, in the only combination that matters. Disagreement that grows towards the ends of the tank points to dished ends or sediment; disagreement of one sign everywhere points to a wrong length or a tilted axis; disagreement only near the bottom points to sediment raising the effective floor. This is the centimetre-step spirit of the older calibration work [9] translated into buckets: the table is believed because it has survived a measured volume, not because it was printed. A school that performs this check once a year, and records it in the same notebook that once held the proportional marks, has turned a painted rod into a maintained instrument.\n\nLimitations bound the claim honestly. The tank is modelled with flat ends and a perfect circular cross-section. Real prefabricated tanks have ribs, domed or dished ends and moulding tolerances that perturb the segment formula, typically by amounts closer to the length-error scale than to the calibration bias, but a school that needs custody-grade numbers should calibrate empirically by metering known volumes in and recording depths, the school-scale version of the volume comparison method [7]. The demand figure is declared and fixed, so day-counts are translations, not forecasts; attendance and weather will move them. The roof calculation uses one runoff coefficient and ignores first-flush diversion, gutter losses and rain intensity, all of which the design literature treats in detail [11][12]. Water quality is untouched: a correctly read volume of unsafe water is still unsafe, and the Brazilian programme evidence links cisterns to health through quality and management, not volume alone [2]. None of these limitations rescues the linear rule. Each one perturbs the true curve slightly; the linear rule replaces the curve with a different function altogether. The audit's conclusion survives every limitation that keeps the tank recognisably a horizontal cylinder, which is to say every limitation that keeps the scenario recognisable at all.\n\nA final discussion point concerns how the error presents socially. A proportional rod does not fail loudly. It fails as a dry tap two days before the notebook said the water would end, and the explanation sought is usually consumption, leakage or theft, not geometry. It fails as an overflow that was not expected, blamed on an exceptional storm. It fails as a rationing decision taken a week early, whose cost is borne quietly. Multicriteria selection of rural rainwater systems weighs criteria such as cost, quality and social acceptance [3]; an instrument that systematically misreports the central quantity undermines every criterion that depends on knowing how much water there is. The remedy costs one printed table, one repainted rod and one lesson in which students derive the segment area, invert it by bisection and paint the marks themselves, joining the community measurement action to the mathematics that certifies it [1]. Few calibration problems offer so direct a line from a formula to a decision, and fewer still let the people who depend on the number be the people who proved it."
+    },
+    {
+      "title": "Conclusion",
+      "text": "The dipstick of a horizontal cistern cannot be read by proportion. For the declared composite tank of radius 0.80 metres and length 3.00 metres, the linear rule overstates the contents by up to 348 litres below the centre line and understates them by the same amount above it. The water surface widens from nothing at the bottom to the full diameter at the centre and narrows again to nothing at the top. At 0.40 metres of depth the notebook's 1,508 litres are really 1,179 litres, and the mark painted to protect seven days of declared demand protects 5.13 days. These are not rounding errors or instrument noise; they are the exact, computable consequence of replacing a circular segment with a straight line [7][8][9].\n\nThe correction is equally exact. The segment formula V(h) = L[R squared arccos((R-h)/R) - (R-h) sqrt(2Rh - h squared)], inverted by bisection, gives equal-volume marks whose spacing narrows from 16.6 centimetres near the outlet to about 10.4 centimetres at the centre and widens again towards the overflow. Reserve marks stand at 0.456, 0.729, 0.994 and 1.286 metres for 7, 14, 21 and 28 days at 180 litres per day, after dead storage below the outlet is removed and headspace above the overflow is refused. The error budget shows why this correction comes first: reading uncertainty, tilt, radius and length errors are each several times smaller than the calibration bias, so the painted curve, not the rod, is where an afternoon of work buys the most truth [10].\n\nFor rainwater practice, the lesson joins the sizing literature to the schoolyard. Studies that size storage against rainfall series, demand and reliability [4][5][6][12], design guidance that places the tank among catchment and filtration components [11], and Brazilian evidence that cisterns serve health and territory as social technologies [2][3] all presuppose that the stored volume is known. A segment table taped inside the tank lid and unequal marks painted by students who derived them [1] make that presupposition true at the point where decisions are taken. Half the rod is half the water only at the centre line; everywhere else, the shape of the tank must be allowed to speak.\n\nThe contribution of this article is to fill the gap between rainwater sizing research and the instrument that reports the stored volume in daily practice, and to extend the older horizontal-tank calibration tradition [7][8][9] to the scale of a school rod, a printed table and a notebook. Nothing in that contribution requires new mathematics. The segment formula is centuries old, bisection is elementary, and the error budget uses standard uncertainty language [10]. What is new in the arrangement is the chain of translations made explicit in one place: from depth to segment volume, from volume to usable volume after dead storage and headspace are removed, from usable volume to days of reserve at a declared demand, and from a rainfall event to a depth rise that depends on the starting level. Each translation is a place where a community can be misled by a plausible shortcut, and each one is shown here with its numbers attached, so that the shortcut can be recognised and refused wherever it appears.\n\nA practical protocol follows for any school with a horizontal tank. Measure the internal radius and length, or verify them by the bucket check described in the discussion. Compute the segment table once, print it, and tape it inside the lid where the rod is kept. Paint equal-volume marks and reserve marks in different colours, rounding reserve marks upward so that no promised day is fictitious. Read the rod at mid-length where the fitting allows it, level the tank when it is next emptied, and clean sediment before it reaches the outlet. Record depth, converted volume and days of reserve together in the notebook, never depth alone, so that the conversion stays visible and auditable. Repeat the bucket check once a year. These steps cost almost nothing, they fit the community measurement action that the curriculum prescribes [1], and they protect exactly the decisions that rainwater storage exists to support [2][3][4][5][6].\n\nThe wider lesson is about instruments that look too simple to audit. A painted rod carries an implicit theory of the tank, and in this case the theory was wrong in a direction that invented water where decisions were most sensitive. Auditing that theory took one formula, one table and one honest error budget. Schools, clinics, farms and small water systems everywhere read levels from vessels whose shapes are not prisms, and in each case the same question applies: does the mark mean the quantity the decision consumes? Where the answer is no, the remedy is rarely a better sensor. It is a correct conversion, painted where the reading is taken."
+    }
+  ],
+  "slug": "rural-school-horizontal-cistern-dipstick-segment-volume-calibration-audit-mathematics",
+  "tables": [
+    {
+      "caption": "Declared invented composite cistern geometry, operating levels and demand.",
+      "rows": [
+        [
+          "Quantity",
+          "Declared value",
+          "Role in the audit"
+        ],
+        [
+          "Internal radius R",
+          "0.80 m",
+          "sets the circular segment"
+        ],
+        [
+          "Internal length L",
+          "3.00 m",
+          "multiplies segment area to volume"
+        ],
+        [
+          "Full geometric capacity",
+          "6031.9 litres",
+          "denominator of the linear rule"
+        ],
+        [
+          "Outlet height",
+          "0.10 m",
+          "dead storage 157.0 litres below it"
+        ],
+        [
+          "Overflow height",
+          "1.50 m",
+          "headspace 157.0 litres above it"
+        ],
+        [
+          "Usable capacity",
+          "5717.9 litres",
+          "volume that can be promised"
+        ],
+        [
+          "Roof projected area and runoff coefficient",
+          "120 m^2 and 0.85",
+          "1020 litres from a 10 mm rain"
+        ],
+        [
+          "Declared non-potable demand",
+          "180 litres per school day",
+          "converts litres to days of reserve"
+        ]
+      ],
+      "source": "Invented composite teaching scenario stated in this article; no real school or product is described."
+    },
+    {
+      "caption": "True segment volume against the linear dipstick rule at equal depth steps.",
+      "rows": [
+        [
+          "Depth h (m)",
+          "True volume (litres)",
+          "Linear rule (litres)",
+          "Linear error (litres)",
+          "Litres per centimetre at h"
+        ],
+        [
+          "0.00",
+          "0.0",
+          "0.0",
+          "0.0",
+          "0.0"
+        ],
+        [
+          "0.20",
+          "435.2",
+          "754.0",
+          "+318.8",
+          "31.8"
+        ],
+        [
+          "0.40",
+          "1179.2",
+          "1508.0",
+          "+328.7",
+          "41.6"
+        ],
+        [
+          "0.60",
+          "2066.0",
+          "2261.9",
+          "+195.9",
+          "46.5"
+        ],
+        [
+          "0.80",
+          "3015.9",
+          "3015.9",
+          "0.0",
+          "48.0"
+        ],
+        [
+          "1.00",
+          "3965.8",
+          "3769.9",
+          "-195.9",
+          "46.5"
+        ],
+        [
+          "1.20",
+          "4852.6",
+          "4523.9",
+          "-328.7",
+          "41.6"
+        ],
+        [
+          "1.40",
+          "5596.7",
+          "5277.9",
+          "-318.8",
+          "31.8"
+        ],
+        [
+          "1.60",
+          "6031.9",
+          "6031.9",
+          "0.0",
+          "0.0"
+        ]
+      ],
+      "source": "Exact recomputation from the segment formula and declared geometry stated in this article."
+    },
+    {
+      "caption": "Corrected equal-volume and reserve marks obtained by inverting the segment curve.",
+      "rows": [
+        [
+          "Mark",
+          "Usable volume (litres)",
+          "True depth (m)",
+          "Reading"
+        ],
+        [
+          "500 litres",
+          "500",
+          "0.266",
+          "first equal-volume mark"
+        ],
+        [
+          "1000 litres",
+          "1000",
+          "0.395",
+          "spacing already narrowing"
+        ],
+        [
+          "7 days reserve",
+          "1260",
+          "0.456",
+          "linear mark at 0.376 m holds only 5.13 days"
+        ],
+        [
+          "2000 litres",
+          "2000",
+          "0.620",
+          "approaching the centre line"
+        ],
+        [
+          "14 days reserve",
+          "2520",
+          "0.729",
+          "linear mark holds 13.49 days"
+        ],
+        [
+          "3000 litres",
+          "3000",
+          "0.829",
+          "just above the centre line"
+        ],
+        [
+          "21 days reserve",
+          "3780",
+          "0.994",
+          "linear mark is now conservative"
+        ],
+        [
+          "4000 litres",
+          "4000",
+          "1.041",
+          "spacing widening again"
+        ],
+        [
+          "28 days reserve",
+          "5040",
+          "1.286",
+          "linear mark protects 29.83 days"
+        ],
+        [
+          "5500 litres",
+          "5500",
+          "1.419",
+          "below the overflow at 1.50 m"
+        ]
+      ],
+      "source": "Bisection inversion of the segment formula stated in this article; usable volume counted above the outlet at 0.10 m."
+    }
+  ],
+  "title": "Half Full Is Not Half the Rod: Dipstick Calibration, Circular Segments and a Rural School Cistern Audit"
+}
