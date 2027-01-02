@@ -1,0 +1,252 @@
+% Dragonfly article - professional LaTeX, compiled to article.pdf.
+% Journal: Dragonfly Journal of Mathematics (no author name in the paper; ORCID only).
+% Dragonfly code: Dragonfly-7gQPUy3WYsxm
+% Published: 29 December 2026, 19:55 UTC (GMT) (2026-12-29T19:55:00Z)
+% ORCID: https://orcid.org/0009-0007-6299-2008
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[english]{babel}
+\usepackage{amsmath}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage{mathptmx}\usepackage[scaled=0.92]{helvet}\usepackage{courier}
+\else
+  \usepackage{fontspec}
+  \setmainfont{texgyretermes}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic]
+  \setsansfont{texgyreheros}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic]
+  \setmonofont{texgyrecursor}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic,Scale=0.88]
+\fi
+\usepackage[a4paper,top=22mm,bottom=24mm,left=24mm,right=24mm,headheight=14pt]{geometry}
+\usepackage{microtype}
+\usepackage{setspace}\setstretch{1.08}
+\usepackage{parskip}\setlength{\parskip}{0.45em}\setlength{\parindent}{0pt}
+\usepackage[table]{xcolor}
+\definecolor{dgnavy}{HTML}{14213D}
+\definecolor{dggold}{HTML}{B7791F}
+\definecolor{dggray}{HTML}{5A6472}
+\definecolor{dglight}{HTML}{F2F0E9}
+\usepackage{titlesec}
+\titleformat{\section}{\normalfont\large\bfseries\color{dgnavy}}{\thesection}{0.7em}{}
+\titlespacing*{\section}{0pt}{1.5em}{0.55em}
+\titleformat{\paragraph}[runin]{\normalfont\normalsize\bfseries\color{dgnavy}}{}{0pt}{}
+\titlespacing*{\paragraph}{0pt}{0.7em}{0.6em}
+\usepackage{fancyhdr}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{dggray}DRAGONFLY JOURNAL OF MATHEMATICS}
+\fancyhead[R]{\small\sffamily\color{dggray}Theoretical}
+\fancyfoot[L]{\footnotesize\color{dggray}Dragonfly Journal of Mathematics \textperiodcentered{} ORCID 0009-0007-6299-2008}
+\fancyfoot[R]{\footnotesize\color{dggray}\thepage}
+\renewcommand{\headrulewidth}{0.6pt}\renewcommand{\footrulewidth}{0pt}
+\fancypagestyle{firstpage}{\fancyhf{}
+  \fancyfoot[L]{\footnotesize\color{dggray}Dragonfly Journal of Mathematics \textperiodcentered{} ORCID 0009-0007-6299-2008 \textperiodcentered{} CC BY 4.0}
+  \fancyfoot[R]{\footnotesize\color{dggray}\thepage}
+  \renewcommand{\headrulewidth}{0pt}}
+\usepackage{graphicx}\usepackage{booktabs}\usepackage{tabularx}\usepackage{caption}
+\captionsetup{font=small,labelfont={bf,color=dgnavy},margin=6pt}
+\usepackage{tcolorbox}
+\usepackage{enumitem}
+\usepackage{url}\usepackage{xurl}
+\usepackage[colorlinks=true,linkcolor=dgnavy,citecolor=dgnavy,urlcolor=dggold,
+  pdftitle={The Shelf Remembers the Cover: Carryover Obsolescence and Marginal Space in Notebook Stock},pdfauthor={Dragonfly Journal of Mathematics},
+  pdfsubject={Dragonfly Journal of Mathematics},pdfkeywords={notebook stock, shelf capacity, carryover value, obsolescence, newsvendor model, spreadsheet audit}]{hyperref}
+\usepackage{bookmark}
+\widowpenalty=10000\clubpenalty=10000
+\begin{document}
+\thispagestyle{firstpage}
+\begin{center}
+{\sffamily\bfseries\color{dgnavy}\fontsize{13}{16}\selectfont DRAGONFLY JOURNAL OF MATHEMATICS\par}
+\vspace{2pt}
+{\small\sffamily\color{dggray}A science communication journal \textperiodcentered{} Theoretical\par}
+\vspace{6pt}
+{\color{dggold}\rule{\linewidth}{1.6pt}\par}
+\vspace{14pt}
+{\LARGE\bfseries\color{dgnavy}The Shelf Remembers the Cover: Carryover Obsolescence and Marginal Space in Notebook Stock\par}
+\vspace{12pt}
+{\small ORCID: \href{https://orcid.org/0009-0007-6299-2008}{https://orcid.org/0009-0007-6299-2008}\par}
+\vspace{3pt}
+{\small\sffamily\color{dggray}Published: 29 December 2026, 19:55 UTC (GMT)\par}
+\vspace{3pt}{\small\color{dggray}BNCC EM13MAT203 · Mathematics\par}
+\end{center}
+\vspace{8pt}
+\begin{tcolorbox}[colback=dglight,colframe=dggold,boxrule=0.9pt,
+  arc=1.5mm,left=10pt,right=10pt,top=8pt,bottom=8pt]
+{\sffamily\bfseries\color{dgnavy}Abstract\par}\vspace{4pt}
+The objective of this article is to audit a stationery shop spreadsheet that stocks plain and licensed-cover notebooks before the school term. The method combines a declared invented composite demand model, exact expected-profit arithmetic, marginal-unit comparison and shelf-capacity sensitivity analysis. Plain notebooks carry over to a later term with substantial residual value, whereas licensed covers lose most value when the season ends. An unconstrained sheet recommends 240 plain and 160 licensed notebooks, although the shelf holds only 360 units in total. Results show that a proportional cut to 216 and 144 earns 2,805 currency units in expectation, while the marginal allocation of 240 and 120 earns 2,835. The novel contribution is an original shelf audit that prices carryover obsolescence before dividing scarce space, rather than after a stockout appears. This new approach also shows that each extra shelf slot is worth four currency units until the licensed quantity reaches 160. The conclusion is therefore that shelf space should follow marginal expected value, not equal service levels or proportional fairness between unlike products.
+\par\vspace{7pt}
+{\small\textbf{Keywords:} notebook stock, shelf capacity, carryover value, obsolescence, newsvendor model, spreadsheet audit}
+\end{tcolorbox}
+\vspace{6pt}
+\begin{tcolorbox}[colback=white,colframe=dgnavy!45,boxrule=0.5pt,arc=1.5mm,
+  left=10pt,right=10pt,top=7pt,bottom=7pt]
+\footnotesize\raggedright
+\textbf{Article identifiers}\\[2pt]
+Dragonfly code: \texttt{Dragonfly-7gQPUy3WYsxm} (\url{https://andradepsa.github.io/dragonfly-mathematics/articles/stationery-notebook-shelf-capacity-carryover-obsolescence-spreadsheet-audit-mathematics/})\\[3pt]
+\textbf{Published:} 29 December 2026, 19:55 UTC (GMT)\\[3pt]
+\textbf{How to cite:} The Shelf Remembers the Cover: Carryover Obsolescence and Marginal Space in Notebook Stock. Dragonfly Journal of Mathematics. Published 29 December 2026, 19:55 UTC (GMT). \texttt{Dragonfly-7gQPUy3WYsxm}\\[3pt]
+\textbf{License:} CC BY 4.0 (\url{https://creativecommons.org/licenses/by/4.0/})
+\end{tcolorbox}
+
+\section{Introduction}
+The catalogue variant behind this article is notebook stock at a stationery shop before classes resume. A small shop must decide how many notebooks to place on one seasonal shelf. The decision looks like simple multiplication in a spreadsheet. It is actually a constrained choice under uncertain demand, unequal margins and unequal leftover values. Stationery stock decisions require mathematical tools to identify profitable products and optimal purchase quantities \cite{ref1}. That stock framing is useful because the shop problem can be checked cell by cell. It also exposes a common spreadsheet failure. A formula can be arithmetically correct while answering the wrong allocation question.
+
+Two notebook families compete for the same shelf in the declared composite scenario. Plain notebooks have durable covers and remain saleable in the following term. Licensed-cover notebooks display a fashionable character and lose appeal after the back-to-school rush. Both products sell during the same short season. Both face uncertain demand before the order is placed. Their economic difference appears mainly after the season, when unsold plain stock still has value. Unsold licensed stock, by contrast, must be discounted heavily or written down. Treating the families as interchangeable units therefore hides the central trade-off.
+
+The shop spreadsheet begins with mean demand for each family. It recommends 240 plain notebooks and 160 licensed notebooks. Those quantities sum to 400 notebooks, although the shelf capacity is only 360. A manager then applies a proportional reduction to fit the shelf. The reduction gives 216 plain notebooks and 144 licensed notebooks. Proportional cutting feels fair because both lines lose ten percent. Fairness between product lines, however, is not the same as economic efficiency. The audit asks which forty units should be removed, not how a percentage can be shared.
+
+Shelf space allocation research likewise treats limited retail space as a profit decision rather than a display afterthought \cite{ref2}. The present article narrows that broad balance to one visible shelf and two leftover values. The novel contribution is to make carryover obsolescence the explicit price of shelf space. The original element is not the newsvendor formula itself, which is classical. Originality lies in the audit sequence applied to a school-supply spreadsheet. First the unconstrained quantities are exposed as infeasible. Then every contested unit is priced at the margin. Finally, the value of expanding or shrinking the shelf is reported in currency units.
+
+This new approach changes the managerial conversation in a practical way. Instead of asking whether both families received the same percentage cut, the shop asks what the last shelf slot earns. Instead of demanding equal in-stock probabilities, it accepts deliberately unequal service levels. Plain notebooks receive stronger protection because a leftover plain unit is not a near-total loss. Licensed notebooks receive less protection because a leftover licensed unit destroys more cash. The resulting allocation may look unbalanced on a service dashboard. It is balanced where the audit says balance belongs, namely in marginal expected profit.
+
+The scenario is invented and declared as such throughout the article. No real shop, supplier, customer or sales ledger was observed. Prices, costs, residual values and demand scenarios are round teaching inputs chosen for exact recomputation. That declaration matters because the article makes no claim about actual Brazilian stationery demand. Its claim is conditional and mathematical. Given the stated inputs, some allocations dominate others by exact amounts. A reader who dislikes an input can replace it in the spreadsheet and rerun the same audit. The method survives even when the preferred quantities change.
+
+Three questions organize the analysis. First, what quantities would each notebook family choose if shelf space were unlimited? Second, which allocation of exactly 360 shelf slots maximizes expected profit? Third, how sensitive is that allocation to residual value and shelf capacity? The questions are ordered deliberately. An audit that starts with the constrained answer cannot show what the constraint costs. An audit that stops at the constrained answer cannot show whether renting one more shelf is worthwhile. Sensitivity analysis connects the static answer to the next managerial decision.
+
+The headline result is compact enough for a spreadsheet dashboard. The optimal constrained allocation is 240 plain notebooks and 120 licensed notebooks. Expected profit is 2,835 currency units, thirty units above the proportional cut. The unconstrained optimum earns 2,995 currency units, so the shelf constraint costs 160 units in expectation. Each additional slot up to forty extra slots recovers four currency units. Those numbers give the shop a price for space, not merely a quantity plan. They also give students a complete example of constrained optimization without calculus software.
+
+The audit also separates three decisions that spreadsheets often merge into one quantity cell. The first decision is how much demand risk to accept for each family. The second decision is how to divide scarce shelf space between families. The third decision is whether extra shelf space is worth renting. Merging those decisions hides the price of each one. Separating them lets the shop negotiate with suppliers, landlords and its own service promises independently. A supplier discount changes marginal unit values. A rent quotation changes the capacity decision. A service promise adds a constraint whose cost can be measured.
+
+\section{Theoretical Background}
+Seasonal newsvendor models describe one order before demand is known, with leftover stock cleared after a short selling season \cite{ref3}. Back-to-school notebooks fit that structure in the composite scenario. The shop commits cash and shelf space before families arrive. A second delivery may exist in real retail, but the audit isolates the first commitment. That isolation is a modelling choice, not a claim that replenishment never happens. It makes the cost of the initial allocation visible. Later replenishment would require lead times, minimum orders and updated demand information. Those extensions should be added only after the base audit is understood.
+
+The classical newsvendor balance compares underage cost with overage cost \cite{ref4}. Underage cost is the profit forgone when demand exceeds stock. Overage cost is the loss absorbed when stock exceeds demand. Their ratio determines the critical fractile of the demand distribution. A high margin relative to leftover loss justifies a high service level. A low margin relative to leftover loss justifies caution. The formula is simple, but its inputs are often entered carelessly. In particular, residual value is sometimes set to zero for every product. That shortcut is especially damaging when one product carries over well.
+
+Shelf space allocation models add the physical dimension of facings and shelf height to that economic balance \cite{ref5}. The present problem needs only the discrete marginal version. Each additional notebook either sells during the season or remains as leftover. Its expected contribution can therefore be computed from two probabilities. The unit sells with the probability that demand reaches its position in the stock queue. It remains with the complementary probability. Multiplying those probabilities by price and residual value, then subtracting purchase cost, prices the unit. A spreadsheet can compute that price for every candidate unit without simulation.
+
+Forecasting research linked to inventory obsolescence likewise separates demand signals from the risk that stock loses relevance \cite{ref6}. Fill rate measures the fraction of demand satisfied. In-stock probability measures how often demand is fully covered. Expected profit measures the cash consequence of both shortage and surplus. A policy can raise fill rate while lowering expected profit. It can also equalize service across products while wasting scarce capacity. The audit therefore reports service measures as diagnostics, not as objectives. Profit is the objective because the shelf constraint forces an economic sacrifice somewhere.
+
+Later forecasting work in the presence of inventory obsolescence reinforces that leftover relevance can decay before units physically deteriorate \cite{ref7}. Plain notebooks left after the rush become carryover stock for a later selling period. Licensed notebooks left after the rush approach obsolete stock because their design premium expires. The physical units look similar on the shelf. Their accounting futures differ sharply. A spreadsheet that counts only units misses that difference. A spreadsheet that values leftovers by family captures it directly. This distinction is the conceptual heart of the audit.
+
+Capacity constraints transform separate product decisions into one joint decision. Without a shelf limit, each family can be optimized independently. With a shelf limit, one more licensed notebook means one fewer plain notebook. The relevant comparison is therefore between marginal units, not between average profits. Average profit per notebook can mislead because early units sell almost surely. Later units face much lower selling probabilities. The contested units are precisely those later units. Pricing them individually prevents a profitable product average from justifying an unprofitable last unit.
+
+Demand scenarios in the composite model are deliberately coarse. Plain demand takes values 180, 240 and 300 with probabilities 0.25, 0.50 and 0.25. Licensed demand takes values 100, 160 and 220 with probabilities 0.30, 0.40 and 0.30. Mean demand is 240 plain notebooks and 160 licensed notebooks. The coarse grid makes every expected value computable by hand. It also creates flat marginal segments between scenario points. Those flat segments are a feature for teaching, because thresholds become exact. A richer distribution would smooth the steps without changing the audit logic.
+
+Prices and costs complete the economic asymmetry. A plain notebook sells for 18 currency units and costs 10 to buy. Its carryover residual value is 7 currency units after storage and discounting. A licensed notebook sells for 22 currency units and costs 12 to buy. Its post-season residual value is only 2 currency units. The licensed product has the higher selling price and the higher unit margin. It also has the much larger loss when unsold. Shelf allocation must weigh both facts together. Looking only at margin would favour licensed stock too strongly.
+
+The spreadsheet context matters because small shops often plan in grids rather than optimization software. A grid makes assumptions visible when inputs are separated from formulas. It also makes hidden assumptions easy to copy across rows. If residual value is copied from one family to another, the allocation silently changes. If capacity is checked only after quantities are chosen, infeasibility appears late. The audit therefore treats spreadsheet structure as part of the mathematics. Inputs, marginal prices, capacity checks and sensitivity tables each need their own visible place.
+
+Obsolescence is sometimes treated as an accounting write-down after the season ends. The audit moves obsolescence forward into the ordering decision. Expected leftover loss is already present when the shelf is filled. Waiting until the write-down appears converts a predictable cost into a surprise. Licensed covers illustrate the point sharply because their design premium has a short life. Plain covers illustrate the opposite case because their usefulness survives the rush. The same physical shelf therefore holds two different time horizons. Mathematics must respect both horizons at once.
+
+A further distinction separates demand uncertainty from allocation uncertainty. Demand uncertainty concerns how many customers will arrive for each family. Allocation uncertainty concerns which family should receive the next shelf slot. Better forecasting reduces the first uncertainty but does not abolish the second. Even with perfect scenario probabilities, the shelf still holds only 360 notebooks. Someone must still decide which forty unconstrained units leave. Marginal pricing answers that second question directly. Forecasting and allocation are complements, not substitutes.
+
+\section{Approach}
+The method begins by declaring every input before any quantity is recommended. Demand scenarios, probabilities, prices, purchase costs, residual values and shelf capacity are listed as assumptions. This procedure prevents a recommended quantity from smuggling in an unstated residual value. It also lets a reader recompute the article from the tables alone. Retail decision support for assortments, shelf space and replenishment likewise separates space assignment from replenishment rules \cite{ref8}. In the spreadsheet, assumption cells should be locked or clearly coloured. Formula cells should contain no hard-coded price or probability. That discipline is part of the audit, not cosmetic formatting.
+
+The analysis first computes the unconstrained optimum for each family separately. For plain notebooks, underage cost is 18 minus 10, or 8 currency units. Overage cost is 10 minus 7, or 3 currency units. The critical fractile is 8 divided by 11, approximately 0.727. Cumulative plain demand reaches 0.75 at 240 notebooks, so 240 is optimal. For licensed notebooks, underage cost is 22 minus 12, or 10. Overage cost is 12 minus 2, also 10. The critical fractile is therefore 0.50, and cumulative licensed demand reaches 0.70 at 160.
+
+Multi-product newsvendor research under a capacity constraint likewise makes service an outcome of economics, not a managerial wish \cite{ref9}. The audit follows that interpretation strictly. A service target chosen before costs are known would reverse the logic. Here service emerges from margins and leftover losses. Plain notebooks earn a higher implied service level because leftovers retain value. Licensed notebooks earn a lower implied service level because leftovers are costly. The shelf constraint then modifies both targets again. Reporting the unconstrained targets first shows how much modification the shelf imposes.
+
+The second stage prices marginal units around the contested region. The expected value of one more unit equals price times its selling probability, plus residual value times its leftover probability, minus purchase cost. Plain units 181 through 240 each sell with probability 0.75. Their marginal expected profit is 18 times 0.75, plus 7 times 0.25, minus 10, which equals 5.25. Licensed units 101 through 160 each sell with probability 0.70. Their marginal expected profit is 22 times 0.70, plus 2 times 0.30, minus 12, which equals 4.00. The comparison is exact and requires no simulation.
+
+Multi-item newsvendor analysis with a single capacity constraint connects discrete stocking choices with expected profit under one shared limit \cite{ref10}. The audit applies that reasoning to a capacity swap. Moving one shelf slot from licensed to plain stock removes a unit worth 4.00 in expectation. The same move adds a plain unit worth 5.25 in expectation, provided plain stock remains at or below 240. Each such swap gains 1.25 currency units. Starting from the proportional allocation, twenty-four swaps reach 240 plain and 120 licensed notebooks. Twenty-four gains of 1.25 equal the thirty-unit advantage reported in the abstract. The arithmetic closes without rounding residue.
+
+The third stage enumerates candidate allocations as a cross-check on marginal reasoning. Expected profit is computed directly from scenario sales, leftovers and purchase costs. Candidates include the proportional cut, an equal split, a licensed-first allocation and the marginal optimum. Enumeration guards against a sign error in the marginal formula. It also produces service diagnostics for each candidate. Expected sales, expected leftovers, expected shortage, fill rate and in-stock probability are reported beside profit. A candidate that wins on profit but fails a service promise can then be discussed honestly.
+
+Spreadsheet inspection research warns that errors are difficult to detect, so unserved demand must be named explicitly rather than hidden \cite{ref11}. The audit therefore refuses to hide shortage inside an average. At the optimum, expected licensed shortage is 46 notebooks. Expected plain shortage is only 15 notebooks. That asymmetry is the visible price of protecting carryover value. A manager may reject it for reputational reasons. Rejection should be recorded as a service constraint with a profit cost. It should not be disguised as a mathematical improvement.
+
+Spreadsheet error research warns that formula grids often contain undetected mistakes and overconfident users \cite{ref12}. The audit responds with independent recomputation paths. Critical fractiles give the unconstrained quantities. Marginal unit prices give the constrained allocation. Direct scenario enumeration gives expected profit for every candidate. Sensitivity thresholds then test whether the answer survives input changes. Agreement among those paths is the quality gate for the arithmetic. Disagreement would stop the audit until the faulty cell or formula was found.
+
+Data in this article are composite teaching data, and the method says so at every stage. No demand probability is presented as an empirical estimate. No price is presented as a market observation. The contribution is a reusable audit procedure with exact worked numbers. A real shop would replace scenarios with its own sales history and supplier terms. It would also add rent, labour, shrinkage and payment timing if those costs varied by allocation. Fixed costs that do not vary by allocation would not change the ranking. Costs that do vary must enter the marginal unit price.
+
+The procedure also includes a deliberate infeasibility check at the top of the spreadsheet. Total recommended quantity is compared with shelf capacity before profit is displayed. A red capacity flag prevents an infeasible plan from looking profitable. In the composite case, the flag would show 400 recommended units against 360 slots. Only after allocation respects capacity does expected profit become meaningful. That ordering matters for student work as well. Optimizing first and checking feasibility later teaches the wrong sequence. Feasibility is a constraint, not a formatting detail.
+
+Rounding is handled explicitly because notebooks are indivisible. All scenario quantities and allocations in the audit are whole units. Marginal segments are flat between demand scenario points, so no fractional notebook appears. A richer demand distribution might produce a fractional mathematical optimum. The spreadsheet would then compare the neighbouring whole quantities directly. Rounding up by habit could add a unit with negative marginal value. Rounding down by habit could discard a unit with positive marginal value. The audit rule is to compare both neighbours and keep the better one.
+
+\section{Development and Discussion}
+The unconstrained spreadsheet recommendation is infeasible by forty notebooks. Plain demand averages 240 units, and the plain optimum also equals 240. Licensed demand averages 160 units, and the licensed optimum also equals 160. That coincidence can make mean-demand planning look vindicated. It is not vindicated, because the two optima were derived from fractiles, not from means. With different residual values, optima would move away from means immediately. The shelf then removes forty units from a plan that already totals 400. Which forty units leave is the entire decision. That distinction follows the classical underage and overage balance \cite{ref3}\cite{ref4}.
+
+Proportional cutting removes twenty-four plain notebooks and sixteen licensed notebooks. The resulting allocation is 216 plain and 144 licensed units. Expected profit is 1,629 currency units from plain stock and 1,176 from licensed stock. Total expected profit is therefore 2,805 currency units. The rule feels neutral because both families shrink by ten percent. Neutrality in percentages is not neutrality in value. The removed plain units were worth 5.25 each at the margin. The retained licensed units beyond 120 were worth only 4.00 each. Percentage fairness preserved the less valuable marginal units.
+
+The marginal optimum keeps all 240 plain notebooks and reduces licensed stock to 120. Expected plain profit is 1,755 currency units. Expected licensed profit is 1,080 currency units. Total expected profit is 2,835 currency units. The gain over proportional cutting is exactly thirty currency units. That gain equals twenty-four shelf swaps multiplied by 1.25 per swap. No additional shelf space is required. No price increase is assumed. The improvement comes only from assigning existing slots to higher-value marginal units.
+
+An equal split of the shelf performs much worse. Stocking 180 notebooks of each family earns 1,440 currency units from plain stock. It earns 1,160 currency units from licensed stock. Total expected profit is 2,600 currency units. Equal units ignore different demand scales, margins and residual values. The equal split loses 235 currency units against the optimum. It also stocks licensed units far beyond their unconstrained optimum of 160. Those extra licensed units have negative marginal expected profit. Equality of shelf shares is therefore the weakest rule tested.
+
+A licensed-first rule also loses, although by less. That rule protects the full licensed optimum of 160 units. Plain stock receives the remaining 200 shelf slots. Expected profit is 1,545 currency units from plain stock and 1,240 from licensed stock. The total is 2,785 currency units, fifty below the optimum. Licensed-first reasoning usually cites the higher selling price. Price alone ignores the ten-unit loss on each unsold licensed notebook. Once residual value enters the calculation, licensed priority collapses. The audit shows exactly where the intuition fails.
+
+Cash tied up in stock reinforces the marginal ranking. The optimum costs 240 times 10 plus 120 times 12, or 3,840 currency units. The proportional allocation costs 216 times 10 plus 144 times 12, or 3,888 units. The licensed-first allocation costs 200 times 10 plus 160 times 12, or 3,920 units. The optimum is simultaneously the most profitable and the cheapest to finance. That dominance is not guaranteed in every inventory problem. Here it arises because plain units are both cheaper and more valuable at the margin. A spreadsheet should report cash beside profit so the dominance is visible.
+
+Service diagnostics reveal the deliberate asymmetry of the optimum. Plain expected sales are 225 notebooks against mean demand of 240. Plain fill rate is therefore 93.75 percent. Plain in-stock probability is 0.75, matching the demand scenario at 240. Licensed expected sales are 114 notebooks against mean demand of 160. Licensed fill rate is 71.25 percent. Licensed in-stock probability is only 0.30 because demand exceeds 120 in two scenarios. A dashboard showing only service would flag licensed stock as neglected. A dashboard showing marginal value explains why.
+
+Expected leftovers tell the complementary story. At the optimum, expected plain leftovers are fifteen notebooks. Those leftovers retain seven currency units each in carryover value. Expected licensed leftovers are six notebooks. Those leftovers retain only two currency units each. The optimum accepts more plain leftovers because they are cheaper to hold into the next term. It accepts fewer licensed leftovers because each one is expensive. Counting leftover units without valuing them would reverse the lesson. Obsolescence converts a unit count into a cash exposure.
+
+Expected shortage must be read with the same care. Plain expected shortage at the optimum is fifteen notebooks. Licensed expected shortage is forty-six notebooks. Total expected shortage is sixty-one notebooks. Under proportional cutting, plain shortage rises to thirty-three and licensed shortage falls to 29.2. Total expected shortage becomes 62.2 notebooks. The optimum therefore reduces total expected shortage slightly as well. That secondary benefit is not the objective, but it weakens any claim that proportional cutting protects customers overall. It protects licensed customers by exposing more plain customers.
+
+The value of shelf expansion follows directly from marginal prices. The first extra slot beyond 360 should hold a licensed notebook. Licensed units 121 through 160 each add four currency units in expectation. Plain unit 241 would subtract 0.25 currency units in expectation. Forty extra slots therefore add 160 currency units and restore the unconstrained optimum. If renting extra display space costs less than four units per slot for the season, expansion pays. If it costs more than four, the shop should keep the smaller shelf. Capacity becomes a priced asset rather than a fixed excuse.
+
+Shelf contraction has a symmetric price. Removing slots from 360 down to 340 should remove licensed units first. Each removed licensed unit between 120 and 101 sacrifices four currency units. Twenty removals sacrifice eighty currency units and leave 240 plain with 100 licensed notebooks. Further contraction reaches a different marginal segment. Licensed units at or below 100 sell with probability one in the scenario model. Their marginal value is ten currency units each. Plain units 181 through 240 are worth 5.25 each. Below 340 total slots, plain units should be removed before core licensed units. Capacity pricing of this kind is consistent with shelf space allocation and retail space decision support \cite{ref5}\cite{ref8}.
+
+That contraction path exposes a common spreadsheet error. A single shadow price for shelf space is valid only within a marginal segment. The first forty extra slots are worth four units each. Slots beyond the unconstrained optimum are worth zero. Slots removed below the core licensed quantity become much more valuable. Reporting one average value per slot would blur those regimes. The audit therefore reports a piecewise capacity price. Students can see the breakpoints at 340, 360 and 400 total notebooks. Each breakpoint corresponds to a demand scenario boundary.
+
+Residual-value sensitivity gives the clearest obsolescence threshold. Plain marginal units 181 through 240 are worth 3.50 plus 0.25 times plain residual value. At residual value seven, that expression equals 5.25. Licensed contested units are worth 4.00 at the stated inputs. The two values tie when plain residual value equals two currency units. If plain carryover value falls below two, licensed units win the contested slots. The allocation then flips toward 200 plain and 160 licensed notebooks. Carryover value is therefore not a footnote. It is the switch that decides the shelf.
+
+Licensed residual value has its own threshold. Licensed units 101 through 160 are worth 3.40 plus 0.30 times licensed residual value. At residual value two, that expression equals 4.00. It reaches the plain marginal value of 5.25 when licensed residual value is about 6.17. A supplier buy-back guarantee could push licensed residual value toward that threshold. So could a credible post-season discount channel. Without such a channel, licensed covers remain the weaker marginal claim. Negotiating residual value may be worth more than negotiating a small purchase discount.
+
+Purchase-cost sensitivity is equally instructive. A one-unit reduction in licensed purchase cost raises every licensed marginal unit value by one. Contested licensed units would rise from 4.00 to 5.00, still below plain value 5.25. A reduction larger than 1.25 would flip the contested allocation. Conversely, a plain purchase-cost increase above 1.25 would also flip it. The spreadsheet should therefore flag supplier quotations near those thresholds. Small price changes far from a threshold change profit without changing quantities. Price changes crossing a threshold change the whole shelf plan.
+
+Demand-probability sensitivity can be tested without rebuilding the model. Plain contested units sell when demand is 240 or 300. Their selling probability is 0.75 in the composite inputs. Licensed contested units sell when demand is 160 or 220. Their selling probability is 0.70. If licensed high-demand probability rose enough, licensed marginal value would overtake plain value. The audit makes that race explicit. Forecast effort should concentrate on probabilities near the flip point. Refining a probability that cannot change the allocation has lower decision value.
+
+The spreadsheet design that emerges has five visible blocks. The first block lists assumptions by notebook family. The second block computes underage cost, overage cost and critical fractile. The third block prices marginal units in contested segments. The fourth block enumerates candidate allocations under the capacity constraint. The fifth block reports sensitivity thresholds and the piecewise value of shelf space. Each block checks another block. A manager can change one assumption and watch quantities, profit and thresholds move together. That transparency is the practical product of the audit.
+
+Several limitations bound the conclusion. Demand for the two families is treated as independent in scenario construction. Substitution is ignored, although a customer denied a licensed cover might buy a plain notebook. Replenishment during the season is excluded. Shelf display effects are excluded, although fuller shelves can stimulate demand. Storage cost is compressed into residual value rather than modelled weekly. Those limitations are acceptable for a teaching audit with declared inputs. They would not be acceptable for a real purchasing commitment without further data.
+
+Substitution deserves special attention because it could soften licensed shortage. If some licensed customers switch to plain notebooks, plain stock gains extra value. That would strengthen, not weaken, the case for protecting plain quantity. If plain customers refuse licensed covers, the asymmetry grows further. Only strong substitution toward licensed covers would challenge the ranking. A real shop could estimate switching from observed stockout days. Until then, the no-substitution model is a transparent baseline. The audit states the baseline instead of hiding it inside a forecast.
+
+The result also clarifies why average profit per shelf slot is a weak guide. At the optimum, average expected profit per occupied slot is 2,835 divided by 360. That average is about 7.88 currency units per slot. The next slot, however, is worth only 4.00 currency units. Early core units earn far more than contested marginal units. Using the average to price extra shelf space would overpay for expansion. Using the average to judge contraction would also mislead. Only the marginal slot price answers a capacity question correctly.
+
+A two-season view strengthens the carryover interpretation. Plain leftovers enter the next term as opening stock rather than waste. Their residual value of seven already nets out storage and discounting in the composite inputs. If next-term plain demand were certain and storage were free, residual value would approach purchase cost. Overage cost would then approach zero and plain stocking would become still more aggressive. Licensed leftovers cannot make the same journey because the design premium expires. The shelf decision is therefore partly a decision about next season. Ignoring that horizon understates plain value.
+
+Supplier negotiations can be priced with the same marginal arithmetic. A licensed buy-back guarantee raising residual value from two to five would lift contested licensed value to 4.90. That improvement still leaves licensed units below plain value 5.25. The guarantee would raise profit without changing the allocation. A buy-back above about 6.17 would change the allocation itself. Knowing which side of the threshold an offer sits on prevents overclaiming. Not every commercial improvement changes quantities. Some improvements only change profit, and that distinction matters in negotiation.
+
+The audit can also be read as a warning about copied spreadsheet rows. If licensed residual value were accidentally copied from the plain row, licensed overage cost would fall to five. The licensed critical fractile would rise to ten divided by fifteen, about 0.667. The unconstrained licensed optimum would remain 160 under the coarse scenarios. Contested licensed marginal value would rise to 5.50, above plain value 5.25. The constrained allocation would then flip toward licensed stock. One copied cell would move twenty-four shelf slots. Cell-level checking is therefore not bureaucratic decoration.
+
+\section{Conclusion}
+The audit answers its three questions with exact conditional numbers. Unconstrained optima are 240 plain notebooks and 160 licensed notebooks. The shelf holds only 360 notebooks, so forty units must be removed. Marginal pricing removes licensed units because contested plain units earn 5.25 against 4.00. The optimal constrained allocation is therefore 240 plain and 120 licensed notebooks. Expected profit is 2,835 currency units. Proportional cutting earns thirty units less while also tying up more cash. The result restates stationery stock optimisation as an explicit marginal decision rather than a proportional rule \cite{ref1}.
+
+The novel contribution is a shelf audit that prices carryover obsolescence before space is divided. The original element is the sequence from infeasible spreadsheet plan to marginal swaps to capacity price. This new approach turns a fairness argument into a measurable trade-off. It also shows when the answer flips. Plain residual value below two, licensed residual value above about 6.17, or a cost shift beyond 1.25 changes the allocation. Decision makers can negotiate around those thresholds with open eyes.
+
+Service inequality is a result to explain, not a defect to conceal. Plain fill rate reaches 93.75 percent at the optimum. Licensed fill rate reaches only 71.25 percent. That gap reflects residual values, not favouritism toward one supplier. If the shop promises equal service, the promise should enter as an explicit constraint. The spreadsheet can then price that promise in forgone expected profit. Honest constraint pricing is better than silent proportional cutting. Customers and managers both deserve to know what a service rule costs.
+
+Shelf capacity also receives an explicit price. Each extra slot is worth four currency units until forty slots restore the unconstrained plan. Expansion beyond that point adds nothing under the stated demand scenarios. Contraction below 340 total slots enters a more valuable marginal segment. A single average rent per slot would misprice both directions. The piecewise price gives the shop a negotiation range for extra display space. It also warns against surrendering core shelf space cheaply.
+
+For classroom use, the example fits spreadsheet decision-making with visible mathematics. Students can compute fractiles, marginal unit values and expected profit by hand. They can then rebuild the same logic in a grid and test sensitivity thresholds. The declared invented inputs prevent false empirical claims. The exact arithmetic prevents hand-waving about fairness. Most importantly, students learn that a correct formula can still implement the wrong rule. Auditing the rule is part of doing mathematics in a spreadsheet.
+
+The conclusion is therefore narrow, conditional and reusable. Given the stated composite inputs, scarce shelf space belongs to plain notebooks at the margin. Licensed notebooks keep their core quantity but lose the contested slots. A different shop must insert its own demand, prices, costs and residual values. The audit procedure, however, transfers without change. Price the marginal unit, respect the capacity constraint, report service honestly and state every assumption. That discipline converts notebook stock from a guess into a checked decision. Those steps keep assumptions, formulas and capacity checks visibly separate \cite{ref12}.
+
+The broader lesson extends beyond notebooks without changing the mathematics. Any scarce display, warehouse bay or production slot can hold products with different leftover futures. Seasonal goods, dated designs and durable staples rarely deserve proportional cuts. Their marginal units carry different selling probabilities and different residual values. Pricing those units separately is a small calculation with large consequences. It prevents fairness language from masking an expensive allocation. It also gives every stakeholder a number to contest. That contestability is what makes the spreadsheet an audit tool rather than a guess.
+
+\begin{table}[htbp]\centering\small\setlength{\tabcolsep}{4pt}\caption{Declared invented composite notebook inputs by family. Source: Invented composite teaching scenario stated in this article.}\begin{tabularx}{\linewidth}{>{\hsize=1.053\hsize\raggedright\arraybackslash}X>{\hsize=1.344\hsize\raggedright\arraybackslash}X>{\hsize=0.911\hsize\raggedright\arraybackslash}X>{\hsize=0.911\hsize\raggedright\arraybackslash}X>{\hsize=0.911\hsize\raggedright\arraybackslash}X>{\hsize=0.911\hsize\raggedright\arraybackslash}X>{\hsize=0.959\hsize\raggedright\arraybackslash}X}\toprule Family & Demand scenarios & Mean demand & Price & Purchase cost & Residual value & Unconstrained optimum \\ Plain notebooks & 180 (0.25), 240 (0.50), 300 (0.25) & 240 & 18 & 10 & 7 & 240 \\ Licensed-cover notebooks & 100 (0.30), 160 (0.40), 220 (0.30) & 160 & 22 & 12 & 2 & 160 \\ Shelf capacity & 360 notebooks total & 400 unconstrained & not applicable & not applicable & not applicable & 40 units must leave \\ \bottomrule\end{tabularx}\end{table}
+\begin{table}[htbp]\centering\small\setlength{\tabcolsep}{4pt}\caption{Candidate allocations of 360 shelf slots under the declared composite inputs. Source: Exact calculations from the declared invented composite inputs in this article.}\begin{tabularx}{\linewidth}{>{\hsize=1.185\hsize\raggedright\arraybackslash}X>{\hsize=0.969\hsize\raggedright\arraybackslash}X>{\hsize=0.969\hsize\raggedright\arraybackslash}X>{\hsize=0.969\hsize\raggedright\arraybackslash}X>{\hsize=0.969\hsize\raggedright\arraybackslash}X>{\hsize=0.969\hsize\raggedright\arraybackslash}X>{\hsize=0.969\hsize\raggedright\arraybackslash}X}\toprule Allocation rule & Plain & Licensed & Expected profit & Cash tied up & Plain fill rate & Licensed fill rate \\ Marginal optimum & 240 & 120 & 2835 & 3840 & 93.75\% & 71.25\% \\ Proportional cut & 216 & 144 & 2805 & 3888 & 86.25\% & 81.75\% \\ Licensed first & 200 & 160 & 2785 & 3920 & 81.25\% & 88.75\% \\ Equal split & 180 & 180 & 2600 & 3960 & 75.00\% & 92.50\% \\ Unconstrained (infeasible) & 240 & 160 & 2995 & 4320 & 93.75\% & 88.75\% \\ \bottomrule\end{tabularx}\end{table}
+\begin{equation}Plain critical fractile: (18 - 10) / ((18 - 10) + (10 - 7)) = 8/11 = 0.727\end{equation}
+\begin{equation}Licensed critical fractile: (22 - 12) / ((22 - 12) + (12 - 2)) = 10/20 = 0.500\end{equation}
+\begin{equation}Plain marginal unit 181-240: 18(0.75) + 7(0.25) - 10 = 5.25 currency units\end{equation}
+\begin{equation}Licensed marginal unit 101-160: 22(0.70) + 2(0.30) - 12 = 4.00 currency units\end{equation}
+\begin{equation}Optimal constrained profit: 1755 + 1080 = 2835 currency units at 240 plain and 120 licensed notebooks\end{equation}
+\begin{equation}Shelf constraint cost: 2995 - 2835 = 160 = 40 extra slots x 4.00 currency units per slot\end{equation}
+
+\section*{Declarations}
+\addcontentsline{toc}{section}{Declarations}
+\paragraph{Ethics} No human participants, animals or personal data were involved; the shop, shelf, notebook families, demand scenarios, prices, costs and residual values are a declared invented composite teaching scenario created for this analysis.
+\paragraph{Funding} No external funding was received for this article.
+\paragraph{Conflict of Interest} The author declares no conflict of interest.
+\paragraph{Data Availability} All composite inputs, tables, equations and recomputations are stated in full in the article; cited sources are publicly available.
+\paragraph{Author Contributions} The author conceived the analysis, performed all calculations, wrote the article and approved the final version.
+\paragraph{License} This article is published under the CC BY 4.0 license.
+
+\small\raggedright
+\renewcommand{\refname}{References}
+\begin{thebibliography}{99}
+\setlength{\itemsep}{3pt}\setlength{\parskip}{0pt}
+\bibitem{ref1} Vasyanina, V. I. (2021). Developing a stock management strategy in a commercial enterprise. \textit{Proceedings of Voronezh State University. Series: Economics and Management}. \url{https://doi.org/10.17308/econ.2021.2/3456}
+\bibitem{ref2} Gencosman, B.; Begen, M. A. (2022). Exact optimization and decomposition approaches for shelf space allocation. \textit{European Journal of Operational Research}. \url{https://doi.org/10.1016/j.ejor.2021.08.047}
+\bibitem{ref3} Mitra, S. (2018). Newsvendor problem with clearance pricing. \textit{European Journal of Operational Research}. \url{https://doi.org/10.1016/j.ejor.2018.01.023}
+\bibitem{ref4} Qin, Y.; Wang, R.; Vakharia, A. J.; Chen, Y.; Seref, M. M. H. (2011). The Newsvendor Problem: Review and Directions for Future Research. \textit{European Journal of Operational Research}. \url{https://doi.org/10.1016/j.ejor.2010.11.024}
+\bibitem{ref5} Bai, R.; van Woensel, T.; Kendall, G.; Burke, E. K. (2013). A new model and a hyper-heuristic approach for two-dimensional shelf space allocation. \textit{4OR}. \url{https://doi.org/10.1007/s10288-012-0211-2}
+\bibitem{ref6} Teunter, R. H.; Syntetos, A. A.; Babai, M. Z. (2011). Intermittent demand: Linking forecasting to inventory obsolescence. \textit{European Journal of Operational Research}. \url{https://doi.org/10.1016/j.ejor.2011.05.018}
+\bibitem{ref7} Babai, M. Z.; Dallery, Y.; Boubaker, S.; Kalai, R. (2019). A new method to forecast intermittent demand in the presence of inventory obsolescence. \textit{International Journal of Production Economics}. \url{https://doi.org/10.1016/j.ijpe.2018.01.026}
+\bibitem{ref8} Hübner, A.; Kuhn, H. (2024). Decision support for managing assortments, shelf space, and replenishment in retail. \textit{Flexible Services and Manufacturing Journal}. \url{https://doi.org/10.1007/s10696-023-09492-z}
+\bibitem{ref9} Wang, Y.; Xiao, L.; Luo, X.-G. (2023). On the optimal solution of a distributionally robust multi-product newsvendor problem. \textit{Journal of the Operational Research Society}. \url{https://doi.org/10.1080/01605682.2022.2163932}
+\bibitem{ref10} Erlebacher, S. J. (2000). Optimal and heuristic solutions for the multi-item newsvendor problem with a single capacity constraint. \textit{Production and Operations Management}. \url{https://doi.org/10.1111/j.1937-5956.2000.tb00139.x}
+\bibitem{ref11} Panko, R. R. (2016). What We Don't Know About Spreadsheet Errors Today: The Facts, Why We Don't Believe Them, and What We Need to Do. \textit{arXiv}. \url{https://doi.org/10.48550/arXiv.1602.02601}
+\bibitem{ref12} Panko, R. R. (1998). What We Know About Spreadsheet Errors. \textit{Journal of Organizational and End User Computing}. \url{https://doi.org/10.4018/joeuc.1998040102}
+\end{thebibliography}
+\end{document}
