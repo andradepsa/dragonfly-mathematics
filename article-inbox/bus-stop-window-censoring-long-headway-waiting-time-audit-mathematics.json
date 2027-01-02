@@ -1,0 +1,282 @@
+{
+  "abstract": "The objective of this article is to audit how a finite observation window hides long bus headways and distorts waiting-time comparisons. The method is a declared composite model with two invented service regimes, each having a ten-minute mean headway. Before an itinerary change, gaps alternate in distribution between two and eighteen minutes. Afterwards, gaps take values of six and fourteen minutes with equal probability. True expected waiting falls from forty-one fifths to twenty-nine fifths of a minute. The analysis then asks which complete intervals a randomly placed window can contain. Containment weights each headway by the spare room left inside the window. Long gaps therefore enter the recorded sample less often than short gaps. Results show that a twenty-minute window reports five minutes of expected waiting in both regimes. It erases a genuine improvement completely. A fifteen-minute window reverses the comparison and makes the better regime look worse. Longer windows reduce the bias without removing it at any practical audit length. Inverse-probability weighting repairs the estimate when every headway can fit inside the window. No weighting can recover gaps that never fit. The conclusion is that censoring bias belongs beside headway variance in every bus waiting-time audit. Auditors should record boundary intervals, extend follow-up beyond the window, and report window length explicitly.",
+  "article_type": "theoretical",
+  "author": "Paulo Sérgio de Andrade",
+  "bncc": "EM13MAT101",
+  "classification": [
+    "Mathematics"
+  ],
+  "declarations": {
+    "ai_use": "AI assistance was used in drafting and checking this article; the author reviewed the content and takes responsibility for it.",
+    "author_contributions": "The author conceived the analysis, performed all calculations, wrote the article and approved the final version.",
+    "conflict_of_interest": "The author declares no conflict of interest.",
+    "data_availability": "All composite inputs, tables, equations and recomputations are stated in full in the article; cited sources are publicly available through their DOI links.",
+    "ethics": "No human participants, animals or personal data were involved; the stop, regimes, headways and windows are a declared invented composite teaching scenario created for this analysis.",
+    "funding": "No external funding was received for this article.",
+    "license": "This article is published under the CC BY 4.0 license."
+  },
+  "discipline": "Mathematics",
+  "equations": [
+    "Expected waiting under uniform arrivals: E[W] = E[H^2] / (2 E[H])",
+    "Excess waiting: E[W] - E[H]/2 = (E[H]/2) x CV(H)^2",
+    "Before the change: E[H] = (2 + 18)/2 = 10 and E[H^2] = (4 + 324)/2 = 164, so E[W] = 164/20 = 41/5 minutes",
+    "After the change: E[H] = (6 + 14)/2 = 10 and E[H^2] = (36 + 196)/2 = 116, so E[W] = 116/20 = 29/5 minutes",
+    "Containment weight for a window of length T: w_T(h) = max(T - h, 0)",
+    "Recorded complete-interval distribution: P_obs(h) = P(h) max(T - h, 0) / E[max(T - H, 0)]",
+    "Naive waiting estimate: E_obs[W] = E_obs[H^2] / (2 E_obs[H])",
+    "Inverse-probability correction weight: u_T(h) = 1 / (T - h) for h < T, undefined for h >= T"
+  ],
+  "journal": "Dragonfly Journal of Mathematics",
+  "keywords": [
+    "bus headway",
+    "waiting time",
+    "window censoring",
+    "inspection paradox",
+    "length-biased sampling",
+    "excess waiting time"
+  ],
+  "language": "en",
+  "orcid": "0009-0007-6299-2008",
+  "published_at": "2026-12-29T18:07:25Z",
+  "references": [
+    {
+      "authors": "Bowman, L. A.; Turnquist, M. A.",
+      "database": "elsevier",
+      "doi": "10.1016/0191-2607(81)90114-x",
+      "source": "Transportation Research Part A: General",
+      "source_site": "https://doi.org/10.1016/0191-2607(81)90114-x",
+      "title": "Service frequency, schedule reliability and passenger wait times at transit stops",
+      "url": "https://doi.org/10.1016/0191-2607(81)90114-x",
+      "year": 1981
+    },
+    {
+      "authors": "Masuda, N.; Porter, M. A.",
+      "database": "frontiers",
+      "doi": "10.3389/frym.2020.582433",
+      "source": "Frontiers for Young Minds",
+      "source_site": "https://doi.org/10.3389/frym.2020.582433",
+      "title": "The Waiting-Time Paradox",
+      "url": "https://doi.org/10.3389/frym.2020.582433",
+      "year": 2021
+    },
+    {
+      "authors": "Daganzo, C. F.",
+      "database": "elsevier",
+      "doi": "10.1016/j.trb.2009.04.002",
+      "source": "Transportation Research Part B: Methodological",
+      "source_site": "https://doi.org/10.1016/j.trb.2009.04.002",
+      "title": "A headway-based approach to eliminate bus bunching: Systematic analysis and comparisons",
+      "url": "https://doi.org/10.1016/j.trb.2009.04.002",
+      "year": 2009
+    },
+    {
+      "authors": "Osuna, E. E.; Newell, G. F.",
+      "database": "crossref",
+      "doi": "10.1287/trsc.6.1.52",
+      "source": "Transportation Science",
+      "source_site": "https://doi.org/10.1287/trsc.6.1.52",
+      "title": "Control Strategies for an Idealized Public Transportation System",
+      "url": "https://doi.org/10.1287/trsc.6.1.52",
+      "year": 1972
+    },
+    {
+      "authors": "Nagatani, T.",
+      "database": "physical review",
+      "doi": "10.1103/PhysRevE.63.036115",
+      "source": "Physical Review E",
+      "source_site": "https://doi.org/10.1103/PhysRevE.63.036115",
+      "title": "Bunching transition in a time-headway model of a bus route",
+      "url": "https://doi.org/10.1103/PhysRevE.63.036115",
+      "year": 2001
+    },
+    {
+      "authors": "Bartholdi, J. J.; Eisenstein, D. D.",
+      "database": "elsevier",
+      "doi": "10.1016/j.trb.2011.11.001",
+      "source": "Transportation Research Part B: Methodological",
+      "source_site": "https://doi.org/10.1016/j.trb.2011.11.001",
+      "title": "A self-coordinating bus route to resist bus bunching",
+      "url": "https://doi.org/10.1016/j.trb.2011.11.001",
+      "year": 2012
+    },
+    {
+      "authors": "Xuan, Y.; Argote, J.; Daganzo, C. F.",
+      "database": "elsevier",
+      "doi": "10.1016/j.trb.2011.07.009",
+      "source": "Transportation Research Part B: Methodological",
+      "source_site": "https://doi.org/10.1016/j.trb.2011.07.009",
+      "title": "Dynamic bus holding strategies for schedule reliability: Optimal linear control and performance analysis",
+      "url": "https://doi.org/10.1016/j.trb.2011.07.009",
+      "year": 2011
+    },
+    {
+      "authors": "Franco Lima, L.; Castelan Carlson, R.; Kraus Junior, W.; Zimmermann, L.; Koehler, L. A.",
+      "database": "crossref",
+      "doi": "10.14295/transportes.v29i3.2650",
+      "source": "Transportes",
+      "source_site": "https://doi.org/10.14295/transportes.v29i3.2650",
+      "title": "Load-sensitive bus headway control for reducing onboard passenger waiting time",
+      "url": "https://doi.org/10.14295/transportes.v29i3.2650",
+      "year": 2021
+    },
+    {
+      "authors": "Shelat, S.; Cats, O.; van Oort, N.; van Lint, J. W. C.",
+      "database": "taylor francis",
+      "doi": "10.1080/23249935.2022.2028929",
+      "source": "Transportmetrica A: Transport Science",
+      "source_site": "https://doi.org/10.1080/23249935.2022.2028929",
+      "title": "Evaluating the impact of waiting time reliability on route choice using smart card data",
+      "url": "https://doi.org/10.1080/23249935.2022.2028929",
+      "year": 2022
+    },
+    {
+      "authors": "Soza-Parra, J.; Munoz, J. C.; Raveau, S.",
+      "database": "taylor francis",
+      "doi": "10.1080/21680566.2021.1906350",
+      "source": "Transportmetrica B: Transport Dynamics",
+      "source_site": "https://doi.org/10.1080/21680566.2021.1906350",
+      "title": "Factors that affect the evolution of headway variability along an urban bus service",
+      "url": "https://doi.org/10.1080/21680566.2021.1906350",
+      "year": 2021
+    },
+    {
+      "authors": "Vismara, L.; Saw, V.-L.; Chew, L. Y.",
+      "database": "wiley",
+      "doi": "10.1155/2022/8996439",
+      "source": "Complexity",
+      "source_site": "https://doi.org/10.1155/2022/8996439",
+      "title": "Synchronising Bus Bunching to the Spikes in Service Demand Reduces Commuters' Waiting Time",
+      "url": "https://doi.org/10.1155/2022/8996439",
+      "year": 2022
+    },
+    {
+      "authors": "Venkateswararao Koppisetti, M.; Kavitha, V.",
+      "database": "springer",
+      "doi": "10.1007/s12469-024-00390-7",
+      "source": "Public Transport",
+      "source_site": "https://doi.org/10.1007/s12469-024-00390-7",
+      "title": "Dynamic headway policies using minimal information to optimize bunching and waiting times",
+      "url": "https://doi.org/10.1007/s12469-024-00390-7",
+      "year": 2025
+    }
+  ],
+  "sections": [
+    {
+      "title": "Introduction",
+      "text": "A timetable can promise six buses each hour while passengers still endure punishing waits. The promise describes vehicle supply, whereas the passenger experiences the spacing between successive arrivals. When two buses arrive almost together, the following absence may stretch far beyond the advertised interval. People reaching the stop during that absence inherit most of the delay. Frequency alone therefore gives an incomplete account of service quality at a neighbourhood stop. Classic transit research already separated service frequency, schedule reliability and passenger wait times at stops [1]. That separation remains the starting point for any honest comparison before and after an itinerary change.\n\nThe catalogue situation behind this audit is simple to picture. A resident waits at the same stop before a route alteration and again afterwards. She wants to know whether the new itinerary genuinely shortened her wait. An observer with a clipboard, a phone timer or an automatic vehicle location feed tries to answer her. The observer watches for a limited period, lists the gaps between buses, and computes an average. Every later claim about improvement rests on that modest list. The central problem of this article is that the list itself can be quietly rigged by its boundaries.\n\nWaiting-time paradoxes are usually explained through length-biased sampling of intervals by arriving passengers [2]. A passenger arriving at a random moment is more likely to land inside a long gap than a short one. That mechanism makes experienced waiting exceed half the mean headway whenever spacing varies. The present audit turns the sampling lens around and points it at the observer instead. A finite observation window is more likely to contain a short gap completely than a long gap. Passengers oversample long intervals, while clipboard windows undersample them. Two opposite biases can therefore coexist inside one apparently careful measurement exercise.\n\nThe question matters because itinerary changes are often judged with short before-and-after counts. A school project, a residents association or a transport authority may observe one morning peak in each period. Complete headways inside the observation period look like clean data, while partial gaps at the edges look like clutter. Discarding those edge fragments feels tidy and harmless. The calculations below show that this tidiness can erase a real improvement or invent a deterioration. Headway-based control research treats spacing regularity as the quantity worth protecting [3]. Protecting regularity also requires measuring it without a window that preferentially deletes irregularity.\n\nThis article makes an original contribution by isolating window censoring as a distinct audit failure. Earlier discussions of bunching emphasise variance, passenger weighting and control strategies for restoring even spacing [3]. Those topics remain essential, yet they assume that the analyst possesses a representative list of headways. Here the prior step receives scrutiny, namely how a bounded observation period selects which headways become data. The novel element is an exact containment-weight formula with a checkable two-regime example. The same example yields a correction, a non-identifiability boundary and practical recording rules. Together they extend waiting-time audits from arithmetic on supplied numbers to scrutiny of number collection itself.\n\nThe argument proceeds through a deliberately transparent composite model rather than invented fieldwork. Both regimes supply the same mean headway of ten minutes, so frequency cannot explain any contrast. Only dispersion changes, falling after the itinerary alteration. True expected waiting consequently improves by a substantial and exactly computable amount. Windows of fifteen, twenty, thirty, sixty and one hundred twenty minutes then filter the same underlying distributions. Each window length produces a naive estimate from complete intervals only. Comparing those estimates with the truth exposes the size, direction and occasional reversal caused by censoring.\n\nThree warnings should accompany the model from the outset. First, passengers are assumed to arrive uniformly at random, which suits frequent services better than sparse timetabled ones. Second, the two-point headway distributions are teaching devices, not measurements from any real route. Third, the window start is treated as random relative to bus arrivals, matching an observer who arrives independently. These assumptions are stated so that every number can be recomputed and every limit can be challenged. A model that hides its premises would repeat the very audit failure under examination.\n\nThe school mathematics behind the problem is accessible long before university probability. Students can graph headway against time, compute rates of change and compare areas under step functions. A window on that graph is literally a rectangle sliding across the horizontal axis. Intervals fitting inside the rectangle are visible in full, while taller excursions cross its borders. Visualising selection as geometry turns an abstract bias into something a class can manipulate. Curricular work on variation, function graphs and rates gains a civic application with real stakes. The resident at the stop becomes a reason to care about domain restriction.\n\nDigital data collection does not automatically abolish the boundary problem. Automatic vehicle location feeds are often extracted for a chosen hour, peak period or service day. Geofence timestamps may begin when a bus enters a virtual zone and end when it leaves. Analysts then join consecutive records and quietly drop incomplete pairs at extraction edges. The clipboard has become a database query, yet the censoring geometry remains identical. Software speed can multiply a biased estimator across hundreds of stops before anyone notices. Audit questions must therefore follow the data pipeline, not only the person holding a timer."
+    },
+    {
+      "title": "Theoretical Background",
+      "text": "A headway is the elapsed time between two successive bus arrivals at one stop. If headways were perfectly regular at ten minutes, a randomly arriving passenger would wait five minutes on average. Irregularity breaks that neat half-headway intuition. Long gaps occupy more clock time, so random passenger arrivals fall into them disproportionately often. The waiting-time paradox names this effect and explains why averages mislead intuition [2]. Expected waiting equals the mean squared headway divided by twice the mean headway. Variance therefore enters passenger welfare directly, not as a decorative statistical extra.\n\nThe formula can be read as half the mean headway plus an excess waiting penalty. That penalty grows with the squared coefficient of variation of headways. Two services with identical frequency can consequently deliver very different waits. Bowman and Turnquist modelled how frequency and schedule reliability jointly shape passenger waiting [1]. Their distinction warns evaluators against celebrating extra buses while spacing deteriorates. It also warns against praising regularity while frequency collapses. A complete audit reports mean spacing, dispersion and expected waiting together, because each quantity answers a different question.\n\nBus bunching supplies the physical mechanism that creates extreme spacing. A delayed bus meets more waiting passengers, spends longer boarding them, and falls further behind. The following bus meets emptier stops, travels faster, and catches up. Osuna and Newell analysed control strategies for an idealised public transportation system with such interactions [4]. Nagatani later described a bunching transition inside a time-headway model of a bus route [5]. The pair of vehicles then behaves almost like one vehicle, followed by a long unserved absence. Passengers experience that absence, even though the vehicle count per hour looks unchanged.\n\nControl research responds by holding buses, adjusting speeds or coordinating departures around spacing targets. Bartholdi and Eisenstein proposed a self-coordinating route whose headways tend to equalise after disturbances [6]. Daganzo compared headway-based approaches intended to eliminate bunching systematically [3]. Such strategies aim to compress the headway distribution around its mean. Their success, however, must be verified with measurements that can actually see long gaps. A short observation window that deletes the worst absences could certify a failing route as regular. Measurement design is therefore part of control design, not an administrative afterthought.\n\nRenewal theory gives precise language for the two sampling schemes in conflict. Choosing an interval from a list of headways gives each occurrence equal weight. Choosing a random clock moment gives longer intervals weight proportional to their duration. Passenger waiting follows the clock-moment scheme under uniform arrivals. Window containment follows a third scheme, because an interval must fit entirely between two boundary instants. Its weight depends on the spare length remaining after placing the interval inside the window. That spare length shrinks as the headway grows, producing anti-length-biased selection.\n\nCensoring terminology clarifies what happens at the boundaries. The gap already running when observation begins is left-censored, because its start was not seen. The gap still running when observation ends is right-censored, because its finish lies beyond the record. Deleting both fragments is sometimes called complete-interval analysis. Complete intervals are convenient for spreadsheet averages, yet convenience does not imply representativeness. In survival analysis, censored observations still carry information about exceeding a known duration. A bus audit can borrow that principle by retaining boundary fragments as lower bounds rather than discarding them.\n\nThe itinerary-change setting adds a comparative twist to ordinary censoring bias. Before the change, dispersion is high and long gaps are common. After the change, spacing tightens and long gaps become less extreme. A fixed window therefore censors the earlier regime more severely than the later regime. Bias is differential, meaning that it does not cancel when the two estimates are subtracted. Differential bias can shrink an improvement, hide it entirely or reverse its sign. Equal observation lengths before and after do not guarantee a fair comparison when distributions differ.\n\nLength-biased sampling and window censoring also interact in a subtle way. Passengers suffer most during long gaps, which are precisely the gaps an observer is least likely to record completely. The people with the worst experience thus correspond to the intervals with the weakest representation in the dataset. Complaints from those passengers may then look inconsistent with official averages. The inconsistency is an artefact of two different sampling frames, not evidence that passengers exaggerate. Naming the frames reconciles lived experience with arithmetic and protects both from dismissal.\n\nMissing-data language offers another useful classification for deleted boundary gaps. Their absence depends on the unobserved length itself, because longer intervals are likelier to cross a boundary. That dependence is the hallmark of missingness that is not at random. Complete-case analysis under such missingness generally estimates a distorted population. The distortion here has a known mechanism, which is why exact correction weights exist. Known mechanisms should be modelled rather than lamented as unavoidable noise. Ignoring a derivable selection rule wastes information that the design itself provides.\n\nA triangular weight picture makes the mechanism memorable for non-specialists. Plot headway length horizontally and containment weight vertically for a fixed window. Weight declines linearly from the full window length at zero headway to zero at the window length. Short gaps sit near the tall left edge, while long gaps slide down the slope. Multiplying the headway distribution by that descending line tilts the recorded sample leftwards. Passenger sampling multiplies by an ascending line instead, tilting experience rightwards. Two triangles pointing in opposite directions summarise the whole paradox.\n\nEquity considerations sharpen the theoretical point beyond estimator efficiency. Long gaps concentrate harm on passengers with inflexible jobs, caring duties or medical appointments. Those passengers may also have fewer alternatives when a bus finally arrives crowded. Deleting long gaps from evaluation therefore deletes disproportionate harm from the decision record. Waiting-time paradox research hints at behavioural consequences when experience contradicts averages [2]. People abandon services whose worst waits are officially invisible. Invisibility can then justify further cuts, completing a feedback loop against captive riders."
+    },
+    {
+      "title": "Approach",
+      "text": "The method uses a declared composite model with invented distributions and no field observations. Before the itinerary change, each headway equals two minutes with probability one half. It equals eighteen minutes with the remaining probability one half. After the change, headways equal six or fourteen minutes, again with equal probability. Both distributions have mean ten minutes, corresponding to six buses per hour on average. The earlier variance is sixty-four square minutes, while the later variance is sixteen. Dispersion therefore falls by three quarters while frequency stays fixed.\n\nThe first step computes true expected waiting under uniform passenger arrivals. Squaring and averaging the earlier headways gives one hundred sixty-four square minutes. Dividing by twice the mean gives forty-one fifths of a minute, or eight minutes plus one fifth. The later mean square equals one hundred sixteen square minutes. Its expected wait is twenty-nine fifths of a minute, or five minutes plus four fifths. The genuine improvement is twelve fifths of a minute, nearly twenty-nine percent of the earlier wait. These exact fractions anchor every later comparison.\n\nThe second step places an observation window of length T at a random phase relative to arrivals. An interval of length h fits completely inside the window only for a restricted set of starting positions. The window must begin no earlier than h minus T relative to the interval start. It must also begin no later than the interval start itself. The admissible starting range therefore has length T minus h when h is below T. When h reaches or exceeds T, the admissible range vanishes entirely. Inclusion weight is consequently proportional to the positive part of T minus h.\n\nThe third step converts inclusion weights into the distribution of recorded complete intervals. Each headway value receives weight equal to its probability multiplied by its spare room. Normalising those weights gives the share of each value inside a complete-interval sample. The naive auditor then computes the recorded mean and recorded mean square. Substituting them into the waiting formula yields the naive expected-wait estimate. This procedure mirrors a spreadsheet that averages only gaps fully observed between the first and last recorded buses. Boundary fragments contribute nothing to that spreadsheet, exactly as in many quick counts.\n\nWindow lengths of fifteen, twenty, thirty, sixty and one hundred twenty minutes form the comparison set. Fifteen minutes is shorter than the earlier long gap, creating an extreme deletion case. Twenty minutes barely exceeds that long gap, so containment remains rare for it. Thirty and sixty minutes resemble plausible school, community or agency observation periods. One hundred twenty minutes tests whether a generous window makes the problem negligible. Criteria for judging bias include absolute error, percentage error and the sign of the before-after contrast. A method that preserves sign but halves improvement still fails an audit standard.\n\nThe fourth step derives an inverse-probability correction for complete intervals. Each recorded headway receives weight one divided by its spare room inside the window. Rarely contained long gaps consequently count more heavily after correction. Weighted averages then recover the underlying distribution whenever every possible headway fits. The correction is exact in expectation under the stated random-phase assumption. It cannot recover headway values at or beyond the window length, because their inclusion probability is zero. That boundary separates a statistical correction problem from a non-identifiability problem.\n\nControl-oriented literature supplies the practical backdrop for these methodological choices. Xuan, Argote and Daganzo analysed dynamic holding strategies for schedule reliability [7]. Franco Lima and colleagues studied load-sensitive headway control for reducing onboard passenger waiting [8]. Both lines of work presume that headways and loads can be observed well enough to guide decisions. The present approach complements them by auditing the observation layer underneath any controller. Data selection criteria, inclusion rules and boundary handling are specified before results are interpreted. No real route, passenger or operator is represented by the composite numbers.\n\nSensitivity checks vary the window length while holding both service regimes fixed. That design isolates censoring from every other source of change. A second sensitivity view asks how large a window must become before error falls below five percent. A third view examines estimators that retain boundary information instead of deleting it. Those alternatives include follow-up beyond the window, lower-bound recording and passenger arrival sampling. Comparing estimators under identical truth reveals which recording rule deserves recommendation. The analysis is theoretical, so its force comes from exact derivation rather than sample size.\n\nA classroom replication can reproduce the inclusion weights with paper strips and a ruler. Cut strips of two, six, fourteen and eighteen centimetres to represent headway lengths. Draw a twenty-centimetre window on a long timeline and slide it to random positions. Count how often each strip fits completely inside the drawn boundaries. Frequencies should approach the theoretical containment shares as trials accumulate. Students then compare strip counts with passenger arrival dots scattered uniformly along the timeline. The contrast between dot sampling and strip containment becomes tactile rather than merely algebraic.\n\nAn alternative estimator records intervals that start inside the window, regardless of when they end. Follow-up observation continues until the final started interval closes. Every started interval then receives a complete measurement, removing right-censoring by design. The interval already running at the start remains excluded, because its beginning preceded observation. Starting instants form a fairer sampling frame than containment, provided starts are not manipulated. Analysts must still declare whether the frame counts starts, endings, containments or passenger arrivals. Each frame estimates a subtly different population, even with identical buses.\n\nPhase alignment receives a dedicated sensitivity discussion in the audit protocol. If observation always begins exactly at a scheduled departure, the first gap is not random-phase. If it begins at peak onset, headways may be lengthening systematically during the window. Random-phase formulas then approximate rather than exactly describe inclusion probabilities. Recording clock time, scheduled time and actual boundary arrivals allows phase to be examined. Before-and-after windows should match phase rules as closely as matching duration. Equal length with unequal phase is another route to differential bias."
+    },
+    {
+      "title": "Development and Discussion",
+      "text": "The true regimes differ only in dispersion, yet passenger experience differs sharply. Earlier headways have standard deviation eight minutes around the ten-minute mean. Later headways have standard deviation four minutes around the same mean. Excess waiting falls from sixteen fifths of a minute to four fifths. In ordinary language, irregularity adds more than three minutes before the change and under one minute afterwards. The itinerary change is therefore a regularity improvement, not a frequency improvement. Any evaluation that reports only buses per hour would miss the entire benefit.\n\nA fifteen-minute window produces the most dramatic distortion in the audit. Earlier eighteen-minute gaps can never fit completely inside such a window. Every recorded complete interval from the earlier regime is consequently a two-minute gap. The naive expected wait becomes one minute, absurdly better than the truth. Later six-minute and fourteen-minute gaps both fit, although fourteen-minute gaps fit rarely. Their recorded shares are nine tenths and one tenth, giving a naive wait of sixty-five seventeenths of a minute. The better regime appears almost four times worse than the worse regime.\n\nThat reversal is not a rounding accident or a pathological probability trick. It follows directly from zero inclusion probability for gaps exceeding the window. The earlier regime hides its worst feature outside the recording frame. The later regime exposes moderate gaps that the frame can contain. An auditor comparing only complete intervals would recommend reverting a beneficial itinerary change. Such a recommendation would punish the very regularity that passengers value. Short windows are therefore dangerous precisely when service is irregular enough to need investigation.\n\nA twenty-minute window avoids total exclusion but still erases the improvement. Earlier two-minute gaps receive containment weight eighteen, while eighteen-minute gaps receive weight two. After including equal probabilities and normalising, recorded shares become nine tenths and one tenth. The recorded mean is eighteen fifths of a minute and the recorded mean square is thirty-six. Naive expected waiting equals five minutes exactly. Later gaps produce recorded shares of seven tenths and three tenths. Their naive expected waiting also equals five minutes exactly, despite the true advantage of twelve fifths.\n\nEquality at twenty minutes deserves emphasis because it looks like a careful null result. An auditor might report that the itinerary change made no difference to waiting. The report would be internally consistent with the recorded complete intervals. It would nevertheless be false about passenger experience under the model truth. Differential censoring compressed the earlier estimate far more than the later estimate. The earlier naive wait understates truth by sixteen fifths of a minute. The later estimate understates truth by only four fifths. Unequal understatement manufactured the apparent tie.\n\nThirty-minute observation improves matters without restoring fairness. Earlier recorded shares become seven tenths for two-minute gaps and three tenths for eighteen-minute gaps. The recorded mean rises to thirty-four fifths of a minute, still far below ten. Naive waiting reaches one hundred twenty-five seventeenths of a minute. Later recorded shares become three fifths and two fifths, with recorded mean forty-six fifths. Naive waiting there equals two hundred fifty forty-sixths, simplified as one hundred twenty-five twenty-thirds. The estimated improvement is roughly four fifths of the genuine improvement, so one fifth still vanishes.\n\nSixty-minute observation, a full hour at the stop, remains visibly biased. Earlier naive waiting is about seven minutes and fifteen sixteenths, below the true eight and one fifth. Later naive waiting is about five minutes and two thirds, below five and four fifths. The estimated gain is therefore smaller than the genuine twelve fifths. Even one hundred twenty minutes leaves a small downward bias in both regimes. Longer windows dilute censoring because spare room becomes large relative to headway differences. Dilution is not elimination, and audit reports should not describe it as such.\n\nThe pattern of recorded means explains why naive frequency also misleads. Complete-interval samples suggest mean headways far below ten minutes in irregular regimes. An auditor converting that mean into buses per hour would overstate service supply. At twenty minutes, the earlier recorded mean implies more than sixteen buses per hour. The true supply is six buses per hour in both regimes. Window censoring thus flatters both frequency and waiting simultaneously. A route can look frequent, regular and passenger-friendly merely because its long absences escaped the frame.\n\nInverse-probability weighting repairs the twenty-minute and thirty-minute estimates exactly in expectation. Recorded eighteen-minute gaps receive much larger correction weights than recorded two-minute gaps. Weighting restores equal underlying shares for the two earlier values. The corrected mean returns to ten minutes and corrected expected waiting returns to forty-one fifths. The same procedure restores the later regime whenever the window exceeds fourteen minutes. Correction requires knowing the window length and trusting the random-phase inclusion model. It also requires enough recorded long gaps for weights to stabilise in finite samples.\n\nFinite-sample variability is the price of aggressive correction. When long gaps are rarely contained, a handful of them carries enormous weight. One extra recorded long gap can swing the corrected estimate substantially. Confidence intervals must therefore widen as the window approaches the longest headway. Reporting a corrected point estimate without uncertainty would replace censoring bias with false precision. Bootstrap resampling of recorded intervals can display that instability honestly. Better still, the recording design can avoid extreme weights by extending follow-up beyond the nominal window.\n\nBoundary follow-up is the simplest design repair available to a human observer. The observer can note the last bus before the window and the first bus after it. Intervals crossing either boundary then become fully measured instead of censored fragments. Alternatively, observation can start at a bus arrival and end at a later bus arrival. That arrival-anchored design records complete intervals by construction, although the number of intervals becomes random. Each alternative changes the sampling frame and must be declared in the report. Undeclared frame changes between before and after periods recreate differential bias.\n\nPassenger-centred sampling offers another route around complete-interval deletion. Interviewing or counting passengers who arrive during the window samples gaps with length bias. Their realised waits estimate passenger experience directly, subject to consent and measurement practicality. Smart-card research shows that waiting-time reliability influences route choice in measurable ways [9]. Such evidence supports measuring waiting as passengers encounter it, not merely as vehicles supply it. Vehicle headways remain useful for operations, while passenger waits remain decisive for welfare. An audit should keep those two objects conceptually separate.\n\nHeadway variability also evolves along a route rather than appearing only at one stop. Soza-Parra, Munoz and Raveau examined factors affecting headway variability along an urban bus service [10]. A window at a downstream stop may therefore censor a different distribution from an upstream window. Comparing stops with equal clock durations can still produce unequal inclusion probabilities. Route-level audits need stop-specific window lengths or boundary follow-up at every location. Otherwise, downstream irregularity may be hidden more strongly than upstream irregularity. Spatial comparisons inherit the same differential bias as temporal comparisons.\n\nRecent control studies continue to optimise bunching and waiting under richer information conditions. Vismara, Saw and Chew explored synchronising bunching with demand spikes to reduce commuter waiting [11]. Koppisetti and Kavitha studied dynamic headway policies using minimal information [12]. Those advances make measurement quality more important, not less. A controller fed censored headways may hold buses according to a flattering fiction. Evaluation of any policy should therefore disclose how headways were sampled and which intervals were excluded. Algorithmic sophistication cannot compensate for a biased input frame.\n\nThe composite model also clarifies what a minimum audit protocol should contain. Report the window start rule, window length, boundary handling and number of partial intervals. Publish recorded headways separately from corrected estimates, so readers can recompute both. State whether passenger arrivals were assumed uniform or measured directly. Give mean headway, dispersion, expected waiting and excess waiting for each period. Include a sensitivity table across plausible window lengths when historical counts used short frames. These disclosures cost little and prevent the strongest misinterpretations found here.\n\nSeveral limitations bound the reach of the exact numbers. Real headway distributions are continuous, correlated across successive buses and shaped by signals, dwell times and traffic. Passenger arrivals may cluster around timetable knowledge, school dismissal or connecting services. Window starts may be chosen at peak onset rather than randomly, creating phase dependence. Capacity constraints can leave passengers behind, adding a second wait beyond the next arrival. None of these complications rescues complete-interval deletion as a default. They argue for richer models whose sampling frames are still declared and audited.\n\nContinuous headway distributions soften the arithmetic without changing the direction of bias. Suppose gaps follow a smooth distribution with a long right tail instead of two point masses. Containment weight still declines linearly until the window length, then drops to zero. Tail gaps beyond the window vanish from complete-interval samples entirely. Recorded variance consequently understates true variance, and recorded skewness is muted. The two-point model exaggerates clarity, not the existence of the phenomenon. Any distribution with spread and support near the window length suffers some deletion.\n\nPeak and off-peak comparisons face a related trap inside a single day. Peak headways may be shorter on average yet more variable because of congestion and dwell surges. Off-peak gaps may be longer but steadier, fitting less often inside a fixed window. A thirty-minute count could therefore flatter off-peak regularity or peak frequency in unexpected ways. Comparing periods requires either much longer windows or boundary follow-up in both. Service planners should resist ranking periods from equal-duration complete-interval extracts. Duration equality is a weak fairness criterion when distributions differ in scale.\n\nDecision thresholds magnify small biases into consequential classification errors. Suppose funding requires expected waiting below six minutes after an itinerary change. The later regime truly satisfies that threshold at five minutes and four fifths. A fifteen-minute window reports under four minutes, passing it for the wrong reason. The earlier regime also appears to pass at one minute, hiding the need for intervention. Thresholds applied to censored estimates can certify failure and success with equal confidence. Audit reports should show distance from thresholds under corrected and uncorrected calculations.\n\nUncertainty statements deserve the same boundary awareness as point estimates. Standard errors computed from recorded intervals treat the sample as if it were representative. They measure variation among contained gaps, not uncertainty about deleted long gaps. A narrow interval around a censored mean can therefore exclude the truth with high confidence. Correction weights widen intervals appropriately when long gaps are rare. Sensitivity bounds can also ask how bad deleted gaps would need to be to overturn conclusions. Honest uncertainty includes design ignorance, not only sampling noise.\n\nA practical reporting template can fit on one page without sacrificing the essential safeguards. Its first line states the stop, direction, date type and clock interval observed. Its second line records the boundary rule and the number of partial intervals retained. A small table then gives recorded, corrected and passenger-centred estimates side by side. Footnotes explain arrival assumptions, capacity exclusions and any timetable knowledge among passengers. Decision-makers see both the headline number and the frame that produced it. Transparency becomes a formatting habit rather than a methodological confession."
+    },
+    {
+      "title": "Conclusion",
+      "text": "The objective was to audit how a finite observation window hides long bus headways and distorts waiting-time comparisons. The composite method held mean headway fixed at ten minutes in both regimes. Only dispersion changed, so true expected waiting fell from forty-one fifths to twenty-nine fifths of a minute. Containment weighting then showed why complete intervals undersample long gaps. Results demonstrated erasure at twenty minutes, reversal at fifteen minutes and persistent bias at sixty minutes. Censoring bias therefore belongs beside headway variance in every serious bus waiting-time audit.\n\nThe conclusion for practice is direct and inexpensive to implement. Auditors should record boundary intervals instead of deleting partial gaps at the edges. Follow-up should extend beyond the nominal window until crossing intervals finish. Window length, start rule and exclusion count should appear in every before-and-after report. Inverse-probability weighting can repair estimates when all headways fit inside the window [7]. No correction can recover gaps that never fit, so design must prevent zero inclusion. Longer windows help, yet they do not excuse silent deletion.\n\nPassenger experience remains the standard against which vehicle statistics should be judged. Waiting-time reliability shapes route choice and perceived service quality [9]. Headway control can equalise spacing and resist bunching when measurement feeds it honestly [6]. The window that hides long gaps undermines both evaluation and control at once. Naming censoring bias protects residents who endured the longest absences from being averaged away. A fair audit lets those absences enter the record, the arithmetic and the decision.\n\nFor students, the audit connects graphs, rates, probability and civic decision-making in one compact example. Sliding a window across a timeline shows how domain choices alter averages before any formula is applied. Fractions keep every result checkable by hand, while the correction weight introduces inverse-probability reasoning gently. The lesson generalises to surveys, sensors and administrative extracts far beyond bus stops. Whenever a frame has edges, ask which observations the edges preferentially exclude. That single question prevents many confident but distorted comparisons.\n\nThe broader moral concerns every bounded frame used to judge a changing system. Hospital shifts, school terms, sensor deployments and budget years all create edges that select observations. Longer or more variable episodes cross those edges more often than brief tidy ones. Complete-case summaries then flatter precisely the systems with the most disruptive extremes. Boundary-aware recording is a modest habit with disproportionate protective value. It keeps the longest waits, and the people enduring them, inside the evidence."
+    }
+  ],
+  "slug": "bus-stop-window-censoring-long-headway-waiting-time-audit-mathematics",
+  "tables": [
+    {
+      "caption": "Declared composite regimes with equal mean headway. Headways are invented teaching values, not field observations; expected waiting assumes uniform passenger arrivals.",
+      "rows": [
+        [
+          "Regime",
+          "Headway values (min)",
+          "Mean (min)",
+          "Variance (min^2)",
+          "Mean square (min^2)",
+          "True expected wait (min)",
+          "Excess wait (min)"
+        ],
+        [
+          "Before itinerary change",
+          "2 or 18, equally likely",
+          "10",
+          "64",
+          "164",
+          "8.20",
+          "3.20"
+        ],
+        [
+          "After itinerary change",
+          "6 or 14, equally likely",
+          "10",
+          "16",
+          "116",
+          "5.80",
+          "0.80"
+        ]
+      ],
+      "source": "Author's exact calculations from the declared composite distributions stated in the Approach section."
+    },
+    {
+      "caption": "Naive complete-interval estimates by observation-window length under the declared composite model. Boundary fragments are deleted, as in a quick clipboard count.",
+      "rows": [
+        [
+          "Window (min)",
+          "Before: recorded mean",
+          "Before: naive wait",
+          "After: recorded mean",
+          "After: naive wait",
+          "Naive improvement",
+          "True improvement"
+        ],
+        [
+          "15",
+          "2.00",
+          "1.00",
+          "6.80",
+          "3.82",
+          "-2.82 (reversal)",
+          "2.40"
+        ],
+        [
+          "20",
+          "3.60",
+          "5.00",
+          "8.40",
+          "5.00",
+          "0.00 (erased)",
+          "2.40"
+        ],
+        [
+          "30",
+          "6.80",
+          "7.35",
+          "9.20",
+          "5.43",
+          "1.92",
+          "2.40"
+        ],
+        [
+          "60",
+          "8.72",
+          "7.94",
+          "9.68",
+          "5.66",
+          "2.28",
+          "2.40"
+        ],
+        [
+          "120",
+          "9.42",
+          "8.09",
+          "9.85",
+          "5.74",
+          "2.35",
+          "2.40"
+        ]
+      ],
+      "source": "Author's exact containment-weight calculations from the declared composite distributions; no real stop was observed."
+    }
+  ],
+  "title": "The Window That Hides Long Gaps: Censoring Bias in Bus Headway and Waiting-Time Audits"
+}
