@@ -1,0 +1,239 @@
+% Dragonfly article - professional LaTeX, compiled to article.pdf.
+% Journal: Dragonfly Journal of Mathematics (no author name in the paper; ORCID only).
+% Dragonfly code: Dragonfly-VjEI0DLlmKlD
+% Published: 29 December 2026, 21:26 UTC (GMT) (2026-12-29T21:26:56Z)
+% ORCID: https://orcid.org/0009-0007-6299-2008
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[english]{babel}
+\usepackage{amsmath}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage{mathptmx}\usepackage[scaled=0.92]{helvet}\usepackage{courier}
+\else
+  \usepackage{fontspec}
+  \setmainfont{texgyretermes}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic]
+  \setsansfont{texgyreheros}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic]
+  \setmonofont{texgyrecursor}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic,Scale=0.88]
+\fi
+\usepackage[a4paper,top=22mm,bottom=24mm,left=24mm,right=24mm,headheight=14pt]{geometry}
+\usepackage{microtype}
+\usepackage{setspace}\setstretch{1.08}
+\usepackage{parskip}\setlength{\parskip}{0.45em}\setlength{\parindent}{0pt}
+\usepackage[table]{xcolor}
+\definecolor{dgnavy}{HTML}{14213D}
+\definecolor{dggold}{HTML}{B7791F}
+\definecolor{dggray}{HTML}{5A6472}
+\definecolor{dglight}{HTML}{F2F0E9}
+\usepackage{titlesec}
+\titleformat{\section}{\normalfont\large\bfseries\color{dgnavy}}{\thesection}{0.7em}{}
+\titlespacing*{\section}{0pt}{1.5em}{0.55em}
+\titleformat{\paragraph}[runin]{\normalfont\normalsize\bfseries\color{dgnavy}}{}{0pt}{}
+\titlespacing*{\paragraph}{0pt}{0.7em}{0.6em}
+\usepackage{fancyhdr}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{dggray}DRAGONFLY JOURNAL OF MATHEMATICS}
+\fancyhead[R]{\small\sffamily\color{dggray}Theoretical}
+\fancyfoot[L]{\footnotesize\color{dggray}Dragonfly Journal of Mathematics \textperiodcentered{} ORCID 0009-0007-6299-2008}
+\fancyfoot[R]{\footnotesize\color{dggray}\thepage}
+\renewcommand{\headrulewidth}{0.6pt}\renewcommand{\footrulewidth}{0pt}
+\fancypagestyle{firstpage}{\fancyhf{}
+  \fancyfoot[L]{\footnotesize\color{dggray}Dragonfly Journal of Mathematics \textperiodcentered{} ORCID 0009-0007-6299-2008 \textperiodcentered{} CC BY 4.0}
+  \fancyfoot[R]{\footnotesize\color{dggray}\thepage}
+  \renewcommand{\headrulewidth}{0pt}}
+\usepackage{graphicx}\usepackage{booktabs}\usepackage{tabularx}\usepackage{caption}
+\captionsetup{font=small,labelfont={bf,color=dgnavy},margin=6pt}
+\usepackage{tcolorbox}
+\usepackage{enumitem}
+\usepackage{url}\usepackage{xurl}
+\usepackage[colorlinks=true,linkcolor=dgnavy,citecolor=dgnavy,urlcolor=dggold,
+  pdftitle={Equal Distance Is Not Equal Time: Segment Heart Rate Averaging on a Cyclist Hill Climb},pdfauthor={Dragonfly Journal of Mathematics},
+  pdfsubject={Dragonfly Journal of Mathematics},pdfkeywords={heart rate, cyclist hill climb, weighted mean, segment average, time weighting, rate of change}]{hyperref}
+\usepackage{bookmark}
+\widowpenalty=10000\clubpenalty=10000
+\begin{document}
+\thispagestyle{firstpage}
+\begin{center}
+{\sffamily\bfseries\color{dgnavy}\fontsize{13}{16}\selectfont DRAGONFLY JOURNAL OF MATHEMATICS\par}
+\vspace{2pt}
+{\small\sffamily\color{dggray}A science communication journal \textperiodcentered{} Theoretical\par}
+\vspace{6pt}
+{\color{dggold}\rule{\linewidth}{1.6pt}\par}
+\vspace{14pt}
+{\LARGE\bfseries\color{dgnavy}Equal Distance Is Not Equal Time: Segment Heart Rate Averaging on a Cyclist Hill Climb\par}
+\vspace{12pt}
+{\small ORCID: \href{https://orcid.org/0009-0007-6299-2008}{https://orcid.org/0009-0007-6299-2008}\par}
+\vspace{3pt}
+{\small\sffamily\color{dggray}Published: 29 December 2026, 21:26 UTC (GMT)\par}
+\vspace{3pt}{\small\color{dggray}BNCC EM13MAT101 · Mathematics\par}
+\end{center}
+\vspace{8pt}
+\begin{tcolorbox}[colback=dglight,colframe=dggold,boxrule=0.9pt,
+  arc=1.5mm,left=10pt,right=10pt,top=8pt,bottom=8pt]
+{\sffamily\bfseries\color{dgnavy}Abstract\par}\vspace{4pt}
+The objective of this article is to audit the average heart rate reported for an amateur cyclist climbing a neighbourhood hill in four equal-distance segments. The method uses a declared invented composite climb, exact weighted-mean arithmetic, a covariance identity for the averaging error, and sensitivity cases with flatter, steeper and descending profiles. Each segment covers 300 metres, yet the durations rise from 1.0 to 2.5 minutes while segment mean heart rates rise from 132 to 170 beats per minute. Results show that the simple mean of the four segment values is 153.0 beats per minute, whereas the time-weighted mean is 157.6 beats per minute. The unweighted summary therefore understates the climb average by 4.6 beats per minute and places the effort below an illustrative 155 threshold that the correct average crosses. The contribution is a novel transparent audit rule and new framework linking segment duration, heart rate and total beats, so equal distance is never confused with equal time. The conclusion is that segment heart rates must be weighted by duration whenever slow sections occupy more of the clock. Therefore, honest reporting should state total beats, total time, segment durations and the weighting rule beside every average heart rate.
+\par\vspace{7pt}
+{\small\textbf{Keywords:} heart rate, cyclist hill climb, weighted mean, segment average, time weighting, rate of change}
+\end{tcolorbox}
+\vspace{6pt}
+\begin{tcolorbox}[colback=white,colframe=dgnavy!45,boxrule=0.5pt,arc=1.5mm,
+  left=10pt,right=10pt,top=7pt,bottom=7pt]
+\footnotesize\raggedright
+\textbf{Article identifiers}\\[2pt]
+Dragonfly code: \texttt{Dragonfly-VjEI0DLlmKlD} (\url{https://andradepsa.github.io/dragonfly-mathematics/articles/cyclist-hill-segment-heart-rate-equal-distance-time-weighting-audit-mathematics/})\\[3pt]
+\textbf{Published:} 29 December 2026, 21:26 UTC (GMT)\\[3pt]
+\textbf{How to cite:} Equal Distance Is Not Equal Time: Segment Heart Rate Averaging on a Cyclist Hill Climb. Dragonfly Journal of Mathematics. Published 29 December 2026, 21:26 UTC (GMT). \texttt{Dragonfly-VjEI0DLlmKlD}\\[3pt]
+\textbf{License:} CC BY 4.0 (\url{https://creativecommons.org/licenses/by/4.0/})
+\end{tcolorbox}
+
+\section{Introduction}
+A cycling computer can divide a hill into neat pieces of road. Four segments of 300 metres each look balanced on a map. Their mean heart rates can then be averaged with one tap. That last step hides a problem, because equal distance does not imply equal time. The slow upper part of the climb occupies more minutes than the fast lower part. A simple average gives each segment one vote, regardless of how long the rider stayed there. Heart rate, however, accumulates through time, beat after beat. The correct climb average must therefore respect the clock rather than the odometer.
+
+Heart rate monitoring is widely used to describe exercise intensity, although temperature, dehydration, fatigue and day-to-day variation can move the trace \cite{ref1}. Those physiological cautions matter, yet they do not excuse an arithmetic error in summarising a recorded trace. Even a perfectly measured heart rate can be averaged badly. The present audit isolates that narrower mathematical question. It asks what happens when segment means from equal distances are combined without duration weights. The question is small enough for exact calculation and large enough to change an intensity label.
+
+Uphill cycling makes the issue visible because speed falls as gradient and effort rise. Elite riders in an uphill time trial averaged 178 beats per minute over a 9.2 kilometre climb \cite{ref2}. An amateur rider on a short neighbourhood hill will usually record lower values. The averaging logic remains identical at either level. Slow, hard segments last longer, and their high heart rates should count for more minutes. When those segments receive only the same weight as brief easy segments, the reported average drifts downward. The size of that drift depends on how strongly duration and heart rate rise together.
+
+The school mathematics behind the audit concerns variation, graphs, functions and rates of change. Brazil's national curriculum places those ideas in the study of quantities that vary together \cite{ref3}. A hill climb offers a concrete pair of linked variables, namely elapsed time and heart rate. Distance supplies a third variable that can mislead the summary. Students often meet weighted means as an abstract formula with supplied weights. Here the weights have a physical meaning that can be checked with a stopwatch. Each weight is simply the number of minutes spent inside one segment.
+
+The contribution of this article is an audit framework for segment heart rate averages on a climb. It separates three quantities that are often blurred together. The first is the unweighted mean of segment means. The second is the time-weighted mean, which equals total beats divided by total minutes. The third is the distance-weighted mean, which coincides with the unweighted value when segments have equal length. Naming those quantities prevents a common category error. It also shows why a map-based summary cannot replace a time-based physiological summary.
+
+A declared invented composite climb supplies every numerical input. No real rider was measured for this analysis. The composite has four 300 metre segments lasting 1.0, 1.5, 2.0 and 2.5 minutes. Their mean heart rates are 132, 148, 162 and 170 beats per minute. Those values are plausible for a hard amateur effort, but plausibility is not evidence about any person. Their purpose is to make each arithmetic step reproducible. Any reader can replace them with recorded segment data and repeat the same audit.
+
+The gap addressed here is not a lack of heart rate research. Exercise science already explains why heart rate rises, drifts and saturates during hard work \cite{ref1}. The gap lies in everyday reporting practice for segmented activities. Applications and spreadsheets often average the rows that happen to be displayed. If rows represent equal distances, that average silently assumes equal durations. The assumption fails exactly where a hill becomes interesting. This article therefore treats the segment table itself as an object of mathematical scrutiny.
+
+Three research questions organise the analysis. First, how large is the error from averaging equal-distance segment heart rates without weights? Second, what identity explains the sign and size of that error? Third, which reporting checks would catch the error before an intensity conclusion is drawn? The answers use exact arithmetic rather than simulation. Sensitivity cases then test whether the conclusion survives flatter, steeper and descending profiles. A result that depends on one convenient table would be weak. The covariance identity shows that the mechanism is general.
+
+\section{Theoretical Background}
+A weighted arithmetic mean assigns each value a nonnegative weight. Classical treatments of means place that construction beside geometric and harmonic means \cite{ref4}. The weights are not decorative numbers attached after the values are known. They encode how much of the whole each value represents. For heart rate over time, the relevant whole is the duration of the climb. A segment lasting 2.5 minutes represents more of that whole than a segment lasting 1.0 minute. Duration is therefore the natural weight. Any other weight answers a different question, whether or not the label admits it.
+
+Hardy, Littlewood and Pólya developed a systematic theory of inequalities between means \cite{ref5}. Their framework clarifies why different averaging rules need not agree. Arithmetic, geometric and harmonic means summarise positive numbers under different notions of balance. A weighted arithmetic mean adds another degree of freedom through the weights. Changing the weights changes the estimand, not merely the estimate. That distinction is central to this audit. The unweighted segment mean is not a noisy estimate of the time average. It is an exact value of a different quantity, namely the average segment considered as an equal unit.
+
+Modern work on weighted means continues to formalise how weight choices affect inequalities and comparisons \cite{ref6}. The elementary case used here needs only one identity. Let each segment have duration t and mean heart rate h. The time-weighted mean is the sum of products t times h, divided by total time. Each product counts the beats accumulated during that segment. Summing those products gives total beats for the climb. Dividing total beats by total minutes returns beats per minute. Units alone reveal the correct construction. A formula that never multiplies by minutes cannot recover total beats.
+
+The unweighted mean has a parallel interpretation. It adds the four segment heart rates and divides by four. That calculation treats a segment as one observation, however brief or long it may be. Such a mean can be useful for comparing segments as road units. It might describe the typical 300 metre piece of the hill. It does not describe the typical minute experienced by the rider. Confusing the typical segment with the typical minute is the core error. Both summaries can be reported, provided their labels stay honest.
+
+A covariance identity connects the two summaries exactly. The difference between the weighted and unweighted means equals the covariance of duration and heart rate, divided by mean duration. Covariance here uses the population form across the four segments. When longer segments also have higher heart rates, covariance is positive. The time-weighted mean then exceeds the simple segment mean. When longer segments have lower heart rates, the inequality reverses. When duration and heart rate are uncorrelated across segments, the two means coincide. The identity turns a vague warning about weighting into a signed, computable diagnosis.
+
+Heart rate itself is a rate, measured in beats per minute. Averaging a rate over an interval requires care with the denominator. The denominator is time, so time must supply the weights. A similar principle governs average speed. Equal-distance segments travelled at different speeds require a harmonic mean for overall speed. That speed result is a useful companion, although it is not the main object here. In the composite climb, segment speeds fall from 18.0 to 7.2 kilometres per hour. Their arithmetic mean is 11.55 kilometres per hour, while total distance over total time gives 10.29. The same road produces two different averaging traps, one for speed and one for heart rate.
+
+Physiology explains why duration and heart rate often rise together on a climb. Gradient increases power demand while speed drops, so hard sections can take longer. Heart rate also responds with lag and may keep rising after the steepest metres. Longitudinal research in elite cyclists found threshold heart rates fairly stable across a season \cite{ref7}. Stability of a threshold does not imply constancy within one climb. Within the effort, the trace moves from warm-up levels toward a ceiling. Segment means capture that progression in coarse form. Weighting decides how much each stage contributes to the final summary.
+
+Cardiovascular drift adds a further reason for later segments to show higher heart rates. During prolonged exercise in the heat, heart rate rose while stroke volume fell in both running and cycling \cite{ref8}. A seven-minute neighbourhood climb is far shorter than those laboratory protocols. Drift should therefore not be exaggerated for the composite scenario. The main mechanism here is simpler, namely rising gradient and falling speed. Still, drift illustrates a general pattern in exercise data. Later minutes often carry higher heart rates than earlier minutes. Any summary that underweights later, longer segments will tend to understate the effort.
+
+Two recognised mathematical sources anchor the averaging theory in this section \cite{ref4}\cite{ref5}. A modern weighted-mean reference updates that foundation \cite{ref6}. Exercise studies then supply the physiological context for the variables \cite{ref7}\cite{ref8}. That division of labour matters for interpretation. Mathematics determines which average matches a stated question. Physiology determines whether heart rate is a sensible intensity signal at all. Neither field can do the other's job. A correct weighted mean of a badly measured trace remains a summary of bad measurements. Conversely, a precise sensor cannot rescue an incorrectly weighted average.
+
+The theoretical prediction is now sharp. On an uphill profile where slow segments have high heart rates, the simple segment mean will understate the time average. The understatement grows with the covariance between duration and heart rate. It also grows when mean segment duration is small, because the covariance is divided by that mean. Splitting the same climb into more equal-distance pieces does not remove the issue. Finer pieces still have unequal durations on a gradient. Only duration weighting, or equal-time segmentation, aligns the summary with total beats over total time.
+
+\section{Approach}
+The method is an exact arithmetic audit of a declared invented composite climb. The composite rider covers 1.2 kilometres in four consecutive segments. Each segment measures exactly 300 metres along the road. Segment durations are 1.0, 1.5, 2.0 and 2.5 minutes, giving a total of 7.0 minutes. Segment mean heart rates are 132, 148, 162 and 170 beats per minute. Gradient, power, temperature and rider characteristics are deliberately unspecified. Those omissions keep the audit focused on averaging rather than physiology. Every conclusion is conditional on the stated segment table.
+
+The first step computes total beats segment by segment. Multiplying duration by mean heart rate gives 132, 222, 324 and 425 beats. Their sum is 1,103 beats over the whole climb. Dividing by 7.0 minutes gives 157.571 beats per minute, reported as 157.6. That value is the time-weighted mean. It is also the only average consistent with the total beat count. Any competing summary can be tested against that total. A reported average multiplied by total time should return approximately 1,103 beats.
+
+The second step computes the summaries that a careless spreadsheet might produce. The unweighted mean adds 132, 148, 162 and 170, then divides by four. The result is exactly 153.0 beats per minute. Because all segments have equal distance, a distance-weighted mean gives the same 153.0 value. The median segment heart rate is 155.0, midway between 148 and 162. That median happens to sit closer to the time average, but only by accident. None of those three summaries reproduces total beats when multiplied by seven minutes. The unweighted value implies 1,071 beats, which is 32 beats short.
+
+Selection criteria for the composite values were simplicity, monotonicity and checkability. Durations increase in half-minute steps so that weights are easy to verify. Heart rates increase by 16, 14 and 8 beats per minute, suggesting approach toward a ceiling. Speeds derived from distance over duration are 18.0, 12.0, 9.0 and 7.2 kilometres per hour. Those speeds decline as a rider would expect on a steepening hill. No value was tuned to force a particular bias. The bias follows from the joint pattern of longer and harder segments. Readers can audit that claim by perturbing any input.
+
+Internal load research uses heart rate together with duration to quantify training stress \cite{ref9}. That practice supports the time-based view adopted here. A minute at 170 beats per minute contributes more beats than a minute at 132. It also contributes more physiological strain, although strain is not linear in beats. The present audit does not claim that total beats measure training load perfectly. It claims only that an average heart rate must be consistent with elapsed time. Stronger physiological models would need power, perceived exertion or lactate data. Those models would still begin from correctly aggregated heart rate inputs.
+
+Heart rate has also been evaluated as a field measure of moderate-intensity activity \cite{ref10}. Such evaluation depends on comparing mean heart rate with energy expenditure over defined periods. Period definition is therefore part of the measurement, not an afterthought. If periods are equal-distance segments with unequal durations, their means cannot simply be averaged. The protocol below generalises beyond cycling. It applies to running splits, rowing pieces, swimming lengths and any segmented rate. The variable could be cadence, power or pace, provided the denominator is understood. Each rate demands weights matching its own denominator.
+
+The analysis protocol has five explicit steps. Step one states the question, distinguishing typical segment from typical minute. Step two lists segment duration beside every segment mean. Step three multiplies duration by heart rate to obtain segment beats. Step four divides total beats by total time for the headline average. Step five reports the unweighted mean only with a segment label, if at all. A compare check then multiplies the headline average by total time. Failure to recover total beats signals an aggregation error. Inclusion of a segment requires both its duration and its mean heart rate. Exclusion of a partial segment must be declared, because dropping slow metres changes the estimand.
+
+Sensitivity analysis varies the profile while holding the audit rules fixed. A flat profile assigns equal durations, so weighting cannot matter. A steeper profile stretches the final segment and raises its heart rate. A descending profile reverses the heart rate order while keeping the same durations. Those cases test the covariance identity under positive, zero and negative association. They are not additional riders or empirical observations. Each case is another invented table built to expose the mechanism. The procedure therefore separates mathematical necessity from physiological speculation. Whatever the true trace may be, the sign of the error follows the covariance.
+
+Rounding rules were fixed before interpretation. Heart rate averages are reported to one decimal place. Bias is reported in beats per minute and as a percentage of the time-weighted mean. Threshold comparisons use an illustrative boundary at 155 beats per minute. That boundary is not a medical recommendation or a training prescription. It serves only to show that a 4.6 beat error can flip a label. Real zones depend on the individual rider and testing protocol. The audit conclusion does not depend on the chosen boundary. Any boundary between 153.0 and 157.6 would produce the same flip.
+
+\section{Development and Discussion}
+The composite climb takes seven minutes to cover 1.2 kilometres. Overall speed is therefore 10.29 kilometres per hour. Segment speeds decline from 18.0 to 7.2 kilometres per hour as the hill steepens. The final segment takes two and a half times as long as the first. It also carries the highest mean heart rate, at 170 beats per minute. That pairing of longest duration with highest rate drives the averaging error. The first segment contributes only 132 beats, while the last contributes 425. Equal votes for those segments cannot represent equal shares of the effort.
+
+Results show a time-weighted mean of 157.6 beats per minute. The unweighted segment mean is 153.0 beats per minute. The difference is 4.6 beats per minute, or 2.9 percent of the correct average. Multiplied across seven minutes, the shortfall equals 32 missing beats. Those beats did not vanish from the rider's chest. They vanished from the summary because long segments were underweighted. A difference of this size can matter when zones are narrow. It certainly matters when a report claims precision to one decimal place.
+
+The covariance identity reproduces the gap exactly. Mean segment duration is 1.75 minutes, and mean segment heart rate is 153.0. Duration deviations are minus 0.75, minus 0.25, plus 0.25 and plus 0.75 minutes. Heart rate deviations are minus 21, minus 5, plus 9 and plus 17 beats per minute. Their products sum to 32, so population covariance equals 8.0. Dividing 8.0 by mean duration 1.75 gives 4.571 beats per minute. Adding that correction to 153.0 returns 157.571, the time-weighted mean. The identity is not an approximation fitted to the table. It is an algebraic consequence of the definitions.
+
+Each segment's time share clarifies the distortion. The four segments occupy 14.3, 21.4, 28.6 and 35.7 percent of climb time. An unweighted average assigns each of them 25 percent instead. The first segment is therefore overweighted by 10.7 percentage points. The final segment is underweighted by the same 10.7 points. Middle segments are closer to their correct shares, which limits the total error. If the climb were split so that one slow segment held half the time, the error would grow. Weight error, not heart rate level alone, determines the bias.
+
+Distance shares tell the opposite story. Each segment supplies exactly 25 percent of the 1.2 kilometre distance. A distance-weighted heart rate mean consequently equals the unweighted mean. That equality can create false confidence, because distance weighting sounds rigorous. Rigor depends on matching weights to the denominator of the rate. Heart rate has minutes in its denominator, not metres. Weighting by metres answers how heart rate varies across road space. Weighting by minutes answers what the rider experienced over time. Training reports usually ask the second question, even when their tables are organised by distance.
+
+Threshold language magnifies the practical consequence. Suppose an illustrative boundary separates moderate from hard effort at 155 beats per minute. The unweighted mean of 153.0 falls below that boundary. The time-weighted mean of 157.6 falls above it. A coach reading only the segment average would classify the climb as moderate. The rider actually spent the average minute above the boundary. Time above 160 beats per minute tells an even clearer story. Segments three and four last 4.5 minutes combined, which is 64.3 percent of the climb. Counting segments instead would say that half the climb exceeded 160. Half the road did, but nearly two thirds of the time did.
+
+Recent cycling research uses cardiovascular drift and power-to-heart-rate decoupling to judge training response \cite{ref11}. Such indices compare early and late portions of an effort. Their construction presupposes that portions are defined and aggregated coherently. If early and late portions contain unequal durations, simple averaging can contaminate the comparison. The contamination would not reflect fitness, fatigue or adaptation. It would reflect bookkeeping. Careful aggregation is therefore a precondition for physiological interpretation. Sophisticated models cannot repair a headline average that already miscounts beats.
+
+The flat sensitivity case confirms when the error disappears. Give each segment the same duration of 1.75 minutes, keeping the same heart rates. Total time remains seven minutes, and every weight becomes one quarter. The weighted and unweighted means both equal 153.0 beats per minute. Covariance between duration and heart rate is zero because duration does not vary. Equal-time segmentation is thus a valid design choice. A device recording one-minute laps would support simple averaging of lap means. Equal-distance laps do not support that shortcut on a gradient. The segmentation rule must be printed beside the average.
+
+The steeper sensitivity case shows how quickly the error can grow. Durations of 0.8, 1.2, 2.0 and 3.2 minutes sum to 7.2 minutes. Heart rates of 128, 146, 164 and 176 give an unweighted mean of 153.5. Total beats equal 1,168.8, so the time-weighted mean is 162.3 beats per minute. The simple segment average now understates the effort by 8.8 beats per minute. That is 5.4 percent of the correct value. Nothing exotic was required to produce the larger gap. One long, hard final segment holding 44.4 percent of the time was enough.
+
+The descending case reverses the sign of the error. Keep the original durations, but reverse heart rates to 170, 162, 148 and 132. The unweighted mean remains 153.0, because the same four values are averaged. Total beats fall to 1,039, giving a time-weighted mean of 148.4. Simple averaging now overstates the average by 4.6 beats per minute. Covariance is negative, since longer segments carry lower heart rates. This mirror case guards against a lazy rule that segment averages always read low. They read toward the brief segments, whatever those segments contain. Direction depends on the joint pattern, exactly as the identity predicts.
+
+Splitting segments more finely does not by itself solve the problem. Eight segments of 150 metres would still have unequal durations on the hill. Their unweighted mean would approximate a distance-weighted average more closely. It would not converge to the time-weighted mean merely through finer slicing. Convergence to the time average requires weights proportional to duration. Alternatively, sampling heart rate at equal time intervals supports an unweighted mean of samples. That is why second-by-second recordings average correctly without explicit weights. Each sample represents the same slice of time. Segment means represent slices of road, and road slices stretch in time when speed falls.
+
+Missing or partial segments create a related hazard. If the final 300 metres were dropped because a sensor paused, the remaining table would look complete. Its unweighted mean would be 147.3 beats per minute across three segments. Even correct weighting of the surviving segments gives 147.6, not the full-climb 157.6. Aggregation cannot recover an omitted hard section. Reports should therefore state distance covered, time covered and any excluded portion. The audit checks both weighting and coverage. A correct formula applied to an incomplete table still yields the wrong climb.
+
+Mathematical literacy frameworks emphasise formulating, employing and interpreting mathematics in real contexts \cite{ref12}. This audit exercises all three processes on one small table. Formulation asks whether the average describes segments, distance or time. Employment carries out the weighted calculation and the covariance check. Interpretation decides whether an intensity label survives the correction. Students who only practise formula substitution may miss the formulation step. The hill example shows that choosing the estimand is mathematical work. It also gives teachers a context where units expose the right choice.
+
+Several limitations bound the conclusion. Segment mean heart rates hide variation within each 300 metre piece. A surge near a crest could matter for peak effort, although not for total beats if the segment mean is exact. The composite values are invented, so no claim follows about actual amateur riders. Heart rate lag means segment means partly reflect earlier gradient. That lag complicates physiological attribution to road position. It does not affect the aggregation identity, which concerns time accounting. Medical or training decisions would require individual testing and professional guidance. This article supplies an arithmetic audit, not a prescription.
+
+A practical reporting standard follows from the evidence. Every segmented heart rate summary should list segment duration and segment mean together. Headline average heart rate should equal total beats divided by total time. Segment-count averages should be labelled as such and kept out of intensity claims. Time in zone should be computed from durations, not from counts of segments. Distance-based summaries may still describe where effort occurred on the road. They should not be renamed as time-based effort. Those rules cost nothing and require no new equipment. They only require respecting the denominator already present in beats per minute.
+
+A worked check with a second rider profile shows that the audit travels well. Imagine the same four durations paired with heart rates of 140, 150, 158 and 164. The unweighted mean is 153.0 again, by coincidence of construction. Total beats equal 140 plus 225 plus 316 plus 410, which is 1,091. Dividing by seven minutes gives 155.9 beats per minute. The simple average understates this gentler climb by 2.9 beats per minute. A smaller heart rate spread produced a smaller covariance and a smaller error. That dose-response pattern is exactly what the identity predicts. It also warns against quoting a universal correction factor for segment averages. Correction depends on the joint pattern in each table, not on the hill alone.
+
+Uncertainty in segment means does not erase the weighting issue. Suppose each segment mean carries an independent error of about two beats per minute. Weighting those errors by time shares gives a combined error near one beat per minute. The systematic bias of 4.6 beats per minute is several times larger. Random sensor noise and systematic aggregation bias therefore deserve separate treatment. Averaging more segments can reduce random noise while leaving bias untouched. Heart rate monitoring limitations already include physiological variability \cite{ref1}. Adding avoidable arithmetic bias on top of that variability is poor practice. The audit removes the part of the error that costs nothing to remove.
+
+Graphical reporting can make the weighting visible to non-specialists. A bar chart with segment width proportional to duration shows time honestly. Bar height can encode mean heart rate, so bar area encodes beats. The time-weighted mean is then total area divided by total width. Equal-width bars for equal-distance segments hide that geometry. Their areas no longer represent beats, because width has been detached from time. A cumulative beats curve offers another honest display. Its slope at any moment is heart rate, and its endpoints give the average. Both displays connect the formula to a picture that students can inspect.
+
+Classroom use follows naturally from the same displays. Learners can first predict whether the simple mean will read high or low. They can then compute total beats and test their prediction. Reversing the heart rate order turns the exercise into a sign investigation. Changing one duration while holding heart rates fixed isolates the weight effect. Those manipulations teach functions and rates of change through linked variables. They also teach that a mean is a model with assumptions, not a neutral compression. Weighted-mean theory supplies the formal language for that lesson \cite{ref4}\cite{ref6}. The hill supplies a reason to care about the language.
+
+Device designers could prevent most of this error at the source. Lap summaries should store duration, distance and mean heart rate together. Exported tables should never drop the duration column for distance laps. Headline averages should be computed from second-by-second samples or duration weights. Zone summaries should accumulate seconds, not lap counts. Those choices are already natural inside recording software. Errors creep in when users rebuild summaries in spreadsheets from lap rows. A warning beside distance-lap exports would cost little. It could state plainly that lap heart rates require duration weighting.
+
+Coaches and riders can apply a shorter checklist after each climb. First, confirm that segment durations sum to the recorded climb time. Second, multiply each segment mean by its duration and sum the beats. Third, divide by total time and compare with the device headline. Fourth, treat any mismatch beyond rounding as a reporting problem. Fifth, read time in zone from durations rather than segment counts. That routine takes under a minute for a four-segment hill. It scales to longer climbs with a spreadsheet formula. The routine also creates an audit trail for later comparisons between rides.
+
+\section{Conclusion}
+The objective of this article was to audit average heart rate across equal-distance hill segments. The method combined a declared invented composite climb with exact weighted-mean arithmetic. It also used a covariance identity and sensitivity cases to test the mechanism. Results show an unweighted segment mean of 153.0 beats per minute. The time-weighted mean is 157.6 beats per minute, a difference of 4.6. That gap equals 32 beats across the seven-minute climb. It also crosses an illustrative intensity boundary at 155 beats per minute.
+
+The contribution is a simple audit rule with a general identity behind it. Equal distance must never be treated as equal time when averaging heart rate. Duration supplies the weights because minutes form the denominator of the rate. Covariance between duration and heart rate determines the sign of the error. Positive covariance on a climb makes simple segment averaging read low. Negative covariance on a descent makes it read high. Zero covariance, including equal-time segments, removes the discrepancy entirely.
+
+Heart rate monitoring remains useful for describing exercise intensity \cite{ref1}. Uphill time trials show how high and sustained that signal can become \cite{ref2}. Weighted-mean theory explains how segment values should be combined \cite{ref4}\cite{ref6}. Curriculum guidance supports using such contexts to teach variation and rates \cite{ref3}. Mathematical literacy requires interpreting the result, not only computing it \cite{ref12}. Together, those sources support a modest but firm reporting standard. State total beats, total time, segment durations and the weighting rule.
+
+Therefore, the headline average for a segmented climb should always be time-weighted. Segment averages may be shown for road-based description, with explicit labels. Time in zone should be accumulated in minutes rather than counted in segments. Any average multiplied by total time should recover total beats, within rounding. That single check would have caught the 32-beat shortfall in the composite climb. Honest arithmetic will not make the hill easier. It will stop the summary from pretending that the hardest minutes counted for less.
+
+This new framework is deliberately modest in scope. It does not estimate fitness, prescribe training zones or diagnose health. It does not replace power measurement, perceived exertion or laboratory testing. Its novel element is the explicit separation of segment, distance and time averages. That separation turns a hidden spreadsheet assumption into a checkable claim. Riders can apply it to any segmented activity with a rate variable. Teachers can apply it wherever weighted means meet real data. Device reports can apply it before a headline number reaches the user.
+
+Future work could examine recorded traces rather than composite tables. Real second-by-second data would show how often distance-lap averaging flips zone labels. It would also show how lag and drift modify covariance across a climb. Such evidence would quantify prevalence, which the present audit does not attempt. The mathematical result would remain unchanged, because identities do not depend on prevalence. What empirical work can add is urgency and context. Until then, the safe practice is already clear from first principles. Weight heart rate by time, label every other average honestly, and check total beats. One final comparison summarises the whole argument in a single line of arithmetic. Four segments, four heart rates and seven minutes produced 1,103 beats. Dividing those beats by seven minutes gives the average the rider lived through. Dividing the four segment rates by four gives the average segment on the road. Both numbers are correct answers, but to different questions. Trouble begins only when the second number wears the first number's label. Clear labels, duration weights and a total-beats check prevent that confusion. The hill remains steep, the effort remains hard, and the summary finally says so.
+
+\begin{table}[htbp]\centering\small\setlength{\tabcolsep}{4pt}\caption{Declared invented composite hill climb inputs by equal-distance segment. Source: Invented composite teaching scenario stated in this article.}\begin{tabularx}{\linewidth}{>{\hsize=1.000\hsize\raggedright\arraybackslash}X>{\hsize=1.000\hsize\raggedright\arraybackslash}X>{\hsize=1.000\hsize\raggedright\arraybackslash}X>{\hsize=1.000\hsize\raggedright\arraybackslash}X>{\hsize=1.000\hsize\raggedright\arraybackslash}X>{\hsize=1.000\hsize\raggedright\arraybackslash}X>{\hsize=1.000\hsize\raggedright\arraybackslash}X}\toprule Segment & Distance m & Duration min & Mean heart rate bpm & Beats & Speed km/h & Time share percent \\ 1 lower & 300 & 1.0 & 132 & 132 & 18.0 & 14.3 \\ 2 rising & 300 & 1.5 & 148 & 222 & 12.0 & 21.4 \\ 3 steep & 300 & 2.0 & 162 & 324 & 9.0 & 28.6 \\ 4 upper & 300 & 2.5 & 170 & 425 & 7.2 & 35.7 \\ Whole climb & 1200 & 7.0 & 157.6 weighted & 1103 & 10.29 overall & 100.0 \\ \bottomrule\end{tabularx}\end{table}
+\begin{table}[htbp]\centering\small\setlength{\tabcolsep}{4pt}\caption{Averaging summaries and sensitivity cases for the composite climb. Source: Calculations from the declared invented composite inputs in this article.}\begin{tabularx}{\linewidth}{>{\hsize=1.062\hsize\raggedright\arraybackslash}X>{\hsize=0.892\hsize\raggedright\arraybackslash}X>{\hsize=0.892\hsize\raggedright\arraybackslash}X>{\hsize=0.892\hsize\raggedright\arraybackslash}X>{\hsize=1.262\hsize\raggedright\arraybackslash}X}\toprule Summary or case & Unweighted bpm & Time-weighted bpm & Difference bpm & Interpretation \\ Composite climb & 153.0 & 157.6 & -4.6 & Simple mean understates effort \\ Flat equal durations & 153.0 & 153.0 & 0.0 & Weighting cannot matter \\ Steeper final segment & 153.5 & 162.3 & -8.8 & Long hard segment dominates time \\ Descending reversed rates & 153.0 & 148.4 & +4.6 & Simple mean overstates effort \\ Median segment & 155.0 & 157.6 & -2.6 & Close only by accident \\ \bottomrule\end{tabularx}\end{table}
+\begin{equation}total beats = 1.0(132) + 1.5(148) + 2.0(162) + 2.5(170) = 1103 beats\end{equation}
+\begin{equation}time-weighted mean = 1103 / 7.0 = 157.571 beats per minute\end{equation}
+\begin{equation}unweighted segment mean = (132 + 148 + 162 + 170) / 4 = 153.0 beats per minute\end{equation}
+\begin{equation}bias = 153.0 - 157.571 = -4.571 beats per minute = -2.9 percent\end{equation}
+\begin{equation}weighted - unweighted = Cov(duration, heart rate) / mean duration = 8.0 / 1.75 = 4.571\end{equation}
+\begin{equation}overall speed = 1.2 km / (7.0/60) h = 10.29 km/h; arithmetic segment speed mean = 11.55 km/h\end{equation}
+\begin{equation}steeper case weighted mean = 1168.8 / 7.2 = 162.3 beats per minute\end{equation}
+
+\section*{Declarations}
+\addcontentsline{toc}{section}{Declarations}
+\paragraph{Ethics} No human participants, animals or personal data were involved; the cyclist, hill, segment durations, heart rates and sensitivity profiles are a declared invented composite teaching scenario created for this analysis.
+\paragraph{Funding} No external funding was received for this article.
+\paragraph{Conflict of Interest} The author declares no conflict of interest.
+\paragraph{Data Availability} All composite inputs, tables, equations and recomputations are stated in full in the article; cited sources are publicly available.
+\paragraph{Author Contributions} The author conceived the analysis, performed all calculations, wrote the article and approved the final version.
+\paragraph{License} This article is published under the CC BY 4.0 license.
+
+\small\raggedright
+\renewcommand{\refname}{References}
+\begin{thebibliography}{99}
+\setlength{\itemsep}{3pt}\setlength{\parskip}{0pt}
+\bibitem{ref1} Achten, J.; Jeukendrup, A. E. (2003). Heart rate monitoring: applications and limitations. \textit{Sports Medicine}. \url{https://doi.org/10.2165/00007256-200333070-00004}
+\bibitem{ref2} Peinado, A. B.; Romero-Parra, N.; Rojo-Tirado, M. A.; Cupeiro, R.; Butragueño, J.; Castro, E. A.; Calderón, F. J.; Benito, P. J. (2018). Physiological Profile of an Uphill Time Trial in Elite Cyclists. \textit{International Journal of Sports Physiology and Performance}. \url{https://doi.org/10.1123/ijspp.2016-0768}
+\bibitem{ref3} Brasil. Ministério da Educação (2018). Base Nacional Comum Curricular. \textit{Ministério da Educação}. \url{https://www.gov.br/mec/}
+\bibitem{ref4} Bullen, P. S. (2003). Handbook of Means and Their Inequalities. \textit{Springer}. \url{https://doi.org/10.1007/978-94-017-0399-4}
+\bibitem{ref5} Hardy, G. H.; Littlewood, J. E.; Pólya, G. (1952). Inequalities. \textit{Cambridge University Press}. \url{https://www.cambridge.org/}
+\bibitem{ref6} Raïssouli, M.; Furuichi, S. (2021). On weighted means and their inequalities. \textit{Journal of Inequalities and Applications}. \url{https://doi.org/10.1186/s13660-021-02589-9}
+\bibitem{ref7} Lucía, A.; Hoyos, J.; Pérez, M.; Chicharro, J. L. (2000). Heart rate and performance parameters in elite cyclists: a longitudinal study. \textit{Medicine and Science in Sports and Exercise}. \url{https://doi.org/10.1097/00005768-200010000-00018}
+\bibitem{ref8} Wingo, J. E.; Stone, T.; Ng, J. (2020). Cardiovascular Drift and Maximal Oxygen Uptake during Running and Cycling in the Heat. \textit{Medicine and Science in Sports and Exercise}. \url{https://doi.org/10.1249/MSS.0000000000002324}
+\bibitem{ref9} Impellizzeri, F. M.; Rampinini, E.; Marcora, S. M. (2005). Physiological assessment of aerobic training in soccer. \textit{Journal of Sports Sciences}. \url{https://doi.org/10.1080/02640410400021278}
+\bibitem{ref10} Strath, S. J.; Swartz, A. M.; Bassett, D. R.; O'Brien, W. L.; King, G. A.; Ainsworth, B. E. (2000). Evaluation of heart rate as a method for assessing moderate intensity physical activity. \textit{Medicine and Science in Sports and Exercise}. \url{https://doi.org/10.1097/00005768-200009001-00005}
+\bibitem{ref11} Barsumyan, A.; Shyla, R.; Saukkonen, A.; Soost, C.; Graw, J. A.; Burchard, R. (2025). Quantifying training response in cycling based on cardiovascular drift using machine learning. \textit{Frontiers in Artificial Intelligence}. \url{https://doi.org/10.3389/frai.2025.1623384}
+\bibitem{ref12} OECD (2023). PISA 2022 Assessment and Analytical Framework. \textit{OECD Publishing}. \url{https://doi.org/10.1787/dfe0bf9c-en}
+\end{thebibliography}
+\end{document}
