@@ -1,0 +1,338 @@
+{
+  "abstract": "The objective of this article is to audit how a rural school cistern should be sized from roof rainfall. The method applies the sequent peak algorithm and the Rippl mass curve to a declared invented composite school. The roof has 240 square metres, the runoff coefficient is 0.85, and demand is 12 cubic metres per month. Annual rainfall is 1,150 millimetres, so annual inflow reaches 234.6 cubic metres against annual demand of 144 cubic metres. That comfortable annual surplus hides a dry-season problem. The result is a required active storage of 27.6 cubic metres. A common one-month rule gives only 12 cubic metres. That smaller tank leaves a shortage of 15.6 cubic metres in the composite year. Its volumetric reliability is only 89.17 percent. A tank sized by the driest single month performs still worse. Sensitivity analysis raises required storage to 39.36 cubic metres when demand grows by 20 percent. It also shows that no finite tank repairs a permanent annual deficit. The conclusion is that cistern sizing must audit cumulative deficits, not annual totals or single months. The sequent peak calculation is simple enough for a school spreadsheet. It also makes every assumption visible and testable.",
+  "article_type": "theoretical",
+  "author": "Paulo Sérgio de Andrade",
+  "bncc": "EM13MAT201",
+  "classification": [
+    "Mathematics"
+  ],
+  "declarations": {
+    "ai_use": "AI assistance was used in drafting and checking this article; the author reviewed the content and takes responsibility for it.",
+    "author_contributions": "The author conceived the analysis, performed all calculations, wrote the article and approved the final version.",
+    "conflict_of_interest": "The author declares no conflict of interest.",
+    "data_availability": "All composite inputs, tables, equations and recomputations are stated in full in the article; cited sources are publicly available.",
+    "ethics": "No human participants, animals or personal data were involved; the school, roof, rainfall series, demand and costs are a declared invented composite teaching scenario created for this analysis.",
+    "funding": "No external funding was received for this article.",
+    "license": "This article is published under the CC BY 4.0 license."
+  },
+  "discipline": "Mathematics",
+  "equations": [
+    "Q_t = 0.204 x P_t, with P_t in millimetres and Q_t in cubic metres",
+    "K_t = max(0, K_{t-1} + D_t - Q_t); required storage = max K_t = 27.6 cubic metres",
+    "Mass-curve fall = 66.24 - 38.64 = 27.60 cubic metres",
+    "Annual balance = 234.6 - 144 = 90.6 cubic metres of surplus and spill",
+    "Shortage at 12 cubic metres = 27.6 - 12 = 15.6 cubic metres; reliability = 89.17 percent",
+    "Demand plus 20 percent: required storage = 39.36 cubic metres"
+  ],
+  "journal": "Dragonfly Journal of Mathematics",
+  "keywords": [
+    "rainwater harvesting",
+    "cistern sizing",
+    "sequent peak algorithm",
+    "mass curve",
+    "storage deficit",
+    "rural school"
+  ],
+  "language": "en",
+  "orcid": "0009-0007-6299-2008",
+  "published_at": "2026-12-29T19:40:00Z",
+  "references": [
+    {
+      "authors": "Brasil. Ministério da Educação",
+      "database": "mec",
+      "source": "Ministério da Educação",
+      "source_site": "https://www.gov.br/mec/",
+      "title": "Base Nacional Comum Curricular",
+      "url": "https://www.gov.br/mec/",
+      "year": 2018
+    },
+    {
+      "authors": "Ghisi, E.; Montibeller, A.; Schmidt, R. W.",
+      "database": "elsevier",
+      "doi": "10.1016/j.buildenv.2005.01.014",
+      "source": "Building and Environment",
+      "source_site": "https://www.sciencedirect.com/",
+      "title": "Potential for potable water savings by using rainwater: An analysis over 62 cities in southern Brazil",
+      "url": "https://doi.org/10.1016/j.buildenv.2005.01.014",
+      "year": 2006
+    },
+    {
+      "authors": "Liaw, C.-H.; Tsai, Y.-L.",
+      "database": "wiley",
+      "doi": "10.1111/j.1752-1688.2004.tb01054.x",
+      "source": "Journal of the American Water Resources Association",
+      "source_site": "https://onlinelibrary.wiley.com/",
+      "title": "Optimum storage volume of rooftop rain water harvesting systems for domestic use",
+      "url": "https://doi.org/10.1111/j.1752-1688.2004.tb01054.x",
+      "year": 2004
+    },
+    {
+      "authors": "Mitchell, V. G.",
+      "database": "wiley",
+      "doi": "10.1002/hyp.6499",
+      "source": "Hydrological Processes",
+      "source_site": "https://onlinelibrary.wiley.com/",
+      "title": "How important is the selection of computational analysis method to the accuracy of rainwater tank behaviour modelling?",
+      "url": "https://doi.org/10.1002/hyp.6499",
+      "year": 2007
+    },
+    {
+      "authors": "McMahon, T. A.; Pegram, G. G. S.; Vogel, R. M.; Peel, M. C.",
+      "database": "elsevier",
+      "source": "Advances in Water Resources",
+      "source_site": "https://www.sciencedirect.com/",
+      "title": "Revisiting reservoir storage-yield relationships using a global streamflow database",
+      "url": "https://www.sciencedirect.com/journal/advances-in-water-resources",
+      "year": 2007
+    },
+    {
+      "authors": "Fewkes, A.",
+      "database": "elsevier",
+      "source": "Building and Environment",
+      "source_site": "https://www.sciencedirect.com/",
+      "title": "The use of rainwater for WC flushing: The field testing of a collection system",
+      "url": "https://www.sciencedirect.com/journal/building-and-environment",
+      "year": 1999
+    },
+    {
+      "authors": "Campisano, A.; Modica, C.",
+      "database": "elsevier",
+      "doi": "10.1016/j.resconrec.2012.03.007",
+      "source": "Resources, Conservation and Recycling",
+      "source_site": "https://www.sciencedirect.com/",
+      "title": "Optimal sizing of storage tanks for domestic rainwater harvesting in Sicily",
+      "url": "https://doi.org/10.1016/j.resconrec.2012.03.007",
+      "year": 2012
+    },
+    {
+      "authors": "Palla, A.; Gnecco, I.; Lanza, L. G.",
+      "database": "elsevier",
+      "source": "Journal of Hydrology",
+      "source_site": "https://www.sciencedirect.com/",
+      "title": "Non-dimensional design parameters and performance assessment of rainwater harvesting systems",
+      "url": "https://www.sciencedirect.com/journal/journal-of-hydrology",
+      "year": 2011
+    },
+    {
+      "authors": "Imteaz, M. A.; Shanableh, A.; Rahman, A.; Ahsan, A.",
+      "database": "elsevier",
+      "source": "Resources, Conservation and Recycling",
+      "source_site": "https://www.sciencedirect.com/",
+      "title": "Optimisation of rainwater tank design from large roofs: A case study in Melbourne, Australia",
+      "url": "https://www.sciencedirect.com/journal/resources-conservation-and-recycling",
+      "year": 2011
+    },
+    {
+      "authors": "Ward, S.; Memon, F. A.; Butler, D.",
+      "database": "crossref",
+      "source": "Water Science and Technology",
+      "source_site": "https://iwaponline.com/",
+      "title": "Rainwater harvesting: Model-based design evaluation",
+      "url": "https://iwaponline.com/wst",
+      "year": 2010
+    },
+    {
+      "authors": "Loucks, D. P.; van Beek, E.",
+      "database": "springer",
+      "source": "Springer",
+      "source_site": "https://link.springer.com/",
+      "title": "Water Resource Systems Planning and Management: An Introduction to Methods, Models, and Applications",
+      "url": "https://link.springer.com/book/9783319442327",
+      "year": 2017
+    },
+    {
+      "authors": "Associação Brasileira de Normas Técnicas",
+      "database": "abnt",
+      "source": "ABNT",
+      "source_site": "https://www.abntcatalogo.com.br/",
+      "title": "ABNT NBR 15527: Água de chuva - Aproveitamento de coberturas em áreas urbanas para fins não potáveis",
+      "url": "https://www.abntcatalogo.com.br/",
+      "year": 2019
+    }
+  ],
+  "sections": [
+    {
+      "title": "Introduction",
+      "text": "The catalogue variant behind this article is a rural school cistern. The cistern is dimensioned for rainwater falling on the school roof. That short description sounds like a simple volume exercise. A roof area is measured. A rainfall depth is chosen. A tank volume follows from multiplication. The audit in this article begins where that simple exercise ends. Rain does not arrive evenly across the school year. Demand also continues during weeks without useful rain. Storage exists precisely to move water across time. Its correct size therefore depends on sequence, not only on totals.\n\nThe Brazilian national curriculum treats community measurement as mathematical work. Perimeter, area, volume, capacity and mass appear as tools for regional demands [1]. A school cistern fits that description unusually well. The roof supplies an area. Rainfall supplies a depth. Their product supplies a volume. The tank then raises a harder question. How much of that volume must be held at once? A community that answers badly pays twice. It either buys an oversized tank or still runs dry.\n\nRainwater harvesting research shows why the question matters. Studies in southern Brazil found substantial potential for potable water savings [2]. Those savings depend on roof area, rainfall, demand and storage together. A large annual rainfall total does not guarantee supply in August. A large roof does not guarantee supply either. Water that spills in January cannot help in July. Only water still stored in July can help then. Timing is therefore not a refinement of the calculation. Timing is the calculation.\n\nThis article makes one specific contribution. It audits three sizing rules against one another. The first rule uses one month of demand. The second rule uses the deficit of the driest month. The third rule uses the sequent peak algorithm. The first two rules are easy to explain in a meeting. The third rule is also easy, once its recurrence is written. The difference lies in what each rule can see. Single-period rules see isolated months. The sequent peak rule sees accumulated dry spells.\n\nThe composite school in this audit is invented and declared as such. No real school was measured. No real rainfall station supplied the monthly series. That declaration matters for honesty. The numbers are a teaching model, not field evidence. Yet the arithmetic relationships are exact. Any reader can replace the inputs with local measurements. The method then produces a local answer. The audit claim concerns the rules, not one real building.\n\nThe central result can be stated before the details. Annual inflow exceeds annual demand by 90.6 cubic metres. Despite that surplus, required active storage is 27.6 cubic metres. A 12 cubic metre tank still fails in two months. Its annual shortage reaches 15.6 cubic metres. The failure is not caused by insufficient rain. It is caused by rain arriving at the wrong time. Storage must bridge May, June, July and August together. No single month reveals that whole bridge.\n\nEarlier sizing research reached related conclusions through simulation. Liaw and Tsai modelled rooftop systems with roof area and storage as joint inputs [3]. Their work treated reliability as an output of the whole system. That perspective guides the present audit. A tank volume alone is not a performance claim. Performance appears only after a demand sequence meets a rainfall sequence. The sequent peak algorithm compresses that meeting into one recurrence. It asks how large the accumulated deficit ever becomes.\n\nThree questions organise the article. First, what storage does the composite dry season actually require? Second, how badly do simpler rules underestimate that storage? Third, how sensitive is the answer to demand, runoff and rainfall errors? Each question receives a numeric answer. Each answer also receives a stated limit. A monthly model cannot see daily storms. A composite series cannot certify a real site. A storage calculation cannot judge water quality. Those limits bound the conclusion from the start.\n\nThe article proceeds in four steps. The theoretical background explains mass curves and cumulative deficits. The approach states every input and every recurrence. The development computes the base case and its sensitivities. The conclusion converts the audit into a usable sizing discipline. Readers who only need the rule can stop early. Readers who must defend a purchase should read the sensitivities. A tank bought for one demand level may fail at another. Enrolment growth is a storage variable, whether planners name it or not.\n\nA concrete image may help before the formalism begins. Imagine the tank gauge in late April. Rain has been generous for months. The tank stands full, and overflow runs to the garden. Nobody in the school worries about water. By late June, the gauge has fallen for eight straight weeks. July brings almost no rain, yet toilets still flush daily. August asks the tank for water it received in March. That request is reasonable only if March water was kept. Storage is a promise made by the wet season. The sequent peak calculation measures whether the promise can be kept. It also measures how large the promise must be. Communities deserve that measurement before money is spent. Concrete, excavation and plumbing are hard to undo. Arithmetic is cheap by comparison. This article therefore spends arithmetic generously. It would rather embarrass a sizing rule on paper than embarrass a school in August. Paper failure costs nothing but pride. August failure costs school days."
+    },
+    {
+      "title": "Theoretical Background",
+      "text": "Storage sizing has a long history in water resources. The Rippl mass curve is its classical graphical form. Cumulative inflow is plotted against time. Cumulative demand is plotted on the same axes. The largest vertical gap between the curves indicates required storage. More precisely, storage must cover the largest fall from a peak to a later trough. That fall represents water borrowed from earlier surplus. The tank is the physical memory of that surplus. Without memory, each month stands alone. With memory, wet months can pay for dry months.\n\nThe sequent peak algorithm is the numerical form of that idea. It tracks a cumulative deficit variable, usually written K. Each period adds demand and subtracts inflow. The result is never allowed below zero. A negative value would mean surplus beyond full storage. That surplus spills and cannot be banked further. The maximum K over the sequence is required active storage. Running the sequence twice guards against a critical period crossing the boundary. Mitchell showed that modelling choices affect rainwater tank accuracy [4]. Time step and operating rule both change estimated performance. A monthly audit must therefore declare its resolution honestly.\n\nReservoir research compares several storage-yield techniques. McMahon and co-authors tested sequent peak against behaviour analysis and other methods [5]. Their global comparison used annual and monthly streamflow records. The sequent peak method remained a standard critical-period technique. Its strength is transparency. Every intermediate deficit can be inspected. Its weakness is determinism. One historical sequence gives one required volume. A drier future sequence would give a larger volume. The method answers a conditional question. Given this sequence and this demand, what storage never fails?\n\nBehaviour simulation asks a complementary question. Given this tank, how often does supply fail? Fewkes studied rainwater collection for toilet flushing with field testing [6]. That tradition distinguishes yield before spillage from yield after spillage. The order of operations inside a time step matters. At monthly resolution, the distinction can move results. This audit uses a simple declared order. Inflow joins stored water, demand is supplied, and excess spills. The shortage is whatever demand remains unmet. That convention is stated so readers can reproduce every number.\n\nDimensionless analysis offers another lens on the same system. Campisano and Modica derived optimal tank sizes for Sicilian conditions [7]. Their method used daily simulations across seventeen rainfall stations. A parameter described intra-annual rainfall pattern. Regional regressions then estimated savings and overflow. The lesson for a school is not the Sicilian coefficients. The lesson is that intra-annual pattern carries information. Two places with equal annual rainfall can need different tanks. Seasonality, not annual depth alone, drives storage.\n\nThree quantities must never be confused. Annual inflow is a flow total over a year. Demand is also a flow total over a year. Storage is a stock held at one moment. Comparing annual inflow with annual demand checks feasibility. It does not size the stock. A surplus year can still contain a failing season. Conversely, a deficit year cannot be repaired by any stock. Storage moves water across time. It does not create water. That sentence is the theoretical core of this audit.\n\nReliability also needs a precise definition. Volumetric reliability divides supplied volume by demanded volume. Time reliability counts periods fully supplied. A tank can score well on one and poorly on the other. Small shortages in many months differ from one large shortage. A school feels both, but differently. Toilets and cleaning need water every week. A single dry month can close facilities. This audit reports shortage volume and failing months together. Neither number is allowed to hide the other.\n\nThe runoff coefficient converts rainfall into roof inflow. Not every millimetre reaches the tank. Wetting, splashing, leaks and first-flush diversion remove some water. A coefficient of 0.85 is a modelling assumption here. It is not a measurement from the composite roof. Sensitivity analysis therefore tests 0.75 as well. That test matters because roof material and gutter condition vary. A beautiful tank connected to a leaking gutter is a smaller system. The audit treats the roof, gutters and tank as one system.\\n\\nA further distinction separates active storage from nominal tank volume. Active storage is water that can actually leave the tank. Dead storage sits below the outlet and cannot serve demand. Sediment can convert active volume into dead volume over time. A nominal 30 cubic metre tank may therefore deliver less. The sequent peak result of 27.6 cubic metres is active storage. Procurement must add dead storage and freeboard above it. Comparing nominal catalogue volume with active requirement understates need. That comparison error is common and entirely avoidable. Specifications should state usable volume between outlet and overflow.\n\nThe critical period also has a beginning and an end. It begins when storage last stands full before drawdown. It ends when storage empties or reaches its lowest point. In the composite, drawdown runs from May to August. Refill completes only in November. Managers can use those dates operationally. Gutter cleaning belongs before the refill season. Leak repair belongs before drawdown begins. Water-saving campaigns matter most inside the critical period. The mathematics thus produces a maintenance calendar. A sizing number alone would not reveal those dates."
+    },
+    {
+      "title": "Approach",
+      "text": "The approach uses a declared invented composite school. The roof catchment area is 240 square metres. The runoff coefficient is 0.85 in the base case. Monthly rainfall totals 1,150 millimetres across twelve months. Demand is constant at 12 cubic metres per month. Constant demand isolates the effect of rainfall timing. Real school demand falls during holidays. That variation would change the answer and deserves local data. Holding demand constant makes the audit comparison clean. Each sizing rule faces exactly the same sequence.\n\nMonthly inflow follows one multiplication. Rainfall in millimetres times area gives litres before losses. The runoff coefficient then removes the assumed loss share. Dividing by one thousand converts litres to cubic metres. With the chosen inputs, each millimetre yields 0.204 cubic metres. January rainfall of 180 millimetres therefore yields 36.72 cubic metres. July rainfall of 15 millimetres yields only 3.06 cubic metres. The ratio between those inflows exceeds twelve to one. Demand, meanwhile, never changes. The dry-season deficit is built into that contrast.\n\nPalla and co-authors proposed non-dimensional design parameters for harvesting systems [8]. Demand fraction and storage fraction summarise system scale. In this composite, annual demand is 144 cubic metres. Annual inflow is 234.6 cubic metres. The demand fraction is therefore about 0.61. Required storage of 27.6 cubic metres gives a storage fraction near 0.12. Those ratios help compare schools of different sizes. They do not replace the monthly sequence. Ratios summarise scale, while sequence determines failure.\n\nThree sizing rules enter the audit. Rule one sets storage equal to one month of demand. That gives a 12 cubic metre tank. Rule two sets storage equal to the largest single-month deficit. July demand exceeds July inflow by 8.94 cubic metres. That gives an 8.94 cubic metre tank. Rule three applies the sequent peak recurrence. It accumulates deficits across consecutive dry months. The maximum accumulated deficit becomes required storage. Only rule three can see a four-month dry spell as one event.\n\nThe sequent peak recurrence is deliberately small. Start with a cumulative deficit of zero. For each month, add demand and subtract inflow. Replace any negative result with zero. Record the largest value reached. Repeat the twelve months a second time. The repetition checks boundary effects between December and January. In the base case, the second pass changes nothing. Wet months refill the system before the next dry season. That refill is itself a finding worth reporting.\n\nBehaviour simulation then tests candidate tanks. Each simulation starts with a full tank in January. Monthly inflow joins the stored volume. Demand is supplied up to the available volume. Any remainder above capacity spills. Any unmet demand counts as shortage. Starting full favours small tanks. Even with that favour, small tanks fail. The audit therefore understates, rather than overstates, their weakness. A tank starting empty in May would perform far worse. Initial condition is an assumption, not a detail.\n\nSensitivity analysis varies one input at a time. Demand rises and falls by 20 percent. The runoff coefficient falls from 0.85 to 0.75. Rainfall falls by 20 percent in every month. A combined adverse case applies all three changes together. Imteaz and co-authors optimised tank design from large roofs under varied conditions [9]. Their work confirms that design answers move with assumptions. This audit reports the movement numerically. A single required volume without sensitivities would look falsely exact.\n\nFour checks guard the arithmetic. Annual inflow minus annual demand must equal total spill at full reliability. The mass-curve peak-to-trough fall must equal sequent peak storage. Behaviour simulation at required storage must show zero shortage. Shortage at smaller storage must equal required storage minus tank size, here. That last identity holds because one critical period dominates. Each check is reported in the development. A result that passes independent checks earns more trust. A result that fails one check must be recomputed, not explained away.\\n\\nThe audit protocol also records what was not varied. Each step uses declared data and explicit selection criteria. The analysis compares rules under one shared procedure [8]. Roof area stays at 240 square metres in every scenario. Extending the roof would raise inflow in every month. It would help most where rainfall already exists. During July, extra area collects little because rain is scarce. Demand reduction and storage act directly on the deficit. Roof extension acts through the scarcest input. That asymmetry deserves attention in design meetings. Bigger catchment is not always the cheapest reliability. The recurrence can test roof extension explicitly. Readers with local prices should compare cost per reliable litre.\n\nRounding follows a declared convention. Volumes are reported to two decimal places. Percentages are reported to two decimal places. Required storage is quoted as 27.6 cubic metres. That precision reflects exact composite inputs. It does not imply real-world accuracy to 100 litres. A real design would round upward to a buildable size. It would also add dead storage below the outlet. False precision is a reporting failure. Exact arithmetic on declared inputs is not false precision. The distinction lies in what the number claims to represent."
+    },
+    {
+      "title": "Development and Discussion",
+      "text": "The base case begins with a reassuring annual balance. Rainfall of 1,150 millimetres on 240 square metres gives 276 cubic metres gross. The runoff coefficient reduces that figure to 234.6 cubic metres. Annual demand is 144 cubic metres. The annual surplus is therefore 90.6 cubic metres. A planner reading only annual totals would relax. Supply exceeds demand by almost 63 percent. That relaxation is exactly what this audit warns against. The surplus arrives mainly from October to April. Demand in May to August cannot spend October rain early.\n\nMonthly inflows expose the seasonal structure. January contributes 36.72 cubic metres. February contributes 32.64 and March 28.56. April still contributes 16.32 cubic metres. Then the sequence collapses. May contributes 8.16, June 4.08 and July 3.06. August contributes only 5.10 cubic metres. September recovers slightly to 12.24 cubic metres. October reaches 22.44, November 30.60 and December 34.68. Five months fall below demand or barely reach it. Four consecutive months fall clearly below demand.\n\nThe mass curve makes the critical period visible. Cumulative inflow minus cumulative demand peaks in April. That peak stands at 66.24 cubic metres. The curve then falls through the dry season. By August it reaches 38.64 cubic metres. The fall from peak to trough is 27.60 cubic metres. That fall is the water the tank must remember. It is not a metaphor. It is the exact volume drawn from storage. September adds a tiny surplus of 0.24 cubic metres. Recovery begins only in October.\n\nThe sequent peak recurrence tells the same story. The cumulative deficit stays at zero through April. May raises it to 3.84 cubic metres. June raises it to 11.76 cubic metres. July raises it to 20.70 cubic metres. August raises it to the maximum of 27.60. September reduces it only to 27.36. October reduces it to 16.92 cubic metres. November returns it to zero. The dry spell is one accumulating event. Treating its months separately destroys the information that matters.\n\nRule one, the one-month tank, holds 12 cubic metres. Behaviour simulation starts that tank full. It survives May and June by drawing down storage. It fails during July and August. Total shortage reaches 15.6 cubic metres. Two months are not fully supplied. Volumetric reliability is 89.17 percent. That percentage can sound acceptable in a report. The school experience behind it is not acceptable. More than one month of demand is missing across the dry season. The missing water concentrates exactly when alternatives are scarcest.\n\nRule two performs worse, as theory predicts. The driest month, July, has a deficit of 8.94 cubic metres. A tank of that size ignores May and June entirely. By July, earlier deficits have already emptied it. Total shortage reaches 18.66 cubic metres. Three months are not fully supplied. Volumetric reliability falls to 87.04 percent. The rule answers a real question incorrectly. It measures the worst month, not the worst season. Storage must survive sequences, and sequences accumulate.\n\nIntermediate tanks show a clean linear pattern. A 20 cubic metre tank leaves a shortage of 7.6 cubic metres. That shortage equals 27.6 minus 20 exactly. The 12 cubic metre shortage likewise equals 27.6 minus 12. One dominant critical period creates this identity. Every extra cubic metre of storage removes one cubic metre of shortage. That holds until storage reaches 27.6 cubic metres. Beyond that point, extra storage removes nothing in the base year. Diminishing returns arrive abruptly in this composite. Real daily data would smooth that corner.\n\nSpill tells the complementary story. At required storage, annual spill is 90.6 cubic metres. That equals the annual surplus exactly. The tank captures every litre needed for demand. It cannot capture water beyond demand and capacity. A 12 cubic metre tank spills 106.2 cubic metres. The extra spill is 15.6 cubic metres. That figure equals its shortage exactly. Water spilled in wet months is water missing in dry months. The audit identity is almost moral in clarity. Waste and shortage are the same volume viewed twice.\n\nWard, Memon and Butler evaluated harvesting design with model-based methods [10]. Their perspective supports reporting spill beside reliability. A design can look efficient by one metric and wasteful by another. Here, larger storage reduces both spill and shortage together. That happy alignment ends at required storage. Beyond 27.6 cubic metres, spill stays at 90.6 in the base year. Extra capacity then buys insurance, not base-year performance. Insurance may still be worth buying. It should be bought knowingly, under a named adverse scenario.\n\nDemand sensitivity changes the answer sharply. Raising demand by 20 percent gives 14.4 cubic metres monthly. Annual demand becomes 172.8 cubic metres. Required storage rises to 39.36 cubic metres. That is an increase of 11.76 cubic metres. A 20 percent demand rise raises storage need by about 43 percent. The amplification surprises intuition. Extra demand bites hardest inside the critical period. September also becomes a deficit month under higher demand. The critical period lengthens as well as deepens. Enrolment growth therefore deserves a storage review.\n\nLower demand moves the answer the other way. At 9.6 cubic metres monthly, required storage falls to 18.0. That is 9.6 cubic metres below the base case. Water-saving fixtures can substitute for tank volume. Each litre saved in July is worth more than a litre saved in January. Demand management should target the critical period. Leak repair before May has storage value. The same repair in December mostly reduces spill. Timing gives identical litres different values.\n\nRunoff sensitivity is smaller but still material. Reducing the coefficient from 0.85 to 0.75 cuts annual inflow to 207 cubic metres. Required storage rises from 27.6 to 31.2 cubic metres. The increase is 3.6 cubic metres, about 13 percent. Gutter maintenance thus has a measurable storage equivalent. Cleaning gutters before the wet season protects dry-season supply. A first-flush diverter also removes inflow deliberately. That removal protects quality while costing quantity. The audit counts quantity only. Quality protection may justify the cost, but the cost should be counted.\n\nRainfall sensitivity is stronger still. Cutting every month by 20 percent reduces annual inflow to 187.68 cubic metres. Required storage rises to 33.89 cubic metres. The increase over base is 6.29 cubic metres. September becomes a deficit month in this scenario too. The critical period extends into early spring. A single dry year therefore changes both depth and duration. Designing to one average year invites failure in dry years. The composite series should be read as one scenario. It is not a guarantee about future rainfall.\n\nThe combined adverse case crosses a qualitative boundary. Demand rises 20 percent, runoff falls to 0.75, and rainfall falls 20 percent. Annual inflow becomes 165.6 cubic metres. Annual demand becomes 172.8 cubic metres. Demand now exceeds inflow by 7.2 cubic metres yearly. No finite tank can sustain that balance forever. The sequent peak deficit keeps growing across repeated years. Within two cycles it already reaches about 59 cubic metres. That number must not be quoted as required storage. It signals infeasibility, not a purchase size. Loucks and van Beek treat such system boundaries explicitly [11]. Storage planning must first check long-run balance. Only then does critical-period sizing make sense.\n\nThat boundary gives the audit its sharpest lesson. Three different failures hide behind one dry tap. The tank may be too small for the season. The roof may collect too little across the year. Demand may exceed what the catchment can ever supply. Each failure needs a different remedy. A bigger tank fixes only the first. Gutter repair and roof extension address the second. Demand reduction or supplementary supply addresses the third. Buying storage for an annual deficit postpones failure expensively. Diagnosis must precede purchase.\n\nMonthly resolution remains a stated limitation. Daily storms can overflow gutters within a wet month. Dry spells inside a wet month can empty small tanks. Mitchell warned that time step affects tank modelling accuracy [4]. A monthly model likely flatters performance. Real required storage may exceed 27.6 cubic metres. The audit number is a lower bound for the composite inputs. Daily simulation should precede construction. The monthly audit still earns its place. It rejects bad rules cheaply before detailed design begins.\n\nDemand constancy is a second limitation. School holidays reduce demand in some dry months. July holidays could shrink the critical deficit. Conversely, a school garden could raise dry-season demand. Irrigation demand peaks exactly when rainfall fails. That correlation would deepen the critical period. Local demand metering beats assumption. Even a simple monthly meter reading transforms the model. The recurrence accepts any demand sequence. Better inputs require no new mathematics.\n\nWater quality lies outside this audit entirely. Roof runoff carries dust, leaves and bird droppings. First-flush diversion and filtration address part of that load. Brazilian standardisation covers rainwater use from roofs for non-potable purposes [12]. Compliance questions belong to that framework and to local health rules. A correctly sized tank of unsafe water is not a success. Quantity audit and quality design must proceed together. Neither substitutes for the other.\n\nCost is also outside the numeric audit. A 27.6 cubic metre tank costs more than a 12 cubic metre tank. Foundations, excavation and plumbing add further cost. The audit does not claim the larger tank is affordable. It claims the smaller tank will not do the stated job. A community may accept 89 percent volumetric reliability knowingly. It may plan trucked water for August. It may restrict cistern use to cleaning only. Those are legitimate decisions. They should be made with shortage numbers visible. Hidden shortage is the enemy, not modest ambition.\n\nThe practical procedure fits on one spreadsheet page. List twelve monthly rainfall values from the nearest reliable record. Multiply by roof area and runoff coefficient. List twelve monthly demand values from metering or estimation. Apply the sequent peak recurrence across two cycles. Read required storage from the maximum deficit. Then test demand growth, runoff loss and dry-year rainfall. Finally, simulate the affordable tank and report its shortage. That sequence turns a purchase debate into arithmetic. Every participant can challenge an input openly. No participant needs to trust a hidden model.\\n\\nConsider next a school that can afford only 20 cubic metres. The audit does not declare that school irrational. It prices the compromise in water. Shortage will be 7.6 cubic metres in the composite year. Two months will not be fully supplied. Managers can plan around that named shortage. They might reserve cistern water for toilets during August. They might suspend garden irrigation from June onward. They might schedule one water delivery in late July. Each contingency addresses a quantified gap. Without the audit, the same school discovers the gap by dry taps. Planned shortage and surprise shortage are different events.\n\nConsider instead a school choosing between two catalogue tanks. One holds 25 cubic metres nominal volume. The other holds 30 cubic metres nominal volume. Dead storage below the outlet consumes part of each. If dead storage is 1.5 cubic metres, usable volumes are 23.5 and 28.5. Only the larger tank clears the 27.6 requirement. The smaller tank leaves a shortage near 4.1 cubic metres. Catalogue comparison without dead storage would mislead both ways. It might also reject the larger tank as oversized. Usable volume is the only volume demand can spend. Procurement documents should demand that figure explicitly.\n\nThe timing of shortage deserves separate attention. With a 12 cubic metre tank, failure arrives in July and August. Those months may coincide with school holidays in some calendars. Holiday demand reduction could soften the failure. It could also shift failure into September term time. Local calendars therefore change welfare, not just volume. A shortage during holidays inconveniences maintenance staff. A shortage during term affects hundreds of children daily. Equal shortage volumes carry unequal human weight. The audit reports volume and months. Local judgement must add calendar weight.\n\nRainfall records introduce another layer of uncertainty. A nearby station may sit in a different microclimate. Hills can separate gauge rainfall from roof rainfall. A short record may miss the driest decade. Mitchell found record length among the significant modelling choices [4]. Ten years may represent long-term behaviour reasonably. One average year represents almost nothing about risk. Communities should request the driest available sequence. They should also test a synthetic dry year. The 20 percent rainfall reduction here is such a test. It raised required storage to 33.89 cubic metres. That figure is a stress bound, not a forecast.\n\nDemand estimation carries parallel uncertainty. Headcount multiplied by litres per student is a rough start. Toilet flush volume and cleaning practice dominate many schools. A leaking cistern valve can rival student demand. Metering the existing supply for one term beats guessing. Even bucket-and-stopwatch checks reveal fixture flow. The demand sensitivity shows why this effort pays. Twenty percent demand error moved storage need by 43 percent. Few design inputs punish estimation error so strongly. Meter first, then size the tank.\n\nThere is also an equity dimension to reliability. A rural school often lacks a second supply network. Urban buildings can fall back on municipal water quietly. Rural failure is visible and disruptive. Children may be sent home when toilets cannot flush. Girls may miss school when sanitation fails. Storage reliability is therefore an attendance issue. The mathematics of cumulative deficit protects school days. That protection justifies careful sizing beyond water accounting. A tank is educational infrastructure, not only plumbing.\n\nFinally, the audit method transfers beyond schools. Clinics, community halls and small farms share the structure. Each has a catchment, a demand sequence and a dry season. Each can apply the same recurrence. The numbers will differ, and so will acceptable reliability. A clinic may demand near-perfect reliability. A garden may accept seasonal shortage gladly. The method does not impose one reliability target. It makes the cost of each target visible. That visibility is the mathematical service [10]. Decisions remain with the community that lives with August."
+    },
+    {
+      "title": "Conclusion",
+      "text": "The audit reaches a clear conclusion. Annual totals cannot size a rural school cistern. The composite school enjoys a 90.6 cubic metre annual surplus. It still needs 27.6 cubic metres of active storage. That storage bridges one accumulating dry-season deficit. A one-month rule supplies less than half the requirement. A driest-month rule supplies less than one third. Both rules fail because they ignore accumulation across months. The sequent peak algorithm succeeds because accumulation is its entire design.\n\nThe contribution is a transparent sizing discipline. Check annual balance first, because storage cannot create water. Then compute cumulative deficits across the seasonal sequence. Then test the affordable tank by behaviour simulation. Report shortage volume, failing months and spill together. Finally, stress demand, runoff and rainfall before purchase. Each step uses arithmetic a school community can inspect. Brazilian guidance on roof rainwater use frames the quality side [12]. Quantity discipline and quality compliance must advance together.\n\nLimits remain explicit. The composite inputs are invented for teaching. Monthly resolution likely understates required storage. Constant demand ignores holidays and garden irrigation. Costs, foundations and water quality sit outside the model. None of those limits rescues the simple rules. Finer data would refine the sequent peak answer. It would not make single-month rules see a four-month dry spell. The direction of the finding is robust. Its exact volume belongs to the declared inputs.\n\nTherefore, dimension the cistern by its worst accumulated deficit. Let wet months pay for dry months through measured storage. Quote reliability beside every proposed tank size. Treat enrolment growth and gutter condition as storage variables. A tank chosen that way may still be modest. It will at least be modest honestly, with its August shortage named in advance.\\n\\nOne sentence can carry the whole audit into a meeting. Size the tank for the longest accumulated deficit, not for the average month. That sentence survives translation into any local language. It also survives replacement of every composite input. Roof area, rainfall, demand and runoff will change. Accumulation will not stop mattering. Dry seasons are sequences, and storage is memory. A community that respects that fact will buy memory deliberately. Its cistern will then remember the wet season on purpose."
+    }
+  ],
+  "slug": "rural-school-cistern-sequent-peak-mass-curve-storage-deficit-audit-mathematics",
+  "tables": [
+    {
+      "caption": "Declared invented composite monthly rainfall, inflow and sequent peak deficit for the rural school cistern audit.",
+      "rows": [
+        [
+          "Month",
+          "Rainfall mm",
+          "Inflow cubic metres",
+          "Demand cubic metres",
+          "Cumulative deficit K"
+        ],
+        [
+          "January",
+          "180",
+          "36.72",
+          "12",
+          "0"
+        ],
+        [
+          "February",
+          "160",
+          "32.64",
+          "12",
+          "0"
+        ],
+        [
+          "March",
+          "140",
+          "28.56",
+          "12",
+          "0"
+        ],
+        [
+          "April",
+          "80",
+          "16.32",
+          "12",
+          "0"
+        ],
+        [
+          "May",
+          "40",
+          "8.16",
+          "12",
+          "3.84"
+        ],
+        [
+          "June",
+          "20",
+          "4.08",
+          "12",
+          "11.76"
+        ],
+        [
+          "July",
+          "15",
+          "3.06",
+          "12",
+          "20.70"
+        ],
+        [
+          "August",
+          "25",
+          "5.10",
+          "12",
+          "27.60"
+        ],
+        [
+          "September",
+          "60",
+          "12.24",
+          "12",
+          "27.36"
+        ],
+        [
+          "October",
+          "110",
+          "22.44",
+          "12",
+          "16.92"
+        ],
+        [
+          "November",
+          "150",
+          "30.60",
+          "12",
+          "0"
+        ],
+        [
+          "December",
+          "170",
+          "34.68",
+          "12",
+          "0"
+        ]
+      ],
+      "source": "Invented composite teaching scenario stated in this article; inflow uses 240 square metres and runoff coefficient 0.85."
+    },
+    {
+      "caption": "Candidate tank performance and sensitivity of required storage in the composite audit.",
+      "rows": [
+        [
+          "Case",
+          "Storage cubic metres",
+          "Shortage cubic metres",
+          "Failing months",
+          "Volumetric reliability percent"
+        ],
+        [
+          "Driest-month rule",
+          "8.94",
+          "18.66",
+          "3",
+          "87.04"
+        ],
+        [
+          "One-month rule",
+          "12",
+          "15.60",
+          "2",
+          "89.17"
+        ],
+        [
+          "Intermediate tank",
+          "20",
+          "7.60",
+          "2",
+          "94.72"
+        ],
+        [
+          "Sequent peak requirement",
+          "27.60",
+          "0",
+          "0",
+          "100"
+        ],
+        [
+          "Demand plus 20 percent",
+          "39.36 required",
+          "0 at requirement",
+          "0",
+          "100"
+        ],
+        [
+          "Runoff coefficient 0.75",
+          "31.20 required",
+          "0 at requirement",
+          "0",
+          "100"
+        ],
+        [
+          "Rainfall minus 20 percent",
+          "33.89 required",
+          "0 at requirement",
+          "0",
+          "100"
+        ]
+      ],
+      "source": "Calculations from the declared invented composite inputs in this article."
+    }
+  ],
+  "title": "The Tank Must Remember the Wet Season: A Sequent Peak Mass-Curve Audit of Rural School Cistern Storage"
+}
