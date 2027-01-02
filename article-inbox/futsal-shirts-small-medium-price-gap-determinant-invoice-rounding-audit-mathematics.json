@@ -1,0 +1,277 @@
+{
+  "abstract": "The objective of this article is to audit a familiar simultaneous-equations problem in which small and medium futsal shirts are recovered from a total count and an invoice total. The method uses a declared invented composite order of forty-eight shirts, exact determinant and sensitivity arithmetic, integer-feasibility checks and alternative price gaps. Small shirts cost forty-two reais and medium shirts cost forty-four reais, so the two-reais gap is the whole identifying signal. Results show that each real of invoice error moves the inferred medium count by half a shirt. A ten-reais recording error therefore shifts the answer by five shirts, although it is under half a percent of the invoice. Freight, a card fee or an unrecorded discount can push the algebraic answer outside the feasible range. Integer parity and a separate mass check expose several of those failures before any exchange is ordered. The conclusion is that a unique solution is not automatically a trustworthy solution. When the price gap is small, the invoice must be audited as carefully as the algebra is solved.",
+  "article_type": "theoretical",
+  "author": "Paulo Sérgio de Andrade",
+  "bncc": "EM13MAT301",
+  "classification": [
+    "Mathematics"
+  ],
+  "declarations": {
+    "ai_use": "AI assistance was used in drafting and checking this article; the author reviewed the content and takes responsibility for it.",
+    "author_contributions": "The author conceived the analysis, performed all calculations, wrote the article and approved the final version.",
+    "conflict_of_interest": "The author declares no conflict of interest.",
+    "data_availability": "All composite inputs, tables, equations and recomputations are stated in full in the article; cited sources are publicly available.",
+    "ethics": "No human participants, animals or personal data were involved; the futsal team, supplier, prices, counts, fees and masses are a declared invented composite teaching scenario created for this analysis.",
+    "funding": "No external funding was received for this article.",
+    "license": "This article is published under the CC BY 4.0 license."
+  },
+  "discipline": "Mathematics",
+  "equations": [
+    "x + y = 48; 42x + 44y = 2072",
+    "y = (2072 - 42*48)/2 = (2072 - 2016)/2 = 56/2 = 28 medium shirts",
+    "det [[1, 1], [42, 44]] = 44 - 42 = 2, equal to the price gap",
+    "dy/dT = 1/gap = 1/2 = 0.5 shirts per real; a 10-reais error shifts y by 5 shirts",
+    "amplification = (5/28)/(10/2072) = 0.179/0.0048 = about 37",
+    "freight case: y = (2132 - 2016)/2 = 58 > 48, infeasible",
+    "mass check: y = (9480 - 180*48)/30 = (9480 - 8640)/30 = 840/30 = 28"
+  ],
+  "journal": "Dragonfly Journal of Mathematics",
+  "keywords": [
+    "simultaneous linear equations",
+    "linear algebra and matrix computations",
+    "numerical stability and condition",
+    "scaling and Gaussian elimination",
+    "curricular assessment",
+    "invoice sensitivity audit"
+  ],
+  "language": "en",
+  "orcid": "0009-0007-6299-2008",
+  "published_at": "2026-12-29T17:34:34Z",
+  "references": [
+    {
+      "authors": "Brasil. Ministério da Educação",
+      "database": "mec",
+      "source": "Ministério da Educação",
+      "source_site": "https://www.gov.br/mec/",
+      "title": "Base Nacional Comum Curricular",
+      "url": "https://www.gov.br/mec/",
+      "year": 2018
+    },
+    {
+      "authors": "Luz, J. A. da; Proença, M. C. de",
+      "database": "pucsp revistas",
+      "source": "Educação Matemática Pesquisa",
+      "source_site": "https://revistas.pucsp.br/",
+      "title": "Contribuições de uma organização de ensino de sistemas lineares via resolução de problemas no 2º ano do ensino médio",
+      "url": "https://doi.org/10.23925/1983-3156.2025v27i1p217-246",
+      "year": 2025
+    },
+    {
+      "authors": "Kieran, C.",
+      "database": "information age",
+      "source": "Second Handbook of Research on Mathematics Teaching and Learning",
+      "source_site": "https://www.infoagepub.com/",
+      "title": "Learning and Teaching Algebra at the Middle School Through College Levels: Building Meaning for Symbols and Their Manipulation",
+      "url": "https://www.infoagepub.com/",
+      "year": 2007
+    },
+    {
+      "authors": "Strang, G.",
+      "database": "wellesley cambridge",
+      "source": "Wellesley-Cambridge Press",
+      "source_site": "https://math.mit.edu/",
+      "title": "Introduction to Linear Algebra",
+      "url": "https://math.mit.edu/~gs/linearalgebra/ila6/indexila6.html",
+      "year": 2023
+    },
+    {
+      "authors": "Turing, A. M.",
+      "database": "oxford university press",
+      "source": "The Quarterly Journal of Mechanics and Applied Mathematics",
+      "source_site": "https://academic.oup.com/",
+      "title": "Rounding-off Errors in Matrix Processes",
+      "url": "https://doi.org/10.1093/qjmam/1.1.287",
+      "year": 1948
+    },
+    {
+      "authors": "Rice, J. R.",
+      "database": "siam",
+      "source": "SIAM Journal on Numerical Analysis",
+      "source_site": "https://www.siam.org/",
+      "title": "A Theory of Condition",
+      "url": "https://doi.org/10.1137/0703023",
+      "year": 1966
+    },
+    {
+      "authors": "Skeel, R. D.",
+      "database": "acm",
+      "source": "Journal of the ACM",
+      "source_site": "https://dl.acm.org/",
+      "title": "Scaling for Numerical Stability in Gaussian Elimination",
+      "url": "https://doi.org/10.1145/322139.322148",
+      "year": 1979
+    },
+    {
+      "authors": "Demmel, J. W.",
+      "database": "siam",
+      "source": "SIAM",
+      "source_site": "https://www.siam.org/",
+      "title": "Applied Numerical Linear Algebra",
+      "url": "https://doi.org/10.1137/1.9781611971446",
+      "year": 1997
+    },
+    {
+      "authors": "Trefethen, L. N.; Bau, D., III",
+      "database": "siam",
+      "source": "SIAM",
+      "source_site": "https://www.siam.org/",
+      "title": "Numerical Linear Algebra",
+      "url": "https://doi.org/10.1137/1.9780898719574",
+      "year": 1997
+    },
+    {
+      "authors": "Higham, N. J.",
+      "database": "siam",
+      "source": "SIAM",
+      "source_site": "https://www.siam.org/",
+      "title": "Accuracy and Stability of Numerical Algorithms",
+      "url": "https://doi.org/10.1137/1.9780898718027",
+      "year": 2002
+    },
+    {
+      "authors": "Golub, G. H.; Van Loan, C. F.",
+      "database": "johns hopkins",
+      "source": "Johns Hopkins University Press",
+      "source_site": "https://www.press.jhu.edu/",
+      "title": "Matrix Computations",
+      "url": "https://www.press.jhu.edu/books/title/10678/matrix-computations",
+      "year": 2013
+    },
+    {
+      "authors": "OECD",
+      "database": "oecd",
+      "source": "OECD Publishing",
+      "source_site": "https://www.oecd.org/",
+      "title": "PISA 2022 Assessment and Analytical Framework",
+      "url": "https://doi.org/10.1787/dfe0bf9c-en",
+      "year": 2023
+    }
+  ],
+  "sections": [
+    {
+      "title": "Introduction",
+      "text": "A neighbourhood futsal team orders shirts in two sizes. Some players wear size small and others wear size medium. The supplier confirms forty-eight shirts in total. The invoice total is also known, and the two unit prices differ slightly. From those two facts, a student is asked to recover how many shirts of each size were ordered. The task looks like a routine exercise in simultaneous linear equations. This article shows that the routine hides a sharp audit problem.\n\nBrazilian secondary mathematics treats such everyday systems as a core skill. Skill EM13MAT301 asks students to solve and elaborate problems involving simultaneous linear equations [1]. The same skill allows algebraic and graphical techniques, with or without digital technology [1]. A shirt order fits that description almost perfectly. It has two unknowns, two totals and a context that every player understands. Yet the context also contains freight, discounts, fees and recording slips. Those ordinary commercial details can matter more than the elimination step.\n\nClassroom research gives a reason to linger on that tension. Recent Brazilian work on teaching linear systems through problem solving found early reliance on trial and error [2]. Algebraic representations appeared more strongly only in later stages of the teaching sequence [2]. That pattern suggests that context alone does not guarantee algebraic insight. Students may guess pairs that fit the count while ignoring the invoice structure. They may also solve correctly and never ask whether the invoice deserved trust. Both habits leave the most instructive part of the problem untouched.\n\nAlgebra education research has long warned against separating symbol work from meaning [3]. Symbols earn their keep when each operation answers a question about the situation [3]. In the shirt problem, subtraction of the two equations has a concrete meaning. It removes the part of the invoice that every shirt would cost at the small price. What remains is only the extra amount paid for medium shirts. Dividing that remainder by the price gap counts the medium shirts. That reading is more valuable than a memorised elimination routine.\n\nThe audit begins where the textbook exercise usually ends. Suppose the invoice total was copied with a small error. Suppose freight was added to the same line as the shirts. Suppose a discount was applied before the total reached the spreadsheet. The equations still produce exactly one answer in each case. Uniqueness, however, is a property of the written system. It is not evidence that the written system describes the real order. This article measures how far the answer travels when the invoice is slightly wrong.\n\nThe central quantity is the price gap between the two sizes. In the composite order studied here, small shirts cost forty-two reais. Medium shirts cost forty-four reais, so the gap is two reais. Every medium shirt contributes only those two extra reais to the invoice. The invoice must therefore be read through a very narrow signal. A recording error of ten reais looks tiny beside a total above two thousand reais. Divided by the two-reais gap, that same error becomes five shirts. Small money and large counts can describe the same mistake.\n\nThat magnification is the article's main result. It is not a rounding curiosity and it is not a software failure. It follows directly from the determinant of the two-by-two system. When the gap shrinks, the determinant shrinks with it. When the gap reaches zero, the invoice carries no size information at all. Near that limit, the algebra remains exact while the inference becomes fragile. The distinction between exact solving and reliable inference is the lesson.\n\nThe setting is a declared invented composite, not a real team or supplier. Every price, count, fee and mass is stated in the article. Readers can recompute each number with school algebra and a hand calculator. The composite design keeps the arithmetic transparent and the ethics simple. No player, shop or invoice is being accused of anything. The question is structural: how much trust can two totals support?\n\nThree audit tools are developed and compared. The first is sensitivity arithmetic, which converts invoice error into shirt error. The second is integer feasibility, which rejects answers that cannot describe whole shirts. The third is an independent mass check, which uses a second physical total. Each tool catches a different family of failure. Together they turn a one-line exercise into a small lesson in evidence.\n\nThe rest of the article proceeds in four moves. The theoretical background connects elimination, determinants, conditioning and scaling. The approach states the composite order, the audit criteria and the calculations. The development tests invoice errors, commercial additions and alternative price gaps. The conclusion gives a reporting rule for any two-total recovery problem. Readers in a hurry can keep one sentence. Divide by the gap, but audit the numerator first.\n\nThe problem also sits at a crossroads of school algebra and adult numeracy. Adults reconstruct quantities from totals constantly, often without noticing the algebra. A caterer infers covers from a bill, and a coach infers sizes from an invoice. Each reconstruction divides an excess by a gap between two unit values. The reliability of that division is rarely examined. This article examines it in the smallest setting where the effect is unmistakable. Two sizes, two totals and one narrow gap are enough.\n\nA second motivation is fairness inside the team. Wrong sizes are not distributed evenly across players. The five players who receive medium shirts instead of small ones bear the whole cost. They wait for exchanges while teammates train in correct kit. An invoice slip thus becomes a small inequity in the changing room. Auditing the numerator protects people, not only numbers. That human stake justifies care beyond the algebra grade.\n\nThe novel contribution of this audit is a portable sensitivity template for two-total recovery. It extends routine elimination with feasibility, parity and corroboration checks."
+    },
+    {
+      "title": "Theoretical Background",
+      "text": "A system of two linear equations can be read in two complementary ways. The row picture sees two lines crossing at one point. The column picture sees a combination of two vectors reaching a target [4]. For the shirt order, the row picture is especially revealing. One line fixes the total number of shirts at forty-eight. The other line fixes the invoice total at its recorded value. Their crossing point is the inferred pair of size counts. Everything depends on how decisively those lines cross.\n\nNearly parallel lines cross indecisively. A tiny shift in one line then moves the crossing point a long way. The shirt lines are nearly parallel whenever the two prices are close. With prices of forty-two and forty-four reais, the angle between the lines is about 1.33 degrees. That small angle is the geometric face of the audit problem. The lines do cross, so the solution exists and is unique. They cross at a shallow angle, so the solution is easy to displace.\n\nThe determinant records the same fact algebraically. For the count row and the price row, the determinant equals the price gap. A gap of two reais gives a determinant of two. A gap of fifty centavos gives a determinant of one half. A gap of ten reais gives a determinant of ten. Cramer's rule divides by that determinant, so small gaps amplify numerator errors [4]. The formula is exact in every case. Exactness of the formula does not control the quality of its inputs.\n\nNumerical analysis has studied this amplification for more than seventy years. Turing's early work on rounding errors in matrix processes already separated problem sensitivity from algorithm behaviour [5]. That separation remains the right frame for the shirt invoice. Elimination by hand introduces no meaningful rounding here. The fragility belongs to the problem as posed, not to the solver. Blaming arithmetic would miss the point entirely.\n\nRice later gave condition a general theoretical treatment [6]. In that language, the shirt recovery is ill-conditioned with respect to the invoice total. A relative invoice perturbation of about 0.48 percent can move the medium count by about 17.9 percent. The ratio between those percentages is roughly thirty-seven. That amplification factor is a property of the prices and counts. It can be computed before any particular error is suspected. Knowing it tells the auditor where to spend verification effort.\n\nScaling complicates any single condition number quoted without units. Skeel showed that row scaling changes naive stability measures in Gaussian elimination [7]. The shirt system illustrates the warning in miniature. Writing prices in reais gives one matrix and one condition number. Writing prices in hundreds of reais rescales a row and changes that number. The underlying inference has not changed at all. For that reason, this article prefers sensitivity in natural units. Shirts per real of invoice error is a quantity a team manager can use.\n\nStandard references treat conditioning as a first-class topic in linear systems [8]. Demmel's applied treatment links condition estimates to practical error bounds [8]. Trefethen and Bau likewise emphasise that a backward-stable algorithm cannot rescue an ill-conditioned problem [9]. Their message transfers directly to the spreadsheet on the manager's desk. A correct formula applied to a contaminated total returns a contaminated count. Software precision is not the bottleneck in this story.\n\nHigham's work on accuracy and stability sharpens the same distinction [10]. Stability concerns the errors an algorithm introduces while computing. Conditioning concerns the errors the problem transmits from data to answer [10]. The shirt audit lives almost entirely on the conditioning side. Cent-level rounding of the invoice moves the answer by a tiny fraction of a shirt. Real-level contamination from freight or fees moves it by whole shirts. Auditors should therefore chase commercial line items, not decimal places.\n\nInteger structure adds a second, purely arithmetic safeguard. Shirt counts must be whole numbers between zero and forty-eight. The inferred medium count must also respect the parity imposed by the gap. With a two-reais gap, the invoice excess over the all-small baseline must be an even number of reais. An odd excess cannot arise from whole shirts at the stated prices. Such a total is not approximately right; it is impossible as written. Impossibility is valuable information because it forces a search for the contaminating item.\n\nFeasibility bounds give a third safeguard. The invoice total must lie between the all-small and all-medium extremes. Those extremes are 2016 reais and 2112 reais for the composite order. A recorded total outside that interval cannot describe forty-eight shirts at the stated prices. Freight of sixty reais pushes the total beyond the upper extreme. The algebra then reports more medium shirts than shirts in total. That absurdity is easy to spot if anyone checks the range. It is invisible if the spreadsheet only displays the solved pair.\n\nA final theoretical point concerns alternative second equations. Not every second total identifies the size mix equally well. A total mass equation separates the sizes by their mass difference. If medium shirts are thirty grams heavier, each medium shirt adds thirty grams of signal. A scale accurate to thirty grams then identifies the count within about one shirt. The identifying gap, not the prestige of the instrument, sets the resolution. Choosing a second measurement with a wide gap is a design decision. It can be made before money changes hands.\n\nThe column picture adds one more insight about near dependence. The two size vectors point in almost the same direction when prices are close. Representing the invoice target as their combination then requires large cancelling adjustments. Small target movements demand large coefficient movements along the nearly common direction. That is precisely the five-shirt jump from a ten-reais slip. Near dependence, shallow line angles and small determinants are three views of one geometry. Students benefit from meeting all three views on the same example [4].\n\nError analysis also distinguishes absolute from relative perturbations. The invoice error is small relative to the invoice and large relative to the excess. The excess of fifty-six reais is the only part carrying size information. Ten reais is nearly eighteen percent of that informative excess. Reporting error against the whole invoice therefore understates the damage. Auditors should compare suspected contamination with the excess, not with the total. That single change of denominator reframes the risk honestly."
+    },
+    {
+      "title": "Approach",
+      "text": "The composite order is stated completely so that every result can be checked. The team orders forty-eight shirts in sizes small and medium. The true mix, hidden from the auditor, is twenty small and twenty-eight medium. Small shirts cost forty-two reais each. Medium shirts cost forty-four reais each. The true invoice for shirts alone is therefore 2072 reais. That figure is twenty times forty-two plus twenty-eight times forty-four.\n\nThe auditor receives only the total count and a recorded invoice total. From those inputs, the auditor must infer the size mix. The baseline calculation imagines all forty-eight shirts at the small price. That baseline is 2016 reais. The recorded excess above the baseline is divided by the two-reais gap. The quotient is the inferred number of medium shirts. The small count follows by subtraction from forty-eight.\n\nFour audit criteria organise the analysis. First, sensitivity: how many shirts does one real of invoice error create? Second, feasibility: does the inferred pair consist of whole shirts inside the possible range? Third, contamination: what happens when freight, fees or discounts enter the recorded total? Fourth, corroboration: can an independent total confirm or refute the inference? A recovery method that fails any criterion is reported as untrustworthy, however neat its algebra looks.\n\nSensitivity is computed exactly, not simulated. The inferred medium count is a linear function of the recorded total. Its slope is the reciprocal of the price gap. With a two-reais gap, the slope is one half shirt per real. Alternative gaps of fifty centavos, one real, five reais and ten reais are also evaluated. Those scenarios keep the same order size and small-shirt price. Only the medium price moves, isolating the role of the gap.\n\nContamination scenarios use commercially plausible magnitudes. A copying error of ten reais represents a misread or mistyped invoice line. Freight of sixty reais represents delivery added to the shirt total. A three-percent card fee represents payment costs folded into the recorded amount. A five-percent discount represents a promotion applied before recording. A one-real price misrecording represents an outdated price list. Each scenario is recomputed exactly from the stated inputs.\n\nThe mass corroboration uses declared composite shirt masses. A small shirt weighs 180 grams and a medium shirt weighs 210 grams. The true parcel of shirts therefore weighs 9480 grams before packaging. The auditor weighs the shirts and applies the same baseline-and-gap logic. The mass gap is thirty grams per medium shirt. Scale errors of fifteen, thirty and sixty grams are examined. Packaging mass is treated as a contamination risk, mirroring freight in the invoice.\n\nCost consequences are stated in simple composite terms. Exchanging a wrongly sized shirt costs eight reais in handling and postage. That figure is invented for scale, not quoted from any carrier. It converts count errors into money errors for the team. A five-shirt mistake then carries a forty-reais correction cost. The point is proportionality, not procurement advice. Small invoice slips can create correction bills larger than themselves.\n\nSeveral limitations are declared in advance. Prices are assumed constant across the order, with no quantity tiers. Only two sizes are considered, matching the catalogue variant behind the study. Taxes are folded into the stated prices rather than modelled separately. The mass check assumes uniform fabric and no packaging in the weighed bundle. These simplifications favour the recovery method. If the method looks fragile here, richer settings deserve even more caution.\n\nGolub and Van Loan's reference treatment supports the matrix framing used throughout [11]. Their determinant and conditioning machinery is applied here at the smallest possible scale [11]. That deliberate miniaturisation is pedagogical. A two-by-two system lets students see every moving part. Nothing is hidden inside a solver, a pivot choice or a norm estimate. The audit can be repeated on paper in a classroom.\n\nResults are reported as exact counts, ranges and ratios. Percentages are rounded to one decimal place for readability. Money values are given to the centavo where fees or discounts require it. Angles between the equation lines are reported in degrees. Every table entry follows from the inputs stated in this section. No hidden simulation seed or unpublished data stands behind any number.\n\nA decision rule translates the criteria into action. If sensitivity exceeds one shirt per five reais of plausible contamination, the mix is labelled provisional. If feasibility or parity fails, the inputs are rejected and re-collected. If the uncertainty interval spans more than four mixes, a second total is required. If the mass check disagrees by more than two shirts, line items are separated before ordering. These thresholds are composite conventions for the scenario. Their role is to force an explicit decision instead of silent confidence.\n\nWorked recomputation is part of the method, not an afterthought. Each scenario total is rebuilt from the true mix plus its contamination. The auditor's inference is then applied to that rebuilt total. Comparing inference with truth gives the signed shirt error. This forward-then-inverse routine mirrors how real audits test a recovery rule. It also prevents a common spreadsheet mistake. That mistake is testing the formula only on the clean total it was designed for.\n\nThe procedure follows a fixed protocol in five steps. Step one records the data sources and the selection criteria for scenarios. Step two applies the analysis to each contamination case. Step three compares inference against the known composite truth. Steps four and five apply inclusion rules for feasible mixes and exclusion rules for impossible ones."
+    },
+    {
+      "title": "Development and Discussion",
+      "text": "The clean invoice recovers the true mix exactly. The baseline for forty-eight small shirts is 2016 reais. The recorded total of 2072 reais exceeds that baseline by fifty-six reais. Dividing fifty-six by the two-reais gap gives twenty-eight medium shirts. Subtracting from forty-eight leaves twenty small shirts. The method works perfectly when its inputs are perfect. The audit question is how gracefully it degrades when they are not.\n\nA ten-reais copying error breaks the answer by five shirts. If the recorded total becomes 2082 reais, the excess rises to sixty-six reais. The inferred medium count becomes thirty-three instead of twenty-eight. The small count falls to fifteen instead of twenty. Nothing in the algebra protests, because thirty-three and fifteen are feasible whole numbers. The team would receive five medium shirts too many. Five players would need exchanges, at a composite correction cost of forty reais. The correction bill is four times the original recording error.\n\nThe relative sizes make the failure easy to miss. Ten reais is about 0.48 percent of the 2072-reais invoice. Five shirts is about 17.9 percent of the true medium count. A manager scanning percentages would call the invoice essentially correct. A player holding the wrong size would disagree. The amplification factor of roughly thirty-seven explains the mismatch. It comes from the narrow gap, not from carelessness in solving.\n\nCent-level rounding, by contrast, is harmless here. An invoice rounded to the nearest centavo errs by at most half a centavo. That error moves the inferred count by a quarter of a hundredth of a shirt. Even rounding to the nearest real moves the answer by at most a quarter shirt. Auditors who chase decimal places are guarding the wrong door. The dangerous errors arrive in whole reais, attached to commercial line items. Precision theatre cannot substitute for line-item inspection.\n\nFreight contamination produces a louder failure. Adding sixty reais of delivery raises the recorded total to 2132 reais. The excess over baseline becomes 116 reais, implying fifty-eight medium shirts. That exceeds the forty-eight shirts ordered, so the answer is impossible. Impossibility is a gift to the auditor. It proves that the recorded total contains something besides shirts at the stated prices. The correct response is to separate the freight line, not to round fifty-eight down.\n\nA three-percent card fee fails in the same direction. The recorded total becomes 2134.16 reais after the fee is folded in. The inferred medium count rises to about 59.08 shirts. Again the answer leaves the feasible range and announces its own invalidity. The fractional part adds a second alarm, since whole shirts cannot produce it. Two independent alarms make this contamination easy to catch. Catching it still requires someone to look at the answer critically.\n\nAn unrecorded five-percent discount fails downward. The recorded total falls to 1968.40 reais, below the all-small baseline. The inferred medium count becomes negative 23.8 shirts. Negative shirts are impossible, so the discount announces itself as well. Large contaminations, in other words, tend to self-report through infeasibility. The dangerous zone is the middle, where contamination is small enough to stay feasible. A ten-reais slip lives exactly in that zone.\n\nPrice misrecording is more insidious than total misrecording. Suppose medium shirts actually cost forty-three reais, not forty-four. The true invoice is then 2044 reais for the same twenty-eight medium shirts. An auditor using the outdated forty-four-reais price infers only fourteen medium shirts. The error is fourteen shirts, half the true medium count. Yet the inferred pair remains perfectly feasible. Wrong prices corrupt the gap itself, so every real of excess is misread. Verifying the current price list matters as much as verifying the total.\n\nThe price gap scenarios show how design choices change fragility. With a fifty-centavo gap, each real of error creates two phantom shirts. A five-reais slip then shifts the answer by ten shirts. With a ten-reais gap, each real creates only a tenth of a shirt. The same ten-reais slip shifts that answer by a single shirt. Wider gaps buy robustness automatically, without any extra auditing. Where prices are nearly equal, the invoice simply cannot identify the mix finely.\n\nGeometry tells the identical story in degrees. The angle between the count line and the invoice line is about 0.34 degrees at a fifty-centavo gap. It rises to about 1.33 degrees at the composite two-reais gap. At a ten-reais gap it reaches about 6.07 degrees. Shallow angles mean the crossing point slides easily along the count line. Students who graph the system can see the fragility before computing it. That visual check aligns with the graphical techniques named in the curriculum skill [1].\n\nInteger parity catches a useful subset of errors. At a two-reais gap, the excess over baseline must be an even number of reais. A recorded total of 2073 reais gives an excess of fifty-seven reais. The inferred medium count is 28.5 shirts, which cannot describe whole shirts. Something in the total, the prices or the count must be wrong. Parity cannot say which input failed. It can, however, stop the order from being placed on false confidence.\n\nUncertainty intervals make the honest answer explicit. If the recorded total is trusted only within fifteen reais either way, the medium count lies between 20.5 and 35.5. Whole-shirt feasibility narrows that range to twenty-one through thirty-five medium shirts. Fifteen different mixes remain compatible with the evidence. Reporting a single mix from such evidence would overstate what is known. The interval is the truthful answer until the invoice is verified. Decision makers can then judge whether fifteen possibilities are acceptable.\n\nThe mass check corroborates the mix through independent physics. The true shirt bundle weighs 9480 grams. The all-small baseline mass is 8640 grams, leaving an excess of 840 grams. Dividing by the thirty-gram gap returns twenty-eight medium shirts. A scale error of thirty grams shifts that inference by exactly one shirt. Even a sixty-gram error shifts it by only two shirts. The mass gap is wide relative to plausible scale error, so the check is sturdy.\n\nMass corroboration also exposes invoice contamination indirectly. If the invoice implies thirty-three medium shirts while the scale implies twenty-eight, one input is contaminated. The disagreement localises the problem without identifying it immediately. Freight in the invoice and packaging on the scale are the first suspects. Each suspect can be checked by separating lines or removing packaging. Two imperfect totals that agree are worth more than one perfect-looking total. Agreement across independent channels is the essence of audit.\n\nInternational assessment frameworks value exactly this kind of quantitative reasoning in context [12]. The PISA framework treats formulating, employing and interpreting as distinct mathematical processes [12]. The shirt problem exercises all three processes in sequence. Formulating builds the two equations from the order. Employing solves them by elimination or substitution. Interpreting asks whether the solution can describe real shirts. Skipping the third process is what makes the naive answer dangerous.\n\nTeaching implications follow directly from the numbers. Students should compute the sensitivity slope before solving any two-total problem. They should check feasibility and parity after solving. They should state what contamination would do to their answer. Those habits cost a few minutes and change the meaning of the exercise. The goal shifts from producing a pair of numbers to defending a claim. That shift is where simultaneous equations become adult mathematics.\n\nProcurement implications are equally concrete. Suppliers should itemise freight, fees and discounts on separate lines. Price lists should carry dates so outdated gaps are visible. Managers should record the size mix directly instead of reconstructing it from money. Reconstruction is a fallback for lost records, not a primary system. When reconstruction is unavoidable, a second total should be captured. Weighing the parcel is cheaper than exchanging five shirts.\n\nThe analysis also clarifies what better algebra cannot do. No elimination variant, matrix inverse or graphical refinement repairs a contaminated total. All exact methods return the same wrong pair from the same wrong inputs. Method choice is therefore not the audit lever here. Input verification and independent corroboration are the levers. Recognising which lever matters is itself a mathematical competence.\n\nOne further scenario deserves attention: mixed contamination that cancels. Freight adding sixty reais and a discount removing sixty reais would restore the recorded total. The inferred mix would then be correct by accident. Cancellation is luck, not validation, and it cannot be detected from the total alone. Itemised lines remain necessary even when the answer looks right. A correct answer with unaudited inputs is a coincidence waiting for a second order.\n\nThe composite numbers also scale instructively. Doubling the order to ninety-six shirts doubles the invoice and the baseline. The sensitivity slope, however, stays at half a shirt per real. Absolute count errors from a given money error do not shrink with order size. Relative errors shrink, which can breed false comfort in large orders. Auditors should track absolute shirt error when exchanges are priced per shirt. Percentages flatter large orders precisely where logistics hurt most.\n\nSensitivity to the total count deserves separate scrutiny. The auditor assumes forty-eight shirts because the supplier confirmed that count. If one shirt was missing from the parcel, the true count would be forty-seven. Solving with forty-eight would then distort both inferred sizes. The baseline would be overstated by forty-two reais. That overstatement alone would erase twenty-one medium shirts from the inference. Count verification by opening the parcel is therefore not bureaucratic. It protects the largest term in the baseline calculation.\n\nA related failure hides in size labels rather than money. If five medium shirts were labelled small at the factory, counts and invoice would disagree. The invoice would imply twenty-eight medium shirts. A label count would report only twenty-three. Neither source is automatically wrong about what it measures. The invoice measures what was charged, and labels measure what was sewn. Reconciliation requires deciding which quantity the team actually needs. Players need shirts that fit, so physical inspection wins that argument.\n\nThe exchange-cost arithmetic can be extended to a break-even audit budget. A five-shirt error costs forty reais to correct in the composite terms. Spending up to forty reais on verification is therefore rational if it prevents that error. Weighing the parcel and separating invoice lines cost far less than forty reais. Even a phone call to confirm the price list is cheap insurance. Framing verification as avoided exchange cost persuades busy managers. Abstract warnings about conditioning rarely survive a busy afternoon.\n\nClassroom assessment can reward the audit habits directly. One mark can follow the correct solution of the clean system. Another can follow the sensitivity slope and its interpretation in shirts per real. A third can follow a feasibility or parity rejection of a contaminated total. A fourth can follow a proposed second measurement with a wider gap. Such a rubric signals that interpretation carries weight equal to manipulation. Students then practise the full modelling cycle instead of its middle step [12].\n\nThere is also a lesson about spreadsheet design. A well-built sheet displays the excess, the gap and the sensitivity beside the answer. It flags infeasible pairs in colour instead of printing them neutrally. It refuses to round fractional shirts into plausible integers silently. Those design choices encode the audit into the tool. Managers then inherit the checks without remembering the theory. Good tools make the right caution automatic.\n\nFinally, the narrow-gap warning generalises beyond shirts. Any two-category recovery from a count and a weighted total has the same structure. Tickets at two prices, mixtures at two concentrations and shifts at two rates all qualify. In each case the gap between unit values is the identifying signal. In each case contamination divides by that gap. The shirt numbers are specific, but the audit template is portable. Portability is what makes a small example worth a full article."
+    },
+    {
+      "title": "Conclusion",
+      "text": "The shirt order delivers a compact warning about simultaneous equations. Two totals can determine a unique answer while determining it very weakly. In the composite order, the two-reais price gap is the entire identifying signal. Each real of invoice error moves the inferred medium count by half a shirt. A ten-reais slip, under half a percent of the invoice, misplaces five shirts. Uniqueness was never the same thing as trustworthiness.\n\nThe audit tools developed here are deliberately elementary. Sensitivity arithmetic converts money error into shirt error before solving. Feasibility and parity checks reject answers that whole shirts cannot produce. Uncertainty intervals report the range that the evidence actually supports. An independent mass total corroborates the mix through a wider identifying gap. None of these tools needs technology beyond a calculator and a scale. All of them belong in the interpretation stage that assessment frameworks emphasise [12].\n\nCommercial practice should absorb the same lesson. Freight, fees and discounts belong on separate invoice lines. Price lists need dates, because a wrong gap corrupts every inference. The size mix itself should be recorded directly whenever possible. Reconstruction from money is a rescue method, not a record system. When rescue is unavoidable, its uncertainty interval should travel with the answer.\n\nFor the classroom, the problem is richer than its textbook version. Students can solve the system, graph the shallow crossing and compute the amplification factor. They can hunt for the contamination that parity exposes. They can design a second measurement with a wider gap. Each activity keeps symbols tied to meaning, as algebra research recommends [3]. The exercise then teaches judgement, not only technique.\n\nThe reporting rule is simple enough to print on the spreadsheet. State the gap, state the sensitivity and state the feasible range. Verify the price list and separate every non-shirt line. Corroborate with an independent total when the gap is narrow. If those steps are skipped, label the recovered mix as provisional. The gap does the dividing, so the numerator deserves the audit.\n\nThe composite order was invented, but the failure mode is real. Narrow gaps between unit values appear wherever similar items are priced alike. In those settings, totals must be audited before they are inverted. The mathematics in this article gives that audit exact numbers. Sensitivity, feasibility, parity and corroboration each catch failures the others miss. Together they convert a fragile reconstruction into a defensible claim.\n\nThe final recommendation fits on an index card. Record the mix directly when you can. Separate every non-shirt line when you cannot. Check the gap, the excess and the feasible range before ordering. Weigh the parcel when the gap is narrow. A unique solution deserves trust only after those checks pass.\n\nThree audiences can use the result immediately. Teachers gain a problem where interpretation carries marks equal to manipulation. Managers gain a checklist that fits beside the spreadsheet. Students gain a reason to ask what a total contains before inverting it. Each audience meets the same determinant from a different side. That shared object is what makes the example durable.\n\nFuture composite studies could widen the design in controlled ways. Three sizes would turn the system into a three-by-three recovery. Quantity discounts would bend the invoice equation into piecewise segments. Uncertain counts would add a second noisy input beside the total. Each extension should preserve the audit template developed here. Sensitivity first, feasibility second and corroboration third remains a sound order.\n\nThe broader claim is modest and therefore sturdy. Exact methods deserve exact inputs, and narrow signals deserve extra verification. Where verification is impossible, intervals should replace point answers. Where intervals are too wide, a second measurement should be designed. Those principles travel from futsal shirts to any two-total reconstruction. They ask for judgement at precisely the point where routine solving stops."
+    }
+  ],
+  "slug": "futsal-shirts-small-medium-price-gap-determinant-invoice-rounding-audit-mathematics",
+  "tables": [
+    {
+      "caption": "Declared invented composite futsal shirt order and price-gap scenarios.",
+      "rows": [
+        [
+          "Scenario",
+          "Small price (R$)",
+          "Medium price (R$)",
+          "Gap (R$)",
+          "Sensitivity (shirts per real)",
+          "Angle between lines (degrees)"
+        ],
+        [
+          "Narrow gap",
+          "42.00",
+          "42.50",
+          "0.50",
+          "2.0",
+          "0.34"
+        ],
+        [
+          "Composite order",
+          "42.00",
+          "44.00",
+          "2.00",
+          "0.5",
+          "1.33"
+        ],
+        [
+          "Wide gap",
+          "42.00",
+          "52.00",
+          "10.00",
+          "0.1",
+          "6.07"
+        ],
+        [
+          "True mix (composite)",
+          "20 small",
+          "28 medium",
+          "48 shirts",
+          "Invoice R$ 2072",
+          "Baseline R$ 2016"
+        ]
+      ],
+      "source": "Invented composite teaching scenario stated in this article."
+    },
+    {
+      "caption": "Effect of invoice contamination on the inferred medium-shirt count (true value 28).",
+      "rows": [
+        [
+          "Contamination",
+          "Recorded total (R$)",
+          "Inferred medium shirts",
+          "Error (shirts)",
+          "Feasible?"
+        ],
+        [
+          "None",
+          "2072.00",
+          "28",
+          "0",
+          "Yes"
+        ],
+        [
+          "Copying error +R$ 10",
+          "2082.00",
+          "33",
+          "+5",
+          "Yes, silently wrong"
+        ],
+        [
+          "Freight +R$ 60",
+          "2132.00",
+          "58",
+          "+30",
+          "No, exceeds 48"
+        ],
+        [
+          "Card fee +3 percent",
+          "2134.16",
+          "59.08",
+          "+31.08",
+          "No, exceeds 48"
+        ],
+        [
+          "Discount -5 percent",
+          "1968.40",
+          "-23.8",
+          "-51.8",
+          "No, negative"
+        ],
+        [
+          "Odd total R$ 2073",
+          "2073.00",
+          "28.5",
+          "+0.5",
+          "No, not whole shirts"
+        ]
+      ],
+      "source": "Calculations from the declared invented composite inputs in this article."
+    }
+  ],
+  "title": "Two Reais of Signal: Price-Gap Sensitivity in Recovering Futsal Shirt Sizes from an Invoice"
+}
